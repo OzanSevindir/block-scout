@@ -33,7 +33,7 @@ def client() -> anthropic.Anthropic:
     with _lock:
         if _client is None:
             key = os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API")
-            _client = anthropic.Anthropic(api_key=key, timeout=180, max_retries=2)
+            _client = anthropic.Anthropic(api_key=key, timeout=600, max_retries=2)
         return _client
 
 
