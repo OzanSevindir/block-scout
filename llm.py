@@ -25,6 +25,7 @@ _lock = threading.Lock()
 # Server-side refusal fallbacks are on by default; set CLAUDE_FALLBACKS=0 to disable.
 _use_fallbacks = os.getenv("CLAUDE_FALLBACKS", "1") == "1"
 stats = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+stats_by_model: dict[str, dict] = {}  # model -> {calls, input_tokens, output_tokens}
 
 
 def client() -> anthropic.Anthropic:
@@ -69,11 +70,16 @@ def create(**kw):
 
 def _track(resp) -> None:
     with _lock:
+        m = stats_by_model.setdefault(getattr(resp, "model", None) or "unknown",
+                                      {"calls": 0, "input_tokens": 0, "output_tokens": 0})
         stats["calls"] += 1
+        m["calls"] += 1
         u = getattr(resp, "usage", None)
         if u:
-            stats["input_tokens"] += getattr(u, "input_tokens", 0) or 0
-            stats["output_tokens"] += getattr(u, "output_tokens", 0) or 0
+            for k in ("input_tokens", "output_tokens"):
+                n = getattr(u, k, 0) or 0
+                stats[k] += n
+                m[k] += n
 
 
 def parse_json(text: str):

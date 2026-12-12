@@ -173,7 +173,8 @@ def match_yelp(places: list[dict], yelp: list[dict], concept: str) -> list[dict]
     stop = _NAME_STOP | set(re.findall(r"[a-z0-9]+", concept.lower())) | (_BOBA_STOP if _is_boba(concept) else set())
     used: set[int] = set()
     for p in places:
-        p.update(yelp_place_id=None, yelp_rating=None, yelp_review_count=None, yelp_price=None, yelp_link=None)
+        p.update(yelp_place_id=None, yelp_rating=None, yelp_review_count=None, yelp_price=None, yelp_link=None,
+                 yelp_name=None)
         p["presence"] = "Google only"
         g_no, g_tok = _street_number(p["address"]), _name_tokens(p["name"], stop)
         for j, y in enumerate(yelp):
@@ -184,6 +185,7 @@ def match_yelp(places: list[dict], yelp: list[dict], concept: str) -> list[dict]
             if same:
                 used.add(j)
                 p.update({k: y[k] for k in ("yelp_place_id", "yelp_rating", "yelp_review_count", "yelp_price", "yelp_link")})
+                p["yelp_name"] = y["name"]
                 p["presence"] = "Google + Yelp"
                 break
     universe = list(places)
@@ -644,6 +646,9 @@ def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
     except Exception as e:
         out["error"] = serp.scrub(f"{type(e).__name__}: {e}")
     return out
+
+
+deep_dive = _deep_dive  # public name for block_scout
 
 
 def main() -> int:
