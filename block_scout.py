@@ -343,6 +343,23 @@ def _quadrant(rating, count, med_r, med_c) -> str | None:
             (False, True): "Vulnerable incumbents", (False, False): "Strugglers"}[(hi_r, hi_c)]
 
 
+STATUS_ORDER = {"Rough patch": 0, "Early warning": 1, "Quiet": 2, "Steady": 3}
+
+
+def rival_status(place: dict, stats: dict, rp: dict) -> tuple[str, str]:
+    """Rough patch > Early warning > Quiet > Steady. The reason always shows n."""
+    n_text, n_all = stats.get("last30_text_count") or 0, stats.get("last30_count") or 0
+    avg, overall = stats.get("last30_avg"), place.get("rating")
+    if rp.get("flag"):
+        return "Rough patch", f"{rp.get('reason')} (n={n_text} text reviews in 30 days)"
+    if avg is not None and overall is not None and n_text >= 3 and overall - avg >= 1.0:
+        return "Early warning", f"last-30-day average {avg:.1f} vs {overall} overall (n={n_text} text reviews, {n_all} ratings)"
+    if n_all == 0:
+        return "Quiet", "no reviews in the last 30 days (n=0)"
+    return "Steady", (f"last-30-day average {avg:.1f} vs {overall} overall (n={n_all})" if avg is not None
+                      else f"n={n_all}")
+
+
 def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_soon: list[dict],
             today: date | None = None, concept: str = "") -> dict:
     """All numbers in plain Python: quadrants, hours gap, price ladder, complaint shares, reply rates,
@@ -454,13 +471,16 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
                           "iso_date": t["iso_date"], "rating": t["rating"], "source": t["source"]}
         slipping = (s.get("last30_avg") is not None and pl.get("rating") is not None
                     and (s.get("last30_count") or 0) >= 3 and pl["rating"] - s["last30_avg"] >= 0.5)
+        status, status_reason = rival_status(pl, s, rp)
         rival_watch.append({
             "name": pl["name"], "rating": pl.get("rating"), "review_count": pl.get("review_count"),
             "yelp_rating": pl.get("yelp_rating"), "last_30d_rating": s.get("last30_avg"),
-            "last_30d_count": s.get("last30_count"), "new_last_7d": new7, "slipping": slipping,
+            "last_30d_count": s.get("last30_count"), "last_30d_text_count": s.get("last30_text_count"),
+            "new_last_7d": new7, "slipping": slipping,
+            "status": status, "status_reason": status_reason,
             "rough_patch": rp.get("flag"), "rough_patch_reason": rp.get("reason") or rp.get("note"),
             "reply_rate": s.get("owner_response_rate"), "newest_low_review": newest_low,
-            "quadrant": pl.get("quadrant"),
+            "quadrant": pl.get("quadrant"), "data_id": pl.get("data_id"),
         })
         why = []
         if pl.get("quadrant") == "Vulnerable incumbents":
@@ -637,32 +657,43 @@ def strategy(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict]
         "target_segment": _obj({"segment": S, "why": S, "evidence": S}),
         "marketing_mix": _obj({"product": S, "price": S, "place": S, "promotion": S}),
         "recommended_price": _obj({"item": S, "price": N, "rationale": S}),
-        "win_plays": _arr(_obj({"play_id": I, "play": S, "lane": S, "why_now": S, "what_to_do": S, "kpi": S,
-                                "wildcard": {"type": "boolean"}})),
+        "win_plays": _arr(_obj({"play_id": _nullable("integer"), "play": S, "lane": S, "why_now": S,
+                                "what_to_do": S, "kpi": S, "wildcard": {"type": "boolean"}})),
         "reasons": _arr(S), "risks": _arr(S),
     })
     out = _claude(
         "strategy", STRATEGY_SYSTEM,
         f"Should someone open a {concept} shop in {area}, Seattle, and how?\n"
-        "win_plays: 3-5 plays. Use only plays with fires=true, plus at most one play with fires=false or null "
-        "marked wildcard=true. reasons: exactly 3. recommended_price: for the price ladder's benchmark item.\n\n"
+        "win_plays: the play catalog is a starting point, not a limit. Pick 3-5 catalog plays: only plays with "
+        "fires=true, plus at most one play with fires=false or null marked wildcard=true. Adapt each chosen play "
+        "to this market in your own words (play name and what_to_do specific to these shops and numbers; keep "
+        "play_id and lane). Then add exactly one original play that is not in the catalog: play_id null, "
+        "wildcard false, tied to specific evidence in the data, cited in why_now. "
+        "reasons: exactly 3. recommended_price: for the price ladder's benchmark item.\n\n"
         "DATA:\n" + json.dumps(data, ensure_ascii=False),
         schema, llm.REASON_MODEL, "medium", 12000, refresh,
     )
     fired = {p["id"] for p in evaluated if p["fires"] is True}
-    keep, wild = [], False
+    keep, wild, original = [], False, None
     for wp in out.get("win_plays") or []:
         pid = wp.get("play_id")
+        if pid is None:
+            if original is None:  # exactly one original play
+                original = {**wp, "wildcard": False, "original": True, "label": "Claude's idea"}
+            continue
         if pid not in plays.PLAY_BY_ID or any(k["play_id"] == pid for k in keep):
             continue
         if pid in fired:
-            wp["wildcard"] = False
+            wp.update(wildcard=False, label="Catalog")
         elif not wild:
-            wp["wildcard"], wild = True, True
+            wp.update(wildcard=True, label="Wildcard")
+            wild = True
         else:
             continue  # condition not met and the wildcard slot is taken
+        wp["original"] = False
         keep.append(wp)
-    out["win_plays"] = keep[:5]
+    out["win_plays"] = keep[:5] + ([original] if original else [])
+    out["notes"] = [] if original else ["Claude returned no original play"]
     return out
 
 
@@ -671,11 +702,15 @@ Use only the data given; cite rival_watch numbers or calendar dates in why_now. 
 Customer-facing copy (promo_copy, in_store_sign) never names, hints at or disparages another business."""
 
 
-def _copy_problems(moves: list[dict], names: set[str]) -> list[str]:
+def _copy_problems(moves: list[dict], names: set[str], fired: set[int] | None = None) -> list[str]:
     probs = []
     if len(moves) != 3:
         probs.append(f"need exactly 3 moves, got {len(moves)}")
+    if sum(1 for m in moves if m.get("play_id") is None) > 1:
+        probs.append("at most one original move (play_id null)")
     for i, m in enumerate(moves, 1):
+        if fired is not None and m.get("play_id") is not None and m["play_id"] not in fired:
+            probs.append(f"move {i}: play_id {m['play_id']} is not in plays_that_fire")
         if len(m.get("promo_copy") or "") > 200:
             probs.append(f"move {i}: promo_copy is {len(m['promo_copy'])} chars (max 200)")
         if len((m.get("in_store_sign") or "").split()) > 8:
@@ -694,20 +729,27 @@ def moves(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict], r
         "plays_that_fire": [{k: p[k] for k in ("id", "play", "lane", "kpi", "evidence")}
                             for p in evaluated if p["fires"] is True],
     }
-    schema = _obj({"moves": _arr(_obj({"play_id": I, "move": S, "why_now": S, "when": S,
-                                       "promo_copy": S, "in_store_sign": S, "kpi": S}))})
-    base = (f"A new {concept} shop in {area}, Seattle is watching its rivals. Plan exactly 3 moves for this week, "
-            "each from plays_that_fire. promo_copy: an Instagram caption, max 200 characters. in_store_sign: max 8 words.\n\n"
+    fired = {p["id"] for p in evaluated if p["fires"] is True}
+    schema = _obj({"moves": _arr(_obj({"play_id": _nullable("integer"), "lane": S, "move": S, "why_now": S,
+                                       "when": S, "promo_copy": S, "in_store_sign": S, "kpi": S}))})
+    base = (f"A new {concept} shop in {area}, Seattle is watching its rivals. Plan exactly 3 moves for this week. "
+            "Start from plays_that_fire and adapt them to this market in your own words; at most one move may be "
+            "an original idea (play_id null) when the data supports it. Each rival_watch entry has a status "
+            "(Rough patch / Early warning / Quiet / Steady) with its n; use them in why_now where relevant. "
+            "lane: Product, Price, Place or Promotion. promo_copy: an Instagram caption, max 200 characters. "
+            "in_store_sign: max 8 words.\n\n"
             "DATA:\n" + json.dumps(data, ensure_ascii=False))
     prompt, out = base, {}
     for attempt in range(2):
         out = _claude("moves", MOVES_SYSTEM, prompt, schema, llm.REASON_MODEL, "medium", 8000, refresh)
-        probs = _copy_problems(out.get("moves") or [], rival_names)
+        probs = _copy_problems(out.get("moves") or [], rival_names, fired)
         if not probs:
             break
         prompt = base + "\n\nYour previous answer had these problems; fix them:\n- " + "\n- ".join(probs)
     out["moves"] = (out.get("moves") or [])[:3]
-    out["problems"] = _copy_problems(out["moves"], rival_names)
+    for m in out["moves"]:
+        m["label"] = "Claude's idea" if m.get("play_id") is None else "Catalog"
+    out["problems"] = _copy_problems(out["moves"], rival_names, fired)
     return out
 
 
@@ -845,16 +887,22 @@ def print_summary(run: dict) -> None:
 
     print("\nWIN PLAYS")
     for wp in strat.get("win_plays") or []:
-        tag = " (wildcard)" if wp.get("wildcard") else ""
-        print(f"  #{wp['play_id']} [{wp['lane']}] {wp['play']}{tag}")
+        tag = {"Wildcard": " (wildcard)", "Claude's idea": " (Claude's idea)"}.get(wp.get("label"), "")
+        pid = f"#{wp['play_id']}" if wp.get("play_id") is not None else "new"
+        print(f"  {pid} [{wp['lane']}] {wp['play']}{tag}")
         print(f"     why now: {wp['why_now']}")
         print(f"     do: {wp['what_to_do']}  | KPI: {wp['kpi']}")
+
+    print("\nRIVAL WATCH")
+    for r in sorted(sig.get("rival_watch") or [], key=lambda r: STATUS_ORDER.get(r.get("status"), 9)):
+        print(f"  {r.get('status', '?'):<13} {r['name']}: {r.get('status_reason')}")
 
     print("\nTHIS WEEK'S 3 MOVES")
     if mv.get("error"):
         print(f"  moves failed: {mv['error']}")
     for i, m in enumerate(mv.get("moves") or [], 1):
-        print(f" {i}. {m['move']}  (play #{m['play_id']}, {m['when']})")
+        pid = f"play #{m['play_id']}" if m.get("play_id") is not None else "Claude's idea"
+        print(f" {i}. {m['move']}  ({pid}, {m['when']})")
         print(f"    why now: {m['why_now']}")
         print(f"    Instagram: {m['promo_copy']}")
         print(f"    Sign: {m['in_store_sign']}  | KPI: {m['kpi']}")

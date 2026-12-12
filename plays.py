@@ -10,16 +10,16 @@ from datetime import date, timedelta
 UW_CAL = "https://www.washington.edu/students/reg/2627cal.html"
 
 LOCAL_CALENDAR = [
-    {"id": "uw_finals_autumn", "name": "UW autumn quarter finals", "kind": "finals",
+    {"id": "uw_finals_autumn", "name": "UW autumn quarter finals", "kind": "finals", "demand_effect": "Students study late: more demand for late hours, caffeine and fast pickup",
      "start": "2026-12-12", "end": "2026-12-18", "source_url": UW_CAL},
-    {"id": "uw_winter_break", "name": "UW winter break", "kind": "break",
+    {"id": "uw_winter_break", "name": "UW winter break", "kind": "break", "demand_effect": "Campus empties: walk-in traffic drops; locals and delivery matter more",
      "start": "2026-12-19", "end": "2027-01-03", "source_url": UW_CAL},
-    {"id": "uw_winter_start", "name": "UW winter quarter starts", "kind": "quarter_start",
+    {"id": "uw_winter_start", "name": "UW winter quarter starts", "kind": "quarter_start", "demand_effect": "Students return: a window to win new regulars",
      "start": "2027-01-04", "end": "2027-01-04", "source_url": UW_CAL},
-    {"id": "sea_min_wage_2027", "name": "Seattle minimum wage rises to $22.14", "kind": "wage",
+    {"id": "sea_min_wage_2027", "name": "Seattle minimum wage rises to $22.14", "kind": "wage", "demand_effect": "Labor cost rises: review prices, staffing and add-on margins",
      "start": "2027-01-01", "end": "2027-01-01",
      "source_url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"},
-    {"id": "sea_rain_season", "name": "Seattle rain season (Oct to Apr)", "kind": "rain",
+    {"id": "sea_rain_season", "name": "Seattle rain season (Oct to Apr)", "kind": "rain", "demand_effect": "Rainy days cut foot traffic: warm drinks, cozy seating and delivery",
      "recurring_months": [10, 11, 12, 1, 2, 3, 4], "source_url": None},
 ]
 
