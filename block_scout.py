@@ -837,6 +837,79 @@ def latest_run(concept: str | None = None, area: str | None = None) -> dict | No
     return load_run(files[-1]) if files else None
 
 
+# ---------- Operate: check rivals now [Tavily Monitor + Google reviews] ----------
+
+WATCH_DIR = os.path.join(cache.ROOT, "runs", "watch")
+
+
+def watch_path(concept: str, area: str) -> str:
+    return os.path.join(WATCH_DIR, f"{_slug(concept)}-{_slug(area)}.json")
+
+
+def check_rivals(run: dict, max_serp: int = 6, save: bool = True) -> dict:
+    """Live check: a Tavily news search (past week, name-filtered) per deep rival, plus the newest Google
+    reviews for Rough patch / Early warning rivals unless SERPAPI_MODE=cache_only (max `max_serp` SerpApi
+    calls, credit guard applies). Items not in the saved run or the last snapshot get new=True; the
+    result becomes the new snapshot in runs/watch/."""
+    concept, area = run["concept"], run["area"]
+    stg = run.get("stages") or {}
+    comp = (stg.get("competitors") or {}).get("data") or {}
+    profs = (stg.get("profiles") or {}).get("data") or []
+    rw = {r["name"]: r for r in ((stg.get("signals") or {}).get("data") or {}).get("rival_watch") or []}
+    path = watch_path(concept, area)
+    snap = load_run(path) if os.path.exists(path) else {}
+    known_urls = (set(snap.get("news_urls") or []) | {x.get("url") for x in comp.get("sources") or []}
+                  | {x.get("url") for p in comp.get("universe") or [] for x in p.get("press") or []})
+    known_ids = set(snap.get("review_ids") or []) | {r.get("review_id") for p in profs for r in p.get("reviews") or []}
+    places = [p["place"] for p in profs]
+    watch = [pl for pl in places if rw.get(pl["name"], {}).get("status") in ("Rough patch", "Early warning")][:max_serp]
+    serp.start_run()
+    tv.start_run()
+
+    def news(pl: dict):
+        res = tv.search_cached(f"{pl['name']} Seattle", True, topic="news", time_range="week", max_results=5)
+        v = name_variants(pl, concept)
+        items = [{"rival": pl["name"], **_page(r), "published_date": r.get("published_date"),
+                  "snippet": (r.get("content") or "")[:240], "new": r.get("url") not in known_urls}
+                 for r in res.get("results") or [] if mentions(f"{r.get('title')} {r.get('content')}", v)]
+        return items, res.get("error")
+
+    def newest(pl: dict) -> list[dict]:
+        g = reviews.fetch_reviews(pl["data_id"], pages=1, refresh=True)
+        return [{"rival": pl["name"], **r, "new": r["review_id"] not in known_ids} for r in g["reviews"]]
+
+    notes, news_items, rev_items = [], [], []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        f_news = [pool.submit(news, pl) for pl in places]
+        f_rev = {}
+        if serp.mode() == "cache_only":
+            notes.append("SERPAPI_MODE=cache_only: newest Google reviews skipped")
+        else:
+            f_rev = {pl["name"]: pool.submit(newest, pl) for pl in watch}
+        for f in f_news:
+            items, err = f.result()
+            news_items += items
+            if err:
+                notes.append(f"Tavily: {err}")
+        for name, f in f_rev.items():
+            try:
+                rev_items += f.result()
+            except Exception as e:  # noqa: BLE001
+                notes.append(serp.scrub(f"{name}: newest reviews unavailable ({type(e).__name__}: {e})"))
+    result = {"checked_at": datetime.now().isoformat(timespec="seconds"), "news": news_items, "reviews": rev_items,
+              "watched_for_reviews": [pl["name"] for pl in watch], "notes": notes,
+              "usage": {"serpapi": serp.serpapi_usage(), "tavily": tv.run_stats()},
+              "sources": {"news": "Tavily Monitor (news, past week)", "reviews": reviews.SRC_REVIEWS}}
+    if save:
+        os.makedirs(WATCH_DIR, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"checked_at": result["checked_at"],
+                       "news_urls": sorted(u for u in known_urls | {n["url"] for n in news_items} if u),
+                       "review_ids": sorted(i for i in known_ids | {r["review_id"] for r in rev_items} if i),
+                       "last_result": result}, f, ensure_ascii=False, indent=1)
+    return result
+
+
 # ---------- CLI ----------
 
 def _money(x) -> str:

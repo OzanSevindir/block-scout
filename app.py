@@ -570,8 +570,127 @@ def render_open(run, slots) -> None:
 
 # ---------- run your business (Part 2) ----------
 
+def coming_up() -> None:
+    items = plays.calendar_within(date.today(), 30)
+    st.markdown("#### Coming up (next 30 days)")
+    if not items:
+        st.caption("Nothing in the local calendar for the next 30 days.")
+        return
+    for col, c in zip(st.columns(len(items)), items):
+        when = (f"ongoing until {c['end']}" if c.get("end") and c["status"] == "ongoing"
+                else "in season" if c.get("recurring_months") else f"{c['start']} · in {c['days_until']} days")
+        link = f"<a href='{esc(c['source_url'])}'>source</a>" if c.get("source_url") else "<span class='bs-muted'>seasonal pattern</span>"
+        col.markdown(f'<div class="bs-card"><span class="bs-muted">{esc(when)}</span><br><b>{esc(c["name"])}</b><br>'
+                     f'{esc(c.get("demand_effect"))}<br>{link}</div>', unsafe_allow_html=True)
+
+
+def rival_card(r: dict) -> None:
+    status = r.get("status") or "n/a"
+    n = r.get("last_30d_text_count") if status in ("Rough patch", "Early warning") else r.get("last_30d_count")
+    st.markdown(f"**{esc(r['name'])}**<br>{badge(f'{status} · n={n or 0}', STATUS_COLOR.get(status, 'gray'))}",
+                unsafe_allow_html=True)
+    last, overall = r.get("last_30d_rating"), r.get("rating")
+    c1, c2 = st.columns(2)
+    c1.metric("Last 30 days vs overall", "n/a" if last is None else f"{last:.1f}",
+              delta=None if last is None or overall is None else f"{last - overall:+.1f} vs {overall}")
+    c2.metric("New reviews, last 7 days", r.get("new_last_7d", 0))
+    st.caption(f"Owner reply rate: {'n/a' if r.get('reply_rate') is None else format(r['reply_rate'], '.0%')} · "
+               f"{r.get('status_reason') or ''}")
+    low = r.get("newest_low_review")
+    if low:
+        st.markdown(f'<span class="bs-quote">"{esc(low["quote"])}"</span><br><span class="bs-muted">'
+                    f'{esc((low.get("iso_date") or "")[:10])} · {int(low.get("rating") or 0)} star · {esc(low.get("source"))}</span>',
+                    unsafe_allow_html=True)
+    else:
+        st.caption("No recent 1-2 star quote.")
+
+
+def move_card(m: dict) -> None:
+    lane = m.get("lane") or (plays.PLAY_BY_ID.get(m.get("play_id")) or {}).get("lane") or "n/a"
+    tags = badge(lane, LANE_COLOR.get(lane, "gray")) + (
+        badge("Claude's idea", "purple") if m.get("play_id") is None else badge(f"Play #{m['play_id']}", "teal"))
+    st.markdown(f'{tags}<h4 style="margin:4px 0">{esc(m.get("move"))}</h4><b>Why now:</b> {esc(m.get("why_now"))}<br>'
+                f'<b>When:</b> {esc(m.get("when"))}', unsafe_allow_html=True)
+    st.markdown("**Instagram caption**")
+    st.code(m.get("promo_copy") or "", language=None, wrap_lines=True)
+    st.markdown(f'<div class="bs-card" style="text-align:center;font-size:1.15rem;font-weight:700">'
+                f'{esc(m.get("in_store_sign"))}</div><span class="bs-muted">KPI: {esc(m.get("kpi"))}</span>',
+                unsafe_allow_html=True)
+
+
+def render_check(res: dict) -> None:
+    st.markdown(f"**Checked at {esc(res.get('checked_at'))}**")
+    for n in res.get("notes") or []:
+        st.caption(n)
+    news = res.get("news") or []
+    new_news = [x for x in news if x.get("new")]
+    st.markdown(f"**News this week** ({len(news)} found, {len(new_news)} new) · Tavily Monitor")
+    for x in sorted(news, key=lambda x: not x.get("new")):
+        st.markdown((badge("NEW", "red") if x.get("new") else badge("seen", "gray"))
+                    + f"<b>{esc(x['rival'])}</b>: <a href='{esc(x['url'])}'>{esc(x.get('title'))}</a> "
+                    f"<span class='bs-muted'>{esc(x.get('domain'))} · {esc(x.get('published_date') or 'date n/a')}</span>",
+                    unsafe_allow_html=True)
+    if not news:
+        st.caption("No news naming these rivals in the past week.")
+    revs = res.get("reviews") or []
+    watched = res.get("watched_for_reviews") or []
+    if watched:
+        new_revs = [r for r in revs if r.get("new")]
+        st.markdown(f"**Newest Google reviews for {', '.join(watched)}** ({len(new_revs)} new since the saved run)")
+        for r in new_revs:
+            txt = r.get("snippet") or "(rating only, no text)"
+            st.markdown(f"{badge('NEW', 'red')}<b>{esc(r['rival'])}</b> · {int(r.get('rating') or 0)} star · "
+                        f"{esc((r.get('iso_date') or '')[:10])}<br><span class='bs-quote'>{esc(txt[:300])}</span>",
+                        unsafe_allow_html=True)
+    u = res.get("usage") or {}
+    st.caption(f"Calls: Tavily {(u.get('tavily') or {}).get('live')} live · SerpApi {(u.get('serpapi') or {}).get('calls_this_run')} live "
+               f"({(u.get('serpapi') or {}).get('plan_searches_left')} searches left). Saved as the new snapshot.")
+
+
 def render_operate(run) -> None:
-    st.info("Run your business: coming in Part 2.")
+    sig = D(run, "signals")
+    if not sig:
+        st.info("Run a scout first (sidebar). This tab is built from the same run.")
+        return
+    st.subheader("You've opened. Here's your rivals' week.")
+    src_badge("Rival watch: Google + Yelp reviews (SerpApi) · moves: Claude (Opus) · calendar: UW, KIRO 7")
+    safe("Coming up", coming_up)
+
+    rws = sorted(sig.get("rival_watch") or [], key=lambda r: bs.STATUS_ORDER.get(r.get("status"), 9))
+    key = f"{run.get('concept')}|{run.get('area')}|{run.get('as_of')}|{len(rws)}"
+    if st.session_state.get("toasted") != key:
+        for r in rws:
+            if r.get("status") in ("Rough patch", "Early warning"):
+                st.toast(f"{r['name']}: {r['status']} · {r.get('status_reason')}", icon="⚠️")
+        st.session_state.toasted = key
+    st.markdown("#### Rival watch")
+    cols = st.columns(3)
+    for i, r in enumerate(rws):
+        with cols[i % 3]:
+            with st.container(border=True):
+                safe(r["name"], rival_card, r)
+
+    mv = D(run, "moves") or {}
+    st.markdown("#### 3 moves this week")
+    if mv.get("error"):
+        st.warning(f"Moves failed: {mv['error']}")
+    for col, m in zip(st.columns(3), mv.get("moves") or []):
+        with col:
+            with st.container(border=True):
+                safe("Move", move_card, m)
+
+    st.markdown("#### Check rivals now")
+    st.caption("Live check (also in demo mode): a Tavily news search per rival (past week), plus the newest Google "
+               "reviews for Rough patch / Early warning rivals unless SERPAPI_MODE=cache_only (max 6 SerpApi calls, "
+               "credit guard on).")
+    if st.button("Check rivals now", key="check_rivals"):
+        with st.spinner("Checking rivals (Tavily news + Google reviews)..."):
+            try:
+                st.session_state.check = bs.check_rivals(run)
+            except Exception as e:  # noqa: BLE001
+                st.session_state.check = {"notes": [f"Check failed: {type(e).__name__}: {e}"]}
+    if st.session_state.get("check"):
+        safe("Check rivals", render_check, st.session_state.check)
 
 
 # ---------- page ----------
