@@ -15,6 +15,8 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), ov
 
 MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 EFFORT = os.getenv("CLAUDE_EFFORT", "low")
+EXTRACT_MODEL = "claude-sonnet-5-5"  # extraction / tagging, run at low effort
+REASON_MODEL = "claude-opus-5-5"     # verdict and moves
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 log = logging.getLogger("llm")
