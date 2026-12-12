@@ -1,0 +1,652 @@
+"""Block Scout: Streamlit UI.  Run: streamlit run app.py
+
+"Open a business" renders the Open report from block_scout.scout() (live) or a saved run (demo mode).
+"Run your business" renders the Operate view from the same run.
+"""
+from __future__ import annotations
+
+import html
+import math
+import re
+import statistics
+import time
+from datetime import date
+
+import altair as alt
+import pandas as pd
+import pydeck as pdk
+import streamlit as st
+
+import block_scout as bs
+import plays
+import serp
+
+st.set_page_config(page_title="Block Scout", page_icon="🧋", layout="wide")
+
+st.markdown("""<style>
+.bs-card{border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px 16px;margin-bottom:12px;
+  background:rgba(128,128,128,.04)}
+.bs-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:600;
+  margin:0 6px 4px 0;color:#fff;white-space:nowrap}
+.bs-src{display:inline-block;padding:1px 8px;border-radius:6px;font-size:.72rem;background:rgba(30,99,182,.12);
+  color:#1e63b6;margin-bottom:8px}
+.bs-green{background:#2e7d32}.bs-amber{background:#e08600}.bs-red{background:#c62828}.bs-blue{background:#1e63b6}
+.bs-gray{background:#78808a}.bs-purple{background:#6a3fb5}.bs-teal{background:#00796b}
+.bs-verdict{border-radius:14px;padding:16px 22px;color:#fff;margin-bottom:14px}
+.bs-verdict h2{color:#fff;margin:0 0 4px 0}
+.bs-insight{border-left:4px solid #1e63b6;padding:10px 14px;background:rgba(30,99,182,.06);border-radius:8px;height:100%}
+.bs-big{font-size:1.5rem;font-weight:700}
+.bs-quote{font-style:italic;opacity:.85}
+.bs-muted{opacity:.65;font-size:.85rem}
+.bs-trend{font-size:.78rem;opacity:.75}
+</style>""", unsafe_allow_html=True)
+
+QUADS = ["Leaders", "Hidden gems", "Vulnerable incumbents", "Strugglers"]
+QHEX = {"Leaders": "#2e7d32", "Hidden gems": "#1e63b6", "Vulnerable incumbents": "#e08600", "Strugglers": "#c62828"}
+QRGB = {"Leaders": [46, 125, 50], "Hidden gems": [30, 99, 182], "Vulnerable incumbents": [224, 134, 0],
+        "Strugglers": [198, 40, 40], None: [120, 128, 138]}
+LANE_COLOR = {"Product": "purple", "Price": "green", "Place": "blue", "Promotion": "amber"}
+STATUS_COLOR = {"Rough patch": "red", "Early warning": "amber", "Quiet": "gray", "Steady": "green"}
+VERDICT_COLOR = {"go": "#2e7d32", "go with a twist": "#e08600", "no-go": "#c62828"}
+STAGES = {
+    "competitors": ("Finding competitors", "Google Maps + Yelp (SerpApi) · Tavily List + Search"),
+    "profiles": ("Profiling rivals", "Google + Yelp reviews (SerpApi) · Tavily Entity (menus) · Claude"),
+    "signals": ("Computing signals", "Python"),
+    "analysis": ("Analyzing the market", "Claude Sonnet"),
+    "plays": ("Checking the play catalog", "Python"),
+    "strategy": ("Building the strategy", "Claude Opus"),
+    "moves": ("Planning this week's moves", "Claude Opus"),
+}
+TREND_NOTE = "global trend data, not Seattle"
+
+
+# ---------- small helpers ----------
+
+def esc(x) -> str:
+    return html.escape(str(x if x is not None else ""))
+
+
+def badge(text: str, color: str = "gray") -> str:
+    return f'<span class="bs-badge bs-{color}">{esc(text)}</span>'
+
+
+def src_badge(text: str) -> None:
+    st.markdown(f'<span class="bs-src">Source: {esc(text)}</span>', unsafe_allow_html=True)
+
+
+def D(run: dict | None, name: str):
+    return ((run or {}).get("stages", {}).get(name) or {}).get("data")
+
+
+def money(x) -> str:
+    return "n/a" if x is None else f"${x:.2f}"
+
+
+def ckey(name: str) -> str:
+    """Unique element key per render pass (sections re-render as stages land)."""
+    return f"{name}-{st.session_state.get('render_pass', 0)}"
+
+
+def safe(title: str, fn, *args) -> None:
+    """One failing section never breaks the page."""
+    try:
+        fn(*args)
+    except Exception as e:  # noqa: BLE001
+        st.warning(f"{title}: this section could not render ({type(e).__name__}: {e})")
+
+
+def sources_box(pages: list[dict], counts: str | None = None) -> None:
+    seen, rows = set(), []
+    for p in pages or []:
+        u = p.get("url")
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        rows.append(f"- [{esc(p.get('title') or u)}]({u}) · {esc(p.get('domain') or bs._domain(u))}")
+    label = f"Sources ({len(rows)} web pages)" if rows else "Sources (reviews)"
+    with st.expander(label, expanded=False):
+        if counts:
+            st.markdown(counts)
+        st.markdown("\n".join(rows) if rows else "_No web pages for this section._")
+
+
+def trend_pages(run) -> list[dict]:
+    return [{k: t.get(k) for k in ("title", "url", "domain")} for t in (D(run, "competitors") or {}).get("trends") or []]
+
+
+def trend_caption(run) -> str:
+    links = ", ".join(f"[{esc(p['domain'])}]({p['url']})" for p in trend_pages(run)[:4])
+    return f'<span class="bs-trend">📈 Trend figures: {TREND_NOTE} · sources: {links or "Tavily Search"}</span>'
+
+
+def cites_trend(text: str, run) -> bool:
+    t = (text or "").lower()
+    stems = {p["domain"].split(".")[0] for p in trend_pages(run) if p.get("domain")}
+    return any(s and s in t for s in stems) or ("trend" in t and "%" in t)
+
+
+def review_counts(run) -> str:
+    profs = D(run, "profiles") or []
+    lines = []
+    for p in profs:
+        bsrc = (p.get("stats") or {}).get("by_source") or {}
+        parts = [f"{src.title()} {v.get('fetched', 0)} fetched / {v.get('with_text', 0)} with text" for src, v in bsrc.items()]
+        lines.append(f"- **{esc(p['place']['name'])}**: " + "; ".join(parts))
+    return "**Reviews behind this section**\n" + "\n".join(lines) if lines else ""
+
+
+def _clock(h: float) -> str:
+    h24 = int(h) % 24
+    return f"{12 if h24 % 12 == 0 else h24 % 12}{':%02d' % int(round((h % 1) * 60)) if h % 1 else ''} {'AM' if h24 < 12 else 'PM'}"
+
+
+def open_close(s: str | None) -> tuple[float, float] | None:
+    """(open, close) in hours from midnight; close may exceed 24 (after midnight)."""
+    if not s or "closed" in s.lower():
+        return None
+    if "24 hours" in s.lower():
+        return 0.0, 24.0
+    close = bs._close_hour(s)
+    first = re.split(r"\s*[–—-]\s*", s.split(",")[0].replace(" ", " ").strip())[0]
+    m = re.match(r"(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", first.strip().lower())
+    if not m or close is None:
+        return None
+    h = int(m.group(1)) % 12 + int(m.group(2) or 0) / 60
+    ap = m.group(3)
+    if ap == "pm" or (ap is None and int(m.group(1)) == 12):
+        h += 12 if h < 12 else 0
+    elif ap is None and h + 12 < close and close <= 24:
+        h += 12
+    return h, close
+
+
+# ---------- headline + section 1 ----------
+
+def render_headline(run) -> None:
+    an = D(run, "analysis") or {}
+    cards = [c for c in an.get("insight_cards") or [] if c.get("number")]
+    if not cards:
+        return
+    order = ["Where's the gap?", "What do customers love and hate here?", "Who am I up against?",
+             "Who are the customers?", "Should I open, and how?"]
+    cards.sort(key=lambda c: order.index(c["question"]) if c["question"] in order else 9)
+    st.markdown("#### Headline insights")
+    cols = st.columns(3)
+    for col, c in zip(cols, cards[:3]):
+        col.markdown(f'<div class="bs-insight"><div class="bs-big">{esc(c["number"])}</div>{esc(c["headline"])}'
+                     f'<div class="bs-muted">{esc(c["question"])}</div></div>', unsafe_allow_html=True)
+
+
+def quadrant_chart(uni: list[dict], sig: dict) -> None:
+    qmap = {n: q for q, names in (sig.get("quadrants") or {}).items() for n in names}
+    rows = [{"name": p["name"], "label": p["name"][:20], "rating": p["rating"], "reviews": p["review_count"],
+             "quadrant": qmap.get(p["name"], "n/a")}
+            for p in uni if p.get("rating") is not None and p.get("review_count")]
+    df = pd.DataFrame(rows)
+    mr, mc = sig["median_rating"], sig["median_review_count"]
+    rmin, rmax, cmin, cmax = df.rating.min(), df.rating.max(), df.reviews.min(), df.reviews.max()
+    x = alt.X("reviews:Q", scale=alt.Scale(type="log"), title="Google reviews (log scale)")
+    y = alt.Y("rating:Q", scale=alt.Scale(domain=[rmin - 0.15, rmax + 0.1]), title="Google rating")
+    base = alt.Chart(df).encode(x=x, y=y)
+    pts = base.mark_circle(size=140, opacity=.9).encode(
+        color=alt.Color("quadrant:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]),
+                        legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["name", "rating", "reviews", "quadrant"])
+    labels = base.mark_text(align="left", dx=8, fontSize=10).encode(text="label")
+    med = pd.DataFrame({"x": [mc], "y": [mr]})
+    rules = (alt.Chart(med).mark_rule(strokeDash=[4, 4], color="#888").encode(x="x:Q")
+             + alt.Chart(med).mark_rule(strokeDash=[4, 4], color="#888").encode(y="y:Q"))
+    lo_x, hi_x = math.sqrt(cmin * mc), math.sqrt(mc * cmax)
+    lo_y, hi_y = rmin - 0.1, rmax + 0.05
+    ql = pd.DataFrame([{"x": hi_x, "y": hi_y, "q": "Leaders"}, {"x": lo_x, "y": hi_y, "q": "Hidden gems"},
+                       {"x": hi_x, "y": lo_y, "q": "Vulnerable incumbents"}, {"x": lo_x, "y": lo_y, "q": "Strugglers"}])
+    qtext = alt.Chart(ql).mark_text(fontWeight="bold", opacity=.45, fontSize=12).encode(
+        x="x:Q", y="y:Q", text="q:N", color=alt.Color("q:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]), legend=None))
+    st.altair_chart((pts + labels + rules + qtext).properties(height=380), key=ckey("quadrant"))
+    st.caption(f"Split at the market medians: rating {mr}, {mc:g} reviews.")
+
+
+def market_map(uni: list[dict], sig: dict, profs: list[dict]) -> None:
+    qmap = {n: q for q, names in (sig.get("quadrants") or {}).items() for n in names}
+    price = {p["place"]["name"]: p.get("menu", {}).get("benchmark_price") for p in profs}
+    rows = []
+    for p in uni:
+        if p.get("lat") is None or p.get("lng") is None:
+            continue
+        bp = price.get(p["name"])
+        rows.append({"name": p["name"], "lat": p["lat"], "lng": p["lng"], "rating": p.get("rating") or p.get("yelp_rating"),
+                     "price": money(bp) if bp else (p.get("yelp_price") or "n/a"),
+                     "color": QRGB.get(qmap.get(p["name"])), "radius": 25 + 4 * math.sqrt(p.get("review_count") or 1)})
+    df = pd.DataFrame(rows)
+    layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lng, lat]", get_fill_color="color",
+                      get_radius="radius", pickable=True, opacity=0.8, stroked=True,
+                      get_line_color=[255, 255, 255], line_width_min_pixels=1)
+    view = pdk.ViewState(latitude=float(df.lat.mean()), longitude=float(df.lng.mean()), zoom=14)
+    st.pydeck_chart(pdk.Deck(layers=[layer], initial_view_state=view,
+                             tooltip={"text": "{name}\nRating {rating}\nPrice {price}"}), key=ckey("map"))
+    st.caption("Color = quadrant, size = review count.")
+
+
+def price_ladder(sig: dict, strat: dict) -> None:
+    pl = sig.get("price_ladder") or {}
+    entries = pl.get("entries") or []
+    st.markdown(f"**Price ladder** · {esc(pl.get('benchmark_item') or 'benchmark item')}")
+    if not entries:
+        st.info("No verified menu prices found.")
+        return
+    df = pd.DataFrame([{"name": e["name"][:26], "price": e["price"], "item": e.get("item"),
+                        "source": "delivery app (likely marked up)" if e.get("likely_marked_up") else (e.get("price_source") or "n/a")}
+                       for e in entries])
+    bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
+        y=alt.Y("name:N", sort="x", title=None), x=alt.X("price:Q", title="Price ($)"),
+        color=alt.Color("source:N", legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["name", "item", alt.Tooltip("price:Q", format="$.2f"), "source"])
+    txt = bars.mark_text(align="left", dx=3).encode(text=alt.Text("price:Q", format="$.2f"), color=alt.value("#444"))
+    layers = bars + txt
+    lines = [{"x": pl.get("median"), "label": f"median {money(pl.get('median'))}", "c": "#666"}]
+    rec = (strat or {}).get("recommended_price") or {}
+    if rec.get("price"):
+        lines.append({"x": rec["price"], "label": f"ours {money(rec['price'])}", "c": "#2e7d32"})
+    for ln in lines:
+        if ln["x"] is None:
+            continue
+        d = pd.DataFrame([ln])
+        layers += alt.Chart(d).mark_rule(strokeDash=[5, 3], color=ln["c"], size=2).encode(x="x:Q")
+        layers += alt.Chart(d).mark_text(dy=-8, align="left", dx=4, color=ln["c"], fontWeight="bold").encode(
+            x="x:Q", y=alt.value(0), text="label:N")
+    st.altair_chart(layers.properties(height=40 + 32 * len(df)), key=ckey("ladder"))
+    for n in pl.get("no_price") or []:
+        st.caption(f"{n['name']}: {n.get('note')}")
+
+
+def hours_timeline(uni: list[dict], sig: dict) -> None:
+    per = (sig.get("hours_gap") or {}).get("per_day") or {}
+    if not per:
+        return
+    pref = ["friday", "saturday", "thursday", "sunday", "wednesday", "tuesday", "monday"]
+    day = max(pref, key=lambda d: (per.get(d, {}).get("past_10pm", 0), -pref.index(d)))
+    rows = []
+    for p in uni:
+        oc = open_close((p.get("hours_week") or {}).get(day))
+        if oc:
+            rows.append({"name": p["name"][:24], "open": oc[0], "close": oc[1],
+                         "hours": f"{_clock(oc[0])} - {_clock(oc[1])}", "late": "open past 10 PM" if oc[1] > 22 else "closes by 10 PM"})
+    if not rows:
+        return
+    df = pd.DataFrame(rows)
+    st.markdown(f"**Hours on {day.title()}** (busiest late night: {per[day]['past_10pm']} of {per[day]['shops_reporting']} shops open past 10 PM)")
+    axis = alt.Axis(values=list(range(6, 27, 2)), labelExpr="(datum.value % 12 == 0 ? 12 : datum.value % 12) + (datum.value % 24 < 12 ? ' AM' : ' PM')")
+    bars = alt.Chart(df).mark_bar(cornerRadius=3).encode(
+        y=alt.Y("name:N", sort=alt.EncodingSortField("close", order="descending"), title=None),
+        x=alt.X("open:Q", scale=alt.Scale(domain=[6, 26]), axis=axis, title=None), x2="close:Q",
+        color=alt.Color("late:N", scale=alt.Scale(domain=["open past 10 PM", "closes by 10 PM"], range=["#1e63b6", "#b8c2cf"]),
+                        legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["name", "hours"])
+    ten = alt.Chart(pd.DataFrame({"x": [22]})).mark_rule(color="#c62828", strokeDash=[4, 3], size=2).encode(x="x:Q")
+    st.altair_chart((bars + ten).properties(height=24 * len(df) + 40), key=ckey("hours"))
+
+
+def rival_expander(p: dict, rw: dict) -> None:
+    pl, a, s, m = p["place"], p.get("analysis") or {}, p.get("stats") or {}, p.get("menu") or {}
+    status = rw.get("status", "n/a")
+    with st.expander(f"{pl['name']} · {status} · Google {pl.get('rating')} ({pl.get('review_count')})"):
+        st.markdown(badge(status, STATUS_COLOR.get(status, "gray")) + badge(pl.get("quadrant") or rw.get("quadrant") or "n/a", "blue")
+                    + "".join(badge(f"{t['keyword']} ({t['mentions']})", "teal") for t in a.get("known_for") or []),
+                    unsafe_allow_html=True)
+        if a.get("summary"):
+            st.markdown(f"**Positioning (from reviews):** {a['summary']}")
+        c1, c2, c3, c4 = st.columns(4)
+        last = s.get("last30_avg")
+        c1.metric("Google rating", pl.get("rating"), help=f"{pl.get('review_count')} reviews")
+        c2.metric(f"Last 30 days (n={s.get('last30_count', 0)})", "n/a" if last is None else f"{last:.1f}",
+                  delta=None if last is None or pl.get("rating") is None else round(last - pl["rating"], 1))
+        c3.metric("Owner reply rate", "n/a" if s.get("owner_response_rate") is None else f"{s['owner_response_rate']:.0%}")
+        c4.metric("Benchmark price", money(m.get("benchmark_price")),
+                  help=m.get("price_note") or (m.get("price_source") or ""))
+        st.caption(rw.get("status_reason") or "")
+        if m.get("signature_items"):
+            st.markdown("**Signature items:** " + ", ".join(
+                f"{esc(i['name'])}" + (f" ({money(i['price'])})" if i.get("price") else "") for i in m["signature_items"]))
+        if m.get("price_note"):
+            st.caption(m["price_note"])
+        hw = pl.get("hours_week") or {}
+        if hw:
+            st.markdown("**Hours:** " + " · ".join(f"{d[:3].title()} {esc(h)}" for d, h in hw.items()))
+        pc, cc = st.columns(2)
+        for col, title, items in ((pc, "Pros", a.get("pros") or []), (cc, "Cons", a.get("cons") or [])):
+            col.markdown(f"**{title}**")
+            for it in items[:4]:
+                q = (f'<span class="bs-quote">"{esc(it["quote"])}"</span> <span class="bs-muted">'
+                     f'{esc((it.get("iso_date") or "")[:10])} · {esc(it.get("source"))}</span>') if it.get("quote") else ""
+                col.markdown(f"{badge(it['theme'], 'green' if title == 'Pros' else 'red')} ×{it['count']}<br>{q}",
+                             unsafe_allow_html=True)
+
+
+def render_s1(run) -> None:
+    comp = D(run, "competitors")
+    if not comp:
+        return
+    profs, sig, strat = D(run, "profiles") or [], D(run, "signals") or {}, D(run, "strategy") or {}
+    st.header("1. Who am I up against?")
+    src_badge("Google Maps + Yelp (SerpApi) · Tavily List / Entity · reviews (SerpApi) · Python")
+    uni = comp.get("universe") or []
+    ratings = [p["rating"] for p in uni if p.get("rating") is not None]
+    analyzed = sum((p.get("analysis") or {}).get("reviews_analyzed") or 0 for p in profs)
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Rivals in the area", len(uni), help=f"Deep set: {', '.join(comp.get('deep_set') or [])}")
+    c2.metric("Average Google rating", f"{statistics.mean(ratings):.2f}" if ratings else "n/a")
+    c3.metric("Reviews analyzed", analyzed if profs else "…")
+    c4.metric("Median benchmark price", money((sig.get("price_ladder") or {}).get("median")) if sig else "…")
+    if sig:
+        l, r = st.columns([3, 2])
+        with l:
+            st.markdown("**Rating x review volume**")
+            safe("Quadrant", quadrant_chart, uni, sig)
+        with r:
+            st.markdown("**Map**")
+            safe("Map", market_map, uni, sig, profs)
+        l, r = st.columns(2)
+        with l:
+            safe("Price ladder", price_ladder, sig, strat)
+        with r:
+            safe("Hours", hours_timeline, uni, sig)
+    coming = comp.get("coming_soon") or []
+    body = ("".join(f"<b>{esc(c['name'])}</b>: {esc(c.get('what'))} · {esc(c.get('date'))} · "
+                    f"<a href='{esc(c.get('source_url'))}'>source</a><br>" for c in coming)
+            if coming else "No new openings found in the past year (Tavily news)")
+    st.markdown(f'<div class="bs-card"><b>Coming soon</b><br>{body}</div>', unsafe_allow_html=True)
+    if profs:
+        st.markdown("**Rival profiles**")
+        rw = {r["name"]: r for r in sig.get("rival_watch") or []}
+        for p in profs:
+            safe(p["place"]["name"], rival_expander, p, rw.get(p["place"]["name"], {}))
+    menu_pages = [x for p in profs for x in (p.get("menu") or {}).get("sources") or []]
+    sources_box((comp.get("sources") or []) + menu_pages, review_counts(run))
+
+
+# ---------- section 2 ----------
+
+def render_s2(run) -> None:
+    sig = D(run, "signals")
+    if not sig:
+        return
+    st.header("2. What do customers love and hate here?")
+    src_badge("Google + Yelp reviews (SerpApi) · Claude theme tagging · Python counts")
+    l, r = st.columns([3, 1])
+    with l:
+        rows, order = [], []
+        for row in sig.get("pain_matrix") or []:
+            order.append(row["theme"])
+            for c in row["cells"]:
+                q = c.get("quote") or {}
+                rows.append({"theme": row["theme"], "rival": c["competitor"][:22], "value": c["value"], "count": c["count"],
+                             "praise": c.get("pos", 0), "complaints": c.get("neg", 0),
+                             "quote": (q.get("quote") or "")[:160], "date": (q.get("iso_date") or "")[:10], "source": q.get("source") or ""})
+        df = pd.DataFrame(rows)
+        enc = {"x": alt.X("rival:N", title=None, axis=alt.Axis(labelAngle=-25, labelLimit=160)),
+               "y": alt.Y("theme:N", sort=order, title=None)}
+        rect = alt.Chart(df).mark_rect(stroke="white", strokeWidth=2).encode(
+            **enc, color=alt.Color("value:N", scale=alt.Scale(domain=["praised", "mixed", "complained", "no data"],
+                                                              range=["#2e7d32", "#f0a020", "#c62828", "#d5d9df"]),
+                                   legend=alt.Legend(orient="bottom", title=None)),
+            tooltip=["rival", "theme", "value", "count", "praise", "complaints", "quote", "date", "source"])
+        txt = alt.Chart(df).transform_filter("datum.count > 0").mark_text(fontSize=11, color="white").encode(**enc, text="count:Q")
+        st.markdown("**Pain matrix** (cell = mentions; hover for a verbatim quote)")
+        st.altair_chart((rect + txt).properties(height=34 * len(order) + 60), key=ckey("pain"))
+        cs = sig.get("complaint_share") or []
+        wide = [c for c in cs if c["share"] >= 0.5]
+        stakes = [t for t, v in (sig.get("theme_totals") or {}).items() if v["mentions"] and v["neg"] / v["mentions"] <= 0.2]
+        st.markdown("**Market-wide pain points:** " + (", ".join(f"{c['theme']} ({c['shops_complaining']} of {c['shops_with_data']} shops)" for c in wide) or "none at half the shops or more")
+                    + "  \n**Table stakes (mostly praised everywhere):** " + (", ".join(stakes) or "none"))
+    with r:
+        seg = sig.get("segment_totals") or {}
+        st.markdown("**Who comes here**")
+        if seg:
+            sdf = pd.DataFrame([{"segment": k, "mentions": v} for k, v in seg.items()])
+            st.altair_chart(alt.Chart(sdf).mark_bar(color="#1e63b6", cornerRadiusEnd=3).encode(
+                y=alt.Y("segment:N", sort="-x", title=None), x=alt.X("mentions:Q", title="review mentions"),
+                tooltip=["segment", "mentions"]).properties(height=30 * len(sdf) + 40), key=ckey("segments"))
+    sources_box([], review_counts(run))
+
+
+# ---------- section 3 ----------
+
+def render_s3(run) -> None:
+    an = D(run, "analysis")
+    if not an:
+        return
+    st.header("3. Where's the gap?")
+    src_badge("Python opportunity scores · Claude (Sonnet) · Tavily Search (trends)")
+    if an.get("error"):
+        st.warning(f"Analysis failed: {an['error']}")
+        return
+    gaps = an.get("gaps") or []
+    top = max((g.get("score") or 0 for g in gaps), default=1) or 1
+    cards = {c["question"]: c for c in an.get("insight_cards") or []}
+    gap_card = cards.get("Where's the gap?") or {}
+    cols = st.columns(min(3, max(len(gaps), 1)))
+    for i, g in enumerate(gaps):
+        with cols[i % len(cols)]:
+            st.markdown(f'<div class="bs-card"><span class="bs-muted">#{i + 1} · score {g.get("score")}</span>'
+                        f'<div class="bs-big">{esc(g.get("number"))}</div><b>{esc(g.get("gap"))}</b></div>',
+                        unsafe_allow_html=True)
+            st.progress(min(1.0, (g.get("score") or 0) / top))
+            st.markdown(f"**The play:** {g.get('how_to_win')}")
+            with st.expander("Evidence"):
+                st.write(g.get("evidence"))
+    if gap_card.get("so_what"):
+        st.info(f"**So what:** {gap_card['so_what']}")
+    l, r = st.columns(2)
+    with l:
+        st.markdown("**Customers are asking for**")
+        for w in an.get("wishes") or []:
+            n = w.get("count") or 1
+            st.markdown(f"{badge(f'{n}x', 'blue')} **{esc(w['wish'])}**<br>"
+                        f'<span class="bs-quote">"{esc(w["quote"])}"</span>', unsafe_allow_html=True)
+        if not an.get("wishes"):
+            st.caption("No explicit wishes found in the reviews.")
+    with r:
+        st.markdown("**Menu gaps and trends**")
+        mg = an.get("menu_gaps") or []
+        if mg:
+            st.dataframe(pd.DataFrame([{"item or option": m["item_or_option"], "offered by (of 6)": m["offered_by_count"],
+                                        "demand evidence": m["demand_evidence"]} for m in mg]),
+                         hide_index=True, key=ckey("menugaps"))
+        st.markdown(trend_caption(run), unsafe_allow_html=True)
+    sources_box(trend_pages(run), review_counts(run))
+
+
+# ---------- section 4 ----------
+
+def play_card(wp: dict, run) -> None:
+    lane = wp.get("lane") or "n/a"
+    tags = badge(lane, LANE_COLOR.get(lane, "gray"))
+    if wp.get("label") == "Claude's idea" or wp.get("play_id") is None:
+        tags += badge("Claude's idea", "purple")
+    elif wp.get("label") == "Wildcard" or wp.get("wildcard"):
+        tags += badge("Wildcard", "gray")
+    else:
+        tags += badge(f"Play #{wp.get('play_id')}", "teal")
+    note = f"<br>{trend_caption(run)}" if wp.get("play_id") == 8 or cites_trend(wp.get("why_now"), run) else ""
+    st.markdown(f'<div class="bs-card">{tags}<h4 style="margin:4px 0">{esc(wp.get("play"))}</h4>'
+                f'<b>Why now:</b> {esc(wp.get("why_now"))}{note}<br><b>What to do:</b> {esc(wp.get("what_to_do"))}<br>'
+                f'<span class="bs-muted">KPI: {esc(wp.get("kpi"))}</span></div>', unsafe_allow_html=True)
+
+
+def render_s4(run) -> None:
+    strat = D(run, "strategy")
+    if not strat:
+        return
+    st.header("4. Should I open, and how?")
+    src_badge("Claude (Opus) on the analysis, signals and play catalog")
+    if strat.get("error"):
+        st.warning(f"Strategy failed: {strat['error']}")
+        return
+    v = strat.get("verdict", "n/a")
+    st.markdown(f'<div class="bs-verdict" style="background:{VERDICT_COLOR.get(v, "#555")}">'
+                f'<h2>{esc(v.upper())}</h2>Confidence: <b>{esc(strat.get("confidence"))}</b><br>{esc(strat.get("positioning"))}</div>',
+                unsafe_allow_html=True)
+    rp, ts = strat.get("recommended_price") or {}, strat.get("target_segment") or {}
+    c1, c2 = st.columns([1, 2])
+    c1.metric(f"Recommended price · {rp.get('item', '')}", money(rp.get("price")), help=rp.get("rationale"))
+    c1.caption(rp.get("rationale") or "")
+    c2.markdown(f"**Target segment: {esc(ts.get('segment'))}**  \n{esc(ts.get('why'))}  \n"
+                f"<span class='bs-muted'>Evidence: {esc(ts.get('evidence'))}</span>", unsafe_allow_html=True)
+    st.markdown("**Marketing mix**")
+    mix = strat.get("marketing_mix") or {}
+    for col, k in zip(st.columns(4), ("product", "price", "place", "promotion")):
+        col.markdown(f'<div class="bs-card"><b>{k.title()}</b><br>{esc(mix.get(k))}</div>', unsafe_allow_html=True)
+    errc = (D(run, "analysis") or {}).get("errc") or {}
+    if errc:
+        st.markdown("**Eliminate · Reduce · Raise · Create** (hover an item for its evidence)")
+        for row in (("eliminate", "reduce"), ("raise", "create")):
+            for col, k in zip(st.columns(2), row):
+                items = "".join(f'<li><span title="{esc(i.get("evidence"))}" style="border-bottom:1px dotted #999">'
+                                f'{esc(i.get("item"))}</span></li>' for i in errc.get(k) or [])
+                col.markdown(f'<div class="bs-card"><b>{k.title()}</b><ul style="margin:4px 0 0 0">{items}</ul></div>',
+                             unsafe_allow_html=True)
+    st.markdown("**Win plays**")
+    wps = strat.get("win_plays") or []
+    cols = st.columns(2)
+    for i, wp in enumerate(wps):
+        with cols[i % 2]:
+            play_card(wp, run)
+    l, r = st.columns(2)
+    with l:
+        st.markdown("**Why**")
+        for x in strat.get("reasons") or []:
+            st.markdown(f"- {x}")
+            if cites_trend(x, run):
+                st.markdown(trend_caption(run), unsafe_allow_html=True)
+    with r:
+        st.markdown("**Risks**")
+        for x in strat.get("risks") or []:
+            st.markdown(f"- {x}")
+    cal = [{"title": c["name"], "url": c["source_url"], "domain": bs._domain(c["source_url"])}
+           for c in plays.LOCAL_CALENDAR if c.get("source_url")]
+    sources_box(cal + trend_pages(run), "Calendar and trend sources behind the plays.")
+
+
+# ---------- how it was built ----------
+
+def render_built(run) -> None:
+    u = run.get("usage")
+    if not u:
+        return
+    comp, profs = D(run, "competitors") or {}, D(run, "profiles") or []
+    uni = comp.get("universe") or []
+    st.header("How this report was built")
+    by = {}
+    for p in profs:
+        for src, v in ((p.get("stats") or {}).get("by_source") or {}).items():
+            by.setdefault(src, [0, 0])
+            by[src][0] += v.get("fetched", 0)
+            by[src][1] += v.get("with_text", 0)
+    urls = {x.get("url") for x in comp.get("sources") or []} | {x.get("url") for p in profs for x in (p.get("menu") or {}).get("sources") or []}
+    s, t = u.get("serpapi") or {}, u.get("tavily") or {}
+    presence = {k: sum(1 for p in uni if p.get("presence") == k) for k in ("Google + Yelp", "Google only", "Yelp only")}
+    c1, c2, c3 = st.columns(3)
+    c1.markdown(f"**Rivals found:** {len(uni)} ({presence['Google + Yelp']} on Google and Yelp, {presence['Google only']} Google only, "
+                f"{presence['Yelp only']} Yelp only); deep set of {len(profs)}")
+    c1.markdown("**Reviews read:** " + "; ".join(f"{k.title()} {v[0]} ({v[1]} with text)" for k, v in by.items()))
+    c2.markdown(f"**Web pages read by Tavily:** {len(urls - {None})}")
+    c2.markdown(f"**Calls:** SerpApi {s.get('calls_this_run')} live / {s.get('cached_this_run')} cached · "
+                f"Tavily {t.get('live')} live / {t.get('cached')} cached ({t.get('credits')} credits)  \n"
+                + "  \n".join(f"Claude {m}: {v['calls']} calls, {v['input_tokens']:,} in / {v['output_tokens']:,} out tokens"
+                              for m, v in (u.get("claude") or {}).items())
+                + "  \n_Cached calls cost nothing and are not counted as live._")
+    c3.markdown("**Tavily skills used:** List (best-of search, kept only pages naming a rival) · Entity (menu search + "
+                "extract per rival) · Search (openings news, trends) · Monitor (Check rivals now, in Run your business)")
+    c3.markdown(f"**Time:** {u.get('seconds')} s · " + ", ".join(f"{k} {v}s" for k, v in (run.get("timings") or {}).items()))
+
+
+def render_open(run, slots) -> None:
+    st.session_state.render_pass = st.session_state.get("render_pass", 0) + 1
+    for name, fn in (("headline", render_headline), ("s1", render_s1), ("s2", render_s2), ("s3", render_s3),
+                     ("s4", render_s4), ("built", render_built)):
+        with slots[name].container():
+            safe(name, fn, run)
+
+
+# ---------- run your business (Part 2) ----------
+
+def render_operate(run) -> None:
+    st.info("Run your business: coming in Part 2.")
+
+
+# ---------- page ----------
+
+@st.cache_data(ttl=300, show_spinner=False)
+def serp_footer() -> dict:
+    try:
+        return serp.serpapi_usage()
+    except Exception as e:  # noqa: BLE001
+        return {"error": str(e)}
+
+
+def replay(saved: dict, delay: float = 0.4):
+    for name, stg in (saved.get("stages") or {}).items():
+        time.sleep(delay)
+        yield {"type": "stage", "name": name, "source": stg.get("source"), "data": stg.get("data")}
+    yield {"type": "done", "run_path": None}
+
+
+with st.sidebar:
+    st.header("Scout a block")
+    concept = st.text_input("Concept", "bubble tea")
+    area = st.text_input("Neighborhood", "University District")
+    demo = st.toggle("Demo mode", value=True, help="Replays the latest saved run stage by stage. No API calls.")
+    run_btn = st.button("Run", type="primary")
+    st.divider()
+    fu = serp_footer()
+    st.caption(f"SerpApi searches left: {fu.get('plan_searches_left', 'n/a')} · SERPAPI_MODE: {serp.mode()}")
+
+st.title("Block Scout")
+st.caption("Local market intelligence for Seattle small businesses · Claude + Tavily")
+tab_open, tab_run = st.tabs(["Open a business", "Run your business"])
+with tab_open:
+    status_slot = st.empty()
+    slots = {k: st.empty() for k in ("headline", "s1", "s2", "s3", "s4", "built")}
+with tab_run:
+    operate_slot = st.empty()
+
+if run_btn:
+    run = {"concept": concept, "area": area, "as_of": date.today().isoformat(), "stages": {}, "demo": demo}
+    events = None
+    if demo:
+        saved = bs.latest_run(concept, area) or bs.latest_run()
+        if not saved:
+            status_slot.error("No saved run to replay. Turn off Demo mode to run live.")
+        else:
+            run.update(concept=saved["concept"], area=saved["area"], as_of=saved.get("as_of"))
+            events = replay(saved)
+    else:
+        events = bs.scout(concept, area)
+    if events is not None:
+        with status_slot.container():
+            status = st.status(f"Scouting {run['concept']} in {run['area']}"
+                               + (" (demo replay of a saved run, no API calls)" if demo else ""), expanded=True)
+        try:
+            for ev in events:
+                if ev["type"] == "stage":
+                    run["stages"][ev["name"]] = {"source": ev["source"], "data": ev["data"]}
+                    label, src = STAGES.get(ev["name"], (ev["name"], ev["source"]))
+                    err = ev["data"].get("error") if isinstance(ev["data"], dict) else None
+                    status.write(f"{'⚠️' if err else '✅'} **{label}** · {src}" + (f" · {err}" if err else ""))
+                    render_open(run, slots)
+                else:
+                    final = saved if demo else bs.load_run(ev["run_path"])
+                    run.update(usage=final.get("usage"), timings=final.get("timings"), path=ev.get("run_path"))
+            status.update(label=f"Done: {run['concept']} in {run['area']}", state="complete", expanded=False)
+        except Exception as e:  # noqa: BLE001
+            status.update(label=f"Stopped: {type(e).__name__}: {e}", state="error")
+        st.session_state.run = run
+        render_open(run, slots)
+elif st.session_state.get("run"):
+    render_open(st.session_state.run, slots)
+else:
+    with slots["headline"].container():
+        st.info("Set a concept and neighborhood, then press **Run**. Demo mode replays the latest saved run with no API calls.")
+
+with operate_slot.container():
+    safe("Run your business", render_operate, st.session_state.get("run"))
