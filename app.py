@@ -381,44 +381,120 @@ def place_labels(points: list[tuple[str, float, float]], x_dom, y_dom, width: fl
     return out
 
 
-def quadrant_chart(uni: list[dict], sig: dict) -> None:
+def short_name(name: str | None, yelp_name: str | None = None, n: int = 16) -> str:
+    """Short ASCII label for charts: 'OH! Bear Cafe & TeaHouse' -> 'OH! Bear', Yelp 'Timeless Tea' over the Google name."""
+    best = None
+    for c in (yelp_name, name):
+        if not c:
+            continue
+        s = re.split(r"\s+[-–|]\s+|\(", c)[0]
+        s = re.sub(r"[^\x00-\x7F]+", "", s).strip()
+        s = re.sub(r"\s+(cafe & teahouse|dessert cafe|cafe|seattle|uw)$", "", s, flags=re.I).strip()
+        if s and (best is None or len(s) < len(best)):
+            best = s
+    best = best or (name or "")
+    return best if len(best) <= n else best[: n - 1] + "…"
+
+
+def short_names(run) -> dict[str, str]:
+    return {p["name"]: short_name(p["name"], p.get("yelp_name")) for p in (D(run, "competitors") or {}).get("universe") or []}
+
+
+def quadrant_chart(uni: list[dict], sig: dict, shorts: dict[str, str]) -> None:
     qmap = {n: q for q, names in (sig.get("quadrants") or {}).items() for n in names}
-    rows = [{"name": p["name"], "label": p["name"][:20], "rating": p["rating"], "reviews": p["review_count"],
-             "quadrant": qmap.get(p["name"], "n/a")}
+    deep = {p["name"] for p in uni if p.get("deep")}
+    rows = [{"name": p["name"], "short": shorts.get(p["name"], p["name"]), "rating": p["rating"],
+             "reviews": p["review_count"], "quadrant": qmap.get(p["name"], "n/a"), "deep": p["name"] in deep,
+             "rating_txt": stars(p["rating"]), "reviews_txt": n_reviews(p["review_count"])}
             for p in uni if p.get("rating") is not None and p.get("review_count")]
     df = pd.DataFrame(rows)
     mr, mc = sig["median_rating"], sig["median_review_count"]
     rmin, rmax, cmin, cmax = df.rating.min(), df.rating.max(), df.reviews.min(), df.reviews.max()
-    x = alt.X("reviews:Q", scale=alt.Scale(type="log", domain=[cmin * 0.8, cmax * 1.25]), title="Google reviews (log scale)")
-    y = alt.Y("rating:Q", scale=alt.Scale(domain=[rmin - 0.15, rmax + 0.1]), title="Google rating")
-    base = alt.Chart(df).encode(x=x, y=y)
-    pts = base.mark_circle(size=140, opacity=.9).encode(
-        color=alt.Color("quadrant:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]),
-                        legend=alt.Legend(orient="bottom", title=None)),
-        tooltip=["name", "rating", "reviews", "quadrant"])
-    deep = {p["name"] for p in uni if p.get("deep")}
-    med = pd.DataFrame({"x": [mc], "y": [mr]})
-    rules = (alt.Chart(med).mark_rule(strokeDash=[4, 4], color=MUTED).encode(x="x:Q")
-             + alt.Chart(med).mark_rule(strokeDash=[4, 4], color=MUTED).encode(y="y:Q"))
-    lo_x, hi_x = math.sqrt(cmin * mc), math.sqrt(mc * cmax)
-    lo_y, hi_y = rmin - 0.1, rmax + 0.05
-    ql = pd.DataFrame([{"x": hi_x, "y": hi_y, "q": "Leaders"}, {"x": lo_x, "y": hi_y, "q": "Hidden gems"},
-                       {"x": hi_x, "y": lo_y, "q": "Vulnerable incumbents"}, {"x": lo_x, "y": lo_y, "q": "Strugglers"}])
-    qtext = alt.Chart(ql).mark_text(fontWeight="bold", opacity=.45, fontSize=12).encode(
-        x="x:Q", y="y:Q", text="q:N", color=alt.Color("q:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]), legend=None))
-    x_dom, y_dom = (cmin * 0.8, cmax * 1.25), (rmin - 0.15, rmax + 0.1)
-    labels = None
-    for lab in place_labels([(r.label, r.reviews, r.rating) for r in df[df.name.isin(deep)].itertuples()], x_dom, y_dom,
-                            obstacles=list(zip(df.reviews, df.rating))):
-        layer = alt.Chart(pd.DataFrame([lab])).mark_text(align=lab["align"], dx=lab["dx"], dy=lab["dy"], fontSize=13,
-                                                          color="#D6DAE2").encode(x=alt.X("x:Q", scale=alt.Scale(type="log")),
-                                                                                  y="y:Q", text="name:N")
-        labels = layer if labels is None else labels + layer
-    chart = pts + rules + qtext + (labels if labels is not None else pts)
-    show_chart(chart.properties(height=380), key=ckey("quadrant"))
+    x_dom, y_dom = (cmin * 0.7, cmax * 1.6), (rmin - 0.2, rmax + 0.15)
+    xs, ys = alt.Scale(type="log", domain=list(x_dom)), alt.Scale(domain=list(y_dom))
+    x = alt.X("reviews:Q", scale=xs, title="Google reviews (log scale)", axis=alt.Axis(format="~s", grid=False))
+    y = alt.Y("rating:Q", scale=ys, title="Google rating", axis=alt.Axis(format=".1f", grid=False))
+    qcolor = alt.Color("quadrant:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]),
+                       legend=alt.Legend(orient="bottom", title=None))
+    tint = pd.DataFrame([
+        {"q": "Leaders", "x": mc, "x2": x_dom[1], "y": mr, "y2": y_dom[1]},
+        {"q": "Hidden gems", "x": x_dom[0], "x2": mc, "y": mr, "y2": y_dom[1]},
+        {"q": "Vulnerable incumbents", "x": mc, "x2": x_dom[1], "y": y_dom[0], "y2": mr},
+        {"q": "Strugglers", "x": x_dom[0], "x2": mc, "y": y_dom[0], "y2": mr}])
+    layers = alt.Chart(tint).mark_rect(opacity=0.07).encode(
+        x=alt.X("x:Q", scale=xs), x2="x2:Q", y=alt.Y("y:Q", scale=ys), y2="y2:Q",
+        color=alt.Color("q:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]), legend=None))
+    corners = [("Hidden gems", x_dom[0], y_dom[1], "left", "top", 6, 6), ("Leaders", x_dom[1], y_dom[1], "right", "top", -6, 6),
+               ("Strugglers", x_dom[0], y_dom[0], "left", "bottom", 6, -6),
+               ("Vulnerable incumbents", x_dom[1], y_dom[0], "right", "bottom", -6, -6)]
+    for q, cx, cy, al, bl, dx, dy in corners:
+        layers += alt.Chart(pd.DataFrame([{"x": cx, "y": cy, "t": q}])).mark_text(
+            align=al, baseline=bl, dx=dx, dy=dy, fontSize=12, fontWeight="bold", color=QHEX[q], opacity=0.75).encode(
+            x=alt.X("x:Q", scale=xs), y=alt.Y("y:Q", scale=ys), text="t:N")
+    med = pd.DataFrame([{"x": mc, "y": mr}])
+    layers += alt.Chart(med).mark_rule(strokeDash=[4, 4], color=MUTED, opacity=0.8).encode(x=alt.X("x:Q", scale=xs))
+    layers += alt.Chart(med).mark_rule(strokeDash=[4, 4], color=MUTED, opacity=0.8).encode(y=alt.Y("y:Q", scale=ys))
+    layers += alt.Chart(pd.DataFrame([{"x": mc, "y": y_dom[1], "t": f"median {mc:,.0f} reviews"}])).mark_text(
+        align="left", baseline="top", dx=5, dy=24, fontSize=11, color=MUTED).encode(
+        x=alt.X("x:Q", scale=xs), y=alt.Y("y:Q", scale=ys), text="t:N")
+    layers += alt.Chart(pd.DataFrame([{"x": x_dom[0], "y": mr, "t": f"median {mr:.1f}★"}])).mark_text(
+        align="left", baseline="bottom", dx=6, dy=-4, fontSize=11, color=MUTED).encode(
+        x=alt.X("x:Q", scale=xs), y=alt.Y("y:Q", scale=ys), text="t:N")
+    tooltip = [alt.Tooltip("name:N", title="Shop"), alt.Tooltip("rating_txt:N", title="Rating"),
+               alt.Tooltip("reviews_txt:N", title="Reviews"), alt.Tooltip("quadrant:N", title="Quadrant")]
+    layers += alt.Chart(df[~df.deep]).mark_circle(size=60, opacity=0.75).encode(x=x, y=y, color=qcolor, tooltip=tooltip)
+    layers += alt.Chart(df[df.deep]).mark_circle(size=190, opacity=0.95, stroke=BG, strokeWidth=1.5).encode(
+        x=x, y=y, color=qcolor, tooltip=tooltip)
+    for lab in place_labels([(r.short, r.reviews, r.rating) for r in df[df.deep].itertuples()], x_dom, y_dom,
+                            char_w=7.2, obstacles=list(zip(df.reviews, df.rating))):
+        layers += alt.Chart(pd.DataFrame([lab])).mark_text(align=lab["align"], dx=lab["dx"], dy=lab["dy"], fontSize=13,
+                                                           color="#D6DAE2").encode(
+            x=alt.X("x:Q", scale=xs), y=alt.Y("y:Q", scale=ys), text="name:N")
+    show_chart(layers.properties(height=400), key=ckey("quadrant"))
 
 
-def market_map(uni: list[dict], sig: dict, profs: list[dict]) -> None:
+def map_label_offsets(df: pd.DataFrame, zoom: float) -> pd.DataFrame:
+    """Place deep-set map labels in Web Mercator pixel space so they avoid every bubble and each other."""
+    scale = 512 * 2 ** zoom  # deck.gl world size at zoom 0 is 512 px
+
+    def merc(lat, lng):
+        siny = math.sin(math.radians(lat))
+        return (lng + 180) / 360 * scale, (0.5 - math.log((1 + siny) / (1 - siny)) / (4 * math.pi)) * scale
+
+    def hit(a, b):
+        return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+
+    mpp = 78271.52 * math.cos(math.radians(float(df.lat.mean()))) / 2 ** zoom
+    pts = [(merc(r.lat, r.lng), r.radius / mpp) for r in df.itertuples()]
+    boxes = [(x - rad, y - rad, x + rad, y + rad) for (x, y), rad in pts]
+    cands = [(0, -1, "middle", "bottom"), (1, 0, "start", "center"), (-1, 0, "end", "center"), (0, 1, "middle", "top"),
+             (1, -1, "start", "bottom"), (-1, -1, "end", "bottom"), (1, 1, "start", "top"), (-1, 1, "end", "top")]
+    out = []
+    for r, ((x, y), rad) in zip(df.itertuples(), pts):
+        if not r.label:
+            out.append([0, 0])
+            continue
+        w, h, gap = 7.6 * len(r.label), 16, rad + 5
+        choice = None
+        for ux, uy, anchor, base in cands:
+            dx, dy = ux * gap, uy * gap
+            x0 = x + dx - (w / 2 if anchor == "middle" else w if anchor == "end" else 0)
+            y0 = y + dy - (h / 2 if base == "center" else h if base == "bottom" else 0)
+            rect = (x0, y0, x0 + w, y0 + h)
+            if not any(hit(rect, b) for b in boxes):
+                choice = (dx, dy, anchor, base, rect)
+                break
+        if choice is None:
+            choice = (0, -gap, "middle", "bottom", (x - w / 2, y - gap - h, x + w / 2, y - gap))
+        boxes.append(choice[4])
+        rx0, ry0, rx1, ry1 = choice[4]
+        out.append([round((rx0 + rx1) / 2 - x, 1), round((ry0 + ry1) / 2 - y, 1)])  # offset of the label center
+    df = df.copy()
+    df["offset"] = out
+    return df
+
+
+def market_map(uni: list[dict], sig: dict, profs: list[dict], shorts: dict[str, str]) -> None:
     qmap = {n: q for q, names in (sig.get("quadrants") or {}).items() for n in names}
     price = {p["place"]["name"]: (p.get("menu") or {}).get("benchmark_price") for p in profs}
     rows = []
@@ -426,49 +502,90 @@ def market_map(uni: list[dict], sig: dict, profs: list[dict]) -> None:
         if p.get("lat") is None or p.get("lng") is None:
             continue
         bp = price.get(p["name"])
-        rows.append({"name": p["name"], "lat": p["lat"], "lng": p["lng"], "rating": stars(p.get("rating") or p.get("yelp_rating")),
-                     "price": money(bp) if bp else (p.get("yelp_price") or "n/a"),
-                     "color": QRGB.get(qmap.get(p["name"])), "rc": p.get("review_count") or 0})
+        q = qmap.get(p["name"])
+        rows.append({"name": p["name"], "label": shorts.get(p["name"], p["name"]) if p.get("deep") else "",
+                     "lat": p["lat"], "lng": p["lng"],
+                     "rating": stars(p.get("rating") or p.get("yelp_rating")),
+                     "reviews": n_reviews(p.get("review_count") or p.get("yelp_review_count")),
+                     "price": money(bp) if bp else (f"{p['yelp_price']} on Yelp" if p.get("yelp_price") else "n/a"),
+                     "quadrant": q or "n/a", "color": QRGB.get(q), "rc": p.get("review_count") or 0})
     df = pd.DataFrame(rows)
     lo, hi = math.sqrt(df.rc.min()), math.sqrt(max(df.rc.max(), 1))
     df["radius"] = [25 + 45 * ((math.sqrt(c) - lo) / (hi - lo) if hi > lo else 0.5) for c in df.rc]
-    layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lng, lat]", get_fill_color="color",
-                      get_radius="radius", pickable=True, opacity=0.8, stroked=True,
-                      get_line_color=[255, 255, 255], line_width_min_pixels=1)
-    view = pdk.ViewState(latitude=float(df.lat.mean()), longitude=float(df.lng.mean()), zoom=14)
-    st.pydeck_chart(pdk.Deck(layers=[layer], initial_view_state=view,
-                             tooltip={"text": "{name}\n{rating}\nPrice {price}"}), key=ckey("map"))
+    view = pdk.data_utils.compute_view(df[["lng", "lat"]].values.tolist(), view_proportion=1)
+    view.zoom = min(view.zoom + 0.3, 16)
+    dots = pdk.Layer("ScatterplotLayer", data=df, get_position="[lng, lat]", get_fill_color="color",
+                     get_radius="radius", pickable=True, opacity=0.75, stroked=True,
+                     get_line_color=[255, 255, 255], line_width_min_pixels=1)
+    placed = map_label_offsets(df, view.zoom)
+    lab = placed[placed.label != ""][["lng", "lat", "label", "offset"]].copy()
+    labels = pdk.Layer("TextLayer", data=lab, get_position=["lng", "lat"], get_text="label", get_size=13,
+                       get_color=[240, 242, 246, 255], get_text_anchor='"middle"', get_alignment_baseline='"center"',
+                       get_pixel_offset="offset", billboard=True, font_weight=700)
+    tooltip = {"html": "<b>{name}</b><br/>{rating} · {reviews}<br/>Price: {price}<br/>{quadrant}",
+               "style": {"backgroundColor": CARD, "color": TEXT, "border": f"1px solid {BORDER}",
+                         "borderRadius": "8px", "padding": "8px 10px", "fontSize": "12px"}}
+    st.pydeck_chart(pdk.Deck(layers=[dots, labels], initial_view_state=view, tooltip=tooltip,
+                             map_provider="carto", map_style=pdk.map_styles.CARTO_DARK), key=ckey("map"))
 
 
-def price_ladder(sig: dict, strat: dict) -> None:
+def price_ladder(sig: dict, strat: dict, profs: list[dict], shorts: dict[str, str]) -> None:
     pl = sig.get("price_ladder") or {}
     entries = pl.get("entries") or []
+    yelp = {p["place"]["name"]: p["place"].get("yelp_price") for p in profs}
+    chips = "".join(f'<span class="bs-chip">{esc(shorts.get(n["name"], n["name"]))}: '
+                    + (f"{esc(yelp[n['name']])} on Yelp" if yelp.get(n["name"]) else "no price found") + "</span>"
+                    for n in pl.get("no_price") or [])
     if not entries:
         empty_state("No verified menu prices found.")
+        if chips:
+            html_block(chips)
         return
-    df = pd.DataFrame([{"name": e["name"][:26], "price": e["price"], "item": e.get("item"),
-                        "source": "delivery app (likely marked up)" if e.get("likely_marked_up") else (e.get("price_source") or "n/a")}
-                       for e in entries])
-    bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
-        y=alt.Y("name:N", sort="x", title=None), x=alt.X("price:Q", title="Price ($)"),
-        color=alt.Color("source:N", legend=alt.Legend(orient="bottom", title=None)),
-        tooltip=["name", "item", alt.Tooltip("price:Q", format="$.2f"), "source"])
-    txt = bars.mark_text(align="left", dx=3).encode(text=alt.Text("price:Q", format="$.2f"), color=alt.value(TEXT))
-    layers = bars + txt
-    lines = [{"x": pl.get("median"), "label": f"median {money(pl.get('median'))}", "c": MUTED}]
+    src_label = {"own site": "own site", "ordering page": "ordering page", "listing page": "listing page",
+                 "delivery app": "delivery app"}
+    df = pd.DataFrame([{"name": shorts.get(e["name"], e["name"]), "full": e["name"], "price": e["price"], "base": 4.0,
+                        "item": e.get("item"), "delivery": bool(e.get("likely_marked_up")),
+                        "label": f"{money(e['price'])} · {src_label.get(e.get('price_source'), e.get('price_source') or 'n/a')}"}
+                       for e in entries]).sort_values("price")
+    hi = max(df.price.max(), (strat.get("recommended_price") or {}).get("price") or 0)
+    xs = alt.Scale(domain=[4, math.ceil(hi + 2.4)])
+    rule_xs = [x for x in (pl.get("median"), ((strat or {}).get("recommended_price") or {}).get("price")) if x]
+    if rule_xs:
+        lo_r, hi_r = min(rule_xs), max(rule_xs)
+        per_dollar = 820 / (xs.domain[1] - 4)  # approx. px per $ at typical widths
+        df["text_x"] = [p if (p + (len(t) * 6.6 + 8) / per_dollar < lo_r - 0.03 or p > hi_r + 0.03) else hi_r + 0.06
+                        for p, t in zip(df.price, df.label)]
+    else:
+        df["text_x"] = df.price
+    y = alt.Y("name:N", sort=list(df.name), title=None, axis=alt.Axis(labelLimit=160, labelFontSize=12.5))
+    bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4, height=20).encode(
+        y=y, x=alt.X("base:Q", scale=xs, title=None, axis=alt.Axis(format="$.0f", tickMinStep=1, grid=True)),
+        x2="price:Q", color=alt.value(SLATE),
+        opacity=alt.condition("datum.delivery", alt.value(0.4), alt.value(0.95)),
+        tooltip=[alt.Tooltip("full:N", title="Shop"), alt.Tooltip("item:N", title="Menu item"),
+                 alt.Tooltip("price:Q", title="Price", format="$.2f"), alt.Tooltip("label:N", title="Source")])
+    text = alt.Chart(df).mark_text(align="left", dx=6, fontSize=12, color=TEXT).encode(
+        y=y, x=alt.X("text_x:Q", scale=xs), text="label:N")
+    layers = bars + text
+    lines = [{"x": pl.get("median"), "label": f"median {money(pl.get('median'))}", "c": MUTED, "dash": [5, 3]}]
     rec = (strat or {}).get("recommended_price") or {}
     if rec.get("price"):
-        lines.append({"x": rec["price"], "label": f"ours {money(rec['price'])}", "c": TEAL})
+        lines.append({"x": rec["price"], "label": f"our price {money(rec['price'])}", "c": TEAL, "dash": [1, 0]})
     lines = sorted((ln for ln in lines if ln["x"] is not None), key=lambda ln: ln["x"])
     for i, ln in enumerate(lines):
         d = pd.DataFrame([ln])
         left = len(lines) > 1 and i == 0
-        layers += alt.Chart(d).mark_rule(strokeDash=[5, 3], color=ln["c"], size=2).encode(x="x:Q")
-        layers += alt.Chart(d).mark_text(dy=-10, align="right" if left else "left", dx=-5 if left else 5,
-                                         color=ln["c"], fontWeight="bold").encode(x="x:Q", y=alt.value(0), text="label:N")
-    show_chart(layers.properties(height=40 + 32 * len(df)), key=ckey("ladder"))
-    for n in pl.get("no_price") or []:
-        st.caption(f"{n['name']}: {n.get('note')}")
+        layers += alt.Chart(d).mark_rule(strokeDash=ln["dash"], color=ln["c"], size=2).encode(x=alt.X("x:Q", scale=xs))
+        layers += alt.Chart(d).mark_text(dy=-12, align="right" if left else "left", dx=-6 if left else 6,
+                                         color=ln["c"], fontWeight="bold", fontSize=12).encode(
+            x=alt.X("x:Q", scale=xs), y=alt.value(0), text="label:N")
+    show_chart(layers.properties(height=34 * len(df) + 30, padding={"top": 26, "left": 4, "right": 8, "bottom": 4}),
+               key=ckey("ladder"))
+    if chips:
+        html_block(f'<div class="bs-muted" style="margin:2px 0 6px 0">No menu price found, Yelp price level instead:</div>{chips}')
+
+
+DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
 def busiest_day(sig: dict) -> str | None:
@@ -479,8 +596,17 @@ def busiest_day(sig: dict) -> str | None:
     return max(pref, key=lambda d: (per.get(d, {}).get("past_10pm", 0), -pref.index(d)))
 
 
-def hours_timeline(uni: list[dict], sig: dict) -> None:
+def hours_day(sig: dict) -> str | None:
+    """The busiest late night by default; a day selector on the final render pass only (widgets need stable keys)."""
     day = busiest_day(sig)
+    if day and st.session_state.get("final_pass"):
+        pick = st.segmented_control("Day", DAYS, default=day, format_func=lambda d: d[:3].title(),
+                                    key="hours_day", label_visibility="collapsed")
+        day = pick or day
+    return day
+
+
+def hours_timeline(uni: list[dict], day: str | None, shorts: dict[str, str]) -> None:
     if not day:
         empty_state("No opening hours reported.")
         return
@@ -488,45 +614,67 @@ def hours_timeline(uni: list[dict], sig: dict) -> None:
     for p in uni:
         oc = open_close((p.get("hours_week") or {}).get(day))
         if oc:
-            rows.append({"name": p["name"][:24], "open": oc[0], "close": oc[1],
-                         "hours": f"{_clock(oc[0])} - {_clock(oc[1])}", "late": "open past 10 PM" if oc[1] > 22 else "closes by 10 PM"})
+            rows.append({"name": shorts.get(p["name"], p["name"]), "full": p["name"], "open": max(oc[0], 6.0),
+                         "close": min(oc[1], 25.0), "sort": oc[1], "hours": f"{_clock(oc[0])} to {_clock(oc[1])}",
+                         "late": "open past 10 PM" if oc[1] > 22 else "closes by 10 PM"})
     if not rows:
         empty_state(f"No shop reports hours for {day.title()}.")
         return
-    df = pd.DataFrame(rows)
-    axis = alt.Axis(values=list(range(6, 27, 2)), labelExpr="(datum.value % 12 == 0 ? 12 : datum.value % 12) + (datum.value % 24 < 12 ? ' AM' : ' PM')")
-    bars = alt.Chart(df).mark_bar(cornerRadius=3).encode(
-        y=alt.Y("name:N", sort=alt.EncodingSortField("close", order="descending"), title=None),
-        x=alt.X("open:Q", scale=alt.Scale(domain=[6, 26]), axis=axis, title=None), x2="close:Q",
+    df = pd.DataFrame(rows).sort_values("sort", ascending=False)
+    xs = alt.Scale(domain=[6, 25])
+    axis = alt.Axis(values=list(range(6, 26)), grid=True, labelFontSize=11,
+                    labelExpr="(datum.value % 12 == 0 ? 12 : datum.value % 12) + (datum.value % 24 < 12 ? 'a' : 'p')")
+    y = alt.Y("name:N", sort=list(df.name), title=None, axis=alt.Axis(labelLimit=160))
+    bars = alt.Chart(df).mark_bar(cornerRadius=3, height=14).encode(
+        y=y, x=alt.X("open:Q", scale=xs, axis=axis, title=None), x2="close:Q",
         color=alt.Color("late:N", scale=alt.Scale(domain=["open past 10 PM", "closes by 10 PM"], range=[TEAL, GRAY]),
                         legend=alt.Legend(orient="bottom", title=None)),
-        tooltip=["name", "hours"])
-    ten = alt.Chart(pd.DataFrame({"x": [22]})).mark_rule(color=RED, strokeDash=[4, 3], size=2).encode(x="x:Q")
-    show_chart((bars + ten).properties(height=24 * len(df) + 40), key=ckey("hours"))
+        tooltip=[alt.Tooltip("full:N", title="Shop"), alt.Tooltip("hours:N", title=day.title())])
+    ten = pd.DataFrame([{"x": 22, "t": "10 PM"}])
+    layers = (bars + alt.Chart(ten).mark_rule(color=RED, strokeDash=[4, 3], size=2).encode(x=alt.X("x:Q", scale=xs))
+              + alt.Chart(ten).mark_text(color=RED, dy=-10, fontWeight="bold", fontSize=12).encode(
+                  x=alt.X("x:Q", scale=xs), y=alt.value(0), text="t:N"))
+    show_chart(layers.properties(height=22 * len(df) + 30, padding={"top": 22, "left": 4, "right": 8, "bottom": 4}),
+               key=ckey("hours"))
 
 
-def pain_heatmap(sig: dict) -> None:
-    rows, order = [], []
+def pain_heatmap(sig: dict, top_theme: str | None, shorts: dict[str, str]) -> None:
+    tt = sig.get("theme_totals") or {}
+    rows = []
     for row in sig.get("pain_matrix") or []:
-        order.append(row["theme"])
         for c in row["cells"]:
             q = c.get("quote") or {}
-            rows.append({"theme": row["theme"], "rival": c["competitor"][:22], "value": c["value"], "count": c["count"],
+            rows.append({"theme": row["theme"], "rival": shorts.get(c["competitor"], c["competitor"][:16]),
+                         "full": c["competitor"], "value": c["value"], "count": c["count"],
                          "praise": c.get("pos", 0), "complaints": c.get("neg", 0),
-                         "quote": (q.get("quote") or "")[:160], "date": (q.get("iso_date") or "")[:10], "source": q.get("source") or ""})
+                         "quote": (q.get("quote") or "")[:180], "date": (q.get("iso_date") or "")[:10],
+                         "source": q.get("source") or ""})
     if not rows:
         empty_state("No theme data yet.")
         return
     df = pd.DataFrame(rows)
-    enc = {"x": alt.X("rival:N", title=None, axis=alt.Axis(labelAngle=-25, labelLimit=160)),
-           "y": alt.Y("theme:N", sort=order, title=None)}
-    rect = alt.Chart(df).mark_rect(stroke=BG, strokeWidth=2).encode(
+    order = sorted(df.theme.unique(), key=lambda t: -(tt.get(t, {}).get("neg", 0)))
+    rivals = list(dict.fromkeys(df.rival))
+    enc = {"x": alt.X("rival:N", sort=rivals, title=None,
+                      axis=alt.Axis(orient="top", labelAngle=0, labelLimit=120, labelFontSize=12, ticks=False, domain=False)),
+           "y": alt.Y("theme:N", sort=order, title=None, axis=alt.Axis(labelLimit=170, ticks=False, domain=False))}
+    rect = alt.Chart(df).mark_rect(stroke=BG, strokeWidth=3, cornerRadius=3).encode(
         **enc, color=alt.Color("value:N", scale=alt.Scale(domain=["praised", "mixed", "complained", "no data"],
                                                           range=[GREEN, AMBER, RED, GRAY]),
-                               legend=alt.Legend(orient="bottom", title=None)),
-        tooltip=["rival", "theme", "value", "count", "praise", "complaints", "quote", "date", "source"])
-    txt = alt.Chart(df).transform_filter("datum.count > 0").mark_text(fontSize=11, color="#0B0D12").encode(**enc, text="count:Q")
-    show_chart((rect + txt).properties(height=34 * len(order) + 60), key=ckey("pain"))
+                               legend=alt.Legend(orient="bottom", title="Color = sentiment · number = mentions",
+                                                 titleFontWeight="normal", titleColor=MUTED, titleLimit=420,
+                                                 direction="horizontal", titleOrient="left")),
+        tooltip=[alt.Tooltip("full:N", title="Rival"), "theme", alt.Tooltip("value:N", title="Customers say"),
+                 alt.Tooltip("count:Q", title="Mentions"), alt.Tooltip("praise:Q", title="Praise"),
+                 alt.Tooltip("complaints:Q", title="Complaints"), alt.Tooltip("quote:N", title="Quote"),
+                 "date", "source"])
+    txt = alt.Chart(df).transform_filter("datum.count > 0").mark_text(fontSize=12, fontWeight=600, color="#0B0D12").encode(
+        **enc, text="count:Q")
+    layers = rect + txt
+    if top_theme in order:
+        layers += alt.Chart(pd.DataFrame([{"theme": top_theme}])).mark_rect(
+            fillOpacity=0, stroke=TEAL, strokeWidth=3, cornerRadius=4).encode(y=alt.Y("theme:N", sort=order))
+    show_chart(layers.properties(height=34 * len(order) + 40), key=ckey("pain"))
 
 
 def segments_chart(sig: dict) -> None:
@@ -534,10 +682,14 @@ def segments_chart(sig: dict) -> None:
     if not seg:
         empty_state("No customer segments found in the reviews.")
         return
-    sdf = pd.DataFrame([{"segment": k, "mentions": v} for k, v in seg.items()])
-    show_chart(alt.Chart(sdf).mark_bar(color=TEAL, cornerRadiusEnd=3).encode(
-        y=alt.Y("segment:N", sort="-x", title=None), x=alt.X("mentions:Q", title=None),
-        tooltip=["segment", "mentions"]).properties(height=30 * len(sdf) + 40), key=ckey("segments"))
+    sdf = pd.DataFrame([{"segment": k, "mentions": v} for k, v in seg.items()]).sort_values("mentions", ascending=False)
+    y = alt.Y("segment:N", sort=list(sdf.segment), title=None, axis=alt.Axis(labelLimit=170, ticks=False, domain=False))
+    xs = alt.Scale(domain=[0, sdf.mentions.max() * 1.2])
+    bars = alt.Chart(sdf).mark_bar(color=TEAL, cornerRadiusEnd=3, height=16).encode(
+        y=y, x=alt.X("mentions:Q", scale=xs, axis=None), tooltip=["segment", "mentions"])
+    text = alt.Chart(sdf).mark_text(align="left", dx=5, fontSize=12, color=TEXT).encode(
+        y=y, x=alt.X("mentions:Q", scale=xs), text="mentions:Q")
+    show_chart((bars + text).properties(height=28 * len(sdf) + 10), key=ckey("segments"))
 
 
 # ---------- tab: Overview ----------
@@ -555,7 +707,7 @@ def render_overview(run) -> None:
     if sig and comp.get("universe"):
         section("Where the rivals are", "Google Maps (SerpApi) · Python quadrants")
         how("each bubble is a shop; size = Google review count, color = quadrant (same colors as the Competition chart).")
-        safe("Map", market_map, comp["universe"], sig, profs)
+        safe("Map", market_map, comp["universe"], sig, profs, short_names(run))
         so_what(map_so_what(comp["universe"]))
     with st.expander("How to read this report"):
         st.markdown("- **Overview** gives the answer; **Competition, Customers, Gaps and Plan** show the evidence.\n"
@@ -618,6 +770,7 @@ def render_competition(run) -> None:
         return
     profs, sig, strat = D(run, "profiles") or [], D(run, "signals") or {}, D(run, "strategy") or {}
     uni = comp.get("universe") or []
+    shorts = short_names(run)
     section("Who am I up against?", "Google Maps + Yelp (SerpApi) · Tavily List / Entity · Python")
     if sig:
         qmap = {n: q for q, names in (sig.get("quadrants") or {}).items() for n in names}
@@ -625,25 +778,24 @@ def render_competition(run) -> None:
         how("each dot is a shop: further right = more Google reviews, higher = better rating. Dashed lines are the "
             "market medians. " + " ".join(f'<span class="bs-chip" title="{esc(GLOSSARY[q])}"><span style="color:{QHEX[q]}">'
                                            f'●</span>{q}{tip(q)}</span>' for q in QUADS))
-        safe("Quadrant", quadrant_chart, uni, sig)
+        safe("Quadrant", quadrant_chart, uni, sig, shorts)
         leaders = (sig.get("quadrants") or {}).get("Leaders") or []
         vul = [p["name"] for p in uni if p.get("deep") and qmap.get(p["name"]) == "Vulnerable incumbents"]
         so_what(f"<b>{len(leaders)} Leaders</b> hold the top right. "
                 + (f"<b>{esc(', '.join(vul))}</b> {'has' if len(vul) == 1 else 'have'} many reviews but a below-median "
                    "rating: those customers are the easiest to win." if vul else "No big shop is clearly under-rated."))
-        l, r = st.columns(2)
-        with l:
-            pl = sig.get("price_ladder") or {}
-            html_block(f'<div class="bs-h3">Price ladder · {esc(pl.get("benchmark_item") or "benchmark item")}</div>')
-            how("each bar is the menu price of the same drink at one rival; dashed lines mark the market median and our price.")
-            safe("Price ladder", price_ladder, sig, strat)
-            so_what(ladder_so_what(pl, strat))
-        with r:
-            day = busiest_day(sig)
-            html_block(f'<div class="bs-h3">Hours on {esc((day or "").title())}</div>')
-            how(f"each bar is a shop's opening hours on {esc((day or '').title())}, the busiest late night; the red line is 10 PM.")
-            safe("Hours", hours_timeline, uni, sig)
-            so_what(hours_so_what(sig, day))
+        pl = sig.get("price_ladder") or {}
+        html_block(f'<div class="bs-h3">Price ladder · {esc(pl.get("benchmark_item") or "benchmark item")}</div>')
+        how("each bar is the menu price of the same drink at one rival. The gray dashed line is the market median, "
+            "the teal line is our price; lighter bars come from delivery apps.")
+        safe("Price ladder", price_ladder, sig, strat, profs, shorts)
+        so_what(ladder_so_what(pl, strat))
+        html_block('<div class="bs-h3">Opening hours</div>')
+        day = hours_day(sig)
+        how(f"each bar is a shop's opening hours on {esc((day or '').title())}, latest closing first; teal = open past "
+            "10 PM. Pick another day above.")
+        safe("Hours", hours_timeline, uni, day, shorts)
+        so_what(hours_so_what(sig, day))
     coming = comp.get("coming_soon") or []
     html_block('<div class="bs-h3">Coming soon</div>')
     if coming:
@@ -685,6 +837,15 @@ def hours_so_what(sig: dict, day: str | None) -> str | None:
             f"{day.title()}, and <b>{wk.get('past_10pm', 0)}</b> on weeknights.")
 
 
+def top_gap_theme(run) -> str | None:
+    """Theme of the #1 gap (analysis order), else the top theme opportunity from the signals."""
+    for g in (D(run, "analysis") or {}).get("gaps") or []:
+        if str(g.get("opportunity_id", "")).startswith("theme:"):
+            return g["opportunity_id"].split(":", 1)[1]
+    opp = [o for o in (D(run, "signals") or {}).get("opportunities") or [] if o.get("kind") == "theme"]
+    return opp[0]["label"] if opp else None
+
+
 # ---------- tab: Customers ----------
 
 def render_customers(run) -> None:
@@ -697,9 +858,11 @@ def render_customers(run) -> None:
     cs = sig.get("complaint_share") or []
     with l:
         html_block('<div class="bs-h3">Pain matrix</div>')
-        how("rows are review themes, columns are rivals. Color = what customers say (green praised, amber mixed, "
-            "red complained, gray no data); the number = mentions. Hover a cell for a verbatim quote.")
-        safe("Pain matrix", pain_heatmap, sig)
+        top_theme = top_gap_theme(run)
+        how("rows are review themes (most complaints first), columns are rivals. Color = what customers say (green "
+            "praised, amber mixed, red complained, gray no data); the number = mentions. "
+            + (f"The outlined row is the #1 gap ({esc(top_theme)}). " if top_theme else "") + "Hover a cell for a verbatim quote.")
+        safe("Pain matrix", pain_heatmap, sig, top_theme, short_names(run))
         wide = [c for c in cs if c["share"] >= 0.5]
         stakes = [t for t, v in (sig.get("theme_totals") or {}).items() if v["mentions"] and v["neg"] / v["mentions"] <= 0.2]
         top = cs[0] if cs else None
@@ -982,8 +1145,9 @@ def render_operate(run) -> None:
 
 # ---------- page ----------
 
-def render_open(run, hero_slot, slots) -> None:
+def render_open(run, hero_slot, slots, final: bool = True) -> None:
     st.session_state.render_pass = st.session_state.get("render_pass", 0) + 1
+    st.session_state.final_pass = final
     with hero_slot.container():
         safe("Hero", render_hero, run)
     for name, fn in (("overview", render_overview), ("competition", render_competition), ("customers", render_customers),
@@ -1060,7 +1224,7 @@ if run_btn:
                     label, src = STAGES.get(ev["name"], (ev["name"], ev["source"]))
                     err = ev["data"].get("error") if isinstance(ev["data"], dict) else None
                     status.write(f"{'⚠️' if err else '✅'} **{label}** · {src}" + (f" · {err}" if err else ""))
-                    render_open(run, hero_slot, slots)
+                    render_open(run, hero_slot, slots, final=False)
                 else:
                     final = saved if demo else bs.load_run(ev["run_path"])
                     run.update(usage=final.get("usage"), timings=final.get("timings"), path=ev.get("run_path"))
