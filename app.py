@@ -23,31 +23,82 @@ import serp
 
 st.set_page_config(page_title="Block Scout", page_icon="🧋", layout="wide")
 
-st.markdown("""<style>
-.bs-card{border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px 16px;margin-bottom:12px;
-  background:rgba(128,128,128,.04)}
-.bs-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:600;
-  margin:0 6px 4px 0;color:#fff;white-space:nowrap}
-.bs-src{display:inline-block;padding:1px 8px;border-radius:6px;font-size:.72rem;background:rgba(30,99,182,.12);
-  color:#1e63b6;margin-bottom:8px}
-.bs-green{background:#2e7d32}.bs-amber{background:#e08600}.bs-red{background:#c62828}.bs-blue{background:#1e63b6}
-.bs-gray{background:#78808a}.bs-purple{background:#6a3fb5}.bs-teal{background:#00796b}
-.bs-verdict{border-radius:14px;padding:16px 22px;color:#fff;margin-bottom:14px}
-.bs-verdict h2{color:#fff;margin:0 0 4px 0}
-.bs-insight{border-left:4px solid #1e63b6;padding:10px 14px;background:rgba(30,99,182,.06);border-radius:8px;height:100%}
-.bs-big{font-size:1.5rem;font-weight:700}
-.bs-quote{font-style:italic;opacity:.85}
-.bs-muted{opacity:.65;font-size:.85rem}
-.bs-trend{font-size:.78rem;opacity:.75}
+# ---------- design tokens ----------
+# Color meaning everywhere: green = praised/good, amber = mixed/watch, red = complaint/risk,
+# teal = Block Scout's recommendations, gray = no data.
+GREEN, AMBER, RED, TEAL, GRAY = "#22C55E", "#F59E0B", "#EF4444", "#14B8A6", "#6B7280"
+SKY, VIOLET, SLATE = "#38BDF8", "#A78BFA", "#94A3B8"
+TEXT, MUTED, BORDER, CARD, BG = "#E6E8EE", "#9AA1AE", "#262A36", "#171A23", "#0F1117"
+
+st.markdown(f"""<style>
+:root{{--bs-teal:{TEAL};--bs-green:{GREEN};--bs-amber:{AMBER};--bs-red:{RED};--bs-gray:{GRAY};
+  --bs-border:{BORDER};--bs-card:{CARD};--bs-text:{TEXT};--bs-muted:{MUTED}}}
+.block-container{{max-width:1300px;padding-top:2.2rem}}
+.bs-card{{background:var(--bs-card);border:1px solid var(--bs-border);border-radius:12px;padding:20px;
+  margin-bottom:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}}
+.bs-card:hover{{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35);border-color:#353B4B}}
+.bs-badge{{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:.74rem;
+  font-weight:650;margin:0 6px 4px 0;white-space:nowrap;color:#0B0D12;line-height:1.5}}
+.bs-chip{{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:.78rem;
+  border:1px solid var(--bs-border);background:#1E2230;color:var(--bs-text)!important;margin:0 6px 6px 0;
+  text-decoration:none!important;white-space:nowrap;line-height:1.55}}
+a.bs-chip:hover{{border-color:var(--bs-teal);color:var(--bs-teal)!important}}
+.bs-section{{font-size:1.4rem;font-weight:700;margin:8px 0 2px 0;letter-spacing:-.01em}}
+.bs-src{{display:inline-block;padding:1px 9px;border-radius:6px;font-size:.72rem;background:rgba(20,184,166,.12);
+  color:var(--bs-teal);margin-bottom:10px}}
+.bs-green{{background:{GREEN}}}.bs-amber{{background:{AMBER}}}.bs-red{{background:{RED}}}.bs-teal{{background:{TEAL}}}
+.bs-gray{{background:{GRAY};color:#fff}}.bs-blue{{background:{SKY}}}.bs-sky{{background:{SKY}}}
+.bs-purple{{background:{VIOLET}}}.bs-violet{{background:{VIOLET}}}.bs-slate{{background:{SLATE}}}
+.bs-verdict{{border-radius:14px;padding:16px 22px;color:#0B0D12;margin-bottom:14px}}
+.bs-verdict h2{{color:#0B0D12;margin:0 0 4px 0}}
+.bs-insight{{border-left:4px solid var(--bs-teal);padding:12px 16px;background:var(--bs-card);border-radius:10px;height:100%}}
+.bs-big{{font-size:1.5rem;font-weight:700}}
+.bs-quote{{font-style:italic;color:#C9CDD6}}
+.bs-muted{{color:var(--bs-muted);font-size:.85rem}}
+.bs-trend{{font-size:.78rem;color:var(--bs-muted)}}
 </style>""", unsafe_allow_html=True)
 
 QUADS = ["Leaders", "Hidden gems", "Vulnerable incumbents", "Strugglers"]
-QHEX = {"Leaders": "#2e7d32", "Hidden gems": "#1e63b6", "Vulnerable incumbents": "#e08600", "Strugglers": "#c62828"}
-QRGB = {"Leaders": [46, 125, 50], "Hidden gems": [30, 99, 182], "Vulnerable incumbents": [224, 134, 0],
-        "Strugglers": [198, 40, 40], None: [120, 128, 138]}
-LANE_COLOR = {"Product": "purple", "Price": "green", "Place": "blue", "Promotion": "amber"}
+QHEX = {"Leaders": GREEN, "Hidden gems": SKY, "Vulnerable incumbents": AMBER, "Strugglers": RED}
+QRGB = {"Leaders": [34, 197, 94], "Hidden gems": [56, 189, 248], "Vulnerable incumbents": [245, 158, 11],
+        "Strugglers": [239, 68, 68], None: [107, 114, 128]}
+SENTIMENT = {"praised": GREEN, "mixed": AMBER, "complained": RED, "no data": GRAY}
+LANE_COLOR = {"Product": "violet", "Price": "green", "Place": "sky", "Promotion": "amber"}
 STATUS_COLOR = {"Rough patch": "red", "Early warning": "amber", "Quiet": "gray", "Steady": "green"}
-VERDICT_COLOR = {"go": "#2e7d32", "go with a twist": "#e08600", "no-go": "#c62828"}
+VERDICT_COLOR = {"go": GREEN, "go with a twist": AMBER, "no-go": RED}
+
+
+def _bs_altair_theme() -> dict:
+    axis = {"labelColor": "#C9CDD6", "titleColor": MUTED, "labelFontSize": 12, "titleFontSize": 12,
+            "titleFontWeight": "normal", "gridColor": BORDER, "gridOpacity": 0.7, "domainColor": "#3A3F4D",
+            "tickColor": "#3A3F4D", "labelPadding": 6}
+    return {"config": {"background": "transparent", "view": {"stroke": None},
+                       "font": "Inter, Segoe UI, system-ui, sans-serif",
+                       "axis": axis, "axisX": axis, "axisY": axis,
+                       "legend": {"labelColor": "#C9CDD6", "titleColor": MUTED, "labelFontSize": 12,
+                                  "titleFontSize": 12, "symbolSize": 90},
+                       "title": {"color": TEXT, "fontSize": 13, "fontWeight": 600},
+                       "text": {"color": TEXT, "fontSize": 12}, "range": {"category": [TEAL, SKY, VIOLET, AMBER, GREEN, RED]}}}
+
+
+try:  # Altair 5.5+ API
+    alt.theme.register("blockscout", enable=True)(_bs_altair_theme)
+except AttributeError:  # older Altair
+    alt.themes.register("blockscout", _bs_altair_theme)
+    alt.themes.enable("blockscout")
+
+
+def show_chart(chart, key: str | None = None) -> None:
+    """All charts use the Block Scout theme, not Streamlit's."""
+    st.altair_chart(chart, theme=None, key=key)
+
+
+def stars(x) -> str:
+    return "n/a" if x is None else f"{x:.1f}★"
+
+
+def n_reviews(n) -> str:
+    return "n/a" if n is None else f"{int(n):,} review" + ("" if int(n) == 1 else "s")
 STAGES = {
     "competitors": ("Finding competitors", "Google Maps + Yelp (SerpApi) · Tavily List + Search"),
     "profiles": ("Profiling rivals", "Google + Yelp reviews (SerpApi) · Tavily Entity (menus) · Claude"),
@@ -177,6 +228,43 @@ def render_headline(run) -> None:
                      f'<div class="bs-muted">{esc(c["question"])}</div></div>', unsafe_allow_html=True)
 
 
+def place_labels(points: list[tuple[str, float, float]], x_dom, y_dom, width: float = 600, height: float = 380,
+                 log_x: bool = True, char_w: float = 6.8, obstacles: list[tuple[float, float]] | None = None) -> list[dict]:
+    """Greedy label placement: try 8 offsets around each point, keep the first that hits no other label or dot."""
+    def px(x, y):
+        fx = ((math.log10(x) - math.log10(x_dom[0])) / (math.log10(x_dom[1]) - math.log10(x_dom[0]))) if log_x \
+            else (x - x_dom[0]) / (x_dom[1] - x_dom[0])
+        return fx * width, (y_dom[1] - y) / (y_dom[1] - y_dom[0]) * height
+
+    def hit(a, b):
+        return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+
+    every = obstacles if obstacles is not None else [(x, y) for _, x, y in points]
+    dots = [(cx - 7, cy - 7, cx + 7, cy + 7) for cx, cy in (px(x, y) for x, y in every)]
+    cands = [(9, 0, "left"), (-9, 0, "right"), (9, -14, "left"), (9, 14, "left"), (-9, -14, "right"),
+             (-9, 14, "right"), (9, -28, "left"), (9, 28, "left")]
+    placed, out = [], []
+    for name, x, y in sorted(points, key=lambda t: -t[2]):
+        cx, cy = px(x, y)
+        w, h = char_w * len(name), 15
+        choice = None
+        for dx, dy, al in cands:
+            x0 = cx + dx if al == "left" else cx + dx - w
+            rect = (x0, cy + dy - h / 2, x0 + w, cy + dy + h / 2)
+            if x0 < -4 or rect[2] > width + 4:
+                continue
+            if any(hit(rect, b) for b in placed) or any(hit(rect, d) for d in dots):
+                continue
+            choice = (dx, dy, al, rect)
+            break
+        if choice is None:
+            dx, dy, al = cands[0]
+            choice = (dx, dy, al, (cx + dx, cy - h / 2, cx + dx + w, cy + h / 2))
+        placed.append(choice[3])
+        out.append({"name": name, "x": x, "y": y, "dx": choice[0], "dy": choice[1], "align": choice[2]})
+    return out
+
+
 def quadrant_chart(uni: list[dict], sig: dict) -> None:
     qmap = {n: q for q, names in (sig.get("quadrants") or {}).items() for n in names}
     rows = [{"name": p["name"], "label": p["name"][:20], "rating": p["rating"], "reviews": p["review_count"],
@@ -185,24 +273,33 @@ def quadrant_chart(uni: list[dict], sig: dict) -> None:
     df = pd.DataFrame(rows)
     mr, mc = sig["median_rating"], sig["median_review_count"]
     rmin, rmax, cmin, cmax = df.rating.min(), df.rating.max(), df.reviews.min(), df.reviews.max()
-    x = alt.X("reviews:Q", scale=alt.Scale(type="log"), title="Google reviews (log scale)")
+    x = alt.X("reviews:Q", scale=alt.Scale(type="log", domain=[cmin * 0.8, cmax * 1.25]), title="Google reviews (log scale)")
     y = alt.Y("rating:Q", scale=alt.Scale(domain=[rmin - 0.15, rmax + 0.1]), title="Google rating")
     base = alt.Chart(df).encode(x=x, y=y)
     pts = base.mark_circle(size=140, opacity=.9).encode(
         color=alt.Color("quadrant:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]),
                         legend=alt.Legend(orient="bottom", title=None)),
         tooltip=["name", "rating", "reviews", "quadrant"])
-    labels = base.mark_text(align="left", dx=8, fontSize=10).encode(text="label")
+    deep = set((sig.get("quadrants") or {}).get("_deep") or [p["name"] for p in uni if p.get("deep")])
+    x_dom, y_dom = (cmin * 0.8, cmax * 1.25), (rmin - 0.15, rmax + 0.1)
+    labels = None
+    for lab in place_labels([(r.label, r.reviews, r.rating) for r in df[df.name.isin(deep)].itertuples()], x_dom, y_dom,
+                            obstacles=list(zip(df.reviews, df.rating))):
+        layer = alt.Chart(pd.DataFrame([lab])).mark_text(align=lab["align"], dx=lab["dx"], dy=lab["dy"], fontSize=13,
+                                                          color="#D6DAE2").encode(x=alt.X("x:Q", scale=alt.Scale(type="log")),
+                                                                                  y="y:Q", text="name:N")
+        labels = layer if labels is None else labels + layer
     med = pd.DataFrame({"x": [mc], "y": [mr]})
-    rules = (alt.Chart(med).mark_rule(strokeDash=[4, 4], color="#888").encode(x="x:Q")
-             + alt.Chart(med).mark_rule(strokeDash=[4, 4], color="#888").encode(y="y:Q"))
+    rules = (alt.Chart(med).mark_rule(strokeDash=[4, 4], color=MUTED).encode(x="x:Q")
+             + alt.Chart(med).mark_rule(strokeDash=[4, 4], color=MUTED).encode(y="y:Q"))
     lo_x, hi_x = math.sqrt(cmin * mc), math.sqrt(mc * cmax)
     lo_y, hi_y = rmin - 0.1, rmax + 0.05
     ql = pd.DataFrame([{"x": hi_x, "y": hi_y, "q": "Leaders"}, {"x": lo_x, "y": hi_y, "q": "Hidden gems"},
                        {"x": hi_x, "y": lo_y, "q": "Vulnerable incumbents"}, {"x": lo_x, "y": lo_y, "q": "Strugglers"}])
     qtext = alt.Chart(ql).mark_text(fontWeight="bold", opacity=.45, fontSize=12).encode(
         x="x:Q", y="y:Q", text="q:N", color=alt.Color("q:N", scale=alt.Scale(domain=QUADS, range=[QHEX[q] for q in QUADS]), legend=None))
-    st.altair_chart((pts + labels + rules + qtext).properties(height=380), key=ckey("quadrant"))
+    chart = pts + rules + qtext + (labels if labels is not None else pts)
+    show_chart(chart.properties(height=380), key=ckey("quadrant"))
     st.caption(f"Split at the market medians: rating {mr}, {mc:g} reviews.")
 
 
@@ -214,16 +311,18 @@ def market_map(uni: list[dict], sig: dict, profs: list[dict]) -> None:
         if p.get("lat") is None or p.get("lng") is None:
             continue
         bp = price.get(p["name"])
-        rows.append({"name": p["name"], "lat": p["lat"], "lng": p["lng"], "rating": p.get("rating") or p.get("yelp_rating"),
+        rows.append({"name": p["name"], "lat": p["lat"], "lng": p["lng"], "rating": stars(p.get("rating") or p.get("yelp_rating")),
                      "price": money(bp) if bp else (p.get("yelp_price") or "n/a"),
-                     "color": QRGB.get(qmap.get(p["name"])), "radius": 25 + 4 * math.sqrt(p.get("review_count") or 1)})
+                     "color": QRGB.get(qmap.get(p["name"])), "rc": p.get("review_count") or 0})
     df = pd.DataFrame(rows)
+    lo, hi = math.sqrt(df.rc.min()), math.sqrt(max(df.rc.max(), 1))
+    df["radius"] = [25 + 45 * ((math.sqrt(c) - lo) / (hi - lo) if hi > lo else 0.5) for c in df.rc]
     layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lng, lat]", get_fill_color="color",
                       get_radius="radius", pickable=True, opacity=0.8, stroked=True,
                       get_line_color=[255, 255, 255], line_width_min_pixels=1)
     view = pdk.ViewState(latitude=float(df.lat.mean()), longitude=float(df.lng.mean()), zoom=14)
     st.pydeck_chart(pdk.Deck(layers=[layer], initial_view_state=view,
-                             tooltip={"text": "{name}\nRating {rating}\nPrice {price}"}), key=ckey("map"))
+                             tooltip={"text": "{name}\n{rating}\nPrice {price}"}), key=ckey("map"))
     st.caption("Color = quadrant, size = review count.")
 
 
@@ -241,20 +340,20 @@ def price_ladder(sig: dict, strat: dict) -> None:
         y=alt.Y("name:N", sort="x", title=None), x=alt.X("price:Q", title="Price ($)"),
         color=alt.Color("source:N", legend=alt.Legend(orient="bottom", title=None)),
         tooltip=["name", "item", alt.Tooltip("price:Q", format="$.2f"), "source"])
-    txt = bars.mark_text(align="left", dx=3).encode(text=alt.Text("price:Q", format="$.2f"), color=alt.value("#444"))
+    txt = bars.mark_text(align="left", dx=3).encode(text=alt.Text("price:Q", format="$.2f"), color=alt.value(TEXT))
     layers = bars + txt
-    lines = [{"x": pl.get("median"), "label": f"median {money(pl.get('median'))}", "c": "#666"}]
+    lines = [{"x": pl.get("median"), "label": f"median {money(pl.get('median'))}", "c": MUTED}]
     rec = (strat or {}).get("recommended_price") or {}
     if rec.get("price"):
-        lines.append({"x": rec["price"], "label": f"ours {money(rec['price'])}", "c": "#2e7d32"})
-    for ln in lines:
-        if ln["x"] is None:
-            continue
+        lines.append({"x": rec["price"], "label": f"ours {money(rec['price'])}", "c": TEAL})
+    lines = sorted((ln for ln in lines if ln["x"] is not None), key=lambda ln: ln["x"])
+    for i, ln in enumerate(lines):
         d = pd.DataFrame([ln])
+        left = len(lines) > 1 and i == 0
         layers += alt.Chart(d).mark_rule(strokeDash=[5, 3], color=ln["c"], size=2).encode(x="x:Q")
-        layers += alt.Chart(d).mark_text(dy=-8, align="left", dx=4, color=ln["c"], fontWeight="bold").encode(
-            x="x:Q", y=alt.value(0), text="label:N")
-    st.altair_chart(layers.properties(height=40 + 32 * len(df)), key=ckey("ladder"))
+        layers += alt.Chart(d).mark_text(dy=-10, align="right" if left else "left", dx=-5 if left else 5,
+                                         color=ln["c"], fontWeight="bold").encode(x="x:Q", y=alt.value(0), text="label:N")
+    show_chart(layers.properties(height=40 + 32 * len(df)), key=ckey("ladder"))
     for n in pl.get("no_price") or []:
         st.caption(f"{n['name']}: {n.get('note')}")
 
@@ -279,17 +378,17 @@ def hours_timeline(uni: list[dict], sig: dict) -> None:
     bars = alt.Chart(df).mark_bar(cornerRadius=3).encode(
         y=alt.Y("name:N", sort=alt.EncodingSortField("close", order="descending"), title=None),
         x=alt.X("open:Q", scale=alt.Scale(domain=[6, 26]), axis=axis, title=None), x2="close:Q",
-        color=alt.Color("late:N", scale=alt.Scale(domain=["open past 10 PM", "closes by 10 PM"], range=["#1e63b6", "#b8c2cf"]),
+        color=alt.Color("late:N", scale=alt.Scale(domain=["open past 10 PM", "closes by 10 PM"], range=[TEAL, GRAY]),
                         legend=alt.Legend(orient="bottom", title=None)),
         tooltip=["name", "hours"])
-    ten = alt.Chart(pd.DataFrame({"x": [22]})).mark_rule(color="#c62828", strokeDash=[4, 3], size=2).encode(x="x:Q")
-    st.altair_chart((bars + ten).properties(height=24 * len(df) + 40), key=ckey("hours"))
+    ten = alt.Chart(pd.DataFrame({"x": [22]})).mark_rule(color=RED, strokeDash=[4, 3], size=2).encode(x="x:Q")
+    show_chart((bars + ten).properties(height=24 * len(df) + 40), key=ckey("hours"))
 
 
 def rival_expander(p: dict, rw: dict) -> None:
     pl, a, s, m = p["place"], p.get("analysis") or {}, p.get("stats") or {}, p.get("menu") or {}
     status = rw.get("status", "n/a")
-    with st.expander(f"{pl['name']} · {status} · Google {pl.get('rating')} ({pl.get('review_count')})"):
+    with st.expander(f"{pl['name']} · {status} · Google {stars(pl.get('rating'))} · {n_reviews(pl.get('review_count'))}"):
         st.markdown(badge(status, STATUS_COLOR.get(status, "gray")) + badge(pl.get("quadrant") or rw.get("quadrant") or "n/a", "blue")
                     + "".join(badge(f"{t['keyword']} ({t['mentions']})", "teal") for t in a.get("known_for") or []),
                     unsafe_allow_html=True)
@@ -297,7 +396,7 @@ def rival_expander(p: dict, rw: dict) -> None:
             st.markdown(f"**Positioning (from reviews):** {a['summary']}")
         c1, c2, c3, c4 = st.columns(4)
         last = s.get("last30_avg")
-        c1.metric("Google rating", pl.get("rating"), help=f"{pl.get('review_count')} reviews")
+        c1.metric("Google rating", stars(pl.get("rating")), help=n_reviews(pl.get("review_count")))
         c2.metric(f"Last 30 days (n={s.get('last30_count', 0)})", "n/a" if last is None else f"{last:.1f}",
                   delta=None if last is None or pl.get("rating") is None else round(last - pl["rating"], 1))
         c3.metric("Owner reply rate", "n/a" if s.get("owner_response_rate") is None else f"{s['owner_response_rate']:.0%}")
@@ -334,8 +433,8 @@ def render_s1(run) -> None:
     analyzed = sum((p.get("analysis") or {}).get("reviews_analyzed") or 0 for p in profs)
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Rivals in the area", len(uni), help=f"Deep set: {', '.join(comp.get('deep_set') or [])}")
-    c2.metric("Average Google rating", f"{statistics.mean(ratings):.2f}" if ratings else "n/a")
-    c3.metric("Reviews analyzed", analyzed if profs else "…")
+    c2.metric("Average Google rating", stars(statistics.mean(ratings)) if ratings else "n/a")
+    c3.metric("Reviews analyzed", f"{analyzed:,}" if profs else "…")
     c4.metric("Median benchmark price", money((sig.get("price_ladder") or {}).get("median")) if sig else "…")
     if sig:
         l, r = st.columns([3, 2])
@@ -387,12 +486,12 @@ def render_s2(run) -> None:
                "y": alt.Y("theme:N", sort=order, title=None)}
         rect = alt.Chart(df).mark_rect(stroke="white", strokeWidth=2).encode(
             **enc, color=alt.Color("value:N", scale=alt.Scale(domain=["praised", "mixed", "complained", "no data"],
-                                                              range=["#2e7d32", "#f0a020", "#c62828", "#d5d9df"]),
+                                                              range=[GREEN, AMBER, RED, GRAY]),
                                    legend=alt.Legend(orient="bottom", title=None)),
             tooltip=["rival", "theme", "value", "count", "praise", "complaints", "quote", "date", "source"])
         txt = alt.Chart(df).transform_filter("datum.count > 0").mark_text(fontSize=11, color="white").encode(**enc, text="count:Q")
         st.markdown("**Pain matrix** (cell = mentions; hover for a verbatim quote)")
-        st.altair_chart((rect + txt).properties(height=34 * len(order) + 60), key=ckey("pain"))
+        show_chart((rect + txt).properties(height=34 * len(order) + 60), key=ckey("pain"))
         cs = sig.get("complaint_share") or []
         wide = [c for c in cs if c["share"] >= 0.5]
         stakes = [t for t, v in (sig.get("theme_totals") or {}).items() if v["mentions"] and v["neg"] / v["mentions"] <= 0.2]
@@ -403,7 +502,7 @@ def render_s2(run) -> None:
         st.markdown("**Who comes here**")
         if seg:
             sdf = pd.DataFrame([{"segment": k, "mentions": v} for k, v in seg.items()])
-            st.altair_chart(alt.Chart(sdf).mark_bar(color="#1e63b6", cornerRadiusEnd=3).encode(
+            show_chart(alt.Chart(sdf).mark_bar(color=TEAL, cornerRadiusEnd=3).encode(
                 y=alt.Y("segment:N", sort="-x", title=None), x=alt.X("mentions:Q", title="review mentions"),
                 tooltip=["segment", "mentions"]).properties(height=30 * len(sdf) + 40), key=ckey("segments"))
     sources_box([], review_counts(run))
@@ -717,8 +816,14 @@ with st.sidebar:
     demo = st.toggle("Demo mode", value=True, help="Replays the latest saved run stage by stage. No API calls.")
     run_btn = st.button("Run", type="primary")
     st.divider()
-    fu = serp_footer()
-    st.caption(f"SerpApi searches left: {fu.get('plan_searches_left', 'n/a')} · SERPAPI_MODE: {serp.mode()}")
+    if demo:
+        _saved = bs.latest_run(concept, area) or bs.latest_run() or {}
+        fu = ((_saved.get("usage") or {}).get("serpapi") or {})
+        left_note = " (as of the saved run)"
+    else:
+        fu, left_note = serp_footer(), ""
+    left = fu.get("plan_searches_left")
+    st.caption(f"SerpApi searches left: {'n/a' if left is None else f'{left:,}'}{left_note} · SERPAPI_MODE: {serp.mode()}")
 
 st.title("Block Scout")
 st.caption("Local market intelligence for Seattle small businesses · Claude + Tavily")
