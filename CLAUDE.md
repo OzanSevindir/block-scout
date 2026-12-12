@@ -16,3 +16,15 @@ Models: claude-sonnet-5-5 (low effort) for extraction; claude-opus-5-5 for verdi
 - Tag every stage with its source: Tavily List / Entity / Search / Monitor / Research, Google reviews (SerpApi), or Claude.
 - Work in small steps. After each step: run it, show the output, commit, then STOP and wait for the next instruction.
 - Never print API keys.
+
+## Product spec (locked)
+Demo persona: someone opening a boba shop (Open), then the same owner watching rivals after opening (Operate). The engine works for any concept and neighborhood.
+Open report sections, titled as questions:
+1. Who am I up against? Rival table, rating x review-volume quadrant (Leaders, Hidden gems, Vulnerable incumbents, Strugglers), price ladder, map, rival profiles.
+2. What do customers love and hate here? Pain matrix (themes x rivals) with counts and verbatim quotes; market-wide pain points vs table stakes.
+3. Where's the gap? Opportunity cards: gap, evidence with counts, the play. Covers menu, hours, price and owner-reply gaps.
+4. Who are the customers? Segments, what they want, when they come.
+5. Should I open, and how? Verdict, positioning, price point, 3-5 win plays, risks.
+Operate sections: What changed since last check? Who's slipping or rising? What should I do this week? (3 moves with promo copy and an in-store sign.)
+Wording: real business names with neutral, evidence-based language ("customers mention long waits"). Never disparage. Customer-facing copy never names a rival.
+Data sources: Google Maps + Google reviews (SerpApi), Yelp reviews if time (SerpApi), Tavily (menus/prices, press, openings, news, customers), King County food inspections (open data).
