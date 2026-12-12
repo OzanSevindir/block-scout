@@ -91,6 +91,29 @@ a.bs-chip:hover{{border-color:var(--bs-teal);color:var(--bs-teal)!important}}
 .bs-src-group{{margin:8px 0 4px 0;font-size:.82rem;color:var(--bs-muted)}}
 .bs-eq-profile{{min-height:236px}} .bs-eq-gap{{min-height:258px}}
 @media (max-width:1400px){{.bs-eq-profile{{min-height:336px}} .bs-eq-gap{{min-height:372px}}}}
+.bs-header{{display:flex;align-items:center;gap:14px;margin:0}}
+.bs-logo{{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2DD4BF,#0E7490);display:flex;
+  align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(20,184,166,.28)}}
+.bs-title{{font-size:2.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--bs-text)}}
+.bs-subtitle{{color:var(--bs-muted);font-size:.95rem;margin:8px 0 14px 0}}
+.bs-tl{{display:flex;gap:14px;border-top:2px solid #262A36;padding-top:18px;margin:16px 0 8px 0;overflow-x:auto}}
+.bs-tl-item{{flex:1 1 0;min-width:128px;position:relative;background:var(--bs-card);border:1px solid var(--bs-border);
+  border-radius:12px;padding:14px 16px;transition:transform .15s ease,border-color .15s ease}}
+.bs-tl-item:hover{{transform:translateY(-2px);border-color:#353B4B}}
+.bs-tl-item:before{{content:'';position:absolute;top:-26px;left:18px;width:12px;height:12px;border-radius:50%;
+  background:var(--bs-teal);box-shadow:0 0 0 4px #0F1117}}
+.bs-date{{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(20,184,166,.14);color:var(--bs-teal);
+  font-weight:700;font-size:.8rem;margin:2px 6px 2px 0}}
+.bs-sign{{border:3px solid #0B0D12;outline:3px solid #E6E8EE;border-radius:8px;padding:14px 12px;text-align:center;
+  font-weight:900;font-size:1.02rem;letter-spacing:.03em;text-transform:uppercase;background:#F8FAFC;color:#0B0D12;margin:8px 3px 12px 3px}}
+.bs-num-circle{{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:var(--bs-teal);color:#0B0D12;font-weight:800;margin-right:8px;vertical-align:middle}}
+.bs-delta-down{{color:var(--bs-red);font-weight:700}} .bs-delta-up{{color:var(--bs-green);font-weight:700}}
+.bs-eq-watch{{min-height:238px}}
+@media (max-width:1400px){{.bs-eq-watch{{min-height:300px}}}}
+.bs-legend div{{margin:4px 0;font-size:.82rem;color:#C9CDD6}}
+@keyframes bsFade{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
+button[kind="primary"]{{font-weight:700}}
 </style>""", unsafe_allow_html=True)
 
 QUADS = ["Leaders", "Hidden gems", "Vulnerable incumbents", "Strugglers"]
@@ -347,23 +370,35 @@ def headline_sentences(run) -> list[str]:
 
 # ---------- hero ----------
 
-def render_hero(run) -> None:
+def hero_kpis(run) -> list[tuple[str, float | None, str, str]]:
+    comp, sig, strat = D(run, "competitors") or {}, D(run, "signals") or {}, D(run, "strategy") or {}
+    return [("Rivals mapped", len(comp.get("universe") or []) if comp else None, "int", ""),
+            ("Reviews read", reviews_read(run) if D(run, "profiles") else None, "int", ""),
+            ("Median price", (sig.get("price_ladder") or {}).get("median"), "money", ""),
+            ("Our price", (strat.get("recommended_price") or {}).get("price"), "money", "teal")]
+
+
+def fmt_kpi(v, kind: str, frac: float | None) -> str:
+    if v is None or frac is None:
+        return "…"
+    x = v * frac
+    return f"{int(round(x)):,}" if kind == "int" else money(x)
+
+
+def render_hero(run, frac: float | None = 1.0) -> None:
+    """frac=None hides KPI values (replay in progress); 0..1 animates the count-up."""
     if not run:
         html_block('<div class="bs-hero"><span class="bs-pill" style="background:#2A2F3D;color:#C9CDD6">Ready</span>'
                    '<div class="bs-hero-pos">Set a concept and a neighborhood in the sidebar, then press <b>Run</b>. '
                    'Demo mode replays the latest saved run with no API calls.</div></div>')
         return
-    strat, comp, sig = D(run, "strategy") or {}, D(run, "competitors") or {}, D(run, "signals") or {}
+    strat = D(run, "strategy") or {}
     label, color = VERDICT.get(strat.get("verdict"), ("Scouting…", "#2A2F3D"))
     text_color = "#0B0D12" if strat.get("verdict") in VERDICT else "#C9CDD6"
     pos = first_sentence(strat.get("positioning")) or f"Scouting {esc(run.get('concept'))} in {esc(run.get('area'))}…"
     conf = f'<span class="bs-muted" style="margin-left:10px">confidence: {esc(strat.get("confidence"))}</span>' if strat.get("confidence") else ""
-    rec = (strat.get("recommended_price") or {}).get("price")
-    kpis = [("Rivals mapped", f"{len(comp.get('universe') or []):,}" if comp else "…", ""),
-            ("Reviews read", f"{reviews_read(run):,}" if D(run, "profiles") else "…", ""),
-            ("Median price", money((sig.get("price_ladder") or {}).get("median")) if sig else "…", ""),
-            ("Our price", money(rec) if rec else "…", "teal")]
-    chips = "".join(f'<div class="bs-kpi {c}"><b>{esc(v)}</b><span>{esc(k)}</span></div>' for k, v, c in kpis)
+    chips = "".join(f'<div class="bs-kpi {c}"><b>{esc(fmt_kpi(v, kind, frac))}</b><span>{esc(k)}</span></div>'
+                    for k, v, kind, c in hero_kpis(run))
     html_block(f'<div class="bs-hero"><span class="bs-muted">{esc(run.get("concept"))} · {esc(run.get("area"))}, Seattle'
                f' · {esc(run.get("as_of"))}</span><br><span class="bs-pill" style="background:{color};color:{text_color}">'
                f'{esc(label)}</span>{conf}<div class="bs-hero-pos">{esc(pos)}</div><div class="bs-kpis">{chips}</div></div>')
@@ -1144,64 +1179,129 @@ def render_built(run) -> None:
 
 # ---------- run your business ----------
 
+CAL_EFFECT = {"finals": ("▲", "late-night demand", GREEN), "break": ("▼", "walk-in traffic", AMBER),
+              "quarter_start": ("▲", "new customers", GREEN), "wage": ("▲", "labor cost", RED),
+              "rain": ("▼", "foot traffic", AMBER)}
+
+
+def _md(d: date) -> str:
+    return f"{d:%b} {d.day}"
+
+
+def cal_dates(c: dict) -> str:
+    if c.get("recurring_months"):
+        return "Oct to Apr"
+    s, e = date.fromisoformat(c["start"]), date.fromisoformat(c["end"])
+    if s == e:
+        return _md(s)
+    return f"{_md(s)} to {e.day}" if s.month == e.month else f"{_md(s)} to {_md(e)}"
+
+
 def coming_up(as_of: date) -> None:
-    items = plays.calendar_within(as_of, 30)
-    html_block('<div class="bs-h3">Coming up (next 30 days)</div>')
+    items = sorted(plays.calendar_within(as_of, 30), key=lambda c: c["days_until"])
+    html_block('<div class="bs-h3">Coming up · next 30 days</div>')
     if not items:
         empty_state("Nothing in the local calendar for the next 30 days.")
         return
-    for col, c in zip(st.columns(len(items)), items):
-        when = (f"ongoing until {c['end']}" if c.get("end") and c["status"] == "ongoing"
-                else "in season" if c.get("recurring_months") else f"{c['start']} · in {c['days_until']} days")
-        link = f"<a href='{esc(c['source_url'])}'>source</a>" if c.get("source_url") else "<span class='bs-muted'>seasonal pattern</span>"
-        col.markdown(f'<div class="bs-card"><span class="bs-muted">{esc(when)}</span><br><b>{esc(c["name"])}</b><br>'
-                     f'{esc(c.get("demand_effect"))}<br>{link}</div>', unsafe_allow_html=True)
+    cards = []
+    for c in items:
+        arrow, what, color = CAL_EFFECT.get(c.get("kind"), ("•", "", GRAY))
+        when = "now" if c["status"] == "ongoing" else f"in {c['days_until']} days"
+        link = (f"<a class='bs-chip' href='{esc(c['source_url'])}' target='_blank'>{esc(bs._domain(c['source_url']))}</a>"
+                if c.get("source_url") else "<span class='bs-muted'>seasonal pattern</span>")
+        effect = next((x.get("demand_effect") for x in plays.LOCAL_CALENDAR if x["id"] == c.get("id")), None) or c.get("demand_effect") or ""
+        cards.append(f'<div class="bs-tl-item"><span class="bs-date">{esc(cal_dates(c))}</span> '
+                     f'<span class="bs-muted" style="white-space:nowrap">{esc(when)}</span><div class="bs-card-title" style="font-size:1rem">{esc(c["name"])}</div>'
+                     f'<div style="color:{color};font-weight:700;margin-bottom:4px">{arrow} {esc(what)}</div>'
+                     f'<div class="bs-muted" style="margin-bottom:8px">{esc(effect)}</div>{link}</div>')
+    html_block(f'<div class="bs-tl">{"".join(cards)}</div>')
 
 
 def rival_card(r: dict) -> None:
     status = r.get("status") or "n/a"
     n = r.get("last_30d_text_count") if status in ("Rough patch", "Early warning") else r.get("last_30d_count")
-    html_block(f"<b>{esc(r['name'])}</b><br>{badge(f'{status} · n={n or 0}', STATUS_COLOR.get(status, 'gray'), GLOSSARY.get(status))}")
     last, overall = r.get("last_30d_rating"), r.get("rating")
-    c1, c2 = st.columns(2)
-    c1.metric("Last 30 days", "n/a" if last is None else f"{last:.1f}",
-              delta=None if last is None or overall is None else f"{last - overall:+.1f} vs {overall}")
-    c2.metric("New in 7 days", r.get("new_last_7d", 0))
-    st.caption(f"Owner reply rate: {'n/a' if r.get('reply_rate') is None else format(r['reply_rate'], '.0%')} · "
-               f"{r.get('status_reason') or ''}")
-    low = r.get("newest_low_review")
-    if low:
-        html_block(f'<span class="bs-quote">"{esc(low["quote"])}"</span><br><span class="bs-muted">'
-                   f'{esc((low.get("iso_date") or "")[:10])} · {int(low.get("rating") or 0)} star · {esc(low.get("source"))}</span>')
+    if last is not None and overall is not None:
+        d = last - overall
+        delta = (f'<span class="{"bs-delta-down" if d < 0 else "bs-delta-up"}">{"▼" if d < 0 else "▲"} {abs(d):.1f}</span>'
+                 f' <span class="bs-muted">vs {stars(overall)} overall</span>')
     else:
-        st.caption("No recent 1-2 star quote.")
+        delta = f'<span class="bs-muted">no reviews in 30 days · {stars(overall)} overall</span>'
+    reply = "n/a" if r.get("reply_rate") is None else format(r["reply_rate"], ".0%")
+    html_block(f'<div class="bs-card bs-eq-watch" style="margin-bottom:6px"><div class="bs-card-title" style="margin-top:0">{esc(r["name"])}</div>'
+               f'{badge(f"{status} · n={n or 0}", STATUS_COLOR.get(status, "gray"), GLOSSARY.get(status))}'
+               f'<div style="margin-top:10px"><span class="bs-muted">Last 30 days</span><br>'
+               f'<span class="bs-big">{stars(last) if last is not None else "n/a"}</span> {delta}</div>'
+               f'<div style="margin-top:8px">New reviews in 7 days: <b>{r.get("new_last_7d", 0)}</b> · Owner replies: <b>{reply}</b></div>'
+               f'<div class="bs-muted" style="margin-top:6px">{esc(r.get("status_reason") or "")}</div></div>')
+    low = r.get("newest_low_review")
+    with st.expander("Newest 1-2 star review"):
+        if low:
+            html_block(f'<span class="bs-quote">"{esc(low["quote"])}"</span><br><span class="bs-muted">'
+                       f'{esc((low.get("iso_date") or "")[:10])} · {int(low.get("rating") or 0)} star · {esc(low.get("source"))}</span>')
+        else:
+            st.caption("None in the fetched reviews.")
 
 
-def move_card(m: dict) -> None:
+def move_card(i: int, m: dict) -> None:
     lane = m.get("lane") or (plays.PLAY_BY_ID.get(m.get("play_id")) or {}).get("lane") or "n/a"
-    tags = badge(lane, LANE_COLOR.get(lane, "gray")) + (
-        badge("Claude's idea", "violet") if m.get("play_id") is None else badge(f"Playbook #{m['play_id']}", "teal"))
-    html_block(f'{tags}<h4 style="margin:4px 0">{esc(m.get("move"))}</h4><b>Why now:</b> {esc(m.get("why_now"))}<br>'
-               f'<b>When:</b> {esc(m.get("when"))}')
-    st.markdown("**Instagram caption**")
+    t_label, t_color = (("Claude's idea", "violet") if m.get("play_id") is None else (f"Playbook #{m['play_id']}", "teal"))
+    ss = sentences(m.get("move")) or [m.get("move") or ""]
+    when = m.get("when") or ""
+    days = [date.fromisoformat(d) for d in re.findall(r"\d{4}-\d{2}-\d{2}", when)]
+    if len(days) >= 2:
+        when_short = f"{_md(min(days))} to {_md(max(days))}"
+    elif days:
+        when_short = f"from {_md(days[0])}"
+    else:
+        when_short = re.split(r"[;(,]", when)[0].strip()
+        when_short = when_short if len(when_short) <= 32 else when_short[:31] + "…"
+    html_block(f'<div><span class="bs-num-circle">{i}</span>{badge(lane, LANE_COLOR.get(lane, "gray"))}{badge(t_label, t_color)}</div>'
+               f'<div class="bs-card-title">{esc(ss[0])}</div>'
+               + (f'<div class="bs-muted" style="margin-bottom:8px">{esc(" ".join(ss[1:]))}</div>' if len(ss) > 1 else "")
+               + f'<span class="bs-date" title="{esc(when)}">When · {esc(when_short)}</span>'
+               f'<div style="margin-top:10px"><span class="bs-muted">Why now</span><br>{bold_numbers(" ".join(sentences(m.get("why_now"))[:3]))}</div>')
+    html_block('<div class="bs-muted" style="margin:10px 0 2px 0">Instagram caption (copy button on hover)</div>')
     st.code(m.get("promo_copy") or "", language=None, wrap_lines=True)
-    html_block(f'<div class="bs-card" style="text-align:center;font-size:1.15rem;font-weight:700">'
-               f'{esc(m.get("in_store_sign"))}</div><span class="bs-muted">KPI: {esc(m.get("kpi"))}</span>')
+    html_block(f'<div class="bs-muted" style="margin-top:6px">In-store sign</div><div class="bs-sign">{esc(m.get("in_store_sign"))}</div>'
+               f'<span class="bs-kpichip">KPI · {esc(m.get("kpi"))}</span>')
 
 
-def render_check(res: dict) -> None:
-    st.markdown(f"**Checked at {esc(res.get('checked_at'))}**")
+SENSITIVE = re.compile(r"hospital|passed away|died|illness|injur|accident|funeral|gofundme", re.I)
+
+
+def render_check(res: dict, label: str) -> None:
+    html_block(f'<div class="bs-muted" style="margin:6px 0">{esc(label)}: {esc(res.get("checked_at"))} · '
+               f'Tavily Monitor (news, past week) + Google reviews (SerpApi)</div>')
     for n in res.get("notes") or []:
         st.caption(n)
     news = res.get("news") or []
-    new_news = [x for x in news if x.get("new")]
-    st.markdown(f"**News this week** ({len(news)} found, {len(new_news)} new) · Tavily Monitor")
-    for x in sorted(news, key=lambda x: not x.get("new")):
-        html_block((badge("NEW", "red") if x.get("new") else badge("seen", "gray"))
-                   + f"<b>{esc(x['rival'])}</b>: <a href='{esc(x['url'])}'>{esc(x.get('title'))}</a> "
-                   f"<span class='bs-muted'>{esc(x.get('domain'))} · {esc(x.get('published_date') or 'date n/a')}</span>")
-    if not news:
-        st.caption("No news naming these rivals in the past week.")
+    personal = [x for x in news if SENSITIVE.search(f"{x.get('title')} {x.get('snippet')}")]
+    public = [x for x in news if x not in personal]
+    new_news = [x for x in public if x.get("new")]
+    new_revs = [r for r in res.get("reviews") or [] if r.get("new")]
+    html_block('<div class="bs-h3">New since last check</div>')
+    rows = [f'<div style="margin-bottom:8px">{badge("NEW", "teal")}<b>{esc(x["rival"])}</b>: '
+            f'<a href="{esc(x["url"])}" target="_blank">{esc(x.get("title"))}</a> '
+            f'<span class="bs-chip">{esc(x.get("domain"))}</span><span class="bs-muted">{esc(re.sub(r"\s+\d{2}:\d{2}:\d{2}.*$", "", x.get("published_date") or ""))}</span></div>'
+            for x in new_news]
+    rows += [f'<div style="margin-bottom:8px">{badge("NEW", "teal")}<b>{esc(r["rival"])}</b> · {int(r.get("rating") or 0)} star · '
+             f'{esc((r.get("iso_date") or "")[:10])} <span class="bs-chip">Google review</span><br>'
+             f'<span class="bs-quote">{esc((r.get("snippet") or "(rating only, no text)")[:280])}</span></div>' for r in new_revs]
+    if rows:
+        html_block("".join(rows))
+    else:
+        empty_state("Nothing new since the last check.")
+    seen = [x for x in public if not x.get("new")]
+    if seen:
+        with st.expander(f"Already seen ({len(seen)})"):
+            html_block("".join(f'<div>{esc(x["rival"])}: <a href="{esc(x["url"])}" target="_blank">{esc(x.get("title"))}</a> '
+                               f'<span class="bs-chip">{esc(x.get("domain"))}</span></div>' for x in seen))
+    if personal:
+        with st.expander(f"Personal news about a rival (hidden by default) · {len(personal)}"):
+            st.caption("Items about a person's health, death, accidents or fundraisers. Never used for moves.")
+            html_block("".join(f'<div>{esc(x["rival"])}: <a href="{esc(x["url"])}" target="_blank">{esc(x.get("title"))}</a> '
+                               f'<span class="bs-chip">{esc(x.get("domain"))}</span></div>' for x in personal))
 
 
 def render_operate(run) -> None:
@@ -1209,9 +1309,12 @@ def render_operate(run) -> None:
     if not sig:
         empty_state("Run a scout first (sidebar). This tab is built from the same run.")
         return
-    st.subheader("You've opened. Here's your rivals' week.")
-    src_badge("Rival watch: Google + Yelp reviews (SerpApi) · moves: Claude (Opus) · calendar: UW, KIRO 7")
     as_of = date.fromisoformat(run.get("as_of") or date.today().isoformat())
+    end = as_of + timedelta(days=6)
+    html_block(f'<div class="bs-section">This week for your shop</div>'
+               f'<div class="bs-muted" style="margin-bottom:6px">{_md(as_of)} to {_md(end)}, {end.year} · '
+               f'You\'ve opened. Here\'s your rivals\' week.</div>')
+    src_badge("Rival watch: Google + Yelp reviews (SerpApi) · moves: Claude (Opus) · calendar: UW, KIRO 7")
     safe("Coming up", coming_up, as_of)
     rws = sorted(sig.get("rival_watch") or [], key=lambda r: bs.STATUS_ORDER.get(r.get("status"), 9))
     key = f"{run.get('concept')}|{run.get('area')}|{run.get('as_of')}|{len(rws)}"
@@ -1220,41 +1323,55 @@ def render_operate(run) -> None:
             if r.get("status") in ("Rough patch", "Early warning"):
                 st.toast(f"{r['name']}: {r['status']} · {r.get('status_reason')}", icon="⚠️")
         st.session_state.toasted = key
-    html_block('<div class="bs-h3">Rival watch</div>')
+    html_block(f'<div class="bs-h3">Rival watch {tip("Early warning")}</div>')
+    how("Rough patch and Early warning first. n = recent reviews behind the status.")
     cols = st.columns(3)
     for i, r in enumerate(rws):
         with cols[i % 3]:
-            with st.container(border=True):
-                safe(r["name"], rival_card, r)
+            safe(r["name"], rival_card, r)
+    if not rws:
+        empty_state("No rivals to watch in this run.")
     mv = D(run, "moves") or {}
     html_block('<div class="bs-h3">3 moves this week</div>')
     if mv.get("error"):
         st.warning(f"Moves failed: {mv['error']}")
-    for col, m in zip(st.columns(3), mv.get("moves") or []):
+    moves = mv.get("moves") or []
+    if not moves and not mv.get("error"):
+        empty_state("No moves in this run.")
+    for i, (col, m) in enumerate(zip(st.columns(3), moves), 1):
         with col:
             with st.container(border=True):
-                safe("Move", move_card, m)
+                safe("Move", move_card, i, m)
     html_block('<div class="bs-h3">Check rivals now</div>')
     st.caption("Live check (also in demo mode): a Tavily news search per rival (past week), plus the newest Google "
                "reviews for Rough patch / Early warning rivals unless SERPAPI_MODE=cache_only (max 6 SerpApi calls, "
-               "credit guard on).")
-    if st.button("Check rivals now", key="check_rivals"):
+               "credit guard on). Personal news about a rival is hidden and never used for moves.")
+    if st.button("Check rivals now", key="check_rivals", icon=":material/radar:"):
         with st.spinner("Checking rivals (Tavily news + Google reviews)..."):
             try:
                 st.session_state.check = bs.check_rivals(run)
             except Exception as e:  # noqa: BLE001
                 st.session_state.check = {"notes": [f"Check failed: {type(e).__name__}: {e}"]}
     if st.session_state.get("check"):
-        safe("Check rivals", render_check, st.session_state.check)
+        safe("Check rivals", render_check, st.session_state.check, "This check")
+    else:
+        try:
+            snap = bs.load_run(bs.watch_path(run["concept"], run["area"]))
+        except (OSError, ValueError, KeyError):
+            snap = None
+        if snap and snap.get("last_result"):
+            safe("Last check", render_check, snap["last_result"], "Last check")
+        else:
+            empty_state("No check yet. Press Check rivals now to pull this week's news and reviews.")
 
 
 # ---------- page ----------
 
-def render_open(run, hero_slot, slots, final: bool = True) -> None:
+def render_open(run, hero_slot, slots, final: bool = True, replaying: bool = False) -> None:
     st.session_state.render_pass = st.session_state.get("render_pass", 0) + 1
     st.session_state.final_pass = final
     with hero_slot.container():
-        safe("Hero", render_hero, run)
+        safe("Hero", render_hero, run, None if replaying else 1.0)
     for name, fn in (("overview", render_overview), ("competition", render_competition), ("customers", render_customers),
                      ("gaps", render_gaps), ("plan", render_plan)):
         with slots[name].container():
@@ -1276,12 +1393,26 @@ def replay(saved: dict, delay: float = 0.4):
     yield {"type": "done", "run_path": None}
 
 
+LOGO = ('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B0D12" stroke-width="2.3" '
+        'stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/>'
+        '<circle cx="12" cy="10.5" r="2.4"/></svg>')
+FADE_CSS = "<style>.bs-card,.bs-insight,.bs-hero,.bs-tl-item{animation:bsFade .5s ease both}</style>"
+LEGEND = [("map", "Google Maps + Google reviews · SerpApi"), ("reviews", "Yelp + Yelp reviews · SerpApi"),
+          ("travel_explore", "Tavily List · Entity · Search · Monitor"), ("menu_book", "Claude Sonnet 5.5 reads reviews and menus"),
+          ("psychology", "Claude Opus 5.5 decides verdict, plays, moves"), ("calculate", "Python computes every count and score")]
+
+style_slot = st.empty()
 with st.sidebar:
-    st.header("Scout a block")
+    html_block('<div class="bs-h3" style="font-size:1.15rem">Scout a block</div>'
+               '<div class="bs-muted" style="margin-bottom:8px">A business idea and a Seattle neighborhood.</div>')
     concept = st.text_input("Concept", "bubble tea")
     area = st.text_input("Neighborhood", "University District")
     demo = st.toggle("Demo mode", value=True, help="Replays the latest saved run stage by stage. No API calls.")
-    run_btn = st.button("Run", type="primary")
+    run_btn = st.button("Run", type="primary", width="stretch", icon=":material/play_arrow:")
+    st.divider()
+    html_block('<div class="bs-muted" style="margin-bottom:4px">Sources</div><div class="bs-legend">'
+               + "".join(f'<div><span class="bs-icon" style="font-size:16px">{i}</span>{esc(t)}</div>' for i, t in LEGEND)
+               + "</div>")
     st.divider()
     if demo:
         _saved = bs.latest_run(concept, area) or bs.latest_run() or {}
@@ -1292,8 +1423,8 @@ with st.sidebar:
     left = fu.get("plan_searches_left")
     st.caption(f"SerpApi searches left: {'n/a' if left is None else f'{left:,}'}{left_note} · SERPAPI_MODE: {serp.mode()}")
 
-st.title("Block Scout")
-st.caption("Local market intelligence for Seattle small businesses · Claude + Tavily")
+html_block(f'<div class="bs-header"><div class="bs-logo">{LOGO}</div><div class="bs-title">Block Scout</div></div>'
+           '<div class="bs-subtitle">Local market intelligence for Seattle small businesses · Claude + Tavily</div>')
 tab_open, tab_run = st.tabs([":material/storefront: Open a business", ":material/trending_up: Run your business"])
 with tab_open:
     status_slot = st.empty()
@@ -1322,6 +1453,8 @@ if run_btn:
         with status_slot.container():
             status = st.status(f"Scouting {run['concept']} in {run['area']}"
                                + (" (demo replay of a saved run, no API calls)" if demo else ""), expanded=True)
+        if demo:
+            style_slot.markdown(FADE_CSS, unsafe_allow_html=True)
         try:
             for ev in events:
                 if ev["type"] == "stage":
@@ -1329,10 +1462,15 @@ if run_btn:
                     label, src = STAGES.get(ev["name"], (ev["name"], ev["source"]))
                     err = ev["data"].get("error") if isinstance(ev["data"], dict) else None
                     status.write(f"{'⚠️' if err else '✅'} **{label}** · {src}" + (f" · {err}" if err else ""))
-                    render_open(run, hero_slot, slots, final=False)
+                    render_open(run, hero_slot, slots, final=False, replaying=demo)
                 else:
                     final = saved if demo else bs.load_run(ev["run_path"])
                     run.update(usage=final.get("usage"), timings=final.get("timings"), path=ev.get("run_path"))
+            if demo:  # KPI chips count up (~0.6 s), replay only
+                for i in range(1, 13):
+                    with hero_slot.container():
+                        safe("Hero", render_hero, run, i / 12)
+                    time.sleep(0.05)
             status.update(label=f"Done: {run['concept']} in {run['area']}", state="complete", expanded=False)
         except Exception as e:  # noqa: BLE001
             status.update(label=f"Stopped: {type(e).__name__}: {e}", state="error")

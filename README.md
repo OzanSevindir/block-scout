@@ -2,6 +2,22 @@
 
 Block Scout is a local market analyst for Seattle small businesses. Enter a business idea and a neighborhood: it maps the competitors nearby, reads hundreds of their Google and Yelp reviews, pulls their menus and prices with Tavily, and weighs local signals like UW's calendar and Seattle's January wage change. Then it shows where the market is failing and the plays to win, with a quote or source behind every claim. After you open, it watches your rivals and hands you three ready-to-post moves each week.
 
+## Screenshots
+
+**Open a business: the answer first.** Verdict, positioning, KPIs, headline insights and the rival map.
+
+![Overview: verdict, KPIs, headline insights and map](docs/screenshots/overview.png)
+
+**Competition.** Rating x review-volume quadrant, price ladder, opening hours and rival profiles.
+
+![Competition: quadrant, price ladder, hours and rival profiles](docs/screenshots/competition.png)
+
+**Run your business.** The coming-up calendar, rival watch, this week's 3 moves with ready-to-post copy, and the latest rival check.
+
+![Run your business: calendar, rival watch, weekly moves](docs/screenshots/run-your-business.png)
+
+Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chromium; dev-only: `pip install playwright && python -m playwright install chromium`).
+
 ## How it works
 
 ```

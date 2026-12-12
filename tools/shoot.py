@@ -85,8 +85,9 @@ def shoot(url: str, w: int, h: int) -> list[str]:
         browser = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
         page.goto(url, wait_until="networkidle")
-        page.get_by_role("button", name="Run", exact=True).wait_for(timeout=60000)
-        page.get_by_role("button", name="Run", exact=True).click()
+        run_btn = page.get_by_role("button", name=re.compile(r"(^|\s)Run$"))  # label may carry an icon ligature
+        run_btn.wait_for(timeout=60000)
+        run_btn.click()
         page.get_by_text("Done:", exact=False).first.wait_for(timeout=120000)
         try:  # let the script finish and toasts go away
             page.locator('[data-testid="stStatusWidget"]').wait_for(state="detached", timeout=20000)
