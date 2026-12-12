@@ -1,0 +1,79 @@
+# Block Scout
+
+Block Scout is a local market analyst for Seattle small businesses. Enter a business idea and a neighborhood: it maps the competitors nearby, reads hundreds of their Google and Yelp reviews, pulls their menus and prices with Tavily, and weighs local signals like UW's calendar and Seattle's January wage change. Then it shows where the market is failing and the plays to win, with a quote or source behind every claim. After you open, it watches your rivals and hands you three ready-to-post moves each week.
+
+## How it works
+
+```
++-----------+     +--------------+     +-----------+     +-----------+     +-----------+
+|  Collect  | --> |  Understand  | --> |  Compute  | --> |  Decide   | --> |   Show    |
++-----------+     +--------------+     +-----------+     +-----------+     +-----------+
+  SerpApi           Claude              Python            Claude            Streamlit
+  Tavily            Sonnet 5.5                            Opus 5.5
+```
+
+1. **Collect**
+   - SerpApi: Google Maps (the market universe), Google reviews and Yelp reviews.
+   - Tavily **List**: best-of searches, keeping only pages that name a rival.
+   - Tavily **Entity**: each rival's menu and prices, via Search and then Extract.
+   - Tavily **Search**: openings news and trends.
+   - Tavily **Monitor**: the "Check rivals now" button, which pulls the past week's news per rival.
+2. **Understand** (Claude Sonnet 5.5): tags every review with themes, sentiment, wishes and customer segments, and reads menu pages for benchmark prices and signature items.
+3. **Compute** (Python): every count, the rating x review-volume quadrant, the price ladder, the late-hours gap, opportunity scores, rival status, and which plays' conditions are met.
+4. **Decide** (Claude Opus 5.5): verdict, positioning, 4Ps, ERRC (eliminate / reduce / raise / create), win plays adapted from a 14-play catalog plus one original idea, and 3 weekly moves with an Instagram caption and an in-store sign.
+5. **Show** (Streamlit): two tabs, **Open a business** (the market report) and **Run your business** (rival watch, coming-up calendar, this week's moves).
+
+## Trust
+
+- Every quote is checked word for word against the fetched reviews. Quotes that don't match are dropped.
+- Counts, ratings, shares and scores come from Python, not from the model.
+- Prices are kept only if they appear on the menu page; delivery-app prices are flagged as likely marked up.
+- Every web claim links to its source page, and each report section has a Sources panel.
+- SerpApi calls are cached for 24 h and credit-guarded: the free Account API is checked once per run, and live calls stop at 40 searches this hour, fewer than 20 plan searches left, or 20 calls in one run.
+
+## Setup
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Create `.env` in the project folder:
+
+```
+ANTHROPIC_API_KEY=...
+TAVILY_API_KEY=...
+SERPAPI_API_KEY=...
+# SERPAPI_MODE=cache_only   # for demos: never call SerpApi, serve cached responses
+```
+
+Run the app:
+
+```powershell
+streamlit run app.py
+```
+
+Turn **Demo mode** off for the first run. Demo mode replays the latest saved run from `runs/` with no API calls, and a fresh clone has none yet. You can also run the engine from the command line:
+
+```powershell
+python block_scout.py "bubble tea" "University District"
+```
+
+## Files
+
+| File | Role |
+|---|---|
+| `app.py` | Streamlit UI |
+| `block_scout.py` | Open engine: competitors, profiles, signals, analysis, strategy, moves, rival check |
+| `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging, rough-patch flag |
+| `plays.py` | Local calendar, play catalog, play conditions |
+| `serp.py` | SerpApi client with cache and credit guard |
+| `tavily_tools.py` | Tavily client with cached search and extract |
+| `llm.py` | Claude client and structured JSON helper |
+| `cache.py` | 24 h JSON file cache |
+| `probe.py`, `smoke.py` | Data probe and API smoke test |
+
+`cache/` and `runs/` stay out of git because they hold copied review text.
+
+Built at Claude Community x Tavily Build Day, Seattle, Dec 12 2026.
