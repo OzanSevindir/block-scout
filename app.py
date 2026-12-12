@@ -73,6 +73,24 @@ a.bs-chip:hover{{border-color:var(--bs-teal);color:var(--bs-teal)!important}}
   border:1px solid var(--bs-muted);color:var(--bs-muted);font-size:.66rem;margin-left:4px;cursor:help;
   vertical-align:middle;font-weight:700}}
 .bs-h3{{font-size:1.05rem;font-weight:700;margin:6px 0 2px 0}}
+.bs-rank{{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 8px;
+  border-radius:999px;background:rgba(20,184,166,.16);color:var(--bs-teal);font-weight:800;font-size:.8rem;margin-right:8px}}
+.bs-card-title{{font-size:1.1rem;font-weight:700;line-height:1.35;margin:8px 0 6px 0;color:var(--bs-text)}}
+.bs-num{{font-size:.9rem;color:#C9CDD6;margin-bottom:10px}}
+.bs-bar{{height:8px;border-radius:999px;background:#262A36;overflow:hidden;margin:6px 0 4px 0;cursor:help}}
+.bs-bar > div{{height:100%;background:linear-gradient(90deg,#0F766E,var(--bs-teal));border-radius:999px}}
+.bs-play{{font-weight:700;margin-top:10px;line-height:1.45}}
+.bs-kpichip{{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(20,184,166,.10);
+  border:1px solid rgba(20,184,166,.35);color:#B7F0E8;font-size:.8rem;margin-top:10px;line-height:1.4}}
+.bs-clamp{{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.bs-errc-h{{padding:7px 14px;border-radius:11px 11px 0 0;font-weight:800;color:#0B0D12;margin:-20px -20px 12px -20px}}
+.bs-ul{{margin:4px 0 0 0;padding-left:18px}} .bs-ul li{{margin-bottom:4px}}
+.bs-icon{{font-family:'Material Symbols Rounded';font-size:20px;vertical-align:-4px;margin-right:6px;color:var(--bs-teal);
+  font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;
+  -webkit-font-feature-settings:'liga';font-feature-settings:'liga'}}
+.bs-src-group{{margin:8px 0 4px 0;font-size:.82rem;color:var(--bs-muted)}}
+.bs-eq-profile{{min-height:236px}} .bs-eq-gap{{min-height:258px}}
+@media (max-width:1400px){{.bs-eq-profile{{min-height:336px}} .bs-eq-gap{{min-height:372px}}}}
 </style>""", unsafe_allow_html=True)
 
 QUADS = ["Leaders", "Hidden gems", "Vulnerable incumbents", "Strugglers"]
@@ -210,19 +228,28 @@ def empty_state(text: str) -> None:
     html_block(f'<div class="bs-card bs-muted" style="text-align:center">{esc(text)}</div>')
 
 
-def sources_box(pages: list[dict], counts: str | None = None) -> None:
-    seen, rows = set(), []
-    for p in pages or []:
-        u = p.get("url")
-        if not u or u in seen:
-            continue
-        seen.add(u)
-        rows.append(f"- [{esc(p.get('title') or u)}]({u}) · {esc(p.get('domain') or bs._domain(u))}")
-    label = f"Sources ({len(rows)} web pages)" if rows else "Sources (reviews)"
-    with st.expander(label, expanded=False):
+def sources_box(groups: list[tuple[str, list[dict], str | None]], counts: str | None = None) -> None:
+    """Clickable domain chips grouped by where they were used; review counts as chips."""
+    seen, blocks, total = set(), [], 0
+    for label, pages, note in groups:
+        chips = []
+        for p in pages or []:
+            u = p.get("url")
+            if not u or u in seen:
+                continue
+            seen.add(u)
+            chips.append(f'<a class="bs-chip" href="{esc(u)}" target="_blank" title="{esc(p.get("title") or u)}">'
+                         f'{esc(p.get("domain") or bs._domain(u))}</a>')
+        if chips:
+            total += len(chips)
+            blocks.append(f'<div class="bs-src-group">{esc(label)}{f" · <i>{esc(note)}</i>" if note else ""}</div>{"".join(chips)}')
+    with st.expander(f"Sources ({total} web pages)" if total else "Sources (reviews)", expanded=False):
         if counts:
-            st.markdown(counts)
-        st.markdown("\n".join(rows) if rows else "_No web pages for this section._")
+            html_block(counts)
+        if blocks:
+            html_block("".join(blocks))
+        elif not counts:
+            st.caption("No web pages behind this section.")
 
 
 def trend_pages(run) -> list[dict]:
@@ -241,13 +268,13 @@ def cites_trend(text: str, run) -> bool:
 
 
 def review_counts(run) -> str:
-    profs = D(run, "profiles") or []
-    lines = []
-    for p in profs:
+    chips = []
+    for p in D(run, "profiles") or []:
         bsrc = (p.get("stats") or {}).get("by_source") or {}
-        parts = [f"{src.title()} {v.get('fetched', 0)} fetched / {v.get('with_text', 0)} with text" for src, v in bsrc.items()]
-        lines.append(f"- **{esc(p['place']['name'])}**: " + "; ".join(parts))
-    return "**Reviews behind this section**\n" + "\n".join(lines) if lines else ""
+        parts = " · ".join(f"{src.title()} {v.get('fetched', 0)}" for src, v in bsrc.items())
+        chips.append(f'<span class="bs-chip" title="reviews fetched per source">{esc(short_name(p["place"]["name"], p["place"].get("yelp_name")))}'
+                     f' · {esc(parts)}</span>')
+    return (f'<div class="bs-src-group">Reviews read · Google and Yelp (SerpApi)</div>{"".join(chips)}') if chips else ""
 
 
 def reviews_read(run) -> int:
@@ -731,22 +758,36 @@ def map_so_what(uni: list[dict]) -> str | None:
 
 # ---------- tab: Competition ----------
 
-def rival_expander(p: dict, rw: dict) -> None:
+Q_BADGE = {"Leaders": "green", "Hidden gems": "sky", "Vulnerable incumbents": "amber", "Strugglers": "red"}
+
+
+def price_text(p: dict) -> str:
+    m, pl = p.get("menu") or {}, p["place"]
+    if m.get("benchmark_price"):
+        return f"{money(m['benchmark_price'])} · {m.get('price_source') or 'menu'}"
+    return f"{pl['yelp_price']} on Yelp" if pl.get("yelp_price") else "no price found"
+
+
+def rival_profile_card(p: dict, rw: dict) -> None:
     pl, a, s, m = p["place"], p.get("analysis") or {}, p.get("stats") or {}, p.get("menu") or {}
-    status = rw.get("status", "n/a")
-    with st.expander(f"{pl['name']} · {status} · Google {stars(pl.get('rating'))} · {n_reviews(pl.get('review_count'))}"):
-        html_block(badge(status, STATUS_COLOR.get(status, "gray"), GLOSSARY.get(status))
-                   + badge(pl.get("quadrant") or rw.get("quadrant") or "n/a", "sky", GLOSSARY.get(pl.get("quadrant") or rw.get("quadrant") or ""))
-                   + "".join(badge(f"{t['keyword']} ({t['mentions']})", "teal") for t in a.get("known_for") or []))
+    q, status = pl.get("quadrant") or rw.get("quadrant"), rw.get("status")
+    n = rw.get("last_30d_text_count") if status in ("Rough patch", "Early warning") else rw.get("last_30d_count")
+    chips = (badge(q, Q_BADGE.get(q, "gray"), GLOSSARY.get(q)) if q else "") + (
+        badge(f"{status} · n={n or 0}", STATUS_COLOR.get(status, "gray"), GLOSSARY.get(status)) if status else "")
+    ratings = f"Google <b>{stars(pl.get('rating'))}</b> ({(pl.get('review_count') or 0):,})"
+    if pl.get("yelp_rating") is not None:
+        ratings += f" · Yelp <b>{stars(pl['yelp_rating'])}</b> ({(pl.get('yelp_review_count') or 0):,})"
+    known = "".join(f'<span class="bs-chip">{esc(t["keyword"])} · {t["mentions"]}</span>' for t in a.get("known_for") or [])
+    html_block(f'<div class="bs-card bs-eq-profile" style="margin-bottom:6px"><div class="bs-card-title" style="margin-top:0">{esc(pl["name"])}</div>'
+               f'{chips}<div style="margin:8px 0 4px 0">{ratings}</div>'
+               f'<div class="bs-muted" style="margin-bottom:8px">Price: <b style="color:{TEXT}">{esc(price_text(p))}</b></div>'
+               f'{known or "<span class=bs-muted>No Google topics</span>"}</div>')
+    with st.expander("Details"):
         if a.get("summary"):
             st.markdown(f"**Positioning (from reviews):** {a['summary']}")
-        c1, c2, c3, c4 = st.columns(4)
         last = s.get("last30_avg")
-        c1.metric("Google rating", stars(pl.get("rating")), help=n_reviews(pl.get("review_count")))
-        c2.metric(f"Last 30 days (n={s.get('last30_count', 0)})", "n/a" if last is None else f"{last:.1f}",
-                  delta=None if last is None or pl.get("rating") is None else round(last - pl["rating"], 1))
-        c3.metric("Owner reply rate", "n/a" if s.get("owner_response_rate") is None else f"{s['owner_response_rate']:.0%}")
-        c4.metric("Benchmark price", money(m.get("benchmark_price")), help=m.get("price_note") or (m.get("price_source") or ""))
+        st.markdown(f"**Last 30 days:** {'n/a' if last is None else stars(last)} (n={s.get('last30_count', 0)}) · "
+                    f"**Owner reply rate:** {'n/a' if s.get('owner_response_rate') is None else format(s['owner_response_rate'], '.0%')}")
         if m.get("signature_items"):
             st.markdown("**Signature items:** " + ", ".join(
                 f"{esc(i['name'])}" + (f" ({money(i['price'])})" if i.get("price") else "") for i in m["signature_items"]))
@@ -756,11 +797,21 @@ def rival_expander(p: dict, rw: dict) -> None:
         pc, cc = st.columns(2)
         for col, title, items in ((pc, "Pros", a.get("pros") or []), (cc, "Cons", a.get("cons") or [])):
             col.markdown(f"**{title}**")
+            if not items:
+                col.caption(f"No {title.lower()} found.")
             for it in items[:4]:
-                q = (f'<span class="bs-quote">"{esc(it["quote"])}"</span> <span class="bs-muted">'
-                     f'{esc((it.get("iso_date") or "")[:10])} · {esc(it.get("source"))}</span>') if it.get("quote") else ""
-                col.markdown(f"{badge(it['theme'], 'green' if title == 'Pros' else 'red')} ×{it['count']}<br>{q}",
+                q_html = (f'<span class="bs-quote">"{esc(it["quote"])}"</span><br><span class="bs-muted">'
+                          f'{esc((it.get("iso_date") or "")[:10])} · {esc(it.get("source"))}</span>') if it.get("quote") else ""
+                col.markdown(f"{badge(it['theme'], 'green' if title == 'Pros' else 'red')} ×{it['count']}<br>{q_html}",
                              unsafe_allow_html=True)
+
+
+def rival_grid(profs: list[dict], sig: dict) -> None:
+    rw = {r["name"]: r for r in sig.get("rival_watch") or []}
+    cols = st.columns(3)
+    for i, p in enumerate(profs):
+        with cols[i % 3]:
+            safe(p["place"]["name"], rival_profile_card, p, rw.get(p["place"]["name"], {}))
 
 
 def render_competition(run) -> None:
@@ -806,11 +857,12 @@ def render_competition(run) -> None:
         empty_state("No new openings found in the past year (Tavily news)")
     if profs:
         html_block('<div class="bs-h3">Rival profiles</div>')
-        rw = {r["name"]: r for r in sig.get("rival_watch") or []}
-        for p in profs:
-            safe(p["place"]["name"], rival_expander, p, rw.get(p["place"]["name"], {}))
+        rival_grid(profs, sig)
+    trend_urls = {t.get("url") for t in comp.get("trends") or []}
     menu_pages = [x for p in profs for x in (p.get("menu") or {}).get("sources") or []]
-    sources_box((comp.get("sources") or []) + menu_pages, review_counts(run))
+    sources_box([("Best-of lists and openings news · Tavily List / Search",
+                  [x for x in comp.get("sources") or [] if x.get("url") not in trend_urls], None),
+                 ("Menus and prices · Tavily Entity (search + extract)", menu_pages, None)], review_counts(run))
 
 
 def ladder_so_what(pl: dict, strat: dict) -> str | None:
@@ -884,6 +936,17 @@ def render_customers(run) -> None:
 
 # ---------- tab: Gaps ----------
 
+GAP_TITLES = {"hours": "Few shops are open late", "reply": "Owners rarely reply to reviews",
+              "menu": "Few dairy-free or low-sugar options"}
+
+
+def gap_title(g: dict, theme_rank: int) -> str:
+    kind, _, label = str(g.get("opportunity_id", "")).partition(":")
+    if kind == "theme" and label:
+        return f"{label.capitalize()} is the #{theme_rank} complaint"
+    return GAP_TITLES.get(kind) or first_sentence(g.get("gap"))
+
+
 def render_gaps(run) -> None:
     an = D(run, "analysis")
     if not an:
@@ -894,17 +957,26 @@ def render_gaps(run) -> None:
         st.warning(f"Analysis failed: {an['error']}")
         return
     gaps = an.get("gaps") or []
-    how(f"cards are ranked by opportunity score{tip('Opportunity score')} = demand mentions x share of shops failing it.")
+    how(f"cards are ranked by opportunity score{tip('Opportunity score')}: demand mentions x share of shops failing it.")
     top = max((g.get("score") or 0 for g in gaps), default=1) or 1
-    cols = st.columns(min(3, max(len(gaps), 1)))
+    cols, theme_rank = st.columns(3), 0
     for i, g in enumerate(gaps):
-        with cols[i % len(cols)]:
-            html_block(f'<div class="bs-card"><span class="bs-muted">#{i + 1} · score {g.get("score")}</span>'
-                       f'<div class="bs-big">{esc(g.get("number"))}</div><b>{esc(g.get("gap"))}</b></div>')
-            st.progress(min(1.0, (g.get("score") or 0) / top))
-            st.markdown(f"**The play:** {g.get('how_to_win')}")
+        if str(g.get("opportunity_id", "")).startswith("theme:"):
+            theme_rank += 1
+        score = g.get("score") or 0
+        with cols[i % 3]:
+            html_block(f'<div class="bs-card bs-eq-gap" style="margin-bottom:6px"><span class="bs-rank">#{i + 1}</span>'
+                       f'<span class="bs-muted">score {score:g}</span>{tip("Opportunity score")}'
+                       f'<div class="bs-card-title">{esc(gap_title(g, theme_rank))}</div>'
+                       f'<div class="bs-num">{esc(g.get("number"))}</div>'
+                       f'<div class="bs-bar" title="Opportunity score {score:g} (top gap {top:g}). {esc(GLOSSARY["Opportunity score"])}">'
+                       f'<div style="width:{max(4, round(100 * score / top))}%"></div></div>'
+                       f'<div class="bs-play"><span style="color:{TEAL}">The play:</span> {esc(first_sentence(g.get("how_to_win")))}</div></div>')
             with st.expander("Evidence"):
-                st.write(g.get("evidence"))
+                st.markdown(g.get("evidence") or "")
+                rest = (g.get("how_to_win") or "")[len(first_sentence(g.get("how_to_win"))):].strip()
+                if rest:
+                    st.caption(rest)
     if not gaps:
         empty_state("No gap stood out in this market.")
     gap_card = {c["question"]: c for c in an.get("insight_cards") or []}.get("Where's the gap?") or {}
@@ -914,8 +986,8 @@ def render_gaps(run) -> None:
         html_block('<div class="bs-h3">Customers are asking for</div>')
         for w in an.get("wishes") or []:
             n = w.get("count") or 1
-            html_block(f"{badge(f'{n}x', 'sky')} <b>{esc(w['wish'])}</b><br>"
-                       f'<span class="bs-quote">"{esc(w["quote"])}"</span>')
+            html_block(f'<div style="margin-bottom:12px">{badge(f"{n}x", "sky")} <b>{esc(w["wish"])}</b><br>'
+                       f'<span class="bs-quote">"{esc(w["quote"])}"</span></div>')
         if not an.get("wishes"):
             empty_state("No explicit wishes found in the reviews.")
     with r:
@@ -930,24 +1002,45 @@ def render_gaps(run) -> None:
         else:
             empty_state("No menu gaps found.")
         html_block(trend_caption(run))
-    sources_box(trend_pages(run), review_counts(run))
+    sources_box([("Trends · Tavily Search", trend_pages(run), TREND_NOTE)], review_counts(run))
 
 
 # ---------- tab: Plan ----------
 
+NUM_RE = re.compile(r"(\d{4}-\d{2}-\d{2}|\$?\d[\d,]*(?:\.\d+)?%?★?)")
+TYPE_BADGE = {"Claude's idea": ("Claude's idea", "violet"), "Wildcard": ("Wildcard", "amber")}
+
+
+def bold_numbers(text: str | None) -> str:
+    parts = NUM_RE.split(text or "")
+    return "".join(f"<b>{esc(p)}</b>" if i % 2 else esc(p) for i, p in enumerate(parts))
+
+
+def sentences(text: str | None) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9'\"(])", (text or "").strip()) if x.strip()]
+
+
 def play_card(wp: dict, run) -> None:
     lane = wp.get("lane") or "n/a"
-    tags = badge(lane, LANE_COLOR.get(lane, "gray"))
-    if wp.get("label") == "Claude's idea" or wp.get("play_id") is None:
-        tags += badge("Claude's idea", "violet")
+    if wp.get("play_id") is None or wp.get("label") == "Claude's idea":
+        t_label, t_color = TYPE_BADGE["Claude's idea"]
     elif wp.get("label") == "Wildcard" or wp.get("wildcard"):
-        tags += badge("Wildcard", "amber")
+        t_label, t_color = TYPE_BADGE["Wildcard"]
     else:
-        tags += badge(f"Playbook #{wp.get('play_id')}", "teal")
-    note = f"<br>{trend_caption(run)}" if wp.get("play_id") == 8 or cites_trend(wp.get("why_now"), run) else ""
-    html_block(f'<div class="bs-card">{tags}<h4 style="margin:4px 0">{esc(wp.get("play"))}</h4>'
-               f'<b>Why now:</b> {esc(wp.get("why_now"))}{note}<br><b>What to do:</b> {esc(wp.get("what_to_do"))}<br>'
-               f'<span class="bs-muted">KPI: {esc(wp.get("kpi"))}</span></div>')
+        t_label, t_color = f"Playbook #{wp.get('play_id')}", "teal"
+    why = " ".join(sentences(wp.get("why_now"))[:2])
+    todo = sentences(wp.get("what_to_do"))[:3] or [wp.get("what_to_do") or ""]
+    note = f"<div style='margin-top:4px'>{trend_caption(run)}</div>" if wp.get("play_id") == 8 or cites_trend(wp.get("why_now"), run) else ""
+    html_block(f'<div class="bs-card">{badge(lane, LANE_COLOR.get(lane, "gray"))}{badge(t_label, t_color)}'
+               f'<div class="bs-card-title">{esc(wp.get("play"))}</div>'
+               f'<div><span class="bs-muted">Why now</span><br>{bold_numbers(why)}</div>{note}'
+               f'<div style="margin-top:10px"><span class="bs-muted">What to do</span>'
+               f'<ul class="bs-ul">{"".join(f"<li>{esc(x)}</li>" for x in todo)}</ul></div>'
+               f'<span class="bs-kpichip">KPI · {esc(wp.get("kpi"))}</span></div>')
+
+
+MIX_ICON = {"product": "local_cafe", "price": "sell", "place": "storefront", "promotion": "campaign"}
+ERRC_COLOR = {"eliminate": RED, "reduce": AMBER, "raise": TEAL, "create": GREEN}
 
 
 def render_plan(run) -> None:
@@ -964,22 +1057,32 @@ def render_plan(run) -> None:
     c1.markdown(f'<div class="bs-card"><span class="bs-muted">Recommended price · {esc(rp.get("item", ""))}</span>'
                 f'<div class="bs-big" style="color:{TEAL};font-size:2rem">{money(rp.get("price"))}</div>'
                 f'<span class="bs-muted">{esc(rp.get("rationale"))}</span></div>', unsafe_allow_html=True)
-    c2.markdown(f"**Target segment: {esc(ts.get('segment'))}**  \n{esc(ts.get('why'))}  \n"
-                f"<span class='bs-muted'>Evidence: {esc(ts.get('evidence'))}</span>", unsafe_allow_html=True)
+    c2.markdown(f'<div class="bs-card"><span class="bs-muted">Target segment</span>'
+                f'<div class="bs-card-title" style="margin-top:2px">{esc(ts.get("segment"))}</div>{esc(ts.get("why"))}'
+                f'<div class="bs-muted" style="margin-top:8px">Evidence: {esc(ts.get("evidence"))}</div></div>',
+                unsafe_allow_html=True)
     html_block('<div class="bs-h3">Marketing mix</div>')
     mix = strat.get("marketing_mix") or {}
     for col, k in zip(st.columns(4), ("product", "price", "place", "promotion")):
-        col.markdown(f'<div class="bs-card"><b>{k.title()}</b><br>{esc(mix.get(k))}</div>', unsafe_allow_html=True)
+        with col:
+            html_block(f'<div class="bs-card" style="margin-bottom:6px"><div class="bs-h3" style="margin-top:0">'
+                       f'<span class="bs-icon">{MIX_ICON[k]}</span>{k.title()}</div>'
+                       f'<div class="bs-clamp">{esc(mix.get(k) or "n/a")}</div></div>')
+            if mix.get(k):
+                with st.expander("More"):
+                    st.write(mix[k])
     errc = (D(run, "analysis") or {}).get("errc") or {}
+    html_block(f'<div class="bs-h3">Eliminate · Reduce · Raise · Create {tip("ERRC")}</div>')
     if errc:
-        html_block(f'<div class="bs-h3">Eliminate · Reduce · Raise · Create {tip("ERRC")}</div>')
         how("hover an item for its evidence.")
         for row in (("eliminate", "reduce"), ("raise", "create")):
             for col, k in zip(st.columns(2), row):
-                items = "".join(f'<li><span title="{esc(i.get("evidence"))}" style="border-bottom:1px dotted #777">'
-                                f'{esc(i.get("item"))}</span></li>' for i in errc.get(k) or [])
-                col.markdown(f'<div class="bs-card"><b>{k.title()}</b><ul style="margin:4px 0 0 0">{items}</ul></div>',
-                             unsafe_allow_html=True)
+                items = "".join(f'<li><span title="{esc(i.get("evidence"))}" style="border-bottom:1px dotted #6B7280;cursor:help">'
+                                f'{esc(i.get("item"))}</span></li>' for i in errc.get(k) or []) or "<li class='bs-muted'>Nothing here</li>"
+                col.markdown(f'<div class="bs-card"><div class="bs-errc-h" style="background:{ERRC_COLOR[k]}">{k.title()}</div>'
+                             f'<ul class="bs-ul">{items}</ul></div>', unsafe_allow_html=True)
+    else:
+        empty_state("No ERRC grid in this run.")
     html_block('<div class="bs-h3">Win plays</div>')
     wps = strat.get("win_plays") or []
     if not wps:
@@ -987,21 +1090,23 @@ def render_plan(run) -> None:
     cols = st.columns(2)
     for i, wp in enumerate(wps):
         with cols[i % 2]:
-            play_card(wp, run)
+            safe("Play", play_card, wp, run)
     l, r = st.columns(2)
     with l:
         html_block('<div class="bs-h3">Why</div>')
         for x in strat.get("reasons") or []:
-            st.markdown(f"- {x}")
+            html_block(f"<div style='margin-bottom:8px'>• {bold_numbers(x)}</div>")
             if cites_trend(x, run):
                 html_block(trend_caption(run))
     with r:
         html_block('<div class="bs-h3">Risks</div>')
         for x in strat.get("risks") or []:
-            st.markdown(f"- {x}")
+            html_block(f"<div style='margin-bottom:8px'>• {bold_numbers(x)}</div>")
+        if not strat.get("risks"):
+            empty_state("No risks listed.")
     cal = [{"title": c["name"], "url": c["source_url"], "domain": bs._domain(c["source_url"])}
            for c in plays.LOCAL_CALENDAR if c.get("source_url")]
-    sources_box(cal + trend_pages(run), "Calendar and trend sources behind the plays.")
+    sources_box([("Local calendar", cal, None), ("Trends · Tavily Search", trend_pages(run), TREND_NOTE)])
 
 
 # ---------- how it was built ----------
