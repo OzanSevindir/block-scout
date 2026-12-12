@@ -10,7 +10,7 @@ Python + Streamlit on Windows (PowerShell). llm.py = Claude client. tavily_tools
 Models: claude-sonnet-5-5 (low effort) for extraction; claude-opus-5-5 for verdict and moves.
 
 ## Rules
-- Deterministic pipelines, parallel I/O with ThreadPoolExecutor, structured JSON outputs (pattern: _json_call in receipts.py).
+- Deterministic pipelines, parallel I/O with ThreadPoolExecutor, structured JSON outputs (pattern: _json_call in llm.py).
 - Never invent businesses, ratings, prices or quotes. Null when unknown. Keep source URLs. Quotes verbatim.
 - Cache every external call in cache/ for 24 h. Save every run to runs/. Demo mode renders saved runs with no API calls.
 - Tag every stage with its source: Tavily List / Entity / Search / Monitor / Research, Google reviews (SerpApi), or Claude.
