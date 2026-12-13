@@ -60,6 +60,7 @@ MAY_BE_EMPTY = [
     (r"\.sentiment$", "excerpt cited by an insight, tone not recorded"),
     (r"\.out_of$", "a count with no denominator"),
     (r"\.note$", "price taken from the shop's own menu"),
+    (r"\.customers\.wishes\[\d+\]\.excerpt$", "the sample holds no excerpt for this wish"),
     (r"\.for_marketers\.errc\.\w+\[\d+\]\.evidence$", "the evidence was a review quote the sample withheld"),
 ]
 
@@ -96,6 +97,12 @@ class ContractTest(Base):
         self.assertEqual({s.kind for s in v.recipe}, {"playbook", "claude_idea"})
         self.assertEqual({s.timing for s in v.recipe}, {"do_first", "next", "later"})
         self.assertEqual(len(v.this_week.captions), 3)
+        self.assertTrue(2 <= len(v.watch_outs) <= 3)
+        self.assertEqual(v.verdict_sentence, "Yes, if you win on fresh taste, real sweetness control and late hours.")
+        self.assertEqual(v.this_week.label, "Week of Dec 12, 2026, from the sample")
+        self.assertEqual(v.price_tip.to_do, "Check the menu boards at 2 or 3 nearby shops before you set your price.")
+        self.assertEqual({r.depth for r in v.rivals}, {"read", "map_only"})
+        self.assertEqual(sum(r.depth == "read" for r in v.rivals), 6)
         self.assertEqual(v.proof.snapshot_date, "2026-12-12")
         self.assertEqual(v.proof.disclaimer, "Based on public reviews. A snapshot, not an endorsement or criticism.")
         self.assertEqual(v.price_tip.our_price, 6.25)
@@ -105,7 +112,8 @@ class ContractTest(Base):
         self.assertEqual(vm.copy_problems(self.view), [])
         places = [("reasons", 0, "headline"), ("recipe", 1, "why"), ("customers", "complaints", 0, "sentence"),
                   ("rivals", 0, "status_plain"), ("this_week", "captions", 0, "caption"), ("proof", "method_notes", 0),
-                  ("verdict_sentence",), ("price_tip", "sentence"), ("reasons", 2, "proof", "summary")]
+                  ("verdict_sentence",), ("price_tip", "sentence"), ("reasons", 2, "proof", "summary"),
+                  ("watch_outs", 0, "sentence"), ("price_tip", "to_do"), ("this_week", "label"), ("rivals", 0, "distance_text")]
         for word in BANNED_WORDS:
             for place in places:
                 with self.subTest(word=word, place=place):
@@ -162,6 +170,91 @@ class CopyRulesTest(Base):
         self.flagged(data, "needs a number with a comparison")
         for r in self.view.reasons:
             self.assertRegex(r.number_phrase, r"\d+ of (the )?\d+")
+
+    def test_reasons_cover_the_yes_and_the_twist(self):
+        demand, late, quality = self.view.reasons
+        self.assertEqual(demand.headline, "Customers here come back")
+        self.assertEqual([(c.value, c.out_of) for c in demand.proof.counts], [(49, 303), (41, 303), (33, 303)])
+        self.assertEqual((late.proof.counts[0].value, late.proof.counts[0].out_of), (3, 20))
+        texts = [c.text for c in quality.proof.counts]
+        for needle in ("sweetness at 3 of 5", "toppings at 2 of 5", "46 of 213", "167 of 213"):
+            self.assertTrue(any(needle in t for t in texts), needle)
+        self.assertLessEqual(len(quality.proof.excerpts), 1)
+
+    def test_watch_outs_have_a_number_and_proof(self):
+        for x in self.view.watch_outs:
+            self.assertRegex(x.sentence, r"\d")
+            self.assertTrue(x.proof.counts and x.proof.sources)
+        self.assertEqual(self.view.watch_outs[0].proof.counts[0].out_of, 20)
+        data = copy.deepcopy(self.data)
+        data["watch_outs"][0]["sentence"] = "Many shops sell bubble tea here."
+        self.flagged(data, "needs a number")
+
+    def test_trend_claims_say_they_are_not_seattle_data(self):
+        phrase = "trend articles are national or global, not seattle data"
+        trend_urls = {s.url for s in self.view.proof.sources_by_section["trends"]}
+        relying = [s for s in self.view.recipe if trend_urls & {x.url for x in s.proof.sources}]
+        self.assertTrue(relying)
+        for step in relying:
+            self.assertIn(phrase, step.proof.summary.lower())
+        self.assertIn(phrase, " ".join(self.view.proof.method_notes).lower())
+        self.assertIn(phrase, self.view.for_marketers.trend_note.lower())
+        data = copy.deepcopy(self.data)
+        step = next(s for s in data["recipe"] if trend_urls & {x["url"] for x in s["proof"]["sources"]})
+        step["proof"]["summary"] = "From 6 menus and 8 trend articles."
+        self.flagged(data, "relies on trend articles")
+
+    def test_distance_is_measured_from_the_middle_of_all_shops(self):
+        import statistics
+        universe = self.sample["stages"]["competitors"]["data"]["universe"]
+        center = self.view.area_center
+        self.assertEqual(center.lat, round(statistics.median(p["lat"] for p in universe), 6))
+        self.assertEqual(center.lon, round(statistics.median(p["lng"] for p in universe), 6))
+        for r in self.view.rivals:
+            self.assertIsNotNone(r.distance_miles, r.name)
+            self.assertRegex(r.distance_text, r"^(under 0\.1|\d+\.\d) mi away$")
+            self.assertEqual(r.lat, round(r.lat, 6))
+            self.assertEqual(r.lon, round(r.lon, 6))
+        near = [r for r in self.view.rivals if r.distance_miles <= 0.5]
+        self.assertGreaterEqual(len(near), 17)          # nearly all sit within half a mile of the middle
+
+    def test_a_complaint_excerpt_is_named_in_the_complaints_line(self):
+        for r in self.view.rivals:
+            if any(e.sentiment == "con" for e in r.excerpts):
+                self.assertTrue(r.complaints, r.name)
+        bear = next(r for r in self.view.rivals if r.id == "oh-bear-cafe-teahouse")
+        self.assertEqual(bear.complaints, ["coffee that misses at times"])
+        data = copy.deepcopy(self.data)
+        shop = next(r for r in data["rivals"] if r["id"] == "oh-bear-cafe-teahouse")
+        shop["complaints"] = []
+        self.flagged(data, "complaint excerpt is shown but the complaints line is empty")
+        # the plain block cannot leave out the topic of a complaint excerpt, or complain about a topic the reviews do not
+        for bad in ([], [{"theme": "wait time", "line": "slow at times"}], [{"theme": "parking", "line": "no parking"}],
+                    [{"theme": "staff/service", "line": "curt service"}], ["coffee that misses at times"]):
+            plain = copy.deepcopy(self.plain)
+            plain["rivals"]["oh-bear-cafe-teahouse"]["complaints"] = bad
+            with self.subTest(complaints=bad), self.assertRaises(ValueError):
+                vm.build_report_view(self.sample, plain)
+
+    def test_alerts_on_few_reviews_say_small_sample(self):
+        for a in self.view.this_week.alerts:
+            if a.recent_reviews < 10:
+                self.assertTrue(a.sentence.rstrip(".").endswith("a small sample"), a.sentence)
+        data = copy.deepcopy(self.data)
+        data["this_week"]["alerts"][0]["sentence"] = "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews."
+        self.flagged(data, "must end with 'a small sample'")
+        data["this_week"]["alerts"][0]["recent_reviews"] = 12
+        self.assertEqual(vm.copy_problems(data), [])
+
+    def test_claims_the_data_cannot_back_are_gone(self):
+        text = json.dumps(self.data, ensure_ascii=False).lower()
+        self.assertNotIn("busiest in the afternoon", text)
+        for wish in self.view.customers.wishes:
+            self.assertNotIn("location", wish.wish.lower())
+            if wish.excerpt:
+                self.assertNotIn("location", wish.excerpt.text.lower())
+        comfort = self.view.customers.wishes[-1]
+        self.assertEqual((comfort.count, comfort.excerpt), (1, None))     # one review asks for it; no excerpt to show
 
     def test_recipe_why_is_one_sentence_with_a_number(self):
         for step in self.view.recipe:
@@ -220,6 +313,7 @@ class CopyRulesTest(Base):
 
     def test_every_proof_has_counts_and_source_links(self):
         proofs = [r.proof for r in self.view.reasons] + [s.proof for s in self.view.recipe] \
+            + [x.proof for x in self.view.watch_outs] \
             + [c.proof for c in self.view.customers.complaints + self.view.customers.loves]
         self.assertTrue(any(not p.excerpts for p in proofs), "the sample has items with no excerpt")
         for p in proofs:
@@ -268,7 +362,11 @@ class TemplateAndPlainBlockTest(Base):
         self.assertEqual(vm.foreign_excerpts(view, self.sample), [])
         self.assertEqual(vm.ungrounded_numbers(view, self.sample), [])
         self.assertEqual(view.verdict_sentence, "Yes, if you compete on taste and late hours.")
-        self.assertNotEqual(view.reasons[0].headline, self.view.reasons[0].headline)
+        self.assertEqual([r.headline for r in view.reasons][:2], ["Customers here come back", "People complain about how the drinks taste"])
+        self.assertNotEqual(view.reasons[2].headline, self.view.reasons[2].headline)
+        self.assertTrue(2 <= len(view.watch_outs) <= 3)
+        for a in view.this_week.alerts:
+            self.assertTrue(a.sentence.endswith("a small sample."))
 
     def test_a_runs_own_plain_block_is_used(self):
         view = vm.build_report_view({**self.sample, "plain": self.plain})
@@ -281,6 +379,8 @@ class TemplateAndPlainBlockTest(Base):
                              (b.stars, b.reviews, b.price, b.open_late, b.group, b.excerpts))
         self.assertEqual(template.price_tip.rival_prices, self.view.price_tip.rival_prices)
         self.assertEqual(template.reasons[0].proof, self.view.reasons[0].proof)
+        self.assertEqual([(r.id, r.distance_miles, r.depth) for r in template.rivals],
+                         [(r.id, r.distance_miles, r.depth) for r in self.view.rivals])
 
     def test_plain_block_cannot_point_at_things_the_run_lacks(self):
         for bad in ({"rivals": {"no-such-shop": {"loves": ["x"]}}},
@@ -288,6 +388,10 @@ class TemplateAndPlainBlockTest(Base):
                     {"reasons": [{"about": "theme:parking"}] * 3},
                     {"recipe": [{"play": 99}] * 3},
                     {"customers": {"complaints": [{"theme": "parking"}]}},
+                    {"customers": {"wishes": [{"index": 9, "wish": "A drive-through"}]}},
+                    {"customers": {"wishes": [{"shops": {"macu-tea": ["A drive-through"]}, "wish": "A drive-through"}]}},
+                    {"watch_outs": [{"about": "calendar:no_such_event"}, {"about": "crowd"}]},
+                    {"reasons": [{"about": ["theme:taste", "theme:parking"]}] * 3},
                     {"headline": "typo"}):
             with self.subTest(plain=bad), self.assertRaises(ValueError):
                 vm.build_report_view(self.sample, bad)
@@ -299,6 +403,11 @@ class TemplateAndPlainBlockTest(Base):
         self.assertNotIn("reviews", profile)
         self.assertLessEqual(len(profile["excerpts"]), 3)
         self.assertIs(vm.as_sample(self.sample), self.sample)
+
+    def test_only_the_shipped_sample_is_labeled_as_the_sample(self):
+        self.assertTrue(vm.Facts(self.sample, from_sample=True).from_sample)
+        week = vm.this_week(vm.Facts(self.sample, from_sample=False), vm.Words({}))
+        self.assertEqual(week.label, "Week of Dec 12, 2026")
 
 
 if __name__ == "__main__":

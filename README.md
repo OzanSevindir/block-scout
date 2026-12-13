@@ -117,7 +117,7 @@ python -m unittest discover -s tests   # offline guard + sample safety
 
 ## The report contract
 
-`viewmodel.build_report_view(run)` turns a run into a `ReportView`: the verdict, three reasons, the recipe, a price tip, the rivals, what customers say, this week, and the proof behind each claim. The front end renders this object and nothing else; `schema/report.schema.json` is its JSON Schema.
+`viewmodel.build_report_view(run)` turns a run into a `ReportView`: the verdict, three reasons, the recipe, what to watch out for, a price tip, the rivals, what customers say, this week, and the proof behind each claim. The front end renders this object and nothing else; `schema/report.schema.json` is its JSON Schema.
 
 ```powershell
 python tools/export_report.py          # samples/*.report.json + schema/report.schema.json, and prints the report

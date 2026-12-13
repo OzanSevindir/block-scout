@@ -1,15 +1,15 @@
 {
  "about": "Plain-language copy for the sample report, written by hand from the sample. Words only: every count, price, excerpt and source link in the report is taken from the sample by viewmodel.py.",
  "question": "Should I open a bubble tea shop in the University District?",
- "verdict_sentence": "Yes, if you compete on taste, sweetness and late hours.",
+ "verdict_sentence": "Yes, if you win on fresh taste, real sweetness control and late hours.",
  "confidence_words": "Fairly confident",
  "confidence_reason": "We read 303 reviews, but from only 6 of the 20 shops.",
  "reasons": [
   {
-   "about": "theme:taste",
-   "headline": "Taste is where shops here slip most",
-   "number_phrase": "46 of 213 comments about taste are complaints, about 1 in 5",
-   "meaning": "Every shop we read gets some, so steady quality stands out."
+   "about": "who",
+   "headline": "Customers here come back",
+   "number_phrase": "regulars in 49 of 303 reviews, friend groups in 41, people studying in 33",
+   "meaning": "Regulars are the largest group, so a shop that earns loyalty has a steady base."
   },
   {
    "about": "hours:late_night",
@@ -18,10 +18,10 @@
    "meaning": "People here talk about late hours and studying, yet most doors close by 10 PM."
   },
   {
-   "about": "theme:sweetness control",
-   "headline": "Drinks come out too sweet",
-   "number_phrase": "a frequent complaint at 3 of the 5 shops where people mention sweetness",
-   "meaning": "Even reduced sugar tastes sweet to some, so real control is rare."
+   "about": ["theme:sweetness control", "theme:toppings/texture", "theme:taste", "love:taste"],
+   "headline": "Quality slips where it matters",
+   "number_phrase": "too sweet at 3 of 5 shops, boba or toppings that miss at 2 of 5",
+   "meaning": "Taste draws 46 complaints, more than any other topic, though 167 of 213 taste comments are positive."
   }
  ],
  "recipe": [
@@ -66,31 +66,67 @@
    "timing": "later"
   }
  ],
+ "watch_outs": [
+  {
+   "about": "crowd",
+   "headline": "A crowded block",
+   "sentence": "20 shops sell bubble tea here, and 7 are popular and well rated. Average quality will not stand out."
+  },
+  {
+   "about": "calendar:sea_min_wage_2027",
+   "headline": "Costs are rising",
+   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. Late hours also need more staff."
+  },
+  {
+   "about": "calendar:uw_winter_break",
+   "headline": "The winter-break dip",
+   "sentence": "UW winter break runs Dec 19 to Jan 3. Campus empties for 16 days, so walk-in visits drop."
+  }
+ ],
  "price_tip": "Charge $6.25 for a classic milk tea, just under the typical $6.30 here.",
  "rivals": {
   "boba-up": {
    "loves": ["a wide choice of self-serve toppings and flavors", "board games and plenty of seats", "staying open later than most"],
-   "complaints": ["mixed views on drink quality", "drinks that come out too sweet"]
+   "complaints": [
+    {"theme": "taste", "line": "mixed views on drink quality"},
+    {"theme": "sweetness control", "line": "drinks and jellies that come out too sweet"},
+    {"theme": "toppings/texture", "line": "toppings that are not always fresh"}
+   ]
   },
   "timeless-tea-dessert-cafe-uw": {
    "loves": ["fruit teas and crepe cakes", "roomy seating for study or groups", "late hours"],
-   "complaints": ["flavor that varies from visit to visit", "long waits at busy times"]
+   "complaints": [
+    {"theme": "taste", "line": "flavor that varies from visit to visit"},
+    {"theme": "wait time", "line": "long waits at busy times"},
+    {"theme": "price/value", "line": "some items priced on the high side"}
+   ]
   },
   "tea-republik": {
    "loves": ["freshly brewed teas with a wide selection", "a quiet, cozy place to study", "friendly, knowledgeable service"],
-   "complaints": ["prices on the higher side"]
+   "complaints": [
+    {"theme": "price/value", "line": "prices on the higher side"}
+   ]
   },
   "dont-yell-at-me": {
    "loves": ["flavorful teas with cheese foam", "quick service", "a bright, roomy shop"],
-   "complaints": ["boba texture that varies", "drinks that come out too sweet"]
+   "complaints": [
+    {"theme": "toppings/texture", "line": "boba texture and freshness that vary"},
+    {"theme": "sweetness control", "line": "drinks that come out too sweet"}
+   ]
   },
   "macu-tea": {
    "loves": ["fresh fruit drinks, mango above all", "soft, chewy boba", "a clean, bright shop"],
-   "complaints": ["flavor or sweetness that varies", "waits on busy days"]
+   "complaints": [
+    {"theme": "sweetness control", "line": "drinks still sweet at reduced sugar"},
+    {"theme": "taste", "line": "flavor that varies"},
+    {"theme": "wait time", "line": "waits on busy days"}
+   ]
   },
   "oh-bear-cafe-teahouse": {
    "loves": ["taiyaki, boba and coffee drinks", "cute, cozy decor", "kind service"],
-   "complaints": []
+   "complaints": [
+    {"theme": "taste", "line": "coffee that misses at times"}
+   ]
   }
  },
  "customers": {
@@ -98,7 +134,7 @@
    {"theme": "taste", "sentence": "Taste draws the most complaints, 46 in all. It is a frequent issue at 2 of 6 shops."},
    {"theme": "sweetness control", "sentence": "Many find the drinks too sweet. It is a frequent complaint at 3 of 5 shops."},
    {"theme": "price/value", "sentence": "Price is a frequent complaint at 3 of 6 shops."},
-   {"theme": "toppings/texture", "sentence": "Boba and toppings are sometimes not fresh. It is a frequent complaint at 2 of 5 shops."},
+   {"theme": "toppings/texture", "sentence": "Boba and toppings sometimes miss on texture or freshness. It is a frequent complaint at 2 of 5 shops."},
    {"theme": "wait time", "sentence": "Long waits are a frequent complaint at 2 of 6 shops."}
   ],
   "loves": [
@@ -108,18 +144,18 @@
    {"theme": "seating/space", "sentence": "Room to sit and stay is praised in 54 of 68 comments."}
   ],
   "wishes": [
-   "Dairy-free or lactose-free milk",
-   "Less sugar and more control over sweetness",
-   "More variety: flavors, drinks or pastries",
-   "A smaller cup size",
-   "More comfort or more locations"
+   {"index": 0, "wish": "Dairy-free or lactose-free milk"},
+   {"index": 1, "wish": "Less sugar and more control over sweetness"},
+   {"index": 2, "wish": "More variety: flavors, drinks or pastries"},
+   {"index": 3, "wish": "A smaller cup size"},
+   {"shops": {"macu-tea": ["Air conditioning in the shop"]}, "wish": "Air conditioning in the shop"}
   ],
   "who_comes": [
    {"group": "regulars", "who": "Regulars", "sentence": "Regulars come up most, in 49 of 303 reviews."},
    {"group": "friends/groups", "who": "Groups of friends", "sentence": "Friends meeting up appear in 41 of 303 reviews."},
    {"group": "studiers/remote workers", "who": "People studying or working", "sentence": "People studying or working appear in 33 of 303 reviews."},
    {"group": "first-timers", "who": "First-time visitors", "sentence": "First-time visitors appear in 27 of 303 reviews."},
-   {"group": "students", "who": "Students", "sentence": "Students are named in only 19 of 303 reviews, despite the campus next door."}
+   {"group": "students", "who": "Students", "sentence": "Students are named in only 19 of 303 reviews, though many of the 33 people studying are likely students."}
   ]
  },
  "this_week": {
@@ -130,12 +166,12 @@
    "uw_winter_start": "UW winter quarter starts. Students return, a chance to win new regulars."
   },
   "alerts": {
-   "boba-up": "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews, below its 4.5 overall.",
-   "timeless-tea-dessert-cafe-uw": "In the last 30 days Timeless Tea averaged 4.6 stars from 5 reviews, above its 4.3 overall.",
+   "boba-up": "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews, below its 4.5 overall. Five reviews is a small sample.",
+   "timeless-tea-dessert-cafe-uw": "In the last 30 days Timeless Tea averaged 4.6 stars from 5 reviews, above its 4.3 overall. Five reviews is a small sample.",
    "dont-yell-at-me": "In the last 30 days Dont Yell At Me averaged 2.3 stars from 3 reviews, below its 4.4 overall. Three reviews is a small sample."
   },
   "captions": {
-   "10": {"title": "Finals-week speed lane", "when": "Dec 12 to 18, busiest in the afternoon and evening"},
+   "10": {"title": "Finals-week speed lane", "when": "Dec 12 to 18"},
    "4": {"title": "Make sweetness your signature", "when": "Train staff Dec 12 to 14, launch by Dec 15"},
    "3": {"title": "Get ready for winter break", "when": "Announce Dec 18, run Dec 19 to Jan 3"}
   }

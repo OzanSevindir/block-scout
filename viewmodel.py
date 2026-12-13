@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import statistics
 import sys
 from datetime import date, timedelta
 from typing import Literal, Optional
@@ -27,6 +28,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DISCLAIMER = "Based on public reviews. A snapshot, not an endorsement or criticism."
 MAX_SENTENCE_WORDS = 19
 LATE_HOUR = "10 PM"
+SMALL_SAMPLE = 10          # a rating built on fewer reviews than this is always called a small sample
+TREND_NOTE = "Trend articles are national or global, not Seattle data."
+PRICE_TO_DO = "Check the menu boards at 2 or 3 nearby shops before you set your price."
 
 Verdict = Literal["go", "go_with_twist", "no_go"]
 Group = Literal["strong_popular", "loved_small", "busy_slipping", "struggling"]
@@ -86,6 +90,17 @@ class RecipeStep(Model):
     proof: Proof
 
 
+class WatchOut(Model):
+    headline: str
+    sentence: str = Field(description="Plain words, with a number.")
+    proof: Proof
+
+
+class LatLon(Model):
+    lat: float
+    lon: float
+
+
 class RivalPrice(Model):
     name: str
     price: float
@@ -101,6 +116,7 @@ class PriceTip(Model):
     our_price: float
     typical_price: float
     caveat: Optional[str] = None
+    to_do: str
     rival_prices: list[RivalPrice]
 
 
@@ -121,7 +137,10 @@ class Rival(Model):
     open_late: Optional[bool] = Field(description="Open past 10 PM at least one night a week.")
     lat: Optional[float]
     lon: Optional[float]
-    reviews_read: int = Field(description="Reviews we read for this shop. 0 means it is on the map only.")
+    distance_miles: Optional[float] = Field(description="Straight-line miles from the area's center.")
+    distance_text: Optional[str] = Field(description='Ready to show, e.g. "0.3 mi away".')
+    depth: Literal["read", "map_only"] = Field(description="read: we read its reviews. map_only: listed, not read.")
+    reviews_read: int = Field(description="Reviews we read for this shop. 0 when depth is map_only.")
     loves: list[str] = Field(description="Shown before complaints, always.")
     complaints: list[str]
     status_plain: str
@@ -169,6 +188,7 @@ class CalendarItem(Model):
 class Alert(Model):
     rival: str
     trend: Direction
+    recent_reviews: int = Field(description="Reviews behind this alert. Under 10, the sentence ends with 'a small sample'.")
     sentence: str
 
 
@@ -180,6 +200,7 @@ class Caption(Model):
 
 
 class ThisWeek(Model):
+    label: str = Field(description='Names the week the data is from, e.g. "Week of Dec 12, 2026, from the sample".')
     date_range: str
     calendar: list[CalendarItem]
     alerts: list[Alert]
@@ -219,6 +240,7 @@ class PlaybookRef(Model):
 
 class ForMarketers(Model):
     """The only place marketing terms are allowed."""
+    trend_note: Optional[str] = Field(description="Shown wherever this block cites trend articles.")
     four_p: FourP
     errc: dict[Literal["eliminate", "reduce", "raise", "create"], list[ErrcItem]]
     playbook_refs: list[PlaybookRef]
@@ -234,7 +256,9 @@ class ReportView(Model):
     confidence_reason: str
     reasons: list[Reason] = Field(min_length=3, max_length=3)
     recipe: list[RecipeStep] = Field(min_length=3, max_length=5)
+    watch_outs: list[WatchOut] = Field(min_length=2, max_length=3)
     price_tip: Optional[PriceTip]
+    area_center: Optional[LatLon] = Field(description="Middle of all listed shops; distances are measured from here.")
     rival_groups: list[RivalGroup]
     rivals: list[Rival]
     customers: Customers
@@ -345,6 +369,13 @@ def date_span(start: date, end: date | None) -> str:
     return f"{md(start)} to {end.day}" if (start.year, start.month) == (end.year, end.month) else f"{md(start)} to {md(end)}"
 
 
+def miles_between(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Straight-line (great-circle) distance in miles."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 3958.8 * 2 * math.asin(math.sqrt(h))
+
+
 def pretty_dates(text: str) -> str:
     return re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", lambda m: md(date(int(m[1]), int(m[2]), int(m[3]))), text or "")
 
@@ -365,7 +396,8 @@ def as_sample(run: dict) -> dict:
 
 
 class Facts:
-    def __init__(self, doc: dict):
+    def __init__(self, doc: dict, from_sample: bool = True):
+        self.from_sample = from_sample
         st = {k: (v or {}).get("data") for k, v in (doc.get("stages") or {}).items()}
         self.doc = doc
         self.concept, self.area = doc.get("concept") or "", doc.get("area") or ""
@@ -435,14 +467,49 @@ class Facts:
         per = (self.sig.get("hours_gap") or {}).get("per_day") or {}
         return {n for d in per.values() for n in d.get("past_10pm_names") or []}
 
+    def center(self) -> tuple[float, float] | None:
+        """Middle of the area: the median latitude and longitude of every listed shop."""
+        pts = [(p["lat"], p["lng"]) for p in self.universe if p.get("lat") is not None and p.get("lng") is not None]
+        if not pts:
+            return None
+        return statistics.median(a for a, _ in pts), statistics.median(b for _, b in pts)
+
+    def event(self, event_id: str) -> dict | None:
+        return next((e for e in self.sig.get("calendar_next_30d") or []
+                     if e.get("id") == event_id and e.get("source_url") and as_date(e.get("start"))), None)
+
+    def valid_about(self, about) -> bool:
+        """Is this something the run can prove? (a topic, the hours gap, menus, replies, prices, who comes,
+        how crowded the area is, a calendar event, or how much we read)"""
+        if isinstance(about, list):
+            return bool(about) and all(isinstance(a, str) and self.valid_about(a) for a in about)
+        kind, _, key = about.partition(":")
+        if kind in ("theme", "love"):
+            return key in self.themes
+        if kind == "calendar":
+            return self.event(key) is not None
+        return kind in ("hours", "menu", "reply", "price", "who", "crowd", "reading")
+
     def top_about(self) -> str:
         return self.opps[0]["id"] if self.opps else "reviews"
 
     def review_summary(self) -> str:
         return f"From {self.reviews_read} reviews of {self.shops_read} shops."
 
-    def evidence(self, about: str, excerpt: Excerpt | None = None) -> Proof:
-        """Counts, source links and (when the sample has one) an excerpt for a topic."""
+    def evidence(self, about: str | list[str], excerpt: Excerpt | None = None) -> Proof:
+        """Counts, source links and (when the sample has one) an excerpt for a topic, or for several topics
+        that make one point together."""
+        if isinstance(about, list):
+            parts = [self.evidence(a) for a in about]
+            counts, seen = [], set()
+            for a, p in zip(about, parts):
+                for c in p.counts[:1 if a.startswith("love:") else 2]:
+                    if c.text not in seen:
+                        seen.add(c.text)
+                        counts.append(c)
+            chosen = excerpt or next((p.excerpts[0] for p in parts if p.excerpts), None)
+            return Proof(summary=parts[0].summary, counts=counts, excerpts=[chosen] if chosen else [],
+                         sources=unique([s for p in parts for s in p.sources])[:6])
         kind, _, key = about.partition(":")
         counts: list[Count] = []
         sources: list[SourceLink] = []
@@ -454,7 +521,7 @@ class Facts:
                 counts.append(Count(text=f"{tt['neg']} of {tt['mentions']} comments about {short} are complaints",
                                     value=tt["neg"], out_of=tt["mentions"]))
                 if sh.get("shops_with_data"):
-                    counts.append(Count(text=f"A frequent complaint at {sh['shops_complaining']} of {sh['shops_with_data']} shops",
+                    counts.append(Count(text=f"A frequent complaint about {short} at {sh['shops_complaining']} of {sh['shops_with_data']} shops",
                                         value=sh["shops_complaining"], out_of=sh["shops_with_data"]))
                 ranked = sorted(cells, key=lambda c: -(c.get("neg") or 0))
                 default = self.excerpt_for(key, "con")
@@ -464,7 +531,7 @@ class Facts:
                 counts.append(Count(text=f"{tt['pos']} of {tt['mentions']} comments about {short} are positive",
                                     value=tt["pos"], out_of=tt["mentions"]))
                 if with_data:
-                    counts.append(Count(text=f"Mostly praised at {len(praised)} of {len(with_data)} shops",
+                    counts.append(Count(text=f"Mostly praise for {short} at {len(praised)} of {len(with_data)} shops",
                                         value=len(praised), out_of=len(with_data)))
                 ranked = sorted(cells, key=lambda c: -(c.get("pos") or 0))
                 default = self.excerpt_for(key, "pro")
@@ -490,7 +557,7 @@ class Facts:
                                     value=n, out_of=menus))
             trends = self.comp.get("trends") or []
             sources = [SourceLink(**t) for t in trends[:3]]
-            summary = f"From {menus} menus and {len(trends)} trend articles."
+            summary = f"From {menus} menus and {len(trends)} trend articles. {TREND_NOTE}"
         elif kind == "reply":
             rate = self.sig.get("median_owner_reply_rate")
             if rate is not None:
@@ -509,6 +576,39 @@ class Facts:
                                     value=tip.our_price, out_of=tip.typical_price))
                 sources = [r.source for r in tip.rival_prices[:3]]
                 summary = f"From {len(tip.rival_prices)} menus with a posted price."
+        elif kind == "who":
+            totals = self.sig.get("segment_totals") or {}
+            for g, m in sorted(totals.items(), key=lambda kv: -kv[1])[:3]:
+                counts.append(Count(text=f"{WHO.get(g, cap(g))} are named in {m} of {self.reviews_read} reviews",
+                                    value=m, out_of=self.reviews_read))
+            sources = self.links_for([p["place"]["name"] for p in self.profs])
+            card = next((c for c in self.an.get("insight_cards") or []
+                         if "who are the customers" in (c.get("question") or "").lower()), None)
+            default = self.excerpt((card or {}).get("excerpt"))
+        elif kind == "crowd":
+            leaders = sorted((p for p in self.universe if p.get("quadrant") == "Leaders"),
+                             key=lambda p: -(p.get("review_count") or 0))
+            counts.append(Count(text=f"{len(leaders)} of {self.shops_total} shops are popular and well rated",
+                                value=len(leaders), out_of=self.shops_total))
+            stars, typical = self.sig.get("median_rating"), self.sig.get("median_review_count")
+            if stars is not None and typical is not None:
+                counts.append(Count(text=f"The typical shop has {stars} stars from {half_up(typical)} reviews", value=stars))
+            sources = [self.maps_link(p["name"]) for p in leaders[:3]]
+            summary = f"From {self.shops_total} shops on Google Maps and Yelp."
+        elif kind == "calendar" and (ev := self.event(key)):
+            start, end = as_date(ev["start"]), as_date(ev.get("end"))
+            if end and end > start:
+                days = (end - start).days + 1
+                counts.append(Count(text=f"{ev['name']} runs {days} days, {date_span(start, end)}", value=days))
+            ahead = (start - self.today).days
+            if ahead > 0:
+                counts.append(Count(text=f"{ev['name']}: {md(start)}, {ahead} days after this snapshot", value=ahead))
+            sources = [SourceLink(title=ev["name"], url=ev["source_url"])]
+            summary = "From the public source linked here."
+        elif kind == "reading":
+            counts.append(Count(text=f"We read reviews from {self.shops_read} of {self.shops_total} shops",
+                                value=self.shops_read, out_of=self.shops_total))
+            sources = self.links_for([p["place"]["name"] for p in self.profs])
         if not counts and about != self.top_about() and self.opps:
             return self.evidence(self.top_about(), excerpt)
         if not counts:
@@ -520,7 +620,7 @@ class Facts:
 
 
 PLAIN_KEYS = {"about", "question", "verdict_sentence", "confidence_words", "confidence_reason", "reasons", "recipe",
-              "price_tip", "rivals", "customers", "this_week", "method_notes"}
+              "watch_outs", "price_tip", "rivals", "customers", "this_week", "method_notes"}
 
 
 class Words:
@@ -580,9 +680,15 @@ def verdict_block(f: Facts, w: Words) -> dict:
     }
 
 
-def reason_words(f: Facts, about: str, proof: Proof) -> dict:
-    kind, _, key = about.partition(":")
+def reason_words(f: Facts, about: str | list[str], proof: Proof) -> dict:
+    kind, _, key = (about[0] if isinstance(about, list) else about).partition(":")
     first = proof.counts[0].text
+    if kind == "who":
+        top = max((f.sig.get("segment_totals") or {"": 0}).items(), key=lambda kv: kv[1])[0]
+        loyal = top == "regulars"
+        return {"headline": "Customers here come back" if loyal else f"{WHO.get(top, cap(top))} are the biggest group here",
+                "number_phrase": first[:1].lower() + first[1:],
+                "meaning": "A shop that earns loyalty has a steady base." if loyal else "Build the shop around them."}
     if kind == "theme":
         return {"headline": f"People complain about {COMPLAINT.get(key, key)}", "number_phrase": first,
                 "meaning": f"A shop that gets {SHORT.get(key, key)} right gives people a reason to switch."}
@@ -603,13 +709,17 @@ def reason_words(f: Facts, about: str, proof: Proof) -> dict:
 def reasons(f: Facts, w: Words) -> list[Reason]:
     gaps = {g.get("opportunity_id"): g for g in f.an.get("gaps") or []}
     written = w.get("reasons")
-    picks = written or [{"about": a} for a in ([*gaps] + [o["id"] for o in f.opps if o["id"] not in gaps])[:3]]
+    # the yes (people here come back) and the twist (the two biggest gaps)
+    ranked = [a for a in ([*gaps] + [o["id"] for o in f.opps if o["id"] not in gaps]) if f.valid_about(a)]
+    picks = written or [{"about": a} for a in (["who"] if f.sig.get("segment_totals") else []) + ranked][:3]
     out = []
     for item in picks:
         about = item["about"]
-        if about not in gaps and about not in {o["id"] for o in f.opps}:
-            raise ValueError(f"plain block: reason about {about!r} is not a gap in this run")
-        proof = f.evidence(about, f.excerpt((gaps.get(about) or {}).get("excerpt")))
+        if not f.valid_about(about):
+            raise ValueError(f"plain block: reason about {about!r} is not something this run can prove")
+        cited = next((gaps[a]["excerpt"] for a in (about if isinstance(about, list) else [about])
+                      if (gaps.get(a) or {}).get("excerpt")), None)
+        proof = f.evidence(about, f.excerpt(cited))
         words = {**reason_words(f, about, proof), **{k: v for k, v in item.items() if k != "about" and v}}
         out.append(Reason(proof=proof, **words))
     return out
@@ -640,6 +750,8 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
         pid = play.get("play_id")
         about = item.get("about") or PLAY_ABOUT.get(pid) or (
             f"theme:{top_complaint}" if pid == 4 and top_complaint else f.top_about())
+        if item.get("about") and not f.valid_about(about):
+            raise ValueError(f"plain block: recipe about {about!r} is not something this run can prove")
         proof = f.evidence(about, f.excerpt(play.get("excerpt")))
         out.append(RecipeStep(
             title=item.get("title") or plain_words(play.get("play")),
@@ -649,6 +761,41 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
             kind="claude_idea" if is_idea(play) else "playbook",
             proof=proof))
     return out, [play.get("play_id") for play, _ in picks]
+
+
+def watch_words(f: Facts, about: str) -> dict:
+    kind, _, key = about.partition(":")
+    if kind == "crowd":
+        popular = sum(1 for p in f.universe if p.get("quadrant") == "Leaders")
+        return {"headline": "A crowded block",
+                "sentence": f"{f.shops_total} shops sell {f.concept} here, and {popular} are popular and well rated."}
+    if kind == "calendar" and (ev := f.event(key)):
+        effect = cap(shorten(plain_words((ev.get("demand_effect") or "").replace(":", ",", 1)))).rstrip(".")
+        return {"headline": plain_words(ev["name"]),
+                "sentence": f"{date_span(as_date(ev['start']), as_date(ev.get('end')))}. {effect}."}
+    return {"headline": "We read only part of the market",
+            "sentence": f"Reviews come from {f.shops_read} of the {f.shops_total} shops."}
+
+
+def watch_outs(f: Facts, w: Words) -> list[WatchOut]:
+    """What could go wrong: how crowded the area is, then the calendar events that cut sales or raise costs."""
+    written = w.get("watch_outs")
+    if written:
+        picks = written
+    else:
+        downs = sorted((e for e in f.sig.get("calendar_next_30d") or []
+                        if f.event(e.get("id")) and EFFECT.get(e.get("kind")) == "down"), key=lambda e: e["start"])
+        picks = [{"about": "crowd"}] + [{"about": f"calendar:{e['id']}"} for e in downs[:2]]
+        if len(picks) < 2:
+            picks.append({"about": "reading"})
+    out = []
+    for item in picks:
+        about = item.get("about")
+        if not isinstance(about, str) or not f.valid_about(about):
+            raise ValueError(f"plain block: watch-out about {about!r} is not something this run can prove")
+        words = {**watch_words(f, about), **{k: item[k] for k in ("headline", "sentence") if item.get(k)}}
+        out.append(WatchOut(proof=f.evidence(about), **words))
+    return out
 
 
 def price_tip(f: Facts, w: Words | dict) -> PriceTip | None:
@@ -665,6 +812,7 @@ def price_tip(f: Facts, w: Words | dict) -> PriceTip | None:
         sentence=(w.get("price_tip") if isinstance(w, Words) else None) or sentence,
         item=item, our_price=ours, typical_price=typical,
         caveat=f"{apps} of the {len(entries)} prices come from delivery apps, which often charge more." if apps else None,
+        to_do=PRICE_TO_DO,
         rival_prices=[RivalPrice(name=e["name"], price=e["price"], item=e.get("item") or item,
                                  from_delivery_app=bool(e.get("likely_marked_up")),
                                  note="Delivery-app price, often higher than in the shop." if e.get("likely_marked_up") else None,
@@ -696,18 +844,38 @@ def status_plain(row: dict | None) -> str:
     if n < 3 or overall is None:
         return f"Only {n} reviews in the last 30 days, too few to show a change."
     side = "below" if recent < overall - 0.05 else "above" if recent > overall + 0.05 else "in line with"
-    return f"Reviews from the last 30 days average {recent:.1f} stars, {side} its {overall} overall. That is only {n} reviews."
+    tail = f"That is only {n} reviews, a small sample." if n < SMALL_SAMPLE else f"That is from {n} reviews."
+    return f"Reviews from the last 30 days average {recent:.1f} stars, {side} its {overall} overall. {tail}"
 
 
 def rivals(f: Facts, w: Words) -> list[Rival]:
     late, ladder = f.open_late_names(), {e["name"]: e for e in (f.sig.get("price_ladder") or {}).get("entries") or []}
+    center = f.center()
     out = []
     for p in f.universe:
         name, prof = p["name"], f.prof.get(p["name"])
         an = (prof or {}).get("analysis") or {}
         loves = [LOVE.get(x["theme"], x["theme"]) for x in sorted(an.get("pros") or [], key=lambda x: -(x.get("count") or 0))[:3]]
         cons = [x for x in an.get("cons") or [] if (x.get("count") or 0) >= 2 and x["theme"] not in SENSITIVE_THEMES]
-        complaints = [COMPLAINT.get(x["theme"], x["theme"]) for x in sorted(cons, key=lambda x: -x["count"])[:2]]
+        # a shop's complaints line always names the topic of any complaint excerpt shown next to it
+        shown = [e["theme"] for e in (prof or {}).get("excerpts") or [] if e.get("sentiment") == "con" and e.get("theme")]
+        topics = [x["theme"] for x in sorted(cons, key=lambda x: -x["count"])[:2]]
+        topics += [t for t in shown if t not in topics and t not in SENSITIVE_THEMES]
+        complaints = [COMPLAINT.get(t, t) for t in topics]
+        written = w.get("rivals", p.get("id"), "complaints")
+        if written is not None and prof:
+            known = {x["theme"] for x in an.get("cons") or []} - SENSITIVE_THEMES
+            for item in written:
+                if not isinstance(item, dict) or item.get("theme") not in known or not item.get("line"):
+                    raise ValueError(f"plain block: {name}: each complaint needs a line and a theme this shop's reviews "
+                                     f"complain about, never staff or cleanliness (got {item!r})")
+            missing = set(shown) - {item["theme"] for item in written}
+            if missing:
+                raise ValueError(f"plain block: {name} shows a complaint excerpt about {sorted(missing)}; "
+                                 "its complaints must name that topic")
+            complaints = [item["line"] for item in written]
+        here = (p["lat"], p["lng"]) if p.get("lat") is not None and p.get("lng") is not None else None
+        miles = round(miles_between(center, here), 1) if center and here else None
         entry = ladder.get(name)
         price = (f"{money(entry['price'])} ({'delivery app' if entry.get('likely_marked_up') else 'own menu'})" if entry
                  else f"{p['yelp_price']} on Yelp" if p.get("yelp_price") else None)
@@ -717,10 +885,13 @@ def rivals(f: Facts, w: Words) -> list[Rival]:
         out.append(Rival(
             id=p.get("id") or name, group=GROUPS.get(p.get("quadrant")), name=name, stars=p.get("rating"),
             reviews=p.get("review_count"), price=price,
-            open_late=(name in late) if p.get("hours_week") else None, lat=p.get("lat"), lon=p.get("lng"),
-            reviews_read=an.get("reviews_analyzed") or 0,
+            open_late=(name in late) if p.get("hours_week") else None,
+            lat=round(here[0], 6) if here else None, lon=round(here[1], 6) if here else None,
+            distance_miles=miles,
+            distance_text=None if miles is None else "under 0.1 mi away" if miles < 0.1 else f"{miles:.1f} mi away",
+            depth="read" if prof else "map_only", reviews_read=an.get("reviews_analyzed") or 0,
             loves=w.get("rivals", p.get("id"), "loves", default=loves),
-            complaints=w.get("rivals", p.get("id"), "complaints", default=complaints) if prof else [],
+            complaints=complaints if prof else [],
             status_plain=w.get("rivals", p.get("id"), "status_plain", default=status_plain(f.watch.get(name) if prof else None)),
             excerpts=excerpts, links=links))
     out.sort(key=lambda r: (GROUP_ORDER.index(r.group) if r.group else 9, -(r.reviews or 0)))
@@ -752,9 +923,26 @@ def customers(f: Facts, w: Words) -> Customers:
     top_complaints = [c["theme"] for c in f.sig.get("complaint_share") or []
                       if (c.get("shops_complaining") or 0) >= 1 and c["theme"] not in SENSITIVE_THEMES][:5]
     top_loves = [t for t, v in sorted(f.themes.items(), key=lambda kv: -(kv[1].get("pos") or 0)) if v.get("pos")][:4]
-    wishes_in, wish_words = f.an.get("wishes") or [], w.get("customers", "wishes", default=[])
-    if wish_words and len(wish_words) != len(wishes_in):
-        raise ValueError("plain block: customers.wishes must have one line per wish in the run")
+    wishes_in = f.an.get("wishes") or []
+    wishes = []
+    for item in w.get("customers", "wishes", default=[{"index": i} for i in range(len(wishes_in))]):
+        if "index" in item:           # a wish the run grouped across shops, with its count and excerpt
+            if not isinstance(item["index"], int) or not 0 <= item["index"] < len(wishes_in):
+                raise ValueError(f"plain block: customers.wishes index {item['index']!r} is not in this run")
+            x = wishes_in[item["index"]]
+            wishes.append(Wish(wish=item.get("wish") or plain_words(x.get("wish")), count=x.get("count") or 0,
+                               excerpt=f.excerpt(x.get("excerpt"))))
+        else:                         # single shops' wishes, counted one review each, shown without an excerpt
+            ids = {p.get("id"): p["name"] for p in f.universe}
+            n = 0
+            for shop, asked in (item.get("shops") or {}).items():
+                have = {x.get("wish") for x in ((f.prof.get(ids.get(shop)) or {}).get("analysis") or {}).get("wishes") or []}
+                if not asked or set(asked) - have:
+                    raise ValueError(f"plain block: customers.wishes: {shop} has no such wish in this run: {asked!r}")
+                n += len(asked)
+            if not n or not item.get("wish"):
+                raise ValueError("plain block: customers.wishes entries need an index, or shops and a wish")
+            wishes.append(Wish(wish=item["wish"], count=n, excerpt=None))
     who_written = {x["group"]: x for x in w.get("customers", "who_comes", default=[])}
     totals = f.sig.get("segment_totals") or {}
     unknown = set(who_written) - set(totals)
@@ -771,9 +959,7 @@ def customers(f: Facts, w: Words) -> Customers:
         reviews_read=f.reviews_read, shops_read=f.shops_read, shops_total=f.shops_total,
         complaints=[topic("theme", t, s) for t, s in listed("complaints", top_complaints)],
         loves=[topic("love", t, s) for t, s in listed("loves", top_loves)],
-        wishes=[Wish(wish=(wish_words[i] if wish_words else plain_words(x.get("wish"))), count=x.get("count") or 0,
-                     excerpt=f.excerpt(x.get("excerpt"))) for i, x in enumerate(wishes_in)],
-        who_comes=who)
+        wishes=wishes, who_comes=who)
 
 
 def this_week(f: Facts, w: Words) -> ThisWeek:
@@ -793,8 +979,8 @@ def this_week(f: Facts, w: Words) -> ThisWeek:
             continue   # too few recent reviews, or no real change
         down = recent < overall
         default = (f"{name} averaged {recent:.1f} stars in the last 30 days, {'below' if down else 'above'} its "
-                   f"{overall} overall. That is from {n} reviews.")
-        alerts.append(Alert(rival=name, trend="down" if down else "up",
+                   f"{overall} overall. That is from {n} reviews{', a small sample' if n < SMALL_SAMPLE else ''}.")
+        alerts.append(Alert(rival=name, trend="down" if down else "up", recent_reviews=n,
                             sentence=w.get("this_week", "alerts", (f.place.get(name) or {}).get("id"), default=default)))
     captions = []
     for m in f.moves:
@@ -806,7 +992,8 @@ def this_week(f: Facts, w: Words) -> ThisWeek:
             title=w.get("this_week", "captions", key, "title", default=plain_words(play.get("play") or shorten(m.get("move") or "This week", 8))),
             caption=m["promo_copy"], sign=m.get("in_store_sign") or "",
             when=w.get("this_week", "captions", key, "when", default=shorten(pretty_dates(m.get("when") or "This week")).rstrip("."))))
-    return ThisWeek(date_range=f"{md(f.today)} to {md(f.today + timedelta(days=6))}, {(f.today + timedelta(days=6)).year}",
+    label = f"Week of {md(f.today)}, {f.today.year}" + (", from the sample" if f.from_sample else "")
+    return ThisWeek(label=label, date_range=f"{md(f.today)} to {md(f.today + timedelta(days=6))}, {(f.today + timedelta(days=6)).year}",
                     calendar=calendar, alerts=alerts, captions=captions)
 
 
@@ -821,10 +1008,12 @@ def unique(links: list[SourceLink]) -> list[SourceLink]:
 
 def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None) -> PageProof:
     press = [SourceLink(title=x["title"], url=x["url"]) for p in f.universe for x in p.get("press") or [] if x.get("title")]
-    k, n, _ = f.weeknights_late()
+    oldest = min((v.get("oldest") or "9999" for p in f.profs
+                  for v in ((p.get("stats") or {}).get("by_source") or {}).values()), default="9999")[:4]
     notes = [
         f"We listed {f.shops_total} {f.concept} shops from Google Maps and Yelp.",
-        f"We read {f.reviews_read} recent reviews from {f.shops_read} of them, the ones with the most reviews.",
+        f"We read the {f.reviews_read} newest reviews from {f.shops_read} of them, the ones with the most reviews.",
+        *([f"Some of those reviews go back to {oldest}."] if oldest.isdigit() and int(oldest) < f.today.year else []),
         "Claude sorted each review by topic. Python did all the counting.",
         "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
         "Typical means the middle value: half the shops are above it and half below.",
@@ -833,13 +1022,15 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None) ->
         "Excerpts are short quotes from public reviews, at most 3 per shop.",
         "We never show excerpts or alerts about staff, named people or hygiene.",
         f"Recent ratings cover the 30 days before {md(f.today)}, {f.today.year}.",
+        f"Distance is a straight line from the middle of the {f.shops_total} shops.",
+        *([TREND_NOTE] if f.comp.get("trends") else []),
     ]
     return PageProof(
         sources_by_section={
             "rivals": unique(press)[:12],
             "customers": unique(f.links_for([p["place"]["name"] for p in f.profs], limit=99)),
             "price_tip": unique([r.source for r in tip.rival_prices]) if tip else [],
-            "recipe": unique([SourceLink(**t) for t in f.comp.get("trends") or []]),
+            "trends": unique([SourceLink(**t) for t in f.comp.get("trends") or []]),
             "this_week": unique([c.source for c in view_week.calendar]),
         },
         method_notes=w.get("method_notes", default=notes),
@@ -860,7 +1051,7 @@ def for_marketers(f: Facts, recipe_ids: list) -> ForMarketers:
             for pid, where in sorted(used.items()) if (p := f.plays.get(pid))]
     errc = {k: [ErrcItem(item=i.get("item") or "", evidence=i.get("evidence"), excerpt=f.excerpt(i.get("excerpt")))
                 for i in (f.an.get("errc") or {}).get(k) or []] for k in ("eliminate", "reduce", "raise", "create")}
-    return ForMarketers(four_p=FourP(**{k: mix.get(k) or "" for k in ("product", "price", "place", "promotion")}),
+    return ForMarketers(trend_note=TREND_NOTE if f.comp.get("trends") else None, four_p=FourP(**{k: mix.get(k) or "" for k in ("product", "price", "place", "promotion")}),
                         errc=errc, playbook_refs=refs)
 
 
@@ -868,13 +1059,16 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
     """Everything the screens show. plain (or run["plain"]) replaces template words; facts always come from the run."""
     doc = as_sample(run)
     w = Words(plain if plain is not None else run.get("plain"))
-    f = Facts(doc)
+    f = Facts(doc, from_sample=doc is run)
     week, tip = this_week(f, w), price_tip(f, w)
     w.check_refs(f, week)
     steps, play_ids = recipe(f, w)
+    center = f.center()
     return ReportView(
         concept=f.concept, area=f.area, **verdict_block(f, w),
-        reasons=reasons(f, w), recipe=steps, price_tip=tip, rival_groups=rival_groups(f), rivals=rivals(f, w),
+        reasons=reasons(f, w), recipe=steps, watch_outs=watch_outs(f, w), price_tip=tip,
+        area_center=LatLon(lat=round(center[0], 6), lon=round(center[1], 6)) if center else None,
+        rival_groups=rival_groups(f), rivals=rivals(f, w),
         customers=customers(f, w), this_week=week, proof=page_proof(f, w, week, tip),
         for_marketers=for_marketers(f, play_ids))
 
@@ -882,7 +1076,7 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
 # ---------- checks ----------
 
 SKIP_KEYS = {"url", "id", "group", "verdict", "timing", "kind", "effect", "trend", "source", "month", "sentiment",
-             "snapshot_date", "concept", "area", "name", "rival", "item"}
+             "snapshot_date", "concept", "area", "name", "rival", "item", "depth"}
 
 
 def copy_strings(view: ReportView | dict):
@@ -929,11 +1123,33 @@ def copy_problems(view: ReportView | dict) -> list[str]:
             out.append(f"$.recipe[{i}].why: must be one sentence with one number")
         if not (s.get("proof") or {}).get("counts") or not (s.get("proof") or {}).get("sources"):
             out.append(f"$.recipe[{i}].proof: needs counts and source links")
+    for i, x in enumerate(data.get("watch_outs") or []):
+        if not re.search(r"\d", x.get("sentence") or ""):
+            out.append(f"$.watch_outs[{i}].sentence: needs a number")
+        if not (x.get("proof") or {}).get("counts") or not (x.get("proof") or {}).get("sources"):
+            out.append(f"$.watch_outs[{i}].proof: needs counts and source links")
+    trend_urls = {s.get("url") for s in ((data.get("proof") or {}).get("sources_by_section") or {}).get("trends") or []}
+
+    def proofs(x, path):
+        if isinstance(x, dict):
+            if {"summary", "counts", "sources"} <= set(x):
+                yield path, x
+            for k, v in x.items():
+                yield from proofs(v, f"{path}.{k}")
+        elif isinstance(x, list):
+            for j, v in enumerate(x):
+                yield from proofs(v, f"{path}[{j}]")
+
+    for path, p in proofs(data, "$"):
+        if trend_urls & {s.get("url") for s in p["sources"]} and TREND_NOTE.lower() not in (p["summary"] or "").lower():
+            out.append(f"{path}: relies on trend articles without saying they are not Seattle data")
     names = [r["name"] for r in data.get("rivals") or []]
     for i, r in enumerate(data.get("rivals") or []):
         if r.get("complaints") and not r.get("loves"):
             out.append(f"$.rivals[{i}]: complaints shown without what people love")
         ex = r.get("excerpts") or []
+        if any(e.get("sentiment") == "con" for e in ex) and not r.get("complaints"):
+            out.append(f"$.rivals[{i}]: a complaint excerpt is shown but the complaints line is empty")
         if any(e.get("sentiment") == "pro" for e in ex) and ex[0].get("sentiment") != "pro":
             out.append(f"$.rivals[{i}].excerpts: praise must come first")
         for field in ("complaints", "status_plain"):
@@ -944,6 +1160,9 @@ def copy_problems(view: ReportView | dict) -> list[str]:
     for i, a in enumerate(week.get("alerts") or []):
         if PEOPLE_STAFF_HYGIENE.search(a.get("sentence") or ""):
             out.append(f"$.this_week.alerts[{i}]: mentions people, staff or hygiene")
+        small = (a.get("recent_reviews") or 0) < SMALL_SAMPLE
+        if small and not (a.get("sentence") or "").rstrip(" .").endswith("a small sample"):
+            out.append(f"$.this_week.alerts[{i}]: built on under {SMALL_SAMPLE} reviews, so it must end with 'a small sample'")
     for i, c in enumerate(week.get("captions") or []):
         for name in names:
             if any(re.search(rf"\b{re.escape(name)}\b", c.get(k) or "", re.I) for k in ("caption", "sign")):
@@ -1052,6 +1271,11 @@ def render_text(view: ReportView) -> str:
         add(f"      Why: {s.why}")
         add(f"      Measure: {s.how_to_measure}")
         proof(s.proof)
+    add("\nWATCH OUT")
+    for i, x in enumerate(view.watch_outs, 1):
+        add(f"  {i}. {x.headline}")
+        add(f"      {x.sentence}")
+        proof(x.proof)
     if view.price_tip:
         t = view.price_tip
         add("\nPRICE TIP")
@@ -1059,6 +1283,7 @@ def render_text(view: ReportView) -> str:
         add(f"  Ours {money(t.our_price)} | typical {money(t.typical_price)} | item: {t.item}")
         if t.caveat:
             add(f"  {t.caveat}")
+        add(f"  To do: {t.to_do}")
         for r in t.rival_prices:
             add(f"    {money(r.price)}  {r.name} ({r.item})" + (f"  {r.note}" if r.note else ""))
     add("\nRIVALS")
@@ -1069,8 +1294,8 @@ def render_text(view: ReportView) -> str:
             add(f"  {by_group[g].label} ({by_group[g].count}): {by_group[g].meaning}")
         for r in members:
             late = {True: "open late", False: "closes by 10 PM", None: "hours unknown"}[r.open_late]
-            add(f"    {r.name}: {r.stars} stars, {r.reviews} reviews, {r.price or 'no price found'}, {late}, "
-                f"({r.lat}, {r.lon})")
+            add(f"    {r.name} [{r.depth}]: {r.stars} stars, {r.reviews} reviews, {r.price or 'no price found'}, {late}, "
+                f"{r.distance_text}, ({r.lat}, {r.lon})")
             if r.loves:
                 add(f"      Loves: {'; '.join(r.loves)}")
             if r.complaints:
@@ -1097,13 +1322,13 @@ def render_text(view: ReportView) -> str:
     for x in c.who_comes:
         add(f"    {x.who}: {x.sentence}")
     wk = view.this_week
-    add(f"\nTHIS WEEK ({wk.date_range})")
+    add(f"\nTHIS WEEK: {wk.label} ({wk.date_range})")
     add("  Calendar")
     for x in wk.calendar:
         add(f"    {x.date} [{x.effect}] {x.what}  (source: {x.source.title})")
     add("  Alerts")
     for x in wk.alerts:
-        add(f"    [{x.trend}] {x.sentence}")
+        add(f"    [{x.trend}, {x.recent_reviews} reviews] {x.sentence}")
     add("  Captions")
     for x in wk.captions:
         add(f"    {x.title} ({x.when})")
@@ -1120,6 +1345,8 @@ def render_text(view: ReportView) -> str:
         add(f"    {section} ({len(links)}): " + "; ".join(s.title for s in links))
     m = view.for_marketers
     add("\nFOR MARKETERS")
+    if m.trend_note:
+        add(f"  Note: {m.trend_note}")
     for k, v in m.four_p.model_dump().items():
         add(f"  4P {k}: {v}")
     for k, items in m.errc.items():

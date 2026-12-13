@@ -16,6 +16,11 @@
      "title": "Trend",
      "type": "string"
     },
+    "recent_reviews": {
+     "description": "Reviews behind this alert. Under 10, the sentence ends with 'a small sample'.",
+     "title": "Recent Reviews",
+     "type": "integer"
+    },
     "sentence": {
      "title": "Sentence",
      "type": "string"
@@ -24,6 +29,7 @@
    "required": [
     "rival",
     "trend",
+    "recent_reviews",
     "sentence"
    ],
    "title": "Alert",
@@ -275,6 +281,18 @@
    "additionalProperties": false,
    "description": "The only place marketing terms are allowed.",
    "properties": {
+    "trend_note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Shown wherever this block cites trend articles.",
+     "title": "Trend Note"
+    },
     "four_p": {
      "$ref": "#/$defs/FourP"
     },
@@ -305,6 +323,7 @@
     }
    },
    "required": [
+    "trend_note",
     "four_p",
     "errc",
     "playbook_refs"
@@ -339,6 +358,25 @@
     "promotion"
    ],
    "title": "FourP",
+   "type": "object"
+  },
+  "LatLon": {
+   "additionalProperties": false,
+   "properties": {
+    "lat": {
+     "title": "Lat",
+     "type": "number"
+    },
+    "lon": {
+     "title": "Lon",
+     "type": "number"
+    }
+   },
+   "required": [
+    "lat",
+    "lon"
+   ],
+   "title": "LatLon",
    "type": "object"
   },
   "PageProof": {
@@ -488,6 +526,10 @@
      "default": null,
      "title": "Caveat"
     },
+    "to_do": {
+     "title": "To Do",
+     "type": "string"
+    },
     "rival_prices": {
      "items": {
       "$ref": "#/$defs/RivalPrice"
@@ -502,6 +544,7 @@
     "our_price",
     "typical_price",
     "caveat",
+    "to_do",
     "rival_prices"
    ],
    "title": "PriceTip",
@@ -722,8 +765,41 @@
      ],
      "title": "Lon"
     },
+    "distance_miles": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Straight-line miles from the area's center.",
+     "title": "Distance Miles"
+    },
+    "distance_text": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Ready to show, e.g. \"0.3 mi away\".",
+     "title": "Distance Text"
+    },
+    "depth": {
+     "description": "read: we read its reviews. map_only: listed, not read.",
+     "enum": [
+      "read",
+      "map_only"
+     ],
+     "title": "Depth",
+     "type": "string"
+    },
     "reviews_read": {
-     "description": "Reviews we read for this shop. 0 means it is on the map only.",
+     "description": "Reviews we read for this shop. 0 when depth is map_only.",
      "title": "Reviews Read",
      "type": "integer"
     },
@@ -772,6 +848,9 @@
     "open_late",
     "lat",
     "lon",
+    "distance_miles",
+    "distance_text",
+    "depth",
     "reviews_read",
     "loves",
     "complaints",
@@ -885,6 +964,11 @@
   "ThisWeek": {
    "additionalProperties": false,
    "properties": {
+    "label": {
+     "description": "Names the week the data is from, e.g. \"Week of Dec 12, 2026, from the sample\".",
+     "title": "Label",
+     "type": "string"
+    },
     "date_range": {
      "title": "Date Range",
      "type": "string"
@@ -912,6 +996,7 @@
     }
    },
    "required": [
+    "label",
     "date_range",
     "calendar",
     "alerts",
@@ -946,6 +1031,30 @@
     "proof"
    ],
    "title": "TopicLine",
+   "type": "object"
+  },
+  "WatchOut": {
+   "additionalProperties": false,
+   "properties": {
+    "headline": {
+     "title": "Headline",
+     "type": "string"
+    },
+    "sentence": {
+     "description": "Plain words, with a number.",
+     "title": "Sentence",
+     "type": "string"
+    },
+    "proof": {
+     "$ref": "#/$defs/Proof"
+    }
+   },
+   "required": [
+    "headline",
+    "sentence",
+    "proof"
+   ],
+   "title": "WatchOut",
    "type": "object"
   },
   "WhoComes": {
@@ -1062,6 +1171,15 @@
    "title": "Recipe",
    "type": "array"
   },
+  "watch_outs": {
+   "items": {
+    "$ref": "#/$defs/WatchOut"
+   },
+   "maxItems": 3,
+   "minItems": 2,
+   "title": "Watch Outs",
+   "type": "array"
+  },
   "price_tip": {
    "anyOf": [
     {
@@ -1071,6 +1189,17 @@
      "type": "null"
     }
    ]
+  },
+  "area_center": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/LatLon"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Middle of all listed shops; distances are measured from here."
   },
   "rival_groups": {
    "items": {
@@ -1109,7 +1238,9 @@
   "confidence_reason",
   "reasons",
   "recipe",
+  "watch_outs",
   "price_tip",
+  "area_center",
   "rival_groups",
   "rivals",
   "customers",

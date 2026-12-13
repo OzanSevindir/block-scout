@@ -299,7 +299,10 @@ def synthetic_run() -> dict:
             "analysis": {"source": "Claude", "data": {
                 "gaps": [{"opportunity_id": "theme:wait time", "gap": "Waits are long.", "number": "4 complaints",
                           "evidence": f"12 wait complaints; Shop A: '{REVIEWS_A[1][4]}' Seating is praised.",
-                          "how_to_win": "Staff two people at peak.", "score": 40.0}],
+                          "how_to_win": "Staff two people at peak.", "score": 40.0},
+                         {"opportunity_id": "theme:sweetness control", "gap": "Drinks run sweet.", "number": "1 complaint",
+                          "evidence": f"Shop A: '{REVIEWS_A[4][4]}' Shop A: '{REVIEWS_A[5][4]}' Half the menu is sweet.",
+                          "how_to_win": "Calibrate sugar levels.", "score": 20.0}],
                 "insight_cards": [{"question": "What do customers love and hate here?", "headline": "Taste wins, waits lose",
                                    "number": "4 wait complaints", "so_what": "Speed matters.", "play": "Be fast.",
                                    "evidence": [{"kind": "quote", "text": REVIEWS_A[4][4], "source": "Shop A"},
@@ -372,6 +375,12 @@ class BuilderTest(unittest.TestCase):
         self.assertEqual(an["gaps"][0]["evidence"], "12 wait complaints. Seating is praised.")
         why = self.doc["stages"]["strategy"]["data"]["win_plays"][0]["why_now"]
         self.assertEqual(why, "Waits draw complaints. Speed is open ground.")
+
+    def test_two_quotes_in_a_row_are_two_quotes(self):
+        # the second gap cites two reviews back to back; each is removed and the first becomes the excerpt
+        gap = self.doc["stages"]["analysis"]["data"]["gaps"][1]
+        self.assertEqual(gap["evidence"], "Half the menu is sweet.")
+        self.assertEqual(gap["excerpt"]["text"], REVIEWS_A[4][4])
 
     def test_one_excerpt_per_insight(self):
         an = self.doc["stages"]["analysis"]["data"]

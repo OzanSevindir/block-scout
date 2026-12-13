@@ -192,13 +192,16 @@ class Excerpts:
         self.by_name = {r.name: r for r in self.rivals}
         self.withheld = 0   # quotes an insight cited that are not publishable
 
-    def resolve(self, text: str, before: str = "", hint: str | None = None):
-        """(rival, candidate or None) if text is review text, else None."""
+    def resolve(self, text: str, before: str = "", hint: str | None = None, verbatim_only: bool = False):
+        """(rival, candidate or None) if text is review text, else None.
+        Word-for-word matches come with a candidate excerpt; near matches (a paraphrased quote) do not."""
         key = norm(text)
         if len(key.split()) < MIN_QUOTE_WORDS:
             return None
         hits = [r for r in self.rivals if r.has_verbatim(key)]
         verbatim = bool(hits)
+        if not hits and verbatim_only:
+            return None
         if not hits:
             hits = [r for r in self.rivals if safety.shingles(text, FUZZY_WORDS) & r.shingles]
         if not hits:
@@ -214,12 +217,19 @@ class Excerpts:
         while i < len(text):
             ch = text[i]
             opens = ch in OPENERS and (i == 0 or not text[i - 1].isalnum()) and i + 1 < len(text) and not text[i + 1].isspace()
-            best = None
+            exact = near = None
             if opens:
                 for j in range(i + 2, min(len(text), i + 600)):
                     closes = text[j] in CLOSERS and not text[j - 1].isspace() and (j + 1 == len(text) or not text[j + 1].isalnum())
-                    if closes and (hit := self.resolve(text[i + 1:j], text[:i])):
-                        best = (i, j + 1, *hit)       # keep going: the longest span that is review text wins
+                    if not closes:
+                        continue
+                    inner = text[i + 1:j]
+                    if (hit := self.resolve(inner, text[:i], verbatim_only=True)):
+                        exact = (i, j + 1, *hit)      # keep going: the longest word-for-word span wins
+                    elif exact is None and near is None and (hit := self.resolve(inner, text[:i])):
+                        near = (i, j + 1, *hit)       # a paraphrased quote ends at its first closing mark, so
+                                                      # two quotes in a row are never merged into one span
+            best = exact or near
             if best:
                 found.append(best)
                 i = best[1]

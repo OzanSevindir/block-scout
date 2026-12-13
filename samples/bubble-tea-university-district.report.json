@@ -3,46 +3,43 @@
  "area": "University District",
  "question": "Should I open a bubble tea shop in the University District?",
  "verdict": "go_with_twist",
- "verdict_sentence": "Yes, if you compete on taste, sweetness and late hours.",
+ "verdict_sentence": "Yes, if you win on fresh taste, real sweetness control and late hours.",
  "confidence_words": "Fairly confident",
  "confidence_reason": "We read 303 reviews, but from only 6 of the 20 shops.",
  "reasons": [
   {
-   "headline": "Taste is where shops here slip most",
-   "number_phrase": "46 of 213 comments about taste are complaints, about 1 in 5",
-   "meaning": "Every shop we read gets some, so steady quality stands out.",
+   "headline": "Customers here come back",
+   "number_phrase": "regulars in 49 of 303 reviews, friend groups in 41, people studying in 33",
+   "meaning": "Regulars are the largest group, so a shop that earns loyalty has a steady base.",
    "proof": {
     "summary": "From 303 reviews of 6 shops.",
     "counts": [
      {
-      "text": "46 of 213 comments about taste are complaints",
-      "value": 46.0,
-      "out_of": 213.0
+      "text": "Regulars are named in 49 of 303 reviews",
+      "value": 49.0,
+      "out_of": 303.0
      },
      {
-      "text": "A frequent complaint at 2 of 6 shops",
-      "value": 2.0,
-      "out_of": 6.0
+      "text": "Groups of friends are named in 41 of 303 reviews",
+      "value": 41.0,
+      "out_of": 303.0
+     },
+     {
+      "text": "People studying or working are named in 33 of 303 reviews",
+      "value": 33.0,
+      "out_of": 303.0
      }
     ],
     "excerpts": [
      {
-      "rival": "Dont Yell At Me",
-      "text": "boba is chewy but definitely not freshly made",
-      "source": "Yelp",
-      "month": "2026-09",
-      "sentiment": "con"
+      "rival": "MACU TEA",
+      "text": "Pleasant ambiance, soft music, good for getting some work done.",
+      "source": "Google",
+      "month": "2026-10",
+      "sentiment": "pro"
      }
     ],
     "sources": [
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-     },
      {
       "title": "Boba Up on Google Maps",
       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
@@ -52,12 +49,20 @@
       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
      },
      {
-      "title": "MACU TEA on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
      },
      {
-      "title": "MACU TEA on Yelp",
-      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+     },
+     {
+      "title": "Tea Republik on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Tea Republik on Yelp",
+      "url": "https://www.yelp.com/biz/tea-republik-seattle"
      }
     ]
    }
@@ -103,9 +108,9 @@
    }
   },
   {
-   "headline": "Drinks come out too sweet",
-   "number_phrase": "a frequent complaint at 3 of the 5 shops where people mention sweetness",
-   "meaning": "Even reduced sugar tastes sweet to some, so real control is rare.",
+   "headline": "Quality slips where it matters",
+   "number_phrase": "too sweet at 3 of 5 shops, boba or toppings that miss at 2 of 5",
+   "meaning": "Taste draws 46 complaints, more than any other topic, though 167 of 213 taste comments are positive.",
    "proof": {
     "summary": "From 303 reviews of 6 shops.",
     "counts": [
@@ -115,17 +120,42 @@
       "out_of": 51.0
      },
      {
-      "text": "A frequent complaint at 3 of 5 shops",
+      "text": "A frequent complaint about sweetness at 3 of 5 shops",
       "value": 3.0,
       "out_of": 5.0
+     },
+     {
+      "text": "15 of 51 comments about toppings are complaints",
+      "value": 15.0,
+      "out_of": 51.0
+     },
+     {
+      "text": "A frequent complaint about toppings at 2 of 5 shops",
+      "value": 2.0,
+      "out_of": 5.0
+     },
+     {
+      "text": "46 of 213 comments about taste are complaints",
+      "value": 46.0,
+      "out_of": 213.0
+     },
+     {
+      "text": "A frequent complaint about taste at 2 of 6 shops",
+      "value": 2.0,
+      "out_of": 6.0
+     },
+     {
+      "text": "167 of 213 comments about taste are positive",
+      "value": 167.0,
+      "out_of": 213.0
      }
     ],
     "excerpts": [
      {
-      "rival": "MACU TEA",
-      "text": "At a reduced sweetness, it was still a tad too sweet for me.",
-      "source": "Yelp",
-      "month": "2025-11",
+      "rival": "Boba Up",
+      "text": "The lychee jelly is a bit too sweet but everything else was good.",
+      "source": "Google",
+      "month": "2026-11",
       "sentiment": "con"
      }
     ],
@@ -174,7 +204,7 @@
       "out_of": 213.0
      },
      {
-      "text": "A frequent complaint at 2 of 6 shops",
+      "text": "A frequent complaint about taste at 2 of 6 shops",
       "value": 2.0,
       "out_of": 6.0
      }
@@ -231,7 +261,7 @@
       "out_of": 51.0
      },
      {
-      "text": "A frequent complaint at 3 of 5 shops",
+      "text": "A frequent complaint about sweetness at 3 of 5 shops",
       "value": 3.0,
       "out_of": 5.0
      }
@@ -280,7 +310,7 @@
    "timing": "next",
    "kind": "playbook",
    "proof": {
-    "summary": "From 6 menus and 8 trend articles.",
+    "summary": "From 6 menus and 8 trend articles. Trend articles are national or global, not Seattle data.",
     "counts": [
      {
       "text": "1 of 6 menus we checked offers dairy-free or plant-based milk options",
@@ -407,12 +437,96 @@
    }
   }
  ],
+ "watch_outs": [
+  {
+   "headline": "A crowded block",
+   "sentence": "20 shops sell bubble tea here, and 7 are popular and well rated. Average quality will not stand out.",
+   "proof": {
+    "summary": "From 20 shops on Google Maps and Yelp.",
+    "counts": [
+     {
+      "text": "7 of 20 shops are popular and well rated",
+      "value": 7.0,
+      "out_of": 20.0
+     },
+     {
+      "text": "The typical shop has 4.4 stars from 255 reviews",
+      "value": 4.4,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Tea Republik on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Dont Yell At Me on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Costs are rising",
+   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. Late hours also need more staff.",
+   "proof": {
+    "summary": "From the public source linked here.",
+    "counts": [
+     {
+      "text": "Seattle minimum wage rises to $22.14: Jan 1, 20 days after this snapshot",
+      "value": 20.0,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Seattle minimum wage rises to $22.14",
+      "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "The winter-break dip",
+   "sentence": "UW winter break runs Dec 19 to Jan 3. Campus empties for 16 days, so walk-in visits drop.",
+   "proof": {
+    "summary": "From the public source linked here.",
+    "counts": [
+     {
+      "text": "UW winter break runs 16 days, Dec 19 to Jan 3",
+      "value": 16.0,
+      "out_of": null
+     },
+     {
+      "text": "UW winter break: Dec 19, 7 days after this snapshot",
+      "value": 7.0,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "UW winter break",
+      "url": "https://www.washington.edu/students/reg/2627cal.html"
+     }
+    ]
+   }
+  }
+ ],
  "price_tip": {
   "sentence": "Charge $6.25 for a classic milk tea, just under the typical $6.30 here.",
   "item": "classic milk tea",
   "our_price": 6.25,
   "typical_price": 6.3,
   "caveat": "2 of the 4 prices come from delivery apps, which often charge more.",
+  "to_do": "Check the menu boards at 2 or 3 nearby shops before you set your price.",
   "rival_prices": [
    {
     "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
@@ -460,6 +574,10 @@
    }
   ]
  },
+ "area_center": {
+  "lat": 47.662411,
+  "lon": -122.313408
+ },
  "rival_groups": [
   {
    "group": "strong_popular",
@@ -496,7 +614,10 @@
    "price": "$$ on Yelp",
    "open_late": true,
    "lat": 47.658094,
-   "lon": -122.31343679999999,
+   "lon": -122.313437,
+   "distance_miles": 0.3,
+   "distance_text": "0.3 mi away",
+   "depth": "read",
    "reviews_read": 57,
    "loves": [
     "a wide choice of self-serve toppings and flavors",
@@ -505,9 +626,10 @@
    ],
    "complaints": [
     "mixed views on drink quality",
-    "drinks that come out too sweet"
+    "drinks and jellies that come out too sweet",
+    "toppings that are not always fresh"
    ],
-   "status_plain": "Reviews from the last 30 days average 3.6 stars, below its 4.5 overall. That is only 5 reviews.",
+   "status_plain": "Reviews from the last 30 days average 3.6 stars, below its 4.5 overall. That is only 5 reviews, a small sample.",
    "excerpts": [
     {
      "rival": "Boba Up",
@@ -525,10 +647,10 @@
     },
     {
      "rival": "Boba Up",
-     "text": "it would be great if they added less sugar to the drinks so you can customize the sweetness yourself",
-     "source": "Yelp",
-     "month": "2026-07",
-     "sentiment": "wish"
+     "text": "The lychee jelly is a bit too sweet but everything else was good.",
+     "source": "Google",
+     "month": "2026-11",
+     "sentiment": "con"
     }
    ],
    "links": [
@@ -554,8 +676,11 @@
    "reviews": 579,
    "price": "$$ on Yelp",
    "open_late": false,
-   "lat": 47.6621033,
-   "lon": -122.31325779999999,
+   "lat": 47.662103,
+   "lon": -122.313258,
+   "distance_miles": 0.0,
+   "distance_text": "under 0.1 mi away",
+   "depth": "read",
    "reviews_read": 55,
    "loves": [
     "freshly brewed teas with a wide selection",
@@ -612,8 +737,11 @@
    "reviews": 575,
    "price": "$6.90 (delivery app)",
    "open_late": false,
-   "lat": 47.661684199999996,
-   "lon": -122.3132905,
+   "lat": 47.661684,
+   "lon": -122.31329,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "read",
    "reviews_read": 56,
    "loves": [
     "flavorful teas with cheese foam",
@@ -621,10 +749,10 @@
     "a bright, roomy shop"
    ],
    "complaints": [
-    "boba texture that varies",
+    "boba texture and freshness that vary",
     "drinks that come out too sweet"
    ],
-   "status_plain": "Reviews from the last 30 days average 2.3 stars, below its 4.4 overall. That is only 3 reviews.",
+   "status_plain": "Reviews from the last 30 days average 2.3 stars, below its 4.4 overall. That is only 3 reviews, a small sample.",
    "excerpts": [
     {
      "rival": "Dont Yell At Me",
@@ -667,8 +795,11 @@
    "reviews": 429,
    "price": "$6.04 (delivery app)",
    "open_late": false,
-   "lat": 47.6614602,
-   "lon": -122.3162933,
+   "lat": 47.66146,
+   "lon": -122.316293,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "read",
    "reviews_read": 57,
    "loves": [
     "fresh fruit drinks, mango above all",
@@ -676,7 +807,8 @@
     "a clean, bright shop"
    ],
    "complaints": [
-    "flavor or sweetness that varies",
+    "drinks still sweet at reduced sugar",
+    "flavor that varies",
     "waits on busy days"
    ],
    "status_plain": "Only 2 reviews in the last 30 days, too few to show a change.",
@@ -726,15 +858,20 @@
    "reviews": 426,
    "price": "$6.56 (own menu)",
    "open_late": false,
-   "lat": 47.6635347,
-   "lon": -122.31618569999999,
+   "lat": 47.663535,
+   "lon": -122.316186,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "read",
    "reviews_read": 24,
    "loves": [
     "taiyaki, boba and coffee drinks",
     "cute, cozy decor",
     "kind service"
    ],
-   "complaints": [],
+   "complaints": [
+    "coffee that misses at times"
+   ],
    "status_plain": "No new reviews in the last 30 days.",
    "excerpts": [
     {
@@ -778,8 +915,11 @@
    "reviews": 398,
    "price": "$$ on Yelp",
    "open_late": false,
-   "lat": 47.6651032,
-   "lon": -122.31448719999999,
+   "lat": 47.665103,
+   "lon": -122.314487,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -808,8 +948,11 @@
    "reviews": 368,
    "price": null,
    "open_late": false,
-   "lat": 47.662455699999995,
-   "lon": -122.31761379999999,
+   "lat": 47.662456,
+   "lon": -122.317614,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -838,8 +981,11 @@
    "reviews": 217,
    "price": null,
    "open_late": false,
-   "lat": 47.6903041,
-   "lon": -122.2911343,
+   "lat": 47.690304,
+   "lon": -122.291134,
+   "distance_miles": 2.2,
+   "distance_text": "2.2 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -864,8 +1010,11 @@
    "reviews": 157,
    "price": null,
    "open_late": false,
-   "lat": 47.6613767,
-   "lon": -122.3136715,
+   "lat": 47.661377,
+   "lon": -122.313671,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -886,8 +1035,11 @@
    "reviews": 79,
    "price": null,
    "open_late": true,
-   "lat": 47.6620263,
-   "lon": -122.31460399999999,
+   "lat": 47.662026,
+   "lon": -122.314604,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -912,8 +1064,11 @@
    "reviews": 17,
    "price": null,
    "open_late": false,
-   "lat": 47.6632161,
-   "lon": -122.3137991,
+   "lat": 47.663216,
+   "lon": -122.313799,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -938,8 +1093,11 @@
    "reviews": 600,
    "price": "$5.25 (own menu)",
    "open_late": true,
-   "lat": 47.6653198,
-   "lon": -122.31720109999999,
+   "lat": 47.66532,
+   "lon": -122.317201,
+   "distance_miles": 0.3,
+   "distance_text": "0.3 mi away",
+   "depth": "read",
    "reviews_read": 54,
    "loves": [
     "fruit teas and crepe cakes",
@@ -948,9 +1106,10 @@
    ],
    "complaints": [
     "flavor that varies from visit to visit",
-    "long waits at busy times"
+    "long waits at busy times",
+    "some items priced on the high side"
    ],
-   "status_plain": "Reviews from the last 30 days average 4.6 stars, above its 4.3 overall. That is only 5 reviews.",
+   "status_plain": "Reviews from the last 30 days average 4.6 stars, above its 4.3 overall. That is only 5 reviews, a small sample.",
    "excerpts": [
     {
      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
@@ -968,10 +1127,10 @@
     },
     {
      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-     "text": "I wish I was able to order a smaller size.",
+     "text": "a little overpriced for just one mochi",
      "source": "Yelp",
-     "month": "2024-03",
-     "sentiment": "wish"
+     "month": "2025-01",
+     "sentiment": "con"
     }
    ],
    "links": [
@@ -998,7 +1157,10 @@
    "price": null,
    "open_late": false,
    "lat": 47.663849,
-   "lon": -122.3132821,
+   "lon": -122.313282,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1023,8 +1185,11 @@
    "reviews": 275,
    "price": "$ on Yelp",
    "open_late": true,
-   "lat": 47.664419099999996,
-   "lon": -122.3129649,
+   "lat": 47.664419,
+   "lon": -122.312965,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1053,8 +1218,11 @@
    "reviews": 234,
    "price": "$$ on Yelp",
    "open_late": false,
-   "lat": 47.665362699999996,
-   "lon": -122.31288599999999,
+   "lat": 47.665363,
+   "lon": -122.312886,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1083,8 +1251,11 @@
    "reviews": 227,
    "price": null,
    "open_late": false,
-   "lat": 47.662366399999996,
-   "lon": -122.29879729999999,
+   "lat": 47.662366,
+   "lon": -122.298797,
+   "distance_miles": 0.7,
+   "distance_text": "0.7 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1109,8 +1280,11 @@
    "reviews": 188,
    "price": null,
    "open_late": true,
-   "lat": 47.655462799999995,
-   "lon": -122.31303519999999,
+   "lat": 47.655463,
+   "lon": -122.313035,
+   "distance_miles": 0.5,
+   "distance_text": "0.5 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1135,8 +1309,11 @@
    "reviews": 119,
    "price": null,
    "open_late": false,
-   "lat": 47.6613889,
-   "lon": -122.3133333,
+   "lat": 47.661389,
+   "lon": -122.313333,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1162,7 +1339,10 @@
    "price": null,
    "open_late": false,
    "lat": 47.656988,
-   "lon": -122.3139916,
+   "lon": -122.313992,
+   "distance_miles": 0.4,
+   "distance_text": "0.4 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1192,7 +1372,10 @@
    "price": null,
    "open_late": true,
    "lat": 47.662838,
-   "lon": -122.31337979999999,
+   "lon": -122.31338,
+   "distance_miles": 0.0,
+   "distance_text": "under 0.1 mi away",
+   "depth": "map_only",
    "reviews_read": 0,
    "loves": [],
    "complaints": [],
@@ -1228,7 +1411,7 @@
        "out_of": 213.0
       },
       {
-       "text": "A frequent complaint at 2 of 6 shops",
+       "text": "A frequent complaint about taste at 2 of 6 shops",
        "value": 2.0,
        "out_of": 6.0
       }
@@ -1275,17 +1458,17 @@
        "out_of": 51.0
       },
       {
-       "text": "A frequent complaint at 3 of 5 shops",
+       "text": "A frequent complaint about sweetness at 3 of 5 shops",
        "value": 3.0,
        "out_of": 5.0
       }
      ],
      "excerpts": [
       {
-       "rival": "MACU TEA",
-       "text": "At a reduced sweetness, it was still a tad too sweet for me.",
-       "source": "Yelp",
-       "month": "2025-11",
+       "rival": "Boba Up",
+       "text": "The lychee jelly is a bit too sweet but everything else was good.",
+       "source": "Google",
+       "month": "2026-11",
        "sentiment": "con"
       }
      ],
@@ -1330,7 +1513,7 @@
        "out_of": 42.0
       },
       {
-       "text": "A frequent complaint at 3 of 6 shops",
+       "text": "A frequent complaint about price at 3 of 6 shops",
        "value": 3.0,
        "out_of": 6.0
       }
@@ -1373,7 +1556,7 @@
     }
    },
    {
-    "sentence": "Boba and toppings are sometimes not fresh. It is a frequent complaint at 2 of 5 shops.",
+    "sentence": "Boba and toppings sometimes miss on texture or freshness. It is a frequent complaint at 2 of 5 shops.",
     "shops_with_it": 2,
     "shops_total": 5,
     "proof": {
@@ -1385,7 +1568,7 @@
        "out_of": 51.0
       },
       {
-       "text": "A frequent complaint at 2 of 5 shops",
+       "text": "A frequent complaint about toppings at 2 of 5 shops",
        "value": 2.0,
        "out_of": 5.0
       }
@@ -1440,7 +1623,7 @@
        "out_of": 45.0
       },
       {
-       "text": "A frequent complaint at 2 of 6 shops",
+       "text": "A frequent complaint about waiting at 2 of 6 shops",
        "value": 2.0,
        "out_of": 6.0
       }
@@ -1497,7 +1680,7 @@
        "out_of": 213.0
       },
       {
-       "text": "Mostly praised at 4 of 6 shops",
+       "text": "Mostly praise for taste at 4 of 6 shops",
        "value": 4.0,
        "out_of": 6.0
       }
@@ -1552,7 +1735,7 @@
        "out_of": 101.0
       },
       {
-       "text": "Mostly praised at 3 of 6 shops",
+       "text": "Mostly praise for service at 3 of 6 shops",
        "value": 3.0,
        "out_of": 6.0
       }
@@ -1599,7 +1782,7 @@
        "out_of": 93.0
       },
       {
-       "text": "Mostly praised at 4 of 6 shops",
+       "text": "Mostly praise for atmosphere at 4 of 6 shops",
        "value": 4.0,
        "out_of": 6.0
       }
@@ -1654,7 +1837,7 @@
        "out_of": 68.0
       },
       {
-       "text": "Mostly praised at 3 of 6 shops",
+       "text": "Mostly praise for seating at 3 of 6 shops",
        "value": 3.0,
        "out_of": 6.0
       }
@@ -1704,13 +1887,7 @@
    {
     "wish": "Less sugar and more control over sweetness",
     "count": 3,
-    "excerpt": {
-     "rival": "Boba Up",
-     "text": "it would be great if they added less sugar to the drinks so you can customize the sweetness yourself",
-     "source": "Yelp",
-     "month": "2026-07",
-     "sentiment": "wish"
-    }
+    "excerpt": null
    },
    {
     "wish": "More variety: flavors, drinks or pastries",
@@ -1720,24 +1897,12 @@
    {
     "wish": "A smaller cup size",
     "count": 1,
-    "excerpt": {
-     "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-     "text": "I wish I was able to order a smaller size.",
-     "source": "Yelp",
-     "month": "2024-03",
-     "sentiment": "wish"
-    }
+    "excerpt": null
    },
    {
-    "wish": "More comfort or more locations",
-    "count": 2,
-    "excerpt": {
-     "rival": "MACU TEA",
-     "text": "Wish they had a location south end.",
-     "source": "Yelp",
-     "month": "2025-06",
-     "sentiment": "wish"
-    }
+    "wish": "Air conditioning in the shop",
+    "count": 1,
+    "excerpt": null
    }
   ],
   "who_comes": [
@@ -1769,11 +1934,12 @@
     "who": "Students",
     "mentions": 19,
     "reviews_read": 303,
-    "sentence": "Students are named in only 19 of 303 reviews, despite the campus next door."
+    "sentence": "Students are named in only 19 of 303 reviews, though many of the 33 people studying are likely students."
    }
   ]
  },
  "this_week": {
+  "label": "Week of Dec 12, 2026, from the sample",
   "date_range": "Dec 12 to Dec 18, 2026",
   "calendar": [
    {
@@ -1817,16 +1983,19 @@
    {
     "rival": "Boba Up",
     "trend": "down",
-    "sentence": "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews, below its 4.5 overall."
+    "recent_reviews": 5,
+    "sentence": "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews, below its 4.5 overall. Five reviews is a small sample."
    },
    {
     "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
     "trend": "up",
-    "sentence": "In the last 30 days Timeless Tea averaged 4.6 stars from 5 reviews, above its 4.3 overall."
+    "recent_reviews": 5,
+    "sentence": "In the last 30 days Timeless Tea averaged 4.6 stars from 5 reviews, above its 4.3 overall. Five reviews is a small sample."
    },
    {
     "rival": "Dont Yell At Me",
     "trend": "down",
+    "recent_reviews": 3,
     "sentence": "In the last 30 days Dont Yell At Me averaged 2.3 stars from 3 reviews, below its 4.4 overall. Three reviews is a small sample."
    }
   ],
@@ -1835,7 +2004,7 @@
     "title": "Finals-week speed lane",
     "caption": "Finals week fuel 📚 Order ahead, skip the line and grab your tea from the pickup shelf. Fresh-brewed and ready when you are. Good luck on exams, Huskies!",
     "sign": "Order ahead, grab from the pickup shelf",
-    "when": "Dec 12 to 18, busiest in the afternoon and evening"
+    "when": "Dec 12 to 18"
    },
    {
     "title": "Make sweetness your signature",
@@ -1955,7 +2124,7 @@
      "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
     }
    ],
-   "recipe": [
+   "trends": [
     {
      "title": "Chinese Bubble Tea Trends 2026: AU Shop Intel",
      "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
@@ -2002,7 +2171,8 @@
   },
   "method_notes": [
    "We listed 20 bubble tea shops from Google Maps and Yelp.",
-   "We read 303 recent reviews from 6 of them, the ones with the most reviews.",
+   "We read the 303 newest reviews from 6 of them, the ones with the most reviews.",
+   "Some of those reviews go back to 2023.",
    "Claude sorted each review by topic. Python did all the counting.",
    "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
    "Typical means the middle value: half the shops are above it and half below.",
@@ -2010,12 +2180,15 @@
    "Prices come from a shop's own menu when we found one. Delivery-app prices are marked.",
    "Excerpts are short quotes from public reviews, at most 3 per shop.",
    "We never show excerpts or alerts about staff, named people or hygiene.",
-   "Recent ratings cover the 30 days before Dec 12, 2026."
+   "Recent ratings cover the 30 days before Dec 12, 2026.",
+   "Distance is a straight line from the middle of the 20 shops.",
+   "Trend articles are national or global, not Seattle data."
   ],
   "snapshot_date": "2026-12-12",
   "disclaimer": "Based on public reviews. A snapshot, not an endorsement or criticism."
  },
  "for_marketers": {
+  "trend_note": "Trend articles are national or global, not Seattle data.",
   "four_p": {
    "product": "Keep the menu tight so it can be executed well. It should include classic milk teas, fresh-brewed fruit teas (mango and guava), and a matcha line. Cook boba in small batches with posted cook times. Offer five sweetness levels (0/25/50/75/100%) calibrated by a recipe spec so the low settings are truly lower. Make oat and soy milk standard, with clear dairy-free labels, and offer a smaller size option.",
    "price": "Set the regular classic milk tea at $6.25, just under the $6.30 median. Show topping and size upcharges on the menu board. Plant milk should be free or cost no more than $0.50. Protect margin through toppings and size upgrades rather than raising the base price.",

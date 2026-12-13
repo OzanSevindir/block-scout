@@ -1254,11 +1254,11 @@
        "month": "2026-07"
       },
       {
-       "text": "it would be great if they added less sugar to the drinks so you can customize the sweetness yourself",
-       "sentiment": "wish",
-       "theme": null,
-       "source": "Yelp",
-       "month": "2026-07"
+       "text": "The lychee jelly is a bit too sweet but everything else was good.",
+       "sentiment": "con",
+       "theme": "sweetness control",
+       "source": "Google",
+       "month": "2026-11"
       },
       {
        "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
@@ -1638,11 +1638,11 @@
        "month": "2024-11"
       },
       {
-       "text": "I wish I was able to order a smaller size.",
-       "sentiment": "wish",
-       "theme": null,
+       "text": "a little overpriced for just one mochi",
+       "sentiment": "con",
+       "theme": "price/value",
        "source": "Yelp",
-       "month": "2024-03"
+       "month": "2025-01"
       },
       {
        "text": "honeydew tea was very honeydew forward",
@@ -1979,6 +1979,13 @@
      },
      "excerpts": [
       {
+       "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
+       "sentiment": "con",
+       "theme": "price/value",
+       "source": "Yelp",
+       "month": "2025-03"
+      },
+      {
        "text": "It is also super customizable with milk, sweetness, etc., which is great.",
        "sentiment": "pro",
        "theme": "sweetness control",
@@ -1991,13 +1998,6 @@
        "theme": "taste",
        "source": "Google",
        "month": "2026-12"
-      },
-      {
-       "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
-       "sentiment": "con",
-       "theme": "price/value",
-       "source": "Yelp",
-       "month": "2025-03"
       }
      ],
      "rough_patch": {
@@ -3745,7 +3745,12 @@
         "count": 8,
         "pos": 2,
         "neg": 6,
-        "excerpt": null
+        "excerpt": {
+         "rival": "Boba Up",
+         "text": "The lychee jelly is a bit too sweet but everything else was good.",
+         "source": "Google",
+         "month": "2026-11"
+        }
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
@@ -3879,7 +3884,12 @@
         "count": 9,
         "pos": 5,
         "neg": 4,
-        "excerpt": null
+        "excerpt": {
+         "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+         "text": "a little overpriced for just one mochi",
+         "source": "Yelp",
+         "month": "2025-01"
+        }
        },
        {
         "competitor": "Tea Republik",
@@ -4532,7 +4542,12 @@
       "evidence": "Boba Up customers also wish for a way to self-sweeten.",
       "how_to_win": "Offer fine-grained sweetness levels (such as 0/25/50/75/100%), calibrate the low settings so they are actually less sweet, and consider a syrup station.",
       "score": 30.6,
-      "excerpt": null
+      "excerpt": {
+       "rival": "Boba Up",
+       "text": "The lychee jelly is a bit too sweet but everything else was good.",
+       "source": "Google",
+       "month": "2026-11"
+      }
      },
      {
       "opportunity_id": "theme:seating/space",
@@ -4550,7 +4565,12 @@
       "evidence": "Timeless Tea's own-site price of $5.25 is the lowest on the ladder.",
       "how_to_win": "Price the classic milk tea at or below the $6.30 median, and make toppings and size choices transparent.",
       "score": 21.0,
-      "excerpt": null
+      "excerpt": {
+       "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "text": "a little overpriced for just one mochi",
+       "source": "Yelp",
+       "month": "2025-01"
+      }
      }
     ],
     "insight_cards": [
@@ -4663,12 +4683,7 @@
      {
       "wish": "Sweetness customization and less sugar",
       "count": 3,
-      "excerpt": {
-       "rival": "Boba Up",
-       "text": "it would be great if they added less sugar to the drinks so you can customize the sweetness yourself",
-       "source": "Yelp",
-       "month": "2026-07"
-      }
+      "excerpt": null
      },
      {
       "wish": "More menu variety, flavors or pastries",
@@ -4678,12 +4693,7 @@
      {
       "wish": "Smaller size options",
       "count": 1,
-      "excerpt": {
-       "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-       "text": "I wish I was able to order a smaller size.",
-       "source": "Yelp",
-       "month": "2024-03"
-      }
+      "excerpt": null
      },
      {
       "wish": "Better comfort or more locations",
@@ -4872,7 +4882,12 @@
         "count": 8,
         "pos": 2,
         "neg": 6,
-        "excerpt": null
+        "excerpt": {
+         "rival": "Boba Up",
+         "text": "The lychee jelly is a bit too sweet but everything else was good.",
+         "source": "Google",
+         "month": "2026-11"
+        }
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
@@ -5006,7 +5021,12 @@
         "count": 9,
         "pos": 5,
         "neg": 4,
-        "excerpt": null
+        "excerpt": {
+         "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+         "text": "a little overpriced for just one mochi",
+         "source": "Yelp",
+         "month": "2025-01"
+        }
        },
        {
         "competitor": "Tea Republik",
