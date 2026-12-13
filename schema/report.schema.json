@@ -1,0 +1,1122 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "Alert": {
+   "additionalProperties": false,
+   "properties": {
+    "rival": {
+     "title": "Rival",
+     "type": "string"
+    },
+    "trend": {
+     "enum": [
+      "up",
+      "down"
+     ],
+     "title": "Trend",
+     "type": "string"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "rival",
+    "trend",
+    "sentence"
+   ],
+   "title": "Alert",
+   "type": "object"
+  },
+  "CalendarItem": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "title": "Date",
+     "type": "string"
+    },
+    "what": {
+     "title": "What",
+     "type": "string"
+    },
+    "effect": {
+     "description": "up: likely helps sales. down: likely hurts sales or margins.",
+     "enum": [
+      "up",
+      "down"
+     ],
+     "title": "Effect",
+     "type": "string"
+    },
+    "source": {
+     "$ref": "#/$defs/SourceLink"
+    }
+   },
+   "required": [
+    "date",
+    "what",
+    "effect",
+    "source"
+   ],
+   "title": "CalendarItem",
+   "type": "object"
+  },
+  "Caption": {
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "caption": {
+     "description": "Ready-to-post copy. Never names a rival.",
+     "title": "Caption",
+     "type": "string"
+    },
+    "sign": {
+     "title": "Sign",
+     "type": "string"
+    },
+    "when": {
+     "title": "When",
+     "type": "string"
+    }
+   },
+   "required": [
+    "title",
+    "caption",
+    "sign",
+    "when"
+   ],
+   "title": "Caption",
+   "type": "object"
+  },
+  "Count": {
+   "additionalProperties": false,
+   "description": "One number with its reference point, as a plain sentence and as values for a chart.",
+   "properties": {
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "value": {
+     "title": "Value",
+     "type": "number"
+    },
+    "out_of": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Out Of"
+    }
+   },
+   "required": [
+    "text",
+    "value",
+    "out_of"
+   ],
+   "title": "Count",
+   "type": "object"
+  },
+  "Customers": {
+   "additionalProperties": false,
+   "properties": {
+    "reviews_read": {
+     "title": "Reviews Read",
+     "type": "integer"
+    },
+    "shops_read": {
+     "title": "Shops Read",
+     "type": "integer"
+    },
+    "shops_total": {
+     "title": "Shops Total",
+     "type": "integer"
+    },
+    "complaints": {
+     "items": {
+      "$ref": "#/$defs/TopicLine"
+     },
+     "title": "Complaints",
+     "type": "array"
+    },
+    "loves": {
+     "items": {
+      "$ref": "#/$defs/TopicLine"
+     },
+     "title": "Loves",
+     "type": "array"
+    },
+    "wishes": {
+     "items": {
+      "$ref": "#/$defs/Wish"
+     },
+     "title": "Wishes",
+     "type": "array"
+    },
+    "who_comes": {
+     "items": {
+      "$ref": "#/$defs/WhoComes"
+     },
+     "title": "Who Comes",
+     "type": "array"
+    }
+   },
+   "required": [
+    "reviews_read",
+    "shops_read",
+    "shops_total",
+    "complaints",
+    "loves",
+    "wishes",
+    "who_comes"
+   ],
+   "title": "Customers",
+   "type": "object"
+  },
+  "ErrcItem": {
+   "additionalProperties": false,
+   "properties": {
+    "item": {
+     "title": "Item",
+     "type": "string"
+    },
+    "evidence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Evidence"
+    },
+    "excerpt": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Excerpt"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "item",
+    "evidence",
+    "excerpt"
+   ],
+   "title": "ErrcItem",
+   "type": "object"
+  },
+  "Excerpt": {
+   "additionalProperties": false,
+   "description": "A short quote from a public review. Only excerpts already in the sample appear here.",
+   "properties": {
+    "rival": {
+     "title": "Rival",
+     "type": "string"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "source": {
+     "enum": [
+      "Google",
+      "Yelp"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "month": {
+     "pattern": "^\\d{4}-\\d{2}$",
+     "title": "Month",
+     "type": "string"
+    },
+    "sentiment": {
+     "anyOf": [
+      {
+       "enum": [
+        "pro",
+        "con",
+        "wish"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sentiment"
+    }
+   },
+   "required": [
+    "rival",
+    "text",
+    "source",
+    "month",
+    "sentiment"
+   ],
+   "title": "Excerpt",
+   "type": "object"
+  },
+  "ForMarketers": {
+   "additionalProperties": false,
+   "description": "The only place marketing terms are allowed.",
+   "properties": {
+    "four_p": {
+     "$ref": "#/$defs/FourP"
+    },
+    "errc": {
+     "additionalProperties": {
+      "items": {
+       "$ref": "#/$defs/ErrcItem"
+      },
+      "type": "array"
+     },
+     "propertyNames": {
+      "enum": [
+       "eliminate",
+       "reduce",
+       "raise",
+       "create"
+      ]
+     },
+     "title": "Errc",
+     "type": "object"
+    },
+    "playbook_refs": {
+     "items": {
+      "$ref": "#/$defs/PlaybookRef"
+     },
+     "title": "Playbook Refs",
+     "type": "array"
+    }
+   },
+   "required": [
+    "four_p",
+    "errc",
+    "playbook_refs"
+   ],
+   "title": "ForMarketers",
+   "type": "object"
+  },
+  "FourP": {
+   "additionalProperties": false,
+   "properties": {
+    "product": {
+     "title": "Product",
+     "type": "string"
+    },
+    "price": {
+     "title": "Price",
+     "type": "string"
+    },
+    "place": {
+     "title": "Place",
+     "type": "string"
+    },
+    "promotion": {
+     "title": "Promotion",
+     "type": "string"
+    }
+   },
+   "required": [
+    "product",
+    "price",
+    "place",
+    "promotion"
+   ],
+   "title": "FourP",
+   "type": "object"
+  },
+  "PageProof": {
+   "additionalProperties": false,
+   "properties": {
+    "sources_by_section": {
+     "additionalProperties": {
+      "items": {
+       "$ref": "#/$defs/SourceLink"
+      },
+      "type": "array"
+     },
+     "title": "Sources By Section",
+     "type": "object"
+    },
+    "method_notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Method Notes",
+     "type": "array"
+    },
+    "snapshot_date": {
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+     "title": "Snapshot Date",
+     "type": "string"
+    },
+    "disclaimer": {
+     "title": "Disclaimer",
+     "type": "string"
+    }
+   },
+   "required": [
+    "sources_by_section",
+    "method_notes",
+    "snapshot_date",
+    "disclaimer"
+   ],
+   "title": "PageProof",
+   "type": "object"
+  },
+  "PlaybookRef": {
+   "additionalProperties": false,
+   "properties": {
+    "play_id": {
+     "title": "Play Id",
+     "type": "integer"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "lane": {
+     "title": "Lane",
+     "type": "string"
+    },
+    "fires_when": {
+     "title": "Fires When",
+     "type": "string"
+    },
+    "condition_met": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Condition Met"
+    },
+    "evidence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Evidence"
+    },
+    "kpi": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Kpi"
+    },
+    "used_in": {
+     "items": {
+      "enum": [
+       "recipe",
+       "this_week"
+      ],
+      "type": "string"
+     },
+     "title": "Used In",
+     "type": "array"
+    }
+   },
+   "required": [
+    "play_id",
+    "name",
+    "lane",
+    "fires_when",
+    "condition_met",
+    "evidence",
+    "kpi",
+    "used_in"
+   ],
+   "title": "PlaybookRef",
+   "type": "object"
+  },
+  "PriceTip": {
+   "additionalProperties": false,
+   "properties": {
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    },
+    "item": {
+     "title": "Item",
+     "type": "string"
+    },
+    "our_price": {
+     "title": "Our Price",
+     "type": "number"
+    },
+    "typical_price": {
+     "title": "Typical Price",
+     "type": "number"
+    },
+    "caveat": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Caveat"
+    },
+    "rival_prices": {
+     "items": {
+      "$ref": "#/$defs/RivalPrice"
+     },
+     "title": "Rival Prices",
+     "type": "array"
+    }
+   },
+   "required": [
+    "sentence",
+    "item",
+    "our_price",
+    "typical_price",
+    "caveat",
+    "rival_prices"
+   ],
+   "title": "PriceTip",
+   "type": "object"
+  },
+  "Proof": {
+   "additionalProperties": false,
+   "description": "What a claim rests on. With no excerpt, the counts and source links carry it.",
+   "properties": {
+    "summary": {
+     "description": "Where the claim comes from, e.g. \"From 303 reviews of 6 shops.\"",
+     "title": "Summary",
+     "type": "string"
+    },
+    "counts": {
+     "items": {
+      "$ref": "#/$defs/Count"
+     },
+     "title": "Counts",
+     "type": "array"
+    },
+    "excerpts": {
+     "items": {
+      "$ref": "#/$defs/Excerpt"
+     },
+     "maxItems": 1,
+     "title": "Excerpts",
+     "type": "array"
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/SourceLink"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "summary",
+    "counts",
+    "excerpts",
+    "sources"
+   ],
+   "title": "Proof",
+   "type": "object"
+  },
+  "Reason": {
+   "additionalProperties": false,
+   "properties": {
+    "headline": {
+     "title": "Headline",
+     "type": "string"
+    },
+    "number_phrase": {
+     "description": "A number with a comparison, e.g. \"only 3 of 20 shops\".",
+     "title": "Number Phrase",
+     "type": "string"
+    },
+    "meaning": {
+     "title": "Meaning",
+     "type": "string"
+    },
+    "proof": {
+     "$ref": "#/$defs/Proof"
+    }
+   },
+   "required": [
+    "headline",
+    "number_phrase",
+    "meaning",
+    "proof"
+   ],
+   "title": "Reason",
+   "type": "object"
+  },
+  "RecipeStep": {
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "why": {
+     "description": "One sentence with one number.",
+     "title": "Why",
+     "type": "string"
+    },
+    "how_to_measure": {
+     "title": "How To Measure",
+     "type": "string"
+    },
+    "timing": {
+     "enum": [
+      "do_first",
+      "next",
+      "later"
+     ],
+     "title": "Timing",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "playbook",
+      "claude_idea"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "proof": {
+     "$ref": "#/$defs/Proof"
+    }
+   },
+   "required": [
+    "title",
+    "why",
+    "how_to_measure",
+    "timing",
+    "kind",
+    "proof"
+   ],
+   "title": "RecipeStep",
+   "type": "object"
+  },
+  "Rival": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "group": {
+     "anyOf": [
+      {
+       "enum": [
+        "strong_popular",
+        "loved_small",
+        "busy_slipping",
+        "struggling"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Group"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "stars": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Stars"
+    },
+    "reviews": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Number of Google reviews.",
+     "title": "Reviews"
+    },
+    "price": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when no price was found.",
+     "title": "Price"
+    },
+    "open_late": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Open past 10 PM at least one night a week.",
+     "title": "Open Late"
+    },
+    "lat": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Lat"
+    },
+    "lon": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Lon"
+    },
+    "reviews_read": {
+     "description": "Reviews we read for this shop. 0 means it is on the map only.",
+     "title": "Reviews Read",
+     "type": "integer"
+    },
+    "loves": {
+     "description": "Shown before complaints, always.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Loves",
+     "type": "array"
+    },
+    "complaints": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Complaints",
+     "type": "array"
+    },
+    "status_plain": {
+     "title": "Status Plain",
+     "type": "string"
+    },
+    "excerpts": {
+     "items": {
+      "$ref": "#/$defs/Excerpt"
+     },
+     "maxItems": 3,
+     "title": "Excerpts",
+     "type": "array"
+    },
+    "links": {
+     "items": {
+      "$ref": "#/$defs/SourceLink"
+     },
+     "title": "Links",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "group",
+    "name",
+    "stars",
+    "reviews",
+    "price",
+    "open_late",
+    "lat",
+    "lon",
+    "reviews_read",
+    "loves",
+    "complaints",
+    "status_plain",
+    "excerpts",
+    "links"
+   ],
+   "title": "Rival",
+   "type": "object"
+  },
+  "RivalGroup": {
+   "additionalProperties": false,
+   "properties": {
+    "group": {
+     "enum": [
+      "strong_popular",
+      "loved_small",
+      "busy_slipping",
+      "struggling"
+     ],
+     "title": "Group",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "meaning": {
+     "title": "Meaning",
+     "type": "string"
+    },
+    "count": {
+     "title": "Count",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "group",
+    "label",
+    "meaning",
+    "count"
+   ],
+   "title": "RivalGroup",
+   "type": "object"
+  },
+  "RivalPrice": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "price": {
+     "title": "Price",
+     "type": "number"
+    },
+    "item": {
+     "title": "Item",
+     "type": "string"
+    },
+    "from_delivery_app": {
+     "title": "From Delivery App",
+     "type": "boolean"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    },
+    "source": {
+     "$ref": "#/$defs/SourceLink"
+    }
+   },
+   "required": [
+    "name",
+    "price",
+    "item",
+    "from_delivery_app",
+    "note",
+    "source"
+   ],
+   "title": "RivalPrice",
+   "type": "object"
+  },
+  "SourceLink": {
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "url": {
+     "title": "Url",
+     "type": "string"
+    }
+   },
+   "required": [
+    "title",
+    "url"
+   ],
+   "title": "SourceLink",
+   "type": "object"
+  },
+  "ThisWeek": {
+   "additionalProperties": false,
+   "properties": {
+    "date_range": {
+     "title": "Date Range",
+     "type": "string"
+    },
+    "calendar": {
+     "items": {
+      "$ref": "#/$defs/CalendarItem"
+     },
+     "title": "Calendar",
+     "type": "array"
+    },
+    "alerts": {
+     "items": {
+      "$ref": "#/$defs/Alert"
+     },
+     "title": "Alerts",
+     "type": "array"
+    },
+    "captions": {
+     "items": {
+      "$ref": "#/$defs/Caption"
+     },
+     "title": "Captions",
+     "type": "array"
+    }
+   },
+   "required": [
+    "date_range",
+    "calendar",
+    "alerts",
+    "captions"
+   ],
+   "title": "ThisWeek",
+   "type": "object"
+  },
+  "TopicLine": {
+   "additionalProperties": false,
+   "properties": {
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    },
+    "shops_with_it": {
+     "title": "Shops With It",
+     "type": "integer"
+    },
+    "shops_total": {
+     "title": "Shops Total",
+     "type": "integer"
+    },
+    "proof": {
+     "$ref": "#/$defs/Proof"
+    }
+   },
+   "required": [
+    "sentence",
+    "shops_with_it",
+    "shops_total",
+    "proof"
+   ],
+   "title": "TopicLine",
+   "type": "object"
+  },
+  "WhoComes": {
+   "additionalProperties": false,
+   "properties": {
+    "who": {
+     "title": "Who",
+     "type": "string"
+    },
+    "mentions": {
+     "title": "Mentions",
+     "type": "integer"
+    },
+    "reviews_read": {
+     "title": "Reviews Read",
+     "type": "integer"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "who",
+    "mentions",
+    "reviews_read",
+    "sentence"
+   ],
+   "title": "WhoComes",
+   "type": "object"
+  },
+  "Wish": {
+   "additionalProperties": false,
+   "properties": {
+    "wish": {
+     "title": "Wish",
+     "type": "string"
+    },
+    "count": {
+     "description": "How many reviews ask for it.",
+     "title": "Count",
+     "type": "integer"
+    },
+    "excerpt": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Excerpt"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "wish",
+    "count",
+    "excerpt"
+   ],
+   "title": "Wish",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "concept": {
+   "title": "Concept",
+   "type": "string"
+  },
+  "area": {
+   "title": "Area",
+   "type": "string"
+  },
+  "question": {
+   "title": "Question",
+   "type": "string"
+  },
+  "verdict": {
+   "enum": [
+    "go",
+    "go_with_twist",
+    "no_go"
+   ],
+   "title": "Verdict",
+   "type": "string"
+  },
+  "verdict_sentence": {
+   "title": "Verdict Sentence",
+   "type": "string"
+  },
+  "confidence_words": {
+   "title": "Confidence Words",
+   "type": "string"
+  },
+  "confidence_reason": {
+   "title": "Confidence Reason",
+   "type": "string"
+  },
+  "reasons": {
+   "items": {
+    "$ref": "#/$defs/Reason"
+   },
+   "maxItems": 3,
+   "minItems": 3,
+   "title": "Reasons",
+   "type": "array"
+  },
+  "recipe": {
+   "items": {
+    "$ref": "#/$defs/RecipeStep"
+   },
+   "maxItems": 5,
+   "minItems": 3,
+   "title": "Recipe",
+   "type": "array"
+  },
+  "price_tip": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/PriceTip"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "rival_groups": {
+   "items": {
+    "$ref": "#/$defs/RivalGroup"
+   },
+   "title": "Rival Groups",
+   "type": "array"
+  },
+  "rivals": {
+   "items": {
+    "$ref": "#/$defs/Rival"
+   },
+   "title": "Rivals",
+   "type": "array"
+  },
+  "customers": {
+   "$ref": "#/$defs/Customers"
+  },
+  "this_week": {
+   "$ref": "#/$defs/ThisWeek"
+  },
+  "proof": {
+   "$ref": "#/$defs/PageProof"
+  },
+  "for_marketers": {
+   "$ref": "#/$defs/ForMarketers"
+  }
+ },
+ "required": [
+  "concept",
+  "area",
+  "question",
+  "verdict",
+  "verdict_sentence",
+  "confidence_words",
+  "confidence_reason",
+  "reasons",
+  "recipe",
+  "price_tip",
+  "rival_groups",
+  "rivals",
+  "customers",
+  "this_week",
+  "proof",
+  "for_marketers"
+ ],
+ "title": "ReportView",
+ "type": "object"
+}

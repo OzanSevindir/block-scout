@@ -92,7 +92,9 @@ python block_scout.py "bubble tea" "University District"
 | `offline.py` | Offline guard: no call to SerpApi, Tavily or Anthropic while it is on |
 | `tools/make_sample.py` | Turns the latest saved run into a public sample in `samples/` |
 | `tools/sample_safety.py` | The checks a sample must pass before it is written or committed |
-| `tests/` | Offline-guard and sample-safety tests (standard library `unittest`) |
+| `viewmodel.py` | The report contract: `build_report_view(run)` returns a `ReportView`, everything the screens show |
+| `tools/export_report.py` | Exports a sample's report and `schema/report.schema.json` |
+| `tests/` | Offline-guard, sample-safety and report-contract tests (standard library `unittest`) |
 
 `cache/` and `runs/` stay out of git because they hold copied review text. `samples/` is public.
 
@@ -112,6 +114,19 @@ python -m unittest discover -s tests   # offline guard + sample safety
 - **Kept:** aggregates, scores, prices, hours, coordinates, themes, counts, source links (title and URL), and Claude's analysis, strategy and moves.
 - **Review text:** at most 3 excerpts per rival and 1 per insight, each at most 25 words, with its source (Google or Yelp) and month. No reviewer names, no review IDs. Excerpts about a person, staff conduct or hygiene are never picked.
 - **Dropped:** raw reviews, per-review tags, raw Tavily page text, rival-check news, internal IDs and API metadata.
+
+## The report contract
+
+`viewmodel.build_report_view(run)` turns a run into a `ReportView`: the verdict, three reasons, the recipe, a price tip, the rivals, what customers say, this week, and the proof behind each claim. The front end renders this object and nothing else; `schema/report.schema.json` is its JSON Schema.
+
+```powershell
+python tools/export_report.py          # samples/*.report.json + schema/report.schema.json, and prints the report
+```
+
+- **Plain words.** Marketing terms (4P, ERRC, KPI and the like) appear only under `for_marketers`. Sentences stay under 20 words, and headline numbers come with a comparison ("only 3 of 20 shops").
+- **Proof.** Every claim carries its counts and source links, and an excerpt when the sample holds one. The report never contains an excerpt that is not in the sample.
+- **Fairness.** Each shop shows what people love before what they complain about. Alerts and complaint lists never mention people, staff or hygiene.
+- **Words and facts are separate.** Counts, prices and excerpts always come from the run. The wording comes from Python templates, or from a `plain` block when there is one: `samples/bubble-tea-university-district.plain.json` is the hand-written copy for the sample.
 
 Every sample carries a `snapshot_date` and the note "Based on public reviews. A snapshot, not an endorsement or criticism." The tool refuses to write a file that fails the safety checks, and the tests fail on raw review arrays, reviewer names, emails, or anything that looks like an API key or token.
 

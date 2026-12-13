@@ -21,7 +21,9 @@ Models: claude-sonnet-5-5 (low effort) for extraction; claude-opus-5-5 for verdi
 The hackathon submission is tagged `hackathon-submission` (ffe8c09). The rebuild happens on `redesign`.
 - Layout: the Python engine stays at the repo root. Planned folders: `web/` (Next.js front end), `api/` (FastAPI for live runs), `schema/`, `samples/` (public, committed), `legacy/` (the Streamlit app moves there at the end).
 - Offline guard (`offline.py`): `BLOCKSCOUT_OFFLINE=1`, on by default when no keys are configured. Every engine call to SerpApi, Tavily or Anthropic must go through `offline.guard(...)` and raise `OfflineError`; never catch it and carry on.
-- Public samples: only `tools/make_sample.py` writes to `samples/`. Fields are copied by allowlist; `tools/sample_safety.py` and `tests/test_sample_safety.py` must pass before a sample is committed. `runs/` and `cache/` stay ignored.
+- Public samples: `tools/make_sample.py` writes `samples/{name}.json`; `tools/export_report.py` writes `samples/{name}.report.json`; `samples/{name}.plain.json` is hand-written copy (words only, no numbers or quotes of its own). Fields are copied by allowlist; `tools/sample_safety.py` and `tests/test_sample_safety.py` must pass before a sample is committed. `runs/` and `cache/` stay ignored.
+- Report contract: `viewmodel.build_report_view(run)` returns the pydantic `ReportView`; the UI renders only that. `schema/report.schema.json` is generated from it, never edited by hand. After changing `viewmodel.py` or the plain copy, run `python tools/export_report.py` and commit the outputs.
+- Copy rules (enforced by `viewmodel.copy_problems`): no jargon outside `for_marketers` (4P, ERRC, KPI, quadrant, segment, wildcard, playbook, opportunity score, deep set, log scale); sentences under 20 words; every number has a reference point; neutral wording about real businesses; love before complaints; alerts never mention people, staff or hygiene; only excerpts already in the sample.
 - Tests: `python -m unittest discover -s tests` (standard library, no network).
 
 ## Product spec (locked)

@@ -148,15 +148,28 @@ def problems(doc) -> list[str]:
     out: list[str] = []
     if not isinstance(doc, dict):
         return ["top level is not an object"]
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(doc.get("snapshot_date") or "")):
-        out.append("snapshot_date missing or not YYYY-MM-DD")
-    if doc.get("note") != NOTE:
-        out.append("note missing or changed")
+    # three kinds of file live in samples/: the sample (has stages), the report built from it (has proof),
+    # and hand-written plain copy (neither: words only, so no header and no excerpts)
+    if "stages" in doc or "proof" not in doc and "about" not in doc:
+        header = doc
+        date_key, note_key = "snapshot_date", "note"
+    elif "proof" in doc:
+        header = doc["proof"] if isinstance(doc["proof"], dict) else {}
+        date_key, note_key = "snapshot_date", "disclaimer"
+    else:
+        header = None
+    if header is not None:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(header.get(date_key) or "")):
+            out.append("snapshot_date missing or not YYYY-MM-DD")
+        if header.get(note_key) != NOTE:
+            out.append("note missing or changed")
 
     per_rival: dict[str, set[str]] = {}
 
     def walk(x, where: str, rival: str | None) -> None:
         if isinstance(x, dict):
+            if header is None and is_excerpt(x):
+                out.append(f"{where}: plain copy must not carry review excerpts")
             if is_excerpt(x):
                 _check_excerpt(x, where, out)
                 owner = x.get("rival") or rival
@@ -168,8 +181,8 @@ def problems(doc) -> list[str]:
                 out.append(f"{where}: quote outside an excerpt")
             for k, v in x.items():
                 kl, here = str(k).lower(), f"{where}.{k}"
-                if kl in RAW_KEYS:
-                    out.append(f"{here}: raw-material field")
+                if kl in RAW_KEYS and not (isinstance(v, (int, float)) and not isinstance(v, bool)):
+                    out.append(f"{here}: raw-material field")     # a plain count ("reviews": 1201) is not raw material
                 if kl in NAME_KEYS:
                     out.append(f"{here}: reviewer identity field")
                 if kl in META_KEYS:
