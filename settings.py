@@ -1,0 +1,46 @@
+"""Every tunable number of the analysis, in one place. Plain constants, standard library only.
+
+analyze.py and stakes.py read these. The grouping thresholds (STAKE_MIN_STARS, GAP_MIN_SHARE) are read when
+a function runs, so a caller or a test can change them here; the signals record the values they were
+computed with, and how each theme's group would change if a threshold moved by SENSITIVITY_STEP.
+"""
+from __future__ import annotations
+
+# --- area edge
+AREA_RADIUS_MI = 1.0          # default; the AREA_RADIUS_MI environment variable overrides it
+
+# --- balanced reviews
+WINDOW_MONTHS = 12
+WINDOW_FALLBACK_MONTHS = 24
+MIN_WINDOW_TEXT = 15          # under this many text reviews in 12 months, a shop's window is 24 months
+
+# --- groups by rating
+SHRINK_REVIEWS = 20           # a shop's rating is pulled toward the area average with the weight of 20 reviews
+
+# --- fluke odds
+RECENT_DAYS = 30
+FLUKE_DRAWS = 10_000
+FLUKE_SEED = 20261212
+MIN_OLDER_RATINGS = 5         # with fewer older ratings there is nothing to compare the last 30 days with
+UNUSUAL_DIP_P = 0.05          # below this: Unusual dip (the only status that raises an alert)
+POSSIBLE_DIP_P = 0.2          # below this: Possible dip (shown on the rival card only)
+RARE_DIP_P = 0.01             # below this the copy says "less than 1 time in 100" instead of 1 in N
+
+# --- stars at stake: what a complaint costs
+STAKE_MIN_MENTIONS = 10       # a complaint (or praise) effect is reported only with this many reviews behind it
+# Ridge penalty on the theme flags (shop and source terms are not penalized). Kept light on purpose: on made-up
+# reviews with a known 2-star effect and about 15 complaints, a penalty of 1.0 shrank the estimate to 1.85 and the
+# 90% range held the truth only 72% of the time; at 0.25 it holds it 86 to 88% of the time (tests/test_stakes.py).
+STAKE_RIDGE = 0.25
+STAKE_BOOTSTRAP = 1_000       # resamples for the 90% range
+STAKE_SEED = 20261213
+STAKE_MIN_STARS = 0.5         # Fix first and Must match: a complaint goes with at least this many fewer stars
+GAP_MIN_SHARE = 0.33          # Fix first: repeat complaints at this share of the read shops (2 of 6) or more
+SENSITIVITY_STEP = 0.1        # each threshold is moved by this much to see which themes would change group
+
+
+def snapshot() -> dict:
+    """The stars-at-stake settings as the signals record them."""
+    return {"min_mentions": STAKE_MIN_MENTIONS, "ridge": STAKE_RIDGE, "bootstrap_resamples": STAKE_BOOTSTRAP,
+            "seed": STAKE_SEED, "stake_min_stars": STAKE_MIN_STARS, "gap_min_share": GAP_MIN_SHARE,
+            "sensitivity_step": SENSITIVITY_STEP}

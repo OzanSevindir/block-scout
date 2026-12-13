@@ -184,7 +184,7 @@ class HowSureTest(unittest.TestCase):
         ids = {c["id"] for c in sig["claims"]}
         self.assertTrue({"theme:taste", "love:taste", "who:regulars", "hours:late_night", "crowd"} <= ids)
         for c in sig["claims"]:
-            self.assertEqual(c["level"], analyze.how_sure(c["n"], c["shops_agreeing"]), c["id"])
+            self.assertEqual(c["level"], "Strong" if c["census"] else analyze.how_sure(c["n"], c["shops_agreeing"]), c["id"])
             self.assertIn(c["level"], analyze.LEVELS)
         taste = next(c for c in sig["claims"] if c["id"] == "theme:taste")
         self.assertEqual((taste["n"], taste["n_unit"], taste["shops_agreeing"], taste["shops_total"], taste["level"]),
@@ -213,6 +213,16 @@ class HowSureTest(unittest.TestCase):
         hours = next(c for c in sig["claims"] if c["id"] == "hours:late_night")
         self.assertIsNone(hours["range_90"])                        # a count of every shop, not a sample
 
+    def test_a_count_of_every_shop_is_strong_with_a_caveat(self):
+        claims = {c["id"]: c for c in analyze.analyze(fixture())["claims"]}
+        for cid in ("hours:late_night", "crowd"):
+            c = claims[cid]
+            self.assertEqual((c["census"], c["level"], c["n"], c["n_unit"], c["range_90"]), (True, "Strong", 4, "shops", None), cid)
+            self.assertNotEqual(analyze.how_sure(c["n"], c["shops_agreeing"]), "Strong")  # the sample rule would not have said so
+        self.assertEqual(claims["hours:late_night"]["caveat"], "Hours are as listed on Google Maps.")
+        self.assertIn("as listed on Google Maps", claims["crowd"]["caveat"])
+        self.assertEqual((claims["theme:taste"]["census"], claims["theme:taste"]["caveat"]), (False, None))
+
 
 class FlukeOddsTest(unittest.TestCase):
     OLDER = [5] * 30 + [4] * 10 + [3] * 5 + [1] * 5
@@ -235,9 +245,16 @@ class FlukeOddsTest(unittest.TestCase):
         self.assertEqual(first["rival_watch"], again["rival_watch"])
 
     def test_one_in_n_and_status(self):
-        dip = analyze.fluke_odds([3, 2, 2], self.OLDER)
+        dip = analyze.fluke_odds([4, 3, 3], self.OLDER)
+        self.assertGreater(dip["p"], 0.01)
         self.assertEqual(dip["one_in"], analyze.half_up(1 / dip["p"]))
         self.assertEqual(analyze.fluke_phrase(dip), f"a dip this deep happens about 1 time in {dip['one_in']} by chance (3 reviews)")
+        rare = analyze.fluke_odds([1, 1, 2], self.OLDER)             # under 1 in 100: said so, not "1 in 3,333"
+        self.assertLess(rare["p"], 0.01)
+        self.assertEqual(analyze.fluke_phrase(rare), "a dip this deep happens less than 1 time in 100 by chance (3 reviews)")
+        self.assertEqual(analyze.odds_words(0.0099, 101), "less than 1 time in 100")
+        self.assertEqual(analyze.odds_words(0.01, 100), "about 1 time in 100")
+        self.assertEqual(analyze.odds_words(0.0, None), "less than 1 time in 100")
         self.assertEqual(analyze.dip_status({"p": 0.049}), "Unusual dip")
         self.assertEqual(analyze.dip_status({"p": 0.05}), "Possible dip")
         self.assertEqual(analyze.dip_status({"p": 0.199}), "Possible dip")
@@ -262,6 +279,13 @@ class FlukeOddsTest(unittest.TestCase):
             self.assertFalse({"rough_patch", "rough_patch_reason", "slipping"} & set(row))
         self.assertEqual(set(analyze.STATUS_ORDER), {"Unusual dip", "Possible dip", "Quiet", "Steady"})
 
+    def test_several_shops_tested_means_a_possible_dip_is_expected(self):
+        run = fixture()
+        for p in run["stages"]["profiles"]["data"]:
+            p["reviews"].append({"review_id": "new", "source": "google", "rating": 4, "iso_date": iso(2), "snippet": ""})
+        test = analyze.analyze(run)["dip_test"]
+        self.assertEqual(test, {"shops_tested": 2, "possible_dips_expected_by_chance": 0.4, "alert_on": "Unusual dip"})
+
 
 class PureTest(unittest.TestCase):
     def test_analyze_needs_no_network(self):
@@ -283,7 +307,8 @@ class PureTest(unittest.TestCase):
                 imported |= {a.name.split(".")[0] for a in node.names}
             elif isinstance(node, ast.ImportFrom):
                 imported.add((node.module or "").split(".")[0])
-        self.assertEqual(imported - {"__future__", "math", "os", "random", "re", "statistics", "zlib", "datetime", "plays"}, set())
+        self.assertEqual(imported - {"__future__", "math", "os", "random", "re", "statistics", "zlib", "datetime", "plays",
+                                     "settings", "stakes"}, set())             # the last three are pure too (see test_stakes)
 
     def test_analyze_leaves_the_run_untouched(self):
         run = fixture()
@@ -360,6 +385,24 @@ class RescoreTest(unittest.TestCase):
         self.assertTrue(new["stages"]["strategy"]["stale"])
         self.assertIn("analysis (stale)", new["stages"]["strategy"]["stale_inputs"])
         self.assertEqual(new["rescored"]["stale"]["analysis"], True)
+
+    def test_stale_stays_stale_until_claude_rewrites_the_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.saved_run(tmp)
+            old = block_scout.load_run(path)
+            old["stages"]["signals"]["data"] = analyze.analyze(old, radius=5.0)       # first re-score: inputs change
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(old, f)
+            first = self.rescored(path)
+            first_path = os.path.join(tmp, "first.json")
+            with open(first_path, "w", encoding="utf-8") as f:
+                json.dump(first, f)
+            second = self.rescored(first_path)                                        # second re-score: nothing changes
+        self.assertEqual(second["stages"]["signals"]["data"], first["stages"]["signals"]["data"])
+        for name in block_scout.CLAUDE_STAGES:
+            self.assertTrue(second["stages"][name]["stale"], name)                    # still written from the old numbers
+            self.assertEqual(second["stages"][name]["stale_inputs"], first["stages"][name]["stale_inputs"], name)
+        self.assertEqual(second["rescored"]["original"], os.path.basename(path))
 
     def test_deep_set_is_picked_inside_the_area(self):
         universe = copy.deepcopy(fixture()["stages"]["competitors"]["data"]["universe"])

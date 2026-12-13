@@ -15,6 +15,11 @@ What "fair evidence" means here:
     Wilson range when it is a share of a sample.
   - Fluke odds: how often a shop's older ratings, drawn at random, average as low as its last 30 days.
   - Groups use a shrunk rating, so a handful of reviews cannot put a shop at the top or the bottom.
+  - Stars at stake (stakes.py): how many stars a complaint on each theme goes with, set against the gap
+    (how many read shops draw repeat complaints) to sort themes into Fix first, Must match and Low stakes.
+    These groups replace the old opportunity score. The late-night gap stays a supply gap of its own: it
+    comes from posted hours, not from reviews.
+Tunable numbers live in settings.py.
 """
 from __future__ import annotations
 
@@ -27,17 +32,15 @@ import zlib
 from datetime import date, datetime, timedelta
 
 import plays
+import settings
+import stakes
+from settings import (FLUKE_DRAWS, FLUKE_SEED, MIN_OLDER_RATINGS, MIN_WINDOW_TEXT, RECENT_DAYS, SHRINK_REVIEWS,  # noqa: F401
+                      WINDOW_FALLBACK_MONTHS, WINDOW_MONTHS)
 
-DEFAULT_RADIUS_MI = 1.0
-WINDOW_MONTHS = 12
-WINDOW_FALLBACK_MONTHS = 24
-MIN_WINDOW_TEXT = 15          # under this many text reviews in 12 months, the shop's window is 24 months
-SHRINK_REVIEWS = 20           # a shop's rating is pulled toward the area average with the weight of 20 reviews
-RECENT_DAYS = 30
-FLUKE_DRAWS = 10_000
-FLUKE_SEED = 20261212
-MIN_OLDER_RATINGS = 5         # with fewer older ratings there is nothing to compare the last 30 days with
+DEFAULT_RADIUS_MI = settings.AREA_RADIUS_MI
 Z90 = 1.6448536269514722      # two-sided 90%
+HOURS_CAVEAT = "Hours are as listed on Google Maps."
+RATINGS_CAVEAT = "Ratings and review counts are as listed on Google Maps."
 LEVELS = ("Strong", "Fair", "Thin")
 STATUS_ORDER = {"Unusual dip": 0, "Possible dip": 1, "Quiet": 2, "Steady": 3}
 DIP_STATUSES = ("Unusual dip", "Possible dip")
@@ -256,7 +259,14 @@ def dip_status(fluke: dict | None) -> str:
     p = fluke.get("p")
     if p is None:
         return "Steady"
-    return "Unusual dip" if p < 0.05 else "Possible dip" if p < 0.2 else "Steady"
+    return "Unusual dip" if p < settings.UNUSUAL_DIP_P else "Possible dip" if p < settings.POSSIBLE_DIP_P else "Steady"
+
+
+def odds_words(p: float, one_in: int | None) -> str:
+    """How often a dip this deep happens by chance: "less than 1 time in 100" below p = 0.01, else 1 in N."""
+    if p < settings.RARE_DIP_P or one_in is None:
+        return f"less than 1 time in {half_up(1 / settings.RARE_DIP_P)}"
+    return f"about 1 time in {one_in}"
 
 
 def fluke_phrase(fluke: dict) -> str:
@@ -266,9 +276,7 @@ def fluke_phrase(fluke: dict) -> str:
         return f"too few older reviews to compare ({reviews})"
     if fluke["recent_average"] >= fluke["older_average"]:
         return f"no dip: last-30-day average {fluke['recent_average']:.1f} vs {fluke['older_average']:.1f} before ({reviews})"
-    if fluke["one_in"] is None:
-        return f"a dip this deep happens fewer than 1 time in {fluke['draws']:,} by chance ({reviews})"
-    return f"a dip this deep happens about 1 time in {fluke['one_in']} by chance ({reviews})"
+    return f"a dip this deep happens {odds_words(fluke['p'], fluke['one_in'])} by chance ({reviews})"
 
 
 def shop_fluke(profile: dict, today: date) -> dict | None:
@@ -326,12 +334,15 @@ def _quadrant(rating, count, med_r, med_c) -> str | None:
 # ---------- the numbers ----------
 
 def _claim(cid: str, kind: str, label: str, n: float, unit: str, agreeing: int, total: int, share: float | None = None,
-           range_n: float | None = None, raw: dict | None = None) -> dict:
+           range_n: float | None = None, raw: dict | None = None, census: bool = False, caveat: str | None = None) -> dict:
     """One market-level claim: how much evidence (n), how many shops agree, the level, and the 90% range
-    when the claim is a share of a sample (range_n: the sample size the share is worth)."""
-    rng = wilson(share, range_n) if share is not None and range_n else None
+    when the claim is a share of a sample (range_n: the sample size the share is worth).
+    census: the claim counts every shop in the area. Nothing is sampled, so it is Strong and has no range;
+    what it can still get wrong is the listing itself, which the caveat says."""
+    rng = wilson(share, range_n) if share is not None and range_n and not census else None
     return {"id": cid, "kind": kind, "label": label, "n": n, "n_unit": unit, "shops_agreeing": agreeing,
-            "shops_total": total, "level": how_sure(n, agreeing),
+            "shops_total": total, "level": "Strong" if census else how_sure(n, agreeing),
+            "census": census, "caveat": caveat,
             "share": None if share is None else round(share, 4),
             "range_90": None if rng is None else {"low": rng[0], "high": rng[1], "n_effective": round(range_n, 1)},
             "raw": raw}
@@ -542,56 +553,46 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
         if why:
             vulnerable.append({"name": name, "why": "; ".join(why)})
 
-    # opportunity scores: demand (mentions per 100 reviews at a typical shop) x share of shops failing it
-    opps = []
-    for c in complaint_share:
-        tt = theme_totals[c["theme"]]
-        if tt["mentions"] and c["share"]:
-            opps.append({"id": f"theme:{c['theme']}", "kind": "theme", "label": c["theme"],
-                         "demand": round(tt["mention_rate"] * 100, 1), "demand_raw": tt["raw"]["mentions"],
-                         "failing_share": c["share"],
-                         "evidence": f"{tt['neg']} complaints in the window, {c['shops_complaining']} of "
-                                     f"{c['shops_with_data']} shops with repeat complaints"})
+    # stars at stake: what a complaint costs (all tagged reviews) against the gap (the window): the groups
+    at_stake = stakes.stars_at_stake(ok, themes, {c["theme"]: (c["shops_complaining"], len(ev)) for c in complaint_share})
+    for row in at_stake["themes"]:
+        row["level"] = None if row["stars_lost"] is None else how_sure(row["complaints"], row["shops_agreeing"])
+        row["praise_level"] = (None if row["praise_lift"] is None
+                               else how_sure(row["praise_mentions"], row["praise_shops_agreeing"]))
+        if row["stars_lost"] is not None:
+            claim = _claim(f"stake:{row['theme']}", "stars at stake", row["theme"], row["complaints"], "reviews",
+                           row["shops_agreeing"], row["shops_compared"])
+            claim.update(stars_lost=row["stars_lost"], stars_lost_range_90=row["stars_lost_range_90"], group=row["group"])
+            claims.append(claim)
+
+    # the late-night gap: a supply gap from posted hours, not from reviews
     weeknights = [per_day[d] for d in ("monday", "tuesday", "wednesday", "thursday") if per_day[d]["shops_reporting"]]
     typical_night = sorted(weeknights, key=lambda v: v["past_10pm"])[len(weeknights) // 2] if weeknights else None
     late_mentions = theme_totals.get("hours", {}).get("mentions", 0) + segment_totals.get("studiers/remote workers", 0)
     late_rate = theme_totals.get("hours", {}).get("mention_rate", 0.0) + seg_rate.get("studiers/remote workers", 0.0)
-    shares = [1 - v["past_10pm"] / v["shops_reporting"] for v in per_day.values() if v["shops_reporting"]]
-    if shares:
-        opps.append({"id": "hours:late_night", "kind": "hours", "label": "open past 10 PM",
-                     "demand": round(late_rate * 100, 1), "demand_raw": late_mentions,
-                     "failing_share": round(statistics.median(shares), 2),
-                     "evidence": f"{late_mentions} hours/study mentions in the window; past 10 PM per day: "
-                                 + ", ".join(f"{d[:3]} {v['past_10pm']}" for d, v in per_day.items())})
+    supply_gaps = []
     if typical_night:
         k, n = typical_night["past_10pm"], typical_night["shops_reporting"]
+        weekend = max(per_day[d]["past_10pm"] for d in ("friday", "saturday"))
+        supply_gaps.append({
+            "id": "hours:late_night", "kind": "hours", "label": "open past 10 PM",
+            "shops_open": k, "shops": n, "closed_share": round(1 - k / n, 2), "weekend_open": weekend,
+            "source": "posted hours", "caveat": HOURS_CAVEAT,
+            "mentions_per_100_reviews": round(late_rate * 100, 1), "mentions": late_mentions,
+            "evidence": f"{k} of {n} shops are open past 10 PM on a typical weeknight, {weekend} on Fridays or Saturdays; "
+                        f"{late_mentions} reviews in the window mention hours or studying"})
         claims.append(_claim("hours:late_night", "hours", "open past 10 PM on weeknights", n, "shops", n - k, n,
-                             k / n, None, {"open_late": k, "shops": n}))
+                             k / n, None, {"open_late": k, "shops": n}, census=True, caveat=HOURS_CAVEAT))
     if reply_rates:
         rated_n = sum(e["ratings"] for e in ev)
-        low_rate = equal_weight([e["low_ratings"] / e["ratings"] for e in ev if e["ratings"]]) or 0.0
-        low_reviews = sum(e["low_ratings"] for e in ev)
         under_half = sum(1 for x in reply_rates if x < 0.5)
-        opps.append({"id": "reply:owner_replies", "kind": "owner replies", "label": "owner replies to reviews",
-                     "demand": round(low_rate * 100, 1), "demand_raw": low_reviews,
-                     "failing_share": round(under_half / len(reply_rates), 2),
-                     "evidence": f"median reply rate {med_reply:.0%}; {low_reviews} 1-2 star reviews in the window"})
         claims.append(_claim("reply:owner_replies", "owner replies", "owners reply to under half their reviews",
                              rated_n, "reviews", under_half, len(reply_rates), med_reply, None,
                              {"median_reply_rate": round(statistics.median(raw_replies), 2) if raw_replies else None}))
-    diet_demand = segment_totals.get("dairy-free/vegan", 0) + segment_totals.get("health-conscious", 0) + labeling
-    diet_rate = (seg_rate.get("dairy-free/vegan", 0.0) + seg_rate.get("health-conscious", 0.0)
-                 + (equal_weight([e["labeling"] / e["text_reviews"] for e in counted]) or 0.0))
     with_menu = [p for p in area_profs if (p.get("menu") or {}).get("source_urls")]
     if with_menu:
         lacking = sum(1 for p in with_menu if not any(w in " ".join(p["menu"].get("notable_options") or []).lower()
                                                      for w in DIET_WORDS))
-        opps.append({"id": "menu:diet", "kind": "menu", "label": "dairy-free / vegan / low-sugar trust",
-                     "demand": round(diet_rate * 100, 1), "demand_raw": diet_demand,
-                     "failing_share": round(lacking / len(with_menu), 2),
-                     "menus": len(with_menu), "menus_without": lacking,
-                     "evidence": f"{diet_demand} diet/health mentions in the window; {lacking} of {len(with_menu)} "
-                                 "menus show no dairy-free option"})
         claims.append(_claim("menu:diet", "menu", "menus with no dairy-free option", len(with_menu), "menus",
                              lacking, len(with_menu), lacking / len(with_menu), len(with_menu),
                              {"menus": len(with_menu), "menus_without": lacking}))
@@ -601,10 +602,9 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
     if rated:
         leaders = len(quadrants["Leaders"])
         claims.append(_claim("crowd", "crowd", "popular and well rated shops", len(rated), "shops", leaders,
-                             len(rated), leaders / len(rated), None, {"shops_listed": len(universe)}))
-    for o in opps:
-        o["score"] = round(o["demand"] * o["failing_share"], 1)
-    opps.sort(key=lambda o: -o["score"])
+                             len(rated), leaders / len(rated), None, {"shops_listed": len(universe)},
+                             census=True, caveat=RATINGS_CAVEAT))
+    tested = sum(1 for r in rival_watch if r["fluke_p"] is not None)
 
     return {
         "universe_size": len(inside), "universe_listed": len(universe),
@@ -623,8 +623,39 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
         "labeling_complaints": labeling, "median_owner_reply_rate": med_reply,
         "median_owner_reply_rate_raw": round(statistics.median(raw_replies), 2) if raw_replies else None,
         "claims": claims,
-        "opportunities": opps, "rival_watch": rival_watch, "vulnerable": vulnerable, "coming_soon": coming_soon,
+        "stars_at_stake": at_stake, "supply_gaps": supply_gaps,
+        "rival_watch": rival_watch, "vulnerable": vulnerable, "coming_soon": coming_soon,
+        # several shops are tested at once, so a Possible dip somewhere is expected by chance alone
+        "dip_test": {"shops_tested": tested, "possible_dips_expected_by_chance": round(tested * settings.POSSIBLE_DIP_P, 1),
+                     "alert_on": "Unusual dip"},
     }
+
+
+# ---------- what to act on, in order ----------
+
+def priorities(signals: dict) -> list[dict]:
+    """The gaps worth acting on, most pressing first: Fix first themes (most stars at stake first), then open
+    supply gaps (the late-night gap), then Must match themes. Low stakes themes are left out.
+    For signals scored before stars at stake existed, the old opportunity list is returned as it was."""
+    at_stake = signals.get("stars_at_stake")
+    if at_stake is None:
+        return [{k: o.get(k) for k in ("id", "label", "demand", "failing_share", "score", "evidence")}
+                for o in signals.get("opportunities") or []]
+
+    def theme(row: dict) -> dict:
+        gap, rng = row["gap"], row["stars_lost_range_90"]
+        return {"id": f"theme:{row['theme']}", "label": row["theme"], "group": row["group"],
+                "stars_at_stake": row["stars_lost"], "range_90": rng, "complaints": row["complaints"], "level": row["level"],
+                "evidence": f"a complaint goes with about {row['stars_lost']} fewer stars (90% range {rng['low']} to "
+                            f"{rng['high']}, {row['complaints']} complaints); repeat complaints at "
+                            f"{gap['shops_with_repeat_complaints']} of {gap['shops_read']} read shops"}
+
+    rows = at_stake.get("themes") or []
+    supply = [{"id": g["id"], "label": g["label"], "group": "Supply gap", "stars_at_stake": None, "range_90": None,
+               "complaints": None, "level": "Strong", "evidence": g["evidence"]}
+              for g in signals.get("supply_gaps") or [] if g.get("closed_share", 0) >= 0.5]
+    return ([theme(r) for r in rows if r["group"] == "Fix first"] + supply
+            + [theme(r) for r in rows if r["group"] == "Must match"])
 
 
 # ---------- the stage ----------

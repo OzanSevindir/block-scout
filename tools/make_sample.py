@@ -455,7 +455,7 @@ SIGNAL_KEYS = ["universe_size", "universe_listed", "area", "shops", "median_rati
                "area_average_rating", "median_shrunk_rating", "shrink_weight_reviews", "quadrants", "hours_gap",
                "price_ladder", "review_basis", "complaint_share", "theme_totals", "segments", "segment_totals",
                "labeling_complaints", "median_owner_reply_rate", "median_owner_reply_rate_raw", "claims",
-               "opportunities", "vulnerable", "today", "calendar_next_30d"]
+               "stars_at_stake", "supply_gaps", "dip_test", "vulnerable", "today", "calendar_next_30d"]
 
 
 def signals(d: dict) -> dict:
@@ -483,7 +483,7 @@ def analysis(d: dict, final: bool):
         for k in d:
             if k not in known:
                 dropped_fields[f"analysis.{k}"] += 1
-    gaps = [insight(g, ["opportunity_id", "gap", "number", "evidence", "how_to_win", "score"], "analysis.gaps",
+    gaps = [insight(g, ["opportunity_id", "gap", "number", "evidence", "how_to_win", "score", "group", "stars_at_stake"], "analysis.gaps",
                     final=final) for g in d.get("gaps") or []]
     cards = []
     for c in d.get("insight_cards") or []:

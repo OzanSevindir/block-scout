@@ -35,7 +35,7 @@ Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chr
    - Tavily **Search**: openings news and trends.
    - Tavily **Monitor**: the "Check rivals now" button, which pulls the past week's news per rival.
 2. **Understand** (Claude Sonnet 5.5): tags every review with themes, sentiment, wishes and customer segments, and reads menu pages for benchmark prices and signature items.
-3. **Compute** (Python, `analyze.py`): every count, the area's edge, the rating x review-volume quadrant, the price ladder, the late-hours gap, balanced complaint and praise shares, how sure each claim is, rival status with fluke odds, opportunity scores, and which plays' conditions are met. This step is pure: it reads a saved run and calls nothing.
+3. **Compute** (Python, `analyze.py` and `stakes.py`): every count, the area's edge, the rating x review-volume quadrant, the price ladder, the late-hours gap, balanced complaint and praise shares, how sure each claim is, rival status with fluke odds, stars at stake (what a complaint costs), and which plays' conditions are met. This step is pure: it reads a saved run and calls nothing.
 4. **Decide** (Claude Opus 5.5): verdict, positioning, 4Ps, ERRC (eliminate / reduce / raise / create), win plays adapted from a 14-play catalog plus one original idea, and 3 weekly moves with an Instagram caption and an in-store sign.
 5. **Show** (Streamlit): two tabs, **Open a business** (the market report) and **Run your business** (rival watch, coming-up calendar, this week's moves).
 
@@ -89,9 +89,21 @@ It recomputes the Python stages (signals, plays), keeps Claude's saved stages (a
 
 - **Area edge.** The center is the median of every listed shop's coordinates. Shops more than `AREA_RADIUS_MI` (default 1.0) out are listed under `also_nearby` and left out of every market number.
 - **Balanced reviews.** Market numbers use each read shop's reviews from the last 12 months (24 when a shop has fewer than 15 text reviews in 12), and every read shop counts equally: a market share is the average of the per-shop shares, not the pooled count. The window and source mix are recorded per shop. Pooled totals are kept and labeled raw.
-- **How sure.** Every market-level claim carries n, the number of shops agreeing, and a level: Strong (n >= 100 and 4+ shops agree), Fair (n >= 30 or 3 shops), Thin (less). Shares of a sample also carry a 90% Wilson range.
-- **Fluke odds.** For a read shop with reviews in the last 30 days, n ratings are drawn 10,000 times from its older ratings (fixed seed); p is the share of draws averaging at or below the recent average. Unusual dip (p < 0.05), Possible dip (p < 0.2), Steady otherwise; Quiet when nothing is recent. Shown as "a dip this deep happens about 1 time in N by chance (n reviews)".
+- **How sure.** Every market-level claim carries n, the number of shops agreeing, and a level: Strong (n >= 100 and 4+ shops agree), Fair (n >= 30 or 3 shops), Thin (less). Shares of a sample also carry a 90% Wilson range. A claim that counts every shop in the area (hours, ratings) is a count, not a sample: Strong, no range, with the caveat that hours and ratings are as listed on Google Maps.
+- **Fluke odds.** For a read shop with reviews in the last 30 days, n ratings are drawn 10,000 times from its older ratings (fixed seed); p is the share of draws averaging at or below the recent average. Unusual dip (p < 0.05), Possible dip (p < 0.2), Steady otherwise; Quiet when nothing is recent. Shown as "a dip this deep happens about 1 time in N by chance (n reviews)", or "less than 1 time in 100" below p = 0.01. Several shops are tested at once, so a Possible dip somewhere is expected by chance: it stays on the rival's card, and only an Unusual dip raises an alert.
 - **Groups.** The rating axis uses a shrunk rating: each shop's stars pulled toward the area average with the weight of 20 reviews.
+
+## What costs stars
+
+`stakes.py` estimates how many stars a complaint on each theme goes with, and `analyze.py` sets that against how many read shops draw repeat complaints. Together they replace the old opportunity score.
+
+- **Review table.** One row per tagged review in the run (all of them, not only the recent window): stars, shop, source, date, and per theme a complained flag and a praised flag. What a complaint costs moves slowly, so older reviews help here. The table is never written to a run's signals or to a public sample.
+- **Fit.** Stars regressed on the theme flags with shop fixed effects (each shop compared with itself) and a source term (Google and Yelp rate differently), ridge-regularized. A bootstrap of 1,000 resamples within shops (fixed seed) gives a 90% range. An effect is reported only with 10 or more reviews behind it; other themes say "not enough data".
+- **Gap.** The share of read shops with repeat complaints on the theme, from the balanced window.
+- **Groups.** Fix first (a complaint goes with 0.5 stars or more, and the gap is 0.33 or more, which is 2 of 6 read shops), Must match (0.5 stars or more, smaller gap), Low stakes (the rest). The thresholds live in `settings.py`; the signals record how each theme's group would change if a threshold moved by 0.1.
+- **Supply gap.** The late-night gap stays on its own: it is counted from posted hours, not from reviews.
+
+These numbers show what goes together in reviews. They do not prove that fixing a theme adds stars.
 
 ## Files
 
@@ -100,6 +112,8 @@ It recomputes the Python stages (signals, plays), keeps Claude's saved stages (a
 | `app.py` | Streamlit UI |
 | `block_scout.py` | Open engine: collect (competitors, profiles), Claude's analysis, strategy and moves, rival check, `--rescore` |
 | `analyze.py` | Pure Python: a saved run in, signals out (area edge, balanced shares, how sure, fluke odds). No network |
+| `stakes.py` | Pure Python: stars at stake per theme (review table, ridge fit with shop fixed effects, bootstrap range, groups) |
+| `settings.py` | Every tunable number of the analysis: radius, review window, dip thresholds, stars-at-stake thresholds |
 | `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging |
 | `plays.py` | Local calendar, play catalog, play conditions |
 | `serp.py` | SerpApi client with cache and credit guard |
@@ -112,7 +126,7 @@ It recomputes the Python stages (signals, plays), keeps Claude's saved stages (a
 | `tools/sample_safety.py` | The checks a sample must pass before it is written or committed |
 | `viewmodel.py` | The report contract: `build_report_view(run)` returns a `ReportView`, everything the screens show |
 | `tools/export_report.py` | Exports a sample's report and `schema/report.schema.json` |
-| `tests/` | Offline-guard, sample-safety, report-contract and analyze tests (standard library `unittest`) |
+| `tests/` | Offline-guard, sample-safety, report-contract, analyze and stakes tests (standard library `unittest`) |
 | `web/` | Next.js front end: renders the `ReportView`; see `web/README.md` |
 | `PRODUCT.md` | Who the product is for, its voice, the copy rules and the screens |
 | `design-system/block-scout/` | The two candidate design directions and their tokens |

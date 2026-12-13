@@ -17,10 +17,8 @@
      "type": "string"
     },
     "status": {
-     "enum": [
-      "unusual_dip",
-      "possible_dip"
-     ],
+     "const": "unusual_dip",
+     "description": "Only an unusual dip raises an alert. A possible dip stays on the rival's card.",
      "title": "Status",
      "type": "string"
     },
@@ -385,7 +383,7 @@
        "type": "null"
       }
      ],
-     "description": "Round(1 / odds): a dip this deep happens about 1 time in this many.",
+     "description": "Round(1 / odds). The sentence says 'less than 1 time in 100' when odds are under 0.01.",
      "title": "One In"
     },
     "sentence": {
@@ -500,7 +498,7 @@
    "description": "How much evidence stands behind a market-level claim.",
    "properties": {
     "level": {
-     "description": "strong: n >= 100 and 4+ shops agree. fair: n >= 30 or 3 shops agree. thin: less.",
+     "description": "strong: n >= 100 and 4+ shops agree, or a count of every shop. fair: n >= 30 or 3 shops agree. thin: less.",
      "enum": [
       "strong",
       "fair",
@@ -552,6 +550,23 @@
      ],
      "title": "Shops Total"
     },
+    "counted_all": {
+     "description": "True when the claim counts every shop in the area: nothing is sampled, so no range.",
+     "title": "Counted All",
+     "type": "boolean"
+    },
+    "caveat": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "What a full count can still get wrong, e.g. \"Hours are as listed on Google Maps.\"",
+     "title": "Caveat"
+    },
     "sentence": {
      "title": "Sentence",
      "type": "string"
@@ -564,6 +579,8 @@
     "unit",
     "shops_agreeing",
     "shops_total",
+    "counted_all",
+    "caveat",
     "sentence"
    ],
    "title": "HowSure",
@@ -1433,6 +1450,266 @@
    "title": "SourceLink",
    "type": "object"
   },
+  "StakeGroup": {
+   "additionalProperties": false,
+   "properties": {
+    "group": {
+     "enum": [
+      "fix_first",
+      "must_match",
+      "low_stakes"
+     ],
+     "title": "Group",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "meaning": {
+     "title": "Meaning",
+     "type": "string"
+    },
+    "topics": {
+     "items": {
+      "$ref": "#/$defs/StakeLine"
+     },
+     "title": "Topics",
+     "type": "array"
+    }
+   },
+   "required": [
+    "group",
+    "label",
+    "meaning",
+    "topics"
+   ],
+   "title": "StakeGroup",
+   "type": "object"
+  },
+  "StakeLine": {
+   "additionalProperties": false,
+   "description": "One topic: what a complaint about it goes with in stars, and how many shops here draw repeat complaints.",
+   "properties": {
+    "topic": {
+     "title": "Topic",
+     "type": "string"
+    },
+    "group": {
+     "enum": [
+      "fix_first",
+      "must_match",
+      "low_stakes"
+     ],
+     "title": "Group",
+     "type": "string"
+    },
+    "sentence": {
+     "description": "e.g. \"A taste complaint goes with about 1.1 fewer stars.\"",
+     "title": "Sentence",
+     "type": "string"
+    },
+    "stars_lost": {
+     "description": "Stars a review with this complaint falls short by, next to the same shop's other reviews.",
+     "title": "Stars Lost",
+     "type": "number"
+    },
+    "range": {
+     "$ref": "#/$defs/StarRange"
+    },
+    "complaints": {
+     "description": "Reviews with this complaint, out of all we read.",
+     "title": "Complaints",
+     "type": "integer"
+    },
+    "how_sure": {
+     "$ref": "#/$defs/HowSure"
+    },
+    "shops_with_gap": {
+     "description": "Read shops with repeat complaints on this topic, in the recent window.",
+     "title": "Shops With Gap",
+     "type": "integer"
+    },
+    "shops_read": {
+     "title": "Shops Read",
+     "type": "integer"
+    },
+    "gap_sentence": {
+     "title": "Gap Sentence",
+     "type": "string"
+    },
+    "praise_lift": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Stars a review praising this topic sits above the rest. Null under 10 mentions.",
+     "title": "Praise Lift"
+    },
+    "praise_range": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/StarRange"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "praise_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Praise Sentence"
+    },
+    "close_call": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Set when moving a threshold by 0.1 would change the group.",
+     "title": "Close Call"
+    }
+   },
+   "required": [
+    "topic",
+    "group",
+    "sentence",
+    "stars_lost",
+    "range",
+    "complaints",
+    "how_sure",
+    "shops_with_gap",
+    "shops_read",
+    "gap_sentence",
+    "praise_lift",
+    "praise_range",
+    "praise_sentence",
+    "close_call"
+   ],
+   "title": "StakeLine",
+   "type": "object"
+  },
+  "StarRange": {
+   "additionalProperties": false,
+   "description": "A 90% range in stars, from 1,000 resamples of the reviews.",
+   "properties": {
+    "low": {
+     "title": "Low",
+     "type": "number"
+    },
+    "high": {
+     "title": "High",
+     "type": "number"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "text"
+   ],
+   "title": "StarRange",
+   "type": "object"
+  },
+  "StarsAtStake": {
+   "additionalProperties": false,
+   "description": "What costs stars: the three groups, the topics with too little data, and gaps in what shops offer.",
+   "properties": {
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "caution": {
+     "title": "Caution",
+     "type": "string"
+    },
+    "groups": {
+     "description": "Always three, in order: fix_first, must_match, low_stakes.",
+     "items": {
+      "$ref": "#/$defs/StakeGroup"
+     },
+     "title": "Groups",
+     "type": "array"
+    },
+    "not_enough_data": {
+     "description": "Topics with fewer than 10 complaints: no estimate.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Not Enough Data",
+     "type": "array"
+    },
+    "not_enough_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Not Enough Sentence"
+    },
+    "supply_gaps": {
+     "items": {
+      "$ref": "#/$defs/SupplyGap"
+     },
+     "title": "Supply Gaps",
+     "type": "array"
+    }
+   },
+   "required": [
+    "summary",
+    "caution",
+    "groups",
+    "not_enough_data",
+    "not_enough_sentence",
+    "supply_gaps"
+   ],
+   "title": "StarsAtStake",
+   "type": "object"
+  },
+  "SupplyGap": {
+   "additionalProperties": false,
+   "description": "Something few shops offer. Counted from listings, not from reviews.",
+   "properties": {
+    "headline": {
+     "title": "Headline",
+     "type": "string"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    },
+    "proof": {
+     "$ref": "#/$defs/Proof"
+    }
+   },
+   "required": [
+    "headline",
+    "sentence",
+    "proof"
+   ],
+   "title": "SupplyGap",
+   "type": "object"
+  },
   "ThisWeek": {
    "additionalProperties": false,
    "properties": {
@@ -1754,6 +2031,9 @@
   "customers": {
    "$ref": "#/$defs/Customers"
   },
+  "stars_at_stake": {
+   "$ref": "#/$defs/StarsAtStake"
+  },
   "this_week": {
    "$ref": "#/$defs/ThisWeek"
   },
@@ -1782,6 +2062,7 @@
   "rivals",
   "also_nearby",
   "customers",
+  "stars_at_stake",
   "this_week",
   "proof",
   "for_marketers"

@@ -44,6 +44,7 @@ export interface ReportView {
   rivals: Rival[];
   also_nearby: NearbyShop[];
   customers: Customers;
+  stars_at_stake: StarsAtStake;
   this_week: ThisWeek;
   proof: PageProof;
   for_marketers: ForMarketers;
@@ -81,7 +82,7 @@ export interface Proof {
  */
 export interface HowSure {
   /**
-   * strong: n >= 100 and 4+ shops agree. fair: n >= 30 or 3 shops agree. thin: less.
+   * strong: n >= 100 and 4+ shops agree, or a count of every shop. fair: n >= 30 or 3 shops agree. thin: less.
    */
   level: "strong" | "fair" | "thin";
   /**
@@ -98,6 +99,14 @@ export interface HowSure {
    */
   shops_agreeing: number | null;
   shops_total: number | null;
+  /**
+   * True when the claim counts every shop in the area: nothing is sampled, so no range.
+   */
+  counted_all: boolean;
+  /**
+   * What a full count can still get wrong, e.g. "Hours are as listed on Google Maps."
+   */
+  caveat: string | null;
   sentence: string;
 }
 /**
@@ -281,7 +290,7 @@ export interface Fluke {
    */
   odds: number | null;
   /**
-   * Round(1 / odds): a dip this deep happens about 1 time in this many.
+   * Round(1 / odds). The sentence says 'less than 1 time in 100' when odds are under 0.01.
    */
   one_in: number | null;
   sentence: string | null;
@@ -354,6 +363,82 @@ export interface WhoComes {
   raw_reviews: number;
   sentence: string;
 }
+/**
+ * What costs stars: the three groups, the topics with too little data, and gaps in what shops offer.
+ */
+export interface StarsAtStake {
+  summary: string;
+  caution: string;
+  /**
+   * Always three, in order: fix_first, must_match, low_stakes.
+   */
+  groups: StakeGroup[];
+  /**
+   * Topics with fewer than 10 complaints: no estimate.
+   */
+  not_enough_data: string[];
+  not_enough_sentence: string | null;
+  supply_gaps: SupplyGap[];
+}
+export interface StakeGroup {
+  group: "fix_first" | "must_match" | "low_stakes";
+  label: string;
+  meaning: string;
+  topics: StakeLine[];
+}
+/**
+ * One topic: what a complaint about it goes with in stars, and how many shops here draw repeat complaints.
+ */
+export interface StakeLine {
+  topic: string;
+  group: "fix_first" | "must_match" | "low_stakes";
+  /**
+   * e.g. "A taste complaint goes with about 1.1 fewer stars."
+   */
+  sentence: string;
+  /**
+   * Stars a review with this complaint falls short by, next to the same shop's other reviews.
+   */
+  stars_lost: number;
+  range: StarRange;
+  /**
+   * Reviews with this complaint, out of all we read.
+   */
+  complaints: number;
+  how_sure: HowSure;
+  /**
+   * Read shops with repeat complaints on this topic, in the recent window.
+   */
+  shops_with_gap: number;
+  shops_read: number;
+  gap_sentence: string;
+  /**
+   * Stars a review praising this topic sits above the rest. Null under 10 mentions.
+   */
+  praise_lift: number | null;
+  praise_range: StarRange | null;
+  praise_sentence: string | null;
+  /**
+   * Set when moving a threshold by 0.1 would change the group.
+   */
+  close_call: string | null;
+}
+/**
+ * A 90% range in stars, from 1,000 resamples of the reviews.
+ */
+export interface StarRange {
+  low: number;
+  high: number;
+  text: string;
+}
+/**
+ * Something few shops offer. Counted from listings, not from reviews.
+ */
+export interface SupplyGap {
+  headline: string;
+  sentence: string;
+  proof: Proof;
+}
 export interface ThisWeek {
   /**
    * Names the week the data is from, e.g. "Week of Dec 12, 2026, from the sample".
@@ -376,7 +461,10 @@ export interface CalendarItem {
 export interface Alert {
   rival: string;
   trend: "up" | "down";
-  status: "unusual_dip" | "possible_dip";
+  /**
+   * Only an unusual dip raises an alert. A possible dip stays on the rival's card.
+   */
+  status: "unusual_dip";
   status_label: string;
   /**
    * Reviews behind this alert. Under 10, the sentence ends with 'a small sample'.

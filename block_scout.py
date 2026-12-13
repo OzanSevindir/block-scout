@@ -367,8 +367,7 @@ def analysis_inputs(concept: str, area: str, comp: dict, profs: list[dict], num:
     return {
         "concept": concept, "area": area, "universe_size": num["universe_size"], "quadrants": num["quadrants"],
         "shops": [_shop_brief(p) for p in _read_in_area(profs)],
-        "opportunities": [{k: o[k] for k in ("id", "label", "demand", "failing_share", "score", "evidence")}
-                          for o in num["opportunities"]],
+        "priorities": analyze.priorities(num),
         "complaint_share": num["complaint_share"][:8], "segment_totals": num["segment_totals"],
         "hours_past_10pm_per_day": {d: v["past_10pm"] for d, v in num["hours_gap"]["per_day"].items()},
         "price_ladder": {k: num["price_ladder"][k] for k in ("benchmark_item", "entries", "median", "empty_bands")},
@@ -395,7 +394,9 @@ def analysis(concept: str, area: str, comp: dict, profs: list[dict], num: dict, 
     out = _claude(
         "analysis", ANALYSIS_SYSTEM,
         f"Analyze the {concept} market in {area}, Seattle.\n"
-        "- gaps: one per opportunity id worth acting on (top 3-5), in the opportunities' score order; number = the key figure.\n"
+        "- gaps: one per priority worth acting on (top 3-5), in the priorities' order; opportunity_id = the priority's id; "
+        "number = the key figure. Fix first: a complaint there costs stars and shops here draw repeat complaints. "
+        "Supply gap: something few shops offer. Must match: it costs stars, but shops here mostly get it right.\n"
         "- insight_cards: one per question (" + " | ".join(SECTION_QUESTIONS) + "), each with 1-3 evidence items "
         "(kind quote = exact review quote, kind stat = a number from the data; source = shop name or data field).\n"
         "- wishes: group the shops' wishes by what is asked for; count = shops' wish quotes in the group; quote = one exact wish quote.\n"
@@ -427,11 +428,11 @@ def analysis(concept: str, area: str, comp: dict, profs: list[dict], num: dict, 
                 e["text"] = v
             keep.append(e)
         card["evidence"] = keep
-    score = {o["id"]: o["score"] for o in num["opportunities"]}
-    gaps = [g for g in out.get("gaps") or [] if g.get("opportunity_id") in score]
+    ranked = {p["id"]: (i, p) for i, p in enumerate(data["priorities"])}
+    gaps = [g for g in out.get("gaps") or [] if g.get("opportunity_id") in ranked]
     for g in gaps:
-        g["score"] = score[g["opportunity_id"]]
-    out["gaps"] = sorted(gaps, key=lambda g: -g["score"])
+        g["group"], g["stars_at_stake"] = (ranked[g["opportunity_id"]][1].get(k) for k in ("group", "stars_at_stake"))
+    out["gaps"] = sorted(gaps, key=lambda g: ranked[g["opportunity_id"]][0])
     out["wishes"] = [w for w in out.get("wishes") or [] if w["quote"]]
     out["pain_matrix"] = num["pain_matrix"]  # counts and quotes computed in Python
     out["segments"] = [{"segment": s, "mentions": n} for s, n in num["segment_totals"].items()]
@@ -714,15 +715,19 @@ def rescore(path: str) -> str:
         diff = _changed(before[name], after[name])
         upstream = [f"{up} (stale)" for up in {"strategy": ["analysis"], "moves": ["analysis"]}.get(name, [])
                     if stale.get(up)]
-        stale[name] = diff + upstream
+        earlier = (old["stages"].get(name) or {}).get("stale_inputs") or []     # stale stays stale until Claude rewrites it
+        stale[name] = earlier + [d for d in diff + upstream if d not in earlier]
         st[name]["stale"] = bool(stale[name])
         st[name]["stale_inputs"] = stale[name]
     run["rescored"] = {
         "from": os.path.basename(path), "at": datetime.now().isoformat(timespec="seconds"),
+        "original": ((old.get("rescored") or {}).get("original") or (old.get("rescored") or {}).get("from")
+                     or os.path.basename(path)),
         "settings": {"area_radius_miles": sig["area"]["radius_miles"], "window_months": analyze.WINDOW_MONTHS,
                      "window_fallback_months": analyze.WINDOW_FALLBACK_MONTHS,
                      "min_text_reviews": analyze.MIN_WINDOW_TEXT, "shrink_weight_reviews": analyze.SHRINK_REVIEWS,
-                     "fluke_draws": analyze.FLUKE_DRAWS, "fluke_seed": analyze.FLUKE_SEED},
+                     "fluke_draws": analyze.FLUKE_DRAWS, "fluke_seed": analyze.FLUKE_SEED,
+                     "stars_at_stake": sig["stars_at_stake"]["settings"]},
         "customer_groups_restored_from_cache": restored,
         "stale": {k: bool(v) for k, v in stale.items()},
     }
@@ -849,11 +854,23 @@ def print_summary(run: dict) -> None:
     if comp.get("coming_soon"):
         print("  Coming soon: " + "; ".join(f"{c['name']} ({c['date']})" for c in comp["coming_soon"]))
 
-    print("\nTOP 3 GAPS [Python scores + Claude]")
+    at_stake = sig.get("stars_at_stake") or {}
+    if at_stake:
+        print(f"\nSTARS AT STAKE [Python: {at_stake['tagged_reviews']} reviews, shop fixed effects, 90% range]")
+        for t in at_stake["themes"]:
+            if t["stars_lost"] is None:
+                continue
+            rng, gap = t["stars_lost_range_90"], t["gap"]
+            print(f"  {t['group']:<11} {t['theme']:<18} {t['stars_lost']:>5.2f} stars ({rng['low']:.2f} to {rng['high']:.2f}), "
+                  f"n={t['complaints']}, {t['level']}; repeat complaints at {gap['shops_with_repeat_complaints']} of "
+                  f"{gap['shops_read']} read shops")
+        print("  Not enough data: " + (", ".join(at_stake["groups"].get("Not enough data") or []) or "none"))
+    print("\nTOP 3 GAPS [Claude, in priority order]")
     if an.get("error"):
         print(f"  analysis failed: {an['error']}")
     for i, g in enumerate((an.get("gaps") or [])[:3], 1):
-        print(f" {i}. {g['gap']}  (score {g['score']})")
+        tag = f"score {g['score']}" if "score" in g else g.get("group") or ""
+        print(f" {i}. {g['gap']}  ({tag})")
         print(f"    {g['number']}: {g['evidence']}")
         print(f"    how to win: {g['how_to_win']}")
 

@@ -13,6 +13,9 @@ Fair evidence: market numbers are balanced (each shop's last 12 or 24 months, ev
 equally) and come from the signals stage (analyze.py). Every market-level claim carries how sure we are
 (n, shops agreeing, Strong / Fair / Thin) and shares carry a 90% range; raw totals are kept and marked raw.
 
+Stars at stake: for each topic, how many stars a complaint goes with (all reviews read, each shop compared
+with itself), set against how many read shops draw repeat complaints: Fix first, Must match, Low stakes.
+
 Numbers in a plain block are never typed by hand: they are named slots ("only {late_weeknight} of
 {shops_in_area} shops") that slots() fills from the run, and plain_digit_problems() fails on any typed digit.
 
@@ -50,6 +53,7 @@ Timing = Literal["do_first", "next", "later"]
 Direction = Literal["up", "down"]
 Level = Literal["strong", "fair", "thin"]
 Status = Literal["unusual_dip", "possible_dip", "steady", "quiet"]
+StakeCode = Literal["fix_first", "must_match", "low_stakes"]
 
 
 # ---------- the contract ----------
@@ -91,12 +95,14 @@ class Count(Model):
 
 class HowSure(Model):
     """How much evidence stands behind a market-level claim."""
-    level: Level = Field(description="strong: n >= 100 and 4+ shops agree. fair: n >= 30 or 3 shops agree. thin: less.")
+    level: Level = Field(description="strong: n >= 100 and 4+ shops agree, or a count of every shop. fair: n >= 30 or 3 shops agree. thin: less.")
     label: str = Field(description='"Strong", "Fair" or "Thin".')
     n: int = Field(description="How many reviews, comments, shops or menus the claim rests on.")
     unit: Literal["reviews", "comments", "shops", "menus"]
     shops_agreeing: Optional[int] = Field(description="Null when the run does not record which shops.")
     shops_total: Optional[int]
+    counted_all: bool = Field(description="True when the claim counts every shop in the area: nothing is sampled, so no range.")
+    caveat: Optional[str] = Field(description='What a full count can still get wrong, e.g. "Hours are as listed on Google Maps."')
     sentence: str
 
 
@@ -170,7 +176,7 @@ class Fluke(Model):
     earlier_reviews: int
     earlier_stars: Optional[float]
     odds: Optional[float] = Field(description="Share of 10,000 random draws that average as low as the last 30 days.")
-    one_in: Optional[int] = Field(description="Round(1 / odds): a dip this deep happens about 1 time in this many.")
+    one_in: Optional[int] = Field(description="Round(1 / odds). The sentence says 'less than 1 time in 100' when odds are under 0.01.")
     sentence: Optional[str]
 
 
@@ -269,7 +275,7 @@ class CalendarItem(Model):
 class Alert(Model):
     rival: str
     trend: Direction
-    status: Literal["unusual_dip", "possible_dip"]
+    status: Literal["unusual_dip"] = Field(description="Only an unusual dip raises an alert. A possible dip stays on the rival's card.")
     status_label: str
     recent_reviews: int = Field(description="Reviews behind this alert. Under 10, the sentence ends with 'a small sample'.")
     odds: float = Field(description="Chance that a dip this deep is a fluke.")
@@ -290,6 +296,55 @@ class ThisWeek(Model):
     calendar: list[CalendarItem]
     alerts: list[Alert]
     captions: list[Caption]
+
+
+class StarRange(Model):
+    """A 90% range in stars, from 1,000 resamples of the reviews."""
+    low: float
+    high: float
+    text: str
+
+
+class StakeLine(Model):
+    """One topic: what a complaint about it goes with in stars, and how many shops here draw repeat complaints."""
+    topic: str
+    group: StakeCode
+    sentence: str = Field(description='e.g. "A taste complaint goes with about 1.1 fewer stars."')
+    stars_lost: float = Field(description="Stars a review with this complaint falls short by, next to the same shop's other reviews.")
+    range: StarRange
+    complaints: int = Field(description="Reviews with this complaint, out of all we read.")
+    how_sure: HowSure
+    shops_with_gap: int = Field(description="Read shops with repeat complaints on this topic, in the recent window.")
+    shops_read: int
+    gap_sentence: str
+    praise_lift: Optional[float] = Field(description="Stars a review praising this topic sits above the rest. Null under 10 mentions.")
+    praise_range: Optional[StarRange]
+    praise_sentence: Optional[str]
+    close_call: Optional[str] = Field(description="Set when moving a threshold by 0.1 would change the group.")
+
+
+class StakeGroup(Model):
+    group: StakeCode
+    label: str
+    meaning: str
+    topics: list[StakeLine]
+
+
+class SupplyGap(Model):
+    """Something few shops offer. Counted from listings, not from reviews."""
+    headline: str
+    sentence: str
+    proof: Proof
+
+
+class StarsAtStake(Model):
+    """What costs stars: the three groups, the topics with too little data, and gaps in what shops offer."""
+    summary: str
+    caution: str
+    groups: list[StakeGroup] = Field(description="Always three, in order: fix_first, must_match, low_stakes.")
+    not_enough_data: list[str] = Field(description="Topics with fewer than 10 complaints: no estimate.")
+    not_enough_sentence: Optional[str]
+    supply_gaps: list[SupplyGap]
 
 
 class PageProof(Model):
@@ -350,6 +405,7 @@ class ReportView(Model):
     rivals: list[Rival] = Field(description="Shops inside the area's edge. Market numbers count these.")
     also_nearby: list[NearbyShop]
     customers: Customers
+    stars_at_stake: StarsAtStake
     this_week: ThisWeek
     proof: PageProof
     for_marketers: ForMarketers
@@ -454,20 +510,24 @@ def sure(claim: dict | None) -> HowSure | None:
         return None
     label, n, unit = claim["level"], int(claim["n"]), claim["n_unit"]
     k, total = claim.get("shops_agreeing"), claim.get("shops_total")
+    if claim.get("census"):          # every shop in the area was counted: nothing sampled, so Strong and no range
+        return HowSure(level="strong", label="Strong", n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=True,
+                       caveat=claim.get("caveat"), sentence=f"Strong evidence: a count of all {n} shops.")
     if unit in ("reviews", "comments"):
         sentence = f"{label} evidence: {n} {unit}, and {k} of {total} shops agree."
     elif unit == "shops":
         sentence = f"{label} evidence: a count of {n} shops, and {k} fit the claim."
     else:
         sentence = f"{label} evidence: {n} menus checked, and {k} fit the claim."
-    return HowSure(level=label.lower(), label=label, n=n, unit=unit, shops_agreeing=k, shops_total=total, sentence=sentence)
+    return HowSure(level=label.lower(), label=label, n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=False,
+                   caveat=claim.get("caveat"), sentence=sentence)
 
 
 def sure_of_count(n: int) -> HowSure:
     """For a claim that is only a number of reviews (a wish): the run does not record which shops."""
     label = engine.how_sure(n, 0)
     return HowSure(level=label.lower(), label=label, n=n, unit="reviews", shops_agreeing=None, shops_total=None,
-                   sentence=f"{label} evidence: {n} {'review' if n == 1 else 'reviews'}.")
+                   counted_all=False, caveat=None, sentence=f"{label} evidence: {n} {'review' if n == 1 else 'reviews'}.")
 
 
 def slug(text: str) -> str:
@@ -552,7 +612,10 @@ class Facts:
         self.matrix = {r["theme"]: r.get("cells") or [] for r in self.sig.get("pain_matrix") or []}
         self.claims = {c["id"]: c for c in self.sig.get("claims") or []}
         self.segments = {x["segment"]: x for x in self.sig.get("segments") or []}
-        self.opps = self.sig.get("opportunities") or []
+        self.at_stake = self.sig.get("stars_at_stake") or {}
+        self.stake = {t["theme"]: t for t in self.at_stake.get("themes") or []}
+        self.supply = {g["id"]: g for g in self.sig.get("supply_gaps") or []}
+        self.priorities = engine.priorities(self.sig)        # Fix first, then open supply gaps, then Must match
         self.watch = {r["name"]: r for r in self.sig.get("rival_watch") or []}
         self.stale = [k for k in ("analysis", "strategy", "moves") if (stages.get(k) or {}).get("stale")]
         self.today = as_date(doc.get("as_of")) or date.today()
@@ -659,7 +722,7 @@ class Facts:
         return kind in ("hours", "menu", "reply", "price", "who", "crowd", "reading")
 
     def top_about(self) -> str:
-        return self.opps[0]["id"] if self.opps else "reviews"
+        return self.priorities[0]["id"] if self.priorities else "reviews"
 
     def review_summary(self) -> str:
         if self.basis:
@@ -707,6 +770,9 @@ class Facts:
                 if tt.get("complaint_rate") is not None:
                     counts.append(Count(text=f"{per_100(tt['complaint_rate'])} of every 100 reviews complain about {short}",
                                         value=per_100(tt["complaint_rate"]), out_of=100))
+                cost = self.stake.get(key) or {}
+                if cost.get("stars_lost") is not None and cost["stars_lost_range_90"]["low"] > 0:
+                    counts.append(Count(text=stake_sentence(short, cost).rstrip("."), value=round(cost["stars_lost"], 1)))
                 if "raw" in tt:
                     counts.append(self.raw_count(f"comments about {short} are complaints", raw["neg"], raw["mentions"]))
                 ranked = sorted(cells, key=lambda c: -(c.get("neg") or 0))
@@ -735,7 +801,7 @@ class Facts:
             counts.append(Count(text=f"{k} of {n} shops are open past {LATE_HOUR} on weeknights", value=k, out_of=n))
             counts.append(Count(text=f"{weekend} of {n} shops are open past {LATE_HOUR} on Fridays or Saturdays",
                                 value=weekend, out_of=n))
-            demand = next((o.get("demand") for o in self.opps if o["id"] == about), None)
+            demand = (self.supply.get("hours:late_night") or {}).get("mentions_per_100_reviews")
             if demand:
                 counts.append(Count(text=f"{half_up(demand)} of every 100 reviews mention opening hours or studying",
                                     value=half_up(demand), out_of=100))
@@ -810,7 +876,7 @@ class Facts:
             counts.append(Count(text=f"We read reviews from {self.shops_read} of {self.shops_total} shops",
                                 value=self.shops_read, out_of=self.shops_total))
             sources = self.links_for([p["place"]["name"] for p in self.profs])
-        if not counts and about != self.top_about() and self.opps:
+        if not counts and about != self.top_about() and self.priorities:
             return self.evidence(self.top_about(), excerpt)
         if not counts:
             counts.append(Count(text=f"{self.reviews_read} reviews read, from {self.shops_read} of {self.shops_total} shops",
@@ -898,7 +964,7 @@ def slots(f: Facts) -> dict[str, str]:
     if tip:
         put("our_price", money(tip.our_price))
         put("typical_price", money(tip.typical_price))
-    diet = next((o for o in f.opps if o["id"] == "menu:diet" and "menus" in o), None)
+    diet = (f.claims.get("menu:diet") or {}).get("raw")
     if diet:
         put("menus_checked", diet["menus"])
         put("menus_with_dairy_free", diet["menus"] - diet["menus_without"])
@@ -911,6 +977,9 @@ def slots(f: Facts) -> dict[str, str]:
         share(f"{t}_praise_share_of_reviews", tt.get("praise_rate"))
         share(f"{t}_complaint_share_of_comments", tt.get("negative_share"))    # of every 100 comments on the topic
         share(f"{t}_praise_share_of_comments", tt.get("positive_share"))
+        cost = f.stake.get(theme) or {}
+        put(f"{t}_stars_lost", None if cost.get("stars_lost") is None else f"{cost['stars_lost']:.1f}")    # stars at stake
+        put(f"{t}_praise_lift", None if cost.get("praise_lift") is None else f"{cost['praise_lift']:.1f}")
     for x in f.who():
         share(f"who_{slug(x['segment'])}_share", x["share"])
     for ev in f.sig.get("calendar_next_30d") or []:
@@ -988,7 +1057,7 @@ def verdict_block(f: Facts, w: Words) -> dict:
     verdict = {"go": "go", "go with a twist": "go_with_twist", "no go": "no_go"}.get(raw)
     if verdict is None:
         raise ValueError(f"run has no usable verdict ({f.strat.get('verdict')!r}); a report needs a strategy stage")
-    twists = [TWIST.get(o["id"]) or SHORT.get(o.get("label"), o.get("label")) for o in f.opps[:2]]
+    twists = [TWIST.get(o["id"]) or SHORT.get(o.get("label"), o.get("label")) for o in f.priorities[:2]]
     sentence = {"go": "Yes. The gaps here are clear and still open.",
                 "go_with_twist": "Yes, if you compete on " + " and ".join(t for t in twists if t) + "."
                                  if any(twists) else "Yes, with a clear specialty.",
@@ -1026,7 +1095,7 @@ def reason_words(f: Facts, about: str | list[str], proof: Proof) -> dict:
     if kind == "reply":
         return {"headline": "Owners rarely reply to reviews", "number_phrase": first,
                 "meaning": "Replying to every review is an easy way to stand out."}
-    opp = next((o for o in f.opps if o["id"] == about), {})
+    opp = next((o for o in f.priorities if o["id"] == about), {})
     return {"headline": cap(plain_words(opp.get("label") or "A gap in this market")), "number_phrase": first,
             "meaning": "This is a gap a new shop can fill."}
 
@@ -1035,7 +1104,7 @@ def reasons(f: Facts, w: Words) -> list[Reason]:
     gaps = {g.get("opportunity_id"): g for g in f.an.get("gaps") or []}
     written = w.get("reasons")
     # the yes (people here come back) and the twist (the two biggest gaps)
-    ranked = [a for a in ([*gaps] + [o["id"] for o in f.opps if o["id"] not in gaps]) if f.valid_about(a)]
+    ranked = [a for a in ([*gaps] + [o["id"] for o in f.priorities if o["id"] not in gaps]) if f.valid_about(a)]
     picks = written or [{"about": a} for a in (["who"] if f.who() else []) + ranked][:3]
     out = []
     for item in picks:
@@ -1174,10 +1243,8 @@ def fluke(row: dict | None) -> Fluke | None:
         sentence = None
     elif recent >= earlier:
         sentence = None                     # no dip, so no odds to state
-    elif one_in is None:
-        sentence = f"A dip this deep happens fewer than 1 time in {row.get('fluke_draws') or 10000:,} by chance ({reviews})."
     else:
-        sentence = f"A dip this deep happens about 1 time in {one_in} by chance ({reviews})."
+        sentence = f"A dip this deep happens {engine.odds_words(odds, one_in)} by chance ({reviews})."
     return Fluke(recent_reviews=n, recent_stars=recent, earlier_reviews=row.get("older_count") or 0, earlier_stars=earlier,
                  odds=odds, one_in=one_in, sentence=sentence)
 
@@ -1340,6 +1407,74 @@ def customers(f: Facts, w: Words) -> Customers:
         wishes=wishes, who_comes=who)
 
 
+STAKE_GROUPS = {"Fix first": "fix_first", "Must match": "must_match", "Low stakes": "low_stakes"}
+STAKE_TEXT = {
+    "fix_first": ("Fix first", "A complaint here goes with a real loss of stars, and shops here draw repeat complaints."),
+    "must_match": ("Must match", "A complaint here goes with a real loss of stars, but shops here mostly get it right."),
+    "low_stakes": ("Low stakes", "Complaints here go with little or no loss of stars in these reviews."),
+}
+
+
+def a_or_an(word: str) -> str:
+    return "An" if word[:1].lower() in "aeiou" else "A"
+
+
+def star_range(r: dict) -> StarRange:
+    return StarRange(low=r["low"], high=r["high"], text=f"Likely between {r['low']:.1f} and {r['high']:.1f} stars.")
+
+
+def stake_sentence(short: str, cost: dict) -> str:
+    """The one plain line per topic. With a range that reaches zero, the honest line is that no link shows."""
+    if cost["stars_lost_range_90"]["low"] <= 0:
+        return f"{a_or_an(short)} {short} complaint shows no clear link to stars."
+    return f"{a_or_an(short)} {short} complaint goes with about {cost['stars_lost']:.1f} fewer stars."
+
+
+def stars_at_stake(f: Facts) -> StarsAtStake:
+    """What costs stars: each topic's line, in its group; the topics we cannot estimate; and supply gaps."""
+    groups: dict[str, list[StakeLine]] = {code: [] for code in STAKE_TEXT}
+    not_enough = []
+    for row in f.at_stake.get("themes") or []:
+        short, code = SHORT.get(row["theme"], row["theme"]), STAKE_GROUPS.get(row["group"])
+        if code is None or row.get("stars_lost") is None:
+            not_enough.append(short)
+            continue
+        gap, changes = row["gap"], (row.get("sensitivity") or {}).get("changes") or {}
+        k, n = gap["shops_with_repeat_complaints"], gap["shops_read"]
+        lift, lift_range = row.get("praise_lift"), row.get("praise_lift_range_90")
+        praise = None
+        if lift is not None:
+            praise = (f"Praise for {short} goes with about {lift:.1f} more stars." if lift_range["low"] > 0
+                      else f"Praise for {short} shows no clear link to stars.")
+        moves_to = sorted({STAKE_TEXT[STAKE_GROUPS[g]][0] for g in changes.values() if g in STAKE_GROUPS})
+        groups[code].append(StakeLine(
+            topic=short, group=code, sentence=stake_sentence(short, row),
+            stars_lost=row["stars_lost"], range=star_range(row["stars_lost_range_90"]), complaints=row["complaints"],
+            how_sure=sure(f.claims.get(f"stake:{row['theme']}")) or sure_of_count(row["complaints"]),
+            shops_with_gap=k, shops_read=n,
+            gap_sentence=(f"{k} of the {n} shops we read {'draws' if k == 1 else 'draw'} repeat complaints about {short}." if k
+                          else f"None of the {n} shops we read draws repeat complaints about {short}."),
+            praise_lift=lift, praise_range=star_range(lift_range) if lift_range else None, praise_sentence=praise,
+            close_call=f"A close call: a slightly different cut-off would make this {' or '.join(moves_to)}." if moves_to else None))
+    need = (f.at_stake.get("settings") or {}).get("min_mentions")
+    gaps = []
+    if "hours:late_night" in f.supply:
+        g = f.supply["hours:late_night"]
+        gaps.append(SupplyGap(headline="Few shops stay open late",
+                              sentence=f"Only {g['shops_open']} of {g['shops']} shops are open past {LATE_HOUR} on weeknights.",
+                              proof=f.evidence("hours:late_night")))
+    return StarsAtStake(
+        summary=(f"From all {f.at_stake.get('tagged_reviews', f.reviews_read)} reviews we read at {f.at_stake.get('shops', f.shops_read)} "
+                 "shops, comparing each shop with itself."),
+        caution="This shows what goes together in reviews. It does not prove that a fix adds stars.",
+        groups=[StakeGroup(group=code, label=STAKE_TEXT[code][0], meaning=STAKE_TEXT[code][1], topics=groups[code])
+                for code in STAKE_TEXT],
+        not_enough_data=not_enough,
+        not_enough_sentence=(f"Fewer than {need} complaints each, too few to estimate: {', '.join(not_enough)}."
+                             if not_enough and need else None),
+        supply_gaps=gaps)
+
+
 def this_week(f: Facts, w: Words) -> ThisWeek:
     calendar = []
     for ev in sorted((e for e in f.sig.get("calendar_next_30d") or [] if e.get("source_url") and as_date(e.get("start"))),
@@ -1353,8 +1488,8 @@ def this_week(f: Facts, w: Words) -> ThisWeek:
     alerts = []
     for name, row in f.watch.items():
         fl, status = fluke(row), STATUS.get(row.get("status"))
-        if status not in ("unusual_dip", "possible_dip") or fl is None or fl.sentence is None or fl.recent_reviews < ALERT_MIN_REVIEWS:
-            continue   # steady or quiet, or a dip resting on too few reviews to raise an alert
+        if status != "unusual_dip" or fl is None or fl.sentence is None or fl.recent_reviews < ALERT_MIN_REVIEWS:
+            continue   # several shops are tested at once, so a possible dip somewhere is expected by chance: no alert
         default = (f"{name}'s last {fl.recent_reviews} reviews average {fl.recent_stars:.1f} stars, against "
                    f"{fl.earlier_stars:.1f} before. {fl.sentence}"
                    + (" That is a small sample." if fl.recent_reviews < SMALL_SAMPLE else ""))
@@ -1388,6 +1523,21 @@ def unique(links: list[SourceLink]) -> list[SourceLink]:
     return out
 
 
+def stake_notes(f: Facts) -> list[str]:
+    cfg = f.at_stake.get("settings")
+    if not cfg:
+        return []
+    shops = math.ceil(cfg["gap_min_share"] * f.shops_read - 1e-9)
+    return [
+        f"Stars at stake use all {f.at_stake['tagged_reviews']} reviews, because what a complaint costs changes slowly.",
+        "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
+        f"Fix first: a complaint goes with {cfg['stake_min_stars']} fewer stars or more, at {shops} or more shops.",
+        "Must match: the same loss of stars, with repeat complaints at fewer shops.",
+        f"A topic needs {cfg['min_mentions']} complaints before we estimate what it costs.",
+        f"Star ranges come from {cfg['bootstrap_resamples']:,} resamples of the reviews.",
+    ]
+
+
 def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, single_wishes: list[Wish]) -> PageProof:
     press = [SourceLink(title=x["title"], url=x["url"]) for p in f.universe for x in p.get("press") or [] if x.get("title")]
     oldest = min((v.get("oldest") or "9999" for p in f.profs
@@ -1408,8 +1558,13 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
            f"Raw counts cover all {f.reviews_read} reviews, with no time limit and no equal weighting.",
            "Strong evidence means 100 or more reviews and 4 or more shops agreeing.",
            "Fair means 30 or more reviews, or 3 shops agreeing. Thin is anything less.",
+           f"A count of all {f.shops_total} shops is strong evidence too: nothing is sampled.",
+           "Hours and ratings are as listed on Google Maps.",
            "A range shows where a share likely sits, 9 times in 10.",
            f"Dip odds compare the last 30 days with {rule.FLUKE_DRAWS:,} random draws from a shop's older ratings.",
+           *([f"We check {f.shops_read} shops for dips, so a possible dip somewhere is expected by chance.",
+              "Only an unusual dip raises an alert."] if f.watch else []),
+           *stake_notes(f),
            f"Groups use an adjusted rating: stars pulled toward the area average, with the weight of {rule.SHRINK_REVIEWS} reviews."]
           if months else []),
         *([STALE_NOTE] if f.stale else []),
@@ -1474,7 +1629,7 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
         area_center=LatLon(lat=round(center[0], 6), lon=round(center[1], 6)) if center else None,
         area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"),
         rival_groups=rival_groups(f), rivals=rivals(f, w), also_nearby=also_nearby(f),
-        customers=said, this_week=week, proof=page_proof(f, w, week, tip, single),
+        customers=said, stars_at_stake=stars_at_stake(f), this_week=week, proof=page_proof(f, w, week, tip, single),
         for_marketers=for_marketers(f, play_ids))
 
 
@@ -1655,7 +1810,7 @@ def render_text(view: ReportView) -> str:
     def proof(p: Proof, pad: str = "      ") -> None:
         add(f"{pad}Proof: {p.summary}")
         if p.how_sure:
-            add(f"{pad}  How sure: {p.how_sure.sentence}")
+            add(f"{pad}  How sure: {p.how_sure.sentence}" + (f" {p.how_sure.caveat}" if p.how_sure.caveat else ""))
         for c in p.counts:
             add(f"{pad}  - {c.text}" + (f"  [{c.range.text}]" if c.range else ""))
         for e in p.excerpts:
@@ -1735,6 +1890,20 @@ def render_text(view: ReportView) -> str:
     for x in c.who_comes:
         add(f"    {x.who}: {x.sentence}  [{x.how_sure.label if x.how_sure else 'n/a'}"
             + (f"; {x.range.text}" if x.range else "") + f"; raw {x.raw_mentions} of {x.raw_reviews}]")
+    k = view.stars_at_stake
+    add("\nWHAT COSTS STARS")
+    add(f"  {k.summary} {k.caution}")
+    for g in k.groups:
+        add(f"  {g.label}: {g.meaning}")
+        for x in g.topics:
+            add(f"    {x.sentence}  [{x.range.text} {x.how_sure.sentence}]")
+            add(f"      {x.gap_sentence}" + (f" {x.praise_sentence}" if x.praise_sentence else "")
+                + (f" {x.close_call}" if x.close_call else ""))
+    if k.not_enough_sentence:
+        add(f"  {k.not_enough_sentence}")
+    for x in k.supply_gaps:
+        add(f"  Supply gap: {x.headline}. {x.sentence}")
+        proof(x.proof, "    ")
     wk = view.this_week
     add(f"\nTHIS WEEK: {wk.label} ({wk.date_range})")
     add("  Calendar")

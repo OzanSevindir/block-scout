@@ -1320,7 +1320,7 @@ def render_operate(run) -> None:
     key = f"{run.get('concept')}|{run.get('area')}|{run.get('as_of')}|{len(rws)}"
     if st.session_state.get("toasted") != key:
         for r in rws:
-            if r.get("status") in ("Unusual dip", "Possible dip"):
+            if r.get("status") == "Unusual dip":      # several shops are tested, so a possible dip is expected by chance
                 st.toast(f"{r['name']}: {r['status']} · {r.get('status_reason')}", icon="⚠️")
         st.session_state.toasted = key
     html_block(f'<div class="bs-h3">Rival watch {tip("Unusual dip")}</div>')

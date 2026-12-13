@@ -71,6 +71,12 @@ MAY_BE_EMPTY = [
     (r"\.fluke\.sentence$", "no dip: the last 30 days are level with or above the older reviews"),
     (r"\.fluke\.(odds|one_in|earlier_stars)$", "too few older reviews to draw from"),
     (r"\.alerts\[\d+\]\.one_in$", "no random draw was as low: fewer than 1 in 10,000"),
+    (r"\.how_sure\.caveat$", "only a count of every shop carries a caveat about the listing"),
+    (r"\.supply_gaps\[\d+\]\.proof\.excerpts$", "a count from posted hours has no review to quote"),
+    (r"\.topics\[\d+\]\.(praise_lift|praise_range|praise_sentence)$", "fewer than 10 reviews praise this topic"),
+    (r"\.topics\[\d+\]\.close_call$", "no threshold within 0.1 would change this topic's group"),
+    (r"\.stars_at_stake\.not_enough_(data|sentence)$", "every topic has 10 or more complaints"),
+    (r"\.stars_at_stake\.groups\[\d+\]\.topics$", "no topic falls in this group"),
 ]
 
 
@@ -325,8 +331,8 @@ class CopyRulesTest(Base):
         watch = {r["name"]: r for r in self.sample["stages"]["signals"]["data"]["rival_watch"]}
         for a in self.view.this_week.alerts:
             self.assertGreaterEqual(watch[a.rival]["last_30d_count"], 3)
-            self.assertIn(watch[a.rival]["status"], ("Unusual dip", "Possible dip"))
-            self.assertRegex(a.sentence, r"happens about 1 time in \d+ by chance \(\d+ reviews\)")
+            self.assertEqual(watch[a.rival]["status"], "Unusual dip")
+            self.assertRegex(a.sentence, r"happens (about|less than) 1 time in \d+ by chance \(\d+ reviews\)")
 
     def test_named_shops_are_not_shown_through_staff_or_hygiene_complaints(self):
         for r in self.view.rivals:
@@ -376,6 +382,8 @@ class FairEvidenceTest(Base):
             self.assertIsNotNone(x.how_sure, x.who)
         self.assertEqual(self.view.customers.who_comes[0].how_sure.level, "strong")       # regulars: 136 reviews, 6 of 6 shops
         for h in (p.how_sure for p in claims):                                             # the rule, re-checked on the report
+            if h.counted_all:
+                continue
             strong = h.n >= 100 and h.shops_agreeing >= 4
             fair = h.n >= 30 or h.shops_agreeing >= 3
             self.assertEqual(h.level, "strong" if strong else "fair" if fair else "thin", h.sentence)
@@ -410,11 +418,30 @@ class FairEvidenceTest(Base):
         self.assertEqual(dip.one_in, round(1 / dip.odds))
         self.assertEqual(dip.sentence, f"A dip this deep happens about 1 time in {dip.one_in} by chance (5 reviews).")
         self.assertIn(dip.sentence, by["boba-up"].status_plain)
+        rare = by["dont-yell-at-me"].fluke                                                # under 1 in 100: no false precision
+        self.assertLess(rare.odds, 0.01)
+        self.assertEqual(rare.sentence, "A dip this deep happens less than 1 time in 100 by chance (3 reviews).")
         self.assertIsNone(by["tea-republik"].fluke.sentence)                              # no dip, so no odds to state
         text = json.dumps(self.data).lower() + json.dumps(self.sample["stages"]["signals"]).lower()
         for gone in ("rough patch", "rough_patch", "early warning"):
             self.assertNotIn(gone, text)
-        self.assertEqual([a.status for a in self.view.this_week.alerts], ["unusual_dip", "possible_dip"])
+        # six shops are tested, so a possible dip somewhere is expected by chance: it stays on the card, no alert
+        self.assertEqual([(a.rival, a.status) for a in self.view.this_week.alerts], [("Dont Yell At Me", "unusual_dip")])
+        self.assertIn("Only an unusual dip raises an alert.", self.view.proof.method_notes)
+        with self.assertRaises(ValueError):                                               # so plain copy cannot write one either
+            vm.build_report_view(self.sample, {"this_week": {"alerts": {"boba-up": "Boba Up dipped."}}})
+
+    def test_a_count_of_every_shop_is_strong_with_a_caveat_and_no_range(self):
+        late, crowd = self.view.reasons[1].proof, self.view.watch_outs[0].proof
+        for proof in (late, crowd):
+            self.assertTrue(proof.how_sure.counted_all)
+            self.assertEqual((proof.how_sure.level, proof.how_sure.n), ("strong", 19))
+            self.assertEqual(proof.how_sure.sentence, "Strong evidence: a count of all 19 shops.")
+            self.assertTrue(all(c.range is None for c in proof.counts[:2]))
+        self.assertEqual(late.how_sure.caveat, "Hours are as listed on Google Maps.")
+        self.assertIn("as listed on Google Maps", crowd.how_sure.caveat)
+        sampled = self.view.reasons[0].proof.how_sure                                     # a sample keeps the usual rule
+        self.assertEqual((sampled.counted_all, sampled.caveat), (False, None))
 
     def test_groups_use_the_adjusted_rating(self):
         coco = next(r for r in self.view.rivals if r.name == "CoCo Bubble Tea")
@@ -430,6 +457,84 @@ class FairEvidenceTest(Base):
             self.assertIn(vm.STALE_NOTE, self.view.proof.method_notes)
         else:
             self.assertNotIn(vm.STALE_NOTE, self.view.proof.method_notes)
+
+
+class StarsAtStakeTest(Base):
+    """E2: what a complaint costs, the three groups, and the late-night gap as a supply gap of its own."""
+
+    def setUp(self):
+        self.k = self.view.stars_at_stake
+        self.lines = {x.topic: x for g in self.k.groups for x in g.topics}
+
+    def test_three_groups_in_order(self):
+        self.assertEqual([(g.group, g.label) for g in self.k.groups],
+                         [("fix_first", "Fix first"), ("must_match", "Must match"), ("low_stakes", "Low stakes")])
+        self.assertEqual({g.group: [x.topic for x in g.topics] for g in self.k.groups},
+                         {"fix_first": ["taste"], "must_match": ["service", "toppings"],
+                          "low_stakes": ["sweetness", "price", "seating", "waiting"]})
+        for g in self.k.groups:
+            for x in g.topics:
+                self.assertEqual(x.group, g.group)
+
+    def test_the_groups_follow_the_rule(self):
+        cfg = self.sample["stages"]["signals"]["data"]["stars_at_stake"]["settings"]
+        self.assertEqual((cfg["stake_min_stars"], cfg["gap_min_share"], cfg["min_mentions"]), (0.5, 0.33, 10))
+        for x in self.lines.values():
+            costly = x.stars_lost >= cfg["stake_min_stars"]
+            gap = x.shops_with_gap / x.shops_read + 1e-9 >= cfg["gap_min_share"]
+            self.assertEqual(x.group, "fix_first" if costly and gap else "must_match" if costly else "low_stakes", x.topic)
+            self.assertGreaterEqual(x.complaints, cfg["min_mentions"])
+        self.assertEqual(self.lines["taste"].shops_with_gap, 2)                           # 2 of the 6 read shops
+
+    def test_one_plain_line_per_topic(self):
+        taste = self.lines["taste"]
+        self.assertEqual(taste.sentence, "A taste complaint goes with about 1.2 fewer stars.")
+        self.assertTrue(taste.range.low < taste.stars_lost < taste.range.high)
+        self.assertEqual(taste.gap_sentence, "2 of the 6 shops we read draw repeat complaints about taste.")
+        self.assertEqual(taste.praise_sentence, "Praise for taste goes with about 0.4 more stars.")
+        self.assertEqual((taste.how_sure.level, taste.how_sure.n, taste.complaints), ("fair", 46, 46))
+        self.assertIsNotNone(taste.close_call)                    # with a gap threshold 0.1 higher it would be Must match
+        self.assertIsNone(self.lines["service"].close_call)
+        for x in self.lines.values():
+            self.assertLessEqual(len(vm.sentences(x.sentence)), 1)
+            if x.range.low <= 0:                                  # a range that reaches zero is not a loss of stars
+                self.assertIn("no clear link", x.sentence, x.topic)
+            else:
+                self.assertRegex(x.sentence, r"goes with about \d\.\d fewer stars\.$")
+        self.assertIn("no clear link", self.lines["waiting"].sentence)
+
+    def test_topics_with_too_few_complaints_get_no_estimate(self):
+        self.assertEqual(sorted(self.k.not_enough_data), ["atmosphere", "cleanliness", "cups and packaging", "opening hours", "ordering"])
+        self.assertTrue(self.k.not_enough_sentence.startswith("Fewer than 10 complaints each"))
+        self.assertFalse(set(self.k.not_enough_data) & set(self.lines))
+
+    def test_late_night_is_a_supply_gap_from_hours_not_reviews(self):
+        self.assertEqual(len(self.k.supply_gaps), 1)
+        gap = self.k.supply_gaps[0]
+        self.assertEqual(gap.sentence, "Only 3 of 19 shops are open past 10 PM on weeknights.")
+        self.assertTrue(gap.proof.how_sure.counted_all)
+        self.assertNotIn("opening hours", self.lines)
+        signals = self.sample["stages"]["signals"]["data"]
+        self.assertNotIn("opportunities", signals)                                        # the score is gone
+        self.assertEqual([g["id"] for g in signals["supply_gaps"]], ["hours:late_night"])
+        self.assertEqual(signals["supply_gaps"][0]["source"], "posted hours")
+
+    def test_it_never_claims_cause_and_never_ships_the_review_table(self):
+        self.assertIn("does not prove", self.k.caution)
+        text = json.dumps(self.data["stars_at_stake"]).lower()
+        for word in ("causes", "because of", "will add", "will lose"):
+            self.assertNotIn(word, text)
+        at_stake = self.sample["stages"]["signals"]["data"]["stars_at_stake"]
+        self.assertNotIn("table", at_stake)                       # one row per review never reaches a public sample
+        self.assertEqual(at_stake["tagged_reviews"], 303)         # all the reviews read, not only the 136 in the window
+        play = next(p for p in self.sample["stages"]["plays"]["data"] if p["id"] == 4)
+        self.assertTrue(play["fires"])
+        self.assertIn("Fix first: taste", play["evidence"])
+
+    def test_slots_carry_stars_at_stake(self):
+        numbers = vm.slots(vm.Facts(self.sample))
+        self.assertEqual((numbers["taste_stars_lost"], numbers["service_stars_lost"]), ("1.2", "1.4"))
+        self.assertNotIn("atmosphere_stars_lost", numbers)        # not enough data: no slot, so plain copy cannot cite it
 
 
 class PlainCopySlotsTest(Base):
@@ -484,7 +589,7 @@ class PlainCopySlotsTest(Base):
         with self.assertRaises(ValueError):
             vm.build_report_view(self.sample, plain)
         plain = copy.deepcopy(self.plain)
-        plain["this_week"]["alerts"]["boba-up"] = "Boba Up dipped: {no_such_number}."
+        plain["this_week"]["alerts"]["dont-yell-at-me"] = "Dont Yell At Me dipped: {no_such_number}."
         with self.assertRaises(ValueError):
             vm.build_report_view(self.sample, plain)
 
@@ -567,6 +672,7 @@ class TemplateAndPlainBlockTest(Base):
                 vm.build_report_view(self.sample, bad)
 
     def test_raw_runs_are_sanitized_before_anything_is_shown(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from test_sample_safety import synthetic_run
         doc = vm.as_sample(synthetic_run())
         profile = doc["stages"]["profiles"]["data"][0]

@@ -20,6 +20,8 @@
      "unit": "reviews",
      "shops_agreeing": 6,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Strong evidence: 136 reviews, and 6 of 6 shops agree."
     },
     "counts": [
@@ -108,13 +110,15 @@
    "proof": {
     "summary": "From the opening hours of 19 shops on Google Maps.",
     "how_sure": {
-     "level": "fair",
-     "label": "Fair",
+     "level": "strong",
+     "label": "Strong",
      "n": 19,
      "unit": "shops",
      "shops_agreeing": 16,
      "shops_total": 19,
-     "sentence": "Fair evidence: a count of 19 shops, and 16 fit the claim."
+     "counted_all": true,
+     "caveat": "Hours are as listed on Google Maps.",
+     "sentence": "Strong evidence: a count of all 19 shops."
     },
     "counts": [
      {
@@ -169,6 +173,8 @@
      "unit": "comments",
      "shops_agreeing": 2,
      "shops_total": 5,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 20 comments, and 2 of 5 shops agree."
     },
     "counts": [
@@ -274,6 +280,8 @@
      "unit": "comments",
      "shops_agreeing": 2,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Fair evidence: 98 comments, and 2 of 6 shops agree."
     },
     "counts": [
@@ -299,6 +307,13 @@
       "text": "14 of every 100 reviews complain about taste",
       "value": 14.0,
       "out_of": 100.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "A taste complaint goes with about 1.2 fewer stars",
+      "value": 1.2,
+      "out_of": null,
       "raw": false,
       "range": null
      },
@@ -362,6 +377,8 @@
      "unit": "comments",
      "shops_agreeing": 2,
      "shops_total": 5,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 20 comments, and 2 of 5 shops agree."
     },
     "counts": [
@@ -387,6 +404,13 @@
       "text": "7 of every 100 reviews complain about sweetness",
       "value": 7.0,
       "out_of": 100.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "A sweetness complaint goes with about 0.4 fewer stars",
+      "value": 0.4,
+      "out_of": null,
       "raw": false,
       "range": null
      },
@@ -450,6 +474,8 @@
      "unit": "menus",
      "shops_agreeing": 5,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Fair evidence: 6 menus checked, and 5 fit the claim."
     },
     "counts": [
@@ -501,13 +527,15 @@
    "proof": {
     "summary": "From the opening hours of 19 shops on Google Maps.",
     "how_sure": {
-     "level": "fair",
-     "label": "Fair",
+     "level": "strong",
+     "label": "Strong",
      "n": 19,
      "unit": "shops",
      "shops_agreeing": 16,
      "shops_total": 19,
-     "sentence": "Fair evidence: a count of 19 shops, and 16 fit the claim."
+     "counted_all": true,
+     "caveat": "Hours are as listed on Google Maps.",
+     "sentence": "Strong evidence: a count of all 19 shops."
     },
     "counts": [
      {
@@ -564,6 +592,8 @@
      "unit": "reviews",
      "shops_agreeing": 5,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Strong evidence: 158 reviews, and 5 of 6 shops agree."
     },
     "counts": [
@@ -619,13 +649,15 @@
    "proof": {
     "summary": "From 19 shops on Google Maps and Yelp.",
     "how_sure": {
-     "level": "fair",
-     "label": "Fair",
+     "level": "strong",
+     "label": "Strong",
      "n": 19,
      "unit": "shops",
      "shops_agreeing": 7,
      "shops_total": 19,
-     "sentence": "Fair evidence: a count of 19 shops, and 7 fit the claim."
+     "counted_all": true,
+     "caveat": "Ratings and review counts are as listed on Google Maps.",
+     "sentence": "Strong evidence: a count of all 19 shops."
     },
     "counts": [
      {
@@ -728,6 +760,8 @@
    "unit": "menus",
    "shops_agreeing": 4,
    "shops_total": 6,
+   "counted_all": false,
+   "caveat": null,
    "sentence": "Fair evidence: 4 menus checked, and 4 fit the claim."
   },
   "caveat": "2 of the 4 prices come from delivery apps, which often charge more.",
@@ -1006,7 +1040,7 @@
    ],
    "status": "unusual_dip",
    "status_label": "Unusual dip",
-   "status_plain": "Its last 3 reviews average 2.3 stars, against 4.4 before. A dip this deep happens about 1 time in 303 by chance (3 reviews). That is a small sample.",
+   "status_plain": "Its last 3 reviews average 2.3 stars, against 4.4 before. A dip this deep happens less than 1 time in 100 by chance (3 reviews). That is a small sample.",
    "fluke": {
     "recent_reviews": 3,
     "recent_stars": 2.33,
@@ -1014,7 +1048,7 @@
     "earlier_stars": 4.36,
     "odds": 0.0033,
     "one_in": 303,
-    "sentence": "A dip this deep happens about 1 time in 303 by chance (3 reviews)."
+    "sentence": "A dip this deep happens less than 1 time in 100 by chance (3 reviews)."
    },
    "excerpts": [
     {
@@ -1778,6 +1812,8 @@
       "unit": "comments",
       "shops_agreeing": 2,
       "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Fair evidence: 98 comments, and 2 of 6 shops agree."
      },
      "counts": [
@@ -1803,6 +1839,13 @@
        "text": "14 of every 100 reviews complain about taste",
        "value": 14.0,
        "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "A taste complaint goes with about 1.2 fewer stars",
+       "value": 1.2,
+       "out_of": null,
        "raw": false,
        "range": null
       },
@@ -1856,6 +1899,8 @@
       "unit": "comments",
       "shops_agreeing": 2,
       "shops_total": 5,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Thin evidence: 20 comments, and 2 of 5 shops agree."
      },
      "counts": [
@@ -1881,6 +1926,13 @@
        "text": "7 of every 100 reviews complain about sweetness",
        "value": 7.0,
        "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "A sweetness complaint goes with about 0.4 fewer stars",
+       "value": 0.4,
+       "out_of": null,
        "raw": false,
        "range": null
       },
@@ -1942,6 +1994,8 @@
       "unit": "comments",
       "shops_agreeing": 2,
       "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Thin evidence: 22 comments, and 2 of 6 shops agree."
      },
      "counts": [
@@ -1967,6 +2021,13 @@
        "text": "5 of every 100 reviews complain about price",
        "value": 5.0,
        "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "A price complaint goes with about 0.3 fewer stars",
+       "value": 0.3,
+       "out_of": null,
        "raw": false,
        "range": null
       },
@@ -2028,6 +2089,8 @@
       "unit": "comments",
       "shops_agreeing": 1,
       "shops_total": 5,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Thin evidence: 21 comments, and 1 of 5 shops agree."
      },
      "counts": [
@@ -2053,6 +2116,13 @@
        "text": "4 of every 100 reviews complain about toppings",
        "value": 4.0,
        "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "A toppings complaint goes with about 0.8 fewer stars",
+       "value": 0.8,
+       "out_of": null,
        "raw": false,
        "range": null
       },
@@ -2116,6 +2186,8 @@
       "unit": "comments",
       "shops_agreeing": 3,
       "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Fair evidence: 98 comments, and 3 of 6 shops agree."
      },
      "counts": [
@@ -2191,6 +2263,8 @@
       "unit": "comments",
       "shops_agreeing": 4,
       "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Fair evidence: 52 comments, and 4 of 6 shops agree."
      },
      "counts": [
@@ -2258,6 +2332,8 @@
       "unit": "comments",
       "shops_agreeing": 5,
       "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Fair evidence: 47 comments, and 5 of 6 shops agree."
      },
      "counts": [
@@ -2333,6 +2409,8 @@
       "unit": "comments",
       "shops_agreeing": 3,
       "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
       "sentence": "Fair evidence: 27 comments, and 3 of 6 shops agree."
      },
      "counts": [
@@ -2403,6 +2481,8 @@
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 3 reviews."
     },
     "excerpt": {
@@ -2423,6 +2503,8 @@
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 3 reviews."
     },
     "excerpt": null
@@ -2437,6 +2519,8 @@
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 4 reviews."
     },
     "excerpt": null
@@ -2458,6 +2542,8 @@
      "unit": "reviews",
      "shops_agreeing": 6,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Strong evidence: 136 reviews, and 6 of 6 shops agree."
     },
     "mentions": 25,
@@ -2481,6 +2567,8 @@
      "unit": "reviews",
      "shops_agreeing": 3,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Fair evidence: 136 reviews, and 3 of 6 shops agree."
     },
     "mentions": 21,
@@ -2504,6 +2592,8 @@
      "unit": "reviews",
      "shops_agreeing": 5,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Strong evidence: 136 reviews, and 5 of 6 shops agree."
     },
     "mentions": 15,
@@ -2527,6 +2617,8 @@
      "unit": "reviews",
      "shops_agreeing": 2,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Fair evidence: 136 reviews, and 2 of 6 shops agree."
     },
     "mentions": 9,
@@ -2550,6 +2642,8 @@
      "unit": "reviews",
      "shops_agreeing": 2,
      "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Fair evidence: 136 reviews, and 2 of 6 shops agree."
     },
     "mentions": 10,
@@ -2557,6 +2651,337 @@
     "raw_mentions": 19,
     "raw_reviews": 303,
     "sentence": "Students are named in only 7 of every 100 reviews, though many of those studying are likely students."
+   }
+  ]
+ },
+ "stars_at_stake": {
+  "summary": "From all 303 reviews we read at 6 shops, comparing each shop with itself.",
+  "caution": "This shows what goes together in reviews. It does not prove that a fix adds stars.",
+  "groups": [
+   {
+    "group": "fix_first",
+    "label": "Fix first",
+    "meaning": "A complaint here goes with a real loss of stars, and shops here draw repeat complaints.",
+    "topics": [
+     {
+      "topic": "taste",
+      "group": "fix_first",
+      "sentence": "A taste complaint goes with about 1.2 fewer stars.",
+      "stars_lost": 1.16,
+      "range": {
+       "low": 0.88,
+       "high": 1.45,
+       "text": "Likely between 0.9 and 1.4 stars."
+      },
+      "complaints": 46,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 46,
+       "unit": "reviews",
+       "shops_agreeing": 5,
+       "shops_total": 5,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 46 reviews, and 5 of 5 shops agree."
+      },
+      "shops_with_gap": 2,
+      "shops_read": 6,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about taste.",
+      "praise_lift": 0.43,
+      "praise_range": {
+       "low": 0.25,
+       "high": 0.59,
+       "text": "Likely between 0.2 and 0.6 stars."
+      },
+      "praise_sentence": "Praise for taste goes with about 0.4 more stars.",
+      "close_call": "A close call: a slightly different cut-off would make this Must match."
+     }
+    ]
+   },
+   {
+    "group": "must_match",
+    "label": "Must match",
+    "meaning": "A complaint here goes with a real loss of stars, but shops here mostly get it right.",
+    "topics": [
+     {
+      "topic": "service",
+      "group": "must_match",
+      "sentence": "A service complaint goes with about 1.4 fewer stars.",
+      "stars_lost": 1.4,
+      "range": {
+       "low": 0.89,
+       "high": 1.91,
+       "text": "Likely between 0.9 and 1.9 stars."
+      },
+      "complaints": 14,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 14,
+       "unit": "reviews",
+       "shops_agreeing": 4,
+       "shops_total": 4,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 14 reviews, and 4 of 4 shops agree."
+      },
+      "shops_with_gap": 0,
+      "shops_read": 6,
+      "gap_sentence": "None of the 6 shops we read draws repeat complaints about service.",
+      "praise_lift": 0.06,
+      "praise_range": {
+       "low": -0.07,
+       "high": 0.18,
+       "text": "Likely between -0.1 and 0.2 stars."
+      },
+      "praise_sentence": "Praise for service shows no clear link to stars.",
+      "close_call": null
+     },
+     {
+      "topic": "toppings",
+      "group": "must_match",
+      "sentence": "A toppings complaint goes with about 0.8 fewer stars.",
+      "stars_lost": 0.76,
+      "range": {
+       "low": 0.41,
+       "high": 1.15,
+       "text": "Likely between 0.4 and 1.1 stars."
+      },
+      "complaints": 15,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 15,
+       "unit": "reviews",
+       "shops_agreeing": 3,
+       "shops_total": 3,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 15 reviews, and 3 of 3 shops agree."
+      },
+      "shops_with_gap": 1,
+      "shops_read": 6,
+      "gap_sentence": "1 of the 6 shops we read draws repeat complaints about toppings.",
+      "praise_lift": 0.32,
+      "praise_range": {
+       "low": 0.1,
+       "high": 0.54,
+       "text": "Likely between 0.1 and 0.5 stars."
+      },
+      "praise_sentence": "Praise for toppings goes with about 0.3 more stars.",
+      "close_call": null
+     }
+    ]
+   },
+   {
+    "group": "low_stakes",
+    "label": "Low stakes",
+    "meaning": "Complaints here go with little or no loss of stars in these reviews.",
+    "topics": [
+     {
+      "topic": "sweetness",
+      "group": "low_stakes",
+      "sentence": "A sweetness complaint goes with about 0.4 fewer stars.",
+      "stars_lost": 0.36,
+      "range": {
+       "low": 0.01,
+       "high": 0.72,
+       "text": "Likely between 0.0 and 0.7 stars."
+      },
+      "complaints": 20,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 20,
+       "unit": "reviews",
+       "shops_agreeing": 5,
+       "shops_total": 5,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 20 reviews, and 5 of 5 shops agree."
+      },
+      "shops_with_gap": 2,
+      "shops_read": 6,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about sweetness.",
+      "praise_lift": 0.36,
+      "praise_range": {
+       "low": 0.17,
+       "high": 0.54,
+       "text": "Likely between 0.2 and 0.5 stars."
+      },
+      "praise_sentence": "Praise for sweetness goes with about 0.4 more stars.",
+      "close_call": null
+     },
+     {
+      "topic": "price",
+      "group": "low_stakes",
+      "sentence": "A price complaint goes with about 0.3 fewer stars.",
+      "stars_lost": 0.3,
+      "range": {
+       "low": 0.01,
+       "high": 0.63,
+       "text": "Likely between 0.0 and 0.6 stars."
+      },
+      "complaints": 16,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 16,
+       "unit": "reviews",
+       "shops_agreeing": 5,
+       "shops_total": 5,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 16 reviews, and 5 of 5 shops agree."
+      },
+      "shops_with_gap": 2,
+      "shops_read": 6,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about price.",
+      "praise_lift": 0.12,
+      "praise_range": {
+       "low": -0.09,
+       "high": 0.34,
+       "text": "Likely between -0.1 and 0.3 stars."
+      },
+      "praise_sentence": "Praise for price shows no clear link to stars.",
+      "close_call": null
+     },
+     {
+      "topic": "seating",
+      "group": "low_stakes",
+      "sentence": "A seating complaint shows no clear link to stars.",
+      "stars_lost": 0.02,
+      "range": {
+       "low": -0.46,
+       "high": 0.57,
+       "text": "Likely between -0.5 and 0.6 stars."
+      },
+      "complaints": 14,
+      "how_sure": {
+       "level": "thin",
+       "label": "Thin",
+       "n": 14,
+       "unit": "reviews",
+       "shops_agreeing": 1,
+       "shops_total": 3,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Thin evidence: 14 reviews, and 1 of 3 shops agree."
+      },
+      "shops_with_gap": 1,
+      "shops_read": 6,
+      "gap_sentence": "1 of the 6 shops we read draws repeat complaints about seating.",
+      "praise_lift": 0.06,
+      "praise_range": {
+       "low": -0.15,
+       "high": 0.24,
+       "text": "Likely between -0.1 and 0.2 stars."
+      },
+      "praise_sentence": "Praise for seating shows no clear link to stars.",
+      "close_call": null
+     },
+     {
+      "topic": "waiting",
+      "group": "low_stakes",
+      "sentence": "A waiting complaint shows no clear link to stars.",
+      "stars_lost": -0.08,
+      "range": {
+       "low": -0.63,
+       "high": 0.52,
+       "text": "Likely between -0.6 and 0.5 stars."
+      },
+      "complaints": 16,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 16,
+       "unit": "reviews",
+       "shops_agreeing": 3,
+       "shops_total": 4,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 16 reviews, and 3 of 4 shops agree."
+      },
+      "shops_with_gap": 0,
+      "shops_read": 6,
+      "gap_sentence": "None of the 6 shops we read draws repeat complaints about waiting.",
+      "praise_lift": 0.22,
+      "praise_range": {
+       "low": 0.03,
+       "high": 0.4,
+       "text": "Likely between 0.0 and 0.4 stars."
+      },
+      "praise_sentence": "Praise for waiting goes with about 0.2 more stars.",
+      "close_call": null
+     }
+    ]
+   }
+  ],
+  "not_enough_data": [
+   "atmosphere",
+   "ordering",
+   "cups and packaging",
+   "opening hours",
+   "cleanliness"
+  ],
+  "not_enough_sentence": "Fewer than 10 complaints each, too few to estimate: atmosphere, ordering, cups and packaging, opening hours, cleanliness.",
+  "supply_gaps": [
+   {
+    "headline": "Few shops stay open late",
+    "sentence": "Only 3 of 19 shops are open past 10 PM on weeknights.",
+    "proof": {
+     "summary": "From the opening hours of 19 shops on Google Maps.",
+     "how_sure": {
+      "level": "strong",
+      "label": "Strong",
+      "n": 19,
+      "unit": "shops",
+      "shops_agreeing": 16,
+      "shops_total": 19,
+      "counted_all": true,
+      "caveat": "Hours are as listed on Google Maps.",
+      "sentence": "Strong evidence: a count of all 19 shops."
+     },
+     "counts": [
+      {
+       "text": "3 of 19 shops are open past 10 PM on weeknights",
+       "value": 3.0,
+       "out_of": 19.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "6 of 19 shops are open past 10 PM on Fridays or Saturdays",
+       "value": 6.0,
+       "out_of": 19.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "16 of every 100 reviews mention opening hours or studying",
+       "value": 16.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": null
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Cafe Happy on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      }
+     ]
+    }
    }
   ]
  },
@@ -2610,17 +3035,7 @@
     "recent_reviews": 3,
     "odds": 0.0033,
     "one_in": 303,
-    "sentence": "Over the past month Dont Yell At Me's 3 new reviews average 2.3 stars, against 4.4 before. A dip this deep happens about 1 time in 303 by chance (3 reviews). That is a small sample."
-   },
-   {
-    "rival": "Boba Up",
-    "trend": "down",
-    "status": "possible_dip",
-    "status_label": "Possible dip",
-    "recent_reviews": 5,
-    "odds": 0.1251,
-    "one_in": 8,
-    "sentence": "Over the past month Boba Up's 5 new reviews average 3.6 stars, against 4.2 before. A dip this deep happens about 1 time in 8 by chance (5 reviews). That is a small sample."
+    "sentence": "Over the past month Dont Yell At Me's 3 new reviews average 2.3 stars, against 4.4 before. A dip this deep happens less than 1 time in 100 by chance (3 reviews). That is a small sample."
    }
   ],
   "captions": [
@@ -2804,6 +3219,8 @@
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 1 review."
     },
     "excerpt": null
@@ -2818,6 +3235,8 @@
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
+     "counted_all": false,
+     "caveat": null,
      "sentence": "Thin evidence: 1 review."
     },
     "excerpt": null
@@ -2835,8 +3254,18 @@
    "Raw counts cover all 303 reviews, with no time limit and no equal weighting.",
    "Strong evidence means 100 or more reviews and 4 or more shops agreeing.",
    "Fair means 30 or more reviews, or 3 shops agreeing. Thin is anything less.",
+   "A count of all 19 shops is strong evidence too: nothing is sampled.",
+   "Hours and ratings are as listed on Google Maps.",
    "A range shows where a share likely sits, 9 times in 10.",
    "Dip odds compare the last 30 days with 10,000 random draws from a shop's older ratings.",
+   "We check 6 shops for dips, so a possible dip somewhere is expected by chance.",
+   "Only an unusual dip raises an alert.",
+   "Stars at stake use all 303 reviews, because what a complaint costs changes slowly.",
+   "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
+   "Fix first: a complaint goes with 0.5 fewer stars or more, at 2 or more shops.",
+   "Must match: the same loss of stars, with repeat complaints at fewer shops.",
+   "A topic needs 10 complaints before we estimate what it costs.",
+   "Star ranges come from 1,000 resamples of the reviews.",
    "Groups use an adjusted rating: stars pulled toward the area average, with the weight of 20 reviews.",
    "The advice and captions were written before these numbers were recounted. They are due a refresh.",
    "Claude sorted each review by topic. Python did all the counting.",
@@ -2962,9 +3391,9 @@
     "play_id": 4,
     "name": "Fix the market's #1 complaint",
     "lane": "Product",
-    "fires_when": "one theme is complained about at half the shops or more",
-    "condition_met": false,
-    "evidence": "top complaint: sweetness control at 2 of 5 shops",
+    "fires_when": "a theme is in Fix first: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
+    "condition_met": true,
+    "evidence": "Fix first: taste (a complaint goes with about 1.16 fewer stars; repeat complaints at 2 of 6 read shops)",
     "kpi": "share of our reviews praising that theme",
     "used_in": [
      "recipe",

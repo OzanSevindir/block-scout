@@ -4278,6 +4278,8 @@
       "shops_agreeing": 2,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.1907,
       "range_90": {
        "low": 0.1321,
@@ -4298,6 +4300,8 @@
       "shops_agreeing": 3,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.8093,
       "range_90": {
        "low": 0.7327,
@@ -4318,6 +4322,8 @@
       "shops_agreeing": 2,
       "shops_total": 5,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.3733,
       "range_90": {
        "low": 0.2176,
@@ -4338,6 +4344,8 @@
       "shops_agreeing": 3,
       "shops_total": 5,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.6267,
       "range_90": {
        "low": 0.4393,
@@ -4358,6 +4366,8 @@
       "shops_agreeing": 1,
       "shops_total": 5,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.2186,
       "range_90": {
        "low": 0.0905,
@@ -4378,6 +4388,8 @@
       "shops_agreeing": 2,
       "shops_total": 5,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.7814,
       "range_90": {
        "low": 0.5597,
@@ -4398,6 +4410,8 @@
       "shops_agreeing": 2,
       "shops_total": 6,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.325,
       "range_90": {
        "low": 0.1833,
@@ -4418,6 +4432,8 @@
       "shops_agreeing": 3,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.675,
       "range_90": {
        "low": 0.492,
@@ -4438,6 +4454,8 @@
       "shops_agreeing": 0,
       "shops_total": 4,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.3833,
       "range_90": {
        "low": 0.1654,
@@ -4458,6 +4476,8 @@
       "shops_agreeing": 2,
       "shops_total": 4,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.6167,
       "range_90": {
        "low": 0.3391,
@@ -4478,6 +4498,8 @@
       "shops_agreeing": 0,
       "shops_total": 3,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.3333,
       "range_90": {
        "low": 0.0879,
@@ -4498,6 +4520,8 @@
       "shops_agreeing": 1,
       "shops_total": 3,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.6667,
       "range_90": {
        "low": 0.2782,
@@ -4518,6 +4542,8 @@
       "shops_agreeing": 1,
       "shops_total": 6,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.3333,
       "range_90": {
        "low": 0.1708,
@@ -4538,6 +4564,8 @@
       "shops_agreeing": 3,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.6667,
       "range_90": {
        "low": 0.4517,
@@ -4558,6 +4586,8 @@
       "shops_agreeing": 0,
       "shops_total": 1,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.5,
       "range_90": {
        "low": 0.1209,
@@ -4578,6 +4608,8 @@
       "shops_agreeing": 0,
       "shops_total": 1,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.5,
       "range_90": {
        "low": 0.1209,
@@ -4598,6 +4630,8 @@
       "shops_agreeing": 0,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0714,
       "range_90": {
        "low": 0.025,
@@ -4618,6 +4652,8 @@
       "shops_agreeing": 5,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.9286,
       "range_90": {
        "low": 0.8122,
@@ -4638,6 +4674,8 @@
       "shops_agreeing": 0,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.1111,
       "range_90": {
        "low": 0.0555,
@@ -4658,6 +4696,8 @@
       "shops_agreeing": 4,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.8889,
       "range_90": {
        "low": 0.7901,
@@ -4678,6 +4718,8 @@
       "shops_agreeing": 0,
       "shops_total": 5,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.0,
       "range_90": {
        "low": 0.0,
@@ -4698,6 +4740,8 @@
       "shops_agreeing": 3,
       "shops_total": 5,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 1.0,
       "range_90": {
        "low": 0.7349,
@@ -4718,6 +4762,8 @@
       "shops_agreeing": 0,
       "shops_total": 2,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.2917,
       "range_90": {
        "low": 0.1018,
@@ -4738,6 +4784,8 @@
       "shops_agreeing": 0,
       "shops_total": 2,
       "level": "Thin",
+      "census": false,
+      "caveat": null,
       "share": 0.7083,
       "range_90": {
        "low": 0.4005,
@@ -4750,6 +4798,28 @@
       }
      },
      {
+      "id": "who:regulars",
+      "kind": "customer group",
+      "label": "regulars",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 6,
+      "shops_total": 6,
+      "level": "Strong",
+      "census": false,
+      "caveat": null,
+      "share": 0.1811,
+      "range_90": {
+       "low": 0.1325,
+       "high": 0.2425,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 49,
+       "text_reviews": 303
+      }
+     },
+     {
       "id": "who:families",
       "kind": "customer group",
       "label": "families",
@@ -4758,6 +4828,8 @@
       "shops_agreeing": 1,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0218,
       "range_90": {
        "low": 0.0086,
@@ -4778,6 +4850,8 @@
       "shops_agreeing": 5,
       "shops_total": 6,
       "level": "Strong",
+      "census": false,
+      "caveat": null,
       "share": 0.1077,
       "range_90": {
        "low": 0.0709,
@@ -4790,26 +4864,6 @@
       }
      },
      {
-      "id": "who:regulars",
-      "kind": "customer group",
-      "label": "regulars",
-      "n": 136,
-      "n_unit": "reviews",
-      "shops_agreeing": 6,
-      "shops_total": 6,
-      "level": "Strong",
-      "share": 0.1811,
-      "range_90": {
-       "low": 0.1325,
-       "high": 0.2425,
-       "n_effective": 131.6
-      },
-      "raw": {
-       "mentions": 49,
-       "text_reviews": 303
-      }
-     },
-     {
       "id": "who:first-timers",
       "kind": "customer group",
       "label": "first-timers",
@@ -4818,6 +4872,8 @@
       "shops_agreeing": 2,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0742,
       "range_90": {
        "low": 0.0446,
@@ -4838,6 +4894,8 @@
       "shops_agreeing": 0,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0139,
       "range_90": {
        "low": 0.0044,
@@ -4850,26 +4908,6 @@
       }
      },
      {
-      "id": "who:tourists/visitors",
-      "kind": "customer group",
-      "label": "tourists/visitors",
-      "n": 136,
-      "n_unit": "reviews",
-      "shops_agreeing": 2,
-      "shops_total": 6,
-      "level": "Fair",
-      "share": 0.0575,
-      "range_90": {
-       "low": 0.0322,
-       "high": 0.1007,
-       "n_effective": 131.6
-      },
-      "raw": {
-       "mentions": 21,
-       "text_reviews": 303
-      }
-     },
-     {
       "id": "who:students",
       "kind": "customer group",
       "label": "students",
@@ -4878,6 +4916,8 @@
       "shops_agreeing": 2,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0687,
       "range_90": {
        "low": 0.0404,
@@ -4890,6 +4930,28 @@
       }
      },
      {
+      "id": "who:tourists/visitors",
+      "kind": "customer group",
+      "label": "tourists/visitors",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": 0.0575,
+      "range_90": {
+       "low": 0.0322,
+       "high": 0.1007,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 21,
+       "text_reviews": 303
+      }
+     },
+     {
       "id": "who:studiers/remote workers",
       "kind": "customer group",
       "label": "studiers/remote workers",
@@ -4898,6 +4960,8 @@
       "shops_agreeing": 3,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.1317,
       "range_90": {
        "low": 0.0905,
@@ -4918,6 +4982,8 @@
       "shops_agreeing": 2,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0304,
       "range_90": {
        "low": 0.0137,
@@ -4938,6 +5004,8 @@
       "shops_agreeing": 1,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.0139,
       "range_90": {
        "low": 0.0044,
@@ -4950,6 +5018,153 @@
       }
      },
      {
+      "id": "stake:taste",
+      "kind": "stars at stake",
+      "label": "taste",
+      "n": 46,
+      "n_unit": "reviews",
+      "shops_agreeing": 5,
+      "shops_total": 5,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": 1.16,
+      "stars_lost_range_90": {
+       "low": 0.88,
+       "high": 1.45
+      },
+      "group": "Fix first"
+     },
+     {
+      "id": "stake:staff/service",
+      "kind": "stars at stake",
+      "label": "staff/service",
+      "n": 14,
+      "n_unit": "reviews",
+      "shops_agreeing": 4,
+      "shops_total": 4,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": 1.4,
+      "stars_lost_range_90": {
+       "low": 0.89,
+       "high": 1.91
+      },
+      "group": "Must match"
+     },
+     {
+      "id": "stake:toppings/texture",
+      "kind": "stars at stake",
+      "label": "toppings/texture",
+      "n": 15,
+      "n_unit": "reviews",
+      "shops_agreeing": 3,
+      "shops_total": 3,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": 0.76,
+      "stars_lost_range_90": {
+       "low": 0.41,
+       "high": 1.15
+      },
+      "group": "Must match"
+     },
+     {
+      "id": "stake:sweetness control",
+      "kind": "stars at stake",
+      "label": "sweetness control",
+      "n": 20,
+      "n_unit": "reviews",
+      "shops_agreeing": 5,
+      "shops_total": 5,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": 0.36,
+      "stars_lost_range_90": {
+       "low": 0.01,
+       "high": 0.72
+      },
+      "group": "Low stakes"
+     },
+     {
+      "id": "stake:price/value",
+      "kind": "stars at stake",
+      "label": "price/value",
+      "n": 16,
+      "n_unit": "reviews",
+      "shops_agreeing": 5,
+      "shops_total": 5,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": 0.3,
+      "stars_lost_range_90": {
+       "low": 0.01,
+       "high": 0.63
+      },
+      "group": "Low stakes"
+     },
+     {
+      "id": "stake:seating/space",
+      "kind": "stars at stake",
+      "label": "seating/space",
+      "n": 14,
+      "n_unit": "reviews",
+      "shops_agreeing": 1,
+      "shops_total": 3,
+      "level": "Thin",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": 0.02,
+      "stars_lost_range_90": {
+       "low": -0.46,
+       "high": 0.57
+      },
+      "group": "Low stakes"
+     },
+     {
+      "id": "stake:wait time",
+      "kind": "stars at stake",
+      "label": "wait time",
+      "n": 16,
+      "n_unit": "reviews",
+      "shops_agreeing": 3,
+      "shops_total": 4,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": null,
+      "range_90": null,
+      "raw": null,
+      "stars_lost": -0.08,
+      "stars_lost_range_90": {
+       "low": -0.63,
+       "high": 0.52
+      },
+      "group": "Low stakes"
+     },
+     {
       "id": "hours:late_night",
       "kind": "hours",
       "label": "open past 10 PM on weeknights",
@@ -4957,7 +5172,9 @@
       "n_unit": "shops",
       "shops_agreeing": 16,
       "shops_total": 19,
-      "level": "Fair",
+      "level": "Strong",
+      "census": true,
+      "caveat": "Hours are as listed on Google Maps.",
       "share": 0.1579,
       "range_90": null,
       "raw": {
@@ -4974,6 +5191,8 @@
       "shops_agreeing": 5,
       "shops_total": 6,
       "level": "Strong",
+      "census": false,
+      "caveat": null,
       "share": 0.07,
       "range_90": null,
       "raw": {
@@ -4989,6 +5208,8 @@
       "shops_agreeing": 5,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": 0.8333,
       "range_90": {
        "low": 0.4976,
@@ -5009,6 +5230,8 @@
       "shops_agreeing": 4,
       "shops_total": 6,
       "level": "Fair",
+      "census": false,
+      "caveat": null,
       "share": null,
       "range_90": null,
       "raw": {
@@ -5023,7 +5246,9 @@
       "n_unit": "shops",
       "shops_agreeing": 7,
       "shops_total": 19,
-      "level": "Fair",
+      "level": "Strong",
+      "census": true,
+      "caveat": "Ratings and review counts are as listed on Google Maps.",
       "share": 0.3684,
       "range_90": null,
       "raw": {
@@ -5031,90 +5256,419 @@
       }
      }
     ],
-    "opportunities": [
-     {
-      "id": "theme:taste",
-      "kind": "theme",
-      "label": "taste",
-      "demand": 72.2,
-      "demand_raw": 213,
-      "failing_share": 0.33,
-      "evidence": "18 complaints in the window, 2 of 6 shops with repeat complaints",
-      "score": 23.8
+    "stars_at_stake": {
+     "method": "stars regressed on theme flags with shop fixed effects and a source term; ridge on the theme flags; 90% range from a bootstrap within shops",
+     "basis": "every tagged review in the run (not only the recent window)",
+     "tagged_reviews": 303,
+     "shops": 6,
+     "settings": {
+      "min_mentions": 10,
+      "ridge": 0.25,
+      "bootstrap_resamples": 1000,
+      "seed": 20261213,
+      "stake_min_stars": 0.5,
+      "gap_min_share": 0.33,
+      "sensitivity_step": 0.1
      },
+     "source_terms": {
+      "baseline": "google",
+      "others": {
+       "yelp": {
+        "stars": 0.11,
+        "range_90": {
+         "low": -0.17,
+         "high": 0.4
+        }
+       }
+      }
+     },
+     "themes": [
+      {
+       "theme": "taste",
+       "complaints": 46,
+       "praise_mentions": 167,
+       "stars_lost": 1.16,
+       "stars_lost_range_90": {
+        "low": 0.88,
+        "high": 1.45
+       },
+       "shops_agreeing": 5,
+       "shops_compared": 5,
+       "praise_lift": 0.43,
+       "praise_lift_range_90": {
+        "low": 0.25,
+        "high": 0.59
+       },
+       "praise_shops_agreeing": 6,
+       "praise_shops_compared": 6,
+       "gap": {
+        "shops_with_repeat_complaints": 2,
+        "shops_read": 6,
+        "share": 0.33
+       },
+       "group": "Fix first",
+       "sensitivity": {
+        "stable": false,
+        "changes": {
+         "gap threshold 0.43": "Must match"
+        }
+       },
+       "level": "Fair",
+       "praise_level": "Strong"
+      },
+      {
+       "theme": "staff/service",
+       "complaints": 14,
+       "praise_mentions": 87,
+       "stars_lost": 1.4,
+       "stars_lost_range_90": {
+        "low": 0.89,
+        "high": 1.91
+       },
+       "shops_agreeing": 4,
+       "shops_compared": 4,
+       "praise_lift": 0.06,
+       "praise_lift_range_90": {
+        "low": -0.07,
+        "high": 0.18
+       },
+       "praise_shops_agreeing": 6,
+       "praise_shops_compared": 6,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Must match",
+       "sensitivity": {
+        "stable": true,
+        "changes": {}
+       },
+       "level": "Fair",
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "toppings/texture",
+       "complaints": 15,
+       "praise_mentions": 36,
+       "stars_lost": 0.76,
+       "stars_lost_range_90": {
+        "low": 0.41,
+        "high": 1.15
+       },
+       "shops_agreeing": 3,
+       "shops_compared": 3,
+       "praise_lift": 0.32,
+       "praise_lift_range_90": {
+        "low": 0.1,
+        "high": 0.54
+       },
+       "praise_shops_agreeing": 4,
+       "praise_shops_compared": 4,
+       "gap": {
+        "shops_with_repeat_complaints": 1,
+        "shops_read": 6,
+        "share": 0.17
+       },
+       "group": "Must match",
+       "sensitivity": {
+        "stable": true,
+        "changes": {}
+       },
+       "level": "Fair",
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "sweetness control",
+       "complaints": 20,
+       "praise_mentions": 31,
+       "stars_lost": 0.36,
+       "stars_lost_range_90": {
+        "low": 0.01,
+        "high": 0.72
+       },
+       "shops_agreeing": 5,
+       "shops_compared": 5,
+       "praise_lift": 0.36,
+       "praise_lift_range_90": {
+        "low": 0.17,
+        "high": 0.54
+       },
+       "praise_shops_agreeing": 4,
+       "praise_shops_compared": 5,
+       "gap": {
+        "shops_with_repeat_complaints": 2,
+        "shops_read": 6,
+        "share": 0.33
+       },
+       "group": "Low stakes",
+       "sensitivity": {
+        "stable": true,
+        "changes": {}
+       },
+       "level": "Fair",
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "price/value",
+       "complaints": 16,
+       "praise_mentions": 26,
+       "stars_lost": 0.3,
+       "stars_lost_range_90": {
+        "low": 0.01,
+        "high": 0.63
+       },
+       "shops_agreeing": 5,
+       "shops_compared": 5,
+       "praise_lift": 0.12,
+       "praise_lift_range_90": {
+        "low": -0.09,
+        "high": 0.34
+       },
+       "praise_shops_agreeing": 4,
+       "praise_shops_compared": 5,
+       "gap": {
+        "shops_with_repeat_complaints": 2,
+        "shops_read": 6,
+        "share": 0.33
+       },
+       "group": "Low stakes",
+       "sensitivity": {
+        "stable": true,
+        "changes": {}
+       },
+       "level": "Fair",
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "seating/space",
+       "complaints": 14,
+       "praise_mentions": 54,
+       "stars_lost": 0.02,
+       "stars_lost_range_90": {
+        "low": -0.46,
+        "high": 0.57
+       },
+       "shops_agreeing": 1,
+       "shops_compared": 3,
+       "praise_lift": 0.06,
+       "praise_lift_range_90": {
+        "low": -0.15,
+        "high": 0.24
+       },
+       "praise_shops_agreeing": 5,
+       "praise_shops_compared": 5,
+       "gap": {
+        "shops_with_repeat_complaints": 1,
+        "shops_read": 6,
+        "share": 0.17
+       },
+       "group": "Low stakes",
+       "sensitivity": {
+        "stable": true,
+        "changes": {}
+       },
+       "level": "Thin",
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "wait time",
+       "complaints": 16,
+       "praise_mentions": 29,
+       "stars_lost": -0.08,
+       "stars_lost_range_90": {
+        "low": -0.63,
+        "high": 0.52
+       },
+       "shops_agreeing": 3,
+       "shops_compared": 4,
+       "praise_lift": 0.22,
+       "praise_lift_range_90": {
+        "low": 0.03,
+        "high": 0.4
+       },
+       "praise_shops_agreeing": 4,
+       "praise_shops_compared": 4,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Low stakes",
+       "sensitivity": {
+        "stable": true,
+        "changes": {}
+       },
+       "level": "Fair",
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "music/vibe",
+       "complaints": 8,
+       "praise_mentions": 85,
+       "stars_lost": null,
+       "stars_lost_range_90": null,
+       "shops_agreeing": null,
+       "shops_compared": null,
+       "praise_lift": 0.19,
+       "praise_lift_range_90": {
+        "low": 0.05,
+        "high": 0.3
+       },
+       "praise_shops_agreeing": 6,
+       "praise_shops_compared": 6,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Not enough data",
+       "sensitivity": null,
+       "level": null,
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "ordering/app",
+       "complaints": 5,
+       "praise_mentions": 21,
+       "stars_lost": null,
+       "stars_lost_range_90": null,
+       "shops_agreeing": null,
+       "shops_compared": null,
+       "praise_lift": 0.35,
+       "praise_lift_range_90": {
+        "low": 0.1,
+        "high": 0.62
+       },
+       "praise_shops_agreeing": 3,
+       "praise_shops_compared": 3,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Not enough data",
+       "sensitivity": null,
+       "level": null,
+       "praise_level": "Fair"
+      },
+      {
+       "theme": "cups/straws/packaging",
+       "complaints": 4,
+       "praise_mentions": 6,
+       "stars_lost": null,
+       "stars_lost_range_90": null,
+       "shops_agreeing": null,
+       "shops_compared": null,
+       "praise_lift": null,
+       "praise_lift_range_90": null,
+       "praise_shops_agreeing": null,
+       "praise_shops_compared": null,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Not enough data",
+       "sensitivity": null,
+       "level": null,
+       "praise_level": null
+      },
+      {
+       "theme": "hours",
+       "complaints": 1,
+       "praise_mentions": 11,
+       "stars_lost": null,
+       "stars_lost_range_90": null,
+       "shops_agreeing": null,
+       "shops_compared": null,
+       "praise_lift": 0.16,
+       "praise_lift_range_90": {
+        "low": -0.18,
+        "high": 0.51
+       },
+       "praise_shops_agreeing": 2,
+       "praise_shops_compared": 3,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Not enough data",
+       "sensitivity": null,
+       "level": null,
+       "praise_level": "Thin"
+      },
+      {
+       "theme": "cleanliness",
+       "complaints": 1,
+       "praise_mentions": 26,
+       "stars_lost": null,
+       "stars_lost_range_90": null,
+       "shops_agreeing": null,
+       "shops_compared": null,
+       "praise_lift": 0.07,
+       "praise_lift_range_90": {
+        "low": -0.11,
+        "high": 0.26
+       },
+       "praise_shops_agreeing": 4,
+       "praise_shops_compared": 4,
+       "gap": {
+        "shops_with_repeat_complaints": 0,
+        "shops_read": 6,
+        "share": 0.0
+       },
+       "group": "Not enough data",
+       "sensitivity": null,
+       "level": null,
+       "praise_level": "Fair"
+      }
+     ],
+     "groups": {
+      "Fix first": [
+       "taste"
+      ],
+      "Must match": [
+       "staff/service",
+       "toppings/texture"
+      ],
+      "Low stakes": [
+       "sweetness control",
+       "price/value",
+       "seating/space",
+       "wait time"
+      ],
+      "Not enough data": [
+       "music/vibe",
+       "ordering/app",
+       "cups/straws/packaging",
+       "hours",
+       "cleanliness"
+      ]
+     }
+    },
+    "supply_gaps": [
      {
       "id": "hours:late_night",
       "kind": "hours",
       "label": "open past 10 PM",
-      "demand": 16.1,
-      "demand_raw": 25,
-      "failing_share": 0.84,
-      "evidence": "25 hours/study mentions in the window; past 10 PM per day: mon 3, tue 3, wed 3, thu 3, fri 6, sat 6, sun 3",
-      "score": 13.5
-     },
-     {
-      "id": "reply:owner_replies",
-      "kind": "owner replies",
-      "label": "owner replies to reviews",
-      "demand": 8.1,
-      "demand_raw": 12,
-      "failing_share": 0.83,
-      "evidence": "median reply rate 7%; 12 1-2 star reviews in the window",
-      "score": 6.7
-     },
-     {
-      "id": "theme:sweetness control",
-      "kind": "theme",
-      "label": "sweetness control",
-      "demand": 15.0,
-      "demand_raw": 51,
-      "failing_share": 0.4,
-      "evidence": "8 complaints in the window, 2 of 5 shops with repeat complaints",
-      "score": 6.0
-     },
-     {
-      "id": "theme:price/value",
-      "kind": "theme",
-      "label": "price/value",
-      "demand": 16.2,
-      "demand_raw": 42,
-      "failing_share": 0.33,
-      "evidence": "6 complaints in the window, 2 of 6 shops with repeat complaints",
-      "score": 5.3
-     },
-     {
-      "id": "theme:toppings/texture",
-      "kind": "theme",
-      "label": "toppings/texture",
-      "demand": 17.0,
-      "demand_raw": 51,
-      "failing_share": 0.2,
-      "evidence": "5 complaints in the window, 1 of 5 shops with repeat complaints",
-      "score": 3.4
-     },
-     {
-      "id": "theme:seating/space",
-      "kind": "theme",
-      "label": "seating/space",
-      "demand": 18.4,
-      "demand_raw": 68,
-      "failing_share": 0.17,
-      "evidence": "4 complaints in the window, 1 of 6 shops with repeat complaints",
-      "score": 3.1
-     },
-     {
-      "id": "menu:diet",
-      "kind": "menu",
-      "label": "dairy-free / vegan / low-sugar trust",
-      "demand": 3.7,
-      "demand_raw": 5,
-      "failing_share": 0.83,
-      "menus": 6,
-      "menus_without": 5,
-      "evidence": "5 diet/health mentions in the window; 5 of 6 menus show no dairy-free option",
-      "score": 3.1
+      "shops_open": 3,
+      "shops": 19,
+      "closed_share": 0.84,
+      "weekend_open": 6,
+      "source": "posted hours",
+      "caveat": "Hours are as listed on Google Maps.",
+      "mentions_per_100_reviews": 16.1,
+      "mentions": 25,
+      "evidence": "3 of 19 shops are open past 10 PM on a typical weeknight, 6 on Fridays or Saturdays; 25 reviews in the window mention hours or studying"
      }
     ],
+    "dip_test": {
+     "shops_tested": 5,
+     "possible_dips_expected_by_chance": 1.0,
+     "alert_on": "Unusual dip"
+    },
     "vulnerable": [
      {
       "name": "Boba Up",
@@ -5126,7 +5680,7 @@
      },
      {
       "name": "Dont Yell At Me",
-      "why": "unusual dip: a dip this deep happens about 1 time in 303 by chance (3 reviews)"
+      "why": "unusual dip: a dip this deep happens less than 1 time in 100 by chance (3 reviews)"
      }
     ],
     "today": "2026-12-12",
@@ -6370,7 +6924,7 @@
       },
       "new_last_7d": 0,
       "status": "Unusual dip",
-      "status_reason": "a dip this deep happens about 1 time in 303 by chance (3 reviews)",
+      "status_reason": "a dip this deep happens less than 1 time in 100 by chance (3 reviews)",
       "reply_rate": 0.78,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -7497,7 +8051,8 @@
     "segment_totals.students",
     "segment_totals.studiers/remote workers",
     "segment_totals.tourists/visitors",
-    "universe_size"
+    "universe_size",
+    "priorities"
    ]
   },
   "plays": {
@@ -7534,10 +8089,10 @@
      "id": 4,
      "lane": "Product",
      "play": "Fix the market's #1 complaint",
-     "fires_when": "one theme is complained about at half the shops or more",
+     "fires_when": "a theme is in Fix first: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
      "kpi": "share of our reviews praising that theme",
-     "fires": false,
-     "evidence": "top complaint: sweetness control at 2 of 5 shops"
+     "fires": true,
+     "evidence": "Fix first: taste (a complaint goes with about 1.16 fewer stars; repeat complaints at 2 of 6 read shops)"
     },
     {
      "id": 5,
@@ -7546,7 +8101,7 @@
      "fires_when": "above-median review count and below-median rating, or slipping in the last 30 days",
      "kpi": "new customers from that block",
      "fires": true,
-     "evidence": "Boba Up: possible dip: a dip this deep happens about 1 time in 8 by chance (5 reviews); Timeless Tea Dessert Cafe 茶千岁(UW): more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3); Dont Yell At Me: unusual dip: a dip this deep happens about 1 time in 303 by chance (3 reviews)"
+     "evidence": "Boba Up: possible dip: a dip this deep happens about 1 time in 8 by chance (5 reviews); Timeless Tea Dessert Cafe 茶千岁(UW): more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3); Dont Yell At Me: unusual dip: a dip this deep happens less than 1 time in 100 by chance (3 reviews)"
     },
     {
      "id": 6,
