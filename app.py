@@ -121,7 +121,7 @@ QHEX = {"Leaders": GREEN, "Hidden gems": SKY, "Vulnerable incumbents": AMBER, "S
 QRGB = {"Leaders": [34, 197, 94], "Hidden gems": [56, 189, 248], "Vulnerable incumbents": [245, 158, 11],
         "Strugglers": [239, 68, 68], None: [107, 114, 128]}
 LANE_COLOR = {"Product": "violet", "Price": "green", "Place": "sky", "Promotion": "amber"}
-STATUS_COLOR = {"Rough patch": "red", "Early warning": "amber", "Quiet": "gray", "Steady": "green"}
+STATUS_COLOR = {"Unusual dip": "red", "Possible dip": "amber", "Quiet": "gray", "Steady": "green"}
 VERDICT = {"go": ("Go", GREEN), "go with a twist": ("Go with a twist", AMBER), "no-go": ("No-go", RED)}
 GLOSSARY = {
     "Opportunity score": "Demand mentions x share of shops failing it. Higher = a bigger, less-served gap.",
@@ -129,8 +129,8 @@ GLOSSARY = {
     "Hidden gems": "Above-median rating but fewer reviews than the median: loved, not yet widely known.",
     "Vulnerable incumbents": "Many reviews but a below-median rating: well known, not well loved.",
     "Strugglers": "Below-median rating and below-median review count.",
-    "Early warning": "Last-30-day average at least 1.0 below the overall rating, with 3+ recent text reviews.",
-    "Rough patch": "8+ recent text reviews and either a 0.5+ rating drop or 2+ low ratings sharing a complaint.",
+    "Unusual dip": "Fewer than 1 in 20 random draws from the shop's older ratings average as low as its last 30 days.",
+    "Possible dip": "Fewer than 1 in 5 random draws from the shop's older ratings average as low as its last 30 days.",
     "ERRC": "Eliminate, Reduce, Raise, Create: what to drop, cut back, do better than rivals, and offer that no one does.",
 }
 STAGES = {
@@ -806,7 +806,7 @@ def price_text(p: dict) -> str:
 def rival_profile_card(p: dict, rw: dict) -> None:
     pl, a, s, m = p["place"], p.get("analysis") or {}, p.get("stats") or {}, p.get("menu") or {}
     q, status = pl.get("quadrant") or rw.get("quadrant"), rw.get("status")
-    n = rw.get("last_30d_text_count") if status in ("Rough patch", "Early warning") else rw.get("last_30d_count")
+    n = rw.get("last_30d_count")
     chips = (badge(q, Q_BADGE.get(q, "gray"), GLOSSARY.get(q)) if q else "") + (
         badge(f"{status} · n={n or 0}", STATUS_COLOR.get(status, "gray"), GLOSSARY.get(status)) if status else "")
     ratings = f"Google <b>{stars(pl.get('rating'))}</b> ({(pl.get('review_count') or 0):,})"
@@ -1219,7 +1219,7 @@ def coming_up(as_of: date) -> None:
 
 def rival_card(r: dict) -> None:
     status = r.get("status") or "n/a"
-    n = r.get("last_30d_text_count") if status in ("Rough patch", "Early warning") else r.get("last_30d_count")
+    n = r.get("last_30d_count")
     last, overall = r.get("last_30d_rating"), r.get("rating")
     if last is not None and overall is not None:
         d = last - overall
@@ -1320,11 +1320,11 @@ def render_operate(run) -> None:
     key = f"{run.get('concept')}|{run.get('area')}|{run.get('as_of')}|{len(rws)}"
     if st.session_state.get("toasted") != key:
         for r in rws:
-            if r.get("status") in ("Rough patch", "Early warning"):
+            if r.get("status") in ("Unusual dip", "Possible dip"):
                 st.toast(f"{r['name']}: {r['status']} · {r.get('status_reason')}", icon="⚠️")
         st.session_state.toasted = key
-    html_block(f'<div class="bs-h3">Rival watch {tip("Early warning")}</div>')
-    how("Rough patch and Early warning first. n = recent reviews behind the status.")
+    html_block(f'<div class="bs-h3">Rival watch {tip("Unusual dip")}</div>')
+    how("Unusual dip and Possible dip first. n = recent reviews behind the status.")
     cols = st.columns(3)
     for i, r in enumerate(rws):
         with cols[i % 3]:
@@ -1344,7 +1344,7 @@ def render_operate(run) -> None:
                 safe("Move", move_card, i, m)
     html_block('<div class="bs-h3">Check rivals now</div>')
     st.caption("Live check (also in demo mode): a Tavily news search per rival (past week), plus the newest Google "
-               "reviews for Rough patch / Early warning rivals unless SERPAPI_MODE=cache_only (max 6 SerpApi calls, "
+               "reviews for Unusual dip / Possible dip rivals unless SERPAPI_MODE=cache_only (max 6 SerpApi calls, "
                "credit guard on). Personal news about a rival is hidden and never used for moves.")
     if st.button("Check rivals now", key="check_rivals", icon=":material/radar:"):
         with st.spinner("Checking rivals (Tavily news + Google reviews)..."):

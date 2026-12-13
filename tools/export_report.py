@@ -5,7 +5,8 @@
       ->  schema/report.schema.json      the contract (TypeScript types are generated from it)
 
 No network and no model calls. Nothing is written unless the report passes the copy rules, holds only
-excerpts that are in the sample, uses only numbers from the sample, and passes the sample safety checks.
+excerpts that are in the sample, uses only numbers from the sample, passes the sample safety checks, and the
+plain copy has no number typed by hand (numbers there are named slots, filled from the sample).
 
 Usage: python tools/export_report.py [--sample PATH] [--check] [--quiet]
 """
@@ -53,7 +54,8 @@ def build(sample_path: str) -> tuple[vm.ReportView, dict, list[str]]:
     plain = load(plain_path) if os.path.exists(plain_path) else None
     view = vm.build_report_view(sample, plain)
     data = view.model_dump(mode="json")
-    problems = (vm.copy_problems(view) + ["excerpt not in the sample: " + e for e in vm.foreign_excerpts(view, sample)]
+    problems = (vm.plain_digit_problems(plain) + vm.copy_problems(view)
+                + ["excerpt not in the sample: " + e for e in vm.foreign_excerpts(view, sample)]
                 + vm.ungrounded_numbers(view, sample) + safety.problems(data))
     return view, data, problems
 
@@ -79,7 +81,7 @@ def main() -> int:
         for p in problems[:40]:
             print("  -", p)
         return 2
-    print("Checks passed: copy rules, excerpts all from the sample, numbers all from the sample, safety.")
+    print("Checks passed: no typed numbers in plain copy, copy rules, excerpts and numbers all from the sample, safety.")
     if args.check:
         print("Check only: nothing written.")
         return 0

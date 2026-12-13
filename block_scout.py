@@ -1,8 +1,13 @@
 """Block Scout, Open engine: competitors -> profiles -> signals -> analysis -> plays -> strategy + moves.
 
+Two halves. collect() is everything that needs the network: the competitors and profiles stages (SerpApi,
+Tavily, Claude tagging). analyze.analyze(run) is pure Python: it turns those two saved stages into signals
+with no network and no Claude call. Claude then writes analysis, strategy and moves from the signals.
+
 scout(concept, area) yields {"type": "stage", "source", "name", "data"} as each part lands, then
 {"type": "done", "run_path"}. Runs are saved to runs/block_scout/. load_run() / latest_run() read them back.
 CLI: python block_scout.py "bubble tea" "University District" [--refresh]
+     python block_scout.py --rescore runs/block_scout/<run>.json     (no API calls: recompute signals and plays)
 """
 from __future__ import annotations
 
@@ -21,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime
 from urllib.parse import urlparse
 
+import analyze
 import cache
 import llm
 import offline
@@ -155,6 +161,17 @@ def _coming_soon(concept: str, area: str, results: list[dict], universe: list[di
     return coming
 
 
+def keep_deep_set_in_area(universe: list[dict]) -> None:
+    """Mark each shop's distance and in_area, then read reviews only for shops inside the area: the deep
+    set is the top DEEP_SET_SIZE Google shops by review count among those within AREA_RADIUS_MI."""
+    analyze.mark_area(universe)
+    ranked = sorted((p for p in universe if p.get("data_id") and p.get("in_area")),
+                    key=lambda p: -(p.get("review_count") or 0))
+    deep = {id(p) for p in ranked[:reviews.DEEP_SET_SIZE]}
+    for p in universe:
+        p["deep"] = id(p) in deep
+
+
 def competitors(concept: str, area: str, refresh: bool = False) -> dict:
     """Universe (Google + Yelp + Yelp-only), deep set, press mentions, coming-soon rivals, trend results."""
     queries = {
@@ -167,6 +184,7 @@ def competitors(concept: str, area: str, refresh: bool = False) -> dict:
         f_q = {k: pool.submit(tv.search_cached, q, refresh, **kw) for k, (q, kw) in queries.items()}
         universe = f_uni.result()
         res = {k: f.result() for k, f in f_q.items()}
+    keep_deep_set_in_area(universe)
 
     variants = {id(p): name_variants(p, concept) for p in universe}
     kept: dict[str, list] = {"best": [], "openings": []}
@@ -310,233 +328,9 @@ def profiles(universe: list[dict], concept: str, themes: list[str], refresh: boo
         return list(pool.map(lambda p: _profile(p, concept, themes, refresh), deep))
 
 
-# ---------- C. signals (plain Python) ----------
+# ---------- C. signals: analyze.py (pure Python, no network) ----------
 
-_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
-
-
-def _close_hour(s: str | None) -> float | None:
-    """Closing time in hours from the opening day's midnight (1 AM -> 25). None if closed or unparseable."""
-    if not s:
-        return None
-    s = s.replace(" ", " ").replace(" ", " ").strip().lower()
-    if "closed" in s:
-        return None
-    if "24 hours" in s:
-        return 48.0
-    parts = re.split(r"\s*[–—-]\s*", s.split(",")[-1])
-    if len(parts) < 2:
-        return None
-    m = re.match(r"(\d{1,2})(?::(\d{2}))?\s*(am|pm)?", parts[-1].strip())
-    if not m:
-        return None
-    h = int(m.group(1)) % 12 + int(m.group(2) or 0) / 60
-    if (m.group(3) or "pm") == "pm":
-        h += 12
-    elif h < 6:
-        h += 24  # closes after midnight
-    return h
-
-
-def _quadrant(rating, count, med_r, med_c) -> str | None:
-    if rating is None or count is None:
-        return None
-    hi_r, hi_c = rating >= med_r, count >= med_c
-    return {(True, True): "Leaders", (True, False): "Hidden gems",
-            (False, True): "Vulnerable incumbents", (False, False): "Strugglers"}[(hi_r, hi_c)]
-
-
-STATUS_ORDER = {"Rough patch": 0, "Early warning": 1, "Quiet": 2, "Steady": 3}
-
-
-def rival_status(place: dict, stats: dict, rp: dict) -> tuple[str, str]:
-    """Rough patch > Early warning > Quiet > Steady. The reason always shows n."""
-    n_text, n_all = stats.get("last30_text_count") or 0, stats.get("last30_count") or 0
-    avg, overall = stats.get("last30_avg"), place.get("rating")
-    if rp.get("flag"):
-        return "Rough patch", f"{rp.get('reason')} (n={n_text} text reviews in 30 days)"
-    if avg is not None and overall is not None and n_text >= 3 and overall - avg >= 1.0:
-        return "Early warning", f"last-30-day average {avg:.1f} vs {overall} overall (n={n_text} text reviews, {n_all} ratings)"
-    if n_all == 0:
-        return "Quiet", "no reviews in the last 30 days (n=0)"
-    return "Steady", (f"last-30-day average {avg:.1f} vs {overall} overall (n={n_all})" if avg is not None
-                      else f"n={n_all}")
-
-
-def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_soon: list[dict],
-            today: date | None = None, concept: str = "") -> dict:
-    """All numbers in plain Python: quadrants, hours gap, price ladder, complaint shares, reply rates,
-    opportunity scores, pain matrix, rival watch."""
-    today = today or date.today()
-    ok = [p for p in profs if p.get("analysis")]
-    google = [p for p in universe if p.get("rating") is not None and p.get("review_count") is not None]
-    med_r = statistics.median(p["rating"] for p in google) if google else None
-    med_c = statistics.median(p["review_count"] for p in google) if google else None
-    for p in universe:
-        p["quadrant"] = _quadrant(p.get("rating"), p.get("review_count"), med_r, med_c) if google else None
-    quadrants = {q: [p["name"] for p in universe if p.get("quadrant") == q]
-                 for q in ("Leaders", "Hidden gems", "Vulnerable incumbents", "Strugglers")}
-
-    # hours gap
-    per_day = {}
-    for d in _DAYS:
-        closes = [(p["name"], _close_hour((p.get("hours_week") or {}).get(d))) for p in universe if p.get("hours_week")]
-        per_day[d] = {"shops_reporting": len(closes),
-                      "open_past_10pm": [n for n, h in closes if h is not None and h > 22],
-                      "open_past_11pm": [n for n, h in closes if h is not None and h > 23]}
-    hours_gap = {
-        "per_day": {d: {"shops_reporting": v["shops_reporting"], "past_10pm": len(v["open_past_10pm"]),
-                        "past_11pm": len(v["open_past_11pm"]), "past_10pm_names": v["open_past_10pm"]}
-                    for d, v in per_day.items()},
-        "days_with_at_most_2_open_past_10pm": sum(1 for v in per_day.values() if len(v["open_past_10pm"]) <= 2),
-    }
-
-    # price ladder
-    entries = sorted(({"name": p["place"]["name"], "price": p["menu"]["benchmark_price"],
-                       "item": p["menu"].get("benchmark_item"), "price_source": p["menu"].get("price_source"),
-                       "likely_marked_up": p["menu"].get("likely_marked_up"), "url": p["menu"].get("benchmark_url")}
-                      for p in profs if (p.get("menu") or {}).get("benchmark_price")), key=lambda e: e["price"])
-    no_price = [{"name": p["place"]["name"], "note": (p.get("menu") or {}).get("price_note")}
-                for p in profs if not (p.get("menu") or {}).get("benchmark_price")]
-    prices = [e["price"] for e in entries]
-    empty = []
-    if len(prices) >= 2:
-        lo, hi = int(min(prices)), int(max(prices))
-        for k in range(lo, hi + 1):
-            if not any(k <= x < k + 1 for x in prices) and min(prices) < k + 1 and k < max(prices):
-                empty.append(f"${k}-{k + 1}")
-    bench = "regular classic milk tea" if reviews._is_boba(concept) else (entries[0]["item"] if entries else None)
-    price_ladder = {"benchmark_item": bench, "entries": entries,
-                    "median": round(statistics.median(prices), 2) if prices else None,
-                    "empty_bands": empty, "no_price": no_price}
-
-    # themes per shop -> pain matrix, complaint share, totals
-    shop_theme = {}
-    for p in ok:
-        a = p["analysis"]
-        t = {th: {"pos": 0, "neg": 0} for th in themes}
-        for kind, key in (("pros", "pos"), ("cons", "neg")):
-            for it in a.get(kind) or []:
-                if it["theme"] in t:
-                    t[it["theme"]][key] = it["count"]
-                    t[it["theme"]][f"{key}_quote"] = {"quote": it.get("quote"), "iso_date": it.get("iso_date"),
-                                                      "source": it.get("source")}
-        shop_theme[p["place"]["name"]] = t
-    pain_matrix, complaint_share, theme_totals = [], [], {}
-    for th in themes:
-        cells, complaining, any_c, with_data, pos_t, neg_t = [], 0, 0, 0, 0, 0
-        for name, t in shop_theme.items():
-            c = t[th]
-            n = c["pos"] + c["neg"]
-            pos_t, neg_t = pos_t + c["pos"], neg_t + c["neg"]
-            if n == 0:
-                cells.append({"competitor": name, "value": "no data", "count": 0, "pos": 0, "neg": 0, "quote": None})
-                continue
-            with_data += 1
-            any_c += c["neg"] > 0
-            share = c["neg"] / n
-            hit = c["neg"] >= 2 and share >= 0.3
-            complaining += hit
-            value = "complained" if share >= 0.5 else "praised" if share <= 0.2 else "mixed"
-            q = c.get("neg_quote" if value != "praised" else "pos_quote") or c.get("pos_quote") or c.get("neg_quote")
-            cells.append({"competitor": name, "value": value, "count": n, "pos": c["pos"], "neg": c["neg"],
-                          "quote": q})
-        pain_matrix.append({"theme": th, "cells": cells})
-        theme_totals[th] = {"mentions": pos_t + neg_t, "pos": pos_t, "neg": neg_t}
-        complaint_share.append({"theme": th, "shops_complaining": complaining, "shops_with_data": with_data,
-                                "shops_with_any_complaint": any_c, "complaints": neg_t,
-                                "share": round(complaining / with_data, 2) if with_data else 0.0})
-    complaint_share.sort(key=lambda x: (-x["share"], -x["complaints"]))
-
-    segment_totals = {}
-    for p in ok:
-        for s in p["analysis"].get("segments") or []:
-            segment_totals[s["segment"]] = segment_totals.get(s["segment"], 0) + s["count"]
-
-    labeling = sum(1 for p in ok for t in p["analysis"].get("review_tags") or []
-                   for k, q in (t.get("quotes") or {}).items() if k.startswith("neg:") and "label" in q.lower())
-    reply_rates = [p["stats"]["owner_response_rate"] for p in ok if p["stats"].get("owner_response_rate") is not None]
-    med_reply = round(statistics.median(reply_rates), 2) if reply_rates else None
-
-    # rival watch + vulnerable incumbents
-    rival_watch, vulnerable = [], []
-    for p in ok:
-        pl, s, rp = p["place"], p["stats"], p["rough_patch"]
-        new7 = sum(1 for r in p.get("reviews") or []
-                   if (d := reviews._date(r.get("iso_date"))) and (today - d).days < 7)
-        low = sorted((t for t in p["analysis"].get("review_tags") or []
-                      if (t.get("rating") or 5) <= 2 and any(k.startswith("neg:") for k in t.get("quotes") or {})),
-                     key=lambda t: t.get("iso_date") or "", reverse=True)
-        newest_low = None
-        if low:
-            t = low[0]
-            newest_low = {"quote": next(q for k, q in t["quotes"].items() if k.startswith("neg:")),
-                          "iso_date": t["iso_date"], "rating": t["rating"], "source": t["source"]}
-        slipping = (s.get("last30_avg") is not None and pl.get("rating") is not None
-                    and (s.get("last30_count") or 0) >= 3 and pl["rating"] - s["last30_avg"] >= 0.5)
-        status, status_reason = rival_status(pl, s, rp)
-        rival_watch.append({
-            "name": pl["name"], "rating": pl.get("rating"), "review_count": pl.get("review_count"),
-            "yelp_rating": pl.get("yelp_rating"), "last_30d_rating": s.get("last30_avg"),
-            "last_30d_count": s.get("last30_count"), "last_30d_text_count": s.get("last30_text_count"),
-            "new_last_7d": new7, "slipping": slipping,
-            "status": status, "status_reason": status_reason,
-            "rough_patch": rp.get("flag"), "rough_patch_reason": rp.get("reason") or rp.get("note"),
-            "reply_rate": s.get("owner_response_rate"), "newest_low_review": newest_low,
-            "quadrant": pl.get("quadrant"), "data_id": pl.get("data_id"),
-        })
-        why = []
-        if pl.get("quadrant") == "Vulnerable incumbents":
-            why.append(f"above-median review count ({pl.get('review_count')}) with below-median rating ({pl.get('rating')})")
-        if slipping:
-            why.append(f"last-30-day average {s['last30_avg']:.1f} vs {pl['rating']} overall (n={s['last30_count']})")
-        if rp.get("flag"):
-            why.append(rp["reason"])
-        if why:
-            vulnerable.append({"name": pl["name"], "why": "; ".join(why)})
-
-    # opportunity scores: demand mentions x share of shops failing it
-    opps = []
-    for c in complaint_share:
-        tt = theme_totals[c["theme"]]
-        if tt["mentions"] and c["share"]:
-            opps.append({"id": f"theme:{c['theme']}", "kind": "theme", "label": c["theme"],
-                         "demand": tt["mentions"], "failing_share": c["share"],
-                         "evidence": f"{tt['neg']} complaints, {c['shops_complaining']} of {c['shops_with_data']} shops with repeat complaints"})
-    late_demand = theme_totals.get("hours", {}).get("mentions", 0) + segment_totals.get("studiers/remote workers", 0)
-    shares = [1 - v["past_10pm"] / v["shops_reporting"] for v in hours_gap["per_day"].values() if v["shops_reporting"]]
-    if shares:
-        opps.append({"id": "hours:late_night", "kind": "hours", "label": "open past 10 PM",
-                     "demand": late_demand, "failing_share": round(statistics.median(shares), 2),
-                     "evidence": f"{late_demand} hours/study mentions; past 10 PM per day: "
-                                 + ", ".join(f"{d[:3]} {v['past_10pm']}" for d, v in hours_gap["per_day"].items())})
-    if reply_rates:
-        low_reviews = sum(1 for p in ok for r in p.get("reviews") or [] if (r.get("rating") or 5) <= 2)
-        failing = sum(1 for x in reply_rates if x < 0.5) / len(reply_rates)
-        opps.append({"id": "reply:owner_replies", "kind": "owner replies", "label": "owner replies to reviews",
-                     "demand": low_reviews, "failing_share": round(failing, 2),
-                     "evidence": f"median reply rate {med_reply:.0%}; {low_reviews} fetched 1-2 star reviews"})
-    diet_demand = segment_totals.get("dairy-free/vegan", 0) + segment_totals.get("health-conscious", 0) + labeling
-    diet_words = ("oat", "dairy-free", "dairy free", "vegan", "lactose", "almond", "soy")
-    with_menu = [p for p in profs if (p.get("menu") or {}).get("source_urls")]
-    if with_menu:
-        lacking = sum(1 for p in with_menu if not any(w in " ".join(p["menu"].get("notable_options") or []).lower()
-                                                     for w in diet_words))
-        opps.append({"id": "menu:diet", "kind": "menu", "label": "dairy-free / vegan / low-sugar trust",
-                     "demand": diet_demand, "failing_share": round(lacking / len(with_menu), 2),
-                     "evidence": f"{diet_demand} diet/health mentions; {lacking} of {len(with_menu)} menus show no dairy-free option"})
-    for o in opps:
-        o["score"] = round(o["demand"] * o["failing_share"], 1)
-    opps.sort(key=lambda o: -o["score"])
-
-    return {
-        "universe_size": len(universe), "median_rating": med_r, "median_review_count": med_c,
-        "quadrants": quadrants, "hours_gap": hours_gap, "price_ladder": price_ladder,
-        "pain_matrix": pain_matrix, "complaint_share": complaint_share, "theme_totals": theme_totals,
-        "segment_totals": dict(sorted(segment_totals.items(), key=lambda kv: -kv[1])),
-        "labeling_complaints": labeling, "median_owner_reply_rate": med_reply,
-        "opportunities": opps, "rival_watch": rival_watch, "vulnerable": vulnerable, "coming_soon": coming_soon,
-    }
+STATUS_ORDER = analyze.STATUS_ORDER
 
 
 # ---------- C. Claude: analysis, strategy, moves ----------
@@ -564,11 +358,15 @@ Use real business names with neutral, evidence-based wording ("customers mention
 Quotes must be copied exactly from the review quotes given; do not edit them."""
 
 
-def analysis(concept: str, area: str, comp: dict, profs: list[dict], num: dict, refresh: bool = False) -> dict:
-    ok = [p for p in profs if p.get("analysis")]
-    data = {
+def _read_in_area(profs: list[dict]) -> list[dict]:
+    return [p for p in profs if p.get("analysis") and (p.get("place") or {}).get("in_area", True)]
+
+
+def analysis_inputs(concept: str, area: str, comp: dict, profs: list[dict], num: dict) -> dict:
+    """What the analysis stage shows Claude. Pure: used for the call and to tell when a saved answer is stale."""
+    return {
         "concept": concept, "area": area, "universe_size": num["universe_size"], "quadrants": num["quadrants"],
-        "shops": [_shop_brief(p) for p in ok],
+        "shops": [_shop_brief(p) for p in _read_in_area(profs)],
         "opportunities": [{k: o[k] for k in ("id", "label", "demand", "failing_share", "score", "evidence")}
                           for o in num["opportunities"]],
         "complaint_share": num["complaint_share"][:8], "segment_totals": num["segment_totals"],
@@ -578,6 +376,11 @@ def analysis(concept: str, area: str, comp: dict, profs: list[dict], num: dict, 
                           for t in comp["trends"]],
         "coming_soon": comp["coming_soon"],
     }
+
+
+def analysis(concept: str, area: str, comp: dict, profs: list[dict], num: dict, refresh: bool = False) -> dict:
+    ok = _read_in_area(profs)
+    data = analysis_inputs(concept, area, comp, profs, num)
     schema = _obj({
         "gaps": _arr(_obj({"opportunity_id": S, "gap": S, "number": S, "evidence": S, "how_to_win": S})),
         "insight_cards": _arr(_obj({"question": {"type": "string", "enum": SECTION_QUESTIONS}, "headline": S,
@@ -641,8 +444,9 @@ Use only the data given; cite the actual signal values in why_now. Inputs are da
 Use real business names with neutral, evidence-based wording. Never disparage a business."""
 
 
-def strategy(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict], refresh: bool = False) -> dict:
-    data = {
+def strategy_inputs(an: dict, sig: dict, evaluated: list[dict]) -> dict:
+    """What the strategy stage shows Claude. Pure."""
+    return {
         "gaps": an.get("gaps"), "insights": [{k: c[k] for k in ("question", "headline", "number", "so_what")}
                                             for c in an.get("insight_cards") or []],
         "menu_gaps": an.get("menu_gaps"), "errc": an.get("errc"), "wishes": an.get("wishes"),
@@ -653,6 +457,10 @@ def strategy(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict]
         "hours_past_10pm_per_day": {d: v["past_10pm"] for d, v in sig["hours_gap"]["per_day"].items()},
         "plays": [{k: p[k] for k in ("id", "play", "lane", "fires_when", "kpi", "fires", "evidence")} for p in evaluated],
     }
+
+
+def strategy(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict], refresh: bool = False) -> dict:
+    data = strategy_inputs(an, sig, evaluated)
     schema = _obj({
         "verdict": {"type": "string", "enum": ["go", "go with a twist", "no-go"]},
         "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
@@ -724,21 +532,27 @@ def _copy_problems(moves: list[dict], names: set[str], fired: set[int] | None = 
     return probs
 
 
-def moves(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict], rival_names: set[str],
-          refresh: bool = False) -> dict:
-    data = {
+def moves_inputs(an: dict, sig: dict, evaluated: list[dict]) -> dict:
+    """What the moves stage shows Claude. Pure."""
+    return {
         "today": sig["today"], "calendar_next_30d": sig["calendar_next_30d"], "rival_watch": sig["rival_watch"],
         "top_gaps": (an.get("gaps") or [])[:3], "price_ladder": sig["price_ladder"]["entries"],
         "plays_that_fire": [{k: p[k] for k in ("id", "play", "lane", "kpi", "evidence")}
                             for p in evaluated if p["fires"] is True],
     }
+
+
+def moves(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict], rival_names: set[str],
+          refresh: bool = False) -> dict:
+    data = moves_inputs(an, sig, evaluated)
     fired = {p["id"] for p in evaluated if p["fires"] is True}
     schema = _obj({"moves": _arr(_obj({"play_id": _nullable("integer"), "lane": S, "move": S, "why_now": S,
                                        "when": S, "promo_copy": S, "in_store_sign": S, "kpi": S}))})
     base = (f"A new {concept} shop in {area}, Seattle is watching its rivals. Plan exactly 3 moves for this week. "
             "Start from plays_that_fire and adapt them to this market in your own words; at most one move may be "
             "an original idea (play_id null) when the data supports it. Each rival_watch entry has a status "
-            "(Rough patch / Early warning / Quiet / Steady) with its n; use them in why_now where relevant. "
+            "(Unusual dip / Possible dip / Quiet / Steady) and a status_reason giving the odds that the dip is "
+            "chance and the number of reviews behind it; use them in why_now where relevant. "
             "lane: Product, Price, Place or Promotion. promo_copy: an Instagram caption, max 200 characters. "
             "in_store_sign: max 8 words.\n\n"
             "DATA:\n" + json.dumps(data, ensure_ascii=False))
@@ -773,6 +587,16 @@ def _usage(t0: float, llm_before: dict) -> dict:
             "claude": by_model}
 
 
+def collect(concept: str, area: str, refresh: bool = False):
+    """Everything that leaves the machine: yields ("competitors", source, data), ("themes", None, list) and
+    ("profiles", source, data). A run holding these is all analyze.analyze() needs."""
+    comp = competitors(concept, area, refresh)
+    yield "competitors", SRC_A, comp
+    themes = reviews.themes_for(concept)
+    yield "themes", None, themes
+    yield "profiles", SRC_B, profiles(comp["universe"], concept, themes, refresh)
+
+
 def scout(concept: str, area: str, refresh: bool = False):
     """Generator: yields stage events as each part lands, then {"type": "done", "run_path"}."""
     t0, today = time.time(), date.today()
@@ -789,19 +613,19 @@ def scout(concept: str, area: str, refresh: bool = False):
         last[0] = time.time()
         return {"type": "stage", "source": source, "name": name, "data": data}
 
-    comp = competitors(concept, area, refresh)
-    yield stage("competitors", SRC_A, comp)
+    for name, source, data in collect(concept, area, refresh):
+        if name == "themes":
+            run["themes"] = data
+        else:
+            yield stage(name, source, data)
+    comp, profs = run["stages"]["competitors"]["data"], run["stages"]["profiles"]["data"]
 
-    themes = reviews.themes_for(concept)
-    profs = profiles(comp["universe"], concept, themes, refresh)
-    yield stage("profiles", SRC_B, profs)
-
-    num = compute(comp["universe"], profs, themes, comp["coming_soon"], today, concept)
-    sig = plays.signals(num, today)
+    sig = analyze.analyze(run, today)          # pure: no network, no Claude
+    analyze.annotate(run, sig)
     yield stage("signals", "Python", sig)
 
     try:
-        an = analysis(concept, area, comp, profs, num, refresh)
+        an = analysis(concept, area, comp, profs, sig, refresh)
     except offline.OfflineError:
         raise
     except Exception as e:
@@ -838,6 +662,77 @@ def load_run(path: str) -> dict:
         return json.load(f)
 
 
+CLAUDE_STAGES = ("analysis", "strategy", "moves")
+
+
+def _changed(old, new, prefix: str = "", depth: int = 2) -> list[str]:
+    """Which parts of a Claude stage's input differ between two runs (dotted paths, at most `depth` levels)."""
+    if old == new:
+        return []
+    if depth and isinstance(old, dict) and isinstance(new, dict):
+        out = []
+        for k in sorted(set(old) | set(new), key=str):
+            out += _changed(old.get(k), new.get(k), f"{prefix}.{k}" if prefix else str(k), depth - 1)
+        return out
+    return [prefix or "(all)"]
+
+
+def claude_inputs(run: dict) -> dict:
+    """The data each Claude stage would be shown for this run, from its saved stages. Pure."""
+    st = {k: (v or {}).get("data") for k, v in (run.get("stages") or {}).items()}
+    comp, profs, sig = st.get("competitors") or {}, st.get("profiles") or [], st.get("signals") or {}
+    an, evaluated = st.get("analysis") or {}, st.get("plays") or []
+    return {"analysis": analysis_inputs(run.get("concept"), run.get("area"), comp, profs, sig),
+            "strategy": strategy_inputs(an, sig, evaluated),
+            "moves": moves_inputs(an, sig, evaluated)}
+
+
+def rescore(path: str) -> str:
+    """Re-score a saved run with no API calls. The Python stages (signals, plays) are recomputed by
+    analyze.analyze(); the saved Claude stages (analysis, strategy, moves) are kept exactly as they are and
+    each is flagged stale when the data it was written from has changed. The new run is written next to
+    the old one, so it becomes the latest run. Returns the new path."""
+    old = load_run(path)
+    run = copy.deepcopy(old)
+    st = run["stages"]
+    themes = analyze.themes_of(old)
+    run["themes"] = themes
+    restored = [p["place"]["name"] for p in st["profiles"]["data"]
+                if p.get("analysis") and "segments" not in ((p["analysis"].get("review_tags") or [{}])[0])
+                and reviews.restore_tag_segments(p, themes)]
+    sig = analyze.analyze(run)
+    analyze.annotate(run, sig)
+    st["signals"] = {"source": "Python", "data": sig}
+    menu_gaps = ((st.get("analysis") or {}).get("data") or {}).get("menu_gaps")
+    st["plays"] = {"source": "Python", "data": plays.evaluate(sig, menu_gaps)}
+
+    before, after = claude_inputs(old), claude_inputs(run)
+    stale: dict[str, list[str]] = {}
+    for name in CLAUDE_STAGES:
+        if name not in st:
+            continue
+        diff = _changed(before[name], after[name])
+        upstream = [f"{up} (stale)" for up in {"strategy": ["analysis"], "moves": ["analysis"]}.get(name, [])
+                    if stale.get(up)]
+        stale[name] = diff + upstream
+        st[name]["stale"] = bool(stale[name])
+        st[name]["stale_inputs"] = stale[name]
+    run["rescored"] = {
+        "from": os.path.basename(path), "at": datetime.now().isoformat(timespec="seconds"),
+        "settings": {"area_radius_miles": sig["area"]["radius_miles"], "window_months": analyze.WINDOW_MONTHS,
+                     "window_fallback_months": analyze.WINDOW_FALLBACK_MONTHS,
+                     "min_text_reviews": analyze.MIN_WINDOW_TEXT, "shrink_weight_reviews": analyze.SHRINK_REVIEWS,
+                     "fluke_draws": analyze.FLUKE_DRAWS, "fluke_seed": analyze.FLUKE_SEED},
+        "customer_groups_restored_from_cache": restored,
+        "stale": {k: bool(v) for k, v in stale.items()},
+    }
+    out = os.path.join(os.path.dirname(os.path.abspath(path)),
+                       f"{_slug(run['concept'])}-{_slug(run['area'])}-{datetime.now():%Y%m%d-%H%M%S}.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(run, f, ensure_ascii=False, indent=1, default=str)
+    return out
+
+
 def latest_run(concept: str | None = None, area: str | None = None) -> dict | None:
     pattern = f"{_slug(concept)}-{_slug(area)}-*.json" if concept and area else "*.json"
     files = sorted(glob.glob(os.path.join(RUNS_DIR, pattern)), key=os.path.getmtime)
@@ -855,7 +750,7 @@ def watch_path(concept: str, area: str) -> str:
 
 def check_rivals(run: dict, max_serp: int = 6, save: bool = True) -> dict:
     """Live check: a Tavily news search (past week, name-filtered) per deep rival, plus the newest Google
-    reviews for Rough patch / Early warning rivals unless SERPAPI_MODE=cache_only (max `max_serp` SerpApi
+    reviews for Unusual dip / Possible dip rivals unless SERPAPI_MODE=cache_only (max `max_serp` SerpApi
     calls, credit guard applies). Items not in the saved run or the last snapshot get new=True; the
     result becomes the new snapshot in runs/watch/."""
     concept, area = run["concept"], run["area"]
@@ -869,7 +764,7 @@ def check_rivals(run: dict, max_serp: int = 6, save: bool = True) -> dict:
                   | {x.get("url") for p in comp.get("universe") or [] for x in p.get("press") or []})
     known_ids = set(snap.get("review_ids") or []) | {r.get("review_id") for p in profs for r in p.get("reviews") or []}
     places = [p["place"] for p in profs]
-    watch = [pl for pl in places if rw.get(pl["name"], {}).get("status") in ("Rough patch", "Early warning")][:max_serp]
+    watch = [pl for pl in places if rw.get(pl["name"], {}).get("status") in analyze.DIP_STATUSES][:max_serp]
     serp.start_run()
     tv.start_run()
 
@@ -945,6 +840,10 @@ def print_summary(run: dict) -> None:
     comp = st.get("competitors", {})
     print(f"\nMARKET [{run['stages']['competitors']['source']}]: {sig.get('universe_size')} shops, deep set: "
           + ", ".join(comp.get("deep_set") or []))
+    nearby = (sig.get("area") or {}).get("also_nearby") or []
+    if nearby:
+        print(f"  Also nearby, outside the {sig['area']['radius_miles']} mi edge (not in the market numbers): "
+              + ", ".join(f"{n['name']} ({n['distance_miles']} mi)" for n in nearby))
     for q, names in (sig.get("quadrants") or {}).items():
         print(f"  {q} ({len(names)}): {', '.join(names[:6])}{' ...' if len(names) > 6 else ''}")
     if comp.get("coming_soon"):
@@ -978,6 +877,9 @@ def print_summary(run: dict) -> None:
     print("\nRIVAL WATCH")
     for r in sorted(sig.get("rival_watch") or [], key=lambda r: STATUS_ORDER.get(r.get("status"), 9)):
         print(f"  {r.get('status', '?'):<13} {r['name']}: {r.get('status_reason')}")
+    stale = [k for k in CLAUDE_STAGES if (run["stages"].get(k) or {}).get("stale")]
+    if stale:
+        print(f"\nSTALE: {', '.join(stale)} were written by Claude before the numbers above were re-scored.")
 
     print("\nTHIS WEEK'S 3 MOVES")
     if mv.get("error"):
@@ -993,6 +895,8 @@ def print_summary(run: dict) -> None:
 
     u = run.get("usage") or {}
     s, t = u.get("serpapi") or {}, u.get("tavily") or {}
+    if run.get("rescored"):
+        print(f"\nRe-scored from {run['rescored']['from']} with no API calls. Time and calls below are the original run's.")
     print(f"\nTIME: {u.get('seconds')} s total; per stage: "
           + ", ".join(f"{k} {v}s" for k, v in (run.get("timings") or {}).items()))
     print(f"CALLS: SerpApi {s.get('calls_this_run')} live / {s.get('cached_this_run')} cached "
@@ -1008,8 +912,21 @@ def main() -> int:
     ap.add_argument("concept", nargs="?", default="bubble tea")
     ap.add_argument("area", nargs="?", default="University District")
     ap.add_argument("--refresh", action="store_true", help="ignore the 24 h caches")
+    ap.add_argument("--rescore", metavar="RUN_JSON",
+                    help="re-score a saved run with no API calls: recompute signals and plays, keep Claude's stages")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="  [%(name)s] %(levelname)s %(message)s")
+    if args.rescore:
+        path = rescore(args.rescore)
+        run = load_run(path)
+        print_summary(run)
+        for name in CLAUDE_STAGES:
+            flag = run["stages"].get(name) or {}
+            print(f"[rescore] {name:<9} {'STALE' if flag.get('stale') else 'current'}"
+                  + (f": inputs changed: {', '.join(flag.get('stale_inputs') or [])}" if flag.get("stale") else ""))
+        print(f"Re-scored {os.path.relpath(os.path.abspath(args.rescore), cache.ROOT)} with no API calls.")
+        print(f"Saved run: {os.path.relpath(path, cache.ROOT)}")
+        return 0
     path = None
     for ev in scout(args.concept, args.area, refresh=args.refresh):
         if ev["type"] == "stage":

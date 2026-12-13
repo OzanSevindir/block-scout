@@ -1,27 +1,27 @@
 {
- "about": "Plain-language copy for the sample report, written by hand from the sample. Words only: every count, price, excerpt and source link in the report is taken from the sample by viewmodel.py.",
+ "about": "Plain-language copy for the sample report, written by hand from the sample. Words only: every number is a named slot in braces that viewmodel.py fills from the run, and every excerpt and source link is taken from the sample. A digit typed here fails the export.",
  "question": "Should I open a bubble tea shop in the University District?",
  "verdict_sentence": "Yes, if you win on fresh taste, real sweetness control and late hours.",
  "confidence_words": "Fairly confident",
- "confidence_reason": "We read 303 reviews, but from only 6 of the 20 shops.",
+ "confidence_reason": "We read {reviews_read} reviews, but from only {shops_read} of the {shops_in_area} shops.",
  "reasons": [
   {
    "about": "who",
    "headline": "Customers here come back",
-   "number_phrase": "regulars in 49 of 303 reviews, friend groups in 41, people studying in 33",
+   "number_phrase": "regulars in {who_regulars_share} reviews, people studying in {who_studiers_remote_workers_share}",
    "meaning": "Regulars are the largest group, so a shop that earns loyalty has a steady base."
   },
   {
    "about": "hours:late_night",
    "headline": "Few shops stay open late",
-   "number_phrase": "only 3 of 20 shops are open past 10 PM on weeknights",
-   "meaning": "People here talk about late hours and studying, yet most doors close by 10 PM."
+   "number_phrase": "only {late_weeknight} of {hours_shops} shops are open past {late_hour} on weeknights",
+   "meaning": "People here talk about late hours and studying, yet most doors close by {late_hour}."
   },
   {
-   "about": ["theme:sweetness control", "theme:toppings/texture", "theme:taste", "love:taste"],
+   "about": ["theme:sweetness control", "theme:taste", "love:taste"],
    "headline": "Quality slips where it matters",
-   "number_phrase": "too sweet at 3 of 5 shops, boba or toppings that miss at 2 of 5",
-   "meaning": "Taste draws 46 complaints, more than any other topic, though 167 of 213 taste comments are positive."
+   "number_phrase": "too sweet at {sweetness_complaint_shops} of {sweetness_shops} shops, and {taste_complaint_share_of_reviews} reviews fault the taste",
+   "meaning": "Taste draws more complaints than any other topic, though {taste_praise_share_of_comments} taste comments are positive."
   }
  ],
  "recipe": [
@@ -29,40 +29,40 @@
    "play": "idea",
    "about": "theme:taste",
    "title": "Cook boba in small batches and post the cook time",
-   "why": "Taste draws 46 complaints, more than any other topic.",
-   "how_to_measure": "Fewer than 1 in 10 of your low-star reviews should mention taste.",
+   "why": "{taste_complaint_share_of_reviews} reviews complain about taste, more than any other topic.",
+   "how_to_measure": "Fewer than one in ten of your low-star reviews should mention taste.",
    "timing": "do_first"
   },
   {
    "play": 4,
    "about": "theme:sweetness control",
    "title": "Offer five sweetness levels that really taste different",
-   "why": "Too-sweet drinks are a frequent complaint at 3 of 5 shops.",
-   "how_to_measure": "Count reviews that praise your sweetness options. Aim for no too-sweet complaints in the first 90 days.",
+   "why": "Too-sweet drinks are a frequent complaint at {sweetness_complaint_shops} of {sweetness_shops} shops.",
+   "how_to_measure": "Count reviews that praise your sweetness options. Aim for no too-sweet complaints in your first three months.",
    "timing": "do_first"
   },
   {
    "play": 8,
    "about": "menu",
    "title": "Add oat and soy milk, plus matcha and guava drinks",
-   "why": "Only 1 of 6 menus we checked offers a dairy-free milk.",
-   "how_to_measure": "Aim for 1 in 4 sales to come from these drinks.",
+   "why": "Only {menus_with_dairy_free} of {menus_checked} menus we checked offers a dairy-free milk.",
+   "how_to_measure": "Aim for one in four sales to come from these drinks.",
    "timing": "next"
   },
   {
    "play": 1,
    "about": "hours:late_night",
-   "title": "Stay open until 11 PM, and midnight on Fridays and Saturdays",
-   "why": "Only 3 of 20 shops are open past 10 PM on weeknights.",
-   "how_to_measure": "Aim for 15% of your sales to come after 10 PM.",
+   "title": "Stay open until eleven, and until midnight on Fridays and Saturdays",
+   "why": "Only {late_weeknight} of {hours_shops} shops are open past {late_hour} on weeknights.",
+   "how_to_measure": "Aim for about one in seven sales to come after {late_hour}.",
    "timing": "next"
   },
   {
    "play": 9,
    "about": "reply:owner_replies",
    "title": "Reply to every review within two days",
-   "why": "The typical shop here replies to only 4 of every 100 reviews.",
-   "how_to_measure": "Reply to every review and reach 4.6 stars, above the typical 4.4 here.",
+   "why": "The typical shop here replies to only {reply_share} reviews.",
+   "how_to_measure": "Reply to every review and aim to rate above the typical {typical_stars} stars here.",
    "timing": "later"
   }
  ],
@@ -70,20 +70,20 @@
   {
    "about": "crowd",
    "headline": "A crowded block",
-   "sentence": "20 shops sell bubble tea here, and 7 are popular and well rated. Average quality will not stand out."
+   "sentence": "{shops_in_area} shops sell bubble tea here, and {popular_shops} are popular and well rated. Average quality will not stand out."
   },
   {
    "about": "calendar:sea_min_wage_2027",
    "headline": "Costs are rising",
-   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. Late hours also need more staff."
+   "sentence": "Seattle's minimum wage rises to {sea_min_wage_2027_amount} an hour on {sea_min_wage_2027_start}. Late hours also need more staff."
   },
   {
    "about": "calendar:uw_winter_break",
    "headline": "The winter-break dip",
-   "sentence": "UW winter break runs Dec 19 to Jan 3. Campus empties for 16 days, so walk-in visits drop."
+   "sentence": "Many students leave for the {uw_winter_break_days}-day break, so expect fewer walk-ins."
   }
  ],
- "price_tip": "Charge $6.25 for a classic milk tea, just under the typical $6.30 here.",
+ "price_tip": "Charge {our_price} for a classic milk tea, just under the typical {typical_price} here.",
  "rivals": {
   "boba-up": {
    "loves": ["a wide choice of self-serve toppings and flavors", "board games and plenty of seats", "staying open later than most"],
@@ -131,17 +131,16 @@
  },
  "customers": {
   "complaints": [
-   {"theme": "taste", "sentence": "Taste draws the most complaints, 46 in all. It is a frequent issue at 2 of 6 shops."},
-   {"theme": "sweetness control", "sentence": "Many find the drinks too sweet. It is a frequent complaint at 3 of 5 shops."},
-   {"theme": "price/value", "sentence": "Price is a frequent complaint at 3 of 6 shops."},
-   {"theme": "toppings/texture", "sentence": "Boba and toppings sometimes miss on texture or freshness. It is a frequent complaint at 2 of 5 shops."},
-   {"theme": "wait time", "sentence": "Long waits are a frequent complaint at 2 of 6 shops."}
+   {"theme": "taste", "sentence": "Taste draws the most complaints: {taste_complaint_share_of_reviews} reviews fault it. It is a frequent issue at {taste_complaint_shops} of {taste_shops} shops."},
+   {"theme": "sweetness control", "sentence": "Some find the drinks too sweet. It is a frequent complaint at {sweetness_complaint_shops} of {sweetness_shops} shops."},
+   {"theme": "price/value", "sentence": "Price is a frequent complaint at {price_complaint_shops} of {price_shops} shops."},
+   {"theme": "toppings/texture", "sentence": "Boba and toppings sometimes miss on texture or freshness. It is a frequent complaint at {toppings_complaint_shops} of {toppings_shops} shops."}
   ],
   "loves": [
-   {"theme": "taste", "sentence": "Taste also earns the most praise: 167 of 213 comments are positive."},
-   {"theme": "staff/service", "sentence": "Friendly service comes up often: 87 of 101 comments are positive."},
-   {"theme": "music/vibe", "sentence": "People like the atmosphere: 85 of 93 comments are positive."},
-   {"theme": "seating/space", "sentence": "Room to sit and stay is praised in 54 of 68 comments."}
+   {"theme": "taste", "sentence": "Taste also earns the most praise: {taste_praise_share_of_comments} taste comments are positive."},
+   {"theme": "staff/service", "sentence": "Friendly service comes up often: {service_praise_share_of_comments} service comments are positive."},
+   {"theme": "music/vibe", "sentence": "People like the atmosphere: {atmosphere_praise_share_of_comments} comments on it are positive."},
+   {"theme": "seating/space", "sentence": "Room to sit and stay is praised in {seating_praise_share_of_comments} seating comments."}
   ],
   "wishes": [
    {"index": 0, "wish": "Dairy-free or lactose-free milk"},
@@ -151,11 +150,11 @@
    {"shops": {"macu-tea": ["Air conditioning in the shop"]}, "wish": "Air conditioning in the shop"}
   ],
   "who_comes": [
-   {"group": "regulars", "who": "Regulars", "sentence": "Regulars come up most, in 49 of 303 reviews."},
-   {"group": "friends/groups", "who": "Groups of friends", "sentence": "Friends meeting up appear in 41 of 303 reviews."},
-   {"group": "studiers/remote workers", "who": "People studying or working", "sentence": "People studying or working appear in 33 of 303 reviews."},
-   {"group": "first-timers", "who": "First-time visitors", "sentence": "First-time visitors appear in 27 of 303 reviews."},
-   {"group": "students", "who": "Students", "sentence": "Students are named in only 19 of 303 reviews, though many of the 33 people studying are likely students."}
+   {"group": "regulars", "who": "Regulars", "sentence": "Regulars come up most, in {who_regulars_share} reviews."},
+   {"group": "studiers/remote workers", "who": "People studying or working", "sentence": "People studying or working appear in {who_studiers_remote_workers_share} reviews."},
+   {"group": "friends/groups", "who": "Groups of friends", "sentence": "Friends meeting up appear in {who_friends_groups_share} reviews."},
+   {"group": "first-timers", "who": "First-time visitors", "sentence": "First-time visitors appear in {who_first_timers_share} reviews."},
+   {"group": "students", "who": "Students", "sentence": "Students are named in only {who_students_share} reviews, though many of those studying are likely students."}
   ]
  },
  "this_week": {
@@ -166,14 +165,13 @@
    "uw_winter_start": "UW winter quarter starts. Students return, a chance to win new regulars."
   },
   "alerts": {
-   "boba-up": "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews, below its 4.5 overall. Five reviews is a small sample.",
-   "timeless-tea-dessert-cafe-uw": "In the last 30 days Timeless Tea averaged 4.6 stars from 5 reviews, above its 4.3 overall. Five reviews is a small sample.",
-   "dont-yell-at-me": "In the last 30 days Dont Yell At Me averaged 2.3 stars from 3 reviews, below its 4.4 overall. Three reviews is a small sample."
+   "boba-up": "Over the past month Boba Up's {recent_reviews} new reviews average {recent_stars} stars, against {earlier_stars} before. {dip_odds} That is a small sample.",
+   "dont-yell-at-me": "Over the past month Dont Yell At Me's {recent_reviews} new reviews average {recent_stars} stars, against {earlier_stars} before. {dip_odds} That is a small sample."
   },
   "captions": {
-   "10": {"title": "Finals-week speed lane", "when": "Dec 12 to 18"},
-   "4": {"title": "Make sweetness your signature", "when": "Train staff Dec 12 to 14, launch by Dec 15"},
-   "3": {"title": "Get ready for winter break", "when": "Announce Dec 18, run Dec 19 to Jan 3"}
+   "10": {"title": "Finals-week speed lane", "when": "{uw_finals_autumn_dates}"},
+   "4": {"title": "Make sweetness your signature", "when": "Train staff {day_1} to {day_3}, launch by {day_4}"},
+   "3": {"title": "Get ready for winter break", "when": "Announce {day_7}, run {uw_winter_break_dates}"}
   }
  }
 }

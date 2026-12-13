@@ -35,7 +35,7 @@ Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chr
    - Tavily **Search**: openings news and trends.
    - Tavily **Monitor**: the "Check rivals now" button, which pulls the past week's news per rival.
 2. **Understand** (Claude Sonnet 5.5): tags every review with themes, sentiment, wishes and customer segments, and reads menu pages for benchmark prices and signature items.
-3. **Compute** (Python): every count, the rating x review-volume quadrant, the price ladder, the late-hours gap, opportunity scores, rival status, and which plays' conditions are met.
+3. **Compute** (Python, `analyze.py`): every count, the area's edge, the rating x review-volume quadrant, the price ladder, the late-hours gap, balanced complaint and praise shares, how sure each claim is, rival status with fluke odds, opportunity scores, and which plays' conditions are met. This step is pure: it reads a saved run and calls nothing.
 4. **Decide** (Claude Opus 5.5): verdict, positioning, 4Ps, ERRC (eliminate / reduce / raise / create), win plays adapted from a 14-play catalog plus one original idea, and 3 weekly moves with an Instagram caption and an in-store sign.
 5. **Show** (Streamlit): two tabs, **Open a business** (the market report) and **Run your business** (rival watch, coming-up calendar, this week's moves).
 
@@ -43,6 +43,7 @@ Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chr
 
 - Every quote is checked word for word against the fetched reviews. Quotes that don't match are dropped.
 - Counts, ratings, shares and scores come from Python, not from the model.
+- Market numbers are balanced, and every market-level claim says how sure it is (see Fair evidence below).
 - Prices are kept only if they appear on the menu page; delivery-app prices are flagged as likely marked up.
 - Every web claim links to its source page, and each report section has a Sources panel.
 - SerpApi calls are cached for 24 h and credit-guarded: the free Account API is checked once per run, and live calls stop at 40 searches this hour, fewer than 20 plan searches left, or 20 calls in one run.
@@ -76,13 +77,30 @@ Turn **Demo mode** off for the first run. Demo mode replays the latest saved run
 python block_scout.py "bubble tea" "University District"
 ```
 
+## Fair evidence
+
+The engine has two halves. `collect` is everything that needs the network (shops, reviews, menus, Claude's review tags). `analyze.analyze(run)` turns those saved stages into signals in plain Python, so a saved run can be re-scored with no API calls:
+
+```powershell
+python block_scout.py --rescore runs/block_scout/<run>.json
+```
+
+It recomputes the Python stages (signals, plays), keeps Claude's saved stages (analysis, strategy, moves) exactly as they are, flags each one `stale` when the numbers it was written from have changed, and writes a new run next to the old one.
+
+- **Area edge.** The center is the median of every listed shop's coordinates. Shops more than `AREA_RADIUS_MI` (default 1.0) out are listed under `also_nearby` and left out of every market number.
+- **Balanced reviews.** Market numbers use each read shop's reviews from the last 12 months (24 when a shop has fewer than 15 text reviews in 12), and every read shop counts equally: a market share is the average of the per-shop shares, not the pooled count. The window and source mix are recorded per shop. Pooled totals are kept and labeled raw.
+- **How sure.** Every market-level claim carries n, the number of shops agreeing, and a level: Strong (n >= 100 and 4+ shops agree), Fair (n >= 30 or 3 shops), Thin (less). Shares of a sample also carry a 90% Wilson range.
+- **Fluke odds.** For a read shop with reviews in the last 30 days, n ratings are drawn 10,000 times from its older ratings (fixed seed); p is the share of draws averaging at or below the recent average. Unusual dip (p < 0.05), Possible dip (p < 0.2), Steady otherwise; Quiet when nothing is recent. Shown as "a dip this deep happens about 1 time in N by chance (n reviews)".
+- **Groups.** The rating axis uses a shrunk rating: each shop's stars pulled toward the area average with the weight of 20 reviews.
+
 ## Files
 
 | File | Role |
 |---|---|
 | `app.py` | Streamlit UI |
-| `block_scout.py` | Open engine: competitors, profiles, signals, analysis, strategy, moves, rival check |
-| `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging, rough-patch flag |
+| `block_scout.py` | Open engine: collect (competitors, profiles), Claude's analysis, strategy and moves, rival check, `--rescore` |
+| `analyze.py` | Pure Python: a saved run in, signals out (area edge, balanced shares, how sure, fluke odds). No network |
+| `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging |
 | `plays.py` | Local calendar, play catalog, play conditions |
 | `serp.py` | SerpApi client with cache and credit guard |
 | `tavily_tools.py` | Tavily client with cached search and extract |
@@ -94,7 +112,7 @@ python block_scout.py "bubble tea" "University District"
 | `tools/sample_safety.py` | The checks a sample must pass before it is written or committed |
 | `viewmodel.py` | The report contract: `build_report_view(run)` returns a `ReportView`, everything the screens show |
 | `tools/export_report.py` | Exports a sample's report and `schema/report.schema.json` |
-| `tests/` | Offline-guard, sample-safety and report-contract tests (standard library `unittest`) |
+| `tests/` | Offline-guard, sample-safety, report-contract and analyze tests (standard library `unittest`) |
 | `web/` | Next.js front end: renders the `ReportView`; see `web/README.md` |
 | `PRODUCT.md` | Who the product is for, its voice, the copy rules and the screens |
 | `design-system/block-scout/` | The two candidate design directions and their tokens |
@@ -126,10 +144,10 @@ python -m unittest discover -s tests   # offline guard + sample safety
 python tools/export_report.py          # samples/*.report.json + schema/report.schema.json, and prints the report
 ```
 
-- **Plain words.** Marketing terms (4P, ERRC, KPI and the like) appear only under `for_marketers`. Sentences stay under 20 words, and headline numbers come with a comparison ("only 3 of 20 shops").
-- **Proof.** Every claim carries its counts and source links, and an excerpt when the sample holds one. The report never contains an excerpt that is not in the sample.
+- **Plain words.** Marketing terms (4P, ERRC, KPI and the like) appear only under `for_marketers`. Sentences stay under 20 words, and headline numbers come with a comparison ("only 3 of 19 shops").
+- **Proof.** Every claim carries its counts and source links, how sure we are (Strong, Fair or Thin), a 90% range on shares, and an excerpt when the sample holds one. The report never contains an excerpt that is not in the sample.
 - **Fairness.** Each shop shows what people love before what they complain about. Alerts and complaint lists never mention people, staff or hygiene.
-- **Words and facts are separate.** Counts, prices and excerpts always come from the run. The wording comes from Python templates, or from a `plain` block when there is one: `samples/bubble-tea-university-district.plain.json` is the hand-written copy for the sample.
+- **Words and facts are separate.** Counts, prices and excerpts always come from the run. The wording comes from Python templates, or from a `plain` block when there is one: `samples/bubble-tea-university-district.plain.json` is the hand-written copy for the sample. Plain copy never types a number: it uses named slots ("only {late_weeknight} of {hours_shops} shops") that `viewmodel.slots()` fills from the run, and the export fails on any digit typed by hand.
 
 Every sample carries a `snapshot_date` and the note "Based on public reviews. A snapshot, not an endorsement or criticism." The tool refuses to write a file that fails the safety checks, and the tests fail on raw review arrays, reviewer names, emails, or anything that looks like an API key or token.
 

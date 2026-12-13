@@ -6,6 +6,7 @@ Standard library only, no network. The three contract tests asked for:
   - a banned word outside for_marketers fails;
   - no excerpt in the report is missing from the sample.
 Plus: the copy rules, the committed report and schema are current, and the template path stands on its own.
+Fair evidence: the area's edge, how sure each claim is, ranges, fluke odds, and plain copy with no typed numbers.
 """
 from __future__ import annotations
 
@@ -62,6 +63,14 @@ MAY_BE_EMPTY = [
     (r"\.note$", "price taken from the shop's own menu"),
     (r"\.customers\.wishes\[\d+\]\.excerpt$", "the sample holds no excerpt for this wish"),
     (r"\.for_marketers\.errc\.\w+\[\d+\]\.evidence$", "the evidence was a review quote the sample withheld"),
+    (r"\.counts\[\d+\]\.range$", "a range is only given for a share of a sample, not for a count of all shops or a raw total"),
+    (r"\.(watch_outs|recipe|reasons)\[\d+\]\.proof\.how_sure$", "a dated fact from a public source, not a market claim"),
+    (r"wishes\[\d+\]\.how_sure\.shops_(agreeing|total)$", "the run does not record which shops a wish came from"),
+    (r"\.rivals\[\d+\]\.(window|status|status_label|adjusted_stars)$", "set only for shops whose reviews we read"),
+    (r"\.rivals\[\d+\]\.fluke$", "no reviews in the last 30 days, or a shop we did not read"),
+    (r"\.fluke\.sentence$", "no dip: the last 30 days are level with or above the older reviews"),
+    (r"\.fluke\.(odds|one_in|earlier_stars)$", "too few older reviews to draw from"),
+    (r"\.alerts\[\d+\]\.one_in$", "no random draw was as low: fewer than 1 in 10,000"),
 ]
 
 
@@ -91,8 +100,10 @@ class ContractTest(Base):
         self.assertEqual(v.verdict, "go_with_twist")
         self.assertEqual(len(v.reasons), 3)
         self.assertTrue(3 <= len(v.recipe) <= 5)
-        self.assertEqual(len(v.rivals), 20)
-        self.assertEqual(sum(g.count for g in v.rival_groups), 20)
+        self.assertEqual(len(v.rivals), 19)                      # Luu's Cafe sits 2.2 mi out: nearby, not a rival here
+        self.assertEqual(sum(g.count for g in v.rival_groups), 19)
+        self.assertEqual([(n.name, n.distance_text) for n in v.also_nearby], [("Luu’s Cafe", "2.2 mi away")])
+        self.assertEqual(v.area_radius_miles, 1.0)
         self.assertEqual({r.group for r in v.rivals}, {"strong_popular", "loved_small", "busy_slipping", "struggling"})
         self.assertEqual({s.kind for s in v.recipe}, {"playbook", "claude_idea"})
         self.assertEqual({s.timing for s in v.recipe}, {"do_first", "next", "later"})
@@ -169,23 +180,28 @@ class CopyRulesTest(Base):
         data["reasons"][0]["number_phrase"] = "many complaints"
         self.flagged(data, "needs a number with a comparison")
         for r in self.view.reasons:
-            self.assertRegex(r.number_phrase, r"\d+ of (the )?\d+")
+            self.assertRegex(r.number_phrase, r"\d+ of (the |every )?\d+")
 
     def test_reasons_cover_the_yes_and_the_twist(self):
         demand, late, quality = self.view.reasons
         self.assertEqual(demand.headline, "Customers here come back")
-        self.assertEqual([(c.value, c.out_of) for c in demand.proof.counts], [(49, 303), (41, 303), (33, 303)])
-        self.assertEqual((late.proof.counts[0].value, late.proof.counts[0].out_of), (3, 20))
+        # balanced shares first (each shop counted equally), then the raw total, marked raw
+        self.assertEqual([(c.value, c.out_of, c.raw) for c in demand.proof.counts],
+                         [(18, 100, False), (13, 100, False), (11, 100, False), (49, 303, True)])
+        self.assertEqual((late.proof.counts[0].value, late.proof.counts[0].out_of), (3, 19))
         texts = [c.text for c in quality.proof.counts]
-        for needle in ("sweetness at 3 of 5", "toppings at 2 of 5", "46 of 213", "167 of 213"):
+        for needle in ("sweetness at 2 of 5", "taste at 2 of 6", "19 of every 100 comments about taste are complaints",
+                       "81 of every 100 comments about taste are positive"):
             self.assertTrue(any(needle in t for t in texts), needle)
         self.assertLessEqual(len(quality.proof.excerpts), 1)
+        self.assertEqual(quality.proof.how_sure.level, "thin")     # a joint point is as sure as its weakest part
 
     def test_watch_outs_have_a_number_and_proof(self):
         for x in self.view.watch_outs:
             self.assertRegex(x.sentence, r"\d")
             self.assertTrue(x.proof.counts and x.proof.sources)
-        self.assertEqual(self.view.watch_outs[0].proof.counts[0].out_of, 20)
+        self.assertEqual(self.view.watch_outs[0].proof.counts[0].out_of, 19)
+        self.assertEqual(self.view.watch_outs[2].sentence, "Many students leave for the 16-day break, so expect fewer walk-ins.")
         data = copy.deepcopy(self.data)
         data["watch_outs"][0]["sentence"] = "Many shops sell bubble tea here."
         self.flagged(data, "needs a number")
@@ -241,7 +257,7 @@ class CopyRulesTest(Base):
             if a.recent_reviews < 10:
                 self.assertTrue(a.sentence.rstrip(".").endswith("a small sample"), a.sentence)
         data = copy.deepcopy(self.data)
-        data["this_week"]["alerts"][0]["sentence"] = "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews."
+        data["this_week"]["alerts"][0]["sentence"] = "Over the past month its 3 new reviews average 2.3 stars."
         self.flagged(data, "must end with 'a small sample'")
         data["this_week"]["alerts"][0]["recent_reviews"] = 12
         self.assertEqual(vm.copy_problems(data), [])
@@ -253,8 +269,18 @@ class CopyRulesTest(Base):
             self.assertNotIn("location", wish.wish.lower())
             if wish.excerpt:
                 self.assertNotIn("location", wish.excerpt.text.lower())
-        comfort = self.view.customers.wishes[-1]
-        self.assertEqual((comfort.count, comfort.excerpt), (1, None))     # one review asks for it; no excerpt to show
+        for name, profile in ((p["place"]["name"], p) for p in self.sample["stages"]["profiles"]["data"]):
+            for e in profile["excerpts"]:
+                self.assertNotRegex(e["text"].lower(), r"\blocations?\b", name)   # a wish for a shop elsewhere is not shown
+
+    def test_single_review_wishes_sit_in_the_proof_drawer(self):
+        for wish in self.view.customers.wishes:
+            self.assertGreaterEqual(wish.count, 2, wish.wish)
+        single = self.view.proof.single_review_wishes
+        self.assertEqual([(x.wish, x.count, x.excerpt) for x in single],
+                         [("A smaller cup size", 1, None), ("Air conditioning in the shop", 1, None)])
+        for x in single + self.view.customers.wishes:
+            self.assertEqual(x.how_sure.level, "thin")              # a handful of reviews is thin evidence, and says so
 
     def test_recipe_why_is_one_sentence_with_a_number(self):
         for step in self.view.recipe:
@@ -267,7 +293,7 @@ class CopyRulesTest(Base):
     def test_numbers_come_from_the_sample(self):
         self.assertEqual(vm.ungrounded_numbers(self.view, self.sample), [])
         data = copy.deepcopy(self.data)
-        data["reasons"][0]["meaning"] = "About 72% of shops get this wrong."
+        data["reasons"][0]["meaning"] = "About 7654 shops get this wrong."
         self.assertEqual(len(vm.ungrounded_numbers(data, self.sample)), 1)
 
     def test_love_comes_before_complaints(self):
@@ -299,7 +325,8 @@ class CopyRulesTest(Base):
         watch = {r["name"]: r for r in self.sample["stages"]["signals"]["data"]["rival_watch"]}
         for a in self.view.this_week.alerts:
             self.assertGreaterEqual(watch[a.rival]["last_30d_count"], 3)
-            self.assertRegex(a.sentence, r"from \d+ reviews")
+            self.assertIn(watch[a.rival]["status"], ("Unusual dip", "Possible dip"))
+            self.assertRegex(a.sentence, r"happens about 1 time in \d+ by chance \(\d+ reviews\)")
 
     def test_named_shops_are_not_shown_through_staff_or_hygiene_complaints(self):
         for r in self.view.rivals:
@@ -323,6 +350,143 @@ class CopyRulesTest(Base):
                 self.assertRegex(c.text, r"\d")
         for section, links in self.view.proof.sources_by_section.items():
             self.assertTrue(links, section)
+
+
+class FairEvidenceTest(Base):
+    """E1: the area's edge, balanced shares, how sure, ranges, and fluke odds, as the report shows them."""
+
+    def test_market_numbers_count_only_shops_inside_the_edge(self):
+        signals = self.sample["stages"]["signals"]["data"]
+        self.assertEqual((signals["universe_listed"], signals["universe_size"]), (20, 19))
+        self.assertEqual([n["name"] for n in signals["area"]["also_nearby"]], ["Luu’s Cafe"])
+        self.assertEqual(self.view.customers.shops_total, 19)
+        names = {r.name for r in self.view.rivals}
+        self.assertNotIn("Luu’s Cafe", names)
+        for r in self.view.rivals:
+            self.assertLessEqual(r.distance_miles, self.view.area_radius_miles, r.name)
+        self.assertIn("19 shops", self.view.watch_outs[0].sentence)
+
+    def test_every_market_claim_says_how_sure(self):
+        claims = [r.proof for r in self.view.reasons] + [x.proof for x in self.view.customers.complaints + self.view.customers.loves]
+        for p in claims:
+            self.assertIsNotNone(p.how_sure, p.summary)
+            self.assertIn(p.how_sure.label, ("Strong", "Fair", "Thin"))
+            self.assertTrue(p.how_sure.sentence.startswith(p.how_sure.label + " evidence"))
+        for x in self.view.customers.who_comes:
+            self.assertIsNotNone(x.how_sure, x.who)
+        self.assertEqual(self.view.customers.who_comes[0].how_sure.level, "strong")       # regulars: 136 reviews, 6 of 6 shops
+        for h in (p.how_sure for p in claims):                                             # the rule, re-checked on the report
+            strong = h.n >= 100 and h.shops_agreeing >= 4
+            fair = h.n >= 30 or h.shops_agreeing >= 3
+            self.assertEqual(h.level, "strong" if strong else "fair" if fair else "thin", h.sentence)
+
+    def test_shares_carry_a_range_and_raw_totals_are_marked(self):
+        taste = next(x for x in self.view.customers.complaints if "Taste" in x.sentence).proof
+        share = taste.counts[0]
+        self.assertEqual((share.value, share.out_of, share.raw), (19, 100, False))
+        self.assertLess(share.range.low, share.value)
+        self.assertGreater(share.range.high, share.value)
+        raw = [c for c in taste.counts if c.raw]
+        self.assertEqual([(c.value, c.out_of) for c in raw], [(46, 213)])
+        self.assertTrue(raw[0].text.startswith("Raw count"))
+        who = self.view.customers.who_comes[0]
+        self.assertEqual((who.per_100, who.raw_mentions, who.raw_reviews, who.reviews_counted), (18, 49, 303, 136))
+        self.assertTrue(who.range.low <= who.per_100 <= who.range.high)
+
+    def test_each_read_shop_shows_its_window_and_source_mix(self):
+        read = [r for r in self.view.rivals if r.depth == "read"]
+        self.assertEqual(sum(r.window.reviews for r in read), self.view.customers.reviews_counted)
+        for r in read:
+            self.assertIn(r.window.months, (12, 24))
+            self.assertEqual(r.window.google + r.window.yelp, r.window.reviews)
+        self.assertEqual({r.name: r.window.months for r in read}["Tea Republik"], 24)     # under 15 reviews in 12 months
+
+    def test_status_is_a_dip_with_its_odds_never_a_rough_patch(self):
+        by = {r.id: r for r in self.view.rivals}
+        self.assertEqual((by["dont-yell-at-me"].status, by["boba-up"].status, by["oh-bear-cafe-teahouse"].status,
+                          by["tea-republik"].status), ("unusual_dip", "possible_dip", "quiet", "steady"))
+        self.assertIsNone(by["oh-bear-cafe-teahouse"].fluke)
+        dip = by["boba-up"].fluke
+        self.assertEqual(dip.one_in, round(1 / dip.odds))
+        self.assertEqual(dip.sentence, f"A dip this deep happens about 1 time in {dip.one_in} by chance (5 reviews).")
+        self.assertIn(dip.sentence, by["boba-up"].status_plain)
+        self.assertIsNone(by["tea-republik"].fluke.sentence)                              # no dip, so no odds to state
+        text = json.dumps(self.data).lower() + json.dumps(self.sample["stages"]["signals"]).lower()
+        for gone in ("rough patch", "rough_patch", "early warning"):
+            self.assertNotIn(gone, text)
+        self.assertEqual([a.status for a in self.view.this_week.alerts], ["unusual_dip", "possible_dip"])
+
+    def test_groups_use_the_adjusted_rating(self):
+        coco = next(r for r in self.view.rivals if r.name == "CoCo Bubble Tea")
+        self.assertEqual((coco.stars, coco.reviews), (4.9, 17))
+        self.assertLess(coco.adjusted_stars, 4.7)                 # 17 reviews cannot carry a 4.9 on their own
+        for r in self.view.rivals:
+            self.assertLessEqual(abs(r.adjusted_stars - r.stars), 0.3, r.name)
+        self.assertIn("adjusted rating", self.view.rival_groups[0].meaning)
+
+    def test_stale_claude_stages_are_declared(self):
+        stale = [k for k in ("analysis", "strategy", "moves") if self.sample["stages"][k].get("stale")]
+        if stale:
+            self.assertIn(vm.STALE_NOTE, self.view.proof.method_notes)
+        else:
+            self.assertNotIn(vm.STALE_NOTE, self.view.proof.method_notes)
+
+
+class PlainCopySlotsTest(Base):
+    """Numbers in plain copy are named slots filled from the run; a digit typed by hand fails the export."""
+
+    def test_shipped_plain_copy_has_no_typed_digit(self):
+        self.assertEqual(vm.plain_digit_problems(self.plain), [])
+        self.assertIn("{shops_in_area}", json.dumps(self.plain))
+
+    def test_slots_are_filled_from_the_run(self):
+        numbers = vm.slots(vm.Facts(self.sample))
+        self.assertEqual((numbers["shops_in_area"], numbers["shops_read"], numbers["reviews_read"], numbers["late_weeknight"]),
+                         ("19", "6", "303", "3"))
+        self.assertEqual(numbers["who_regulars_share"], "18 of every 100")
+        self.assertEqual(numbers["uw_winter_break_days"], "16")
+        self.assertEqual(self.view.confidence_reason, "We read 303 reviews, but from only 6 of the 19 shops.")
+        self.assertEqual(self.view.reasons[1].number_phrase, "only 3 of 19 shops are open past 10 PM on weeknights")
+        self.assertNotIn("{", json.dumps([t for _, t in vm.copy_strings(self.data)]))      # no slot left unfilled
+
+    def test_a_typed_digit_fails_the_export_check(self):
+        for path, typed in ((("confidence_reason",), "We read 303 reviews, from 6 of the 19 shops."),
+                            (("recipe", 0, "why"), "Taste draws 46 complaints, more than any other topic."),
+                            (("watch_outs", 0, "sentence"), "{shops_in_area} shops sell bubble tea here, and 7 are popular."),
+                            (("this_week", "captions", "10", "when"), "Dec 12 to 18"),
+                            (("customers", "who_comes", 0, "sentence"), "Regulars come up in {who_regulars_share} of 100 reviews.")):
+            plain = copy.deepcopy(self.plain)
+            node = plain
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = typed
+            with self.subTest(path=path):
+                self.assertTrue(vm.plain_digit_problems(plain), typed)
+        # references to the run are not copy: play ids, wish indexes, calendar ids and slot names may hold digits
+        self.assertEqual(vm.plain_digit_problems({"recipe": [{"play": 4, "about": "calendar:sea_min_wage_2027"}],
+                                                  "price_tip": "Charge {our_price}, near {sea_min_wage_2027_amount}."}), [])
+
+    def test_export_build_reports_typed_digits(self):
+        import tempfile
+        plain = copy.deepcopy(self.plain)
+        plain["confidence_reason"] = "We read 303 reviews, but from only 6 of the 19 shops."
+        with tempfile.TemporaryDirectory() as tmp:
+            sample_path = os.path.join(tmp, "s.json")
+            for path, obj in ((sample_path, self.sample), (os.path.join(tmp, "s.plain.json"), plain)):
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(obj, f)
+            _, _, problems = export_report.build(sample_path)
+        self.assertTrue(any("typed by hand" in p for p in problems), problems)
+
+    def test_an_unknown_slot_is_an_error(self):
+        plain = copy.deepcopy(self.plain)
+        plain["confidence_reason"] = "We read {reviews_red} reviews."
+        with self.assertRaises(ValueError):
+            vm.build_report_view(self.sample, plain)
+        plain = copy.deepcopy(self.plain)
+        plain["this_week"]["alerts"]["boba-up"] = "Boba Up dipped: {no_such_number}."
+        with self.assertRaises(ValueError):
+            vm.build_report_view(self.sample, plain)
 
 
 class ExportTest(Base):

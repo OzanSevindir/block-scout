@@ -33,8 +33,16 @@ export interface ReportView {
    * Middle of all listed shops; distances are measured from here.
    */
   area_center: LatLon | null;
+  /**
+   * Shops farther than this from the center are in also_nearby.
+   */
+  area_radius_miles: number | null;
   rival_groups: RivalGroup[];
+  /**
+   * Shops inside the area's edge. Market numbers count these.
+   */
   rivals: Rival[];
+  also_nearby: NearbyShop[];
   customers: Customers;
   this_week: ThisWeek;
   proof: PageProof;
@@ -54,9 +62,13 @@ export interface Reason {
  */
 export interface Proof {
   /**
-   * Where the claim comes from, e.g. "From 303 reviews of 6 shops."
+   * Where the claim comes from, e.g. "From 136 reviews at 6 shops, each shop counted equally."
    */
   summary: string;
+  /**
+   * Null for dated facts from a public source, such as a calendar.
+   */
+  how_sure: HowSure | null;
   counts: Count[];
   /**
    * @maxItems 1
@@ -65,12 +77,55 @@ export interface Proof {
   sources: SourceLink[];
 }
 /**
+ * How much evidence stands behind a market-level claim.
+ */
+export interface HowSure {
+  /**
+   * strong: n >= 100 and 4+ shops agree. fair: n >= 30 or 3 shops agree. thin: less.
+   */
+  level: "strong" | "fair" | "thin";
+  /**
+   * "Strong", "Fair" or "Thin".
+   */
+  label: string;
+  /**
+   * How many reviews, comments, shops or menus the claim rests on.
+   */
+  n: number;
+  unit: "reviews" | "comments" | "shops" | "menus";
+  /**
+   * Null when the run does not record which shops.
+   */
+  shops_agreeing: number | null;
+  shops_total: number | null;
+  sentence: string;
+}
+/**
  * One number with its reference point, as a plain sentence and as values for a chart.
  */
 export interface Count {
   text: string;
   value: number;
   out_of: number | null;
+  /**
+   * True for a raw total: every review we read, no window, no equal weighting.
+   */
+  raw: boolean;
+  /**
+   * Only on shares of a sample.
+   */
+  range: Range | null;
+}
+/**
+ * A 90% range for a share, in "of every 100" units. For the proof drawer.
+ */
+export interface Range {
+  low: number;
+  high: number;
+  /**
+   * Ready to show, e.g. "Likely between 13 and 27 of every 100."
+   */
+  text: string;
 }
 /**
  * A short quote from a public review. Only excerpts already in the sample appear here.
@@ -110,6 +165,7 @@ export interface PriceTip {
   item: string;
   our_price: number;
   typical_price: number;
+  how_sure: HowSure | null;
   caveat: string | null;
   to_do: string;
   rival_prices: RivalPrice[];
@@ -137,6 +193,10 @@ export interface Rival {
   group: ("strong_popular" | "loved_small" | "busy_slipping" | "struggling") | null;
   name: string;
   stars: number | null;
+  /**
+   * Stars pulled toward the area average with the weight of 20 reviews. Groups use this.
+   */
+  adjusted_stars: number | null;
   /**
    * Number of Google reviews.
    */
@@ -168,23 +228,94 @@ export interface Rival {
    */
   reviews_read: number;
   /**
+   * Null when depth is map_only.
+   */
+  window: ReviewWindow | null;
+  /**
    * Shown before complaints, always.
    */
   loves: string[];
   complaints: string[];
+  /**
+   * Null when depth is map_only.
+   */
+  status: ("unusual_dip" | "possible_dip" | "steady" | "quiet") | null;
+  /**
+   * "Unusual dip", "Possible dip", "Steady" or "Quiet".
+   */
+  status_label: string | null;
   status_plain: string;
+  /**
+   * Null when the shop has no reviews in the last 30 days.
+   */
+  fluke: Fluke | null;
   /**
    * @maxItems 3
    */
   excerpts: [] | [Excerpt] | [Excerpt, Excerpt] | [Excerpt, Excerpt, Excerpt];
   links: SourceLink[];
 }
+/**
+ * Which of a shop's reviews count toward the market numbers, and where they come from.
+ */
+export interface ReviewWindow {
+  /**
+   * 12, or 24 when the shop has fewer than 15 text reviews in 12 months.
+   */
+  months: number;
+  reviews: number;
+  google: number;
+  yelp: number;
+  text: string;
+}
+/**
+ * Is a shop's last-30-day dip more than chance? Ratings drawn at random from its older reviews.
+ */
+export interface Fluke {
+  recent_reviews: number;
+  recent_stars: number;
+  earlier_reviews: number;
+  earlier_stars: number | null;
+  /**
+   * Share of 10,000 random draws that average as low as the last 30 days.
+   */
+  odds: number | null;
+  /**
+   * Round(1 / odds): a dip this deep happens about 1 time in this many.
+   */
+  one_in: number | null;
+  sentence: string | null;
+}
+/**
+ * Listed by the search but outside the area's edge: shown for reference, left out of every market number.
+ */
+export interface NearbyShop {
+  id: string;
+  name: string;
+  stars: number | null;
+  reviews: number | null;
+  lat: number | null;
+  lon: number | null;
+  distance_miles: number | null;
+  distance_text: string | null;
+  links: SourceLink[];
+}
 export interface Customers {
+  /**
+   * Raw: every review we read.
+   */
   reviews_read: number;
+  /**
+   * Reviews inside each shop's 12 or 24 month window. Market numbers use these.
+   */
+  reviews_counted: number;
   shops_read: number;
   shops_total: number;
   complaints: TopicLine[];
   loves: TopicLine[];
+  /**
+   * Asked for in 2 or more reviews. Single-review wishes are in proof.single_review_wishes.
+   */
   wishes: Wish[];
   who_comes: WhoComes[];
 }
@@ -200,12 +331,27 @@ export interface Wish {
    * How many reviews ask for it.
    */
   count: number;
+  how_sure: HowSure;
   excerpt: Excerpt | null;
 }
 export interface WhoComes {
   who: string;
+  /**
+   * Of every 100 reviews at a typical shop, how many name this group (shops counted equally).
+   */
+  per_100: number;
+  range: Range | null;
+  how_sure: HowSure | null;
+  /**
+   * Reviews naming the group, inside the review window.
+   */
   mentions: number;
-  reviews_read: number;
+  reviews_counted: number;
+  /**
+   * Raw: in every review we read.
+   */
+  raw_mentions: number;
+  raw_reviews: number;
   sentence: string;
 }
 export interface ThisWeek {
@@ -230,10 +376,17 @@ export interface CalendarItem {
 export interface Alert {
   rival: string;
   trend: "up" | "down";
+  status: "unusual_dip" | "possible_dip";
+  status_label: string;
   /**
    * Reviews behind this alert. Under 10, the sentence ends with 'a small sample'.
    */
   recent_reviews: number;
+  /**
+   * Chance that a dip this deep is a fluke.
+   */
+  odds: number;
+  one_in: number | null;
   sentence: string;
 }
 export interface Caption {
@@ -249,6 +402,10 @@ export interface PageProof {
   sources_by_section: {
     [k: string]: SourceLink[];
   };
+  /**
+   * Wishes only 1 review asks for: for the proof drawer, not the Customers list.
+   */
+  single_review_wishes: Wish[];
   method_notes: string[];
   snapshot_date: string;
   disclaimer: string;

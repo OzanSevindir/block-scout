@@ -37,6 +37,9 @@
       "yelp_link": "https://www.yelp.com/biz/boba-up-seattle-3",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.3,
+      "in_area": true,
+      "shrunk_rating": 4.5,
       "press": [
        {
         "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
@@ -98,6 +101,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Strugglers",
+      "distance_miles": 0.48,
+      "in_area": true,
+      "shrunk_rating": 3.95,
       "press": []
      },
      {
@@ -128,6 +134,9 @@
       "yelp_link": "https://www.yelp.com/biz/dont-yell-at-me-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.05,
+      "in_area": true,
+      "shrunk_rating": 4.4,
       "press": [
        {
         "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
@@ -174,6 +183,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Vulnerable incumbents",
+      "distance_miles": 0.1,
+      "in_area": true,
+      "shrunk_rating": 4.31,
       "press": [
        {
         "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
@@ -225,6 +237,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Leaders",
+      "distance_miles": 0.15,
+      "in_area": true,
+      "shrunk_rating": 4.59,
       "press": []
      },
      {
@@ -255,6 +270,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Strugglers",
+      "distance_miles": 0.68,
+      "in_area": true,
+      "shrunk_rating": 4.03,
       "press": []
      },
      {
@@ -285,6 +303,9 @@
       "yelp_link": "https://www.yelp.com/biz/yan-tea-seattle-3",
       "presence": "Google + Yelp",
       "quadrant": "Vulnerable incumbents",
+      "distance_miles": 0.14,
+      "in_area": true,
+      "shrunk_rating": 4.31,
       "press": []
      },
      {
@@ -315,6 +336,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Strugglers",
+      "distance_miles": 0.07,
+      "in_area": true,
+      "shrunk_rating": 4.23,
       "press": [
        {
         "title": "UW Seattle Best Tea - Bubble tea store in University District, Seattle | Reviews, Photos & Information on Postcard",
@@ -351,6 +375,9 @@
       "yelp_link": "https://www.yelp.com/biz/chayan-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Strugglers",
+      "distance_miles": 0.38,
+      "in_area": true,
+      "shrunk_rating": 4.23,
       "press": []
      },
      {
@@ -381,6 +408,9 @@
       "yelp_link": "https://www.yelp.com/biz/macu-tea-uw-seattle-2",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.15,
+      "in_area": true,
+      "shrunk_rating": 4.69,
       "press": []
      },
      {
@@ -411,6 +441,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Hidden gems",
+      "distance_miles": 0.07,
+      "in_area": true,
+      "shrunk_rating": 4.4,
       "press": [
        {
         "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
@@ -447,6 +480,9 @@
       "yelp_link": "https://www.yelp.com/biz/timeless-tea-seattle-7",
       "presence": "Google + Yelp",
       "quadrant": "Vulnerable incumbents",
+      "distance_miles": 0.27,
+      "in_area": true,
+      "shrunk_rating": 4.3,
       "press": [
        {
         "title": "Bring on the bubble tea! - Seattle's Child",
@@ -488,6 +524,9 @@
       "yelp_link": "https://www.yelp.com/biz/yifang-taiwan-fruit-tea-seattle-2",
       "presence": "Google + Yelp",
       "quadrant": "Strugglers",
+      "distance_miles": 0.21,
+      "in_area": true,
+      "shrunk_rating": 4.22,
       "press": []
      },
      {
@@ -518,6 +557,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Hidden gems",
+      "distance_miles": 0.06,
+      "in_area": true,
+      "shrunk_rating": 4.63,
       "press": []
      },
      {
@@ -548,6 +590,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Strugglers",
+      "distance_miles": 0.03,
+      "in_area": true,
+      "shrunk_rating": 4.32,
       "press": []
      },
      {
@@ -578,6 +623,9 @@
       "yelp_link": "https://www.yelp.com/biz/tea-republik-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.02,
+      "in_area": true,
+      "shrunk_rating": 4.69,
       "press": []
      },
      {
@@ -608,6 +656,9 @@
       "yelp_link": "https://www.yelp.com/biz/sunright-tea-studio-u-district-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.2,
+      "in_area": true,
+      "shrunk_rating": 4.68,
       "press": []
      },
      {
@@ -638,6 +689,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Hidden gems",
+      "distance_miles": 0.06,
+      "in_area": true,
+      "shrunk_rating": 4.56,
       "press": [
        {
         "title": "The Alley boba shop coming soon to UW Seattle",
@@ -674,6 +728,9 @@
       "yelp_link": "https://www.yelp.com/biz/sip-house-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.19,
+      "in_area": true,
+      "shrunk_rating": 4.4,
       "press": []
      },
      {
@@ -703,7 +760,10 @@
       "yelp_price": null,
       "yelp_link": null,
       "presence": "Google only",
-      "quadrant": "Hidden gems",
+      "quadrant": null,
+      "distance_miles": 2.19,
+      "in_area": false,
+      "shrunk_rating": null,
       "press": []
      }
     ],
@@ -961,6 +1021,9 @@
       "yelp_link": "https://www.yelp.com/biz/boba-up-seattle-3",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.3,
+      "in_area": true,
+      "shrunk_rating": 4.5,
       "press": [
        {
         "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
@@ -1268,12 +1331,6 @@
        "month": "2026-07"
       }
      ],
-     "rough_patch": {
-      "flag": false,
-      "reason": null,
-      "recent_text_reviews": 4,
-      "note": "not enough recent text reviews (4 in 30 days, need 8)"
-     },
      "menu": {
       "name": "Boba Up",
       "benchmark_item": "regular classic milk tea",
@@ -1365,6 +1422,9 @@
       "yelp_link": "https://www.yelp.com/biz/timeless-tea-seattle-7",
       "presence": "Google + Yelp",
       "quadrant": "Vulnerable incumbents",
+      "distance_miles": 0.27,
+      "in_area": true,
+      "shrunk_rating": 4.3,
       "press": [
        {
         "title": "Bring on the bubble tea! - Seattle's Child",
@@ -1652,12 +1712,6 @@
        "month": "2026-12"
       }
      ],
-     "rough_patch": {
-      "flag": false,
-      "reason": null,
-      "recent_text_reviews": 2,
-      "note": "not enough recent text reviews (2 in 30 days, need 8)"
-     },
      "menu": {
       "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
       "benchmark_item": "MILK TEA (L)",
@@ -1746,6 +1800,9 @@
       "yelp_link": "https://www.yelp.com/biz/tea-republik-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.02,
+      "in_area": true,
+      "shrunk_rating": 4.69,
       "press": []
      },
      "sources": {
@@ -2000,12 +2057,6 @@
        "month": "2026-12"
       }
      ],
-     "rough_patch": {
-      "flag": false,
-      "reason": null,
-      "recent_text_reviews": 1,
-      "note": "not enough recent text reviews (1 in 30 days, need 8)"
-     },
      "menu": {
       "name": "Tea Republik",
       "benchmark_item": "regular classic milk tea",
@@ -2091,6 +2142,9 @@
       "yelp_link": "https://www.yelp.com/biz/dont-yell-at-me-seattle",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.05,
+      "in_area": true,
+      "shrunk_rating": 4.4,
       "press": [
        {
         "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
@@ -2377,12 +2431,6 @@
        "month": "2026-10"
       }
      ],
-     "rough_patch": {
-      "flag": false,
-      "reason": null,
-      "recent_text_reviews": 3,
-      "note": "not enough recent text reviews (3 in 30 days, need 8)"
-     },
      "menu": {
       "name": "Dont Yell At Me",
       "benchmark_item": "Original Milk Tea 錫蘭鮮奶茶",
@@ -2483,6 +2531,9 @@
       "yelp_link": "https://www.yelp.com/biz/macu-tea-uw-seattle-2",
       "presence": "Google + Yelp",
       "quadrant": "Leaders",
+      "distance_miles": 0.15,
+      "in_area": true,
+      "shrunk_rating": 4.69,
       "press": []
      },
      "sources": {
@@ -2742,19 +2793,13 @@
        "month": "2026-10"
       },
       {
-       "text": "Wish they had a location south end.",
-       "sentiment": "wish",
-       "theme": null,
-       "source": "Yelp",
-       "month": "2025-06"
+       "text": "Tasty drinks",
+       "sentiment": "pro",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-10"
       }
      ],
-     "rough_patch": {
-      "flag": false,
-      "reason": null,
-      "recent_text_reviews": 1,
-      "note": "not enough recent text reviews (1 in 30 days, need 8)"
-     },
      "menu": {
       "name": "MACU TEA",
       "benchmark_item": "M01. Black Milk Tea (Iced)",
@@ -2860,6 +2905,9 @@
       "yelp_link": null,
       "presence": "Google only",
       "quadrant": "Leaders",
+      "distance_miles": 0.15,
+      "in_area": true,
+      "shrunk_rating": 4.59,
       "press": []
      },
      "sources": {
@@ -3059,12 +3107,6 @@
        "month": "2026-07"
       }
      ],
-     "rough_patch": {
-      "flag": false,
-      "reason": null,
-      "recent_text_reviews": 0,
-      "note": "not enough recent text reviews (0 in 30 days, need 8)"
-     },
      "menu": {
       "name": "OH! Bear Cafe & TeaHouse",
       "benchmark_item": "Milk Black Tea",
@@ -3150,9 +3192,212 @@
   "signals": {
    "source": "Python",
    "data": {
-    "universe_size": 20,
+    "universe_size": 19,
+    "universe_listed": 20,
+    "area": {
+     "center": {
+      "lat": 47.662411049999996,
+      "lng": -122.31340829999999
+     },
+     "radius_miles": 1.0,
+     "shops_listed": 20,
+     "shops_in_area": 19,
+     "also_nearby": [
+      {
+       "name": "Luu’s Cafe",
+       "distance_miles": 2.19,
+       "rating": 4.7,
+       "review_count": 217
+      }
+     ]
+    },
+    "shops": [
+     {
+      "name": "Boba Up",
+      "distance_miles": 0.3,
+      "in_area": true,
+      "rating": 4.5,
+      "review_count": 1201,
+      "shrunk_rating": 4.5,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Cafe Happy",
+      "distance_miles": 0.48,
+      "in_area": true,
+      "rating": 3.9,
+      "review_count": 188,
+      "shrunk_rating": 3.95,
+      "quadrant": "Strugglers"
+     },
+     {
+      "name": "Dont Yell At Me",
+      "distance_miles": 0.05,
+      "in_area": true,
+      "rating": 4.4,
+      "review_count": 575,
+      "shrunk_rating": 4.4,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Ding Tea Seattle",
+      "distance_miles": 0.1,
+      "in_area": true,
+      "rating": 4.3,
+      "review_count": 357,
+      "shrunk_rating": 4.31,
+      "quadrant": "Vulnerable incumbents"
+     },
+     {
+      "name": "OH! Bear Cafe & TeaHouse",
+      "distance_miles": 0.15,
+      "in_area": true,
+      "rating": 4.6,
+      "review_count": 426,
+      "shrunk_rating": 4.59,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Happy Lemon U Village",
+      "distance_miles": 0.68,
+      "in_area": true,
+      "rating": 4,
+      "review_count": 227,
+      "shrunk_rating": 4.03,
+      "quadrant": "Strugglers"
+     },
+     {
+      "name": "YAN tea",
+      "distance_miles": 0.14,
+      "in_area": true,
+      "rating": 4.3,
+      "review_count": 275,
+      "shrunk_rating": 4.31,
+      "quadrant": "Vulnerable incumbents"
+     },
+     {
+      "name": "UW Seattle Best Tea",
+      "distance_miles": 0.07,
+      "in_area": true,
+      "rating": 4.2,
+      "review_count": 119,
+      "shrunk_rating": 4.23,
+      "quadrant": "Strugglers"
+     },
+     {
+      "name": "CHAYAN 茶宴 UW",
+      "distance_miles": 0.38,
+      "in_area": true,
+      "rating": 4.2,
+      "review_count": 112,
+      "shrunk_rating": 4.23,
+      "quadrant": "Strugglers"
+     },
+     {
+      "name": "MACU TEA",
+      "distance_miles": 0.15,
+      "in_area": true,
+      "rating": 4.7,
+      "review_count": 429,
+      "shrunk_rating": 4.69,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "TP TEA",
+      "distance_miles": 0.07,
+      "in_area": true,
+      "rating": 4.4,
+      "review_count": 157,
+      "shrunk_rating": 4.4,
+      "quadrant": "Hidden gems"
+     },
+     {
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "distance_miles": 0.27,
+      "in_area": true,
+      "rating": 4.3,
+      "review_count": 600,
+      "shrunk_rating": 4.3,
+      "quadrant": "Vulnerable incumbents"
+     },
+     {
+      "name": "Yifang Taiwan Fruit Tea UW",
+      "distance_miles": 0.21,
+      "in_area": true,
+      "rating": 4.2,
+      "review_count": 234,
+      "shrunk_rating": 4.22,
+      "quadrant": "Strugglers"
+     },
+     {
+      "name": "CoCo Bubble Tea",
+      "distance_miles": 0.06,
+      "in_area": true,
+      "rating": 4.9,
+      "review_count": 17,
+      "shrunk_rating": 4.63,
+      "quadrant": "Hidden gems"
+     },
+     {
+      "name": "BobaLust",
+      "distance_miles": 0.03,
+      "in_area": true,
+      "rating": 4.3,
+      "review_count": 84,
+      "shrunk_rating": 4.32,
+      "quadrant": "Strugglers"
+     },
+     {
+      "name": "Tea Republik",
+      "distance_miles": 0.02,
+      "in_area": true,
+      "rating": 4.7,
+      "review_count": 579,
+      "shrunk_rating": 4.69,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Sunright Tea Studio",
+      "distance_miles": 0.2,
+      "in_area": true,
+      "rating": 4.7,
+      "review_count": 368,
+      "shrunk_rating": 4.68,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "The Alley UW",
+      "distance_miles": 0.06,
+      "in_area": true,
+      "rating": 4.6,
+      "review_count": 79,
+      "shrunk_rating": 4.56,
+      "quadrant": "Hidden gems"
+     },
+     {
+      "name": "Sip House",
+      "distance_miles": 0.19,
+      "in_area": true,
+      "rating": 4.4,
+      "review_count": 398,
+      "shrunk_rating": 4.4,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Luu’s Cafe",
+      "distance_miles": 2.19,
+      "in_area": false,
+      "rating": 4.7,
+      "review_count": 217,
+      "shrunk_rating": null,
+      "quadrant": null
+     }
+    ],
     "median_rating": 4.4,
-    "median_review_count": 254.5,
+    "median_review_count": 275,
+    "area_average_rating": 4.4,
+    "median_shrunk_rating": 4.4,
+    "shrink_weight_reviews": 20,
     "quadrants": {
      "Leaders": [
       "Boba Up",
@@ -3166,8 +3411,7 @@
      "Hidden gems": [
       "TP TEA",
       "CoCo Bubble Tea",
-      "The Alley UW",
-      "Luu’s Cafe"
+      "The Alley UW"
      ],
      "Vulnerable incumbents": [
       "Ding Tea Seattle",
@@ -3186,7 +3430,7 @@
     "hours_gap": {
      "per_day": {
       "monday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3196,7 +3440,7 @@
        ]
       },
       "tuesday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3206,7 +3450,7 @@
        ]
       },
       "wednesday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3216,7 +3460,7 @@
        ]
       },
       "thursday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3226,7 +3470,7 @@
        ]
       },
       "friday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 6,
        "past_11pm": 2,
        "past_10pm_names": [
@@ -3239,7 +3483,7 @@
        ]
       },
       "saturday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 6,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3252,7 +3496,7 @@
        ]
       },
       "sunday": {
-       "shops_reporting": 20,
+       "shops_reporting": 19,
        "past_10pm": 3,
        "past_11pm": 0,
        "past_10pm_names": [
@@ -3313,293 +3557,1576 @@
       }
      ]
     },
+    "review_basis": {
+     "rule": "last 12 months; 24 when a shop has fewer than 15 text reviews in 12",
+     "weighting": "each read shop counts equally (average of per-shop shares)",
+     "shops": [
+      {
+       "name": "Boba Up",
+       "window_months": 12,
+       "window_start": "2025-12-12",
+       "text_reviews": 21,
+       "text_reviews_12_months": 21,
+       "ratings": 23,
+       "by_source": {
+        "google": {
+         "text_reviews": 8,
+         "ratings": 10
+        },
+        "yelp": {
+         "text_reviews": 13,
+         "ratings": 13
+        }
+       },
+       "text_reviews_fetched": 57,
+       "under_minimum": false,
+       "customer_groups_from": "window",
+       "reply_rate": 0.96
+      },
+      {
+       "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "window_months": 24,
+       "window_start": "2024-12-12",
+       "text_reviews": 27,
+       "text_reviews_12_months": 9,
+       "ratings": 32,
+       "by_source": {
+        "google": {
+         "text_reviews": 5,
+         "ratings": 10
+        },
+        "yelp": {
+         "text_reviews": 22,
+         "ratings": 22
+        }
+       },
+       "text_reviews_fetched": 54,
+       "under_minimum": false,
+       "customer_groups_from": "window",
+       "reply_rate": 0.0
+      },
+      {
+       "name": "Tea Republik",
+       "window_months": 24,
+       "window_start": "2024-12-12",
+       "text_reviews": 28,
+       "text_reviews_12_months": 12,
+       "ratings": 32,
+       "by_source": {
+        "google": {
+         "text_reviews": 6,
+         "ratings": 10
+        },
+        "yelp": {
+         "text_reviews": 22,
+         "ratings": 22
+        }
+       },
+       "text_reviews_fetched": 55,
+       "under_minimum": false,
+       "customer_groups_from": "window",
+       "reply_rate": 0.0
+      },
+      {
+       "name": "Dont Yell At Me",
+       "window_months": 12,
+       "window_start": "2025-12-12",
+       "text_reviews": 17,
+       "text_reviews_12_months": 17,
+       "ratings": 20,
+       "by_source": {
+        "google": {
+         "text_reviews": 7,
+         "ratings": 10
+        },
+        "yelp": {
+         "text_reviews": 10,
+         "ratings": 10
+        }
+       },
+       "text_reviews_fetched": 56,
+       "under_minimum": false,
+       "customer_groups_from": "window",
+       "reply_rate": 0.45
+      },
+      {
+       "name": "MACU TEA",
+       "window_months": 12,
+       "window_start": "2025-12-12",
+       "text_reviews": 19,
+       "text_reviews_12_months": 19,
+       "ratings": 21,
+       "by_source": {
+        "google": {
+         "text_reviews": 8,
+         "ratings": 10
+        },
+        "yelp": {
+         "text_reviews": 11,
+         "ratings": 11
+        }
+       },
+       "text_reviews_fetched": 57,
+       "under_minimum": false,
+       "customer_groups_from": "window",
+       "reply_rate": 0.14
+      },
+      {
+       "name": "OH! Bear Cafe & TeaHouse",
+       "window_months": 12,
+       "window_start": "2025-12-12",
+       "text_reviews": 24,
+       "text_reviews_12_months": 24,
+       "ratings": 30,
+       "by_source": {
+        "google": {
+         "text_reviews": 24,
+         "ratings": 30
+        }
+       },
+       "text_reviews_fetched": 24,
+       "under_minimum": false,
+       "customer_groups_from": "window",
+       "reply_rate": 0.0
+      }
+     ],
+     "shops_read": 6,
+     "text_reviews": 136,
+     "text_reviews_raw": 303,
+     "text_reviews_effective": 131.6
+    },
     "complaint_share": [
-     {
-      "theme": "sweetness control",
-      "shops_complaining": 3,
-      "shops_with_data": 5,
-      "shops_with_any_complaint": 5,
-      "complaints": 20,
-      "share": 0.6
-     },
-     {
-      "theme": "price/value",
-      "shops_complaining": 3,
-      "shops_with_data": 6,
-      "shops_with_any_complaint": 5,
-      "complaints": 16,
-      "share": 0.5
-     },
-     {
-      "theme": "toppings/texture",
-      "shops_complaining": 2,
-      "shops_with_data": 5,
-      "shops_with_any_complaint": 4,
-      "complaints": 15,
-      "share": 0.4
-     },
      {
       "theme": "taste",
       "shops_complaining": 2,
       "shops_with_data": 6,
       "shops_with_any_complaint": 6,
-      "complaints": 46,
-      "share": 0.33
+      "complaints": 18,
+      "share": 0.33,
+      "complaint_rate": 0.1385,
+      "n": 98,
+      "level": "Fair",
+      "raw": {
+       "complaints": 46,
+       "shops_complaining": 2,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.1518
+      }
      },
      {
-      "theme": "wait time",
+      "theme": "sweetness control",
       "shops_complaining": 2,
-      "shops_with_data": 6,
-      "shops_with_any_complaint": 5,
-      "complaints": 16,
-      "share": 0.33
-     },
-     {
-      "theme": "seating/space",
-      "shops_complaining": 2,
-      "shops_with_data": 6,
-      "shops_with_any_complaint": 5,
-      "complaints": 14,
-      "share": 0.33
-     },
-     {
-      "theme": "cups/straws/packaging",
-      "shops_complaining": 1,
       "shops_with_data": 5,
       "shops_with_any_complaint": 3,
-      "complaints": 4,
-      "share": 0.2
+      "complaints": 8,
+      "share": 0.4,
+      "complaint_rate": 0.0652,
+      "n": 20,
+      "level": "Thin",
+      "raw": {
+       "complaints": 20,
+       "shops_complaining": 3,
+       "shops_with_data": 5,
+       "complaint_rate_pooled": 0.066
+      }
      },
      {
-      "theme": "music/vibe",
-      "shops_complaining": 1,
+      "theme": "price/value",
+      "shops_complaining": 2,
       "shops_with_data": 6,
-      "shops_with_any_complaint": 3,
-      "complaints": 8,
-      "share": 0.17
+      "shops_with_any_complaint": 4,
+      "complaints": 6,
+      "share": 0.33,
+      "complaint_rate": 0.0456,
+      "n": 22,
+      "level": "Thin",
+      "raw": {
+       "complaints": 16,
+       "shops_complaining": 3,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.0528
+      }
+     },
+     {
+      "theme": "toppings/texture",
+      "shops_complaining": 1,
+      "shops_with_data": 5,
+      "shops_with_any_complaint": 4,
+      "complaints": 5,
+      "share": 0.2,
+      "complaint_rate": 0.0425,
+      "n": 21,
+      "level": "Thin",
+      "raw": {
+       "complaints": 15,
+       "shops_complaining": 2,
+       "shops_with_data": 5,
+       "complaint_rate_pooled": 0.0495
+      }
      },
      {
       "theme": "staff/service",
       "shops_complaining": 0,
       "shops_with_data": 6,
-      "shops_with_any_complaint": 5,
-      "complaints": 14,
-      "share": 0.0
+      "shops_with_any_complaint": 3,
+      "complaints": 5,
+      "share": 0.0,
+      "complaint_rate": 0.0399,
+      "n": 52,
+      "level": "Fair",
+      "raw": {
+       "complaints": 14,
+       "shops_complaining": 0,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.0462
+      }
+     },
+     {
+      "theme": "seating/space",
+      "shops_complaining": 1,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 3,
+      "complaints": 4,
+      "share": 0.17,
+      "complaint_rate": 0.0316,
+      "n": 27,
+      "level": "Thin",
+      "raw": {
+       "complaints": 14,
+       "shops_complaining": 2,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.0462
+      }
+     },
+     {
+      "theme": "wait time",
+      "shops_complaining": 0,
+      "shops_with_data": 4,
+      "shops_with_any_complaint": 3,
+      "complaints": 3,
+      "share": 0.0,
+      "complaint_rate": 0.0255,
+      "n": 11,
+      "level": "Thin",
+      "raw": {
+       "complaints": 16,
+       "shops_complaining": 2,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.0528
+      }
+     },
+     {
+      "theme": "music/vibe",
+      "shops_complaining": 0,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 2,
+      "complaints": 3,
+      "share": 0.0,
+      "complaint_rate": 0.0217,
+      "n": 47,
+      "level": "Fair",
+      "raw": {
+       "complaints": 8,
+       "shops_complaining": 1,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.0264
+      }
      },
      {
       "theme": "ordering/app",
       "shops_complaining": 0,
-      "shops_with_data": 4,
-      "shops_with_any_complaint": 4,
-      "complaints": 5,
-      "share": 0.0
+      "shops_with_data": 2,
+      "shops_with_any_complaint": 2,
+      "complaints": 2,
+      "share": 0.0,
+      "complaint_rate": 0.0149,
+      "n": 7,
+      "level": "Thin",
+      "raw": {
+       "complaints": 5,
+       "shops_complaining": 0,
+       "shops_with_data": 4,
+       "complaint_rate_pooled": 0.0165
+      }
+     },
+     {
+      "theme": "cups/straws/packaging",
+      "shops_complaining": 0,
+      "shops_with_data": 1,
+      "shops_with_any_complaint": 1,
+      "complaints": 1,
+      "share": 0.0,
+      "complaint_rate": 0.0088,
+      "n": 2,
+      "level": "Thin",
+      "raw": {
+       "complaints": 4,
+       "shops_complaining": 1,
+       "shops_with_data": 5,
+       "complaint_rate_pooled": 0.0132
+      }
      },
      {
       "theme": "hours",
       "shops_complaining": 0,
-      "shops_with_data": 5,
+      "shops_with_data": 3,
       "shops_with_any_complaint": 1,
       "complaints": 1,
-      "share": 0.0
+      "share": 0.0,
+      "complaint_rate": 0.0069,
+      "n": 4,
+      "level": "Thin",
+      "raw": {
+       "complaints": 1,
+       "shops_complaining": 0,
+       "shops_with_data": 5,
+       "complaint_rate_pooled": 0.0033
+      }
      },
      {
       "theme": "cleanliness",
       "shops_complaining": 0,
-      "shops_with_data": 6,
-      "shops_with_any_complaint": 1,
-      "complaints": 1,
-      "share": 0.0
+      "shops_with_data": 5,
+      "shops_with_any_complaint": 0,
+      "complaints": 0,
+      "share": 0.0,
+      "complaint_rate": 0.0,
+      "n": 9,
+      "level": "Thin",
+      "raw": {
+       "complaints": 1,
+       "shops_complaining": 0,
+       "shops_with_data": 6,
+       "complaint_rate_pooled": 0.0033
+      }
      }
     ],
     "theme_totals": {
      "taste": {
-      "mentions": 213,
-      "pos": 167,
-      "neg": 46
+      "mentions": 98,
+      "pos": 80,
+      "neg": 18,
+      "mention_rate": 0.7217,
+      "complaint_rate": 0.1385,
+      "praise_rate": 0.5832,
+      "negative_share": 0.1907,
+      "positive_share": 0.8093,
+      "shops_with_data": 6,
+      "shops_complaining": 2,
+      "shops_praising": 3,
+      "raw": {
+       "mentions": 213,
+       "pos": 167,
+       "neg": 46,
+       "text_reviews": 303
+      }
      },
      "sweetness control": {
-      "mentions": 51,
-      "pos": 31,
-      "neg": 20
+      "mentions": 20,
+      "pos": 12,
+      "neg": 8,
+      "mention_rate": 0.1499,
+      "complaint_rate": 0.0652,
+      "praise_rate": 0.0846,
+      "negative_share": 0.3733,
+      "positive_share": 0.6267,
+      "shops_with_data": 5,
+      "shops_complaining": 2,
+      "shops_praising": 3,
+      "raw": {
+       "mentions": 51,
+       "pos": 31,
+       "neg": 20,
+       "text_reviews": 303
+      }
      },
      "toppings/texture": {
-      "mentions": 51,
-      "pos": 36,
-      "neg": 15
+      "mentions": 21,
+      "pos": 16,
+      "neg": 5,
+      "mention_rate": 0.1703,
+      "complaint_rate": 0.0425,
+      "praise_rate": 0.1278,
+      "negative_share": 0.2186,
+      "positive_share": 0.7814,
+      "shops_with_data": 5,
+      "shops_complaining": 1,
+      "shops_praising": 2,
+      "raw": {
+       "mentions": 51,
+       "pos": 36,
+       "neg": 15,
+       "text_reviews": 303
+      }
      },
      "price/value": {
-      "mentions": 42,
-      "pos": 26,
-      "neg": 16
+      "mentions": 22,
+      "pos": 16,
+      "neg": 6,
+      "mention_rate": 0.1619,
+      "complaint_rate": 0.0456,
+      "praise_rate": 0.1163,
+      "negative_share": 0.325,
+      "positive_share": 0.675,
+      "shops_with_data": 6,
+      "shops_complaining": 2,
+      "shops_praising": 3,
+      "raw": {
+       "mentions": 42,
+       "pos": 26,
+       "neg": 16,
+       "text_reviews": 303
+      }
      },
      "wait time": {
-      "mentions": 45,
-      "pos": 29,
-      "neg": 16
+      "mentions": 11,
+      "pos": 8,
+      "neg": 3,
+      "mention_rate": 0.0921,
+      "complaint_rate": 0.0255,
+      "praise_rate": 0.0666,
+      "negative_share": 0.3833,
+      "positive_share": 0.6167,
+      "shops_with_data": 4,
+      "shops_complaining": 0,
+      "shops_praising": 2,
+      "raw": {
+       "mentions": 45,
+       "pos": 29,
+       "neg": 16,
+       "text_reviews": 303
+      }
      },
      "hours": {
-      "mentions": 12,
-      "pos": 11,
-      "neg": 1
+      "mentions": 4,
+      "pos": 3,
+      "neg": 1,
+      "mention_rate": 0.0288,
+      "complaint_rate": 0.0069,
+      "praise_rate": 0.0218,
+      "negative_share": 0.3333,
+      "positive_share": 0.6667,
+      "shops_with_data": 3,
+      "shops_complaining": 0,
+      "shops_praising": 1,
+      "raw": {
+       "mentions": 12,
+       "pos": 11,
+       "neg": 1,
+       "text_reviews": 303
+      }
      },
      "seating/space": {
-      "mentions": 68,
-      "pos": 54,
-      "neg": 14
+      "mentions": 27,
+      "pos": 23,
+      "neg": 4,
+      "mention_rate": 0.1836,
+      "complaint_rate": 0.0316,
+      "praise_rate": 0.152,
+      "negative_share": 0.3333,
+      "positive_share": 0.6667,
+      "shops_with_data": 6,
+      "shops_complaining": 1,
+      "shops_praising": 3,
+      "raw": {
+       "mentions": 68,
+       "pos": 54,
+       "neg": 14,
+       "text_reviews": 303
+      }
      },
      "cups/straws/packaging": {
-      "mentions": 10,
-      "pos": 6,
-      "neg": 4
+      "mentions": 2,
+      "pos": 1,
+      "neg": 1,
+      "mention_rate": 0.0175,
+      "complaint_rate": 0.0088,
+      "praise_rate": 0.0088,
+      "negative_share": 0.5,
+      "positive_share": 0.5,
+      "shops_with_data": 1,
+      "shops_complaining": 0,
+      "shops_praising": 0,
+      "raw": {
+       "mentions": 10,
+       "pos": 6,
+       "neg": 4,
+       "text_reviews": 303
+      }
      },
      "music/vibe": {
-      "mentions": 93,
-      "pos": 85,
-      "neg": 8
+      "mentions": 47,
+      "pos": 44,
+      "neg": 3,
+      "mention_rate": 0.3242,
+      "complaint_rate": 0.0217,
+      "praise_rate": 0.3024,
+      "negative_share": 0.0714,
+      "positive_share": 0.9286,
+      "shops_with_data": 6,
+      "shops_complaining": 0,
+      "shops_praising": 5,
+      "raw": {
+       "mentions": 93,
+       "pos": 85,
+       "neg": 8,
+       "text_reviews": 303
+      }
      },
      "staff/service": {
-      "mentions": 101,
-      "pos": 87,
-      "neg": 14
+      "mentions": 52,
+      "pos": 47,
+      "neg": 5,
+      "mention_rate": 0.378,
+      "complaint_rate": 0.0399,
+      "praise_rate": 0.3381,
+      "negative_share": 0.1111,
+      "positive_share": 0.8889,
+      "shops_with_data": 6,
+      "shops_complaining": 0,
+      "shops_praising": 4,
+      "raw": {
+       "mentions": 101,
+       "pos": 87,
+       "neg": 14,
+       "text_reviews": 303
+      }
      },
      "cleanliness": {
-      "mentions": 27,
-      "pos": 26,
-      "neg": 1
+      "mentions": 9,
+      "pos": 9,
+      "neg": 0,
+      "mention_rate": 0.0727,
+      "complaint_rate": 0.0,
+      "praise_rate": 0.0727,
+      "negative_share": 0.0,
+      "positive_share": 1.0,
+      "shops_with_data": 5,
+      "shops_complaining": 0,
+      "shops_praising": 3,
+      "raw": {
+       "mentions": 27,
+       "pos": 26,
+       "neg": 1,
+       "text_reviews": 303
+      }
      },
      "ordering/app": {
-      "mentions": 26,
-      "pos": 21,
-      "neg": 5
+      "mentions": 7,
+      "pos": 5,
+      "neg": 2,
+      "mention_rate": 0.051,
+      "complaint_rate": 0.0149,
+      "praise_rate": 0.0361,
+      "negative_share": 0.2917,
+      "positive_share": 0.7083,
+      "shops_with_data": 2,
+      "shops_complaining": 0,
+      "shops_praising": 0,
+      "raw": {
+       "mentions": 26,
+       "pos": 21,
+       "neg": 5,
+       "text_reviews": 303
+      }
      }
     },
+    "segments": [
+     {
+      "segment": "regulars",
+      "mentions": 25,
+      "share": 0.1811,
+      "n": 136,
+      "shops_agreeing": 6,
+      "level": "Strong",
+      "raw": {
+       "mentions": 49,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "studiers/remote workers",
+      "mentions": 21,
+      "share": 0.1317,
+      "n": 136,
+      "shops_agreeing": 3,
+      "level": "Fair",
+      "raw": {
+       "mentions": 33,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "friends/groups",
+      "mentions": 15,
+      "share": 0.1077,
+      "n": 136,
+      "shops_agreeing": 5,
+      "level": "Strong",
+      "raw": {
+       "mentions": 41,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "first-timers",
+      "mentions": 9,
+      "share": 0.0742,
+      "n": 136,
+      "shops_agreeing": 2,
+      "level": "Fair",
+      "raw": {
+       "mentions": 27,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "students",
+      "mentions": 10,
+      "share": 0.0687,
+      "n": 136,
+      "shops_agreeing": 2,
+      "level": "Fair",
+      "raw": {
+       "mentions": 19,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "tourists/visitors",
+      "mentions": 8,
+      "share": 0.0575,
+      "n": 136,
+      "shops_agreeing": 2,
+      "level": "Fair",
+      "raw": {
+       "mentions": 21,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "couples",
+      "mentions": 5,
+      "share": 0.0304,
+      "n": 136,
+      "shops_agreeing": 2,
+      "level": "Fair",
+      "raw": {
+       "mentions": 13,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "families",
+      "mentions": 3,
+      "share": 0.0218,
+      "n": 136,
+      "shops_agreeing": 1,
+      "level": "Fair",
+      "raw": {
+       "mentions": 8,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "dairy-free/vegan",
+      "mentions": 2,
+      "share": 0.0139,
+      "n": 136,
+      "shops_agreeing": 0,
+      "level": "Fair",
+      "raw": {
+       "mentions": 4,
+       "text_reviews": 303
+      }
+     },
+     {
+      "segment": "health-conscious",
+      "mentions": 2,
+      "share": 0.0139,
+      "n": 136,
+      "shops_agreeing": 1,
+      "level": "Fair",
+      "raw": {
+       "mentions": 3,
+       "text_reviews": 303
+      }
+     }
+    ],
     "segment_totals": {
-     "regulars": 49,
-     "friends/groups": 41,
-     "studiers/remote workers": 33,
-     "first-timers": 27,
-     "tourists/visitors": 21,
-     "students": 19,
-     "couples": 13,
-     "families": 8,
-     "dairy-free/vegan": 4,
-     "health-conscious": 3
+     "regulars": 25,
+     "studiers/remote workers": 21,
+     "friends/groups": 15,
+     "first-timers": 9,
+     "students": 10,
+     "tourists/visitors": 8,
+     "couples": 5,
+     "families": 3,
+     "dairy-free/vegan": 2,
+     "health-conscious": 2
     },
     "labeling_complaints": 1,
-    "median_owner_reply_rate": 0.04,
+    "median_owner_reply_rate": 0.07,
+    "median_owner_reply_rate_raw": 0.04,
+    "claims": [
+     {
+      "id": "theme:taste",
+      "kind": "complaint",
+      "label": "taste",
+      "n": 98,
+      "n_unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.1907,
+      "range_90": {
+       "low": 0.1321,
+       "high": 0.2673,
+       "n_effective": 90.2
+      },
+      "raw": {
+       "complaints": 46,
+       "comments": 213
+      }
+     },
+     {
+      "id": "love:taste",
+      "kind": "praise",
+      "label": "taste",
+      "n": 98,
+      "n_unit": "comments",
+      "shops_agreeing": 3,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.8093,
+      "range_90": {
+       "low": 0.7327,
+       "high": 0.8679,
+       "n_effective": 90.2
+      },
+      "raw": {
+       "praise": 167,
+       "comments": 213
+      }
+     },
+     {
+      "id": "theme:sweetness control",
+      "kind": "complaint",
+      "label": "sweetness control",
+      "n": 20,
+      "n_unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 5,
+      "level": "Thin",
+      "share": 0.3733,
+      "range_90": {
+       "low": 0.2176,
+       "high": 0.5607,
+       "n_effective": 19.0
+      },
+      "raw": {
+       "complaints": 20,
+       "comments": 51
+      }
+     },
+     {
+      "id": "love:sweetness control",
+      "kind": "praise",
+      "label": "sweetness control",
+      "n": 20,
+      "n_unit": "comments",
+      "shops_agreeing": 3,
+      "shops_total": 5,
+      "level": "Fair",
+      "share": 0.6267,
+      "range_90": {
+       "low": 0.4393,
+       "high": 0.7824,
+       "n_effective": 19.0
+      },
+      "raw": {
+       "praise": 31,
+       "comments": 51
+      }
+     },
+     {
+      "id": "theme:toppings/texture",
+      "kind": "complaint",
+      "label": "toppings/texture",
+      "n": 21,
+      "n_unit": "comments",
+      "shops_agreeing": 1,
+      "shops_total": 5,
+      "level": "Thin",
+      "share": 0.2186,
+      "range_90": {
+       "low": 0.0905,
+       "high": 0.4403,
+       "n_effective": 13.6
+      },
+      "raw": {
+       "complaints": 15,
+       "comments": 51
+      }
+     },
+     {
+      "id": "love:toppings/texture",
+      "kind": "praise",
+      "label": "toppings/texture",
+      "n": 21,
+      "n_unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 5,
+      "level": "Thin",
+      "share": 0.7814,
+      "range_90": {
+       "low": 0.5597,
+       "high": 0.9095,
+       "n_effective": 13.6
+      },
+      "raw": {
+       "praise": 36,
+       "comments": 51
+      }
+     },
+     {
+      "id": "theme:price/value",
+      "kind": "complaint",
+      "label": "price/value",
+      "n": 22,
+      "n_unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Thin",
+      "share": 0.325,
+      "range_90": {
+       "low": 0.1833,
+       "high": 0.508,
+       "n_effective": 20.2
+      },
+      "raw": {
+       "complaints": 16,
+       "comments": 42
+      }
+     },
+     {
+      "id": "love:price/value",
+      "kind": "praise",
+      "label": "price/value",
+      "n": 22,
+      "n_unit": "comments",
+      "shops_agreeing": 3,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.675,
+      "range_90": {
+       "low": 0.492,
+       "high": 0.8167,
+       "n_effective": 20.2
+      },
+      "raw": {
+       "praise": 26,
+       "comments": 42
+      }
+     },
+     {
+      "id": "theme:wait time",
+      "kind": "complaint",
+      "label": "wait time",
+      "n": 11,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 4,
+      "level": "Thin",
+      "share": 0.3833,
+      "range_90": {
+       "low": 0.1654,
+       "high": 0.6609,
+       "n_effective": 7.9
+      },
+      "raw": {
+       "complaints": 16,
+       "comments": 45
+      }
+     },
+     {
+      "id": "love:wait time",
+      "kind": "praise",
+      "label": "wait time",
+      "n": 11,
+      "n_unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 4,
+      "level": "Thin",
+      "share": 0.6167,
+      "range_90": {
+       "low": 0.3391,
+       "high": 0.8346,
+       "n_effective": 7.9
+      },
+      "raw": {
+       "praise": 29,
+       "comments": 45
+      }
+     },
+     {
+      "id": "theme:hours",
+      "kind": "complaint",
+      "label": "hours",
+      "n": 4,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 3,
+      "level": "Thin",
+      "share": 0.3333,
+      "range_90": {
+       "low": 0.0879,
+       "high": 0.7218,
+       "n_effective": 3.6
+      },
+      "raw": {
+       "complaints": 1,
+       "comments": 12
+      }
+     },
+     {
+      "id": "love:hours",
+      "kind": "praise",
+      "label": "hours",
+      "n": 4,
+      "n_unit": "comments",
+      "shops_agreeing": 1,
+      "shops_total": 3,
+      "level": "Thin",
+      "share": 0.6667,
+      "range_90": {
+       "low": 0.2782,
+       "high": 0.9121,
+       "n_effective": 3.6
+      },
+      "raw": {
+       "praise": 11,
+       "comments": 12
+      }
+     },
+     {
+      "id": "theme:seating/space",
+      "kind": "complaint",
+      "label": "seating/space",
+      "n": 27,
+      "n_unit": "comments",
+      "shops_agreeing": 1,
+      "shops_total": 6,
+      "level": "Thin",
+      "share": 0.3333,
+      "range_90": {
+       "low": 0.1708,
+       "high": 0.5483,
+       "n_effective": 14.5
+      },
+      "raw": {
+       "complaints": 14,
+       "comments": 68
+      }
+     },
+     {
+      "id": "love:seating/space",
+      "kind": "praise",
+      "label": "seating/space",
+      "n": 27,
+      "n_unit": "comments",
+      "shops_agreeing": 3,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.6667,
+      "range_90": {
+       "low": 0.4517,
+       "high": 0.8292,
+       "n_effective": 14.5
+      },
+      "raw": {
+       "praise": 54,
+       "comments": 68
+      }
+     },
+     {
+      "id": "theme:cups/straws/packaging",
+      "kind": "complaint",
+      "label": "cups/straws/packaging",
+      "n": 2,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 1,
+      "level": "Thin",
+      "share": 0.5,
+      "range_90": {
+       "low": 0.1209,
+       "high": 0.8791,
+       "n_effective": 2.0
+      },
+      "raw": {
+       "complaints": 4,
+       "comments": 10
+      }
+     },
+     {
+      "id": "love:cups/straws/packaging",
+      "kind": "praise",
+      "label": "cups/straws/packaging",
+      "n": 2,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 1,
+      "level": "Thin",
+      "share": 0.5,
+      "range_90": {
+       "low": 0.1209,
+       "high": 0.8791,
+       "n_effective": 2.0
+      },
+      "raw": {
+       "praise": 6,
+       "comments": 10
+      }
+     },
+     {
+      "id": "theme:music/vibe",
+      "kind": "complaint",
+      "label": "music/vibe",
+      "n": 47,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0714,
+      "range_90": {
+       "low": 0.025,
+       "high": 0.1878,
+       "n_effective": 30.5
+      },
+      "raw": {
+       "complaints": 8,
+       "comments": 93
+      }
+     },
+     {
+      "id": "love:music/vibe",
+      "kind": "praise",
+      "label": "music/vibe",
+      "n": 47,
+      "n_unit": "comments",
+      "shops_agreeing": 5,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.9286,
+      "range_90": {
+       "low": 0.8122,
+       "high": 0.975,
+       "n_effective": 30.5
+      },
+      "raw": {
+       "praise": 85,
+       "comments": 93
+      }
+     },
+     {
+      "id": "theme:staff/service",
+      "kind": "complaint",
+      "label": "staff/service",
+      "n": 52,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.1111,
+      "range_90": {
+       "low": 0.0555,
+       "high": 0.2099,
+       "n_effective": 46.0
+      },
+      "raw": {
+       "complaints": 14,
+       "comments": 101
+      }
+     },
+     {
+      "id": "love:staff/service",
+      "kind": "praise",
+      "label": "staff/service",
+      "n": 52,
+      "n_unit": "comments",
+      "shops_agreeing": 4,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.8889,
+      "range_90": {
+       "low": 0.7901,
+       "high": 0.9445,
+       "n_effective": 46.0
+      },
+      "raw": {
+       "praise": 87,
+       "comments": 101
+      }
+     },
+     {
+      "id": "theme:cleanliness",
+      "kind": "complaint",
+      "label": "cleanliness",
+      "n": 9,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 5,
+      "level": "Thin",
+      "share": 0.0,
+      "range_90": {
+       "low": 0.0,
+       "high": 0.2651,
+       "n_effective": 7.5
+      },
+      "raw": {
+       "complaints": 1,
+       "comments": 27
+      }
+     },
+     {
+      "id": "love:cleanliness",
+      "kind": "praise",
+      "label": "cleanliness",
+      "n": 9,
+      "n_unit": "comments",
+      "shops_agreeing": 3,
+      "shops_total": 5,
+      "level": "Fair",
+      "share": 1.0,
+      "range_90": {
+       "low": 0.7349,
+       "high": 1.0,
+       "n_effective": 7.5
+      },
+      "raw": {
+       "praise": 26,
+       "comments": 27
+      }
+     },
+     {
+      "id": "theme:ordering/app",
+      "kind": "complaint",
+      "label": "ordering/app",
+      "n": 7,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 2,
+      "level": "Thin",
+      "share": 0.2917,
+      "range_90": {
+       "low": 0.1018,
+       "high": 0.5995,
+       "n_effective": 6.9
+      },
+      "raw": {
+       "complaints": 5,
+       "comments": 26
+      }
+     },
+     {
+      "id": "love:ordering/app",
+      "kind": "praise",
+      "label": "ordering/app",
+      "n": 7,
+      "n_unit": "comments",
+      "shops_agreeing": 0,
+      "shops_total": 2,
+      "level": "Thin",
+      "share": 0.7083,
+      "range_90": {
+       "low": 0.4005,
+       "high": 0.8982,
+       "n_effective": 6.9
+      },
+      "raw": {
+       "praise": 21,
+       "comments": 26
+      }
+     },
+     {
+      "id": "who:families",
+      "kind": "customer group",
+      "label": "families",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 1,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0218,
+      "range_90": {
+       "low": 0.0086,
+       "high": 0.0543,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 8,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:friends/groups",
+      "kind": "customer group",
+      "label": "friends/groups",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 5,
+      "shops_total": 6,
+      "level": "Strong",
+      "share": 0.1077,
+      "range_90": {
+       "low": 0.0709,
+       "high": 0.1603,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 41,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:regulars",
+      "kind": "customer group",
+      "label": "regulars",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 6,
+      "shops_total": 6,
+      "level": "Strong",
+      "share": 0.1811,
+      "range_90": {
+       "low": 0.1325,
+       "high": 0.2425,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 49,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:first-timers",
+      "kind": "customer group",
+      "label": "first-timers",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0742,
+      "range_90": {
+       "low": 0.0446,
+       "high": 0.121,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 27,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:dairy-free/vegan",
+      "kind": "customer group",
+      "label": "dairy-free/vegan",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 0,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0139,
+      "range_90": {
+       "low": 0.0044,
+       "high": 0.043,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 4,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:tourists/visitors",
+      "kind": "customer group",
+      "label": "tourists/visitors",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0575,
+      "range_90": {
+       "low": 0.0322,
+       "high": 0.1007,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 21,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:students",
+      "kind": "customer group",
+      "label": "students",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0687,
+      "range_90": {
+       "low": 0.0404,
+       "high": 0.1143,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 19,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:studiers/remote workers",
+      "kind": "customer group",
+      "label": "studiers/remote workers",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 3,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.1317,
+      "range_90": {
+       "low": 0.0905,
+       "high": 0.1877,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 33,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:couples",
+      "kind": "customer group",
+      "label": "couples",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0304,
+      "range_90": {
+       "low": 0.0137,
+       "high": 0.066,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 13,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:health-conscious",
+      "kind": "customer group",
+      "label": "health-conscious",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 1,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.0139,
+      "range_90": {
+       "low": 0.0044,
+       "high": 0.043,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 3,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "hours:late_night",
+      "kind": "hours",
+      "label": "open past 10 PM on weeknights",
+      "n": 19,
+      "n_unit": "shops",
+      "shops_agreeing": 16,
+      "shops_total": 19,
+      "level": "Fair",
+      "share": 0.1579,
+      "range_90": null,
+      "raw": {
+       "open_late": 3,
+       "shops": 19
+      }
+     },
+     {
+      "id": "reply:owner_replies",
+      "kind": "owner replies",
+      "label": "owners reply to under half their reviews",
+      "n": 158,
+      "n_unit": "reviews",
+      "shops_agreeing": 5,
+      "shops_total": 6,
+      "level": "Strong",
+      "share": 0.07,
+      "range_90": null,
+      "raw": {
+       "median_reply_rate": 0.04
+      }
+     },
+     {
+      "id": "menu:diet",
+      "kind": "menu",
+      "label": "menus with no dairy-free option",
+      "n": 6,
+      "n_unit": "menus",
+      "shops_agreeing": 5,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": 0.8333,
+      "range_90": {
+       "low": 0.4976,
+       "high": 0.9619,
+       "n_effective": 6
+      },
+      "raw": {
+       "menus": 6,
+       "menus_without": 5
+      }
+     },
+     {
+      "id": "price",
+      "kind": "price",
+      "label": "typical posted price",
+      "n": 4,
+      "n_unit": "menus",
+      "shops_agreeing": 4,
+      "shops_total": 6,
+      "level": "Fair",
+      "share": null,
+      "range_90": null,
+      "raw": {
+       "median": 6.3
+      }
+     },
+     {
+      "id": "crowd",
+      "kind": "crowd",
+      "label": "popular and well rated shops",
+      "n": 19,
+      "n_unit": "shops",
+      "shops_agreeing": 7,
+      "shops_total": 19,
+      "level": "Fair",
+      "share": 0.3684,
+      "range_90": null,
+      "raw": {
+       "shops_listed": 20
+      }
+     }
+    ],
     "opportunities": [
      {
       "id": "theme:taste",
       "kind": "theme",
       "label": "taste",
-      "demand": 213,
+      "demand": 72.2,
+      "demand_raw": 213,
       "failing_share": 0.33,
-      "evidence": "46 complaints, 2 of 6 shops with repeat complaints",
-      "score": 70.3
+      "evidence": "18 complaints in the window, 2 of 6 shops with repeat complaints",
+      "score": 23.8
      },
      {
       "id": "hours:late_night",
       "kind": "hours",
       "label": "open past 10 PM",
-      "demand": 45,
-      "failing_share": 0.85,
-      "evidence": "45 hours/study mentions; past 10 PM per day: mon 3, tue 3, wed 3, thu 3, fri 6, sat 6, sun 3",
-      "score": 38.2
-     },
-     {
-      "id": "theme:sweetness control",
-      "kind": "theme",
-      "label": "sweetness control",
-      "demand": 51,
-      "failing_share": 0.6,
-      "evidence": "20 complaints, 3 of 5 shops with repeat complaints",
-      "score": 30.6
-     },
-     {
-      "id": "theme:seating/space",
-      "kind": "theme",
-      "label": "seating/space",
-      "demand": 68,
-      "failing_share": 0.33,
-      "evidence": "14 complaints, 2 of 6 shops with repeat complaints",
-      "score": 22.4
-     },
-     {
-      "id": "theme:price/value",
-      "kind": "theme",
-      "label": "price/value",
-      "demand": 42,
-      "failing_share": 0.5,
-      "evidence": "16 complaints, 3 of 6 shops with repeat complaints",
-      "score": 21.0
-     },
-     {
-      "id": "theme:toppings/texture",
-      "kind": "theme",
-      "label": "toppings/texture",
-      "demand": 51,
-      "failing_share": 0.4,
-      "evidence": "15 complaints, 2 of 5 shops with repeat complaints",
-      "score": 20.4
+      "demand": 16.1,
+      "demand_raw": 25,
+      "failing_share": 0.84,
+      "evidence": "25 hours/study mentions in the window; past 10 PM per day: mon 3, tue 3, wed 3, thu 3, fri 6, sat 6, sun 3",
+      "score": 13.5
      },
      {
       "id": "reply:owner_replies",
       "kind": "owner replies",
       "label": "owner replies to reviews",
-      "demand": 24,
-      "failing_share": 0.67,
-      "evidence": "median reply rate 4%; 24 fetched 1-2 star reviews",
-      "score": 16.1
+      "demand": 8.1,
+      "demand_raw": 12,
+      "failing_share": 0.83,
+      "evidence": "median reply rate 7%; 12 1-2 star reviews in the window",
+      "score": 6.7
      },
      {
-      "id": "theme:music/vibe",
+      "id": "theme:sweetness control",
       "kind": "theme",
-      "label": "music/vibe",
-      "demand": 93,
-      "failing_share": 0.17,
-      "evidence": "8 complaints, 1 of 6 shops with repeat complaints",
-      "score": 15.8
+      "label": "sweetness control",
+      "demand": 15.0,
+      "demand_raw": 51,
+      "failing_share": 0.4,
+      "evidence": "8 complaints in the window, 2 of 5 shops with repeat complaints",
+      "score": 6.0
      },
      {
-      "id": "theme:wait time",
+      "id": "theme:price/value",
       "kind": "theme",
-      "label": "wait time",
-      "demand": 45,
+      "label": "price/value",
+      "demand": 16.2,
+      "demand_raw": 42,
       "failing_share": 0.33,
-      "evidence": "16 complaints, 2 of 6 shops with repeat complaints",
-      "score": 14.9
+      "evidence": "6 complaints in the window, 2 of 6 shops with repeat complaints",
+      "score": 5.3
+     },
+     {
+      "id": "theme:toppings/texture",
+      "kind": "theme",
+      "label": "toppings/texture",
+      "demand": 17.0,
+      "demand_raw": 51,
+      "failing_share": 0.2,
+      "evidence": "5 complaints in the window, 1 of 5 shops with repeat complaints",
+      "score": 3.4
+     },
+     {
+      "id": "theme:seating/space",
+      "kind": "theme",
+      "label": "seating/space",
+      "demand": 18.4,
+      "demand_raw": 68,
+      "failing_share": 0.17,
+      "evidence": "4 complaints in the window, 1 of 6 shops with repeat complaints",
+      "score": 3.1
      },
      {
       "id": "menu:diet",
       "kind": "menu",
       "label": "dairy-free / vegan / low-sugar trust",
-      "demand": 8,
+      "demand": 3.7,
+      "demand_raw": 5,
       "failing_share": 0.83,
-      "evidence": "8 diet/health mentions; 5 of 6 menus show no dairy-free option",
-      "score": 6.6
-     },
-     {
-      "id": "theme:cups/straws/packaging",
-      "kind": "theme",
-      "label": "cups/straws/packaging",
-      "demand": 10,
-      "failing_share": 0.2,
-      "evidence": "4 complaints, 1 of 5 shops with repeat complaints",
-      "score": 2.0
+      "menus": 6,
+      "menus_without": 5,
+      "evidence": "5 diet/health mentions in the window; 5 of 6 menus show no dairy-free option",
+      "score": 3.1
      }
     ],
     "vulnerable": [
      {
       "name": "Boba Up",
-      "why": "last-30-day average 3.6 vs 4.5 overall (n=5)"
+      "why": "possible dip: a dip this deep happens about 1 time in 8 by chance (5 reviews)"
      },
      {
       "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-      "why": "above-median review count (600) with below-median rating (4.3)"
+      "why": "more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3)"
      },
      {
       "name": "Dont Yell At Me",
-      "why": "last-30-day average 2.3 vs 4.4 overall (n=3)"
+      "why": "unusual dip: a dip this deep happens about 1 time in 303 by chance (3 reviews)"
      }
     ],
     "today": "2026-12-12",
@@ -3674,25 +5201,40 @@
        {
         "competitor": "Boba Up",
         "value": "mixed",
-        "count": 21,
-        "pos": 11,
-        "neg": 10,
+        "count": 9,
+        "pos": 7,
+        "neg": 2,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 11,
+         "neg": 10
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
         "value": "mixed",
-        "count": 41,
-        "pos": 25,
-        "neg": 16,
+        "count": 21,
+        "pos": 14,
+        "neg": 7,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 25,
+         "neg": 16
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 42,
-        "pos": 40,
-        "neg": 2,
+        "count": 21,
+        "pos": 20,
+        "neg": 1,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 40,
+         "neg": 2
+        },
         "excerpt": {
          "rival": "Tea Republik",
          "text": "The lavender london fog is delicious",
@@ -3702,24 +5244,34 @@
        },
        {
         "competitor": "Dont Yell At Me",
-        "value": "praised",
-        "count": 43,
-        "pos": 35,
-        "neg": 8,
-        "excerpt": {
-         "rival": "Dont Yell At Me",
-         "text": "Their creme brulee drink is amazing",
-         "source": "Google",
-         "month": "2026-10"
-        }
+        "value": "mixed",
+        "count": 14,
+        "pos": 9,
+        "neg": 5,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 35,
+         "neg": 8
+        },
+        "excerpt": null
        },
        {
         "competitor": "MACU TEA",
         "value": "praised",
-        "count": 49,
-        "pos": 40,
-        "neg": 9,
-        "excerpt": null
+        "count": 16,
+        "pos": 14,
+        "neg": 2,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 40,
+         "neg": 9
+        },
+        "excerpt": {
+         "rival": "MACU TEA",
+         "text": "Tasty drinks",
+         "source": "Google",
+         "month": "2026-10"
+        }
        },
        {
         "competitor": "OH! Bear Cafe & TeaHouse",
@@ -3727,6 +5279,11 @@
         "count": 17,
         "pos": 16,
         "neg": 1,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 16,
+         "neg": 1
+        },
         "excerpt": {
          "rival": "OH! Bear Cafe & TeaHouse",
          "text": "The coffee is well‑crafted and enjoyable.",
@@ -3742,9 +5299,14 @@
        {
         "competitor": "Boba Up",
         "value": "complained",
-        "count": 8,
-        "pos": 2,
-        "neg": 6,
+        "count": 5,
+        "pos": 0,
+        "neg": 5,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 2,
+         "neg": 6
+        },
         "excerpt": {
          "rival": "Boba Up",
          "text": "The lychee jelly is a bit too sweet but everything else was good.",
@@ -3754,18 +5316,28 @@
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "mixed",
-        "count": 9,
-        "pos": 7,
-        "neg": 2,
+        "value": "praised",
+        "count": 4,
+        "pos": 4,
+        "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 7,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 11,
-        "pos": 9,
-        "neg": 2,
+        "count": 5,
+        "pos": 4,
+        "neg": 1,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 9,
+         "neg": 2
+        },
         "excerpt": {
          "rival": "Tea Republik",
          "text": "It is also super customizable with milk, sweetness, etc., which is great.",
@@ -3776,23 +5348,28 @@
        {
         "competitor": "Dont Yell At Me",
         "value": "complained",
-        "count": 11,
-        "pos": 5,
-        "neg": 6,
+        "count": 3,
+        "pos": 1,
+        "neg": 2,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 5,
+         "neg": 6
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
-        "value": "mixed",
-        "count": 12,
-        "pos": 8,
-        "neg": 4,
-        "excerpt": {
-         "rival": "MACU TEA",
-         "text": "At a reduced sweetness, it was still a tad too sweet for me.",
-         "source": "Yelp",
-         "month": "2025-11"
-        }
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 8,
+         "neg": 4
+        },
+        "excerpt": null
        },
        {
         "competitor": "OH! Bear Cafe & TeaHouse",
@@ -3800,6 +5377,11 @@
         "count": 0,
         "pos": 0,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 0,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -3810,9 +5392,14 @@
        {
         "competitor": "Boba Up",
         "value": "praised",
-        "count": 20,
-        "pos": 16,
-        "neg": 4,
+        "count": 7,
+        "pos": 6,
+        "neg": 1,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 16,
+         "neg": 4
+        },
         "excerpt": {
          "rival": "Boba Up",
          "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
@@ -3823,9 +5410,14 @@
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
         "value": "mixed",
-        "count": 5,
+        "count": 4,
         "pos": 3,
-        "neg": 2,
+        "neg": 1,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 3,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
@@ -3834,14 +5426,24 @@
         "count": 0,
         "pos": 0,
         "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 0,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
         "value": "complained",
-        "count": 15,
-        "pos": 7,
-        "neg": 8,
+        "count": 4,
+        "pos": 2,
+        "neg": 2,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 7,
+         "neg": 8
+        },
         "excerpt": {
          "rival": "Dont Yell At Me",
          "text": "boba is chewy but definitely not freshly made",
@@ -3852,9 +5454,14 @@
        {
         "competitor": "MACU TEA",
         "value": "praised",
-        "count": 10,
-        "pos": 9,
+        "count": 5,
+        "pos": 4,
         "neg": 1,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 9,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
@@ -3863,6 +5470,11 @@
         "count": 1,
         "pos": 1,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 1,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -3872,31 +5484,41 @@
       "cells": [
        {
         "competitor": "Boba Up",
-        "value": "praised",
-        "count": 11,
-        "pos": 9,
-        "neg": 2,
+        "value": "mixed",
+        "count": 4,
+        "pos": 3,
+        "neg": 1,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 9,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "mixed",
-        "count": 9,
-        "pos": 5,
-        "neg": 4,
-        "excerpt": {
-         "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-         "text": "a little overpriced for just one mochi",
-         "source": "Yelp",
-         "month": "2025-01"
-        }
+        "value": "praised",
+        "count": 5,
+        "pos": 4,
+        "neg": 1,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 5,
+         "neg": 4
+        },
+        "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "complained",
-        "count": 6,
-        "pos": 3,
-        "neg": 3,
+        "count": 4,
+        "pos": 2,
+        "neg": 2,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 3,
+         "neg": 3
+        },
         "excerpt": {
          "rival": "Tea Republik",
          "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
@@ -3907,17 +5529,27 @@
        {
         "competitor": "Dont Yell At Me",
         "value": "complained",
-        "count": 6,
-        "pos": 1,
-        "neg": 5,
+        "count": 2,
+        "pos": 0,
+        "neg": 2,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 1,
+         "neg": 5
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
-        "value": "mixed",
-        "count": 7,
-        "pos": 5,
-        "neg": 2,
+        "value": "praised",
+        "count": 4,
+        "pos": 4,
+        "neg": 0,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 5,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
@@ -3926,6 +5558,11 @@
         "count": 3,
         "pos": 3,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 3,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -3935,24 +5572,29 @@
       "cells": [
        {
         "competitor": "Boba Up",
-        "value": "mixed",
-        "count": 7,
-        "pos": 5,
-        "neg": 2,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 5,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "complained",
-        "count": 7,
-        "pos": 1,
-        "neg": 6,
-        "excerpt": {
-         "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-         "text": "it did indeed take 50 minutes to make",
-         "source": "Yelp",
-         "month": "2024-11"
-        }
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 1,
+         "neg": 6
+        },
+        "excerpt": null
        },
        {
         "competitor": "Tea Republik",
@@ -3960,22 +5602,37 @@
         "count": 2,
         "pos": 2,
         "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 2,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
-        "value": "praised",
-        "count": 16,
-        "pos": 13,
-        "neg": 3,
+        "value": "mixed",
+        "count": 3,
+        "pos": 2,
+        "neg": 1,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 13,
+         "neg": 3
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
-        "value": "mixed",
-        "count": 12,
-        "pos": 8,
-        "neg": 4,
+        "value": "praised",
+        "count": 5,
+        "pos": 4,
+        "neg": 1,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 8,
+         "neg": 4
+        },
         "excerpt": null
        },
        {
@@ -3984,6 +5641,11 @@
         "count": 1,
         "pos": 0,
         "neg": 1,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 0,
+         "neg": 1
+        },
         "excerpt": null
        }
       ]
@@ -3994,33 +5656,53 @@
        {
         "competitor": "Boba Up",
         "value": "praised",
-        "count": 3,
-        "pos": 3,
+        "count": 2,
+        "pos": 2,
         "neg": 0,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 3,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "praised",
-        "count": 4,
-        "pos": 4,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
         "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 4,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 3,
-        "pos": 3,
+        "count": 1,
+        "pos": 1,
         "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 3,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
-        "value": "praised",
-        "count": 1,
-        "pos": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
         "neg": 0,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 1,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
@@ -4029,6 +5711,11 @@
         "count": 0,
         "pos": 0,
         "neg": 0,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 0,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
@@ -4037,6 +5724,11 @@
         "count": 1,
         "pos": 0,
         "neg": 1,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 0,
+         "neg": 1
+        },
         "excerpt": null
        }
       ]
@@ -4046,42 +5738,67 @@
       "cells": [
        {
         "competitor": "Boba Up",
-        "value": "mixed",
-        "count": 11,
-        "pos": 7,
-        "neg": 4,
+        "value": "complained",
+        "count": 4,
+        "pos": 2,
+        "neg": 2,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 7,
+         "neg": 4
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
         "value": "praised",
-        "count": 20,
-        "pos": 20,
+        "count": 11,
+        "pos": 11,
         "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 20,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 11,
-        "pos": 9,
-        "neg": 2,
+        "count": 7,
+        "pos": 7,
+        "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 9,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
-        "value": "mixed",
-        "count": 19,
-        "pos": 13,
-        "neg": 6,
+        "value": "praised",
+        "count": 2,
+        "pos": 2,
+        "neg": 0,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 13,
+         "neg": 6
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
-        "value": "praised",
-        "count": 5,
-        "pos": 4,
+        "value": "complained",
+        "count": 1,
+        "pos": 0,
         "neg": 1,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 4,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
@@ -4090,6 +5807,11 @@
         "count": 2,
         "pos": 1,
         "neg": 1,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 1,
+         "neg": 1
+        },
         "excerpt": null
        }
       ]
@@ -4099,42 +5821,67 @@
       "cells": [
        {
         "competitor": "Boba Up",
-        "value": "complained",
-        "count": 2,
-        "pos": 1,
-        "neg": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 1,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "complained",
-        "count": 2,
-        "pos": 1,
-        "neg": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 1,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
-        "value": "praised",
-        "count": 1,
-        "pos": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
         "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 1,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
-        "value": "praised",
-        "count": 1,
-        "pos": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
         "neg": 0,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 1,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
         "value": "complained",
-        "count": 4,
-        "pos": 2,
-        "neg": 2,
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 2,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
@@ -4143,6 +5890,11 @@
         "count": 0,
         "pos": 0,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 0,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -4153,42 +5905,72 @@
        {
         "competitor": "Boba Up",
         "value": "praised",
-        "count": 10,
-        "pos": 10,
+        "count": 4,
+        "pos": 4,
         "neg": 0,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 10,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
         "value": "praised",
-        "count": 8,
-        "pos": 8,
+        "count": 4,
+        "pos": 4,
         "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 8,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 41,
-        "pos": 39,
+        "count": 21,
+        "pos": 19,
         "neg": 2,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 39,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
         "value": "mixed",
-        "count": 10,
-        "pos": 7,
-        "neg": 3,
+        "count": 3,
+        "pos": 2,
+        "neg": 1,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 7,
+         "neg": 3
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
-        "value": "mixed",
-        "count": 14,
-        "pos": 11,
-        "neg": 3,
-        "excerpt": null
+        "value": "praised",
+        "count": 5,
+        "pos": 5,
+        "neg": 0,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 11,
+         "neg": 3
+        },
+        "excerpt": {
+         "rival": "MACU TEA",
+         "text": "Pleasant ambiance, soft music, good for getting some work done.",
+         "source": "Google",
+         "month": "2026-10"
+        }
        },
        {
         "competitor": "OH! Bear Cafe & TeaHouse",
@@ -4196,6 +5978,11 @@
         "count": 10,
         "pos": 10,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 10,
+         "neg": 0
+        },
         "excerpt": {
          "rival": "OH! Bear Cafe & TeaHouse",
          "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
@@ -4210,42 +5997,67 @@
       "cells": [
        {
         "competitor": "Boba Up",
-        "value": "mixed",
-        "count": 14,
-        "pos": 11,
-        "neg": 3,
+        "value": "praised",
+        "count": 6,
+        "pos": 5,
+        "neg": 1,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 11,
+         "neg": 3
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
         "value": "mixed",
-        "count": 11,
-        "pos": 8,
-        "neg": 3,
+        "count": 8,
+        "pos": 6,
+        "neg": 2,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 8,
+         "neg": 3
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 33,
-        "pos": 32,
-        "neg": 1,
+        "count": 15,
+        "pos": 15,
+        "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 32,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
         "value": "mixed",
-        "count": 20,
-        "pos": 15,
-        "neg": 5,
+        "count": 8,
+        "pos": 6,
+        "neg": 2,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 15,
+         "neg": 5
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
         "value": "praised",
-        "count": 13,
-        "pos": 11,
-        "neg": 2,
+        "count": 5,
+        "pos": 5,
+        "neg": 0,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 11,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
@@ -4254,6 +6066,11 @@
         "count": 10,
         "pos": 10,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 10,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -4264,41 +6081,66 @@
        {
         "competitor": "Boba Up",
         "value": "praised",
-        "count": 7,
-        "pos": 6,
-        "neg": 1,
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 6,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "praised",
-        "count": 1,
-        "pos": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
         "neg": 0,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 1,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Tea Republik",
         "value": "praised",
-        "count": 4,
-        "pos": 4,
+        "count": 2,
+        "pos": 2,
         "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 4,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
         "value": "praised",
-        "count": 6,
-        "pos": 6,
+        "count": 2,
+        "pos": 2,
         "neg": 0,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 6,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
         "value": "praised",
-        "count": 8,
-        "pos": 8,
+        "count": 3,
+        "pos": 3,
         "neg": 0,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 8,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
@@ -4307,6 +6149,11 @@
         "count": 1,
         "pos": 1,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 1,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -4316,18 +6163,28 @@
       "cells": [
        {
         "competitor": "Boba Up",
-        "value": "complained",
-        "count": 2,
-        "pos": 1,
-        "neg": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "text_reviews": 21,
+        "raw": {
+         "pos": 1,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
         "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-        "value": "praised",
-        "count": 7,
-        "pos": 6,
+        "value": "mixed",
+        "count": 4,
+        "pos": 3,
         "neg": 1,
+        "text_reviews": 27,
+        "raw": {
+         "pos": 6,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
@@ -4336,22 +6193,37 @@
         "count": 0,
         "pos": 0,
         "neg": 0,
+        "text_reviews": 28,
+        "raw": {
+         "pos": 0,
+         "neg": 0
+        },
         "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
-        "value": "praised",
-        "count": 9,
-        "pos": 8,
-        "neg": 1,
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "text_reviews": 17,
+        "raw": {
+         "pos": 8,
+         "neg": 1
+        },
         "excerpt": null
        },
        {
         "competitor": "MACU TEA",
         "value": "mixed",
-        "count": 8,
-        "pos": 6,
-        "neg": 2,
+        "count": 3,
+        "pos": 2,
+        "neg": 1,
+        "text_reviews": 19,
+        "raw": {
+         "pos": 6,
+         "neg": 2
+        },
         "excerpt": null
        },
        {
@@ -4360,6 +6232,11 @@
         "count": 0,
         "pos": 0,
         "neg": 0,
+        "text_reviews": 24,
+        "raw": {
+         "pos": 0,
+         "neg": 0
+        },
         "excerpt": null
        }
       ]
@@ -4374,12 +6251,23 @@
       "last_30d_rating": 3.6,
       "last_30d_count": 5,
       "last_30d_text_count": 4,
+      "older_rating": 4.22,
+      "older_count": 54,
+      "fluke_p": 0.1251,
+      "fluke_one_in": 8,
+      "fluke_draws": 10000,
+      "by_source": {
+       "recent": {
+        "google": 5
+       },
+       "older": {
+        "google": 5,
+        "yelp": 49
+       }
+      },
       "new_last_7d": 1,
-      "slipping": true,
-      "status": "Steady",
-      "status_reason": "last-30-day average 3.6 vs 4.5 overall (n=5)",
-      "rough_patch": false,
-      "rough_patch_reason": "not enough recent text reviews (4 in 30 days, need 8)",
+      "status": "Possible dip",
+      "status_reason": "a dip this deep happens about 1 time in 8 by chance (5 reviews)",
       "reply_rate": 0.8,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -4397,12 +6285,23 @@
       "last_30d_rating": 4.6,
       "last_30d_count": 5,
       "last_30d_text_count": 2,
+      "older_rating": 4.04,
+      "older_count": 54,
+      "fluke_p": 0.8861,
+      "fluke_one_in": 1,
+      "fluke_draws": 10000,
+      "by_source": {
+       "recent": {
+        "google": 5
+       },
+       "older": {
+        "google": 5,
+        "yelp": 49
+       }
+      },
       "new_last_7d": 0,
-      "slipping": false,
       "status": "Steady",
-      "status_reason": "last-30-day average 4.6 vs 4.3 overall (n=5)",
-      "rough_patch": false,
-      "rough_patch_reason": "not enough recent text reviews (2 in 30 days, need 8)",
+      "status_reason": "no dip: last-30-day average 4.6 vs 4.0 before (5 reviews)",
       "reply_rate": 0.0,
       "quadrant": "Vulnerable incumbents",
       "newest_low_review": {
@@ -4420,12 +6319,23 @@
       "last_30d_rating": 5.0,
       "last_30d_count": 2,
       "last_30d_text_count": 1,
+      "older_rating": 4.86,
+      "older_count": 57,
+      "fluke_p": 1.0,
+      "fluke_one_in": 1,
+      "fluke_draws": 10000,
+      "by_source": {
+       "recent": {
+        "google": 2
+       },
+       "older": {
+        "google": 8,
+        "yelp": 49
+       }
+      },
       "new_last_7d": 2,
-      "slipping": false,
       "status": "Steady",
-      "status_reason": "last-30-day average 5.0 vs 4.7 overall (n=2)",
-      "rough_patch": false,
-      "rough_patch_reason": "not enough recent text reviews (1 in 30 days, need 8)",
+      "status_reason": "no dip: last-30-day average 5.0 vs 4.9 before (2 reviews)",
       "reply_rate": 0.0,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -4443,12 +6353,24 @@
       "last_30d_rating": 2.33,
       "last_30d_count": 3,
       "last_30d_text_count": 3,
+      "older_rating": 4.36,
+      "older_count": 56,
+      "fluke_p": 0.0033,
+      "fluke_one_in": 303,
+      "fluke_draws": 10000,
+      "by_source": {
+       "recent": {
+        "google": 2,
+        "yelp": 1
+       },
+       "older": {
+        "google": 8,
+        "yelp": 48
+       }
+      },
       "new_last_7d": 0,
-      "slipping": true,
-      "status": "Early warning",
-      "status_reason": "last-30-day average 2.3 vs 4.4 overall (n=3 text reviews, 3 ratings)",
-      "rough_patch": false,
-      "rough_patch_reason": "not enough recent text reviews (3 in 30 days, need 8)",
+      "status": "Unusual dip",
+      "status_reason": "a dip this deep happens about 1 time in 303 by chance (3 reviews)",
       "reply_rate": 0.78,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -4466,12 +6388,23 @@
       "last_30d_rating": 4.5,
       "last_30d_count": 2,
       "last_30d_text_count": 1,
+      "older_rating": 4.44,
+      "older_count": 57,
+      "fluke_p": 0.5299,
+      "fluke_one_in": 2,
+      "fluke_draws": 10000,
+      "by_source": {
+       "recent": {
+        "google": 2
+       },
+       "older": {
+        "google": 8,
+        "yelp": 49
+       }
+      },
       "new_last_7d": 0,
-      "slipping": false,
       "status": "Steady",
-      "status_reason": "last-30-day average 4.5 vs 4.7 overall (n=2)",
-      "rough_patch": false,
-      "rough_patch_reason": "not enough recent text reviews (1 in 30 days, need 8)",
+      "status_reason": "no dip: last-30-day average 4.5 vs 4.4 before (2 reviews)",
       "reply_rate": 0.07,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -4489,12 +6422,15 @@
       "last_30d_rating": null,
       "last_30d_count": 0,
       "last_30d_text_count": 0,
+      "older_rating": null,
+      "older_count": null,
+      "fluke_p": null,
+      "fluke_one_in": null,
+      "fluke_draws": 10000,
+      "by_source": null,
       "new_last_7d": 0,
-      "slipping": false,
       "status": "Quiet",
-      "status_reason": "no reviews in the last 30 days (n=0)",
-      "rough_patch": false,
-      "rough_patch_reason": "not enough recent text reviews (0 in 30 days, need 8)",
+      "status_reason": "no reviews in the last 30 days (0 reviews)",
       "reply_rate": 0.0,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -4698,12 +6634,7 @@
      {
       "wish": "Better comfort or more locations",
       "count": 2,
-      "excerpt": {
-       "rival": "MACU TEA",
-       "text": "Wish they had a location south end.",
-       "source": "Yelp",
-       "month": "2025-06"
-      }
+      "excerpt": null
      }
     ],
     "menu_gaps": [
@@ -4856,7 +6787,12 @@
         "count": 49,
         "pos": 40,
         "neg": 9,
-        "excerpt": null
+        "excerpt": {
+         "rival": "MACU TEA",
+         "text": "Tasty drinks",
+         "source": "Google",
+         "month": "2026-10"
+        }
        },
        {
         "competitor": "OH! Bear Cafe & TeaHouse",
@@ -5545,7 +7481,24 @@
      }
     ],
     "quotes_dropped": 0
-   }
+   },
+   "stale": true,
+   "stale_inputs": [
+    "complaint_share",
+    "opportunities",
+    "quadrants.Hidden gems",
+    "segment_totals.couples",
+    "segment_totals.dairy-free/vegan",
+    "segment_totals.families",
+    "segment_totals.first-timers",
+    "segment_totals.friends/groups",
+    "segment_totals.health-conscious",
+    "segment_totals.regulars",
+    "segment_totals.students",
+    "segment_totals.studiers/remote workers",
+    "segment_totals.tourists/visitors",
+    "universe_size"
+   ]
   },
   "plays": {
    "source": "Python",
@@ -5557,7 +7510,7 @@
      "fires_when": "at most 2 shops open past 10 PM on most days AND late-hours/study mentions >= 5",
      "kpi": "late-night share of sales",
      "fires": false,
-     "evidence": "0 of 7 days have at most 2 shops open past 10 PM; 45 late-hours/study mentions"
+     "evidence": "0 of 7 days have at most 2 shops open past 10 PM; 25 late-hours/study mentions"
     },
     {
      "id": 2,
@@ -5566,7 +7519,7 @@
      "fires_when": "a university finals week starts within 14 days AND students are a top segment",
      "kpi": "sales during finals week",
      "fires": false,
-     "evidence": "UW autumn quarter finals in 0 days; top segments: regulars, friends/groups, studiers/remote workers"
+     "evidence": "UW autumn quarter finals in 0 days; top segments: regulars, studiers/remote workers, friends/groups"
     },
     {
      "id": 3,
@@ -5583,8 +7536,8 @@
      "play": "Fix the market's #1 complaint",
      "fires_when": "one theme is complained about at half the shops or more",
      "kpi": "share of our reviews praising that theme",
-     "fires": true,
-     "evidence": "top complaint: sweetness control at 3 of 5 shops"
+     "fires": false,
+     "evidence": "top complaint: sweetness control at 2 of 5 shops"
     },
     {
      "id": 5,
@@ -5593,7 +7546,7 @@
      "fires_when": "above-median review count and below-median rating, or slipping in the last 30 days",
      "kpi": "new customers from that block",
      "fires": true,
-     "evidence": "Boba Up: last-30-day average 3.6 vs 4.5 overall (n=5); Timeless Tea Dessert Cafe 茶千岁(UW): above-median review count (600) with below-median rating (4.3); Dont Yell At Me: last-30-day average 2.3 vs 4.4 overall (n=3)"
+     "evidence": "Boba Up: possible dip: a dip this deep happens about 1 time in 8 by chance (5 reviews); Timeless Tea Dessert Cafe 茶千岁(UW): more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3); Dont Yell At Me: unusual dip: a dip this deep happens about 1 time in 303 by chance (3 reviews)"
     },
     {
      "id": 6,
@@ -5602,7 +7555,7 @@
      "fires_when": "vegan / dairy-free / low-sugar mentions >= 5 OR labeling complaints",
      "kpi": "repeat rate of that segment",
      "fires": true,
-     "evidence": "7 diet/health mentions; 1 labeling complaints"
+     "evidence": "4 diet/health mentions; 1 labeling complaints"
     },
     {
      "id": 7,
@@ -5611,7 +7564,7 @@
      "fires_when": "an empty price band on the ladder OR price/value complaints at 2+ shops",
      "kpi": "conversion at the new price point",
      "fires": true,
-     "evidence": "empty interior price bands: none; price/value complaints at 5 shops"
+     "evidence": "empty interior price bands: none; price/value complaints at 4 shops"
     },
     {
      "id": 8,
@@ -5629,7 +7582,7 @@
      "fires_when": "median owner reply rate below 50%",
      "kpi": "rating after 30 days, 100% reply rate",
      "fires": true,
-     "evidence": "median owner reply rate 4%"
+     "evidence": "median owner reply rate 7%"
     },
     {
      "id": 10,
@@ -5638,7 +7591,7 @@
      "fires_when": "wait-time complaints at 2+ shops OR the leader owns the \"experience\" lane",
      "kpi": "average wait, pre-order share",
      "fires": true,
-     "evidence": "wait-time complaints at 5 shops"
+     "evidence": "wait-time complaints at 3 shops"
     },
     {
      "id": 11,
@@ -5720,7 +7673,13 @@
      }
     ],
     "problems": []
-   }
+   },
+   "stale": true,
+   "stale_inputs": [
+    "plays_that_fire",
+    "rival_watch",
+    "analysis (stale)"
+   ]
   },
   "strategy": {
    "source": "Claude (claude-opus-5-5)",
@@ -5839,7 +7798,17 @@
       }
      }
     ]
-   }
+   },
+   "stale": true,
+   "stale_inputs": [
+    "complaint_share",
+    "plays",
+    "signals.median_owner_reply_rate",
+    "signals.quadrants",
+    "signals.segment_totals",
+    "signals.vulnerable",
+    "analysis (stale)"
+   ]
   }
  }
 }

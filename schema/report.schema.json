@@ -16,10 +16,38 @@
      "title": "Trend",
      "type": "string"
     },
+    "status": {
+     "enum": [
+      "unusual_dip",
+      "possible_dip"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "status_label": {
+     "title": "Status Label",
+     "type": "string"
+    },
     "recent_reviews": {
      "description": "Reviews behind this alert. Under 10, the sentence ends with 'a small sample'.",
      "title": "Recent Reviews",
      "type": "integer"
+    },
+    "odds": {
+     "description": "Chance that a dip this deep is a fluke.",
+     "title": "Odds",
+     "type": "number"
+    },
+    "one_in": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "One In"
     },
     "sentence": {
      "title": "Sentence",
@@ -29,7 +57,11 @@
    "required": [
     "rival",
     "trend",
+    "status",
+    "status_label",
     "recent_reviews",
+    "odds",
+    "one_in",
     "sentence"
    ],
    "title": "Alert",
@@ -121,12 +153,32 @@
      ],
      "default": null,
      "title": "Out Of"
+    },
+    "raw": {
+     "default": false,
+     "description": "True for a raw total: every review we read, no window, no equal weighting.",
+     "title": "Raw",
+     "type": "boolean"
+    },
+    "range": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Range"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Only on shares of a sample."
     }
    },
    "required": [
     "text",
     "value",
-    "out_of"
+    "out_of",
+    "raw",
+    "range"
    ],
    "title": "Count",
    "type": "object"
@@ -135,7 +187,13 @@
    "additionalProperties": false,
    "properties": {
     "reviews_read": {
+     "description": "Raw: every review we read.",
      "title": "Reviews Read",
+     "type": "integer"
+    },
+    "reviews_counted": {
+     "description": "Reviews inside each shop's 12 or 24 month window. Market numbers use these.",
+     "title": "Reviews Counted",
      "type": "integer"
     },
     "shops_read": {
@@ -161,6 +219,7 @@
      "type": "array"
     },
     "wishes": {
+     "description": "Asked for in 2 or more reviews. Single-review wishes are in proof.single_review_wishes.",
      "items": {
       "$ref": "#/$defs/Wish"
      },
@@ -177,6 +236,7 @@
    },
    "required": [
     "reviews_read",
+    "reviews_counted",
     "shops_read",
     "shops_total",
     "complaints",
@@ -277,6 +337,81 @@
    "title": "Excerpt",
    "type": "object"
   },
+  "Fluke": {
+   "additionalProperties": false,
+   "description": "Is a shop's last-30-day dip more than chance? Ratings drawn at random from its older reviews.",
+   "properties": {
+    "recent_reviews": {
+     "title": "Recent Reviews",
+     "type": "integer"
+    },
+    "recent_stars": {
+     "title": "Recent Stars",
+     "type": "number"
+    },
+    "earlier_reviews": {
+     "title": "Earlier Reviews",
+     "type": "integer"
+    },
+    "earlier_stars": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Earlier Stars"
+    },
+    "odds": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Share of 10,000 random draws that average as low as the last 30 days.",
+     "title": "Odds"
+    },
+    "one_in": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Round(1 / odds): a dip this deep happens about 1 time in this many.",
+     "title": "One In"
+    },
+    "sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Sentence"
+    }
+   },
+   "required": [
+    "recent_reviews",
+    "recent_stars",
+    "earlier_reviews",
+    "earlier_stars",
+    "odds",
+    "one_in",
+    "sentence"
+   ],
+   "title": "Fluke",
+   "type": "object"
+  },
   "ForMarketers": {
    "additionalProperties": false,
    "description": "The only place marketing terms are allowed.",
@@ -360,6 +495,80 @@
    "title": "FourP",
    "type": "object"
   },
+  "HowSure": {
+   "additionalProperties": false,
+   "description": "How much evidence stands behind a market-level claim.",
+   "properties": {
+    "level": {
+     "description": "strong: n >= 100 and 4+ shops agree. fair: n >= 30 or 3 shops agree. thin: less.",
+     "enum": [
+      "strong",
+      "fair",
+      "thin"
+     ],
+     "title": "Level",
+     "type": "string"
+    },
+    "label": {
+     "description": "\"Strong\", \"Fair\" or \"Thin\".",
+     "title": "Label",
+     "type": "string"
+    },
+    "n": {
+     "description": "How many reviews, comments, shops or menus the claim rests on.",
+     "title": "N",
+     "type": "integer"
+    },
+    "unit": {
+     "enum": [
+      "reviews",
+      "comments",
+      "shops",
+      "menus"
+     ],
+     "title": "Unit",
+     "type": "string"
+    },
+    "shops_agreeing": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when the run does not record which shops.",
+     "title": "Shops Agreeing"
+    },
+    "shops_total": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Shops Total"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "level",
+    "label",
+    "n",
+    "unit",
+    "shops_agreeing",
+    "shops_total",
+    "sentence"
+   ],
+   "title": "HowSure",
+   "type": "object"
+  },
   "LatLon": {
    "additionalProperties": false,
    "properties": {
@@ -379,6 +588,106 @@
    "title": "LatLon",
    "type": "object"
   },
+  "NearbyShop": {
+   "additionalProperties": false,
+   "description": "Listed by the search but outside the area's edge: shown for reference, left out of every market number.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "stars": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Stars"
+    },
+    "reviews": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reviews"
+    },
+    "lat": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Lat"
+    },
+    "lon": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Lon"
+    },
+    "distance_miles": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Distance Miles"
+    },
+    "distance_text": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Distance Text"
+    },
+    "links": {
+     "items": {
+      "$ref": "#/$defs/SourceLink"
+     },
+     "title": "Links",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "stars",
+    "reviews",
+    "lat",
+    "lon",
+    "distance_miles",
+    "distance_text",
+    "links"
+   ],
+   "title": "NearbyShop",
+   "type": "object"
+  },
   "PageProof": {
    "additionalProperties": false,
    "properties": {
@@ -391,6 +700,14 @@
      },
      "title": "Sources By Section",
      "type": "object"
+    },
+    "single_review_wishes": {
+     "description": "Wishes only 1 review asks for: for the proof drawer, not the Customers list.",
+     "items": {
+      "$ref": "#/$defs/Wish"
+     },
+     "title": "Single Review Wishes",
+     "type": "array"
     },
     "method_notes": {
      "items": {
@@ -411,6 +728,7 @@
    },
    "required": [
     "sources_by_section",
+    "single_review_wishes",
     "method_notes",
     "snapshot_date",
     "disclaimer"
@@ -514,6 +832,16 @@
      "title": "Typical Price",
      "type": "number"
     },
+    "how_sure": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/HowSure"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
     "caveat": {
      "anyOf": [
       {
@@ -543,6 +871,7 @@
     "item",
     "our_price",
     "typical_price",
+    "how_sure",
     "caveat",
     "to_do",
     "rival_prices"
@@ -555,9 +884,20 @@
    "description": "What a claim rests on. With no excerpt, the counts and source links carry it.",
    "properties": {
     "summary": {
-     "description": "Where the claim comes from, e.g. \"From 303 reviews of 6 shops.\"",
+     "description": "Where the claim comes from, e.g. \"From 136 reviews at 6 shops, each shop counted equally.\"",
      "title": "Summary",
      "type": "string"
+    },
+    "how_sure": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/HowSure"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null for dated facts from a public source, such as a calendar."
     },
     "counts": {
      "items": {
@@ -584,11 +924,38 @@
    },
    "required": [
     "summary",
+    "how_sure",
     "counts",
     "excerpts",
     "sources"
    ],
    "title": "Proof",
+   "type": "object"
+  },
+  "Range": {
+   "additionalProperties": false,
+   "description": "A 90% range for a share, in \"of every 100\" units. For the proof drawer.",
+   "properties": {
+    "low": {
+     "title": "Low",
+     "type": "integer"
+    },
+    "high": {
+     "title": "High",
+     "type": "integer"
+    },
+    "text": {
+     "description": "Ready to show, e.g. \"Likely between 13 and 27 of every 100.\"",
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "text"
+   ],
+   "title": "Range",
    "type": "object"
   },
   "Reason": {
@@ -668,6 +1035,42 @@
    "title": "RecipeStep",
    "type": "object"
   },
+  "ReviewWindow": {
+   "additionalProperties": false,
+   "description": "Which of a shop's reviews count toward the market numbers, and where they come from.",
+   "properties": {
+    "months": {
+     "description": "12, or 24 when the shop has fewer than 15 text reviews in 12 months.",
+     "title": "Months",
+     "type": "integer"
+    },
+    "reviews": {
+     "title": "Reviews",
+     "type": "integer"
+    },
+    "google": {
+     "title": "Google",
+     "type": "integer"
+    },
+    "yelp": {
+     "title": "Yelp",
+     "type": "integer"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "months",
+    "reviews",
+    "google",
+    "yelp",
+    "text"
+   ],
+   "title": "ReviewWindow",
+   "type": "object"
+  },
   "Rival": {
    "additionalProperties": false,
    "properties": {
@@ -706,6 +1109,18 @@
       }
      ],
      "title": "Stars"
+    },
+    "adjusted_stars": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Stars pulled toward the area average with the weight of 20 reviews. Groups use this.",
+     "title": "Adjusted Stars"
     },
     "reviews": {
      "anyOf": [
@@ -803,6 +1218,17 @@
      "title": "Reviews Read",
      "type": "integer"
     },
+    "window": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ReviewWindow"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when depth is map_only."
+    },
     "loves": {
      "description": "Shown before complaints, always.",
      "items": {
@@ -818,9 +1244,50 @@
      "title": "Complaints",
      "type": "array"
     },
+    "status": {
+     "anyOf": [
+      {
+       "enum": [
+        "unusual_dip",
+        "possible_dip",
+        "steady",
+        "quiet"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when depth is map_only.",
+     "title": "Status"
+    },
+    "status_label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "\"Unusual dip\", \"Possible dip\", \"Steady\" or \"Quiet\".",
+     "title": "Status Label"
+    },
     "status_plain": {
      "title": "Status Plain",
      "type": "string"
+    },
+    "fluke": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Fluke"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when the shop has no reviews in the last 30 days."
     },
     "excerpts": {
      "items": {
@@ -843,6 +1310,7 @@
     "group",
     "name",
     "stars",
+    "adjusted_stars",
     "reviews",
     "price",
     "open_late",
@@ -852,9 +1320,13 @@
     "distance_text",
     "depth",
     "reviews_read",
+    "window",
     "loves",
     "complaints",
+    "status",
+    "status_label",
     "status_plain",
+    "fluke",
     "excerpts",
     "links"
    ],
@@ -1064,12 +1536,47 @@
      "title": "Who",
      "type": "string"
     },
+    "per_100": {
+     "description": "Of every 100 reviews at a typical shop, how many name this group (shops counted equally).",
+     "title": "Per 100",
+     "type": "integer"
+    },
+    "range": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Range"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "how_sure": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/HowSure"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
     "mentions": {
+     "description": "Reviews naming the group, inside the review window.",
      "title": "Mentions",
      "type": "integer"
     },
-    "reviews_read": {
-     "title": "Reviews Read",
+    "reviews_counted": {
+     "title": "Reviews Counted",
+     "type": "integer"
+    },
+    "raw_mentions": {
+     "description": "Raw: in every review we read.",
+     "title": "Raw Mentions",
+     "type": "integer"
+    },
+    "raw_reviews": {
+     "title": "Raw Reviews",
      "type": "integer"
     },
     "sentence": {
@@ -1079,8 +1586,13 @@
    },
    "required": [
     "who",
+    "per_100",
+    "range",
+    "how_sure",
     "mentions",
-    "reviews_read",
+    "reviews_counted",
+    "raw_mentions",
+    "raw_reviews",
     "sentence"
    ],
    "title": "WhoComes",
@@ -1098,6 +1610,9 @@
      "title": "Count",
      "type": "integer"
     },
+    "how_sure": {
+     "$ref": "#/$defs/HowSure"
+    },
     "excerpt": {
      "anyOf": [
       {
@@ -1112,6 +1627,7 @@
    "required": [
     "wish",
     "count",
+    "how_sure",
     "excerpt"
    ],
    "title": "Wish",
@@ -1201,6 +1717,18 @@
    ],
    "description": "Middle of all listed shops; distances are measured from here."
   },
+  "area_radius_miles": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Shops farther than this from the center are in also_nearby.",
+   "title": "Area Radius Miles"
+  },
   "rival_groups": {
    "items": {
     "$ref": "#/$defs/RivalGroup"
@@ -1209,10 +1737,18 @@
    "type": "array"
   },
   "rivals": {
+   "description": "Shops inside the area's edge. Market numbers count these.",
    "items": {
     "$ref": "#/$defs/Rival"
    },
    "title": "Rivals",
+   "type": "array"
+  },
+  "also_nearby": {
+   "items": {
+    "$ref": "#/$defs/NearbyShop"
+   },
+   "title": "Also Nearby",
    "type": "array"
   },
   "customers": {
@@ -1241,8 +1777,10 @@
   "watch_outs",
   "price_tip",
   "area_center",
+  "area_radius_miles",
   "rival_groups",
   "rivals",
+  "also_nearby",
   "customers",
   "this_week",
   "proof",

@@ -27,7 +27,7 @@ Success is an owner who can explain the verdict in their own words, knows the th
 
 ## Positioning
 
-Every claim carries its proof. Counts come from code, not from the model. Quotes are short excerpts from real public reviews, with the source and month. When the evidence is thin, the report says so ("a small sample", "we read 6 of the 20 shops") instead of sounding sure.
+Every claim carries its proof. Counts come from code, not from the model. Quotes are short excerpts from real public reviews, with the source and month. When the evidence is thin, the report says so ("a small sample", "we read 6 of the 19 shops") instead of sounding sure.
 
 ## Operating Context
 
@@ -55,7 +55,7 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 - No jargon outside `for_marketers`: 4P, ERRC, KPI, quadrant, segment, wildcard, playbook, opportunity score, deep set, log scale.
 - Sentences under 20 words.
-- Every number has a reference point ("only 3 of 20 shops").
+- Every number has a reference point ("only 3 of 19 shops").
 - Neutral wording about real businesses. Never disparage.
 - Every shop shows what people love before what they complain about.
 - A shop's complaints line names the topic of any complaint excerpt shown beside it.
@@ -78,7 +78,7 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 ## Evidence on Hand
 
-- `samples/bubble-tea-university-district.report.json`: the full sample report (20 shops, 303 reviews read from 6 of them, 18 review excerpts).
+- `samples/bubble-tea-university-district.report.json`: the full sample report (19 shops inside the area's edge and 1 nearby, 303 reviews read from 6 of them, 136 counted in the market numbers, 18 review excerpts).
 - `samples/bubble-tea-university-district.plain.json`: the hand-written plain copy.
 - `schema/report.schema.json`: the contract.
 - `docs/screenshots/`: the hackathon Streamlit app, kept as history, not as a design reference.

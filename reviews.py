@@ -1,5 +1,5 @@
 """Reviews for a concept + area: market universe (Google Maps + Yelp), newest Google and Yelp reviews,
-stats, Claude theme analysis, rough-patch flag.
+stats and Claude theme analysis. A shop's 30-day status (fluke odds) is computed in analyze.py.
 
 Sources: Google Maps + Google reviews (SerpApi), Yelp + Yelp reviews (SerpApi);
 Claude (claude-sonnet-5-5, low effort) for tagging.
@@ -17,6 +17,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 
+import analyze
 import cache
 import llm
 import offline
@@ -40,7 +41,6 @@ SEGMENTS = [
     "health-conscious", "tourists/visitors", "regulars", "first-timers",
 ]
 DEEP_SET_SIZE = 6
-MIN_RECENT_TEXT = 8  # rough_patch needs this many text reviews in the last 30 days, across sources
 YELP_REVIEWS_NUM = 49
 MIN_TAGGED_SHARE = 0.9  # Claude must return tags for at least this share of the reviews it was given
 ANALYZE_VERSION = 2  # bump when the analyze prompt or schema changes (part of the cache key)
@@ -500,7 +500,8 @@ def _aggregate(raw: dict, by_id: dict[str, dict], themes: list[str]) -> dict:
                 wishes.append({"wish": w.get("wish"), "quote": q, "iso_date": rv["iso_date"], "source": rv["source"]})
             else:
                 dropped += 1
-        for s in {s for s in item.get("segments") or [] if s in SEGMENTS}:
+        tag["segments"] = sorted({s for s in item.get("segments") or [] if s in SEGMENTS}, key=SEGMENTS.index)
+        for s in tag["segments"]:
             seg_counts[s] = seg_counts.get(s, 0) + 1
         tags.append(tag)
 
@@ -524,6 +525,48 @@ def _aggregate(raw: dict, by_id: dict[str, dict], themes: list[str]) -> dict:
         "review_tags": tags,
         "quotes_dropped": dropped,
     }
+
+
+def _tag_request(name: str, text_reviews: list[dict], themes: list[str]) -> tuple[dict, list[dict], str]:
+    """The reviews Claude is asked to tag (by short id), the payload, and the cache key of that request."""
+    by_id = {f"r{i}": r for i, r in enumerate(text_reviews, 1)}
+    payload = [{"id": k, "source": r.get("source", "google"), "rating": r["rating"], "text": r["snippet"]}
+               for k, r in by_id.items()]
+    key = cache.key_of({"v": ANALYZE_VERSION, "model": llm.EXTRACT_MODEL, "name": name,
+                        "themes": themes, "segments": SEGMENTS, "reviews": payload})
+    return by_id, payload, key
+
+
+def restore_tag_segments(profile: dict, themes: list[str]) -> bool:
+    """Runs saved before tags carried customer groups kept them per shop only. If the tagging cache still
+    holds Claude's output for exactly these reviews, copy each review's groups onto its tag, so the groups
+    can be counted inside a review window. Reads the local cache only (any age) and never calls out.
+    Nothing is written unless the cached groups add up to the shop's saved counts. True when every tag
+    has its groups afterwards."""
+    an = profile.get("analysis") or {}
+    tags = an.get("review_tags") or []
+    if all("segments" in t for t in tags):
+        return True
+    text_reviews = [r for r in profile.get("reviews") or [] if r.get("snippet")]
+    by_id, _, key = _tag_request(profile["place"]["name"], text_reviews, themes)
+    raw = cache.read("claude_analyze", key, ttl=None)
+    if raw is None:
+        return False
+    found, counts = {}, {}
+    for item in raw.get("reviews") or []:
+        rv = by_id.get(item.get("id"))
+        if rv is None:
+            continue
+        segs = sorted({s for s in item.get("segments") or [] if s in SEGMENTS}, key=SEGMENTS.index)
+        found[rv["review_id"]] = segs
+        for s in segs:
+            counts[s] = counts.get(s, 0) + 1
+    saved = {s["segment"]: s["count"] for s in an.get("segments") or []}
+    if counts != saved or any(t.get("review_id") not in found for t in tags):
+        return False
+    for t in tags:
+        t["segments"] = found[t["review_id"]]
+    return True
 
 
 def analyze_reviews(name: str, reviews, topics: list[dict], themes: list[str] | None = None,
@@ -550,11 +593,7 @@ def analyze_reviews(name: str, reviews, topics: list[dict], themes: list[str] | 
         return {**base, "pros": [], "cons": [], "wishes": [], "segments": [], "summary": None,
                 "review_tags": [], "quotes_dropped": 0}
 
-    by_id = {f"r{i}": r for i, r in enumerate(text_reviews, 1)}
-    payload = [{"id": k, "source": r.get("source", "google"), "rating": r["rating"], "text": r["snippet"]}
-               for k, r in by_id.items()]
-    key = cache.key_of({"v": ANALYZE_VERSION, "model": llm.EXTRACT_MODEL, "name": name,
-                        "themes": themes, "segments": SEGMENTS, "reviews": payload})
+    by_id, payload, key = _tag_request(name, text_reviews, themes)
     need = MIN_TAGGED_SHARE * len(by_id)
     raw = None if refresh else cache.read("claude_analyze", key)
     if raw is not None and len(_tagged_ids(raw, by_id)) < need:
@@ -575,50 +614,6 @@ def analyze_reviews(name: str, reviews, topics: list[dict], themes: list[str] | 
             log.warning("%s: Claude tagged %d of %d reviews at %s effort",
                         name, len(_tagged_ids(out, by_id)), len(by_id), effort)
     return {**base, "reviews_tagged": len(_tagged_ids(raw, by_id)), **_aggregate(raw, by_id, themes)}
-
-
-# ---------- 6. rough patch ----------
-
-def rough_patch(stats: dict, analysis: dict) -> dict:
-    """Needs MIN_RECENT_TEXT text reviews in the last 30 days (all sources). Then flags when the
-    last-30-day average is >= 0.5 below Google overall with 3+ recent ratings, or when 2+ recent
-    1-2 star reviews share a complaint theme."""
-    n_text = stats.get("last30_text_count") or 0
-    out = {"flag": False, "reason": None, "evidence_quotes": [], "recent_text_reviews": n_text, "note": None}
-    if n_text < MIN_RECENT_TEXT:
-        out["note"] = f"not enough recent text reviews ({n_text} in 30 days, need {MIN_RECENT_TEXT})"
-        return out
-
-    since30 = date.fromisoformat(stats["as_of"]) - timedelta(days=30)
-    recent_low = [t for t in analysis.get("review_tags") or []
-                  if (t.get("rating") or 5) <= 2 and (d := _date(t.get("iso_date"))) and d > since30]
-    reasons, evidence = [], []
-
-    def add(t: dict, theme: str) -> None:
-        q = t["quotes"].get(f"neg:{theme}")
-        if q and all(e["quote"] != q for e in evidence):
-            evidence.append({"quote": q, "iso_date": t["iso_date"], "rating": t["rating"],
-                             "source": t["source"], "theme": theme})
-
-    avg, n, overall = stats.get("last30_avg"), stats.get("last30_count") or 0, stats.get("overall_rating")
-    if avg is not None and overall is not None and n >= 3 and overall - avg >= 0.5:
-        reasons.append(f"last-30-day average {avg:.1f} vs {overall:.1f} overall ({n} recent reviews)")
-        for t in recent_low:
-            for theme in t["neg"]:
-                add(t, theme)
-
-    by_theme: dict[str, list] = {}
-    for t in recent_low:
-        for theme in set(t["neg"]):
-            by_theme.setdefault(theme, []).append(t)
-    for theme, ts in sorted(by_theme.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        if len(ts) >= 2:
-            reasons.append(f"{len(ts)} recent 1-2 star reviews mention {theme}")
-            for t in ts:
-                add(t, theme)
-
-    out.update(flag=bool(reasons), reason="; ".join(reasons) or None, evidence_quotes=evidence[:4])
-    return out
 
 
 # ---------- CLI ----------
@@ -642,7 +637,6 @@ def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
         out["sources"] = merged["sources"]
         out["stats"] = review_stats(place, merged)
         out["analysis"] = analyze_reviews(place["name"], merged, merged["topics"], themes, refresh=refresh)
-        out["rough_patch"] = rough_patch(out["stats"], out["analysis"])
         out["reviews"] = merged["reviews"]
     except offline.OfflineError:
         raise
@@ -689,7 +683,7 @@ def main() -> int:
 
     print(f"\nDeep set, top {len(targets)} by Google review count  [G = {SRC_REVIEWS}, Y = {SRC_YELP_REVIEWS}]")
     hdr = (f"{'Place':<22} {'Google':<11} {'Yelp':<10} {'Price':<5} {'Fetched G/Y':<12} {'Text G/Y':<9} "
-           f"{'Last 30d avg':<13} {'30d text':<8} {'Rev/wk':<6} {'Replies':<7} Rough patch")
+           f"{'Last 30d avg':<13} {'30d text':<8} {'Rev/wk':<6} {'Replies':<7} 30-day status")
     print(hdr)
     print("-" * len(hdr))
     for r in results:
@@ -698,7 +692,7 @@ def main() -> int:
         if "stats" not in r:
             print(f"{name:<22} FAIL {r.get('error')}")
             continue
-        s, a, rp = r["stats"], r.get("analysis") or {}, r.get("rough_patch") or {}
+        s, a = r["stats"], r.get("analysis") or {}
         bs, an = s["by_source"], a.get("reviews_analyzed_by_source") or {}
         g_pages = (r["sources"].get("google") or {}).get("pages_fetched")
         fetched = f"{bs.get('google', {}).get('fetched', 0)}{'(p2)' if g_pages and g_pages > 1 else ''}/{bs['yelp']['fetched'] if 'yelp' in bs else '-'}"
@@ -707,17 +701,19 @@ def main() -> int:
         yelp = f"{p['yelp_rating']} ({p['yelp_review_count']})" if p.get("yelp_rating") is not None else "no match"
         last30 = "n/a" if s["last30_avg"] is None else f"{s['last30_avg']:.1f} (n={s['last30_count']}{'' if s['last30_complete'] else '+'})"
         rpw = "n/a" if s["reviews_per_week"] is None else str(s["reviews_per_week"])
-        flag = "YES" if rp.get("flag") else ("no" if not rp.get("note") else "n/a <8")
+        flag = analyze.dip_status(analyze.shop_fluke(r, date.today()))
         print(f"{name:<22} {google:<11} {yelp:<10} {p.get('yelp_price') or '-':<5} {fetched:<12} {text:<9} "
               f"{last30:<13} {s['last30_text_count']:<8} {rpw:<6} {_pct(s['owner_response_rate']):<7} {flag}")
     print("  Fetched: newest reviews pulled per source ((p2) = Google page 2, used when Yelp has no match).")
     print("  Text: reviews with text sent to Claude. n=X+ : 30-day window only partly covered, X is a lower bound.")
-    print(f"  Rough patch 'n/a <8': fewer than {MIN_RECENT_TEXT} text reviews in the last 30 days across sources.")
+    print("  30-day status: Unusual dip / Possible dip when the last 30 days average lower than random draws from the "
+          "shop's older ratings usually do; Quiet = no reviews in 30 days.")
 
     for r in results:
         if "analysis" not in r:
             continue
-        p, s, a, rp = r["place"], r["stats"], r["analysis"], r["rough_patch"]
+        p, s, a = r["place"], r["stats"], r["analysis"]
+        fl = analyze.shop_fluke(r, date.today())
         print(f"\n{p['name']}  [{a['source']}]")
         print("  known for [Google topics]: " + (", ".join(f"{t['keyword']} ({t['mentions']})" for t in a["known_for"]) or "n/a"))
         for label, sign, items in (("pros", "+", a["pros"]), ("cons", "-", a["cons"])):
@@ -732,9 +728,7 @@ def main() -> int:
             print(f'  wish ({len(a["wishes"])}): "{w["quote"]}" ({w["source"]}, {(w["iso_date"] or "")[:10]})')
         if a["segments"]:
             print("  segments: " + ", ".join(f"{x['segment']} ({x['count']})" for x in a["segments"]))
-        print(f"  rough patch: {'YES, ' + rp['reason'] if rp['flag'] else (rp['note'] or 'no')}")
-        for e in rp["evidence_quotes"][:2]:
-            print(f'    evidence: "{e["quote"]}" ({e["source"]}, {e["rating"]:.0f}*, {(e["iso_date"] or "")[:10]})')
+        print(f"  last 30 days: {analyze.dip_status(fl)}" + (f", {analyze.fluke_phrase(fl)}" if fl else ""))
         if a["quotes_dropped"]:
             print(f"  ({a['quotes_dropped']} model quotes dropped: not verbatim in the review)")
         if a.get("reviews_tagged") is not None and a["reviews_tagged"] < a["reviews_analyzed"]:

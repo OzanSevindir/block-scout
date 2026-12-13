@@ -6,7 +6,8 @@ imports the engine, so it cannot call SerpApi, Tavily or Anthropic.
 Kept: aggregates, scores, prices, hours, coordinates, themes, counts, source links (title, url) and
 Claude's analysis, strategy and moves.
 Review text: at most 3 excerpts per rival and 1 per insight, trimmed to 25 words, each with its source
-(Google or Yelp) and month. Excerpts about a person, staff conduct or hygiene are never picked.
+(Google or Yelp) and month. Excerpts about a person, staff conduct or hygiene are never picked, and neither
+are wishes for a shop somewhere else (they say nothing about this area).
 Sentences in Claude's text that repeat a review are removed; the insight keeps one structured excerpt.
 Dropped: raw reviews, per-review tags, raw Tavily page text, rival-check news (runs/watch/), internal
 IDs and API metadata. Fields are copied by allowlist, so a new engine field stays out until it is added here.
@@ -47,6 +48,8 @@ HEALTH_CLAIM = re.compile(
     r"\b(sick|ill|poison\w*|vomit\w*|diarrh\w*|hair|bugs?|roach\w*|mou?ld\w*|rats?|fly|flies|dirty|filthy|"
     r"unsanitary|sanitary|health department|allerg\w*)\b", re.I)
 CONTACT = re.compile(r"@\w|https?://|www\.|\d{3}[\s.-]\d{3}[\s.-]\d{4}")
+# A wish for a shop somewhere else is about another neighborhood, not about this market.
+ASKS_FOR_A_LOCATION = re.compile(r"\b(locations?|branch(?:es)?|franchises?|another (?:shop|store|one)|closer to)\b", re.I)
 SENSITIVE_CON_THEMES = {"staff/service", "cleanliness"}
 MASK = ""
 OPENERS, CLOSERS = "'\"‘“", "'\"’”"
@@ -180,6 +183,8 @@ class Rival:
 def publishable(c: dict) -> bool:
     t = c["text"]
     if ABOUT_A_PERSON.search(t) or HEALTH_CLAIM.search(t) or CONTACT.search(t) or safety.EMAIL.search(t):
+        return False
+    if c["sentiment"] == "wish" and ASKS_FOR_A_LOCATION.search(t):
         return False
     return not (c["sentiment"] == "con" and c["theme"] in SENSITIVE_CON_THEMES)
 
@@ -368,7 +373,7 @@ def insight(obj: dict, keys: list[str], where: str, quotes: list[tuple[str, str 
 
 PLACE_KEYS = ["name", "rating", "review_count", "type", "address", "lat", "lng", "hours_week", "website",
               "google_position", "source", "deep", "yelp_rating", "yelp_review_count", "yelp_price", "yelp_link",
-              "presence", "quadrant"]
+              "presence", "quadrant", "distance_miles", "in_area", "shrunk_rating"]
 
 
 def place(p: dict, ids: dict) -> dict:
@@ -399,9 +404,9 @@ def profile(p: dict, ids: dict) -> dict:
     name = p["place"]["name"]
     rival = EX.by_name[name]
     for k in p:
-        if k not in ("place", "sources", "stats", "analysis", "rough_patch", "menu"):
-            dropped_fields[f"profile.{k}"] += 1
-    an, rp, menu = p.get("analysis") or {}, p.get("rough_patch") or {}, p.get("menu") or {}
+        if k not in ("place", "sources", "stats", "analysis", "menu"):
+            dropped_fields[f"profile.{k}"] += 1          # rough_patch too: fluke odds in the signals replaced it
+    an, menu = p.get("analysis") or {}, p.get("menu") or {}
     report["raw reviews dropped"] += len(p.get("reviews") or [])
     report["per-review tag records dropped"] += len(an.get("review_tags") or [])
     analysis_out = pick(an, ["name", "source", "reviews_analyzed", "reviews_analyzed_by_source", "rating_only",
@@ -418,7 +423,6 @@ def profile(p: dict, ids: dict) -> dict:
                            "price_note", "benchmark_url"], "profile.menu")
     dropped_fields.pop("profile.menu.sources", None)
     menu_out["sources"] = links(menu.get("sources"))
-    rp_out = pick(rp, ["flag", "reason", "recent_text_reviews", "note"], "profile.rough_patch")
     return {
         "place": place(p["place"], ids),
         "sources": {k: pick(v, ["label", "fetched", "complete", "total_available"], "profile.sources.*")
@@ -426,7 +430,6 @@ def profile(p: dict, ids: dict) -> dict:
         "stats": plain(p.get("stats") or {}, "profile.stats"),
         "analysis": analysis_out,
         "excerpts": excerpts,
-        "rough_patch": rp_out,
         "menu": menu_out,
     }
 
@@ -436,7 +439,7 @@ def pain_matrix(rows) -> list[dict]:
     for row in rows or []:
         cells = []
         for c in row.get("cells") or []:
-            cell = pick(c, ["competitor", "value", "count", "pos", "neg"], "pain_matrix.cell")
+            cell = pick(c, ["competitor", "value", "count", "pos", "neg", "text_reviews", "raw"], "pain_matrix.cell")
             dropped_fields.pop("pain_matrix.cell.quote", None)
             cell["excerpt"] = EX.for_quote(c.get("competitor"), c.get("quote"))
             cells.append(cell)
@@ -448,8 +451,10 @@ def coming_soon(items) -> list[dict]:
     return [pick(c, ["name", "what", "date", "source_url", "published_date"], "coming_soon") for c in items or []]
 
 
-SIGNAL_KEYS = ["universe_size", "median_rating", "median_review_count", "quadrants", "hours_gap", "price_ladder",
-               "complaint_share", "theme_totals", "segment_totals", "labeling_complaints", "median_owner_reply_rate",
+SIGNAL_KEYS = ["universe_size", "universe_listed", "area", "shops", "median_rating", "median_review_count",
+               "area_average_rating", "median_shrunk_rating", "shrink_weight_reviews", "quadrants", "hours_gap",
+               "price_ladder", "review_basis", "complaint_share", "theme_totals", "segments", "segment_totals",
+               "labeling_complaints", "median_owner_reply_rate", "median_owner_reply_rate_raw", "claims",
                "opportunities", "vulnerable", "today", "calendar_next_30d"]
 
 
@@ -570,7 +575,11 @@ def build(run: dict, snapshot_date: str) -> dict:
         ids.setdefault(p["place"]["name"], slug(p["place"]["name"]))
 
     def stage(name, built):
-        return {"source": plain((st.get(name) or {}).get("source")), "data": built}
+        out = {"source": plain((st.get(name) or {}).get("source")), "data": built}
+        if "stale" in (st.get(name) or {}):      # a Claude stage kept from before the numbers were re-scored
+            out["stale"] = bool(st[name]["stale"])
+            out["stale_inputs"] = plain(st[name].get("stale_inputs") or [], f"{name}.stale_inputs")
+        return out
 
     for k in run:
         if k not in ("concept", "area", "as_of", "stages"):
@@ -579,7 +588,7 @@ def build(run: dict, snapshot_date: str) -> dict:
         if name not in ("competitors", "profiles", "signals", "analysis", "plays", "moves", "strategy"):
             dropped_fields[f"stages.{name}"] += 1
     report["review quotes in the run"] = sum(len(r.tagged) for r in EX.rivals)
-    report["cited quotes withheld (about a person, staff conduct or hygiene)"] = EX.withheld
+    report["cited quotes withheld (about a person, staff conduct or hygiene, or asking for a new location)"] = EX.withheld
     return {
         "concept": run.get("concept"), "area": run.get("area"), "as_of": run.get("as_of"),
         "snapshot_date": snapshot_date, "note": safety.NOTE,
@@ -648,7 +657,7 @@ def main() -> int:
     print("\nDropped")
     for k in ("raw reviews dropped", "per-review tag records dropped", "Tavily page-text characters dropped",
               "review quotes removed from Claude's prose",
-              "cited quotes withheld (about a person, staff conduct or hygiene)",
+              "cited quotes withheld (about a person, staff conduct or hygiene, or asking for a new location)",
               "tracking parameters stripped from URLs"):
         print(f"  {report[k]:>5}  {k}")
     print(f"  {report['review quotes in the run'] - report['review excerpts kept']:>5}  "
