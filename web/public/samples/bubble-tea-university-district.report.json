@@ -1,0 +1,2346 @@
+{
+ "concept": "bubble tea",
+ "area": "University District",
+ "question": "Should I open a bubble tea shop in the University District?",
+ "verdict": "go_with_twist",
+ "verdict_sentence": "Yes, if you win on fresh taste, real sweetness control and late hours.",
+ "confidence_words": "Fairly confident",
+ "confidence_reason": "We read 303 reviews, but from only 6 of the 20 shops.",
+ "reasons": [
+  {
+   "headline": "Customers here come back",
+   "number_phrase": "regulars in 49 of 303 reviews, friend groups in 41, people studying in 33",
+   "meaning": "Regulars are the largest group, so a shop that earns loyalty has a steady base.",
+   "proof": {
+    "summary": "From 303 reviews of 6 shops.",
+    "counts": [
+     {
+      "text": "Regulars are named in 49 of 303 reviews",
+      "value": 49.0,
+      "out_of": 303.0
+     },
+     {
+      "text": "Groups of friends are named in 41 of 303 reviews",
+      "value": 41.0,
+      "out_of": 303.0
+     },
+     {
+      "text": "People studying or working are named in 33 of 303 reviews",
+      "value": 33.0,
+      "out_of": 303.0
+     }
+    ],
+    "excerpts": [
+     {
+      "rival": "MACU TEA",
+      "text": "Pleasant ambiance, soft music, good for getting some work done.",
+      "source": "Google",
+      "month": "2026-10",
+      "sentiment": "pro"
+     }
+    ],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+     },
+     {
+      "title": "Tea Republik on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Tea Republik on Yelp",
+      "url": "https://www.yelp.com/biz/tea-republik-seattle"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Few shops stay open late",
+   "number_phrase": "only 3 of 20 shops are open past 10 PM on weeknights",
+   "meaning": "People here talk about late hours and studying, yet most doors close by 10 PM.",
+   "proof": {
+    "summary": "From the opening hours of 20 shops on Google Maps.",
+    "counts": [
+     {
+      "text": "3 of 20 shops are open past 10 PM on weeknights",
+      "value": 3.0,
+      "out_of": 20.0
+     },
+     {
+      "text": "6 of 20 shops are open past 10 PM on Fridays or Saturdays",
+      "value": 6.0,
+      "out_of": 20.0
+     },
+     {
+      "text": "45 comments mention opening hours or studying",
+      "value": 45.0,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Cafe Happy on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Quality slips where it matters",
+   "number_phrase": "too sweet at 3 of 5 shops, boba or toppings that miss at 2 of 5",
+   "meaning": "Taste draws 46 complaints, more than any other topic, though 167 of 213 taste comments are positive.",
+   "proof": {
+    "summary": "From 303 reviews of 6 shops.",
+    "counts": [
+     {
+      "text": "20 of 51 comments about sweetness are complaints",
+      "value": 20.0,
+      "out_of": 51.0
+     },
+     {
+      "text": "A frequent complaint about sweetness at 3 of 5 shops",
+      "value": 3.0,
+      "out_of": 5.0
+     },
+     {
+      "text": "15 of 51 comments about toppings are complaints",
+      "value": 15.0,
+      "out_of": 51.0
+     },
+     {
+      "text": "A frequent complaint about toppings at 2 of 5 shops",
+      "value": 2.0,
+      "out_of": 5.0
+     },
+     {
+      "text": "46 of 213 comments about taste are complaints",
+      "value": 46.0,
+      "out_of": 213.0
+     },
+     {
+      "text": "A frequent complaint about taste at 2 of 6 shops",
+      "value": 2.0,
+      "out_of": 6.0
+     },
+     {
+      "text": "167 of 213 comments about taste are positive",
+      "value": 167.0,
+      "out_of": 213.0
+     }
+    ],
+    "excerpts": [
+     {
+      "rival": "Boba Up",
+      "text": "The lychee jelly is a bit too sweet but everything else was good.",
+      "source": "Google",
+      "month": "2026-11",
+      "sentiment": "con"
+     }
+    ],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "Dont Yell At Me on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Dont Yell At Me on Yelp",
+      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+     },
+     {
+      "title": "MACU TEA on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "MACU TEA on Yelp",
+      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+     }
+    ]
+   }
+  }
+ ],
+ "recipe": [
+  {
+   "title": "Cook boba in small batches and post the cook time",
+   "why": "Taste draws 46 complaints, more than any other topic.",
+   "how_to_measure": "Fewer than 1 in 10 of your low-star reviews should mention taste.",
+   "timing": "do_first",
+   "kind": "claude_idea",
+   "proof": {
+    "summary": "From 303 reviews of 6 shops.",
+    "counts": [
+     {
+      "text": "46 of 213 comments about taste are complaints",
+      "value": 46.0,
+      "out_of": 213.0
+     },
+     {
+      "text": "A frequent complaint about taste at 2 of 6 shops",
+      "value": 2.0,
+      "out_of": 6.0
+     }
+    ],
+    "excerpts": [
+     {
+      "rival": "Boba Up",
+      "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+      "source": "Yelp",
+      "month": "2026-07",
+      "sentiment": "con"
+     }
+    ],
+    "sources": [
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+     },
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "MACU TEA on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "MACU TEA on Yelp",
+      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Offer five sweetness levels that really taste different",
+   "why": "Too-sweet drinks are a frequent complaint at 3 of 5 shops.",
+   "how_to_measure": "Count reviews that praise your sweetness options. Aim for no too-sweet complaints in the first 90 days.",
+   "timing": "do_first",
+   "kind": "playbook",
+   "proof": {
+    "summary": "From 303 reviews of 6 shops.",
+    "counts": [
+     {
+      "text": "20 of 51 comments about sweetness are complaints",
+      "value": 20.0,
+      "out_of": 51.0
+     },
+     {
+      "text": "A frequent complaint about sweetness at 3 of 5 shops",
+      "value": 3.0,
+      "out_of": 5.0
+     }
+    ],
+    "excerpts": [
+     {
+      "rival": "MACU TEA",
+      "text": "At a reduced sweetness, it was still a tad too sweet for me.",
+      "source": "Yelp",
+      "month": "2025-11",
+      "sentiment": "con"
+     }
+    ],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "Dont Yell At Me on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Dont Yell At Me on Yelp",
+      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+     },
+     {
+      "title": "MACU TEA on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "MACU TEA on Yelp",
+      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Add oat and soy milk, plus matcha and guava drinks",
+   "why": "Only 1 of 6 menus we checked offers a dairy-free milk.",
+   "how_to_measure": "Aim for 1 in 4 sales to come from these drinks.",
+   "timing": "next",
+   "kind": "playbook",
+   "proof": {
+    "summary": "From 6 menus and 8 trend articles. Trend articles are national or global, not Seattle data.",
+    "counts": [
+     {
+      "text": "1 of 6 menus we checked offers dairy-free or plant-based milk options",
+      "value": 1.0,
+      "out_of": 6.0
+     },
+     {
+      "text": "1 of 6 menus we checked offers low-sugar or customizable sweetness",
+      "value": 1.0,
+      "out_of": 6.0
+     },
+     {
+      "text": "2 of 6 menus we checked offer mango drinks",
+      "value": 2.0,
+      "out_of": 6.0
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Chinese Bubble Tea Trends 2026: AU Shop Intel",
+      "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
+     },
+     {
+      "title": "Most Viral Bubble Tea Combos in 2026",
+      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
+     },
+     {
+      "title": "Bubble Tea Industry Trends UK: 2026 Predictions for Bubble Tea Businesses - Bubble Tea House Company",
+      "url": "https://bubbleteahousecompany.com/blog/bubble-tea-industry-trends-uk-2026"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Stay open until 11 PM, and midnight on Fridays and Saturdays",
+   "why": "Only 3 of 20 shops are open past 10 PM on weeknights.",
+   "how_to_measure": "Aim for 15% of your sales to come after 10 PM.",
+   "timing": "next",
+   "kind": "playbook",
+   "proof": {
+    "summary": "From the opening hours of 20 shops on Google Maps.",
+    "counts": [
+     {
+      "text": "3 of 20 shops are open past 10 PM on weeknights",
+      "value": 3.0,
+      "out_of": 20.0
+     },
+     {
+      "text": "6 of 20 shops are open past 10 PM on Fridays or Saturdays",
+      "value": 6.0,
+      "out_of": 20.0
+     },
+     {
+      "text": "45 comments mention opening hours or studying",
+      "value": 45.0,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Cafe Happy on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Reply to every review within two days",
+   "why": "The typical shop here replies to only 4 of every 100 reviews.",
+   "how_to_measure": "Reply to every review and reach 4.6 stars, above the typical 4.4 here.",
+   "timing": "later",
+   "kind": "playbook",
+   "proof": {
+    "summary": "From 303 reviews of 6 shops.",
+    "counts": [
+     {
+      "text": "The typical shop replies to 4 of every 100 reviews",
+      "value": 4.0,
+      "out_of": 100.0
+     },
+     {
+      "text": "2 of 6 shops reply to most of their reviews",
+      "value": 2.0,
+      "out_of": 6.0
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+     },
+     {
+      "title": "Tea Republik on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Tea Republik on Yelp",
+      "url": "https://www.yelp.com/biz/tea-republik-seattle"
+     }
+    ]
+   }
+  }
+ ],
+ "watch_outs": [
+  {
+   "headline": "A crowded block",
+   "sentence": "20 shops sell bubble tea here, and 7 are popular and well rated. Average quality will not stand out.",
+   "proof": {
+    "summary": "From 20 shops on Google Maps and Yelp.",
+    "counts": [
+     {
+      "text": "7 of 20 shops are popular and well rated",
+      "value": 7.0,
+      "out_of": 20.0
+     },
+     {
+      "text": "The typical shop has 4.4 stars from 255 reviews",
+      "value": 4.4,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Tea Republik on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Dont Yell At Me on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "Costs are rising",
+   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. Late hours also need more staff.",
+   "proof": {
+    "summary": "From the public source linked here.",
+    "counts": [
+     {
+      "text": "Seattle minimum wage rises to $22.14: Jan 1, 20 days after this snapshot",
+      "value": 20.0,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Seattle minimum wage rises to $22.14",
+      "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
+     }
+    ]
+   }
+  },
+  {
+   "headline": "The winter-break dip",
+   "sentence": "UW winter break runs Dec 19 to Jan 3. Campus empties for 16 days, so walk-in visits drop.",
+   "proof": {
+    "summary": "From the public source linked here.",
+    "counts": [
+     {
+      "text": "UW winter break runs 16 days, Dec 19 to Jan 3",
+      "value": 16.0,
+      "out_of": null
+     },
+     {
+      "text": "UW winter break: Dec 19, 7 days after this snapshot",
+      "value": 7.0,
+      "out_of": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "UW winter break",
+      "url": "https://www.washington.edu/students/reg/2627cal.html"
+     }
+    ]
+   }
+  }
+ ],
+ "price_tip": {
+  "sentence": "Charge $6.25 for a classic milk tea, just under the typical $6.30 here.",
+  "item": "classic milk tea",
+  "our_price": 6.25,
+  "typical_price": 6.3,
+  "caveat": "2 of the 4 prices come from delivery apps, which often charge more.",
+  "to_do": "Check the menu boards at 2 or 3 nearby shops before you set your price.",
+  "rival_prices": [
+   {
+    "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+    "price": 5.25,
+    "item": "MILK TEA (L)",
+    "from_delivery_app": false,
+    "note": null,
+    "source": {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) menu (own site)",
+     "url": "https://www.timelessteaseattle.com/menu"
+    }
+   },
+   {
+    "name": "MACU TEA",
+    "price": 6.04,
+    "item": "M01. Black Milk Tea (Iced)",
+    "from_delivery_app": true,
+    "note": "Delivery-app price, often higher than in the shop.",
+    "source": {
+     "title": "MACU TEA menu (delivery app)",
+     "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
+    }
+   },
+   {
+    "name": "OH! Bear Cafe & TeaHouse",
+    "price": 6.56,
+    "item": "Milk Black Tea",
+    "from_delivery_app": false,
+    "note": null,
+    "source": {
+     "title": "OH! Bear Cafe & TeaHouse menu (own site)",
+     "url": "https://ohbearcafeteahousewa.com"
+    }
+   },
+   {
+    "name": "Dont Yell At Me",
+    "price": 6.9,
+    "item": "Original Milk Tea 錫蘭鮮奶茶",
+    "from_delivery_app": true,
+    "note": "Delivery-app price, often higher than in the shop.",
+    "source": {
+     "title": "Dont Yell At Me menu (delivery app)",
+     "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+    }
+   }
+  ]
+ },
+ "area_center": {
+  "lat": 47.662411,
+  "lon": -122.313408
+ },
+ "rival_groups": [
+  {
+   "group": "strong_popular",
+   "label": "Popular and well rated",
+   "meaning": "At least 4.4 stars and more reviews than the typical 255.",
+   "count": 7
+  },
+  {
+   "group": "loved_small",
+   "label": "Well rated, less known",
+   "meaning": "At least 4.4 stars, with fewer reviews than the typical 255.",
+   "count": 4
+  },
+  {
+   "group": "busy_slipping",
+   "label": "Well known, rated below typical",
+   "meaning": "More reviews than the typical 255, rated below the typical 4.4 stars.",
+   "count": 3
+  },
+  {
+   "group": "struggling",
+   "label": "Less known, rated below typical",
+   "meaning": "Fewer reviews than the typical 255 and rated below the typical 4.4 stars.",
+   "count": 6
+  }
+ ],
+ "rivals": [
+  {
+   "id": "boba-up",
+   "group": "strong_popular",
+   "name": "Boba Up",
+   "stars": 4.5,
+   "reviews": 1201,
+   "price": "$$ on Yelp",
+   "open_late": true,
+   "lat": 47.658094,
+   "lon": -122.313437,
+   "distance_miles": 0.3,
+   "distance_text": "0.3 mi away",
+   "depth": "read",
+   "reviews_read": 57,
+   "loves": [
+    "a wide choice of self-serve toppings and flavors",
+    "board games and plenty of seats",
+    "staying open later than most"
+   ],
+   "complaints": [
+    "mixed views on drink quality",
+    "drinks and jellies that come out too sweet",
+    "toppings that are not always fresh"
+   ],
+   "status_plain": "Reviews from the last 30 days average 3.6 stars, below its 4.5 overall. That is only 5 reviews, a small sample.",
+   "excerpts": [
+    {
+     "rival": "Boba Up",
+     "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
+     "source": "Yelp",
+     "month": "2026-07",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Boba Up",
+     "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+     "source": "Yelp",
+     "month": "2026-07",
+     "sentiment": "con"
+    },
+    {
+     "rival": "Boba Up",
+     "text": "The lychee jelly is a bit too sweet but everything else was good.",
+     "source": "Google",
+     "month": "2026-11",
+     "sentiment": "con"
+    }
+   ],
+   "links": [
+    {
+     "title": "Boba Up on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Boba Up on Yelp",
+     "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+    },
+    {
+     "title": "Boba Up website",
+     "url": "https://bobaupseattle.com/"
+    }
+   ]
+  },
+  {
+   "id": "tea-republik",
+   "group": "strong_popular",
+   "name": "Tea Republik",
+   "stars": 4.7,
+   "reviews": 579,
+   "price": "$$ on Yelp",
+   "open_late": false,
+   "lat": 47.662103,
+   "lon": -122.313258,
+   "distance_miles": 0.0,
+   "distance_text": "under 0.1 mi away",
+   "depth": "read",
+   "reviews_read": 55,
+   "loves": [
+    "freshly brewed teas with a wide selection",
+    "a quiet, cozy place to study",
+    "friendly, knowledgeable service"
+   ],
+   "complaints": [
+    "prices on the higher side"
+   ],
+   "status_plain": "Only 2 reviews in the last 30 days, too few to show a change.",
+   "excerpts": [
+    {
+     "rival": "Tea Republik",
+     "text": "It is also super customizable with milk, sweetness, etc., which is great.",
+     "source": "Google",
+     "month": "2026-09",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Tea Republik",
+     "text": "The lavender london fog is delicious",
+     "source": "Google",
+     "month": "2026-12",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Tea Republik",
+     "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
+     "source": "Yelp",
+     "month": "2025-03",
+     "sentiment": "con"
+    }
+   ],
+   "links": [
+    {
+     "title": "Tea Republik on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Tea Republik on Yelp",
+     "url": "https://www.yelp.com/biz/tea-republik-seattle"
+    },
+    {
+     "title": "Tea Republik website",
+     "url": "https://tearepublik.square.site/"
+    }
+   ]
+  },
+  {
+   "id": "dont-yell-at-me",
+   "group": "strong_popular",
+   "name": "Dont Yell At Me",
+   "stars": 4.4,
+   "reviews": 575,
+   "price": "$6.90 (delivery app)",
+   "open_late": false,
+   "lat": 47.661684,
+   "lon": -122.31329,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "read",
+   "reviews_read": 56,
+   "loves": [
+    "flavorful teas with cheese foam",
+    "quick service",
+    "a bright, roomy shop"
+   ],
+   "complaints": [
+    "boba texture and freshness that vary",
+    "drinks that come out too sweet"
+   ],
+   "status_plain": "Reviews from the last 30 days average 2.3 stars, below its 4.4 overall. That is only 3 reviews, a small sample.",
+   "excerpts": [
+    {
+     "rival": "Dont Yell At Me",
+     "text": "Their creme brulee drink is amazing",
+     "source": "Google",
+     "month": "2026-10",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Dont Yell At Me",
+     "text": "boba is chewy but definitely not freshly made",
+     "source": "Yelp",
+     "month": "2026-09",
+     "sentiment": "con"
+    },
+    {
+     "rival": "Dont Yell At Me",
+     "text": "I would have purchased two drinks if I could have substituted the dairy for lactose free.",
+     "source": "Yelp",
+     "month": "2026-02",
+     "sentiment": "wish"
+    }
+   ],
+   "links": [
+    {
+     "title": "Dont Yell At Me on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Dont Yell At Me on Yelp",
+     "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+    }
+   ]
+  },
+  {
+   "id": "macu-tea",
+   "group": "strong_popular",
+   "name": "MACU TEA",
+   "stars": 4.7,
+   "reviews": 429,
+   "price": "$6.04 (delivery app)",
+   "open_late": false,
+   "lat": 47.66146,
+   "lon": -122.316293,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "read",
+   "reviews_read": 57,
+   "loves": [
+    "fresh fruit drinks, mango above all",
+    "soft, chewy boba",
+    "a clean, bright shop"
+   ],
+   "complaints": [
+    "drinks still sweet at reduced sugar",
+    "flavor that varies",
+    "waits on busy days"
+   ],
+   "status_plain": "Only 2 reviews in the last 30 days, too few to show a change.",
+   "excerpts": [
+    {
+     "rival": "MACU TEA",
+     "text": "Pleasant ambiance, soft music, good for getting some work done.",
+     "source": "Google",
+     "month": "2026-10",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "MACU TEA",
+     "text": "At a reduced sweetness, it was still a tad too sweet for me.",
+     "source": "Yelp",
+     "month": "2025-11",
+     "sentiment": "con"
+    },
+    {
+     "rival": "MACU TEA",
+     "text": "Wish they had a location south end.",
+     "source": "Yelp",
+     "month": "2025-06",
+     "sentiment": "wish"
+    }
+   ],
+   "links": [
+    {
+     "title": "MACU TEA on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "MACU TEA on Yelp",
+     "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+    },
+    {
+     "title": "MACU TEA website",
+     "url": "https://macutea.com.tw/en"
+    }
+   ]
+  },
+  {
+   "id": "oh-bear-cafe-teahouse",
+   "group": "strong_popular",
+   "name": "OH! Bear Cafe & TeaHouse",
+   "stars": 4.6,
+   "reviews": 426,
+   "price": "$6.56 (own menu)",
+   "open_late": false,
+   "lat": 47.663535,
+   "lon": -122.316186,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "read",
+   "reviews_read": 24,
+   "loves": [
+    "taiyaki, boba and coffee drinks",
+    "cute, cozy decor",
+    "kind service"
+   ],
+   "complaints": [
+    "coffee that misses at times"
+   ],
+   "status_plain": "No new reviews in the last 30 days.",
+   "excerpts": [
+    {
+     "rival": "OH! Bear Cafe & TeaHouse",
+     "text": "The coffee is well‑crafted and enjoyable.",
+     "source": "Google",
+     "month": "2026-08",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "OH! Bear Cafe & TeaHouse",
+     "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
+     "source": "Google",
+     "month": "2026-07",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "OH! Bear Cafe & TeaHouse",
+     "text": "Tried two different types of coffee, one tasted like lightly flavored water, the other was just so bad.",
+     "source": "Google",
+     "month": "2026-07",
+     "sentiment": "con"
+    }
+   ],
+   "links": [
+    {
+     "title": "OH! Bear Cafe & TeaHouse on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "OH! Bear Cafe & TeaHouse website",
+     "url": "https://www.ohbearcafeteahousewa.com/"
+    }
+   ]
+  },
+  {
+   "id": "sip-house",
+   "group": "strong_popular",
+   "name": "Sip House",
+   "stars": 4.4,
+   "reviews": 398,
+   "price": "$$ on Yelp",
+   "open_late": false,
+   "lat": 47.665103,
+   "lon": -122.314487,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Sip House on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Sip+House+5001+Brooklyn+Ave+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Sip House on Yelp",
+     "url": "https://www.yelp.com/biz/sip-house-seattle"
+    },
+    {
+     "title": "Sip House website",
+     "url": "http://www.siphousewa.com/"
+    }
+   ]
+  },
+  {
+   "id": "sunright-tea-studio",
+   "group": "strong_popular",
+   "name": "Sunright Tea Studio",
+   "stars": 4.7,
+   "reviews": 368,
+   "price": null,
+   "open_late": false,
+   "lat": 47.662456,
+   "lon": -122.317614,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Sunright Tea Studio on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Sunright+Tea+Studio+4545+Roosevelt+Way+NE+%23103%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Sunright Tea Studio on Yelp",
+     "url": "https://www.yelp.com/biz/sunright-tea-studio-u-district-seattle"
+    },
+    {
+     "title": "Sunright Tea Studio website",
+     "url": "https://www.snrtea.com/"
+    }
+   ]
+  },
+  {
+   "id": "luus-cafe",
+   "group": "loved_small",
+   "name": "Luu’s Cafe",
+   "stars": 4.7,
+   "reviews": 217,
+   "price": null,
+   "open_late": false,
+   "lat": 47.690304,
+   "lon": -122.291134,
+   "distance_miles": 2.2,
+   "distance_text": "2.2 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Luu’s Cafe on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Luu%E2%80%99s+Cafe+3252+NE+85th+St%2C+Seattle%2C+WA+98115"
+    },
+    {
+     "title": "Luu’s Cafe website",
+     "url": "http://facebook.com/luuscafe"
+    }
+   ]
+  },
+  {
+   "id": "tp-tea",
+   "group": "loved_small",
+   "name": "TP TEA",
+   "stars": 4.4,
+   "reviews": 157,
+   "price": null,
+   "open_late": false,
+   "lat": 47.661377,
+   "lon": -122.313671,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "TP TEA on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=TP+TEA+1312+NE+45th+St%2C+Seattle%2C+WA+98105"
+    }
+   ]
+  },
+  {
+   "id": "the-alley-uw",
+   "group": "loved_small",
+   "name": "The Alley UW",
+   "stars": 4.6,
+   "reviews": 79,
+   "price": null,
+   "open_late": true,
+   "lat": 47.662026,
+   "lon": -122.314604,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "The Alley UW on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=The+Alley+UW+4515+Brooklyn+Ave+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "The Alley UW website",
+     "url": "https://thealleyuw.cloveronline.com/"
+    }
+   ]
+  },
+  {
+   "id": "coco-bubble-tea",
+   "group": "loved_small",
+   "name": "CoCo Bubble Tea",
+   "stars": 4.9,
+   "reviews": 17,
+   "price": null,
+   "open_late": false,
+   "lat": 47.663216,
+   "lon": -122.313799,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "CoCo Bubble Tea on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=CoCo+Bubble+Tea+4700+Brooklyn+Ave+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "CoCo Bubble Tea website",
+     "url": "https://www.instagram.com/cocobubbleteaseattle"
+    }
+   ]
+  },
+  {
+   "id": "timeless-tea-dessert-cafe-uw",
+   "group": "busy_slipping",
+   "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+   "stars": 4.3,
+   "reviews": 600,
+   "price": "$5.25 (own menu)",
+   "open_late": true,
+   "lat": 47.66532,
+   "lon": -122.317201,
+   "distance_miles": 0.3,
+   "distance_text": "0.3 mi away",
+   "depth": "read",
+   "reviews_read": 54,
+   "loves": [
+    "fruit teas and crepe cakes",
+    "roomy seating for study or groups",
+    "late hours"
+   ],
+   "complaints": [
+    "flavor that varies from visit to visit",
+    "long waits at busy times",
+    "some items priced on the high side"
+   ],
+   "status_plain": "Reviews from the last 30 days average 4.6 stars, above its 4.3 overall. That is only 5 reviews, a small sample.",
+   "excerpts": [
+    {
+     "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+     "text": "honeydew tea was very honeydew forward",
+     "source": "Google",
+     "month": "2026-12",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+     "text": "it did indeed take 50 minutes to make",
+     "source": "Yelp",
+     "month": "2024-11",
+     "sentiment": "con"
+    },
+    {
+     "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+     "text": "a little overpriced for just one mochi",
+     "source": "Yelp",
+     "month": "2025-01",
+     "sentiment": "con"
+    }
+   ],
+   "links": [
+    {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+     "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+    },
+    {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) website",
+     "url": "https://www.timelessteaseattle.com/"
+    }
+   ]
+  },
+  {
+   "id": "ding-tea-seattle",
+   "group": "busy_slipping",
+   "name": "Ding Tea Seattle",
+   "stars": 4.3,
+   "reviews": 357,
+   "price": null,
+   "open_late": false,
+   "lat": 47.663849,
+   "lon": -122.313282,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Ding Tea Seattle on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Ding+Tea+Seattle+4725+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Ding Tea Seattle website",
+     "url": "https://www.clover.com/online-ordering/ding-tea-seattle-seattle-2"
+    }
+   ]
+  },
+  {
+   "id": "yan-tea",
+   "group": "busy_slipping",
+   "name": "YAN tea",
+   "stars": 4.3,
+   "reviews": 275,
+   "price": "$ on Yelp",
+   "open_late": true,
+   "lat": 47.664419,
+   "lon": -122.312965,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "YAN tea on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=YAN+tea+4744+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "YAN tea on Yelp",
+     "url": "https://www.yelp.com/biz/yan-tea-seattle-3"
+    },
+    {
+     "title": "YAN tea website",
+     "url": "https://www.toasttab.com/yan-tea-4744-university-way-ne"
+    }
+   ]
+  },
+  {
+   "id": "yifang-taiwan-fruit-tea-uw",
+   "group": "struggling",
+   "name": "Yifang Taiwan Fruit Tea UW",
+   "stars": 4.2,
+   "reviews": 234,
+   "price": "$$ on Yelp",
+   "open_late": false,
+   "lat": 47.665363,
+   "lon": -122.312886,
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Yifang Taiwan Fruit Tea UW on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Yifang+Taiwan+Fruit+Tea+UW+5000+University+Wy+NE+Ste+C%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Yifang Taiwan Fruit Tea UW on Yelp",
+     "url": "https://www.yelp.com/biz/yifang-taiwan-fruit-tea-seattle-2"
+    },
+    {
+     "title": "Yifang Taiwan Fruit Tea UW website",
+     "url": "https://pos.chowbus.com/online-ordering/store/Yifang-Fruit-Tea/22260"
+    }
+   ]
+  },
+  {
+   "id": "happy-lemon-u-village",
+   "group": "struggling",
+   "name": "Happy Lemon U Village",
+   "stars": 4.0,
+   "reviews": 227,
+   "price": null,
+   "open_late": false,
+   "lat": 47.662366,
+   "lon": -122.298797,
+   "distance_miles": 0.7,
+   "distance_text": "0.7 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Happy Lemon U Village on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Happy+Lemon+U+Village+2630+NE+Village+Ln%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Happy Lemon U Village website",
+     "url": "https://linktr.ee/happylemonwa"
+    }
+   ]
+  },
+  {
+   "id": "cafe-happy",
+   "group": "struggling",
+   "name": "Cafe Happy",
+   "stars": 3.9,
+   "reviews": 188,
+   "price": null,
+   "open_late": true,
+   "lat": 47.655463,
+   "lon": -122.313035,
+   "distance_miles": 0.5,
+   "distance_text": "0.5 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Cafe Happy on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Cafe Happy website",
+     "url": "http://cafe-happy.com/"
+    }
+   ]
+  },
+  {
+   "id": "uw-seattle-best-tea",
+   "group": "struggling",
+   "name": "UW Seattle Best Tea",
+   "stars": 4.2,
+   "reviews": 119,
+   "price": null,
+   "open_late": false,
+   "lat": 47.661389,
+   "lon": -122.313333,
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "UW Seattle Best Tea on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=UW+Seattle+Best+Tea+4505+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "UW Seattle Best Tea website",
+     "url": "https://www.seattlebesttea.com/"
+    }
+   ]
+  },
+  {
+   "id": "chayan-uw",
+   "group": "struggling",
+   "name": "CHAYAN 茶宴 UW",
+   "stars": 4.2,
+   "reviews": 112,
+   "price": null,
+   "open_late": false,
+   "lat": 47.656988,
+   "lon": -122.313992,
+   "distance_miles": 0.4,
+   "distance_text": "0.4 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "CHAYAN 茶宴 UW on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=CHAYAN+%E8%8C%B6%E5%AE%B4+UW+4106+Brooklyn+Ave+NE+Ste+103A%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "CHAYAN 茶宴 UW on Yelp",
+     "url": "https://www.yelp.com/biz/chayan-seattle"
+    },
+    {
+     "title": "CHAYAN 茶宴 UW website",
+     "url": "https://pos.chowbus.com/online-ordering/store/CHAYAN-Seattle/24023"
+    }
+   ]
+  },
+  {
+   "id": "bobalust",
+   "group": "struggling",
+   "name": "BobaLust",
+   "stars": 4.3,
+   "reviews": 84,
+   "price": null,
+   "open_late": true,
+   "lat": 47.662838,
+   "lon": -122.31338,
+   "distance_miles": 0.0,
+   "distance_text": "under 0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "loves": [],
+   "complaints": [],
+   "status_plain": "On the map only. We did not read its reviews.",
+   "excerpts": [],
+   "links": [
+    {
+     "title": "BobaLust on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=BobaLust+4553+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "BobaLust website",
+     "url": "https://www.bobalustteahouse.com/"
+    }
+   ]
+  }
+ ],
+ "customers": {
+  "reviews_read": 303,
+  "shops_read": 6,
+  "shops_total": 20,
+  "complaints": [
+   {
+    "sentence": "Taste draws the most complaints, 46 in all. It is a frequent issue at 2 of 6 shops.",
+    "shops_with_it": 2,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "46 of 213 comments about taste are complaints",
+       "value": 46.0,
+       "out_of": 213.0
+      },
+      {
+       "text": "A frequent complaint about taste at 2 of 6 shops",
+       "value": 2.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "Many find the drinks too sweet. It is a frequent complaint at 3 of 5 shops.",
+    "shops_with_it": 3,
+    "shops_total": 5,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "20 of 51 comments about sweetness are complaints",
+       "value": 20.0,
+       "out_of": 51.0
+      },
+      {
+       "text": "A frequent complaint about sweetness at 3 of 5 shops",
+       "value": 3.0,
+       "out_of": 5.0
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Boba Up",
+       "text": "The lychee jelly is a bit too sweet but everything else was good.",
+       "source": "Google",
+       "month": "2026-11",
+       "sentiment": "con"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "Price is a frequent complaint at 3 of 6 shops.",
+    "shops_with_it": 3,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "16 of 42 comments about price are complaints",
+       "value": 16.0,
+       "out_of": 42.0
+      },
+      {
+       "text": "A frequent complaint about price at 3 of 6 shops",
+       "value": 3.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Tea Republik",
+       "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
+       "source": "Yelp",
+       "month": "2025-03",
+       "sentiment": "con"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+      },
+      {
+       "title": "Tea Republik on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Yelp",
+       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "Boba and toppings sometimes miss on texture or freshness. It is a frequent complaint at 2 of 5 shops.",
+    "shops_with_it": 2,
+    "shops_total": 5,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "15 of 51 comments about toppings are complaints",
+       "value": 15.0,
+       "out_of": 51.0
+      },
+      {
+       "text": "A frequent complaint about toppings at 2 of 5 shops",
+       "value": 2.0,
+       "out_of": 5.0
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Dont Yell At Me",
+       "text": "boba is chewy but definitely not freshly made",
+       "source": "Yelp",
+       "month": "2026-09",
+       "sentiment": "con"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "Long waits are a frequent complaint at 2 of 6 shops.",
+    "shops_with_it": 2,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "16 of 45 comments about waiting are complaints",
+       "value": 16.0,
+       "out_of": 45.0
+      },
+      {
+       "text": "A frequent complaint about waiting at 2 of 6 shops",
+       "value": 2.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "text": "it did indeed take 50 minutes to make",
+       "source": "Yelp",
+       "month": "2024-11",
+       "sentiment": "con"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      }
+     ]
+    }
+   }
+  ],
+  "loves": [
+   {
+    "sentence": "Taste also earns the most praise: 167 of 213 comments are positive.",
+    "shops_with_it": 4,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "167 of 213 comments about taste are positive",
+       "value": 167.0,
+       "out_of": 213.0
+      },
+      {
+       "text": "Mostly praise for taste at 4 of 6 shops",
+       "value": 4.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Tea Republik",
+       "text": "The lavender london fog is delicious",
+       "source": "Google",
+       "month": "2026-12",
+       "sentiment": "pro"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Tea Republik on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Yelp",
+       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "Friendly service comes up often: 87 of 101 comments are positive.",
+    "shops_with_it": 3,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "87 of 101 comments about service are positive",
+       "value": 87.0,
+       "out_of": 101.0
+      },
+      {
+       "text": "Mostly praise for service at 3 of 6 shops",
+       "value": 3.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Tea Republik on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Yelp",
+       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "People like the atmosphere: 85 of 93 comments are positive.",
+    "shops_with_it": 4,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "85 of 93 comments about atmosphere are positive",
+       "value": 85.0,
+       "out_of": 93.0
+      },
+      {
+       "text": "Mostly praise for atmosphere at 4 of 6 shops",
+       "value": 4.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "OH! Bear Cafe & TeaHouse",
+       "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
+       "source": "Google",
+       "month": "2026-07",
+       "sentiment": "pro"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Tea Republik on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Yelp",
+       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "Room to sit and stay is praised in 54 of 68 comments.",
+    "shops_with_it": 3,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 303 reviews of 6 shops.",
+     "counts": [
+      {
+       "text": "54 of 68 comments about seating are positive",
+       "value": 54.0,
+       "out_of": 68.0
+      },
+      {
+       "text": "Mostly praise for seating at 3 of 6 shops",
+       "value": 3.0,
+       "out_of": 6.0
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "Tea Republik on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Yelp",
+       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      }
+     ]
+    }
+   }
+  ],
+  "wishes": [
+   {
+    "wish": "Dairy-free or lactose-free milk",
+    "count": 3,
+    "excerpt": {
+     "rival": "Dont Yell At Me",
+     "text": "I would have purchased two drinks if I could have substituted the dairy for lactose free.",
+     "source": "Yelp",
+     "month": "2026-02",
+     "sentiment": "wish"
+    }
+   },
+   {
+    "wish": "Less sugar and more control over sweetness",
+    "count": 3,
+    "excerpt": null
+   },
+   {
+    "wish": "More variety: flavors, drinks or pastries",
+    "count": 4,
+    "excerpt": null
+   },
+   {
+    "wish": "A smaller cup size",
+    "count": 1,
+    "excerpt": null
+   },
+   {
+    "wish": "Air conditioning in the shop",
+    "count": 1,
+    "excerpt": null
+   }
+  ],
+  "who_comes": [
+   {
+    "who": "Regulars",
+    "mentions": 49,
+    "reviews_read": 303,
+    "sentence": "Regulars come up most, in 49 of 303 reviews."
+   },
+   {
+    "who": "Groups of friends",
+    "mentions": 41,
+    "reviews_read": 303,
+    "sentence": "Friends meeting up appear in 41 of 303 reviews."
+   },
+   {
+    "who": "People studying or working",
+    "mentions": 33,
+    "reviews_read": 303,
+    "sentence": "People studying or working appear in 33 of 303 reviews."
+   },
+   {
+    "who": "First-time visitors",
+    "mentions": 27,
+    "reviews_read": 303,
+    "sentence": "First-time visitors appear in 27 of 303 reviews."
+   },
+   {
+    "who": "Students",
+    "mentions": 19,
+    "reviews_read": 303,
+    "sentence": "Students are named in only 19 of 303 reviews, though many of the 33 people studying are likely students."
+   }
+  ]
+ },
+ "this_week": {
+  "label": "Week of Dec 12, 2026, from the sample",
+  "date_range": "Dec 12 to Dec 18, 2026",
+  "calendar": [
+   {
+    "date": "Dec 12 to 18",
+    "what": "UW finals week. Students study late and want caffeine and quick pickup.",
+    "effect": "up",
+    "source": {
+     "title": "UW autumn quarter finals",
+     "url": "https://www.washington.edu/students/reg/2627cal.html"
+    }
+   },
+   {
+    "date": "Dec 19 to Jan 3",
+    "what": "UW winter break. Campus empties, so walk-in visits drop.",
+    "effect": "down",
+    "source": {
+     "title": "UW winter break",
+     "url": "https://www.washington.edu/students/reg/2627cal.html"
+    }
+   },
+   {
+    "date": "Jan 1",
+    "what": "Seattle's minimum wage goes up. Staffing costs rise.",
+    "effect": "down",
+    "source": {
+     "title": "Seattle minimum wage rises to $22.14",
+     "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
+    }
+   },
+   {
+    "date": "Jan 4",
+    "what": "UW winter quarter starts. Students return, a chance to win new regulars.",
+    "effect": "up",
+    "source": {
+     "title": "UW winter quarter starts",
+     "url": "https://www.washington.edu/students/reg/2627cal.html"
+    }
+   }
+  ],
+  "alerts": [
+   {
+    "rival": "Boba Up",
+    "trend": "down",
+    "recent_reviews": 5,
+    "sentence": "In the last 30 days Boba Up averaged 3.6 stars from 5 reviews, below its 4.5 overall. Five reviews is a small sample."
+   },
+   {
+    "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+    "trend": "up",
+    "recent_reviews": 5,
+    "sentence": "In the last 30 days Timeless Tea averaged 4.6 stars from 5 reviews, above its 4.3 overall. Five reviews is a small sample."
+   },
+   {
+    "rival": "Dont Yell At Me",
+    "trend": "down",
+    "recent_reviews": 3,
+    "sentence": "In the last 30 days Dont Yell At Me averaged 2.3 stars from 3 reviews, below its 4.4 overall. Three reviews is a small sample."
+   }
+  ],
+  "captions": [
+   {
+    "title": "Finals-week speed lane",
+    "caption": "Finals week fuel 📚 Order ahead, skip the line and grab your tea from the pickup shelf. Fresh-brewed and ready when you are. Good luck on exams, Huskies!",
+    "sign": "Order ahead, grab from the pickup shelf",
+    "when": "Dec 12 to 18"
+   },
+   {
+    "title": "Make sweetness your signature",
+    "caption": "Your tea, your sweetness: 0, 25, 50, 75 or 100%. We retuned our low levels so 25% really tastes like 25%. Tell us your perfect level 👇",
+    "sign": "Pick your sweetness: 0 25 50 75 100%",
+    "when": "Train staff Dec 12 to 14, launch by Dec 15"
+   },
+   {
+    "title": "Get ready for winter break",
+    "caption": "Staying in Seattle over break? We're here for you 🌧️ Order delivery or swing by. Neighbors get a free topping with any drink, Dec 19 to Jan 3.",
+    "sign": "Here all break: delivery and free topping",
+    "when": "Announce Dec 18, run Dec 19 to Jan 3"
+   }
+  ]
+ },
+ "proof": {
+  "sources_by_section": {
+   "rivals": [
+    {
+     "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+     "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up"
+    },
+    {
+     "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+     "url": "https://bobaupseattle.com"
+    },
+    {
+     "title": "Bring on the bubble tea! - Seattle's Child",
+     "url": "https://www.seattleschild.com/bring-on-the-bubble-tea"
+    },
+    {
+     "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+     "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle"
+    },
+    {
+     "title": "Best Boba Tea Spots in Greater Seattle",
+     "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle"
+    },
+    {
+     "title": "The best bubble tea in Seattle, according to Yelp",
+     "url": "https://www.seattlepi.com/lifestyle/food/article/Yelp-bubble-tea-boba-seattle-ranking-list-best-13904171.php"
+    },
+    {
+     "title": "DING TEA SEATTLE - Bubble Tea Delights in Seattles University District",
+     "url": "https://ding-tea-seattle.res-menu.net"
+    },
+    {
+     "title": "UW Seattle Best Tea - Bubble tea store in University District, Seattle | Reviews, Photos & Information on Postcard",
+     "url": "https://www.postcard.inc/places/uw-seattle-best-tea-seattle-5o8SzDJm24Q"
+    },
+    {
+     "title": "The Alley boba shop coming soon to UW Seattle",
+     "url": "https://www.facebook.com/thealleyusa/posts/uw-seattle-weve-got-something-special-brewing-the-alley-is-coming-soon-to-uw-sea/1599564652177027"
+    }
+   ],
+   "customers": [
+    {
+     "title": "Boba Up on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Boba Up on Yelp",
+     "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+    },
+    {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
+     "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+    },
+    {
+     "title": "Tea Republik on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Tea Republik on Yelp",
+     "url": "https://www.yelp.com/biz/tea-republik-seattle"
+    },
+    {
+     "title": "Dont Yell At Me on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Dont Yell At Me on Yelp",
+     "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+    },
+    {
+     "title": "MACU TEA on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "MACU TEA on Yelp",
+     "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+    },
+    {
+     "title": "OH! Bear Cafe & TeaHouse on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
+    }
+   ],
+   "price_tip": [
+    {
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) menu (own site)",
+     "url": "https://www.timelessteaseattle.com/menu"
+    },
+    {
+     "title": "MACU TEA menu (delivery app)",
+     "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
+    },
+    {
+     "title": "OH! Bear Cafe & TeaHouse menu (own site)",
+     "url": "https://ohbearcafeteahousewa.com"
+    },
+    {
+     "title": "Dont Yell At Me menu (delivery app)",
+     "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+    }
+   ],
+   "trends": [
+    {
+     "title": "Chinese Bubble Tea Trends 2026: AU Shop Intel",
+     "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
+    },
+    {
+     "title": "Most Viral Bubble Tea Combos in 2026",
+     "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
+    },
+    {
+     "title": "Bubble Tea Industry Trends UK: 2026 Predictions for Bubble Tea Businesses - Bubble Tea House Company",
+     "url": "https://bubbleteahousecompany.com/blog/bubble-tea-industry-trends-uk-2026"
+    },
+    {
+     "title": "Mango Bubble Tea UK Summer Retail And Drink Trends 2026",
+     "url": "https://tastewise.io/blog/mango-bubble-tea-uk-summer-trends"
+    },
+    {
+     "title": "bubble tea trend 2026: Growth & Innovation",
+     "url": "https://www.accio.com/business/bubble-tea-trend"
+    },
+    {
+     "title": "Brown Sugar Bubble Tea UK Summer Retail And Drink Trends 2026",
+     "url": "https://tastewise.io/blog/brown-sugar-bubble-tea-uk-summer-trend"
+    },
+    {
+     "title": "Bubble Tea Equipment Trends 2026: AI & Sustainability",
+     "url": "https://www.accio.com/business/bubble-tea-equipment-trends-2026"
+    },
+    {
+     "title": "Bubble Tea Market Size, Trends, Share & Forecast, 2026-2033",
+     "url": "https://www.coherentmarketinsights.com/market-insight/bubble-tea-market-2997/regional-analysis"
+    }
+   ],
+   "this_week": [
+    {
+     "title": "UW autumn quarter finals",
+     "url": "https://www.washington.edu/students/reg/2627cal.html"
+    },
+    {
+     "title": "Seattle minimum wage rises to $22.14",
+     "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
+    }
+   ]
+  },
+  "method_notes": [
+   "We listed 20 bubble tea shops from Google Maps and Yelp.",
+   "We read the 303 newest reviews from 6 of them, the ones with the most reviews.",
+   "Some of those reviews go back to 2023.",
+   "Claude sorted each review by topic. Python did all the counting.",
+   "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
+   "Typical means the middle value: half the shops are above it and half below.",
+   "Open late means open past 10 PM at least one night a week.",
+   "Prices come from a shop's own menu when we found one. Delivery-app prices are marked.",
+   "Excerpts are short quotes from public reviews, at most 3 per shop.",
+   "We never show excerpts or alerts about staff, named people or hygiene.",
+   "Recent ratings cover the 30 days before Dec 12, 2026.",
+   "Distance is a straight line from the middle of the 20 shops.",
+   "Trend articles are national or global, not Seattle data."
+  ],
+  "snapshot_date": "2026-12-12",
+  "disclaimer": "Based on public reviews. A snapshot, not an endorsement or criticism."
+ },
+ "for_marketers": {
+  "trend_note": "Trend articles are national or global, not Seattle data.",
+  "four_p": {
+   "product": "Keep the menu tight so it can be executed well. It should include classic milk teas, fresh-brewed fruit teas (mango and guava), and a matcha line. Cook boba in small batches with posted cook times. Offer five sweetness levels (0/25/50/75/100%) calibrated by a recipe spec so the low settings are truly lower. Make oat and soy milk standard, with clear dairy-free labels, and offer a smaller size option.",
+   "price": "Set the regular classic milk tea at $6.25, just under the $6.30 median. Show topping and size upcharges on the menu board. Plant milk should be free or cost no more than $0.50. Protect margin through toppings and size upgrades rather than raising the base price.",
+   "place": "Find a storefront near University Way NE / NE 45th St with ample group and laptop seating and outlets. Stay open until 11 PM Sunday through Thursday and until midnight Friday and Saturday. Sell through your own pre-order app plus delivery, and staff at least 2 people during peak and late shifts.",
+   "promotion": "Launch around UW winter quarter start (Jan 4, 2027). Use a regulars punch card, sweetness-calibration sampling, and rainy-day warm-drink offers. Commit to replying to 100% of reviews."
+  },
+  "errc": {
+   "eliminate": [
+    {
+     "item": "Boba held out and left stale",
+     "evidence": null,
+     "excerpt": {
+      "rival": "Boba Up",
+      "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+      "source": "Yelp",
+      "month": "2026-07",
+      "sentiment": "con"
+     }
+    },
+    {
+     "item": "Single-staff shifts at busy times",
+     "evidence": null,
+     "excerpt": null
+    }
+   ],
+   "reduce": [
+    {
+     "item": "Default sweetness",
+     "evidence": "20 sweetness complaints across 3 of 5 shops with data.",
+     "excerpt": null
+    },
+    {
+     "item": "Wait times",
+     "evidence": "16 wait complaints.",
+     "excerpt": {
+      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "text": "it did indeed take 50 minutes to make",
+      "source": "Yelp",
+      "month": "2024-11",
+      "sentiment": "con"
+     }
+    }
+   ],
+   "raise": [
+    {
+     "item": "Taste consistency and freshness",
+     "evidence": "46 taste complaints, the top opportunity (score 70.3).",
+     "excerpt": null
+    },
+    {
+     "item": "Owner replies to reviews",
+     "evidence": "Median reply rate is 4%; Boba Up replies to 80% and Dont Yell At Me to 78%.",
+     "excerpt": null
+    },
+    {
+     "item": "Seating comfort and space",
+     "evidence": "Timeless Tea has 20 praise mentions for spacious seating; 14 seating complaints elsewhere.",
+     "excerpt": null
+    }
+   ],
+   "create": [
+    {
+     "item": "Late-night hours past 10 PM",
+     "evidence": "45 hours/study mentions; only 3 shops open late on weekdays.",
+     "excerpt": null
+    },
+    {
+     "item": "Dairy-free and plant-milk menu with clear labeling",
+     "evidence": "5 of 6 menus show no dairy-free option; 8 diet/health mentions.",
+     "excerpt": null
+    },
+    {
+     "item": "Trend-led fruit and matcha drinks (mango, guava, matcha)",
+     "evidence": "Tastewise: mango +12.7%, matcha +56.3%.",
+     "excerpt": null
+    }
+   ]
+  },
+  "playbook_refs": [
+   {
+    "play_id": 1,
+    "name": "Own the late night",
+    "lane": "Place",
+    "fires_when": "at most 2 shops open past 10 PM on most days AND late-hours/study mentions >= 5",
+    "condition_met": false,
+    "evidence": "0 of 7 days have at most 2 shops open past 10 PM; 45 late-hours/study mentions",
+    "kpi": "late-night share of sales",
+    "used_in": [
+     "recipe"
+    ]
+   },
+   {
+    "play_id": 3,
+    "name": "Break-period pivot",
+    "lane": "Place",
+    "fires_when": "an academic break starts within 14 days",
+    "condition_met": true,
+    "evidence": "UW winter break starts in 7 days",
+    "kpi": "sales vs prior week, delivery orders",
+    "used_in": [
+     "this_week"
+    ]
+   },
+   {
+    "play_id": 4,
+    "name": "Fix the market's #1 complaint",
+    "lane": "Product",
+    "fires_when": "one theme is complained about at half the shops or more",
+    "condition_met": true,
+    "evidence": "top complaint: sweetness control at 3 of 5 shops",
+    "kpi": "share of our reviews praising that theme",
+    "used_in": [
+     "recipe",
+     "this_week"
+    ]
+   },
+   {
+    "play_id": 8,
+    "name": "Trend capture",
+    "lane": "Product",
+    "fires_when": "a trending item carried by at most 1 rival",
+    "condition_met": true,
+    "evidence": "Dairy-free / plant-based milk options offered by 1; Low-sugar / customizable sweetness offered by 1; Matcha offered by 0",
+    "kpi": "share of sales from the signature item",
+    "used_in": [
+     "recipe"
+    ]
+   },
+   {
+    "play_id": 9,
+    "name": "Reputation edge",
+    "lane": "Promotion",
+    "fires_when": "median owner reply rate below 50%",
+    "condition_met": true,
+    "evidence": "median owner reply rate 4%",
+    "kpi": "rating after 30 days, 100% reply rate",
+    "used_in": [
+     "recipe"
+    ]
+   },
+   {
+    "play_id": 10,
+    "name": "Speed lane",
+    "lane": "Place",
+    "fires_when": "wait-time complaints at 2+ shops OR the leader owns the \"experience\" lane",
+    "condition_met": true,
+    "evidence": "wait-time complaints at 5 shops",
+    "kpi": "average wait, pre-order share",
+    "used_in": [
+     "this_week"
+    ]
+   }
+  ]
+ }
+}

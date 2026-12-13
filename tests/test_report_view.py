@@ -350,6 +350,12 @@ class ExportTest(Base):
             self.assertEqual(set(d.get("required", [])), set(d.get("properties", {})), name)
         self.assertEqual(schema["properties"]["verdict"]["enum"], ["go", "go_with_twist", "no_go"])
 
+    def test_web_copy_of_the_report_is_current(self):
+        web_copy = os.path.join(ROOT, "web", "public", "samples", os.path.basename(REPORT))
+        if not os.path.exists(web_copy):
+            self.skipTest("web/ not set up")
+        self.assertEqual(load(web_copy), load(REPORT), "run: cd web && npm run sync:report")
+
     def test_export_has_no_problems(self):
         _, _, problems = export_report.build(SAMPLE)
         self.assertEqual(problems, [])

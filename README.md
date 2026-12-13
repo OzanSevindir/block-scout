@@ -95,6 +95,9 @@ python block_scout.py "bubble tea" "University District"
 | `viewmodel.py` | The report contract: `build_report_view(run)` returns a `ReportView`, everything the screens show |
 | `tools/export_report.py` | Exports a sample's report and `schema/report.schema.json` |
 | `tests/` | Offline-guard, sample-safety and report-contract tests (standard library `unittest`) |
+| `web/` | Next.js front end: renders the `ReportView`; see `web/README.md` |
+| `PRODUCT.md` | Who the product is for, its voice, the copy rules and the screens |
+| `design-system/block-scout/` | The two candidate design directions and their tokens |
 
 `cache/` and `runs/` stay out of git because they hold copied review text. `samples/` is public.
 
