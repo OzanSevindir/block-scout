@@ -11,6 +11,8 @@ from datetime import date
 import anthropic
 from dotenv import load_dotenv
 
+import offline
+
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
 
 MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
@@ -29,8 +31,9 @@ stats_by_model: dict[str, dict] = {}  # model -> {calls, input_tokens, output_to
 
 
 def client() -> anthropic.Anthropic:
-    """Shared, thread-safe Anthropic client."""
+    """Shared, thread-safe Anthropic client. Raises offline.OfflineError when the offline guard is on."""
     global _client
+    offline.guard("Anthropic")
     with _lock:
         if _client is None:
             key = os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API")

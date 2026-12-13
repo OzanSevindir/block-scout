@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 
 import cache
 import llm
+import offline
 import plays
 import reviews
 import serp
@@ -295,6 +296,8 @@ def _profile(place: dict, concept: str, themes: list[str], refresh: bool) -> dic
         rev = f_rev.result()
         try:
             menu = f_menu.result()
+        except offline.OfflineError:
+            raise
         except Exception as e:
             menu = {"name": place["name"], "benchmark_price": None, "error": f"{type(e).__name__}: {e}",
                     "price_note": "menu lookup failed", "sources": []}
@@ -799,6 +802,8 @@ def scout(concept: str, area: str, refresh: bool = False):
 
     try:
         an = analysis(concept, area, comp, profs, num, refresh)
+    except offline.OfflineError:
+        raise
     except Exception as e:
         an = {"error": f"{type(e).__name__}: {e}"}
     yield stage("analysis", f"Claude ({llm.EXTRACT_MODEL})", an)
@@ -814,6 +819,8 @@ def scout(concept: str, area: str, refresh: bool = False):
         for f in as_completed(futs):
             try:
                 data = f.result()
+            except offline.OfflineError:
+                raise
             except Exception as e:
                 data = {"error": f"{type(e).__name__}: {e}"}
             yield stage(futs[f], f"Claude ({llm.REASON_MODEL})", data)
@@ -894,6 +901,8 @@ def check_rivals(run: dict, max_serp: int = 6, save: bool = True) -> dict:
         for name, f in f_rev.items():
             try:
                 rev_items += f.result()
+            except offline.OfflineError:
+                raise
             except Exception as e:  # noqa: BLE001
                 notes.append(serp.scrub(f"{name}: newest reviews unavailable ({type(e).__name__}: {e})"))
     result = {"checked_at": datetime.now().isoformat(timespec="seconds"), "news": news_items, "reviews": rev_items,

@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
 
 import llm  # noqa: E402
+import offline  # noqa: E402
 import tavily_tools  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -60,6 +61,7 @@ def check_serpapi() -> list[str]:
     key = os.getenv("SERPAPI_API_KEY")
     if not key:
         raise RuntimeError("SERPAPI_API_KEY not set")
+    offline.guard("SerpApi")
     r = requests.get(
         "https://serpapi.com/search.json",
         params={

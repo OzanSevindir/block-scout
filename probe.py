@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 ROOT = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(ROOT, ".env"), override=True)
 
+import offline  # noqa: E402
 import tavily_tools  # noqa: E402
 
 CACHE_DIR = os.path.join(ROOT, "cache", "probe")
@@ -84,6 +85,7 @@ def serp(engine: str, label: str, **params) -> dict:
     params = {"engine": engine, **params}
 
     def fetch():
+        offline.guard("SerpApi")
         r = requests.get(SERP_URL, params={**params, "api_key": os.getenv("SERPAPI_API_KEY")}, timeout=90)
         try:
             data = r.json()
@@ -100,6 +102,7 @@ def serp(engine: str, label: str, **params) -> dict:
 def serp_account() -> dict:
     """SerpApi Account API (free, always live). Identity fields are dropped before saving."""
     def fetch():
+        offline.guard("SerpApi")
         r = requests.get(SERP_ACCOUNT_URL, params={"api_key": os.getenv("SERPAPI_API_KEY")}, timeout=30)
         r.raise_for_status()
         data = r.json()

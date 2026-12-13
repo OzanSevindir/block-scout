@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta
 
 import cache
 import llm
+import offline
 import serp
 from serp import SerpApiUnavailable, serpapi_usage  # noqa: F401  (re-exported for the UI)
 
@@ -643,6 +644,8 @@ def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
         out["analysis"] = analyze_reviews(place["name"], merged, merged["topics"], themes, refresh=refresh)
         out["rough_patch"] = rough_patch(out["stats"], out["analysis"])
         out["reviews"] = merged["reviews"]
+    except offline.OfflineError:
+        raise
     except Exception as e:
         out["error"] = serp.scrub(f"{type(e).__name__}: {e}")
     return out

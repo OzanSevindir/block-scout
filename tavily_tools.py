@@ -1,4 +1,5 @@
-"""Tavily wrappers. tavily() returns the shared client; search()/extract() never raise.
+"""Tavily wrappers. tavily() returns the shared client; search()/extract() never raise, except
+offline.OfflineError when the offline guard is on (cached responses are still served).
 
 search_cached()/extract_cached() return the raw response, cached 24 h in cache/tavily_*/, never raise
 (errors come back as {"results": [], "error": ...}), and count live/cached calls and credits per run.
@@ -13,6 +14,7 @@ from dotenv import load_dotenv
 from tavily import TavilyClient
 
 import cache
+import offline
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
 
@@ -23,8 +25,9 @@ _run = {"live": 0, "cached": 0, "failed": 0, "credits": 0}
 
 
 def tavily() -> TavilyClient:
-    """Shared, thread-safe Tavily client."""
+    """Shared, thread-safe Tavily client. Raises offline.OfflineError when the offline guard is on."""
     global _client
+    offline.guard("Tavily")
     with _lock:
         if _client is None:
             key = os.getenv("TAVILY_API_KEY") or os.getenv("Tavily_API")
@@ -36,6 +39,8 @@ def search(query: str, **kw) -> list[dict]:
     """Tavily search results, or [] on any error."""
     try:
         return tavily().search(query, **kw).get("results", []) or []
+    except offline.OfflineError:
+        raise
     except Exception as e:
         log.warning("search failed %r: %s", query, e)
         return []
@@ -45,6 +50,8 @@ def extract(urls: list[str] | str, **kw) -> list[dict]:
     """Tavily extract results, or [] on any error."""
     try:
         return tavily().extract(urls, **kw).get("results", []) or []
+    except offline.OfflineError:
+        raise
     except Exception as e:
         log.warning("extract failed %r: %s", urls, e)
         return []
@@ -69,6 +76,8 @@ def _cached(kind: str, args: dict, fn, refresh: bool) -> dict:
             return hit
     try:
         data = fn()
+    except offline.OfflineError:
+        raise
     except Exception as e:
         with _lock:
             _run["failed"] += 1

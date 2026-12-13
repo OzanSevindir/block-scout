@@ -1,6 +1,7 @@
 """SerpApi client: 24 h cache in cache/serpapi/{sha1 of params}.json, credit guard, per-run counters.
 
 SERPAPI_MODE in .env: "live" (default) or "cache_only" (never calls SerpApi; serves cached copies of any age).
+Offline guard (offline.py): a search that would go live raises offline.OfflineError instead; fresh cache still serves.
 Credit guard (live mode): the free Account API is read once per run. A live search is skipped, and an
 older cached copy used instead (else SerpApiUnavailable), when this_hour_searches >= 40,
 plan_searches_left < 20, or this run already made 20 live searches.
@@ -16,6 +17,7 @@ import requests
 from dotenv import load_dotenv
 
 import cache
+import offline
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
 
@@ -63,6 +65,7 @@ def _read_account_locked() -> None:
     global _account, _account_read
     if _account_read:
         return
+    offline.guard("SerpApi")
     _account_read = True
     try:
         r = requests.get(ACCOUNT_URL, params={"api_key": _api_key()}, timeout=20)
@@ -110,6 +113,7 @@ def _count(kind: str) -> None:
 
 
 def _get(params: dict) -> dict:
+    offline.guard("SerpApi")
     try:
         r = requests.get(SEARCH_URL, params={**params, "api_key": _api_key()}, timeout=90)
     except requests.RequestException as e:
@@ -136,6 +140,7 @@ def search(params: dict, refresh: bool = False) -> dict:
     if not live_mode:
         _count("skipped")
         raise SerpApiUnavailable(f"SERPAPI_MODE=cache_only and no cached {params.get('engine')} response")
+    offline.guard("SerpApi")  # nothing fresh in the cache and the next step is the network
     with _lock:
         reason = _reserve_live_locked()
     if reason:
@@ -154,13 +159,14 @@ def search(params: dict, refresh: bool = False) -> dict:
 def serpapi_usage() -> dict:
     """{plan_searches_left, this_hour_searches} for the UI, plus mode and this run's counters.
 
-    Values are None when unknown (cache_only mode never calls SerpApi, not even the Account API).
+    Values are None when unknown (cache_only mode and the offline guard never call SerpApi, not even the
+    Account API).
     """
     with _lock:
-        if mode() == "live":
+        if mode() == "live" and not offline.is_offline():
             _read_account_locked()
         u = _usage_locked()
-        return {**u, "mode": mode(), "calls_this_run": _run["live"], "cached_this_run": _run["cached"],
+        return {**u, "mode": mode(), "offline": offline.is_offline(), "calls_this_run": _run["live"], "cached_this_run": _run["cached"],
                 "skipped_this_run": _run["skipped"]}
 
 
