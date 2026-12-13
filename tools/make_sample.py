@@ -10,7 +10,8 @@ Review text: at most 3 excerpts per rival and 1 per insight, trimmed to 25 words
 are wishes for a shop somewhere else (they say nothing about this area).
 Sentences in Claude's text that repeat a review are removed; the insight keeps one structured excerpt.
 Dropped: raw reviews, per-review tags, raw Tavily page text, rival-check news (runs/watch/), internal
-IDs and API metadata. Fields are copied by allowlist, so a new engine field stays out until it is added here.
+IDs and API metadata. The places and licenses stages stay out too; the sample carries what the signals made of
+them (busy hours, feature counts, new arrivals by trade name, start date and address). Fields are copied by allowlist, so a new engine field stays out until it is added here.
 
 Usage: python tools/make_sample.py [--run PATH] [--snapshot-date YYYY-MM-DD] [--check]
 """
@@ -455,7 +456,8 @@ SIGNAL_KEYS = ["universe_size", "universe_listed", "area", "shops", "median_rati
                "area_average_rating", "median_shrunk_rating", "shrink_weight_reviews", "quadrants", "hours_gap",
                "price_ladder", "review_basis", "complaint_share", "theme_totals", "segments", "segment_totals",
                "labeling_complaints", "median_owner_reply_rate", "median_owner_reply_rate_raw", "claims",
-               "stars_at_stake", "supply_gaps", "dip_test", "vulnerable", "today", "calendar_next_30d"]
+               "stars_at_stake", "supply_gaps", "dip_test", "busy_hours", "features", "new_arrivals",
+               "vulnerable", "today", "calendar_next_30d"]
 
 
 def signals(d: dict) -> dict:

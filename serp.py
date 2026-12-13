@@ -4,7 +4,8 @@ SERPAPI_MODE in .env: "live" (default) or "cache_only" (never calls SerpApi; ser
 Offline guard (offline.py): a search that would go live raises offline.OfflineError instead; fresh cache still serves.
 Credit guard (live mode): the free Account API is read once per run. A live search is skipped, and an
 older cached copy used instead (else SerpApiUnavailable), when this_hour_searches >= 40,
-plan_searches_left < 20, or this run already made 20 live searches.
+plan_searches_left < 20, or this run already made 45 live searches (place lookups have their own cap of 22,
+in enrich.py).
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), ov
 SEARCH_URL = "https://serpapi.com/search.json"
 ACCOUNT_URL = "https://serpapi.com/account.json"
 NAMESPACE = "serpapi"
-MAX_CALLS_PER_RUN = 20
+MAX_CALLS_PER_RUN = 45
 MAX_HOUR_SEARCHES = 40
 MIN_PLAN_LEFT = 20
 
@@ -127,13 +128,16 @@ def _get(params: dict) -> dict:
     return data
 
 
-def search(params: dict, refresh: bool = False) -> dict:
-    """One SerpApi search, cached 24 h by sha1 of params (api_key never part of the key or the file)."""
+def search(params: dict, refresh: bool = False, ttl: float = cache.DAY, keep=None) -> dict:
+    """One SerpApi search, cached by sha1 of params (api_key never part of the key or the file).
+    ttl: how long a cached copy counts as fresh (24 h by default).
+    keep: a function that trims the response to what may be stored. With it, only the trimmed copy is cached
+    and returned, so text we must never keep (reviews, photos) is dropped before anything is written."""
     params = {k: v for k, v in params.items() if k != "api_key"}
     key = cache.key_of(params)
     live_mode = mode() == "live"
     if not refresh or not live_mode:
-        data = cache.read(NAMESPACE, key, ttl=cache.DAY if live_mode else None)
+        data = cache.read(NAMESPACE, key, ttl=ttl if live_mode else None)
         if data is not None:
             _count("cached")
             return data
@@ -152,7 +156,10 @@ def search(params: dict, refresh: bool = False) -> dict:
             return stale
         raise SerpApiUnavailable(f"SerpApi live call skipped: {reason}")
     data = _get(params)
-    cache.write(NAMESPACE, key, json.loads(scrub(json.dumps(data, ensure_ascii=False))))
+    if keep is not None:
+        data = keep(data)
+    data = json.loads(scrub(json.dumps(data, ensure_ascii=False)))
+    cache.write(NAMESPACE, key, data)
     return data
 
 

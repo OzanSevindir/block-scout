@@ -1,0 +1,107 @@
+{
+ "_about": "Shape of a SerpApi Google Maps place result looked up by place_id, as returned in Dec 2026: hours and a rating summary, an accessibility block only, and no popular_times. Name, ids, phone and review text are made up.",
+ "search_parameters": {
+  "engine": "google_maps",
+  "place_id": "ChIJ_fixture_place_0002",
+  "hl": "en"
+ },
+ "place_results": {
+  "title": "Fixture Tea House",
+  "place_id": "ChIJ_fixture_place_0002",
+  "data_id": "0x0:0xfixture",
+  "rating": 4.7,
+  "reviews": 581,
+  "type": [
+   "Tea house"
+  ],
+  "address": "200 Test Way NE, Seattle, WA 98105",
+  "phone": "(206) 555-0101",
+  "hours": [
+   {
+    "sunday": "10 AM–10 PM"
+   },
+   {
+    "monday": "10 AM–10 PM"
+   },
+   {
+    "tuesday": "10 AM–10 PM"
+   },
+   {
+    "wednesday": "10 AM–10 PM"
+   },
+   {
+    "thursday": "10 AM–10 PM"
+   },
+   {
+    "friday": "10 AM–10 PM"
+   },
+   {
+    "saturday": "10 AM–10 PM"
+   }
+  ],
+  "rating_summary": [
+   {
+    "stars": 1,
+    "amount": 8
+   },
+   {
+    "stars": 2,
+    "amount": 7
+   },
+   {
+    "stars": 3,
+    "amount": 14
+   },
+   {
+    "stars": 4,
+    "amount": 66
+   },
+   {
+    "stars": 5,
+    "amount": 486
+   }
+  ],
+  "extensions": [
+   {
+    "accessibility": [
+     "Wheelchair accessible entrance",
+     "Wheelchair accessible restroom"
+    ]
+   }
+  ],
+  "unsupported_extensions": [
+   {
+    "accessibility": [
+     "Wheelchair accessible parking lot"
+    ]
+   }
+  ],
+  "user_reviews": {
+   "summary": [
+    {
+     "snippet": "Made-up review summary that must never be kept."
+    }
+   ],
+   "most_relevant": [
+    {
+     "username": "Made Up",
+     "rating": 5,
+     "description": "Made-up review text that must never be kept.",
+     "images": [
+      {
+       "thumbnail": "https://example.com/review-photo.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  "images": [
+   {
+    "title": "All",
+    "thumbnail": "https://example.com/photo.jpg"
+   }
+  ],
+  "photos_link": "https://example.com/photos",
+  "thumbnail": "https://example.com/thumb.jpg"
+ }
+}

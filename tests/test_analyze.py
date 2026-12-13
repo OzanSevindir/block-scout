@@ -308,7 +308,7 @@ class PureTest(unittest.TestCase):
             elif isinstance(node, ast.ImportFrom):
                 imported.add((node.module or "").split(".")[0])
         self.assertEqual(imported - {"__future__", "math", "os", "random", "re", "statistics", "zlib", "datetime", "plays",
-                                     "settings", "stakes"}, set())             # the last three are pure too (see test_stakes)
+                                     "settings", "stakes", "extras"}, set())   # the last four are pure too (see their tests)
 
     def test_analyze_leaves_the_run_untouched(self):
         run = fixture()

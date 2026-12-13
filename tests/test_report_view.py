@@ -77,6 +77,10 @@ MAY_BE_EMPTY = [
     (r"\.topics\[\d+\]\.close_call$", "no threshold within 0.1 would change this topic's group"),
     (r"\.stars_at_stake\.not_enough_(data|sentence)$", "every topic has 10 or more complaints"),
     (r"\.stars_at_stake\.groups\[\d+\]\.topics$", "no topic falls in this group"),
+    (r"\.(busy_hours|features)\.sources\[\d+\]\.url$", "a SerpApi lookup has no public page to link to"),
+    (r"\.features\.(counts\[\d+\]|study_friendly)\.shops$", "Google's listings did not say: unknown, never zero"),
+    (r"\.new_arrivals\.arrivals\[\d+\]\.matched_shop$", "the license matches no shop our map search listed"),
+    (r"\.fluke\.compared_with$", "too little history of the same source to compare with"),
 ]
 
 
@@ -418,9 +422,9 @@ class FairEvidenceTest(Base):
         self.assertEqual(dip.one_in, round(1 / dip.odds))
         self.assertEqual(dip.sentence, f"A dip this deep happens about 1 time in {dip.one_in} by chance (5 reviews).")
         self.assertIn(dip.sentence, by["boba-up"].status_plain)
-        rare = by["dont-yell-at-me"].fluke                                                # under 1 in 100: no false precision
-        self.assertLess(rare.odds, 0.01)
-        self.assertEqual(rare.sentence, "A dip this deep happens less than 1 time in 100 by chance (3 reviews).")
+        deep = by["dont-yell-at-me"].fluke
+        words = "less than 1 time in 100" if deep.odds < 0.01 else f"about 1 time in {deep.one_in}"   # no false precision
+        self.assertEqual(deep.sentence, f"A dip this deep happens {words} by chance (3 reviews).")
         self.assertIsNone(by["tea-republik"].fluke.sentence)                              # no dip, so no odds to state
         text = json.dumps(self.data).lower() + json.dumps(self.sample["stages"]["signals"]).lower()
         for gone in ("rough patch", "rough_patch", "early warning"):
@@ -457,6 +461,91 @@ class FairEvidenceTest(Base):
             self.assertIn(vm.STALE_NOTE, self.view.proof.method_notes)
         else:
             self.assertNotIn(vm.STALE_NOTE, self.view.proof.method_notes)
+
+
+class BusyFeaturesArrivalsTest(Base):
+    """E3: busy hours, shop features and new arrivals, each with its source and the date it was fetched."""
+
+    def test_busy_hours_are_relative_and_say_so(self):
+        b = self.view.busy_hours
+        self.assertTrue(b.available)
+        self.assertEqual((b.shops_with_data, b.shops_total), (15, 19))
+        self.assertEqual(b.summary, "Google shows busy hours for 15 of the 19 shops.")
+        self.assertEqual(b.note, "Busyness is relative to each shop's own peak, not visitor counts.")
+        self.assertEqual([d.day for d in b.days], ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
+        for d in b.days:
+            for h in d.hours:
+                self.assertTrue(0 <= h.busyness <= 100 and 1 <= h.shops <= b.shops_with_data, (d.day, h.label))
+            peak = next(h for h in d.hours if h.label == d.peak_label)
+            self.assertGreaterEqual(peak.shops * 2, b.shops_with_data)       # a peak needs at least half the shops open
+        text = json.dumps(self.data["busy_hours"]).lower()
+        for word in ("visitors per", "customers per", "people per"):
+            self.assertNotIn(word, text)
+
+    def test_the_late_check_covers_shops_open_past_ten(self):
+        b = self.view.busy_hours
+        late = {r.name for r in self.view.rivals if r.open_late}
+        self.assertTrue(b.late_shops)
+        for x in b.late_shops:
+            self.assertIn(x.shop, late)
+            self.assertTrue(0 <= x.busyness <= 100 and 1 <= x.nights <= 7)
+            self.assertIn("of its own peak from 9 PM to close", x.sentence)
+        self.assertRegex(b.late_sentence, r"^From 9 PM to close, the \d+ late shops with data run at about \d+% of their own peak\.$")
+
+    def test_unknown_features_stay_unknown(self):
+        ft = self.view.features
+        self.assertFalse(ft.available)                    # Google returned no service, amenity or crowd details in Dec 2026
+        self.assertEqual((ft.shops_checked, ft.shops_total), (0, 19))
+        self.assertEqual(len(ft.counts), 6)
+        for c in ft.counts + [ft.study_friendly]:
+            self.assertIsNone(c.shops, c.feature)
+            self.assertTrue(c.sentence.startswith("Unknown:"), c.sentence)
+        self.assertEqual((ft.open_late.shops, ft.open_late.shops_checked), (6, 19))       # hours we do know
+        self.assertEqual(ft.open_late.shops, sum(1 for r in self.view.rivals if r.open_late))
+
+    def test_new_arrivals_show_trade_name_date_and_address_only(self):
+        na = self.view.new_arrivals
+        self.assertTrue(na.available)
+        self.assertEqual((na.since, na.zips, len(na.arrivals)), ("2025-06-12", ["98105"], 6))
+        self.assertEqual(set(vm.NewArrival.model_fields), {"name", "license_start", "started", "address", "zip", "on_maps",
+                                                           "status_text", "matched_shop"})
+        on = [x for x in na.arrivals if x.on_maps]
+        self.assertEqual([(x.name, x.matched_shop, x.status_text) for x in on], [("THE ALLEY UW", "The Alley UW", "On Google Maps")])
+        self.assertEqual({x.status_text for x in na.arrivals if not x.on_maps}, {"Not on Maps yet"})
+        self.assertEqual([x.license_start for x in na.arrivals], sorted((x.license_start for x in na.arrivals), reverse=True))
+        self.assertIn("chain's new location may not get a new license", na.note)
+        text = (json.dumps(self.data["new_arrivals"]) + json.dumps(self.sample["stages"]["signals"]["data"]["new_arrivals"])).lower()
+        for gone in ("phone", "ubi", "city_account_number", "legal_name"):
+            self.assertNotIn(gone, text)
+        self.assertNotIn("licenses", self.sample["stages"])               # the raw stages stay out of the public sample
+        self.assertNotIn("places", self.sample["stages"])
+
+    def test_each_section_names_its_source_and_fetch_date(self):
+        for section in (self.view.busy_hours, self.view.features, self.view.new_arrivals):
+            self.assertTrue(section.sources)
+            for src in section.sources:
+                self.assertTrue(src.name)
+                self.assertRegex(src.fetched_at, r"^\d{4}-\d{2}-\d{2}$")
+        self.assertEqual(self.view.new_arrivals.sources[0].url, "https://data.seattle.gov/d/wnbq-64tb")
+        self.assertIn("knowledge panel", self.view.busy_hours.sources[0].name)
+
+    def test_dip_odds_name_the_history_they_were_tested_against(self):
+        by = {r.id: r for r in self.view.rivals}
+        self.assertEqual(by["boba-up"].fluke.compared_with, "all 1,201 of its Google ratings")
+        self.assertIn("against a usual 4.5", by["boba-up"].status_plain)                  # the whole history is known
+        mixed = by["dont-yell-at-me"]
+        self.assertEqual(mixed.fluke.compared_with, "8 older Google reviews and 48 older Yelp reviews")
+        self.assertIn("in earlier reviews", mixed.status_plain)                           # only fetched reviews: not "usual"
+        self.assertIn("Google ratings are tested against Google ratings, and Yelp against Yelp.", self.view.proof.method_notes)
+
+    def test_a_run_without_the_stages_says_not_collected(self):
+        doc = copy.deepcopy(self.sample)
+        for key in ("busy_hours", "features", "new_arrivals"):
+            doc["stages"]["signals"]["data"][key] = None
+        view = vm.build_report_view(doc, self.plain)
+        self.assertEqual((view.busy_hours.available, view.features.available, view.new_arrivals.available), (False, False, False))
+        self.assertEqual(view.new_arrivals.summary, "Not collected for this run.")
+        self.assertEqual(vm.copy_problems(view), [])
 
 
 class StarsAtStakeTest(Base):

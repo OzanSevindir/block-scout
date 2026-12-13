@@ -29,7 +29,8 @@ Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chr
 ```
 
 1. **Collect**
-   - SerpApi: Google Maps (the market universe), Google reviews and Yelp reviews.
+   - SerpApi: Google Maps (the market universe), Google reviews and Yelp reviews; Google's popular times and listing details per shop (`enrich.py`).
+   - Seattle open data: new business licenses for drink shops in the area's ZIP codes (no key).
    - Tavily **List**: best-of searches, keeping only pages that name a rival.
    - Tavily **Entity**: each rival's menu and prices, via Search and then Extract.
    - Tavily **Search**: openings news and trends.
@@ -46,7 +47,7 @@ Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chr
 - Market numbers are balanced, and every market-level claim says how sure it is (see Fair evidence below).
 - Prices are kept only if they appear on the menu page; delivery-app prices are flagged as likely marked up.
 - Every web claim links to its source page, and each report section has a Sources panel.
-- SerpApi calls are cached for 24 h and credit-guarded: the free Account API is checked once per run, and live calls stop at 40 searches this hour, fewer than 20 plan searches left, or 20 calls in one run.
+- SerpApi calls are cached for 24 h (7 days for place lookups) and credit-guarded: the free Account API is checked once per run, and live calls stop at 40 searches this hour, fewer than 20 plan searches left, or 45 calls in one run, of which at most 22 shops get a place lookup.
 
 ## Setup
 
@@ -90,7 +91,7 @@ It recomputes the Python stages (signals, plays), keeps Claude's saved stages (a
 - **Area edge.** The center is the median of every listed shop's coordinates. Shops more than `AREA_RADIUS_MI` (default 1.0) out are listed under `also_nearby` and left out of every market number.
 - **Balanced reviews.** Market numbers use each read shop's reviews from the last 12 months (24 when a shop has fewer than 15 text reviews in 12), and every read shop counts equally: a market share is the average of the per-shop shares, not the pooled count. The window and source mix are recorded per shop. Pooled totals are kept and labeled raw.
 - **How sure.** Every market-level claim carries n, the number of shops agreeing, and a level: Strong (n >= 100 and 4+ shops agree), Fair (n >= 30 or 3 shops), Thin (less). Shares of a sample also carry a 90% Wilson range. A claim that counts every shop in the area (hours, ratings) is a count, not a sample: Strong, no range, with the caveat that hours and ratings are as listed on Google Maps.
-- **Fluke odds.** For a read shop with reviews in the last 30 days, n ratings are drawn 10,000 times from its older ratings (fixed seed); p is the share of draws averaging at or below the recent average. Unusual dip (p < 0.05), Possible dip (p < 0.2), Steady otherwise; Quiet when nothing is recent. Shown as "a dip this deep happens about 1 time in N by chance (n reviews)", or "less than 1 time in 100" below p = 0.01. Several shops are tested at once, so a Possible dip somewhere is expected by chance: it stays on the rival's card, and only an Unusual dip raises an alert.
+- **Fluke odds.** For a read shop with reviews in the last 30 days, n ratings are drawn 10,000 times from its own rating history (fixed seed), like with like: a recent Google rating from the listing's rating summary (every Google rating the shop has) when we have it, a recent Yelp rating from its older Yelp reviews; p is the share of draws averaging at or below the recent average. Unusual dip (p < 0.05), Possible dip (p < 0.2), Steady otherwise; Quiet when nothing is recent. Shown as "a dip this deep happens about 1 time in N by chance (n reviews)", or "less than 1 time in 100" below p = 0.01. Several shops are tested at once, so a Possible dip somewhere is expected by chance: it stays on the rival's card, and only an Unusual dip raises an alert.
 - **Groups.** The rating axis uses a shrunk rating: each shop's stars pulled toward the area average with the weight of 20 reviews.
 
 ## What costs stars
@@ -105,6 +106,15 @@ It recomputes the Python stages (signals, plays), keeps Claude's saved stages (a
 
 These numbers show what goes together in reviews. They do not prove that fixing a theme adds stars.
 
+## Busy hours, features and new arrivals
+
+`python block_scout.py --enrich runs/block_scout/<run>.json` adds two collected stages to a saved run and re-scores it. This is the one command besides a full run that goes live; both stages are cached for 7 days and honor the offline guard.
+
+- **Busy hours.** Google's popular times per shop, as hourly busyness by weekday, scaled to that shop's own weekly peak (0 to 100). The market strip is the average of the shops' curves, every shop weighted equally, with the number of shops behind each hour. The late check takes shops open past 10 PM and reads their busyness from 9 PM to close. All of it is relative to each shop's own peak, not visitor counts. As of Dec 2026 the Google Maps engine returns no popular times for these shops, so they come from the Google Search knowledge panel, used only when its place id is the shop's.
+- **Features.** How many shops list Wi-Fi, dine-in, good for working on a laptop, college students in the crowd, late-night and delivery; study-friendly is Wi-Fi + dine-in + open past 10 PM. A feature Google does not list is unknown, not absent: when no listing carries these details (the case in Dec 2026), the counts are null and the report says so.
+- **New arrivals.** Seattle's Active Business License dataset (`wnbq-64tb`), NAICS 722515 plus tea, boba or drink trade names under 722513, in the ZIP codes of the area's shops, started in the last 18 months. Each row is matched to the map by name and street number. Only the trade name, start date, street address and ZIP are requested and kept; phone, UBI, city account number and legal name are never requested, and rows with no trade name are dropped. A chain's new location may not get a new license.
+- **Kept from a place lookup:** popular times (hour and score), hours, price, the rating summary, and the service, amenity, crowd, highlight and offering groups. Reviews, photos and phone numbers are dropped before anything is cached.
+
 ## Files
 
 | File | Role |
@@ -112,6 +122,8 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 | `app.py` | Streamlit UI |
 | `block_scout.py` | Open engine: collect (competitors, profiles), Claude's analysis, strategy and moves, rival check, `--rescore` |
 | `analyze.py` | Pure Python: a saved run in, signals out (area edge, balanced shares, how sure, fluke odds). No network |
+| `enrich.py` | Live lookups with the offline guard: place details and popular times (SerpApi), new business licenses (Seattle open data) |
+| `extras.py` | Pure Python: busy hours, feature counts and new arrivals from those two stages |
 | `stakes.py` | Pure Python: stars at stake per theme (review table, ridge fit with shop fixed effects, bootstrap range, groups) |
 | `settings.py` | Every tunable number of the analysis: radius, review window, dip thresholds, stars-at-stake thresholds |
 | `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging |
@@ -126,7 +138,7 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 | `tools/sample_safety.py` | The checks a sample must pass before it is written or committed |
 | `viewmodel.py` | The report contract: `build_report_view(run)` returns a `ReportView`, everything the screens show |
 | `tools/export_report.py` | Exports a sample's report and `schema/report.schema.json` |
-| `tests/` | Offline-guard, sample-safety, report-contract, analyze and stakes tests (standard library `unittest`) |
+| `tests/` | Offline-guard, sample-safety, report-contract, analyze, stakes and extras tests (standard library `unittest`), with saved fixtures in `tests/fixtures/` |
 | `web/` | Next.js front end: renders the `ReportView`; see `web/README.md` |
 | `PRODUCT.md` | Who the product is for, its voice, the copy rules and the screens |
 | `design-system/block-scout/` | The two candidate design directions and their tokens |

@@ -1,0 +1,108 @@
+{
+ "_about": "Constructed, not saved from a live call: in Dec 2026 Google returned only accessibility for every shop. This follows SerpApi's documented shape for a place with service, amenity and crowd details, so the counting has a test.",
+ "place_results": {
+  "title": "Fixture Study Cafe",
+  "place_id": "ChIJ_fixture_place_0003",
+  "price": "$10–20",
+  "hours": [
+   {
+    "sunday": "9 AM–11 PM"
+   },
+   {
+    "monday": "9 AM–11 PM"
+   },
+   {
+    "tuesday": "9 AM–11 PM"
+   },
+   {
+    "wednesday": "9 AM–11 PM"
+   },
+   {
+    "thursday": "9 AM–11 PM"
+   },
+   {
+    "friday": "9 AM–11 PM"
+   },
+   {
+    "saturday": "9 AM–11 PM"
+   }
+  ],
+  "rating_summary": [
+   {
+    "stars": 1,
+    "amount": 4
+   },
+   {
+    "stars": 2,
+    "amount": 3
+   },
+   {
+    "stars": 3,
+    "amount": 9
+   },
+   {
+    "stars": 4,
+    "amount": 40
+   },
+   {
+    "stars": 5,
+    "amount": 144
+   }
+  ],
+  "extensions": [
+   {
+    "service_options": [
+     "Dine-in",
+     "Takeout",
+     "Delivery"
+    ]
+   },
+   {
+    "accessibility": [
+     "Wheelchair accessible entrance"
+    ]
+   },
+   {
+    "offerings": [
+     "Coffee",
+     "Late-night food"
+    ]
+   },
+   {
+    "amenities": [
+     "Wi-Fi",
+     "Restroom"
+    ]
+   },
+   {
+    "crowd": [
+     "College students",
+     "Groups"
+    ]
+   },
+   {
+    "highlights": [
+     "Great tea selection",
+     "Good for working on laptop"
+    ]
+   },
+   {
+    "payments": [
+     "Credit cards"
+    ]
+   },
+   {
+    "planning": [
+     "Accepts reservations"
+    ]
+   }
+  ],
+  "user_reviews": {
+   "most_relevant": [
+    {
+     "description": "Made-up review text that must never be kept."
+    }
+   ]
+  }
+ }
+}

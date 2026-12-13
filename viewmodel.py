@@ -16,6 +16,10 @@ equally) and come from the signals stage (analyze.py). Every market-level claim 
 Stars at stake: for each topic, how many stars a complaint goes with (all reviews read, each shop compared
 with itself), set against how many read shops draw repeat complaints: Fix first, Must match, Low stakes.
 
+Busy hours, shop features and new arrivals come from the places and licenses stages (enrich.py), each with
+its source and the date it was fetched. Busyness is relative to each shop's own peak, never a visitor count,
+and a feature Google does not list is shown as unknown, never as zero.
+
 Numbers in a plain block are never typed by hand: they are named slots ("only {late_weeknight} of
 {shops_in_area} shops") that slots() fills from the run, and plain_digit_problems() fails on any typed digit.
 
@@ -175,6 +179,7 @@ class Fluke(Model):
     recent_stars: float
     earlier_reviews: int
     earlier_stars: Optional[float]
+    compared_with: Optional[str] = Field(description='The history the last 30 days are tested against, like with like, e.g. "all 1,201 of its Google ratings".')
     odds: Optional[float] = Field(description="Share of 10,000 random draws that average as low as the last 30 days.")
     one_in: Optional[int] = Field(description="Round(1 / odds). The sentence says 'less than 1 time in 100' when odds are under 0.01.")
     sentence: Optional[str]
@@ -347,6 +352,88 @@ class StarsAtStake(Model):
     supply_gaps: list[SupplyGap]
 
 
+class DataSource(Model):
+    """Where a section's data came from, and when it was fetched."""
+    name: str
+    url: Optional[str]
+    fetched_at: Optional[str] = Field(description="YYYY-MM-DD. Null when the run did not collect it.")
+
+
+class BusyHour(Model):
+    hour: int = Field(description="0 to 23.")
+    label: str
+    busyness: int = Field(description="0 to 100: the average of the shops' curves, each relative to its own weekly peak.")
+    shops: int = Field(description="Shops open with data at this hour.")
+
+
+class BusyDay(Model):
+    day: str
+    peak_label: Optional[str] = Field(description="The busiest hour among hours where at least half the shops with data are open.")
+    hours: list[BusyHour]
+
+
+class LateShop(Model):
+    shop: str
+    nights: int = Field(description="Nights a week it is open past 10 PM.")
+    busyness: int = Field(description="Average from 9 PM to close, as a share of its own weekly peak (0 to 100).")
+    sentence: str
+
+
+class BusyHours(Model):
+    """When the area's shops are busy. Relative to each shop's own peak, not visitor counts."""
+    available: bool
+    note: str
+    summary: str
+    shops_with_data: int
+    shops_total: int
+    days: list[BusyDay] = Field(description="Monday to Sunday: the market strip.")
+    late_sentence: Optional[str]
+    late_shops: list[LateShop]
+    sources: list[DataSource]
+
+
+class FeatureCount(Model):
+    feature: str
+    shops: Optional[int] = Field(description="Null when Google's listings did not say: unknown, not zero.")
+    shops_checked: int
+    sentence: str
+
+
+class Features(Model):
+    """What shops offer, as their Google listings say. Unknown stays unknown."""
+    available: bool = Field(description="False when no listing carried service, amenity or crowd details.")
+    note: Optional[str]
+    shops_checked: int
+    shops_total: int
+    counts: list[FeatureCount]
+    open_late: FeatureCount
+    study_friendly: FeatureCount = Field(description="Wi-Fi + dine-in + open past 10 PM.")
+    sources: list[DataSource]
+
+
+class NewArrival(Model):
+    name: str = Field(description="Trade name, as written on the license.")
+    license_start: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    started: str = Field(description='Ready to show, e.g. "Jul 2026".')
+    address: Optional[str]
+    zip: Optional[str]
+    on_maps: bool = Field(description="True when it matches a shop our map search listed (name and street number).")
+    status_text: str
+    matched_shop: Optional[str]
+
+
+class NewArrivals(Model):
+    """New business licenses for drink shops in the area's ZIP codes. Public records; trade names only."""
+    available: bool
+    summary: str
+    note: str = Field(description="A chain's new location may not get a new license.")
+    match_note: str
+    since: Optional[str]
+    zips: list[str]
+    arrivals: list[NewArrival]
+    sources: list[DataSource]
+
+
 class PageProof(Model):
     sources_by_section: dict[str, list[SourceLink]]
     single_review_wishes: list[Wish] = Field(description="Wishes only 1 review asks for: for the proof drawer, not the Customers list.")
@@ -406,6 +493,9 @@ class ReportView(Model):
     also_nearby: list[NearbyShop]
     customers: Customers
     stars_at_stake: StarsAtStake
+    busy_hours: BusyHours
+    features: Features
+    new_arrivals: NewArrivals
     this_week: ThisWeek
     proof: PageProof
     for_marketers: ForMarketers
@@ -1001,7 +1091,7 @@ def alert_slots(row: dict) -> dict[str, str]:
     fl = fluke(row)
     out = {"recent_reviews": row.get("last_30d_count"), "recent_stars": f"{row['last_30d_rating']:.1f}",
            "earlier_stars": f"{row['older_rating']:.1f}", "earlier_reviews": row.get("older_count"),
-           "overall_stars": row.get("rating"), "one_in": row.get("fluke_one_in"),
+           "overall_stars": row.get("rating"), "one_in": row.get("fluke_one_in"), "against": against(row),
            "dip_odds": fl.sentence if fl else None}
     return {k: str(v) for k, v in out.items() if v is not None}
 
@@ -1232,6 +1322,26 @@ def rival_groups(f: Facts) -> list[RivalGroup]:
 STATUS = {"Unusual dip": "unusual_dip", "Possible dip": "possible_dip", "Steady": "steady", "Quiet": "quiet"}
 
 
+def compared_with(baseline: dict | None) -> str | None:
+    """The history a shop's last 30 days are tested against, source by source, in plain words."""
+    parts = []
+    for source, b in sorted((baseline or {}).items()):
+        site = {"google": "Google", "yelp": "Yelp"}.get(source, source.title())
+        if "rating summary" in (b.get("from") or "").lower():
+            parts.append(f"all {b['n']:,} of its {site} ratings")
+        else:
+            parts.append(f"{b['n']} older {site} reviews")
+    return " and ".join(parts) or None
+
+
+def against(row: dict) -> str:
+    """What the last 30 days are set against: "a usual 4.5" when the shop's whole rating history is known,
+    "4.3 in earlier reviews" when only the older reviews we fetched are."""
+    baseline = row.get("baseline") or {}
+    whole = bool(baseline) and all("rating summary" in (b.get("from") or "").lower() for b in baseline.values())
+    return f"a usual {row['older_rating']:.1f}" if whole else f"{row['older_rating']:.1f} in earlier reviews"
+
+
 def fluke(row: dict | None) -> Fluke | None:
     """The odds that a shop's last 30 days are a fluke, in the words the report shows."""
     n = (row or {}).get("last_30d_count") or 0
@@ -1246,7 +1356,7 @@ def fluke(row: dict | None) -> Fluke | None:
     else:
         sentence = f"A dip this deep happens {engine.odds_words(odds, one_in)} by chance ({reviews})."
     return Fluke(recent_reviews=n, recent_stars=recent, earlier_reviews=row.get("older_count") or 0, earlier_stars=earlier,
-                 odds=odds, one_in=one_in, sentence=sentence)
+                 compared_with=compared_with(row.get("baseline")), odds=odds, one_in=one_in, sentence=sentence)
 
 
 def status_plain(row: dict | None) -> str:
@@ -1259,9 +1369,9 @@ def status_plain(row: dict | None) -> str:
     if fl.earlier_stars is None or fl.odds is None:
         return f"{last} {fl.recent_stars:.1f} stars. Too few older reviews to compare."
     if fl.sentence is None:
-        return f"No dip. {last} {fl.recent_stars:.1f} stars, against {fl.earlier_stars:.1f} before."
+        return f"No dip. {last} {fl.recent_stars:.1f} stars, against {against(row)}."
     tail = " That is a small sample." if fl.recent_reviews < SMALL_SAMPLE else ""
-    return f"{last} {fl.recent_stars:.1f} stars, against {fl.earlier_stars:.1f} before. {fl.sentence}{tail}"
+    return f"{last} {fl.recent_stars:.1f} stars, against {against(row)}. {fl.sentence}{tail}"
 
 
 def review_window(f: Facts, name: str) -> ReviewWindow | None:
@@ -1475,6 +1585,99 @@ def stars_at_stake(f: Facts) -> StarsAtStake:
         supply_gaps=gaps)
 
 
+DAY_NAMES = {"monday": "Monday", "tuesday": "Tuesday", "wednesday": "Wednesday", "thursday": "Thursday",
+             "friday": "Friday", "saturday": "Saturday", "sunday": "Sunday"}
+NOT_COLLECTED = "Not collected for this run."
+FEATURE_WORDS = {   # id: (the topic when unknown, the verb phrase when counted)
+    "wifi": ("Wi-Fi", "list Wi-Fi"), "dine_in": ("dine-in", "list dine-in"),
+    "laptop": ("working on a laptop", "are listed as good for working on a laptop"),
+    "college_students": ("college students in the crowd", "list college students in their crowd"),
+    "late_night": ("late-night food or drinks", "list late-night food or drinks"),
+    "delivery": ("delivery", "list delivery"),
+}
+LICENSE_URL = "https://data.seattle.gov/d/"
+
+
+def busy_hours(f: Facts) -> BusyHours:
+    """The market strip per weekday and the late check. Every figure is relative to a shop's own peak."""
+    b = f.sig.get("busy_hours") or {}
+    note = "Busyness is relative to each shop's own peak, not visitor counts."
+    sources = [DataSource(name=b.get("source") or "Google popular times", url=None, fetched_at=b.get("fetched_at"))]
+    with_data, total = b.get("shops_with_data") or 0, b.get("shops_in_area") or f.shops_total
+    if not with_data:
+        return BusyHours(available=False, note=note, shops_with_data=0, shops_total=total, days=[], late_sentence=None, late_shops=[],
+                         summary=NOT_COLLECTED if not b else f"Google showed busy hours for none of the {total} shops.",
+                         sources=sources if b else [])
+    days = []
+    for day in engine.extras.DAYS:
+        hours = [BusyHour(hour=x["hour"] % 24, label=x["label"], busyness=x["busyness"], shops=x["shops"])
+                 for x in (b.get("market") or {}).get(day) or []]
+        full = [h for h in hours if h.shops * 2 >= with_data]       # one early or late shop does not make a market peak
+        peak = max(full, key=lambda h: h.busyness, default=None)
+        days.append(BusyDay(day=DAY_NAMES[day], peak_label=peak.label if peak else None, hours=hours))
+    late = (b.get("late_check") or {})
+    late_shops = [LateShop(shop=x["name"], nights=x["nights"], busyness=x["average"],
+                           sentence=f"{x['name']} runs at about {x['average']}% of its own peak from 9 PM to close.")
+                  for x in late.get("shops") or []]
+    return BusyHours(
+        available=True, note=note, shops_with_data=with_data, shops_total=total, days=days,
+        summary=f"Google shows busy hours for {with_data} of the {total} shops.",
+        late_sentence=(f"From 9 PM to close, the {len(late_shops)} late shops with data run at about {late['average']}% of their own peak."
+                       if late_shops and late.get("average") is not None else None),
+        late_shops=late_shops, sources=sources)
+
+
+def features(f: Facts) -> Features:
+    """How many shops list each feature. When Google's listings carry no such details the counts are unknown."""
+    x = f.sig.get("features") or {}
+    total, checked = x.get("shops_in_area") or f.shops_total, x.get("shops_with_listings") or 0
+    sources = [DataSource(name=x.get("source") or "Google Maps place details", url=None, fetched_at=x.get("fetched_at"))] if x else []
+
+    def count(fid: str, label: str, n: int | None) -> FeatureCount:
+        topic, listed = FEATURE_WORDS.get(fid, (label, f"list {label}"))
+        sentence = (f"Unknown: Google's listings did not cover {topic}." if n is None
+                    else f"{n} of {checked} shops {listed}.")
+        return FeatureCount(feature=label, shops=n, shops_checked=checked, sentence=sentence)
+
+    late = x.get("open_past_10pm") or {}
+    late_n = late.get("shops") if x else len({n for n in f.open_late_names() if n in {p['name'] for p in f.universe}})
+    study = (x.get("study_friendly") or {}).get("shops")
+    return Features(
+        available=bool(checked), note=x.get("note") if x else NOT_COLLECTED, shops_checked=checked, shops_total=total,
+        counts=[count(row["id"], row["label"], row["shops"]) for row in x.get("features") or []],
+        open_late=FeatureCount(feature="open past 10 PM", shops=late_n, shops_checked=total,
+                               sentence=f"{late_n} of {total} shops are open past {LATE_HOUR} at least one night a week."),
+        study_friendly=FeatureCount(
+            feature="study-friendly", shops=study, shops_checked=checked,
+            sentence=(f"{study} of {checked} shops have Wi-Fi, dine-in and hours past {LATE_HOUR}." if study is not None
+                      else "Unknown: it needs Wi-Fi and dine-in details, which Google's listings did not give.")),
+        sources=sources)
+
+
+def new_arrivals(f: Facts) -> NewArrivals:
+    """New business licenses for drink shops nearby: trade name, start date and address, matched to the map."""
+    x = f.sig.get("new_arrivals") or {}
+    match_note = "Not on Maps yet means Google Maps did not list it in our search for this kind of shop."
+    note = x.get("note") or engine.extras.CHAIN_NOTE
+    if not x:
+        return NewArrivals(available=False, summary=NOT_COLLECTED, note=note, match_note=match_note, since=None, zips=[],
+                           arrivals=[], sources=[])
+    rows = [NewArrival(name=r["trade_name"], license_start=r["license_start_date"],
+                       started=f"{as_date(r['license_start_date']):%b %Y}", address=r.get("street_address"), zip=r.get("zip"),
+                       on_maps=r["on_maps"], status_text="On Google Maps" if r["on_maps"] else "Not on Maps yet",
+                       matched_shop=r.get("matched_shop")) for r in x.get("arrivals") or []]
+    since, on = as_date(x.get("since")), sum(r.on_maps for r in rows)
+    where = "ZIP " + " and ".join(x.get("zips") or []) if x.get("zips") else "this area"
+    summary = (f"{len(rows)} new drink-shop licenses in {where} since {md(since)}, {since.year}. "
+               f"{on} of them {'is' if on == 1 else 'are'} on our map." if rows and since
+               else f"No new drink-shop licenses in {where} in the last 18 months.")
+    return NewArrivals(available=True, summary=summary, note=note, match_note=match_note, since=x.get("since"),
+                       zips=x.get("zips") or [], arrivals=rows,
+                       sources=[DataSource(name=x.get("source") or "Seattle open data",
+                                           url=LICENSE_URL + x["dataset"] if x.get("dataset") else None,
+                                           fetched_at=x.get("fetched_at"))])
+
+
 def this_week(f: Facts, w: Words) -> ThisWeek:
     calendar = []
     for ev in sorted((e for e in f.sig.get("calendar_next_30d") or [] if e.get("source_url") and as_date(e.get("start"))),
@@ -1491,7 +1694,7 @@ def this_week(f: Facts, w: Words) -> ThisWeek:
         if status != "unusual_dip" or fl is None or fl.sentence is None or fl.recent_reviews < ALERT_MIN_REVIEWS:
             continue   # several shops are tested at once, so a possible dip somewhere is expected by chance: no alert
         default = (f"{name}'s last {fl.recent_reviews} reviews average {fl.recent_stars:.1f} stars, against "
-                   f"{fl.earlier_stars:.1f} before. {fl.sentence}"
+                   f"{against(row)}. {fl.sentence}"
                    + (" That is a small sample." if fl.recent_reviews < SMALL_SAMPLE else ""))
         written = w.get("this_week", "alerts", (f.place.get(name) or {}).get("id"))
         alerts.append(Alert(rival=name, trend="down", status=status, status_label=row["status"],
@@ -1561,7 +1764,8 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
            f"A count of all {f.shops_total} shops is strong evidence too: nothing is sampled.",
            "Hours and ratings are as listed on Google Maps.",
            "A range shows where a share likely sits, 9 times in 10.",
-           f"Dip odds compare the last 30 days with {rule.FLUKE_DRAWS:,} random draws from a shop's older ratings.",
+           f"Dip odds compare the last 30 days with {rule.FLUKE_DRAWS:,} random draws from a shop's own rating history.",
+           "Google ratings are tested against Google ratings, and Yelp against Yelp.",
            *([f"We check {f.shops_read} shops for dips, so a possible dip somewhere is expected by chance.",
               "Only an unusual dip raises an alert."] if f.watch else []),
            *stake_notes(f),
@@ -1629,14 +1833,16 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
         area_center=LatLon(lat=round(center[0], 6), lon=round(center[1], 6)) if center else None,
         area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"),
         rival_groups=rival_groups(f), rivals=rivals(f, w), also_nearby=also_nearby(f),
-        customers=said, stars_at_stake=stars_at_stake(f), this_week=week, proof=page_proof(f, w, week, tip, single),
+        customers=said, stars_at_stake=stars_at_stake(f), busy_hours=busy_hours(f), features=features(f),
+        new_arrivals=new_arrivals(f), this_week=week, proof=page_proof(f, w, week, tip, single),
         for_marketers=for_marketers(f, play_ids))
 
 
 # ---------- checks ----------
 
 SKIP_KEYS = {"url", "id", "group", "verdict", "timing", "kind", "effect", "trend", "source", "month", "sentiment",
-             "snapshot_date", "concept", "area", "name", "rival", "item", "depth", "level", "unit", "status"}
+             "snapshot_date", "concept", "area", "name", "rival", "item", "depth", "level", "unit", "status",
+             "address", "zip", "since", "zips", "fetched_at", "license_start", "matched_shop", "shop", "day"}
 
 
 def copy_strings(view: ReportView | dict):
@@ -1904,6 +2110,32 @@ def render_text(view: ReportView) -> str:
     for x in k.supply_gaps:
         add(f"  Supply gap: {x.headline}. {x.sentence}")
         proof(x.proof, "    ")
+    def sources(items: list[DataSource]) -> str:
+        return "; ".join(f"{x.name}, fetched {x.fetched_at}" for x in items) or "none"
+
+    bh = view.busy_hours
+    add("\nBUSY HOURS")
+    add(f"  {bh.summary} {bh.note}")
+    for d in bh.days:
+        add(f"  {d.day:<9} peak {d.peak_label}: " + " ".join(f"{h.label.replace(' ', '')}:{h.busyness}({h.shops})" for h in d.hours))
+    if bh.late_sentence:
+        add(f"  {bh.late_sentence}")
+    for x in bh.late_shops:
+        add(f"    {x.sentence} ({x.nights} nights a week)")
+    add(f"  Sources: {sources(bh.sources)}")
+    ft = view.features
+    add("\nFEATURES")
+    if ft.note:
+        add(f"  {ft.note}")
+    for x in ft.counts + [ft.open_late, ft.study_friendly]:
+        add(f"  {x.sentence}")
+    add(f"  Sources: {sources(ft.sources)}")
+    na = view.new_arrivals
+    add("\nNEW ARRIVALS")
+    add(f"  {na.summary} {na.note} {na.match_note}")
+    for x in na.arrivals:
+        add(f"    {x.name}: license from {x.started}, {x.address} {x.zip}. {x.status_text}.")
+    add(f"  Sources: {sources(na.sources)}")
     wk = view.this_week
     add(f"\nTHIS WEEK: {wk.label} ({wk.date_range})")
     add("  Calendar")

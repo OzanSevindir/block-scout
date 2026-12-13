@@ -45,6 +45,9 @@ export interface ReportView {
   also_nearby: NearbyShop[];
   customers: Customers;
   stars_at_stake: StarsAtStake;
+  busy_hours: BusyHours;
+  features: Features;
+  new_arrivals: NewArrivals;
   this_week: ThisWeek;
   proof: PageProof;
   for_marketers: ForMarketers;
@@ -286,6 +289,10 @@ export interface Fluke {
   earlier_reviews: number;
   earlier_stars: number | null;
   /**
+   * The history the last 30 days are tested against, like with like, e.g. "all 1,201 of its Google ratings".
+   */
+  compared_with: string | null;
+  /**
    * Share of 10,000 random draws that average as low as the last 30 days.
    */
   odds: number | null;
@@ -438,6 +445,141 @@ export interface SupplyGap {
   headline: string;
   sentence: string;
   proof: Proof;
+}
+/**
+ * When the area's shops are busy. Relative to each shop's own peak, not visitor counts.
+ */
+export interface BusyHours {
+  available: boolean;
+  note: string;
+  summary: string;
+  shops_with_data: number;
+  shops_total: number;
+  /**
+   * Monday to Sunday: the market strip.
+   */
+  days: BusyDay[];
+  late_sentence: string | null;
+  late_shops: LateShop[];
+  sources: DataSource[];
+}
+export interface BusyDay {
+  day: string;
+  /**
+   * The busiest hour among hours where at least half the shops with data are open.
+   */
+  peak_label: string | null;
+  hours: BusyHour[];
+}
+export interface BusyHour {
+  /**
+   * 0 to 23.
+   */
+  hour: number;
+  label: string;
+  /**
+   * 0 to 100: the average of the shops' curves, each relative to its own weekly peak.
+   */
+  busyness: number;
+  /**
+   * Shops open with data at this hour.
+   */
+  shops: number;
+}
+export interface LateShop {
+  shop: string;
+  /**
+   * Nights a week it is open past 10 PM.
+   */
+  nights: number;
+  /**
+   * Average from 9 PM to close, as a share of its own weekly peak (0 to 100).
+   */
+  busyness: number;
+  sentence: string;
+}
+/**
+ * Where a section's data came from, and when it was fetched.
+ */
+export interface DataSource {
+  name: string;
+  url: string | null;
+  /**
+   * YYYY-MM-DD. Null when the run did not collect it.
+   */
+  fetched_at: string | null;
+}
+/**
+ * What shops offer, as their Google listings say. Unknown stays unknown.
+ */
+export interface Features {
+  /**
+   * False when no listing carried service, amenity or crowd details.
+   */
+  available: boolean;
+  note: string | null;
+  shops_checked: number;
+  shops_total: number;
+  counts: FeatureCount[];
+  open_late: FeatureCount;
+  study_friendly: FeatureCount1;
+  sources: DataSource[];
+}
+export interface FeatureCount {
+  feature: string;
+  /**
+   * Null when Google's listings did not say: unknown, not zero.
+   */
+  shops: number | null;
+  shops_checked: number;
+  sentence: string;
+}
+/**
+ * Wi-Fi + dine-in + open past 10 PM.
+ */
+export interface FeatureCount1 {
+  feature: string;
+  /**
+   * Null when Google's listings did not say: unknown, not zero.
+   */
+  shops: number | null;
+  shops_checked: number;
+  sentence: string;
+}
+/**
+ * New business licenses for drink shops in the area's ZIP codes. Public records; trade names only.
+ */
+export interface NewArrivals {
+  available: boolean;
+  summary: string;
+  /**
+   * A chain's new location may not get a new license.
+   */
+  note: string;
+  match_note: string;
+  since: string | null;
+  zips: string[];
+  arrivals: NewArrival[];
+  sources: DataSource[];
+}
+export interface NewArrival {
+  /**
+   * Trade name, as written on the license.
+   */
+  name: string;
+  license_start: string;
+  /**
+   * Ready to show, e.g. "Jul 2026".
+   */
+  started: string;
+  address: string | null;
+  zip: string | null;
+  /**
+   * True when it matches a shop our map search listed (name and street number).
+   */
+  on_maps: boolean;
+  status_text: string;
+  matched_shop: string | null;
 }
 export interface ThisWeek {
   /**

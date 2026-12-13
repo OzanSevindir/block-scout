@@ -1,0 +1,687 @@
+{
+ "_about": "Shape of a SerpApi Google Search response with a knowledge panel, as returned in Dec 2026. The popular-times numbers are real (one University District shop); the name, ids, phone number and review text are made up.",
+ "search_parameters": {
+  "engine": "google",
+  "q": "Fixture Boba 100 Test Ave NE Seattle",
+  "hl": "en",
+  "gl": "us"
+ },
+ "knowledge_graph": {
+  "title": "Fixture Boba",
+  "type": "Bubble tea store",
+  "place_id": "ChIJ_fixture_panel_0001",
+  "kgmid": "/g/fixture",
+  "rating": 4.5,
+  "review_count": 1201,
+  "phone": "(206) 555-0100",
+  "address": "100 Test Ave NE, Seattle, WA 98105",
+  "hours": {
+   "sunday": {
+    "opens": "11 AM",
+    "closes": "11 PM"
+   },
+   "monday": {
+    "opens": "11 AM",
+    "closes": "11 PM"
+   },
+   "tuesday": {
+    "opens": "11 AM",
+    "closes": "11 PM"
+   },
+   "wednesday": {
+    "opens": "11 AM",
+    "closes": "11 PM"
+   },
+   "thursday": {
+    "opens": "11 AM",
+    "closes": "11 PM"
+   },
+   "friday": {
+    "opens": "11 AM",
+    "closes": "12 AM"
+   },
+   "saturday": {
+    "opens": "11 AM",
+    "closes": "12 AM"
+   }
+  },
+  "popular_times": {
+   "live": {
+    "time": "Live",
+    "info": "A little busy",
+    "busyness_score": 55,
+    "typical_time_spent": "20 min to 1 hr"
+   },
+   "graph_results": {
+    "monday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 17
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 24
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 28
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 30
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 38
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 39
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 48
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 55
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 64
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 61
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 46
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 27
+     },
+     {
+      "time": "11 PM",
+      "busyness_score": 0
+     }
+    ],
+    "tuesday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 16
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 22
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 28
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 32
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 35
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 44
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 53
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 65
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 69
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 67
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 62
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 50
+     },
+     {
+      "time": "11 PM",
+      "busyness_score": 0
+     }
+    ],
+    "wednesday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 17
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 32
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 45
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 48
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 49
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 49
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 50
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 48
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 47
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 49
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 48
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 38
+     },
+     {
+      "time": "11 PM",
+      "busyness_score": 0
+     }
+    ],
+    "thursday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 17
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 27
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 28
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 32
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 38
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 47
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 51
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 50
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 54
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 57
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 58
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 46
+     },
+     {
+      "time": "11 PM",
+      "busyness_score": 0
+     }
+    ],
+    "friday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 17
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 29
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 39
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 45
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 52
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 57
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 62
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 71
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 84
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 95
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 100
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 93
+     },
+     {
+      "time": "11 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 63
+     }
+    ],
+    "saturday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 39
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 53
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 65
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 72
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 69
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 72
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 75
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 87
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 85
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 95
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually as busy as it gets",
+      "busyness_score": 84
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 77
+     },
+     {
+      "time": "11 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 52
+     }
+    ],
+    "sunday": [
+     {
+      "time": "6 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "7 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "8 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "9 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "10 AM",
+      "busyness_score": 0
+     },
+     {
+      "time": "11 AM",
+      "info": "Usually not too busy",
+      "busyness_score": 26
+     },
+     {
+      "time": "12 PM",
+      "info": "Usually not too busy",
+      "busyness_score": 39
+     },
+     {
+      "time": "1 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 50
+     },
+     {
+      "time": "2 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 59
+     },
+     {
+      "time": "3 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 66
+     },
+     {
+      "time": "4 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 71
+     },
+     {
+      "time": "5 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 71
+     },
+     {
+      "time": "6 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 68
+     },
+     {
+      "time": "7 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 60
+     },
+     {
+      "time": "8 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 58
+     },
+     {
+      "time": "9 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 58
+     },
+     {
+      "time": "10 PM",
+      "info": "Usually a little busy",
+      "busyness_score": 52
+     },
+     {
+      "time": "11 PM",
+      "busyness_score": 0
+     }
+    ]
+   }
+  },
+  "user_reviews": [
+   {
+    "summary": "Made-up review text that must never be kept.",
+    "link": "https://example.com/review/1",
+    "user": "Made Up"
+   }
+  ],
+  "web_results": [
+   {
+    "snippet": "Made-up web result."
+   }
+  ],
+  "people_also_search_for": [
+   {
+    "name": "Another Fixture"
+   }
+  ],
+  "profiles": [
+   {
+    "name": "Instagram",
+    "link": "https://example.com/fixture"
+   }
+  ],
+  "thumbnail": "https://example.com/photo.jpg"
+ }
+}

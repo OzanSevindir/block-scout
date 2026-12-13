@@ -1,0 +1,64 @@
+{
+ "_about": "Made-up rows in the shape the Seattle Active Business License dataset (wnbq-64tb) returns when every column is asked for. The engine never asks for the last four columns; they are here so the privacy filter has something to remove.",
+ "rows": [
+  {
+   "business_legal_name": "MADE UP HOLDINGS LLC",
+   "trade_name": "FIXTURE BOBA",
+   "ownership_type": "Limited Liability Company",
+   "naics_code": "722515",
+   "naics_description": "Snack and Nonalcoholic Beverage Bars",
+   "license_start_date": "20260615",
+   "street_address": "100 TEST AVE NE STE 2",
+   "city": "SEATTLE",
+   "state": "WA",
+   "zip": "98105-1234",
+   "business_phone": "206-555-0100",
+   "city_account_number": "0009990001",
+   "ubi": "6009990001"
+  },
+  {
+   "business_legal_name": "PERSON, MADE UP",
+   "trade_name": "NEW LEAF TEA BAR",
+   "naics_code": "722513",
+   "license_start_date": "20260301",
+   "street_address": "300 TEST ST",
+   "zip": "98105",
+   "business_phone": "206-555-0102",
+   "city_account_number": "0009990002",
+   "ubi": "6009990002"
+  },
+  {
+   "business_legal_name": "MADE UP BURGERS INC",
+   "trade_name": "FIXTURE BURGERS",
+   "naics_code": "722513",
+   "license_start_date": "20260201",
+   "street_address": "400 TEST ST",
+   "zip": "98105",
+   "business_phone": "206-555-0103",
+   "city_account_number": "0009990003",
+   "ubi": "6009990003"
+  },
+  {
+   "business_legal_name": "PERSON, ANOTHER MADE UP",
+   "trade_name": "",
+   "naics_code": "722515",
+   "license_start_date": "20260110",
+   "street_address": "500 TEST ST",
+   "zip": "98105",
+   "business_phone": "206-555-0104",
+   "city_account_number": "0009990004",
+   "ubi": "6009990004"
+  },
+  {
+   "business_legal_name": "MADE UP JUICE LLC",
+   "trade_name": "FIXTURE JUICE",
+   "naics_code": "722515",
+   "license_start_date": "20250801",
+   "street_address": "600 TEST BLVD",
+   "zip": "98105-0002",
+   "business_phone": "206-555-0105",
+   "city_account_number": "0009990005",
+   "ubi": "6009990005"
+  }
+ ]
+}

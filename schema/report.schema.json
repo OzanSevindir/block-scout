@@ -65,6 +65,145 @@
    "title": "Alert",
    "type": "object"
   },
+  "BusyDay": {
+   "additionalProperties": false,
+   "properties": {
+    "day": {
+     "title": "Day",
+     "type": "string"
+    },
+    "peak_label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The busiest hour among hours where at least half the shops with data are open.",
+     "title": "Peak Label"
+    },
+    "hours": {
+     "items": {
+      "$ref": "#/$defs/BusyHour"
+     },
+     "title": "Hours",
+     "type": "array"
+    }
+   },
+   "required": [
+    "day",
+    "peak_label",
+    "hours"
+   ],
+   "title": "BusyDay",
+   "type": "object"
+  },
+  "BusyHour": {
+   "additionalProperties": false,
+   "properties": {
+    "hour": {
+     "description": "0 to 23.",
+     "title": "Hour",
+     "type": "integer"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "busyness": {
+     "description": "0 to 100: the average of the shops' curves, each relative to its own weekly peak.",
+     "title": "Busyness",
+     "type": "integer"
+    },
+    "shops": {
+     "description": "Shops open with data at this hour.",
+     "title": "Shops",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "hour",
+    "label",
+    "busyness",
+    "shops"
+   ],
+   "title": "BusyHour",
+   "type": "object"
+  },
+  "BusyHours": {
+   "additionalProperties": false,
+   "description": "When the area's shops are busy. Relative to each shop's own peak, not visitor counts.",
+   "properties": {
+    "available": {
+     "title": "Available",
+     "type": "boolean"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "shops_with_data": {
+     "title": "Shops With Data",
+     "type": "integer"
+    },
+    "shops_total": {
+     "title": "Shops Total",
+     "type": "integer"
+    },
+    "days": {
+     "description": "Monday to Sunday: the market strip.",
+     "items": {
+      "$ref": "#/$defs/BusyDay"
+     },
+     "title": "Days",
+     "type": "array"
+    },
+    "late_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Late Sentence"
+    },
+    "late_shops": {
+     "items": {
+      "$ref": "#/$defs/LateShop"
+     },
+     "title": "Late Shops",
+     "type": "array"
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/DataSource"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "available",
+    "note",
+    "summary",
+    "shops_with_data",
+    "shops_total",
+    "days",
+    "late_sentence",
+    "late_shops",
+    "sources"
+   ],
+   "title": "BusyHours",
+   "type": "object"
+  },
   "CalendarItem": {
    "additionalProperties": false,
    "properties": {
@@ -245,6 +384,46 @@
    "title": "Customers",
    "type": "object"
   },
+  "DataSource": {
+   "additionalProperties": false,
+   "description": "Where a section's data came from, and when it was fetched.",
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Url"
+    },
+    "fetched_at": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "YYYY-MM-DD. Null when the run did not collect it.",
+     "title": "Fetched At"
+    }
+   },
+   "required": [
+    "name",
+    "url",
+    "fetched_at"
+   ],
+   "title": "DataSource",
+   "type": "object"
+  },
   "ErrcItem": {
    "additionalProperties": false,
    "properties": {
@@ -335,6 +514,106 @@
    "title": "Excerpt",
    "type": "object"
   },
+  "FeatureCount": {
+   "additionalProperties": false,
+   "properties": {
+    "feature": {
+     "title": "Feature",
+     "type": "string"
+    },
+    "shops": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when Google's listings did not say: unknown, not zero.",
+     "title": "Shops"
+    },
+    "shops_checked": {
+     "title": "Shops Checked",
+     "type": "integer"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "feature",
+    "shops",
+    "shops_checked",
+    "sentence"
+   ],
+   "title": "FeatureCount",
+   "type": "object"
+  },
+  "Features": {
+   "additionalProperties": false,
+   "description": "What shops offer, as their Google listings say. Unknown stays unknown.",
+   "properties": {
+    "available": {
+     "description": "False when no listing carried service, amenity or crowd details.",
+     "title": "Available",
+     "type": "boolean"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Note"
+    },
+    "shops_checked": {
+     "title": "Shops Checked",
+     "type": "integer"
+    },
+    "shops_total": {
+     "title": "Shops Total",
+     "type": "integer"
+    },
+    "counts": {
+     "items": {
+      "$ref": "#/$defs/FeatureCount"
+     },
+     "title": "Counts",
+     "type": "array"
+    },
+    "open_late": {
+     "$ref": "#/$defs/FeatureCount"
+    },
+    "study_friendly": {
+     "$ref": "#/$defs/FeatureCount",
+     "description": "Wi-Fi + dine-in + open past 10 PM."
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/DataSource"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "available",
+    "note",
+    "shops_checked",
+    "shops_total",
+    "counts",
+    "open_late",
+    "study_friendly",
+    "sources"
+   ],
+   "title": "Features",
+   "type": "object"
+  },
   "Fluke": {
    "additionalProperties": false,
    "description": "Is a shop's last-30-day dip more than chance? Ratings drawn at random from its older reviews.",
@@ -361,6 +640,18 @@
       }
      ],
      "title": "Earlier Stars"
+    },
+    "compared_with": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The history the last 30 days are tested against, like with like, e.g. \"all 1,201 of its Google ratings\".",
+     "title": "Compared With"
     },
     "odds": {
      "anyOf": [
@@ -403,6 +694,7 @@
     "recent_stars",
     "earlier_reviews",
     "earlier_stars",
+    "compared_with",
     "odds",
     "one_in",
     "sentence"
@@ -605,6 +897,37 @@
    "title": "LatLon",
    "type": "object"
   },
+  "LateShop": {
+   "additionalProperties": false,
+   "properties": {
+    "shop": {
+     "title": "Shop",
+     "type": "string"
+    },
+    "nights": {
+     "description": "Nights a week it is open past 10 PM.",
+     "title": "Nights",
+     "type": "integer"
+    },
+    "busyness": {
+     "description": "Average from 9 PM to close, as a share of its own weekly peak (0 to 100).",
+     "title": "Busyness",
+     "type": "integer"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "shop",
+    "nights",
+    "busyness",
+    "sentence"
+   ],
+   "title": "LateShop",
+   "type": "object"
+  },
   "NearbyShop": {
    "additionalProperties": false,
    "description": "Listed by the search but outside the area's edge: shown for reference, left out of every market number.",
@@ -703,6 +1026,147 @@
     "links"
    ],
    "title": "NearbyShop",
+   "type": "object"
+  },
+  "NewArrival": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "description": "Trade name, as written on the license.",
+     "title": "Name",
+     "type": "string"
+    },
+    "license_start": {
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+     "title": "License Start",
+     "type": "string"
+    },
+    "started": {
+     "description": "Ready to show, e.g. \"Jul 2026\".",
+     "title": "Started",
+     "type": "string"
+    },
+    "address": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Address"
+    },
+    "zip": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Zip"
+    },
+    "on_maps": {
+     "description": "True when it matches a shop our map search listed (name and street number).",
+     "title": "On Maps",
+     "type": "boolean"
+    },
+    "status_text": {
+     "title": "Status Text",
+     "type": "string"
+    },
+    "matched_shop": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Matched Shop"
+    }
+   },
+   "required": [
+    "name",
+    "license_start",
+    "started",
+    "address",
+    "zip",
+    "on_maps",
+    "status_text",
+    "matched_shop"
+   ],
+   "title": "NewArrival",
+   "type": "object"
+  },
+  "NewArrivals": {
+   "additionalProperties": false,
+   "description": "New business licenses for drink shops in the area's ZIP codes. Public records; trade names only.",
+   "properties": {
+    "available": {
+     "title": "Available",
+     "type": "boolean"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "note": {
+     "description": "A chain's new location may not get a new license.",
+     "title": "Note",
+     "type": "string"
+    },
+    "match_note": {
+     "title": "Match Note",
+     "type": "string"
+    },
+    "since": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Since"
+    },
+    "zips": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Zips",
+     "type": "array"
+    },
+    "arrivals": {
+     "items": {
+      "$ref": "#/$defs/NewArrival"
+     },
+     "title": "Arrivals",
+     "type": "array"
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/DataSource"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "available",
+    "summary",
+    "note",
+    "match_note",
+    "since",
+    "zips",
+    "arrivals",
+    "sources"
+   ],
+   "title": "NewArrivals",
    "type": "object"
   },
   "PageProof": {
@@ -2034,6 +2498,15 @@
   "stars_at_stake": {
    "$ref": "#/$defs/StarsAtStake"
   },
+  "busy_hours": {
+   "$ref": "#/$defs/BusyHours"
+  },
+  "features": {
+   "$ref": "#/$defs/Features"
+  },
+  "new_arrivals": {
+   "$ref": "#/$defs/NewArrivals"
+  },
   "this_week": {
    "$ref": "#/$defs/ThisWeek"
   },
@@ -2063,6 +2536,9 @@
   "also_nearby",
   "customers",
   "stars_at_stake",
+  "busy_hours",
+  "features",
+  "new_arrivals",
   "this_week",
   "proof",
   "for_marketers"

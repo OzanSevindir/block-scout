@@ -4798,24 +4798,24 @@
       }
      },
      {
-      "id": "who:regulars",
+      "id": "who:first-timers",
       "kind": "customer group",
-      "label": "regulars",
+      "label": "first-timers",
       "n": 136,
       "n_unit": "reviews",
-      "shops_agreeing": 6,
+      "shops_agreeing": 2,
       "shops_total": 6,
-      "level": "Strong",
+      "level": "Fair",
       "census": false,
       "caveat": null,
-      "share": 0.1811,
+      "share": 0.0742,
       "range_90": {
-       "low": 0.1325,
-       "high": 0.2425,
+       "low": 0.0446,
+       "high": 0.121,
        "n_effective": 131.6
       },
       "raw": {
-       "mentions": 49,
+       "mentions": 27,
        "text_reviews": 303
       }
      },
@@ -4864,24 +4864,24 @@
       }
      },
      {
-      "id": "who:first-timers",
+      "id": "who:regulars",
       "kind": "customer group",
-      "label": "first-timers",
+      "label": "regulars",
       "n": 136,
       "n_unit": "reviews",
-      "shops_agreeing": 2,
+      "shops_agreeing": 6,
       "shops_total": 6,
-      "level": "Fair",
+      "level": "Strong",
       "census": false,
       "caveat": null,
-      "share": 0.0742,
+      "share": 0.1811,
       "range_90": {
-       "low": 0.0446,
-       "high": 0.121,
+       "low": 0.1325,
+       "high": 0.2425,
        "n_effective": 131.6
       },
       "raw": {
-       "mentions": 27,
+       "mentions": 49,
        "text_reviews": 303
       }
      },
@@ -4908,28 +4908,6 @@
       }
      },
      {
-      "id": "who:students",
-      "kind": "customer group",
-      "label": "students",
-      "n": 136,
-      "n_unit": "reviews",
-      "shops_agreeing": 2,
-      "shops_total": 6,
-      "level": "Fair",
-      "census": false,
-      "caveat": null,
-      "share": 0.0687,
-      "range_90": {
-       "low": 0.0404,
-       "high": 0.1143,
-       "n_effective": 131.6
-      },
-      "raw": {
-       "mentions": 19,
-       "text_reviews": 303
-      }
-     },
-     {
       "id": "who:tourists/visitors",
       "kind": "customer group",
       "label": "tourists/visitors",
@@ -4948,6 +4926,28 @@
       },
       "raw": {
        "mentions": 21,
+       "text_reviews": 303
+      }
+     },
+     {
+      "id": "who:students",
+      "kind": "customer group",
+      "label": "students",
+      "n": 136,
+      "n_unit": "reviews",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "level": "Fair",
+      "census": false,
+      "caveat": null,
+      "share": 0.0687,
+      "range_90": {
+       "low": 0.0404,
+       "high": 0.1143,
+       "n_effective": 131.6
+      },
+      "raw": {
+       "mentions": 19,
        "text_reviews": 303
       }
      },
@@ -5669,10 +5669,6689 @@
      "possible_dips_expected_by_chance": 1.0,
      "alert_on": "Unusual dip"
     },
+    "busy_hours": {
+     "label": "relative to each shop's own peak, not visitor counts",
+     "fetched_at": "2026-12-13",
+     "source": "Google Search knowledge panel, popular times (SerpApi)",
+     "shops_in_area": 19,
+     "shops_with_data": 15,
+     "shops_without_data": [
+      "Cafe Happy",
+      "OH! Bear Cafe & TeaHouse",
+      "MACU TEA",
+      "CoCo Bubble Tea"
+     ],
+     "shops": [
+      {
+       "name": "Boba Up",
+       "peak": {
+        "day": "friday",
+        "hour": 21,
+        "label": "9 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 17
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 24
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 28
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 27
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 16
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 22
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 28
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 50
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 17
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 38
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 17
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 28
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 46
+         }
+        ],
+        "friday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 17
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 95
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 93
+         },
+         {
+          "hour": 23,
+          "label": "11 PM",
+          "busyness": 63
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 39
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 95
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 77
+         },
+         {
+          "hour": 23,
+          "label": "11 PM",
+          "busyness": 52
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 26
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 68
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 52
+         }
+        ]
+       }
+      },
+      {
+       "name": "Dont Yell At Me",
+       "peak": {
+        "day": "monday",
+        "hour": 16,
+        "label": "4 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 68
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 68
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 57
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 38
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 42
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 74
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 74
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 68
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 74
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 65
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 76
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 34
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 74
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 89
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 48
+         }
+        ]
+       }
+      },
+      {
+       "name": "Ding Tea Seattle",
+       "peak": {
+        "day": "sunday",
+        "hour": 17,
+        "label": "5 PM"
+       },
+       "curve": {
+        "tuesday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 60
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 60
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 89
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 50
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 32
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 39
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 35
+         }
+        ]
+       }
+      },
+      {
+       "name": "Happy Lemon U Village",
+       "peak": {
+        "day": "thursday",
+        "hour": 13,
+        "label": "1 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 38
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 28
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 43
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 61
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 79
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 76
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 56
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 76
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 46
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 74
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 79
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 87
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 97
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 66
+         }
+        ],
+        "friday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 56
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 51
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 43
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 64
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 82
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 56
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 56
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 89
+         }
+        ]
+       }
+      },
+      {
+       "name": "YAN tea",
+       "peak": {
+        "day": "saturday",
+        "hour": 17,
+        "label": "5 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 49
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 56
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 40
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 34
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 21
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 43
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 91
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 94
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 86
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 92
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 97
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 93
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 91
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 96
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 73
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 37
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 56
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 37
+         }
+        ]
+       }
+      },
+      {
+       "name": "UW Seattle Best Tea",
+       "peak": {
+        "day": "monday",
+        "hour": 21,
+        "label": "9 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 100
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 69
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 75
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 57
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 81
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 60
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 60
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 45
+         }
+        ]
+       }
+      },
+      {
+       "name": "CHAYAN 茶宴 UW",
+       "peak": {
+        "day": "wednesday",
+        "hour": 20,
+        "label": "8 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 34
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 48
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 51
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 40
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 57
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 93
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 89
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 42
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 61
+         }
+        ],
+        "friday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 73
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 34
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 81
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 87
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 79
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 81
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 91
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 93
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 77
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 44
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 55
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 59
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 77
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 83
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 44
+         }
+        ]
+       }
+      },
+      {
+       "name": "TP TEA",
+       "peak": {
+        "day": "sunday",
+        "hour": 14,
+        "label": "2 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 55
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 20
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 26
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 26
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 55
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 79
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 58
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 88
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 88
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 67
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 94
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 91
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 38
+         }
+        ]
+       }
+      },
+      {
+       "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "peak": {
+        "day": "friday",
+        "hour": 20,
+        "label": "8 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 35
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 56
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 68
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 56
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 24
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 34
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 82
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 86
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 83
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 52
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 23
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 28
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 84
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 53
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 27
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 72
+         }
+        ],
+        "friday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 19
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 24
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 93
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 97
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 73
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 42
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 86
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 95
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 84
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 31
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 46
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 32
+         }
+        ]
+       }
+      },
+      {
+       "name": "Yifang Taiwan Fruit Tea UW",
+       "peak": {
+        "day": "thursday",
+        "hour": 19,
+        "label": "7 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 54
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 41
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 25
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 32
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 19
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 22
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 74
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 74
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 45
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 12
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 9
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 19
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 19
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 38
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 32
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 19
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 25
+         }
+        ]
+       }
+      },
+      {
+       "name": "BobaLust",
+       "peak": {
+        "day": "tuesday",
+        "hour": 17,
+        "label": "5 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 38
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 64
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 88
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 97
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 61
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 50
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 76
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 61
+         }
+        ],
+        "friday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 29
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 20
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 17
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 23
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 23
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 29
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 14
+         }
+        ]
+       }
+      },
+      {
+       "name": "Tea Republik",
+       "peak": {
+        "day": "wednesday",
+        "hour": 16,
+        "label": "4 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 24
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 43
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 83
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 88
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 94
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 94
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 81
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 41
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 18
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 28
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 37
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 43
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 18
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 18
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 24
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 86
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 83
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 79
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 83
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 71
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 20
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 30
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 56
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 58
+         }
+        ],
+        "friday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 22
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 37
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 49
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 52
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 73
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 67
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 35
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 39
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 81
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 94
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 96
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 86
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 79
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 62
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 28
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 39
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 66
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 62
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 47
+         }
+        ]
+       }
+      },
+      {
+       "name": "Sunright Tea Studio",
+       "peak": {
+        "day": "sunday",
+        "hour": 15,
+        "label": "3 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 50
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 90
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 95
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 90
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 65
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 65
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 80
+         }
+        ],
+        "friday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 70
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 75
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 25
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 35
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 40
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 90
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 90
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 95
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 95
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 85
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 65
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 60
+         }
+        ]
+       }
+      },
+      {
+       "name": "The Alley UW",
+       "peak": {
+        "day": "friday",
+        "hour": 21,
+        "label": "9 PM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 12
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 21
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 33
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 42
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 30
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 33
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 63
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 78
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 48
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 18
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 21
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 24
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 18
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 72
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 87
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 81
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 21
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 27
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 36
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 33
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 21
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 24
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 21
+         }
+        ],
+        "friday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 9
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 9
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 15
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 24
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 33
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 45
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 75
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 96
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 100
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 87
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 18
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 33
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 69
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 48
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 27
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 30
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 33
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 18,
+          "label": "6 PM",
+          "busyness": 54
+         },
+         {
+          "hour": 19,
+          "label": "7 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 20,
+          "label": "8 PM",
+          "busyness": 42
+         },
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 39
+         }
+        ]
+       }
+      },
+      {
+       "name": "Sip House",
+       "peak": {
+        "day": "sunday",
+        "hour": 10,
+        "label": "10 AM"
+       },
+       "curve": {
+        "monday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 34
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 30
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 43
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 52
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 67
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 55
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 39
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 30
+         }
+        ],
+        "tuesday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 32
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 39
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 50
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 47
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 51
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 37
+         }
+        ],
+        "wednesday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 66
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 67
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 57
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 55
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 61
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 57
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 44
+         }
+        ],
+        "thursday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 37
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 50
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 44
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 37
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 34
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 34
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 53
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 50
+         }
+        ],
+        "friday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 35
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 46
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 64
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 53
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 47
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 44
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 41
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 47
+         }
+        ],
+        "saturday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 23
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 34
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 50
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 53
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 48
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 43
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 50
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 58
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 64
+         },
+         {
+          "hour": 17,
+          "label": "5 PM",
+          "busyness": 53
+         }
+        ],
+        "sunday": [
+         {
+          "hour": 8,
+          "label": "8 AM",
+          "busyness": 52
+         },
+         {
+          "hour": 9,
+          "label": "9 AM",
+          "busyness": 82
+         },
+         {
+          "hour": 10,
+          "label": "10 AM",
+          "busyness": 100
+         },
+         {
+          "hour": 11,
+          "label": "11 AM",
+          "busyness": 92
+         },
+         {
+          "hour": 12,
+          "label": "12 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 13,
+          "label": "1 PM",
+          "busyness": 80
+         },
+         {
+          "hour": 14,
+          "label": "2 PM",
+          "busyness": 71
+         },
+         {
+          "hour": 15,
+          "label": "3 PM",
+          "busyness": 60
+         },
+         {
+          "hour": 16,
+          "label": "4 PM",
+          "busyness": 50
+         }
+        ]
+       }
+      }
+     ],
+     "market": {
+      "monday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 34,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 30,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 34,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 33,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 43,
+        "shops": 13
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 44,
+        "shops": 14
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 49,
+        "shops": 14
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 52,
+        "shops": 14
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 54,
+        "shops": 14
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 54,
+        "shops": 14
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 60,
+        "shops": 13
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 63,
+        "shops": 13
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 57,
+        "shops": 13
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 57,
+        "shops": 10
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 42,
+        "shops": 2
+       }
+      ],
+      "tuesday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 32,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 39,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 34,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 37,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 40,
+        "shops": 13
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 47,
+        "shops": 15
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 51,
+        "shops": 15
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 53,
+        "shops": 15
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 57,
+        "shops": 15
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 59,
+        "shops": 15
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 63,
+        "shops": 14
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 63,
+        "shops": 14
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 62,
+        "shops": 14
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 54,
+        "shops": 11
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 51,
+        "shops": 2
+       }
+      ],
+      "wednesday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 66,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 67,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 38,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 33,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 37,
+        "shops": 13
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 44,
+        "shops": 15
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 48,
+        "shops": 15
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 50,
+        "shops": 15
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 49,
+        "shops": 15
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 47,
+        "shops": 15
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 54,
+        "shops": 14
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 60,
+        "shops": 14
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 66,
+        "shops": 14
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 59,
+        "shops": 11
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 46,
+        "shops": 2
+       }
+      ],
+      "thursday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 37,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 50,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 32,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 37,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 42,
+        "shops": 13
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 47,
+        "shops": 15
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 49,
+        "shops": 15
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 54,
+        "shops": 15
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 53,
+        "shops": 15
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 54,
+        "shops": 15
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 56,
+        "shops": 14
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 61,
+        "shops": 14
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 63,
+        "shops": 14
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 55,
+        "shops": 11
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 59,
+        "shops": 2
+       }
+      ],
+      "friday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 35,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 46,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 43,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 38,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 40,
+        "shops": 14
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 45,
+        "shops": 15
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 49,
+        "shops": 15
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 53,
+        "shops": 15
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 53,
+        "shops": 15
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 55,
+        "shops": 15
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 60,
+        "shops": 14
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 64,
+        "shops": 14
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 69,
+        "shops": 14
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 71,
+        "shops": 12
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 75,
+        "shops": 5
+       },
+       {
+        "hour": 23,
+        "label": "11 PM",
+        "busyness": 63,
+        "shops": 1
+       }
+      ],
+      "saturday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 23,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 34,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 42,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 45,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 46,
+        "shops": 14
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 53,
+        "shops": 15
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 64,
+        "shops": 15
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 66,
+        "shops": 15
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 66,
+        "shops": 15
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 65,
+        "shops": 15
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 66,
+        "shops": 14
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 67,
+        "shops": 14
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 67,
+        "shops": 14
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 64,
+        "shops": 12
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 61,
+        "shops": 5
+       },
+       {
+        "hour": 23,
+        "label": "11 PM",
+        "busyness": 52,
+        "shops": 1
+       }
+      ],
+      "sunday": [
+       {
+        "hour": 8,
+        "label": "8 AM",
+        "busyness": 52,
+        "shops": 1
+       },
+       {
+        "hour": 9,
+        "label": "9 AM",
+        "busyness": 82,
+        "shops": 1
+       },
+       {
+        "hour": 10,
+        "label": "10 AM",
+        "busyness": 64,
+        "shops": 2
+       },
+       {
+        "hour": 11,
+        "label": "11 AM",
+        "busyness": 50,
+        "shops": 7
+       },
+       {
+        "hour": 12,
+        "label": "12 PM",
+        "busyness": 48,
+        "shops": 14
+       },
+       {
+        "hour": 13,
+        "label": "1 PM",
+        "busyness": 53,
+        "shops": 15
+       },
+       {
+        "hour": 14,
+        "label": "2 PM",
+        "busyness": 62,
+        "shops": 15
+       },
+       {
+        "hour": 15,
+        "label": "3 PM",
+        "busyness": 62,
+        "shops": 15
+       },
+       {
+        "hour": 16,
+        "label": "4 PM",
+        "busyness": 65,
+        "shops": 15
+       },
+       {
+        "hour": 17,
+        "label": "5 PM",
+        "busyness": 67,
+        "shops": 14
+       },
+       {
+        "hour": 18,
+        "label": "6 PM",
+        "busyness": 66,
+        "shops": 14
+       },
+       {
+        "hour": 19,
+        "label": "7 PM",
+        "busyness": 60,
+        "shops": 13
+       },
+       {
+        "hour": 20,
+        "label": "8 PM",
+        "busyness": 50,
+        "shops": 13
+       },
+       {
+        "hour": 21,
+        "label": "9 PM",
+        "busyness": 40,
+        "shops": 11
+       },
+       {
+        "hour": 22,
+        "label": "10 PM",
+        "busyness": 42,
+        "shops": 2
+       }
+      ]
+     },
+     "late_check": {
+      "rule": "shops open past 10 PM: busyness from 9 PM to close, against each shop's own weekly peak",
+      "shops": [
+       {
+        "name": "YAN tea",
+        "nights": 2,
+        "closes": "11 PM",
+        "average": 86,
+        "peak": 94,
+        "by_hour": [
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 89,
+          "nights": 2
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 84,
+          "nights": 2
+         }
+        ]
+       },
+       {
+        "name": "The Alley UW",
+        "nights": 2,
+        "closes": "11 PM",
+        "average": 76,
+        "peak": 100,
+        "by_hour": [
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 84,
+          "nights": 2
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 68,
+          "nights": 2
+         }
+        ]
+       },
+       {
+        "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "nights": 7,
+        "closes": "11 PM",
+        "average": 68,
+        "peak": 97,
+        "by_hour": [
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 75,
+          "nights": 7
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 60,
+          "nights": 7
+         }
+        ]
+       },
+       {
+        "name": "Boba Up",
+        "nights": 7,
+        "closes": "12 AM",
+        "average": 60,
+        "peak": 100,
+        "by_hour": [
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 65,
+          "nights": 7
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 55,
+          "nights": 7
+         },
+         {
+          "hour": 23,
+          "label": "11 PM",
+          "busyness": 58,
+          "nights": 2
+         }
+        ]
+       },
+       {
+        "name": "BobaLust",
+        "nights": 2,
+        "closes": "11 PM",
+        "average": 28,
+        "peak": 35,
+        "by_hour": [
+         {
+          "hour": 21,
+          "label": "9 PM",
+          "busyness": 29,
+          "nights": 2
+         },
+         {
+          "hour": 22,
+          "label": "10 PM",
+          "busyness": 26,
+          "nights": 2
+         }
+        ]
+       }
+      ],
+      "average": 64
+     }
+    },
+    "features": {
+     "fetched_at": "2026-12-13",
+     "source": "Google Maps place details (SerpApi)",
+     "shops_in_area": 19,
+     "shops_with_listings": 0,
+     "note": "Google returned no service, amenity or crowd attributes for these shops, so these counts are unknown.",
+     "features": [
+      {
+       "id": "wifi",
+       "label": "Wi-Fi",
+       "shops": null,
+       "names": null
+      },
+      {
+       "id": "dine_in",
+       "label": "dine-in",
+       "shops": null,
+       "names": null
+      },
+      {
+       "id": "laptop",
+       "label": "good for working on a laptop",
+       "shops": null,
+       "names": null
+      },
+      {
+       "id": "college_students",
+       "label": "college students in the crowd",
+       "shops": null,
+       "names": null
+      },
+      {
+       "id": "late_night",
+       "label": "late-night food or drinks",
+       "shops": null,
+       "names": null
+      },
+      {
+       "id": "delivery",
+       "label": "delivery",
+       "shops": null,
+       "names": null
+      }
+     ],
+     "open_past_10pm": {
+      "shops": 6,
+      "names": [
+       "Boba Up",
+       "Cafe Happy",
+       "YAN tea",
+       "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "BobaLust",
+       "The Alley UW"
+      ],
+      "source": "posted hours"
+     },
+     "study_friendly": {
+      "rule": "Wi-Fi + dine-in + open past 10 PM",
+      "shops": null,
+      "names": null
+     }
+    },
+    "new_arrivals": {
+     "fetched_at": "2026-12-13",
+     "source": "Seattle open data: Active Business License Tax Certificate",
+     "dataset": "wnbq-64tb",
+     "since": "2025-06-12",
+     "zips": [
+      "98105"
+     ],
+     "note": "A chain's new location may not get a new license, so some openings will be missing here.",
+     "arrivals": [
+      {
+       "trade_name": "BREW CULTURE LLC",
+       "license_start_date": "2026-07-01",
+       "street_address": "4100 NE SURBER DR",
+       "zip": "98105",
+       "on_maps": false,
+       "matched_shop": null,
+       "status": "not on Maps yet",
+       "starts_after_snapshot": false
+      },
+      {
+       "trade_name": "THE ALLEY UW",
+       "license_start_date": "2026-05-25",
+       "street_address": "4515 BROOKLYN AVE NE",
+       "zip": "98105",
+       "on_maps": true,
+       "matched_shop": "The Alley UW",
+       "status": "on Google Maps",
+       "starts_after_snapshot": false
+      },
+      {
+       "trade_name": "MOKA & CO",
+       "license_start_date": "2026-01-25",
+       "street_address": "4316 BROOKLYN AVE NE",
+       "zip": "98105",
+       "on_maps": false,
+       "matched_shop": null,
+       "status": "not on Maps yet",
+       "starts_after_snapshot": false
+      },
+      {
+       "trade_name": "MUDDY WATERS UNIVERSITY",
+       "license_start_date": "2025-10-20",
+       "street_address": "1116 NE 47TH ST",
+       "zip": "98105",
+       "on_maps": false,
+       "matched_shop": null,
+       "status": "not on Maps yet",
+       "starts_after_snapshot": false
+      },
+      {
+       "trade_name": "MINA'S MATCHA",
+       "license_start_date": "2025-09-04",
+       "street_address": "5200 ROOSEVELT WAY NE # A",
+       "zip": "98105",
+       "on_maps": false,
+       "matched_shop": null,
+       "status": "not on Maps yet",
+       "starts_after_snapshot": false
+      },
+      {
+       "trade_name": "JOE & THE JUICE",
+       "license_start_date": "2025-07-28",
+       "street_address": "2642 NE UNIVERSITY VILLAGE ST",
+       "zip": "98105",
+       "on_maps": false,
+       "matched_shop": null,
+       "status": "not on Maps yet",
+       "starts_after_snapshot": false
+      }
+     ],
+     "on_maps": 1,
+     "not_on_maps": 5
+    },
     "vulnerable": [
      {
       "name": "Boba Up",
-      "why": "possible dip: a dip this deep happens about 1 time in 8 by chance (5 reviews)"
+      "why": "possible dip: a dip this deep happens about 1 time in 15 by chance (5 reviews)"
      },
      {
       "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
@@ -5680,7 +12359,7 @@
      },
      {
       "name": "Dont Yell At Me",
-      "why": "unusual dip: a dip this deep happens less than 1 time in 100 by chance (3 reviews)"
+      "why": "unusual dip: a dip this deep happens about 1 time in 60 by chance (3 reviews)"
      }
     ],
     "today": "2026-12-12",
@@ -6805,23 +13484,22 @@
       "last_30d_rating": 3.6,
       "last_30d_count": 5,
       "last_30d_text_count": 4,
-      "older_rating": 4.22,
-      "older_count": 54,
-      "fluke_p": 0.1251,
-      "fluke_one_in": 8,
+      "older_rating": 4.46,
+      "older_count": 1201,
+      "fluke_p": 0.0654,
+      "fluke_one_in": 15,
       "fluke_draws": 10000,
-      "by_source": {
-       "recent": {
-        "google": 5
-       },
-       "older": {
-        "google": 5,
-        "yelp": 49
+      "baseline": {
+       "google": {
+        "from": "Google rating summary (every Google rating)",
+        "n": 1201,
+        "average": 4.46,
+        "recent": 5
        }
       },
       "new_last_7d": 1,
       "status": "Possible dip",
-      "status_reason": "a dip this deep happens about 1 time in 8 by chance (5 reviews)",
+      "status_reason": "a dip this deep happens about 1 time in 15 by chance (5 reviews)",
       "reply_rate": 0.8,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -6839,23 +13517,22 @@
       "last_30d_rating": 4.6,
       "last_30d_count": 5,
       "last_30d_text_count": 2,
-      "older_rating": 4.04,
-      "older_count": 54,
-      "fluke_p": 0.8861,
+      "older_rating": 4.4,
+      "older_count": 5,
+      "fluke_p": 0.7889,
       "fluke_one_in": 1,
       "fluke_draws": 10000,
-      "by_source": {
-       "recent": {
-        "google": 5
-       },
-       "older": {
-        "google": 5,
-        "yelp": 49
+      "baseline": {
+       "google": {
+        "from": "older fetched reviews",
+        "n": 5,
+        "average": 4.4,
+        "recent": 5
        }
       },
       "new_last_7d": 0,
       "status": "Steady",
-      "status_reason": "no dip: last-30-day average 4.6 vs 4.0 before (5 reviews)",
+      "status_reason": "no dip: last-30-day average 4.6 vs a usual 4.4 (5 reviews)",
       "reply_rate": 0.0,
       "quadrant": "Vulnerable incumbents",
       "newest_low_review": {
@@ -6873,23 +13550,22 @@
       "last_30d_rating": 5.0,
       "last_30d_count": 2,
       "last_30d_text_count": 1,
-      "older_rating": 4.86,
-      "older_count": 57,
+      "older_rating": 4.75,
+      "older_count": 581,
       "fluke_p": 1.0,
       "fluke_one_in": 1,
       "fluke_draws": 10000,
-      "by_source": {
-       "recent": {
-        "google": 2
-       },
-       "older": {
-        "google": 8,
-        "yelp": 49
+      "baseline": {
+       "google": {
+        "from": "Google rating summary (every Google rating)",
+        "n": 581,
+        "average": 4.75,
+        "recent": 2
        }
       },
       "new_last_7d": 2,
       "status": "Steady",
-      "status_reason": "no dip: last-30-day average 5.0 vs 4.9 before (2 reviews)",
+      "status_reason": "no dip: last-30-day average 5.0 vs a usual 4.8 (2 reviews)",
       "reply_rate": 0.0,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -6907,24 +13583,28 @@
       "last_30d_rating": 2.33,
       "last_30d_count": 3,
       "last_30d_text_count": 3,
-      "older_rating": 4.36,
+      "older_rating": 4.29,
       "older_count": 56,
-      "fluke_p": 0.0033,
-      "fluke_one_in": 303,
+      "fluke_p": 0.0167,
+      "fluke_one_in": 60,
       "fluke_draws": 10000,
-      "by_source": {
-       "recent": {
-        "google": 2,
-        "yelp": 1
+      "baseline": {
+       "google": {
+        "from": "older fetched reviews",
+        "n": 8,
+        "average": 4.25,
+        "recent": 2
        },
-       "older": {
-        "google": 8,
-        "yelp": 48
+       "yelp": {
+        "from": "older fetched reviews",
+        "n": 48,
+        "average": 4.38,
+        "recent": 1
        }
       },
       "new_last_7d": 0,
       "status": "Unusual dip",
-      "status_reason": "a dip this deep happens less than 1 time in 100 by chance (3 reviews)",
+      "status_reason": "a dip this deep happens about 1 time in 60 by chance (3 reviews)",
       "reply_rate": 0.78,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -6942,23 +13622,22 @@
       "last_30d_rating": 4.5,
       "last_30d_count": 2,
       "last_30d_text_count": 1,
-      "older_rating": 4.44,
-      "older_count": 57,
-      "fluke_p": 0.5299,
+      "older_rating": 3.88,
+      "older_count": 8,
+      "fluke_p": 0.6072,
       "fluke_one_in": 2,
       "fluke_draws": 10000,
-      "by_source": {
-       "recent": {
-        "google": 2
-       },
-       "older": {
-        "google": 8,
-        "yelp": 49
+      "baseline": {
+       "google": {
+        "from": "older fetched reviews",
+        "n": 8,
+        "average": 3.88,
+        "recent": 2
        }
       },
       "new_last_7d": 0,
       "status": "Steady",
-      "status_reason": "no dip: last-30-day average 4.5 vs 4.4 before (2 reviews)",
+      "status_reason": "no dip: last-30-day average 4.5 vs a usual 3.9 (2 reviews)",
       "reply_rate": 0.07,
       "quadrant": "Leaders",
       "newest_low_review": {
@@ -6981,7 +13660,7 @@
       "fluke_p": null,
       "fluke_one_in": null,
       "fluke_draws": 10000,
-      "by_source": null,
+      "baseline": null,
       "new_last_7d": 0,
       "status": "Quiet",
       "status_reason": "no reviews in the last 30 days (0 reviews)",
@@ -8101,7 +14780,7 @@
      "fires_when": "above-median review count and below-median rating, or slipping in the last 30 days",
      "kpi": "new customers from that block",
      "fires": true,
-     "evidence": "Boba Up: possible dip: a dip this deep happens about 1 time in 8 by chance (5 reviews); Timeless Tea Dessert Cafe 茶千岁(UW): more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3); Dont Yell At Me: unusual dip: a dip this deep happens less than 1 time in 100 by chance (3 reviews)"
+     "evidence": "Boba Up: possible dip: a dip this deep happens about 1 time in 15 by chance (5 reviews); Timeless Tea Dessert Cafe 茶千岁(UW): more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3); Dont Yell At Me: unusual dip: a dip this deep happens about 1 time in 60 by chance (3 reviews)"
     },
     {
      "id": 6,

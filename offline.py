@@ -1,4 +1,4 @@
-"""Offline guard: when on, the engine never calls SerpApi, Tavily or Anthropic.
+"""Offline guard: when on, the engine never calls SerpApi, Tavily, Anthropic or Seattle's open data portal.
 
 BLOCKSCOUT_OFFLINE=1 turns it on, BLOCKSCOUT_OFFLINE=0 turns it off. When the variable is unset it is on
 only if no API key is configured at all (a fresh clone is offline by default). Any other value counts

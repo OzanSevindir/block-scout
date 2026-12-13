@@ -8,6 +8,8 @@ scout(concept, area) yields {"type": "stage", "source", "name", "data"} as each 
 {"type": "done", "run_path"}. Runs are saved to runs/block_scout/. load_run() / latest_run() read them back.
 CLI: python block_scout.py "bubble tea" "University District" [--refresh]
      python block_scout.py --rescore runs/block_scout/<run>.json     (no API calls: recompute signals and plays)
+     python block_scout.py --enrich runs/block_scout/<run>.json      (live: add busy hours, listings and new
+                                                                      business licenses to a saved run, then re-score)
 """
 from __future__ import annotations
 
@@ -28,6 +30,7 @@ from urllib.parse import urlparse
 
 import analyze
 import cache
+import enrich
 import llm
 import offline
 import plays
@@ -589,13 +592,29 @@ def _usage(t0: float, llm_before: dict) -> dict:
 
 
 def collect(concept: str, area: str, refresh: bool = False):
-    """Everything that leaves the machine: yields ("competitors", source, data), ("themes", None, list) and
-    ("profiles", source, data). A run holding these is all analyze.analyze() needs."""
+    """Everything that leaves the machine: yields ("competitors", source, data), ("themes", None, list),
+    ("profiles", source, data), then ("places", ...) and ("licenses", ...). A run holding these is all
+    analyze.analyze() needs."""
     comp = competitors(concept, area, refresh)
     yield "competitors", SRC_A, comp
     themes = reviews.themes_for(concept)
     yield "themes", None, themes
     yield "profiles", SRC_B, profiles(comp["universe"], concept, themes, refresh)
+    for name, source, data in collect_extras(comp["universe"], date.today(), refresh):
+        yield name, source, data
+
+
+def collect_extras(universe: list[dict], today: date, refresh: bool = False):
+    """Busy hours and listings (SerpApi) and new business licenses (Seattle open data), as two stages.
+    A source that is down leaves its stage out with the reason; the offline guard is never swallowed."""
+    for name, source, fetch in (("places", enrich.SRC_PLACES, lambda: enrich.place_details(universe, refresh)),
+                                ("licenses", enrich.SRC_LICENSES, lambda: enrich.business_licenses(universe, today, refresh))):
+        try:
+            yield name, source, fetch()
+        except offline.OfflineError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s unavailable: %s", name, serp.scrub(f"{type(e).__name__}: {e}"))
 
 
 def scout(concept: str, area: str, refresh: bool = False):
@@ -688,8 +707,9 @@ def claude_inputs(run: dict) -> dict:
             "moves": moves_inputs(an, sig, evaluated)}
 
 
-def rescore(path: str) -> str:
-    """Re-score a saved run with no API calls. The Python stages (signals, plays) are recomputed by
+def rescore(path: str, fetch_extras: bool = False) -> str:
+    """Re-score a saved run with no API calls, unless fetch_extras is set: then the places and licenses
+    stages are collected first (live, or from their 7-day caches). The Python stages (signals, plays) are recomputed by
     analyze.analyze(); the saved Claude stages (analysis, strategy, moves) are kept exactly as they are and
     each is flagged stale when the data it was written from has changed. The new run is written next to
     the old one, so it becomes the latest run. Returns the new path."""
@@ -701,6 +721,10 @@ def rescore(path: str) -> str:
     restored = [p["place"]["name"] for p in st["profiles"]["data"]
                 if p.get("analysis") and "segments" not in ((p["analysis"].get("review_tags") or [{}])[0])
                 and reviews.restore_tag_segments(p, themes)]
+    if fetch_extras:
+        as_of = date.fromisoformat(run["as_of"])
+        for name, source, data in collect_extras(st["competitors"]["data"]["universe"], as_of):
+            st[name] = {"source": source, "data": data}
     sig = analyze.analyze(run)
     analyze.annotate(run, sig)
     st["signals"] = {"source": "Python", "data": sig}
@@ -729,6 +753,7 @@ def rescore(path: str) -> str:
                      "fluke_draws": analyze.FLUKE_DRAWS, "fluke_seed": analyze.FLUKE_SEED,
                      "stars_at_stake": sig["stars_at_stake"]["settings"]},
         "customer_groups_restored_from_cache": restored,
+        "collected": ["places", "licenses"] if fetch_extras else [],
         "stale": {k: bool(v) for k, v in stale.items()},
     }
     out = os.path.join(os.path.dirname(os.path.abspath(path)),
@@ -913,7 +938,8 @@ def print_summary(run: dict) -> None:
     u = run.get("usage") or {}
     s, t = u.get("serpapi") or {}, u.get("tavily") or {}
     if run.get("rescored"):
-        print(f"\nRe-scored from {run['rescored']['from']} with no API calls. Time and calls below are the original run's.")
+        how = "after collecting " + " and ".join(run["rescored"]["collected"]) if run["rescored"].get("collected") else "with no API calls"
+        print(f"\nRe-scored from {run['rescored']['from']} {how}. Time and calls below are the original run's.")
     print(f"\nTIME: {u.get('seconds')} s total; per stage: "
           + ", ".join(f"{k} {v}s" for k, v in (run.get("timings") or {}).items()))
     print(f"CALLS: SerpApi {s.get('calls_this_run')} live / {s.get('cached_this_run')} cached "
@@ -931,17 +957,25 @@ def main() -> int:
     ap.add_argument("--refresh", action="store_true", help="ignore the 24 h caches")
     ap.add_argument("--rescore", metavar="RUN_JSON",
                     help="re-score a saved run with no API calls: recompute signals and plays, keep Claude's stages")
+    ap.add_argument("--enrich", metavar="RUN_JSON",
+                    help="live: add busy hours, listings and new business licenses to a saved run, then re-score it")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="  [%(name)s] %(levelname)s %(message)s")
-    if args.rescore:
-        path = rescore(args.rescore)
+    if args.enrich:
+        serp.start_run()
+    if args.rescore or args.enrich:
+        args.rescore = args.rescore or args.enrich
+        path = rescore(args.rescore, fetch_extras=bool(args.enrich))
         run = load_run(path)
         print_summary(run)
         for name in CLAUDE_STAGES:
             flag = run["stages"].get(name) or {}
             print(f"[rescore] {name:<9} {'STALE' if flag.get('stale') else 'current'}"
                   + (f": inputs changed: {', '.join(flag.get('stale_inputs') or [])}" if flag.get("stale") else ""))
-        print(f"Re-scored {os.path.relpath(os.path.abspath(args.rescore), cache.ROOT)} with no API calls.")
+        if args.enrich:
+            print(serp.run_summary())
+        print(f"Re-scored {os.path.relpath(os.path.abspath(args.rescore), cache.ROOT)}"
+              + (" after collecting places and licenses." if args.enrich else " with no API calls."))
         print(f"Saved run: {os.path.relpath(path, cache.ROOT)}")
         return 0
     path = None

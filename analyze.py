@@ -19,6 +19,9 @@ What "fair evidence" means here:
     (how many read shops draw repeat complaints) to sort themes into Fix first, Must match and Low stakes.
     These groups replace the old opportunity score. The late-night gap stays a supply gap of its own: it
     comes from posted hours, not from reviews.
+  - Busy hours, shop features and new arrivals (extras.py), from the "places" and "licenses" stages when a run
+    has them. Fluke odds compare like with like: recent Google ratings against the shop's whole Google rating
+    history, recent Yelp ratings against its older Yelp ratings.
 Tunable numbers live in settings.py.
 """
 from __future__ import annotations
@@ -31,6 +34,7 @@ import statistics
 import zlib
 from datetime import date, datetime, timedelta
 
+import extras
 import plays
 import settings
 import stakes
@@ -275,27 +279,71 @@ def fluke_phrase(fluke: dict) -> str:
     if fluke.get("p") is None:
         return f"too few older reviews to compare ({reviews})"
     if fluke["recent_average"] >= fluke["older_average"]:
-        return f"no dip: last-30-day average {fluke['recent_average']:.1f} vs {fluke['older_average']:.1f} before ({reviews})"
+        return f"no dip: last-30-day average {fluke['recent_average']:.1f} vs a usual {fluke['older_average']:.1f} ({reviews})"
     return f"a dip this deep happens {odds_words(fluke['p'], fluke['one_in'])} by chance ({reviews})"
 
 
-def shop_fluke(profile: dict, today: date) -> dict | None:
-    """Fluke odds for one read shop: its ratings from the last 30 days against its older fetched ratings."""
+def fluke_like_with_like(recent: dict[str, list[float]], baselines: dict[str, dict], seed: int = FLUKE_SEED,
+                         draws: int = FLUKE_DRAWS) -> dict | None:
+    """Fluke odds where every recent rating is drawn from its own source's history: a recent Google rating
+    from the shop's Google ratings, a recent Yelp rating from its Yelp ratings. Google and Yelp rate
+    differently, so a month of mostly Google reviews is not judged against a history of mostly Yelp ones.
+    recent: {source: [stars]}. baselines: {source: {"values": [...], "weights": [...] or None, "from": str}}.
+    p is None when a source with recent ratings has fewer than MIN_OLDER_RATINGS to draw from."""
+    recent = {s: v for s, v in recent.items() if v}
+    n = sum(len(v) for v in recent.values())
+    if not n:
+        return None
+    total, used, plan, ready = sum(sum(v) for v in recent.values()), {}, [], True
+    for source in sorted(recent):
+        b = baselines.get(source) or {}
+        values, weights = b.get("values") or [], b.get("weights")
+        size = sum(weights) if weights else len(values)
+        if size < MIN_OLDER_RATINGS:
+            ready = False
+            continue
+        mean = (sum(v * w for v, w in zip(values, weights)) / size) if weights else sum(values) / size
+        used[source] = {"from": b.get("from"), "n": size, "average": round(mean, 2), "recent": len(recent[source])}
+        cum = None
+        if weights:
+            cum, run = [], 0
+            for w in weights:
+                run += w
+                cum.append(run)
+        plan.append((values, cum, len(recent[source])))
+    out = {"n": n, "recent_average": round(total / n, 2),
+           "older_n": sum(u["n"] for u in used.values()) if used else 0,
+           "older_average": round(sum(u["average"] * u["recent"] for u in used.values()) / n, 2) if ready else None,
+           "p": None, "one_in": None, "draws": draws, "seed": seed, "baseline": used}
+    if not ready:
+        return out
+    rng = random.Random(seed)
+    hits = sum(1 for _ in range(draws)
+               if sum(sum(rng.choices(values, cum_weights=cum, k=k)) for values, cum, k in plan) <= total + 1e-9)
+    out["p"] = hits / draws
+    out["one_in"] = half_up(1 / out["p"]) if hits else None
+    return out
+
+
+def shop_fluke(profile: dict, today: date, place: dict | None = None) -> dict | None:
+    """Fluke odds for one read shop: its ratings from the last 30 days against its own history, source by
+    source. Google's history is the listing's rating summary (every Google rating the shop has) when the
+    places stage holds one, else the older Google reviews we fetched; Yelp's is the older Yelp reviews fetched."""
     since = today - timedelta(days=RECENT_DAYS)
-    recent, older, by_source = [], [], {"recent": {}, "older": {}}
+    recent: dict[str, list[float]] = {}
+    older: dict[str, list[float]] = {}
     for r in profile.get("reviews") or []:
         d = _date(r.get("iso_date"))
         if d is None or r.get("rating") is None:
             continue
-        side = "recent" if d > since else "older"
-        (recent if side == "recent" else older).append(float(r["rating"]))
-        src = r.get("source") or "google"
-        by_source[side][src] = by_source[side].get(src, 0) + 1
+        (recent if d > since else older).setdefault(r.get("source") or "google", []).append(float(r["rating"]))
+    baselines = {s: {"values": v, "weights": None, "from": "older fetched reviews"} for s, v in older.items()}
+    summary = [x for x in (place or {}).get("rating_summary") or [] if x.get("amount")]
+    if summary:
+        baselines["google"] = {"values": [float(x["stars"]) for x in summary], "weights": [x["amount"] for x in summary],
+                               "from": "Google rating summary (every Google rating)"}
     name = (profile.get("place") or {}).get("name") or ""
-    out = fluke_odds(recent, older, seed=FLUKE_SEED + zlib.crc32(name.encode("utf-8")))
-    if out is not None:
-        out["by_source"] = by_source
-    return out
+    return fluke_like_with_like(recent, baselines, seed=FLUKE_SEED + zlib.crc32(name.encode("utf-8")))
 
 
 # ---------- hours ----------
@@ -349,11 +397,13 @@ def _claim(cid: str, kind: str, label: str, n: float, unit: str, agreeing: int, 
 
 
 def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_soon: list[dict],
-            today: date | None = None, concept: str = "", radius: float | None = None) -> dict:
+            today: date | None = None, concept: str = "", radius: float | None = None,
+            places: dict | None = None, licenses: dict | None = None) -> dict:
     """All numbers in plain Python: area edge, groups, hours gap, price ladder, balanced complaint and
     praise shares, customer groups, reply rates, opportunity scores, pain matrix, rival watch with fluke
     odds, and the claims list (n, shops agreeing, level, 90% range). Reads its inputs, changes nothing."""
     today = today or date.today()
+    listing = {s.get("name"): s for s in (places or {}).get("shops") or []}
     edge = area_edge(universe, radius)
     where = {row["name"]: row for row in edge["shops"]}
     inside = [p for p in universe if where[p["name"]]["in_area"]]
@@ -371,6 +421,7 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
     med_c = statistics.median(p["review_count"] for p in rated) if rated else None
     group = {p["name"]: _quadrant(shrunk[p["name"]], p["review_count"], med_s, med_c) for p in rated}
     quadrants = {q: [p["name"] for p in inside if group.get(p["name"]) == q] for q in QUADRANTS}
+    shops_marked = [{**p, "in_area": where[p["name"]]["in_area"]} for p in universe]
     shops = [{"name": p["name"], "distance_miles": where[p["name"]]["distance_miles"],
               "in_area": where[p["name"]]["in_area"], "rating": p.get("rating"), "review_count": p.get("review_count"),
               "shrunk_rating": shrunk.get(p["name"]), "quadrant": group.get(p["name"])} for p in universe]
@@ -526,7 +577,7 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
             t = low[0]
             newest_low = {"quote": next(q for k, q in t["quotes"].items() if k.startswith("neg:")),
                           "iso_date": t["iso_date"], "rating": t["rating"], "source": t["source"]}
-        fl = shop_fluke(p, today)
+        fl = shop_fluke(p, today, (listing.get(name) or {}).get("place"))
         status = dip_status(fl)
         reason = fluke_phrase(fl) if fl else "no reviews in the last 30 days (0 reviews)"
         since = today - timedelta(days=RECENT_DAYS)
@@ -539,7 +590,7 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
             "last_30d_text_count": recent_text,
             "older_rating": fl["older_average"] if fl else None, "older_count": fl["older_n"] if fl else None,
             "fluke_p": fl["p"] if fl else None, "fluke_one_in": fl["one_in"] if fl else None,
-            "fluke_draws": FLUKE_DRAWS, "by_source": fl["by_source"] if fl else None,
+            "fluke_draws": FLUKE_DRAWS, "baseline": fl["baseline"] if fl else None,
             "new_last_7d": new7, "status": status, "status_reason": reason,
             "reply_rate": s.get("owner_response_rate"), "newest_low_review": newest_low,
             "quadrant": group.get(name), "data_id": pl.get("data_id"),
@@ -624,6 +675,10 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
         "median_owner_reply_rate_raw": round(statistics.median(raw_replies), 2) if raw_replies else None,
         "claims": claims,
         "stars_at_stake": at_stake, "supply_gaps": supply_gaps,
+        # from the places and licenses stages; None when the run was collected without them
+        "busy_hours": extras.busy_hours(places, shops_marked) if places else None,
+        "features": extras.features(places, shops_marked, {n for v in per_day.values() for n in v["past_10pm_names"]}) if places else None,
+        "new_arrivals": extras.new_arrivals(licenses, universe, today) if licenses else None,
         "rival_watch": rival_watch, "vulnerable": vulnerable, "coming_soon": coming_soon,
         # several shops are tested at once, so a Possible dip somewhere is expected by chance alone
         "dip_test": {"shops_tested": tested, "possible_dips_expected_by_chance": round(tested * settings.POSSIBLE_DIP_P, 1),
@@ -685,7 +740,8 @@ def analyze(run: dict, today: date | None = None, radius: float | None = None) -
     profs = (st.get("profiles") or {}).get("data") or []
     when = today or _date(run.get("as_of")) or date.today()
     num = compute(comp.get("universe") or [], profs, themes_of(run), comp.get("coming_soon") or [], when,
-                  run.get("concept") or "", radius)
+                  run.get("concept") or "", radius,
+                  places=(st.get("places") or {}).get("data"), licenses=(st.get("licenses") or {}).get("data"))
     return plays.signals(num, when)
 
 

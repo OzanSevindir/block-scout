@@ -879,15 +879,16 @@
    ],
    "status": "possible_dip",
    "status_label": "Possible dip",
-   "status_plain": "Its last 5 reviews average 3.6 stars, against 4.2 before. A dip this deep happens about 1 time in 8 by chance (5 reviews). That is a small sample.",
+   "status_plain": "Its last 5 reviews average 3.6 stars, against a usual 4.5. A dip this deep happens about 1 time in 15 by chance (5 reviews). That is a small sample.",
    "fluke": {
     "recent_reviews": 5,
     "recent_stars": 3.6,
-    "earlier_reviews": 54,
-    "earlier_stars": 4.22,
-    "odds": 0.1251,
-    "one_in": 8,
-    "sentence": "A dip this deep happens about 1 time in 8 by chance (5 reviews)."
+    "earlier_reviews": 1201,
+    "earlier_stars": 4.46,
+    "compared_with": "all 1,201 of its Google ratings",
+    "odds": 0.0654,
+    "one_in": 15,
+    "sentence": "A dip this deep happens about 1 time in 15 by chance (5 reviews)."
    },
    "excerpts": [
     {
@@ -959,12 +960,13 @@
    ],
    "status": "steady",
    "status_label": "Steady",
-   "status_plain": "No dip. Its last 2 reviews average 5.0 stars, against 4.9 before.",
+   "status_plain": "No dip. Its last 2 reviews average 5.0 stars, against a usual 4.8.",
    "fluke": {
     "recent_reviews": 2,
     "recent_stars": 5.0,
-    "earlier_reviews": 57,
-    "earlier_stars": 4.86,
+    "earlier_reviews": 581,
+    "earlier_stars": 4.75,
+    "compared_with": "all 581 of its Google ratings",
     "odds": 1.0,
     "one_in": 1,
     "sentence": null
@@ -1040,15 +1042,16 @@
    ],
    "status": "unusual_dip",
    "status_label": "Unusual dip",
-   "status_plain": "Its last 3 reviews average 2.3 stars, against 4.4 before. A dip this deep happens less than 1 time in 100 by chance (3 reviews). That is a small sample.",
+   "status_plain": "Its last 3 reviews average 2.3 stars, against 4.3 in earlier reviews. A dip this deep happens about 1 time in 60 by chance (3 reviews). That is a small sample.",
    "fluke": {
     "recent_reviews": 3,
     "recent_stars": 2.33,
     "earlier_reviews": 56,
-    "earlier_stars": 4.36,
-    "odds": 0.0033,
-    "one_in": 303,
-    "sentence": "A dip this deep happens less than 1 time in 100 by chance (3 reviews)."
+    "earlier_stars": 4.29,
+    "compared_with": "8 older Google reviews and 48 older Yelp reviews",
+    "odds": 0.0167,
+    "one_in": 60,
+    "sentence": "A dip this deep happens about 1 time in 60 by chance (3 reviews)."
    },
    "excerpts": [
     {
@@ -1118,13 +1121,14 @@
    ],
    "status": "steady",
    "status_label": "Steady",
-   "status_plain": "No dip. Its last 2 reviews average 4.5 stars, against 4.4 before.",
+   "status_plain": "No dip. Its last 2 reviews average 4.5 stars, against 3.9 in earlier reviews.",
    "fluke": {
     "recent_reviews": 2,
     "recent_stars": 4.5,
-    "earlier_reviews": 57,
-    "earlier_stars": 4.44,
-    "odds": 0.5299,
+    "earlier_reviews": 8,
+    "earlier_stars": 3.88,
+    "compared_with": "8 older Google reviews",
+    "odds": 0.6072,
     "one_in": 2,
     "sentence": null
    },
@@ -1442,13 +1446,14 @@
    ],
    "status": "steady",
    "status_label": "Steady",
-   "status_plain": "No dip. Its last 5 reviews average 4.6 stars, against 4.0 before.",
+   "status_plain": "No dip. Its last 5 reviews average 4.6 stars, against 4.4 in earlier reviews.",
    "fluke": {
     "recent_reviews": 5,
     "recent_stars": 4.6,
-    "earlier_reviews": 54,
-    "earlier_stars": 4.04,
-    "odds": 0.8861,
+    "earlier_reviews": 5,
+    "earlier_stars": 4.4,
+    "compared_with": "5 older Google reviews",
+    "odds": 0.7889,
     "one_in": 1,
     "sentence": null
    },
@@ -2985,6 +2990,881 @@
    }
   ]
  },
+ "busy_hours": {
+  "available": true,
+  "note": "Busyness is relative to each shop's own peak, not visitor counts.",
+  "summary": "Google shows busy hours for 15 of the 19 shops.",
+  "shops_with_data": 15,
+  "shops_total": 19,
+  "days": [
+   {
+    "day": "Monday",
+    "peak_label": "7 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 34,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 30,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 34,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 33,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 43,
+      "shops": 13
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 44,
+      "shops": 14
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 49,
+      "shops": 14
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 52,
+      "shops": 14
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 54,
+      "shops": 14
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 54,
+      "shops": 14
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 60,
+      "shops": 13
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 63,
+      "shops": 13
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 57,
+      "shops": 13
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 57,
+      "shops": 10
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 42,
+      "shops": 2
+     }
+    ]
+   },
+   {
+    "day": "Tuesday",
+    "peak_label": "6 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 32,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 39,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 34,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 37,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 40,
+      "shops": 13
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 47,
+      "shops": 15
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 51,
+      "shops": 15
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 53,
+      "shops": 15
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 57,
+      "shops": 15
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 59,
+      "shops": 15
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 63,
+      "shops": 14
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 63,
+      "shops": 14
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 62,
+      "shops": 14
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 54,
+      "shops": 11
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 51,
+      "shops": 2
+     }
+    ]
+   },
+   {
+    "day": "Wednesday",
+    "peak_label": "8 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 66,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 67,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 38,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 33,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 37,
+      "shops": 13
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 44,
+      "shops": 15
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 48,
+      "shops": 15
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 50,
+      "shops": 15
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 49,
+      "shops": 15
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 47,
+      "shops": 15
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 54,
+      "shops": 14
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 60,
+      "shops": 14
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 66,
+      "shops": 14
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 59,
+      "shops": 11
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 46,
+      "shops": 2
+     }
+    ]
+   },
+   {
+    "day": "Thursday",
+    "peak_label": "8 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 37,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 50,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 32,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 37,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 42,
+      "shops": 13
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 47,
+      "shops": 15
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 49,
+      "shops": 15
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 54,
+      "shops": 15
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 53,
+      "shops": 15
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 54,
+      "shops": 15
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 56,
+      "shops": 14
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 61,
+      "shops": 14
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 63,
+      "shops": 14
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 55,
+      "shops": 11
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 59,
+      "shops": 2
+     }
+    ]
+   },
+   {
+    "day": "Friday",
+    "peak_label": "9 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 35,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 46,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 43,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 38,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 40,
+      "shops": 14
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 45,
+      "shops": 15
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 49,
+      "shops": 15
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 53,
+      "shops": 15
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 53,
+      "shops": 15
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 55,
+      "shops": 15
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 60,
+      "shops": 14
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 64,
+      "shops": 14
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 69,
+      "shops": 14
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 71,
+      "shops": 12
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 75,
+      "shops": 5
+     },
+     {
+      "hour": 23,
+      "label": "11 PM",
+      "busyness": 63,
+      "shops": 1
+     }
+    ]
+   },
+   {
+    "day": "Saturday",
+    "peak_label": "7 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 23,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 34,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 42,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 45,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 46,
+      "shops": 14
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 53,
+      "shops": 15
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 64,
+      "shops": 15
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 66,
+      "shops": 15
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 66,
+      "shops": 15
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 65,
+      "shops": 15
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 66,
+      "shops": 14
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 67,
+      "shops": 14
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 67,
+      "shops": 14
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 64,
+      "shops": 12
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 61,
+      "shops": 5
+     },
+     {
+      "hour": 23,
+      "label": "11 PM",
+      "busyness": 52,
+      "shops": 1
+     }
+    ]
+   },
+   {
+    "day": "Sunday",
+    "peak_label": "5 PM",
+    "hours": [
+     {
+      "hour": 8,
+      "label": "8 AM",
+      "busyness": 52,
+      "shops": 1
+     },
+     {
+      "hour": 9,
+      "label": "9 AM",
+      "busyness": 82,
+      "shops": 1
+     },
+     {
+      "hour": 10,
+      "label": "10 AM",
+      "busyness": 64,
+      "shops": 2
+     },
+     {
+      "hour": 11,
+      "label": "11 AM",
+      "busyness": 50,
+      "shops": 7
+     },
+     {
+      "hour": 12,
+      "label": "12 PM",
+      "busyness": 48,
+      "shops": 14
+     },
+     {
+      "hour": 13,
+      "label": "1 PM",
+      "busyness": 53,
+      "shops": 15
+     },
+     {
+      "hour": 14,
+      "label": "2 PM",
+      "busyness": 62,
+      "shops": 15
+     },
+     {
+      "hour": 15,
+      "label": "3 PM",
+      "busyness": 62,
+      "shops": 15
+     },
+     {
+      "hour": 16,
+      "label": "4 PM",
+      "busyness": 65,
+      "shops": 15
+     },
+     {
+      "hour": 17,
+      "label": "5 PM",
+      "busyness": 67,
+      "shops": 14
+     },
+     {
+      "hour": 18,
+      "label": "6 PM",
+      "busyness": 66,
+      "shops": 14
+     },
+     {
+      "hour": 19,
+      "label": "7 PM",
+      "busyness": 60,
+      "shops": 13
+     },
+     {
+      "hour": 20,
+      "label": "8 PM",
+      "busyness": 50,
+      "shops": 13
+     },
+     {
+      "hour": 21,
+      "label": "9 PM",
+      "busyness": 40,
+      "shops": 11
+     },
+     {
+      "hour": 22,
+      "label": "10 PM",
+      "busyness": 42,
+      "shops": 2
+     }
+    ]
+   }
+  ],
+  "late_sentence": "From 9 PM to close, the 5 late shops with data run at about 64% of their own peak.",
+  "late_shops": [
+   {
+    "shop": "YAN tea",
+    "nights": 2,
+    "busyness": 86,
+    "sentence": "YAN tea runs at about 86% of its own peak from 9 PM to close."
+   },
+   {
+    "shop": "The Alley UW",
+    "nights": 2,
+    "busyness": 76,
+    "sentence": "The Alley UW runs at about 76% of its own peak from 9 PM to close."
+   },
+   {
+    "shop": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+    "nights": 7,
+    "busyness": 68,
+    "sentence": "Timeless Tea Dessert Cafe 茶千岁(UW) runs at about 68% of its own peak from 9 PM to close."
+   },
+   {
+    "shop": "Boba Up",
+    "nights": 7,
+    "busyness": 60,
+    "sentence": "Boba Up runs at about 60% of its own peak from 9 PM to close."
+   },
+   {
+    "shop": "BobaLust",
+    "nights": 2,
+    "busyness": 28,
+    "sentence": "BobaLust runs at about 28% of its own peak from 9 PM to close."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Google Search knowledge panel, popular times (SerpApi)",
+    "url": null,
+    "fetched_at": "2026-12-13"
+   }
+  ]
+ },
+ "features": {
+  "available": false,
+  "note": "Google returned no service, amenity or crowd attributes for these shops, so these counts are unknown.",
+  "shops_checked": 0,
+  "shops_total": 19,
+  "counts": [
+   {
+    "feature": "Wi-Fi",
+    "shops": null,
+    "shops_checked": 0,
+    "sentence": "Unknown: Google's listings did not cover Wi-Fi."
+   },
+   {
+    "feature": "dine-in",
+    "shops": null,
+    "shops_checked": 0,
+    "sentence": "Unknown: Google's listings did not cover dine-in."
+   },
+   {
+    "feature": "good for working on a laptop",
+    "shops": null,
+    "shops_checked": 0,
+    "sentence": "Unknown: Google's listings did not cover working on a laptop."
+   },
+   {
+    "feature": "college students in the crowd",
+    "shops": null,
+    "shops_checked": 0,
+    "sentence": "Unknown: Google's listings did not cover college students in the crowd."
+   },
+   {
+    "feature": "late-night food or drinks",
+    "shops": null,
+    "shops_checked": 0,
+    "sentence": "Unknown: Google's listings did not cover late-night food or drinks."
+   },
+   {
+    "feature": "delivery",
+    "shops": null,
+    "shops_checked": 0,
+    "sentence": "Unknown: Google's listings did not cover delivery."
+   }
+  ],
+  "open_late": {
+   "feature": "open past 10 PM",
+   "shops": 6,
+   "shops_checked": 19,
+   "sentence": "6 of 19 shops are open past 10 PM at least one night a week."
+  },
+  "study_friendly": {
+   "feature": "study-friendly",
+   "shops": null,
+   "shops_checked": 0,
+   "sentence": "Unknown: it needs Wi-Fi and dine-in details, which Google's listings did not give."
+  },
+  "sources": [
+   {
+    "name": "Google Maps place details (SerpApi)",
+    "url": null,
+    "fetched_at": "2026-12-13"
+   }
+  ]
+ },
+ "new_arrivals": {
+  "available": true,
+  "summary": "6 new drink-shop licenses in ZIP 98105 since Jun 12, 2025. 1 of them is on our map.",
+  "note": "A chain's new location may not get a new license, so some openings will be missing here.",
+  "match_note": "Not on Maps yet means Google Maps did not list it in our search for this kind of shop.",
+  "since": "2025-06-12",
+  "zips": [
+   "98105"
+  ],
+  "arrivals": [
+   {
+    "name": "BREW CULTURE LLC",
+    "license_start": "2026-07-01",
+    "started": "Jul 2026",
+    "address": "4100 NE SURBER DR",
+    "zip": "98105",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "THE ALLEY UW",
+    "license_start": "2026-05-25",
+    "started": "May 2026",
+    "address": "4515 BROOKLYN AVE NE",
+    "zip": "98105",
+    "on_maps": true,
+    "status_text": "On Google Maps",
+    "matched_shop": "The Alley UW"
+   },
+   {
+    "name": "MOKA & CO",
+    "license_start": "2026-01-25",
+    "started": "Jan 2026",
+    "address": "4316 BROOKLYN AVE NE",
+    "zip": "98105",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "MUDDY WATERS UNIVERSITY",
+    "license_start": "2025-10-20",
+    "started": "Oct 2025",
+    "address": "1116 NE 47TH ST",
+    "zip": "98105",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "MINA'S MATCHA",
+    "license_start": "2025-09-04",
+    "started": "Sep 2025",
+    "address": "5200 ROOSEVELT WAY NE # A",
+    "zip": "98105",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "JOE & THE JUICE",
+    "license_start": "2025-07-28",
+    "started": "Jul 2025",
+    "address": "2642 NE UNIVERSITY VILLAGE ST",
+    "zip": "98105",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   }
+  ],
+  "sources": [
+   {
+    "name": "Seattle open data: Active Business License Tax Certificate",
+    "url": "https://data.seattle.gov/d/wnbq-64tb",
+    "fetched_at": "2026-12-13"
+   }
+  ]
+ },
  "this_week": {
   "label": "Week of Dec 12, 2026, from the sample",
   "date_range": "Dec 12 to Dec 18, 2026",
@@ -3033,9 +3913,9 @@
     "status": "unusual_dip",
     "status_label": "Unusual dip",
     "recent_reviews": 3,
-    "odds": 0.0033,
-    "one_in": 303,
-    "sentence": "Over the past month Dont Yell At Me's 3 new reviews average 2.3 stars, against 4.4 before. A dip this deep happens less than 1 time in 100 by chance (3 reviews). That is a small sample."
+    "odds": 0.0167,
+    "one_in": 60,
+    "sentence": "Over the past month Dont Yell At Me's 3 new reviews average 2.3 stars, against 4.3 in earlier reviews. A dip this deep happens about 1 time in 60 by chance (3 reviews). That is a small sample."
    }
   ],
   "captions": [
@@ -3257,7 +4137,8 @@
    "A count of all 19 shops is strong evidence too: nothing is sampled.",
    "Hours and ratings are as listed on Google Maps.",
    "A range shows where a share likely sits, 9 times in 10.",
-   "Dip odds compare the last 30 days with 10,000 random draws from a shop's older ratings.",
+   "Dip odds compare the last 30 days with 10,000 random draws from a shop's own rating history.",
+   "Google ratings are tested against Google ratings, and Yelp against Yelp.",
    "We check 6 shops for dips, so a possible dip somewhere is expected by chance.",
    "Only an unusual dip raises an alert.",
    "Stars at stake use all 303 reviews, because what a complaint costs changes slowly.",

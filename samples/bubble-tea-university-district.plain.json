@@ -165,7 +165,7 @@
    "uw_winter_start": "UW winter quarter starts. Students return, a chance to win new regulars."
   },
   "alerts": {
-   "dont-yell-at-me": "Over the past month Dont Yell At Me's {recent_reviews} new reviews average {recent_stars} stars, against {earlier_stars} before. {dip_odds} That is a small sample."
+   "dont-yell-at-me": "Over the past month Dont Yell At Me's {recent_reviews} new reviews average {recent_stars} stars, against {against}. {dip_odds} That is a small sample."
   },
   "captions": {
    "10": {"title": "Finals-week speed lane", "when": "{uw_finals_autumn_dates}"},
