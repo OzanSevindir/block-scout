@@ -1,0 +1,5825 @@
+{
+ "concept": "bubble tea",
+ "area": "University District",
+ "as_of": "2026-12-12",
+ "snapshot_date": "2026-12-12",
+ "note": "Based on public reviews. A snapshot, not an endorsement or criticism.",
+ "stages": {
+  "competitors": {
+   "source": "Tavily List + Google Maps (SerpApi) + Yelp (SerpApi)",
+   "data": {
+    "universe": [
+     {
+      "id": "boba-up",
+      "name": "Boba Up",
+      "rating": 4.5,
+      "review_count": 1201,
+      "type": "Bubble tea store",
+      "address": "4141 University Wy NE 103 #103, Seattle, WA 98105",
+      "lat": 47.658094,
+      "lng": -122.31343679999999,
+      "hours_week": {
+       "saturday": "11 AM–12 AM",
+       "sunday": "11 AM–11 PM",
+       "monday": "11 AM–11 PM",
+       "tuesday": "11 AM–11 PM",
+       "wednesday": "11 AM–11 PM",
+       "thursday": "11 AM–11 PM",
+       "friday": "11 AM–12 AM"
+      },
+      "website": "https://bobaupseattle.com/",
+      "google_position": 1,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.0,
+      "yelp_review_count": 446,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/boba-up-seattle-3",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": [
+       {
+        "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+        "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+        "url": "https://bobaupseattle.com",
+        "kind": "best"
+       },
+       {
+        "title": "Bring on the bubble tea! - Seattle's Child",
+        "url": "https://www.seattleschild.com/bring-on-the-bubble-tea",
+        "kind": "best"
+       },
+       {
+        "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+        "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba Tea Spots in Greater Seattle",
+        "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle",
+        "kind": "best"
+       },
+       {
+        "title": "The best bubble tea in Seattle, according to Yelp",
+        "url": "https://www.seattlepi.com/lifestyle/food/article/Yelp-bubble-tea-boba-seattle-ranking-list-best-13904171.php",
+        "kind": "best"
+       }
+      ]
+     },
+     {
+      "id": "cafe-happy",
+      "name": "Cafe Happy",
+      "rating": 3.9,
+      "review_count": 188,
+      "type": "Bubble tea store",
+      "address": "1408 NE 40th St, Seattle, WA 98105",
+      "lat": 47.655462799999995,
+      "lng": -122.31303519999999,
+      "hours_week": {
+       "saturday": "11 AM–11 PM",
+       "sunday": "11 AM–11 PM",
+       "monday": "11 AM–12 AM",
+       "tuesday": "11 AM–12 AM",
+       "wednesday": "11 AM–12 AM",
+       "thursday": "11 AM–12 AM",
+       "friday": "11 AM–12 AM"
+      },
+      "website": "http://cafe-happy.com/",
+      "google_position": 2,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Strugglers",
+      "press": []
+     },
+     {
+      "id": "dont-yell-at-me",
+      "name": "Dont Yell At Me",
+      "rating": 4.4,
+      "review_count": 575,
+      "type": "Bubble tea store",
+      "address": "4511 University Wy NE, Seattle, WA 98105",
+      "lat": 47.661684199999996,
+      "lng": -122.3132905,
+      "hours_week": {
+       "saturday": "12–10 PM",
+       "sunday": "12–10 PM",
+       "monday": "12–10 PM",
+       "tuesday": "12–10 PM",
+       "wednesday": "12–10 PM",
+       "thursday": "12–10 PM",
+       "friday": "12–10 PM"
+      },
+      "website": null,
+      "google_position": 3,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.3,
+      "yelp_review_count": 479,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/dont-yell-at-me-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": [
+       {
+        "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+        "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+        "kind": "best"
+       },
+       {
+        "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+        "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba Tea Spots in Greater Seattle",
+        "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle",
+        "kind": "best"
+       }
+      ]
+     },
+     {
+      "id": "ding-tea-seattle",
+      "name": "Ding Tea Seattle",
+      "rating": 4.3,
+      "review_count": 357,
+      "type": "Bubble tea store",
+      "address": "4725 University Wy NE, Seattle, WA 98105",
+      "lat": 47.663849,
+      "lng": -122.3132821,
+      "hours_week": {
+       "saturday": "12–9:30 PM",
+       "sunday": "12–9:30 PM",
+       "monday": "Closed",
+       "tuesday": "1–9:30 PM",
+       "wednesday": "1–9:30 PM",
+       "thursday": "1–9:30 PM",
+       "friday": "12:30–9:30 PM"
+      },
+      "website": "https://www.clover.com/online-ordering/ding-tea-seattle-seattle-2",
+      "google_position": 4,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Vulnerable incumbents",
+      "press": [
+       {
+        "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+        "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+        "kind": "best"
+       },
+       {
+        "title": "DING TEA SEATTLE - Bubble Tea Delights in Seattles University District",
+        "url": "https://ding-tea-seattle.res-menu.net",
+        "kind": "best"
+       },
+       {
+        "title": "Bring on the bubble tea! - Seattle's Child",
+        "url": "https://www.seattleschild.com/bring-on-the-bubble-tea",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba Tea Spots in Greater Seattle",
+        "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle",
+        "kind": "best"
+       }
+      ]
+     },
+     {
+      "id": "oh-bear-cafe-teahouse",
+      "name": "OH! Bear Cafe & TeaHouse",
+      "rating": 4.6,
+      "review_count": 426,
+      "type": "Cafe",
+      "address": "4708 11th Ave NE, Seattle, WA 98105",
+      "lat": 47.6635347,
+      "lng": -122.31618569999999,
+      "hours_week": {
+       "saturday": "11 AM–3 PM",
+       "sunday": "11 AM–3 PM",
+       "monday": "Closed",
+       "tuesday": "11 AM–3 PM",
+       "wednesday": "11 AM–3 PM",
+       "thursday": "11 AM–3 PM",
+       "friday": "11 AM–3 PM"
+      },
+      "website": "https://www.ohbearcafeteahousewa.com/",
+      "google_position": 5,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     {
+      "id": "happy-lemon-u-village",
+      "name": "Happy Lemon U Village",
+      "rating": 4,
+      "review_count": 227,
+      "type": "Bubble tea store",
+      "address": "2630 NE Village Ln, Seattle, WA 98105",
+      "lat": 47.662366399999996,
+      "lng": -122.29879729999999,
+      "hours_week": {
+       "saturday": "11 AM–9:30 PM",
+       "sunday": "11 AM–7:30 PM",
+       "monday": "11 AM–9:30 PM",
+       "tuesday": "11 AM–9:30 PM",
+       "wednesday": "11 AM–9:30 PM",
+       "thursday": "11 AM–9:30 PM",
+       "friday": "11 AM–9:30 PM"
+      },
+      "website": "https://linktr.ee/happylemonwa",
+      "google_position": 6,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Strugglers",
+      "press": []
+     },
+     {
+      "id": "yan-tea",
+      "name": "YAN tea",
+      "rating": 4.3,
+      "review_count": 275,
+      "type": "Bubble tea store",
+      "address": "4744 University Wy NE, Seattle, WA 98105",
+      "lat": 47.664419099999996,
+      "lng": -122.3129649,
+      "hours_week": {
+       "saturday": "12–11 PM",
+       "sunday": "12–10 PM",
+       "monday": "12–10 PM",
+       "tuesday": "12–10 PM",
+       "wednesday": "12–10 PM",
+       "thursday": "12–10 PM",
+       "friday": "12–11 PM"
+      },
+      "website": "https://www.toasttab.com/yan-tea-4744-university-way-ne",
+      "google_position": 7,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": 4.2,
+      "yelp_review_count": 111,
+      "yelp_price": "$",
+      "yelp_link": "https://www.yelp.com/biz/yan-tea-seattle-3",
+      "presence": "Google + Yelp",
+      "quadrant": "Vulnerable incumbents",
+      "press": []
+     },
+     {
+      "id": "uw-seattle-best-tea",
+      "name": "UW Seattle Best Tea",
+      "rating": 4.2,
+      "review_count": 119,
+      "type": "Bubble tea store",
+      "address": "4505 University Wy NE, Seattle, WA 98105",
+      "lat": 47.6613889,
+      "lng": -122.3133333,
+      "hours_week": {
+       "saturday": "12–10 PM",
+       "sunday": "12–10 PM",
+       "monday": "12–10 PM",
+       "tuesday": "12–10 PM",
+       "wednesday": "12–10 PM",
+       "thursday": "12–10 PM",
+       "friday": "12–10 PM"
+      },
+      "website": "https://www.seattlebesttea.com/",
+      "google_position": 8,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Strugglers",
+      "press": [
+       {
+        "title": "UW Seattle Best Tea - Bubble tea store in University District, Seattle | Reviews, Photos & Information on Postcard",
+        "url": "https://www.postcard.inc/places/uw-seattle-best-tea-seattle-5o8SzDJm24Q",
+        "kind": "best"
+       }
+      ]
+     },
+     {
+      "id": "chayan-uw",
+      "name": "CHAYAN 茶宴 UW",
+      "rating": 4.2,
+      "review_count": 112,
+      "type": "Bubble tea store",
+      "address": "4106 Brooklyn Ave NE Ste 103A, Seattle, WA 98105",
+      "lat": 47.656988,
+      "lng": -122.3139916,
+      "hours_week": {
+       "saturday": "11 AM–10 PM",
+       "sunday": "11 AM–10 PM",
+       "monday": "11 AM–10 PM",
+       "tuesday": "11 AM–10 PM",
+       "wednesday": "11 AM–10 PM",
+       "thursday": "11 AM–10 PM",
+       "friday": "11 AM–10 PM"
+      },
+      "website": "https://pos.chowbus.com/online-ordering/store/CHAYAN-Seattle/24023",
+      "google_position": 9,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": 4.1,
+      "yelp_review_count": 41,
+      "yelp_price": null,
+      "yelp_link": "https://www.yelp.com/biz/chayan-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Strugglers",
+      "press": []
+     },
+     {
+      "id": "macu-tea",
+      "name": "MACU TEA",
+      "rating": 4.7,
+      "review_count": 429,
+      "type": "Bubble tea store",
+      "address": "1100 NE 45th St, Seattle, WA 98105",
+      "lat": 47.6614602,
+      "lng": -122.3162933,
+      "hours_week": {
+       "saturday": "12:30–8 PM",
+       "sunday": "12:30–6 PM",
+       "monday": "Closed",
+       "tuesday": "12:30–7:30 PM",
+       "wednesday": "12:30–7:30 PM",
+       "thursday": "12:30–7:30 PM",
+       "friday": "12:30–8 PM"
+      },
+      "website": "https://macutea.com.tw/en",
+      "google_position": 10,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.6,
+      "yelp_review_count": 140,
+      "yelp_price": null,
+      "yelp_link": "https://www.yelp.com/biz/macu-tea-uw-seattle-2",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     {
+      "id": "tp-tea",
+      "name": "TP TEA",
+      "rating": 4.4,
+      "review_count": 157,
+      "type": "Bubble tea store",
+      "address": "1312 NE 45th St, Seattle, WA 98105",
+      "lat": 47.6613767,
+      "lng": -122.3136715,
+      "hours_week": {
+       "saturday": "12:30–8:30 PM",
+       "sunday": "12:30–8:30 PM",
+       "monday": "12:30–8:30 PM",
+       "tuesday": "12:30–8:30 PM",
+       "wednesday": "12:30–8:30 PM",
+       "thursday": "12:30–8:30 PM",
+       "friday": "12:30–8:30 PM"
+      },
+      "website": null,
+      "google_position": 11,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Hidden gems",
+      "press": [
+       {
+        "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+        "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+        "kind": "best"
+       }
+      ]
+     },
+     {
+      "id": "timeless-tea-dessert-cafe-uw",
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "rating": 4.3,
+      "review_count": 600,
+      "type": "Bubble tea store",
+      "address": "1000 NE 50th St, Seattle, WA 98105",
+      "lat": 47.6653198,
+      "lng": -122.31720109999999,
+      "hours_week": {
+       "saturday": "11 AM–11 PM",
+       "sunday": "11 AM–11 PM",
+       "monday": "11 AM–11 PM",
+       "tuesday": "11 AM–11 PM",
+       "wednesday": "11 AM–11 PM",
+       "thursday": "11 AM–11 PM",
+       "friday": "11 AM–11 PM"
+      },
+      "website": "https://www.timelessteaseattle.com/",
+      "google_position": 12,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.2,
+      "yelp_review_count": 286,
+      "yelp_price": null,
+      "yelp_link": "https://www.yelp.com/biz/timeless-tea-seattle-7",
+      "presence": "Google + Yelp",
+      "quadrant": "Vulnerable incumbents",
+      "press": [
+       {
+        "title": "Bring on the bubble tea! - Seattle's Child",
+        "url": "https://www.seattleschild.com/bring-on-the-bubble-tea",
+        "kind": "best"
+       },
+       {
+        "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+        "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+        "kind": "best"
+       }
+      ]
+     },
+     {
+      "id": "yifang-taiwan-fruit-tea-uw",
+      "name": "Yifang Taiwan Fruit Tea UW",
+      "rating": 4.2,
+      "review_count": 234,
+      "type": "Tea house",
+      "address": "5000 University Wy NE Ste C, Seattle, WA 98105",
+      "lat": 47.665362699999996,
+      "lng": -122.31288599999999,
+      "hours_week": {
+       "saturday": "12–10 PM",
+       "sunday": "12–10 PM",
+       "monday": "12–10 PM",
+       "tuesday": "12–10 PM",
+       "wednesday": "12–10 PM",
+       "thursday": "12–10 PM",
+       "friday": "12–10 PM"
+      },
+      "website": "https://pos.chowbus.com/online-ordering/store/Yifang-Fruit-Tea/22260",
+      "google_position": 13,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": 3.9,
+      "yelp_review_count": 164,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/yifang-taiwan-fruit-tea-seattle-2",
+      "presence": "Google + Yelp",
+      "quadrant": "Strugglers",
+      "press": []
+     },
+     {
+      "id": "coco-bubble-tea",
+      "name": "CoCo Bubble Tea",
+      "rating": 4.9,
+      "review_count": 17,
+      "type": "Bubble tea store",
+      "address": "4700 Brooklyn Ave NE, Seattle, WA 98105",
+      "lat": 47.6632161,
+      "lng": -122.3137991,
+      "hours_week": {
+       "saturday": "1–9 PM",
+       "sunday": "1–9 PM",
+       "monday": "1–9 PM",
+       "tuesday": "1–9 PM",
+       "wednesday": "1–9 PM",
+       "thursday": "1–9 PM",
+       "friday": "1–9 PM"
+      },
+      "website": "https://www.instagram.com/cocobubbleteaseattle",
+      "google_position": 14,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Hidden gems",
+      "press": []
+     },
+     {
+      "id": "bobalust",
+      "name": "BobaLust",
+      "rating": 4.3,
+      "review_count": 84,
+      "type": "Bubble tea store",
+      "address": "4553 University Wy NE, Seattle, WA 98105",
+      "lat": 47.662838,
+      "lng": -122.31337979999999,
+      "hours_week": {
+       "saturday": "1–11 PM",
+       "sunday": "1–10 PM",
+       "monday": "1–10 PM",
+       "tuesday": "1–10 PM",
+       "wednesday": "1–10 PM",
+       "thursday": "1–10 PM",
+       "friday": "1–11 PM"
+      },
+      "website": "https://www.bobalustteahouse.com/",
+      "google_position": 15,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Strugglers",
+      "press": []
+     },
+     {
+      "id": "tea-republik",
+      "name": "Tea Republik",
+      "rating": 4.7,
+      "review_count": 579,
+      "type": "Tea house",
+      "address": "4527 University Wy NE, Seattle, WA 98105",
+      "lat": 47.6621033,
+      "lng": -122.31325779999999,
+      "hours_week": {
+       "saturday": "10 AM–10 PM",
+       "sunday": "10 AM–10 PM",
+       "monday": "10 AM–10 PM",
+       "tuesday": "10 AM–10 PM",
+       "wednesday": "10 AM–10 PM",
+       "thursday": "10 AM–10 PM",
+       "friday": "10 AM–10 PM"
+      },
+      "website": "https://tearepublik.square.site/",
+      "google_position": 16,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.6,
+      "yelp_review_count": 421,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/tea-republik-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     {
+      "id": "sunright-tea-studio",
+      "name": "Sunright Tea Studio",
+      "rating": 4.7,
+      "review_count": 368,
+      "type": "Bubble tea store",
+      "address": "4545 Roosevelt Way NE #103, Seattle, WA 98105",
+      "lat": 47.662455699999995,
+      "lng": -122.31761379999999,
+      "hours_week": {
+       "saturday": "12–10 PM",
+       "sunday": "12–9 PM",
+       "monday": "12–9 PM",
+       "tuesday": "12–9 PM",
+       "wednesday": "12–9 PM",
+       "thursday": "12–9 PM",
+       "friday": "12–10 PM"
+      },
+      "website": "https://www.snrtea.com/",
+      "google_position": 17,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": 4.5,
+      "yelp_review_count": 154,
+      "yelp_price": null,
+      "yelp_link": "https://www.yelp.com/biz/sunright-tea-studio-u-district-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     {
+      "id": "the-alley-uw",
+      "name": "The Alley UW",
+      "rating": 4.6,
+      "review_count": 79,
+      "type": "Bubble tea store",
+      "address": "4515 Brooklyn Ave NE, Seattle, WA 98105",
+      "lat": 47.6620263,
+      "lng": -122.31460399999999,
+      "hours_week": {
+       "saturday": "11 AM–11 PM",
+       "sunday": "11 AM–10 PM",
+       "monday": "11 AM–10 PM",
+       "tuesday": "11 AM–10 PM",
+       "wednesday": "11 AM–10 PM",
+       "thursday": "11 AM–10 PM",
+       "friday": "11 AM–11 PM"
+      },
+      "website": "https://thealleyuw.cloveronline.com/",
+      "google_position": 18,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Hidden gems",
+      "press": [
+       {
+        "title": "The Alley boba shop coming soon to UW Seattle",
+        "url": "https://www.facebook.com/thealleyusa/posts/uw-seattle-weve-got-something-special-brewing-the-alley-is-coming-soon-to-uw-sea/1599564652177027",
+        "kind": "openings"
+       }
+      ]
+     },
+     {
+      "id": "sip-house",
+      "name": "Sip House",
+      "rating": 4.4,
+      "review_count": 398,
+      "type": "Coffee shop",
+      "address": "5001 Brooklyn Ave NE, Seattle, WA 98105",
+      "lat": 47.6651032,
+      "lng": -122.31448719999999,
+      "hours_week": {
+       "saturday": "8 AM–6 PM",
+       "sunday": "8 AM–5 PM",
+       "monday": "8 AM–6 PM",
+       "tuesday": "8 AM–6 PM",
+       "wednesday": "8 AM–6 PM",
+       "thursday": "8 AM–6 PM",
+       "friday": "8 AM–6 PM"
+      },
+      "website": "http://www.siphousewa.com/",
+      "google_position": 19,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": 4.2,
+      "yelp_review_count": 343,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/sip-house-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     {
+      "id": "luus-cafe",
+      "name": "Luu’s Cafe",
+      "rating": 4.7,
+      "review_count": 217,
+      "type": "Bubble tea store",
+      "address": "3252 NE 85th St, Seattle, WA 98115",
+      "lat": 47.6903041,
+      "lng": -122.2911343,
+      "hours_week": {
+       "saturday": "11 AM–7 PM",
+       "sunday": "11 AM–7 PM",
+       "monday": "11 AM–7 PM",
+       "tuesday": "11 AM–7 PM",
+       "wednesday": "11 AM–7 PM",
+       "thursday": "11 AM–7 PM",
+       "friday": "11 AM–7 PM"
+      },
+      "website": "http://facebook.com/luuscafe",
+      "google_position": 20,
+      "source": "Google Maps (SerpApi)",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Hidden gems",
+      "press": []
+     }
+    ],
+    "deep_set": [
+     "Boba Up",
+     "Timeless Tea Dessert Cafe 茶千岁(UW)",
+     "Tea Republik",
+     "Dont Yell At Me",
+     "MACU TEA",
+     "OH! Bear Cafe & TeaHouse"
+    ],
+    "press_results": {
+     "best": [
+      {
+       "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+       "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+       "businesses": [
+        "Boba Up",
+        "Dont Yell At Me",
+        "Ding Tea Seattle",
+        "TP TEA"
+       ]
+      },
+      {
+       "title": "DING TEA SEATTLE - Bubble Tea Delights in Seattles University District",
+       "url": "https://ding-tea-seattle.res-menu.net",
+       "businesses": [
+        "Ding Tea Seattle"
+       ]
+      },
+      {
+       "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+       "url": "https://bobaupseattle.com",
+       "businesses": [
+        "Boba Up"
+       ]
+      },
+      {
+       "title": "UW Seattle Best Tea - Bubble tea store in University District, Seattle | Reviews, Photos & Information on Postcard",
+       "url": "https://www.postcard.inc/places/uw-seattle-best-tea-seattle-5o8SzDJm24Q",
+       "businesses": [
+        "UW Seattle Best Tea"
+       ]
+      },
+      {
+       "title": "Bring on the bubble tea! - Seattle's Child",
+       "url": "https://www.seattleschild.com/bring-on-the-bubble-tea",
+       "businesses": [
+        "Boba Up",
+        "Ding Tea Seattle",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      },
+      {
+       "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+       "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+       "businesses": [
+        "Boba Up",
+        "Dont Yell At Me",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      },
+      {
+       "title": "Best Boba Tea Spots in Greater Seattle",
+       "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle",
+       "businesses": [
+        "Boba Up",
+        "Dont Yell At Me",
+        "Ding Tea Seattle"
+       ]
+      },
+      {
+       "title": "The best bubble tea in Seattle, according to Yelp",
+       "url": "https://www.seattlepi.com/lifestyle/food/article/Yelp-bubble-tea-boba-seattle-ranking-list-best-13904171.php",
+       "businesses": [
+        "Boba Up"
+       ]
+      }
+     ],
+     "openings": [
+      {
+       "title": "The Alley boba shop coming soon to UW Seattle",
+       "url": "https://www.facebook.com/thealleyusa/posts/uw-seattle-weve-got-something-special-brewing-the-alley-is-coming-soon-to-uw-sea/1599564652177027",
+       "businesses": [
+        "The Alley UW"
+       ]
+      }
+     ]
+    },
+    "coming_soon": [],
+    "trends": [
+     {
+      "title": "Chinese Bubble Tea Trends 2026: AU Shop Intel",
+      "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
+     },
+     {
+      "title": "Most Viral Bubble Tea Combos in 2026",
+      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
+     },
+     {
+      "title": "Bubble Tea Industry Trends UK: 2026 Predictions for Bubble Tea Businesses - Bubble Tea House Company",
+      "url": "https://bubbleteahousecompany.com/blog/bubble-tea-industry-trends-uk-2026"
+     },
+     {
+      "title": "Mango Bubble Tea UK Summer Retail And Drink Trends 2026",
+      "url": "https://tastewise.io/blog/mango-bubble-tea-uk-summer-trends"
+     },
+     {
+      "title": "bubble tea trend 2026: Growth & Innovation",
+      "url": "https://www.accio.com/business/bubble-tea-trend"
+     },
+     {
+      "title": "Brown Sugar Bubble Tea UK Summer Retail And Drink Trends 2026",
+      "url": "https://tastewise.io/blog/brown-sugar-bubble-tea-uk-summer-trend"
+     },
+     {
+      "title": "Bubble Tea Equipment Trends 2026: AI & Sustainability",
+      "url": "https://www.accio.com/business/bubble-tea-equipment-trends-2026"
+     },
+     {
+      "title": "Bubble Tea Market Size, Trends, Share & Forecast, 2026-2033",
+      "url": "https://www.coherentmarketinsights.com/market-insight/bubble-tea-market-2997/regional-analysis"
+     }
+    ],
+    "queries": {
+     "best": "best bubble tea in University District Seattle",
+     "openings": "new bubble tea opening University District Seattle",
+     "trends": "bubble tea trends 2026"
+    },
+    "sources": [
+     {
+      "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+      "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up"
+     },
+     {
+      "title": "DING TEA SEATTLE - Bubble Tea Delights in Seattles University District",
+      "url": "https://ding-tea-seattle.res-menu.net"
+     },
+     {
+      "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+      "url": "https://bobaupseattle.com"
+     },
+     {
+      "title": "UW Seattle Best Tea - Bubble tea store in University District, Seattle | Reviews, Photos & Information on Postcard",
+      "url": "https://www.postcard.inc/places/uw-seattle-best-tea-seattle-5o8SzDJm24Q"
+     },
+     {
+      "title": "TOP 10 BEST Boba Wifi near University District, Seattle, WA 98105 - (2026 Guide) - Yelp",
+      "url": "https://www.yelp.com/search?find_desc=Boba+Wifi&find_loc=University+District%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Bring on the bubble tea! - Seattle's Child",
+      "url": "https://www.seattleschild.com/bring-on-the-bubble-tea"
+     },
+     {
+      "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+      "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle"
+     },
+     {
+      "title": "Best Boba Tea Spots in Greater Seattle",
+      "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle"
+     },
+     {
+      "title": "The best bubble tea in Seattle, according to Yelp",
+      "url": "https://www.seattlepi.com/lifestyle/food/article/Yelp-bubble-tea-boba-seattle-ranking-list-best-13904171.php"
+     },
+     {
+      "title": "Where is the best boba milk tea in Seattle? - Quora",
+      "url": "https://www.quora.com/Where-is-the-best-boba-milk-tea-in-Seattle"
+     },
+     {
+      "title": "A new addition to the bubble tea scene in Seattle's University District ...",
+      "url": "https://www.instagram.com/p/DYxqrzTEsHG"
+     },
+     {
+      "title": "The Alley boba shop coming soon to UW Seattle",
+      "url": "https://www.facebook.com/thealleyusa/posts/uw-seattle-weve-got-something-special-brewing-the-alley-is-coming-soon-to-uw-sea/1599564652177027"
+     },
+     {
+      "title": "University District's 8 Best Bubble Tea Spots",
+      "url": "https://www.atly.com/united-states/washington/seattle/university-district/best-bubble-tea-tea"
+     },
+     {
+      "title": "A bubble tea approach to kidney disease",
+      "url": "https://www.ce.washington.edu/news/article/2026-06-01/bubble-tea-approach-kidney-disease"
+     },
+     {
+      "title": "University District - Spokane, WA",
+      "url": "https://tavily.com/knowledge/company/ohjL4zHMtALP"
+     },
+     {
+      "title": "Chinese Bubble Tea Trends 2026: AU Shop Intel",
+      "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
+     },
+     {
+      "title": "Most Viral Bubble Tea Combos in 2026",
+      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
+     },
+     {
+      "title": "Bubble Tea Industry Trends UK: 2026 Predictions for Bubble Tea Businesses - Bubble Tea House Company",
+      "url": "https://bubbleteahousecompany.com/blog/bubble-tea-industry-trends-uk-2026"
+     },
+     {
+      "title": "Mango Bubble Tea UK Summer Retail And Drink Trends 2026",
+      "url": "https://tastewise.io/blog/mango-bubble-tea-uk-summer-trends"
+     },
+     {
+      "title": "bubble tea trend 2026: Growth & Innovation",
+      "url": "https://www.accio.com/business/bubble-tea-trend"
+     },
+     {
+      "title": "Brown Sugar Bubble Tea UK Summer Retail And Drink Trends 2026",
+      "url": "https://tastewise.io/blog/brown-sugar-bubble-tea-uk-summer-trend"
+     },
+     {
+      "title": "Bubble Tea Equipment Trends 2026: AI & Sustainability",
+      "url": "https://www.accio.com/business/bubble-tea-equipment-trends-2026"
+     },
+     {
+      "title": "Bubble Tea Market Size, Trends, Share & Forecast, 2026-2033",
+      "url": "https://www.coherentmarketinsights.com/market-insight/bubble-tea-market-2997/regional-analysis"
+     }
+    ]
+   }
+  },
+  "profiles": {
+   "source": "Tavily Entity + Google reviews (SerpApi) + Yelp reviews (SerpApi) + Claude",
+   "data": [
+    {
+     "place": {
+      "id": "boba-up",
+      "name": "Boba Up",
+      "rating": 4.5,
+      "review_count": 1201,
+      "type": "Bubble tea store",
+      "address": "4141 University Wy NE 103 #103, Seattle, WA 98105",
+      "lat": 47.658094,
+      "lng": -122.31343679999999,
+      "hours_week": {
+       "saturday": "11 AM–12 AM",
+       "sunday": "11 AM–11 PM",
+       "monday": "11 AM–11 PM",
+       "tuesday": "11 AM–11 PM",
+       "wednesday": "11 AM–11 PM",
+       "thursday": "11 AM–11 PM",
+       "friday": "11 AM–12 AM"
+      },
+      "website": "https://bobaupseattle.com/",
+      "google_position": 1,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.0,
+      "yelp_review_count": 446,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/boba-up-seattle-3",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": [
+       {
+        "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+        "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+        "url": "https://bobaupseattle.com",
+        "kind": "best"
+       },
+       {
+        "title": "Bring on the bubble tea! - Seattle's Child",
+        "url": "https://www.seattleschild.com/bring-on-the-bubble-tea",
+        "kind": "best"
+       },
+       {
+        "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+        "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba Tea Spots in Greater Seattle",
+        "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle",
+        "kind": "best"
+       },
+       {
+        "title": "The best bubble tea in Seattle, according to Yelp",
+        "url": "https://www.seattlepi.com/lifestyle/food/article/Yelp-bubble-tea-boba-seattle-ranking-list-best-13904171.php",
+        "kind": "best"
+       }
+      ]
+     },
+     "sources": {
+      "google": {
+       "label": "Google reviews (SerpApi)",
+       "fetched": 10,
+       "complete": false,
+       "total_available": null
+      },
+      "yelp": {
+       "label": "Yelp reviews (SerpApi)",
+       "fetched": 49,
+       "complete": false,
+       "total_available": 443
+      }
+     },
+     "stats": {
+      "overall_rating": 4.5,
+      "overall_count": 1201,
+      "yelp_rating": 4.0,
+      "yelp_review_count": 446,
+      "last30_avg": 3.6,
+      "last30_count": 5,
+      "last30_text_count": 4,
+      "last30_complete": true,
+      "low_share_30d": 0.4,
+      "weekly_counts": [
+       {
+        "week_end": "2026-10-24",
+        "count": 1
+       },
+       {
+        "week_end": "2026-10-31",
+        "count": 1
+       },
+       {
+        "week_end": "2026-11-07",
+        "count": 1
+       },
+       {
+        "week_end": "2026-11-14",
+        "count": 1
+       },
+       {
+        "week_end": "2026-11-21",
+        "count": 2
+       },
+       {
+        "week_end": "2026-11-28",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-05",
+        "count": 2
+       },
+       {
+        "week_end": "2026-12-12",
+        "count": 1
+       }
+      ],
+      "reviews_per_week": 1.1,
+      "reviews_per_week_basis_days": 56,
+      "owner_response_rate": 0.8,
+      "newest_review_date": "2026-12-07",
+      "fetched": 59,
+      "covered_since": "2026-10-13",
+      "complete": false,
+      "by_source": {
+       "google": {
+        "fetched": 10,
+        "with_text": 8,
+        "last30": 5,
+        "oldest": "2026-10-13",
+        "newest": "2026-12-07",
+        "complete": false,
+        "owner_response_rate": 0.9
+       },
+       "yelp": {
+        "fetched": 49,
+        "with_text": 49,
+        "last30": 0,
+        "oldest": "2024-04-08",
+        "newest": "2026-08-13",
+        "complete": false,
+        "owner_response_rate": 0.78
+       }
+      },
+      "as_of": "2026-12-12",
+      "source": "Google reviews (SerpApi) + Yelp reviews (SerpApi)"
+     },
+     "analysis": {
+      "name": "Boba Up",
+      "source": "Claude (claude-sonnet-5-5) on Google reviews (SerpApi) + Yelp reviews (SerpApi)",
+      "reviews_analyzed": 57,
+      "reviews_analyzed_by_source": {
+       "google": 8,
+       "yelp": 49
+      },
+      "rating_only": 2,
+      "known_for": [
+       {
+        "keyword": "self-serve",
+        "mentions": 119
+       },
+       {
+        "keyword": "make your own boba",
+        "mentions": 40
+       },
+       {
+        "keyword": "board games",
+        "mentions": 37
+       }
+      ],
+      "reviews_tagged": 57,
+      "segments": [
+       {
+        "segment": "first-timers",
+        "count": 9
+       },
+       {
+        "segment": "students",
+        "count": 7
+       },
+       {
+        "segment": "tourists/visitors",
+        "count": 6
+       },
+       {
+        "segment": "families",
+        "count": 5
+       },
+       {
+        "segment": "friends/groups",
+        "count": 5
+       },
+       {
+        "segment": "regulars",
+        "count": 5
+       },
+       {
+        "segment": "dairy-free/vegan",
+        "count": 1
+       }
+      ],
+      "summary": "Customers praise the self-serve concept, sample cups, wide topping and flavor variety, friendly staff, board games, seating, and late hours. Criticisms include overly sweet drinks with limited sweetness control, mixed boba freshness and tea strength, busy-time waits and crowding, and a dairy labeling concern.",
+      "quotes_dropped": 0,
+      "pros": [
+       {
+        "theme": "toppings/texture",
+        "count": 16
+       },
+       {
+        "theme": "taste",
+        "count": 11
+       },
+       {
+        "theme": "staff/service",
+        "count": 11
+       },
+       {
+        "theme": "music/vibe",
+        "count": 10
+       },
+       {
+        "theme": "price/value",
+        "count": 9
+       },
+       {
+        "theme": "seating/space",
+        "count": 7
+       },
+       {
+        "theme": "cleanliness",
+        "count": 6
+       },
+       {
+        "theme": "wait time",
+        "count": 5
+       },
+       {
+        "theme": "hours",
+        "count": 3
+       },
+       {
+        "theme": "sweetness control",
+        "count": 2
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 1
+       },
+       {
+        "theme": "ordering/app",
+        "count": 1
+       }
+      ],
+      "cons": [
+       {
+        "theme": "taste",
+        "count": 10
+       },
+       {
+        "theme": "sweetness control",
+        "count": 6
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 4
+       },
+       {
+        "theme": "seating/space",
+        "count": 4
+       },
+       {
+        "theme": "staff/service",
+        "count": 3
+       },
+       {
+        "theme": "price/value",
+        "count": 2
+       },
+       {
+        "theme": "wait time",
+        "count": 2
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 1
+       },
+       {
+        "theme": "cleanliness",
+        "count": 1
+       },
+       {
+        "theme": "ordering/app",
+        "count": 1
+       }
+      ],
+      "wishes": [
+       {
+        "wish": "more opportunities for split cups throughout the year"
+       },
+       {
+        "wish": "less sugar in drinks so customers can customize sweetness"
+       },
+       {
+        "wish": "lower-sugar default drinks with a simple syrup dispenser for self-sweetening"
+       },
+       {
+        "wish": "more boba flavors"
+       }
+      ]
+     },
+     "excerpts": [
+      {
+       "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+       "sentiment": "con",
+       "theme": "toppings/texture",
+       "source": "Yelp",
+       "month": "2026-07"
+      },
+      {
+       "text": "it would be great if they added less sugar to the drinks so you can customize the sweetness yourself",
+       "sentiment": "wish",
+       "theme": null,
+       "source": "Yelp",
+       "month": "2026-07"
+      },
+      {
+       "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
+       "sentiment": "pro",
+       "theme": "toppings/texture",
+       "source": "Yelp",
+       "month": "2026-07"
+      }
+     ],
+     "rough_patch": {
+      "flag": false,
+      "reason": null,
+      "recent_text_reviews": 4,
+      "note": "not enough recent text reviews (4 in 30 days, need 8)"
+     },
+     "menu": {
+      "name": "Boba Up",
+      "benchmark_item": "regular classic milk tea",
+      "benchmark_price": null,
+      "price_range": "$5.87-$7.25",
+      "signature_items": [
+       {
+        "name": "Popcorn CK",
+        "price": 7.25
+       },
+       {
+        "name": "Fries",
+        "price": 5.87
+       }
+      ],
+      "notable_options": [
+       "Self-serve bubble teas in many flavors"
+      ],
+      "price_source": null,
+      "likely_marked_up": false,
+      "source_urls": [
+       "https://bobaupseattle.com/menu",
+       "https://bobaupseattle.com"
+      ],
+      "yelp_price": "$$",
+      "price_note": "No menu price found; Yelp price level $$",
+      "sources": [
+       {
+        "title": "Order Boba Up - Menu & Prices - Seattle Delivery - Uber Eats",
+        "url": "https://www.ubereats.com/store/boba-up/L_yHEm3QSIOMnOu9rLYwBA"
+       },
+       {
+        "title": "Menu, Prices & Restaurant Reviews - BOBA UP, Seattle - Tripadvisor",
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d15860406-Reviews-Boba_Up-Seattle_Washington.html"
+       },
+       {
+        "title": "Boba Up Online Menu | Best Boba in Seattle",
+        "url": "https://bobaupseattle.com/menu"
+       },
+       {
+        "title": "Order Boba Up - Seattle, WA Menu Delivery [Menu & Prices]",
+        "url": "https://doordash.com/store/792787"
+       },
+       {
+        "title": "Boba Up - Seattle, WA Menu Delivery [Menu & Prices] - DoorDash",
+        "url": "https://www.doordash.com/store/boba-up-seattle-792787"
+       },
+       {
+        "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+        "url": "https://bobaupseattle.com"
+       },
+       {
+        "title": "Order Xing Fu Tang - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/xing-fu-tang-seattle-32571789"
+       },
+       {
+        "title": "Grubhub food delivery is not available in your country",
+        "url": "https://www.grubhub.com/restaurant/boba-up-4141-university-way-ne--103-seattle/1722941"
+       }
+      ]
+     }
+    },
+    {
+     "place": {
+      "id": "timeless-tea-dessert-cafe-uw",
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "rating": 4.3,
+      "review_count": 600,
+      "type": "Bubble tea store",
+      "address": "1000 NE 50th St, Seattle, WA 98105",
+      "lat": 47.6653198,
+      "lng": -122.31720109999999,
+      "hours_week": {
+       "saturday": "11 AM–11 PM",
+       "sunday": "11 AM–11 PM",
+       "monday": "11 AM–11 PM",
+       "tuesday": "11 AM–11 PM",
+       "wednesday": "11 AM–11 PM",
+       "thursday": "11 AM–11 PM",
+       "friday": "11 AM–11 PM"
+      },
+      "website": "https://www.timelessteaseattle.com/",
+      "google_position": 12,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.2,
+      "yelp_review_count": 286,
+      "yelp_price": null,
+      "yelp_link": "https://www.yelp.com/biz/timeless-tea-seattle-7",
+      "presence": "Google + Yelp",
+      "quadrant": "Vulnerable incumbents",
+      "press": [
+       {
+        "title": "Bring on the bubble tea! - Seattle's Child",
+        "url": "https://www.seattleschild.com/bring-on-the-bubble-tea",
+        "kind": "best"
+       },
+       {
+        "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+        "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+        "kind": "best"
+       }
+      ]
+     },
+     "sources": {
+      "google": {
+       "label": "Google reviews (SerpApi)",
+       "fetched": 10,
+       "complete": false,
+       "total_available": null
+      },
+      "yelp": {
+       "label": "Yelp reviews (SerpApi)",
+       "fetched": 49,
+       "complete": false,
+       "total_available": 286
+      }
+     },
+     "stats": {
+      "overall_rating": 4.3,
+      "overall_count": 600,
+      "yelp_rating": 4.2,
+      "yelp_review_count": 286,
+      "last30_avg": 4.6,
+      "last30_count": 5,
+      "last30_text_count": 2,
+      "last30_complete": true,
+      "low_share_30d": 0.0,
+      "weekly_counts": [
+       {
+        "week_end": "2026-10-24",
+        "count": null
+       },
+       {
+        "week_end": "2026-10-31",
+        "count": null
+       },
+       {
+        "week_end": "2026-11-07",
+        "count": null
+       },
+       {
+        "week_end": "2026-11-14",
+        "count": 5
+       },
+       {
+        "week_end": "2026-11-21",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-28",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-05",
+        "count": 4
+       },
+       {
+        "week_end": "2026-12-12",
+        "count": 0
+       }
+      ],
+      "reviews_per_week": 1.8,
+      "reviews_per_week_basis_days": 40,
+      "owner_response_rate": 0.0,
+      "newest_review_date": "2026-12-05",
+      "fetched": 59,
+      "covered_since": "2026-11-02",
+      "complete": false,
+      "by_source": {
+       "google": {
+        "fetched": 10,
+        "with_text": 5,
+        "last30": 5,
+        "oldest": "2026-11-02",
+        "newest": "2026-12-05",
+        "complete": false,
+        "owner_response_rate": 0.0
+       },
+       "yelp": {
+        "fetched": 49,
+        "with_text": 49,
+        "last30": 0,
+        "oldest": "2024-02-07",
+        "newest": "2026-10-05",
+        "complete": false,
+        "owner_response_rate": 0.0
+       }
+      },
+      "as_of": "2026-12-12",
+      "source": "Google reviews (SerpApi) + Yelp reviews (SerpApi)"
+     },
+     "analysis": {
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "source": "Claude (claude-sonnet-5-5) on Google reviews (SerpApi) + Yelp reviews (SerpApi)",
+      "reviews_analyzed": 54,
+      "reviews_analyzed_by_source": {
+       "google": 5,
+       "yelp": 49
+      },
+      "rating_only": 5,
+      "known_for": [
+       {
+        "keyword": "crepe cakes",
+        "mentions": 20
+       },
+       {
+        "keyword": "peach gum",
+        "mentions": 9
+       },
+       {
+        "keyword": "durian",
+        "mentions": 8
+       }
+      ],
+      "reviews_tagged": 54,
+      "segments": [
+       {
+        "segment": "friends/groups",
+        "count": 12
+       },
+       {
+        "segment": "regulars",
+        "count": 10
+       },
+       {
+        "segment": "studiers/remote workers",
+        "count": 6
+       },
+       {
+        "segment": "students",
+        "count": 4
+       },
+       {
+        "segment": "first-timers",
+        "count": 4
+       },
+       {
+        "segment": "couples",
+        "count": 3
+       },
+       {
+        "segment": "tourists/visitors",
+        "count": 3
+       },
+       {
+        "segment": "families",
+        "count": 1
+       },
+       {
+        "segment": "dairy-free/vegan",
+        "count": 1
+       }
+      ],
+      "summary": "Customers praise the variety of drinks and cute desserts, fresh fruit teas, spacious seating suited to studying or hanging out, late hours, kiosk ordering and sugar customization. Criticisms include inconsistent drink and dessert flavor, some watered-down or too-sweet drinks, higher prices for certain items, and occasional long waits.",
+      "quotes_dropped": 0,
+      "pros": [
+       {
+        "theme": "taste",
+        "count": 25
+       },
+       {
+        "theme": "seating/space",
+        "count": 20
+       },
+       {
+        "theme": "music/vibe",
+        "count": 8
+       },
+       {
+        "theme": "staff/service",
+        "count": 8
+       },
+       {
+        "theme": "sweetness control",
+        "count": 7
+       },
+       {
+        "theme": "ordering/app",
+        "count": 6
+       },
+       {
+        "theme": "price/value",
+        "count": 5
+       },
+       {
+        "theme": "hours",
+        "count": 4
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 3
+       },
+       {
+        "theme": "wait time",
+        "count": 1
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 1
+       },
+       {
+        "theme": "cleanliness",
+        "count": 1
+       }
+      ],
+      "cons": [
+       {
+        "theme": "taste",
+        "count": 16
+       },
+       {
+        "theme": "wait time",
+        "count": 6
+       },
+       {
+        "theme": "price/value",
+        "count": 4
+       },
+       {
+        "theme": "staff/service",
+        "count": 3
+       },
+       {
+        "theme": "sweetness control",
+        "count": 2
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 2
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 1
+       },
+       {
+        "theme": "ordering/app",
+        "count": 1
+       }
+      ],
+      "wishes": [
+       {
+        "wish": "vegan desserts"
+       },
+       {
+        "wish": "sweeter bulldog cheesecake"
+       },
+       {
+        "wish": "restore original boba cake"
+       },
+       {
+        "wish": "smaller drink size"
+       }
+      ]
+     },
+     "excerpts": [
+      {
+       "text": "it did indeed take 50 minutes to make",
+       "sentiment": "con",
+       "theme": "wait time",
+       "source": "Yelp",
+       "month": "2024-11"
+      },
+      {
+       "text": "I wish I was able to order a smaller size.",
+       "sentiment": "wish",
+       "theme": null,
+       "source": "Yelp",
+       "month": "2024-03"
+      },
+      {
+       "text": "honeydew tea was very honeydew forward",
+       "sentiment": "pro",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-12"
+      }
+     ],
+     "rough_patch": {
+      "flag": false,
+      "reason": null,
+      "recent_text_reviews": 2,
+      "note": "not enough recent text reviews (2 in 30 days, need 8)"
+     },
+     "menu": {
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "benchmark_item": "MILK TEA (L)",
+      "benchmark_price": 5.25,
+      "price_range": null,
+      "signature_items": [],
+      "notable_options": [
+       "Sizes: S and L on most drinks",
+       "Toppings $0.75-$1.00 (boba, crystal boba, egg pudding, grass jelly, red bean, coconut jelly, jelly, black sugar boba)",
+       "Sugar and ice levels: Regular, Half, Quarter (light ice), Sugar free (no ice)",
+       "Soy milk and almond milk are listed as menu drinks; no milk alternatives for other drinks listed",
+       "Birthday cakes 6 inch $75, 8 inch $95, 10 inch $115; durian +$15",
+       "Allergen warning: peanut, dairy, egg, soy, wheat"
+      ],
+      "price_source": "own site",
+      "likely_marked_up": false,
+      "source_urls": [
+       "https://www.timelessteaseattle.com/birthday-cake-menu",
+       "https://www.timelessteaseattle.com/menu"
+      ],
+      "yelp_price": null,
+      "price_note": null,
+      "benchmark_url": "https://www.timelessteaseattle.com/menu",
+      "sources": [
+       {
+        "title": "Birthday Cake Menu | Timeless Tea Dessert Cafe 茶千岁",
+        "url": "https://www.timelessteaseattle.com/birthday-cake-menu"
+       },
+       {
+        "title": "Menu | Timeless Tea Dessert Cafe 茶千岁 - Bubble Tea & Cake Store",
+        "url": "https://www.timelessteaseattle.com/menu"
+       },
+       {
+        "title": "Order Timeless Tea (UW) - Menu & Prices - Seattle Delivery",
+        "url": "https://www.ubereats.com/store/timeless-tea-uw/5qGobsxSTQKelMtggusC9Q"
+       },
+       {
+        "title": "Timeless Tea Dessert Cafe 茶千岁 - Bubble Tea & Cake Store | Online Order | Seattle | WA",
+        "url": "https://www.timelessteaseattle.com"
+       },
+       {
+        "title": "Order Timeless Tea Dessert Cafe (Issaquah) - Menu & Prices",
+        "url": "https://www.ubereats.com/store/timeless-tea-dessert-cafe-issaquah/ZpwXLyxhRbykOVHjXqST1g"
+       },
+       {
+        "title": "Gallery | Timeless Tea Dessert Cafe 茶千岁 - Bubble Tea & Cake Store",
+        "url": "https://www.timelessteaseattle.com/gallery"
+       },
+       {
+        "title": "Online Order | Timeless Tea Dessert Cafe 茶千岁 - Bubble Tea ...",
+        "url": "https://www.timelessteaseattle.com/online-order"
+       },
+       {
+        "title": "Order Timeless Tea Dessert Cafe | Issaquah - DoorDash",
+        "url": "https://www.doordash.com/store/timeless-tea-dessert-cafe-issaquah-24903476"
+       }
+      ]
+     }
+    },
+    {
+     "place": {
+      "id": "tea-republik",
+      "name": "Tea Republik",
+      "rating": 4.7,
+      "review_count": 579,
+      "type": "Tea house",
+      "address": "4527 University Wy NE, Seattle, WA 98105",
+      "lat": 47.6621033,
+      "lng": -122.31325779999999,
+      "hours_week": {
+       "saturday": "10 AM–10 PM",
+       "sunday": "10 AM–10 PM",
+       "monday": "10 AM–10 PM",
+       "tuesday": "10 AM–10 PM",
+       "wednesday": "10 AM–10 PM",
+       "thursday": "10 AM–10 PM",
+       "friday": "10 AM–10 PM"
+      },
+      "website": "https://tearepublik.square.site/",
+      "google_position": 16,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.6,
+      "yelp_review_count": 421,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/tea-republik-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     "sources": {
+      "google": {
+       "label": "Google reviews (SerpApi)",
+       "fetched": 10,
+       "complete": false,
+       "total_available": null
+      },
+      "yelp": {
+       "label": "Yelp reviews (SerpApi)",
+       "fetched": 49,
+       "complete": false,
+       "total_available": 421
+      }
+     },
+     "stats": {
+      "overall_rating": 4.7,
+      "overall_count": 579,
+      "yelp_rating": 4.6,
+      "yelp_review_count": 421,
+      "last30_avg": 5.0,
+      "last30_count": 2,
+      "last30_text_count": 1,
+      "last30_complete": true,
+      "low_share_30d": 0.0,
+      "weekly_counts": [
+       {
+        "week_end": "2026-10-24",
+        "count": 2
+       },
+       {
+        "week_end": "2026-10-31",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-07",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-14",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-21",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-28",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-05",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-12",
+        "count": 2
+       }
+      ],
+      "reviews_per_week": 0.5,
+      "reviews_per_week_basis_days": 56,
+      "owner_response_rate": 0.0,
+      "newest_review_date": "2026-12-11",
+      "fetched": 59,
+      "covered_since": "2026-08-30",
+      "complete": false,
+      "by_source": {
+       "google": {
+        "fetched": 10,
+        "with_text": 6,
+        "last30": 2,
+        "oldest": "2026-08-30",
+        "newest": "2026-12-11",
+        "complete": false,
+        "owner_response_rate": 0.0
+       },
+       "yelp": {
+        "fetched": 49,
+        "with_text": 49,
+        "last30": 0,
+        "oldest": "2023-11-11",
+        "newest": "2026-08-10",
+        "complete": false,
+        "owner_response_rate": 0.0
+       }
+      },
+      "as_of": "2026-12-12",
+      "source": "Google reviews (SerpApi) + Yelp reviews (SerpApi)"
+     },
+     "analysis": {
+      "name": "Tea Republik",
+      "source": "Claude (claude-sonnet-5-5) on Google reviews (SerpApi) + Yelp reviews (SerpApi)",
+      "reviews_analyzed": 55,
+      "reviews_analyzed_by_source": {
+       "google": 6,
+       "yelp": 49
+      },
+      "rating_only": 4,
+      "known_for": [
+       {
+        "keyword": "tea selection",
+        "mentions": 27
+       },
+       {
+        "keyword": "earl grey mixed iced tea",
+        "mentions": 23
+       },
+       {
+        "keyword": "study spot",
+        "mentions": 23
+       }
+      ],
+      "reviews_tagged": 55,
+      "segments": [
+       {
+        "segment": "studiers/remote workers",
+        "count": 18
+       },
+       {
+        "segment": "regulars",
+        "count": 10
+       },
+       {
+        "segment": "friends/groups",
+        "count": 8
+       },
+       {
+        "segment": "students",
+        "count": 6
+       },
+       {
+        "segment": "tourists/visitors",
+        "count": 5
+       },
+       {
+        "segment": "couples",
+        "count": 3
+       },
+       {
+        "segment": "first-timers",
+        "count": 3
+       },
+       {
+        "segment": "dairy-free/vegan",
+        "count": 2
+       },
+       {
+        "segment": "families",
+        "count": 1
+       }
+      ],
+      "summary": "Customers praise the freshly brewed, varied teas (especially lavender earl grey), friendly and knowledgeable staff, and a cozy, quiet atmosphere well suited to studying. Criticisms include pricing around $8 for a pot or medium drink, occasional sweetness or weak-drink complaints, limited outlets and parking, and some noise or crowding.",
+      "quotes_dropped": 0,
+      "pros": [
+       {
+        "theme": "taste",
+        "count": 40
+       },
+       {
+        "theme": "music/vibe",
+        "count": 39
+       },
+       {
+        "theme": "staff/service",
+        "count": 32
+       },
+       {
+        "theme": "sweetness control",
+        "count": 9
+       },
+       {
+        "theme": "seating/space",
+        "count": 9
+       },
+       {
+        "theme": "cleanliness",
+        "count": 4
+       },
+       {
+        "theme": "price/value",
+        "count": 3
+       },
+       {
+        "theme": "hours",
+        "count": 3
+       },
+       {
+        "theme": "wait time",
+        "count": 2
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 1
+       }
+      ],
+      "cons": [
+       {
+        "theme": "price/value",
+        "count": 3
+       },
+       {
+        "theme": "taste",
+        "count": 2
+       },
+       {
+        "theme": "sweetness control",
+        "count": 2
+       },
+       {
+        "theme": "seating/space",
+        "count": 2
+       },
+       {
+        "theme": "music/vibe",
+        "count": 2
+       },
+       {
+        "theme": "staff/service",
+        "count": 1
+       }
+      ],
+      "wishes": [
+       {
+        "wish": "dairy milk options"
+       },
+       {
+        "wish": "more pastry options"
+       }
+      ]
+     },
+     "excerpts": [
+      {
+       "text": "It is also super customizable with milk, sweetness, etc., which is great.",
+       "sentiment": "pro",
+       "theme": "sweetness control",
+       "source": "Google",
+       "month": "2026-09"
+      },
+      {
+       "text": "The lavender london fog is delicious",
+       "sentiment": "pro",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-12"
+      },
+      {
+       "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
+       "sentiment": "con",
+       "theme": "price/value",
+       "source": "Yelp",
+       "month": "2025-03"
+      }
+     ],
+     "rough_patch": {
+      "flag": false,
+      "reason": null,
+      "recent_text_reviews": 1,
+      "note": "not enough recent text reviews (1 in 30 days, need 8)"
+     },
+     "menu": {
+      "name": "Tea Republik",
+      "benchmark_item": "regular classic milk tea",
+      "benchmark_price": null,
+      "price_range": null,
+      "signature_items": [],
+      "notable_options": [
+       "Individualized tea, made to order",
+       "Teas can be mixed/blended to your choice",
+       "Daily drinks offered",
+       "Lavender Earl Grey mentioned in a review",
+       "Cream Earl Grey and Razzmattaz mentioned in a review as sweet"
+      ],
+      "price_source": null,
+      "likely_marked_up": false,
+      "source_urls": [
+       "https://www.tripadvisor.com/Restaurant_Review-g60878-d4572060-Reviews-Tea_Republik-Seattle_Washington.html"
+      ],
+      "yelp_price": "$$",
+      "price_note": "No menu price found; Yelp price level $$",
+      "sources": [
+       {
+        "title": "Order ComeBuyTEA (Seattle) - Menu & Prices - Seattle Delivery | Uber Eats",
+        "url": "https://www.ubereats.com/store/comebuytea-seattle/ehlvyrWbVoqLBRTT1qaOMg"
+       },
+       {
+        "title": "Order TP TEA - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/tp-tea-2834248"
+       },
+       {
+        "title": "TEA REPUBLIK, Seattle - University District - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4572060-Reviews-Tea_Republik-Seattle_Washington.html"
+       },
+       {
+        "title": "Order TP TEA - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/en/store/tp-tea-1358455"
+       },
+       {
+        "title": "Order Ding Tea Seattle - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/ding-tea-seattle-seattle-1345495"
+       },
+       {
+        "title": "Order Seattle Best Tea - Menu & Prices - Seattle Delivery | Uber Eats",
+        "url": "https://www.ubereats.com/store/seattle-best-tea/OWnDQCLPTcyE4UVY9ZHmFw"
+       },
+       {
+        "title": "Order Drip Tea - Menu & Prices - Seattle Delivery | Uber Eats",
+        "url": "https://www.ubereats.com/store/drip-tea/QC2k52qGWW67b0IU_dxIXw"
+       },
+       {
+        "title": "Order Seattle Best Tea - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/seattle-best-tea-seattle-24012620"
+       }
+      ]
+     }
+    },
+    {
+     "place": {
+      "id": "dont-yell-at-me",
+      "name": "Dont Yell At Me",
+      "rating": 4.4,
+      "review_count": 575,
+      "type": "Bubble tea store",
+      "address": "4511 University Wy NE, Seattle, WA 98105",
+      "lat": 47.661684199999996,
+      "lng": -122.3132905,
+      "hours_week": {
+       "saturday": "12–10 PM",
+       "sunday": "12–10 PM",
+       "monday": "12–10 PM",
+       "tuesday": "12–10 PM",
+       "wednesday": "12–10 PM",
+       "thursday": "12–10 PM",
+       "friday": "12–10 PM"
+      },
+      "website": null,
+      "google_position": 3,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.3,
+      "yelp_review_count": 479,
+      "yelp_price": "$$",
+      "yelp_link": "https://www.yelp.com/biz/dont-yell-at-me-seattle",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": [
+       {
+        "title": "Best Bubble Tea in Seattle 2026: Where Locals Line Up - Seek Seattle",
+        "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up",
+        "kind": "best"
+       },
+       {
+        "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
+        "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle",
+        "kind": "best"
+       },
+       {
+        "title": "Best Boba Tea Spots in Greater Seattle",
+        "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle",
+        "kind": "best"
+       }
+      ]
+     },
+     "sources": {
+      "google": {
+       "label": "Google reviews (SerpApi)",
+       "fetched": 10,
+       "complete": false,
+       "total_available": null
+      },
+      "yelp": {
+       "label": "Yelp reviews (SerpApi)",
+       "fetched": 49,
+       "complete": false,
+       "total_available": 479
+      }
+     },
+     "stats": {
+      "overall_rating": 4.4,
+      "overall_count": 575,
+      "yelp_rating": 4.3,
+      "yelp_review_count": 479,
+      "last30_avg": 2.33,
+      "last30_count": 3,
+      "last30_text_count": 3,
+      "last30_complete": true,
+      "low_share_30d": 0.33,
+      "weekly_counts": [
+       {
+        "week_end": "2026-10-24",
+        "count": 1
+       },
+       {
+        "week_end": "2026-10-31",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-07",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-14",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-21",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-28",
+        "count": 3
+       },
+       {
+        "week_end": "2026-12-05",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-12",
+        "count": 0
+       }
+      ],
+      "reviews_per_week": 0.5,
+      "reviews_per_week_basis_days": 56,
+      "owner_response_rate": 0.78,
+      "newest_review_date": "2026-11-27",
+      "fetched": 59,
+      "covered_since": "2026-08-12",
+      "complete": false,
+      "by_source": {
+       "google": {
+        "fetched": 10,
+        "with_text": 7,
+        "last30": 2,
+        "oldest": "2026-08-12",
+        "newest": "2026-11-27",
+        "complete": false,
+        "owner_response_rate": 0.7
+       },
+       "yelp": {
+        "fetched": 49,
+        "with_text": 49,
+        "last30": 1,
+        "oldest": "2024-07-29",
+        "newest": "2026-11-27",
+        "complete": false,
+        "owner_response_rate": 0.8
+       }
+      },
+      "as_of": "2026-12-12",
+      "source": "Google reviews (SerpApi) + Yelp reviews (SerpApi)"
+     },
+     "analysis": {
+      "name": "Dont Yell At Me",
+      "source": "Claude (claude-sonnet-5-5) on Google reviews (SerpApi) + Yelp reviews (SerpApi)",
+      "reviews_analyzed": 56,
+      "reviews_analyzed_by_source": {
+       "google": 7,
+       "yelp": 49
+      },
+      "rating_only": 3,
+      "known_for": [
+       {
+        "keyword": "osmanthus tea",
+        "mentions": 35
+       },
+       {
+        "keyword": "cheese foam",
+        "mentions": 21
+       },
+       {
+        "keyword": "brown sugar boba",
+        "mentions": 12
+       }
+      ],
+      "reviews_tagged": 56,
+      "segments": [
+       {
+        "segment": "regulars",
+        "count": 11
+       },
+       {
+        "segment": "friends/groups",
+        "count": 10
+       },
+       {
+        "segment": "first-timers",
+        "count": 8
+       },
+       {
+        "segment": "tourists/visitors",
+        "count": 6
+       },
+       {
+        "segment": "studiers/remote workers",
+        "count": 4
+       },
+       {
+        "segment": "couples",
+        "count": 4
+       },
+       {
+        "segment": "students",
+        "count": 1
+       },
+       {
+        "segment": "health-conscious",
+        "count": 1
+       }
+      ],
+      "summary": "Customers praise the flavorful teas, cheese foam, chewy boba, quick service, friendly staff and bright, roomy interior with kiosk ordering. Criticisms include high prices, inconsistent boba texture and quantity, drinks that were too sweet or watered down, out-of-stock items, and limited parking.",
+      "quotes_dropped": 0,
+      "pros": [
+       {
+        "theme": "taste",
+        "count": 35
+       },
+       {
+        "theme": "staff/service",
+        "count": 15
+       },
+       {
+        "theme": "wait time",
+        "count": 13
+       },
+       {
+        "theme": "seating/space",
+        "count": 13
+       },
+       {
+        "theme": "ordering/app",
+        "count": 8
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 7
+       },
+       {
+        "theme": "music/vibe",
+        "count": 7
+       },
+       {
+        "theme": "cleanliness",
+        "count": 6
+       },
+       {
+        "theme": "sweetness control",
+        "count": 5
+       },
+       {
+        "theme": "price/value",
+        "count": 1
+       },
+       {
+        "theme": "hours",
+        "count": 1
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 1
+       }
+      ],
+      "cons": [
+       {
+        "theme": "taste",
+        "count": 8
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 8
+       },
+       {
+        "theme": "sweetness control",
+        "count": 6
+       },
+       {
+        "theme": "seating/space",
+        "count": 6
+       },
+       {
+        "theme": "price/value",
+        "count": 5
+       },
+       {
+        "theme": "staff/service",
+        "count": 5
+       },
+       {
+        "theme": "wait time",
+        "count": 3
+       },
+       {
+        "theme": "music/vibe",
+        "count": 3
+       },
+       {
+        "theme": "ordering/app",
+        "count": 1
+       }
+      ],
+      "wishes": [
+       {
+        "wish": "lactose-free milk available"
+       },
+       {
+        "wish": "more menu variety"
+       }
+      ]
+     },
+     "excerpts": [
+      {
+       "text": "boba is chewy but definitely not freshly made",
+       "sentiment": "con",
+       "theme": "toppings/texture",
+       "source": "Yelp",
+       "month": "2026-09"
+      },
+      {
+       "text": "I would have purchased two drinks if I could have substituted the dairy for lactose free.",
+       "sentiment": "wish",
+       "theme": null,
+       "source": "Yelp",
+       "month": "2026-02"
+      },
+      {
+       "text": "Their creme brulee drink is amazing",
+       "sentiment": "pro",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-10"
+      }
+     ],
+     "rough_patch": {
+      "flag": false,
+      "reason": null,
+      "recent_text_reviews": 3,
+      "note": "not enough recent text reviews (3 in 30 days, need 8)"
+     },
+     "menu": {
+      "name": "Dont Yell At Me",
+      "benchmark_item": "Original Milk Tea 錫蘭鮮奶茶",
+      "benchmark_price": 6.9,
+      "price_range": "$6.90-$8.80",
+      "signature_items": [
+       {
+        "name": "Osmanthus Jasmine Milk Tea 桂花茉莉鮮奶茶",
+        "price": 7.55
+       },
+       {
+        "name": "Mango Smoothie Topped w/ Cheese Foam 芝芝芒芒",
+        "price": 8.8
+       },
+       {
+        "name": "Strawberry Smoothie Topped w/ Cheese Foam 芝芝莓莓",
+        "price": 8.8
+       },
+       {
+        "name": "Original Milk Tea 錫蘭鮮奶茶",
+        "price": 6.9
+       }
+      ],
+      "notable_options": [
+       "Cheese foam topping available on smoothies"
+      ],
+      "price_source": "delivery app",
+      "likely_marked_up": true,
+      "source_urls": [
+       "https://doordash.com/store/1062934",
+       "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+      ],
+      "yelp_price": "$$",
+      "price_note": "Price from a delivery app; likely marked up vs in-store",
+      "benchmark_url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg",
+      "sources": [
+       {
+        "title": "Order Dont Yell At Me - Seattle, WA Menu Delivery [Menu & Prices]",
+        "url": "https://doordash.com/store/1062934"
+       },
+       {
+        "title": "Store: Don't Yell At Me Seattle (4511 University Way NE)",
+        "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+       },
+       {
+        "title": "Dont Yell At Me's Menu: Prices and Delivery",
+        "url": "https://www.doordash.com/en-CA/business/dont-yell-at-me-475438/menu"
+       },
+       {
+        "title": "Order Dont Yell At Me - Seattle, WA Menu Delivery [Menu & Prices]",
+        "url": "https://www.doordash.com/store/dont-yell-at-me-seattle-1062934"
+       },
+       {
+        "title": "Dont Yell At Me's Menu: Prices and Delivery",
+        "url": "https://www.doordash.com/business/dont-yell-at-me-475438/menu"
+       },
+       {
+        "title": "Dont Yell At Me Delivery Menu | Order Online | 12655 120th Ave NE Kirkland",
+        "url": "https://www.grubhub.com/restaurant/dont-yell-at-me-12655-120th-ave-ne-kirkland/9590760"
+       },
+       {
+        "title": "Order Dont Yell At Me - Kirkland, WA Menu Delivery [Menu & Prices]",
+        "url": "https://www.doordash.com/store/dont-yell-at-me-kirkland-1970000"
+       },
+       {
+        "title": "Don't Yell At Me Delivery Menu | Order Online | 4511 University Way NE ...",
+        "url": "https://www.grubhub.com/restaurant/dont-yell-at-me-4511-university-way-ne-seattle/2415934"
+       }
+      ]
+     }
+    },
+    {
+     "place": {
+      "id": "macu-tea",
+      "name": "MACU TEA",
+      "rating": 4.7,
+      "review_count": 429,
+      "type": "Bubble tea store",
+      "address": "1100 NE 45th St, Seattle, WA 98105",
+      "lat": 47.6614602,
+      "lng": -122.3162933,
+      "hours_week": {
+       "saturday": "12:30–8 PM",
+       "sunday": "12:30–6 PM",
+       "monday": "Closed",
+       "tuesday": "12:30–7:30 PM",
+       "wednesday": "12:30–7:30 PM",
+       "thursday": "12:30–7:30 PM",
+       "friday": "12:30–8 PM"
+      },
+      "website": "https://macutea.com.tw/en",
+      "google_position": 10,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": 4.6,
+      "yelp_review_count": 140,
+      "yelp_price": null,
+      "yelp_link": "https://www.yelp.com/biz/macu-tea-uw-seattle-2",
+      "presence": "Google + Yelp",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     "sources": {
+      "google": {
+       "label": "Google reviews (SerpApi)",
+       "fetched": 10,
+       "complete": false,
+       "total_available": null
+      },
+      "yelp": {
+       "label": "Yelp reviews (SerpApi)",
+       "fetched": 49,
+       "complete": false,
+       "total_available": 140
+      }
+     },
+     "stats": {
+      "overall_rating": 4.7,
+      "overall_count": 429,
+      "yelp_rating": 4.6,
+      "yelp_review_count": 140,
+      "last30_avg": 4.5,
+      "last30_count": 2,
+      "last30_text_count": 1,
+      "last30_complete": true,
+      "low_share_30d": 0.0,
+      "weekly_counts": [
+       {
+        "week_end": "2026-10-24",
+        "count": 1
+       },
+       {
+        "week_end": "2026-10-31",
+        "count": 2
+       },
+       {
+        "week_end": "2026-11-07",
+        "count": 2
+       },
+       {
+        "week_end": "2026-11-14",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-21",
+        "count": 1
+       },
+       {
+        "week_end": "2026-11-28",
+        "count": 1
+       },
+       {
+        "week_end": "2026-12-05",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-12",
+        "count": 0
+       }
+      ],
+      "reviews_per_week": 0.9,
+      "reviews_per_week_basis_days": 56,
+      "owner_response_rate": 0.07,
+      "newest_review_date": "2026-11-28",
+      "fetched": 59,
+      "covered_since": "2026-09-24",
+      "complete": false,
+      "by_source": {
+       "google": {
+        "fetched": 10,
+        "with_text": 8,
+        "last30": 2,
+        "oldest": "2026-09-24",
+        "newest": "2026-11-28",
+        "complete": false,
+        "owner_response_rate": 0.3
+       },
+       "yelp": {
+        "fetched": 49,
+        "with_text": 49,
+        "last30": 0,
+        "oldest": "2025-03-15",
+        "newest": "2026-08-13",
+        "complete": false,
+        "owner_response_rate": 0.02
+       }
+      },
+      "as_of": "2026-12-12",
+      "source": "Google reviews (SerpApi) + Yelp reviews (SerpApi)"
+     },
+     "analysis": {
+      "name": "MACU TEA",
+      "source": "Claude (claude-sonnet-5-5) on Google reviews (SerpApi) + Yelp reviews (SerpApi)",
+      "reviews_analyzed": 57,
+      "reviews_analyzed_by_source": {
+       "google": 8,
+       "yelp": 49
+      },
+      "rating_only": 2,
+      "known_for": [
+       {
+        "keyword": "mango smoothie",
+        "mentions": 29
+       },
+       {
+        "keyword": "fruit tea",
+        "mentions": 16
+       },
+       {
+        "keyword": "king of mango smoothie",
+        "mentions": 10
+       }
+      ],
+      "reviews_tagged": 57,
+      "segments": [
+       {
+        "segment": "regulars",
+        "count": 8
+       },
+       {
+        "segment": "friends/groups",
+        "count": 4
+       },
+       {
+        "segment": "couples",
+        "count": 3
+       },
+       {
+        "segment": "first-timers",
+        "count": 3
+       },
+       {
+        "segment": "studiers/remote workers",
+        "count": 2
+       },
+       {
+        "segment": "families",
+        "count": 1
+       },
+       {
+        "segment": "tourists/visitors",
+        "count": 1
+       }
+      ],
+      "summary": "Customers praise the fresh fruit-based drinks (especially mango, strawberry and li-li teas), soft chewy boba, customizable sweetness, kind staff, and a clean, bright space with kiosk ordering. Criticisms include long waits and a warm shop on busy days, inconsistent drink flavor or sweetness, limited seating and parking, and some comments on pricing.",
+      "quotes_dropped": 0,
+      "pros": [
+       {
+        "theme": "taste",
+        "count": 40
+       },
+       {
+        "theme": "music/vibe",
+        "count": 11
+       },
+       {
+        "theme": "staff/service",
+        "count": 11
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 9
+       },
+       {
+        "theme": "sweetness control",
+        "count": 8
+       },
+       {
+        "theme": "wait time",
+        "count": 8
+       },
+       {
+        "theme": "cleanliness",
+        "count": 8
+       },
+       {
+        "theme": "ordering/app",
+        "count": 6
+       },
+       {
+        "theme": "price/value",
+        "count": 5
+       },
+       {
+        "theme": "seating/space",
+        "count": 4
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 2
+       }
+      ],
+      "cons": [
+       {
+        "theme": "taste",
+        "count": 9
+       },
+       {
+        "theme": "sweetness control",
+        "count": 4
+       },
+       {
+        "theme": "wait time",
+        "count": 4
+       },
+       {
+        "theme": "music/vibe",
+        "count": 3
+       },
+       {
+        "theme": "price/value",
+        "count": 2
+       },
+       {
+        "theme": "cups/straws/packaging",
+        "count": 2
+       },
+       {
+        "theme": "staff/service",
+        "count": 2
+       },
+       {
+        "theme": "ordering/app",
+        "count": 2
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 1
+       },
+       {
+        "theme": "seating/space",
+        "count": 1
+       }
+      ],
+      "wishes": [
+       {
+        "wish": "A location in the south end"
+       },
+       {
+        "wish": "Air conditioning in the shop"
+       }
+      ]
+     },
+     "excerpts": [
+      {
+       "text": "At a reduced sweetness, it was still a tad too sweet for me.",
+       "sentiment": "con",
+       "theme": "sweetness control",
+       "source": "Yelp",
+       "month": "2025-11"
+      },
+      {
+       "text": "Pleasant ambiance, soft music, good for getting some work done.",
+       "sentiment": "pro",
+       "theme": "music/vibe",
+       "source": "Google",
+       "month": "2026-10"
+      },
+      {
+       "text": "Wish they had a location south end.",
+       "sentiment": "wish",
+       "theme": null,
+       "source": "Yelp",
+       "month": "2025-06"
+      }
+     ],
+     "rough_patch": {
+      "flag": false,
+      "reason": null,
+      "recent_text_reviews": 1,
+      "note": "not enough recent text reviews (1 in 30 days, need 8)"
+     },
+     "menu": {
+      "name": "MACU TEA",
+      "benchmark_item": "M01. Black Milk Tea (Iced)",
+      "benchmark_price": 6.04,
+      "price_range": "$5.75-$6.90",
+      "signature_items": [
+       {
+        "name": "M02. Golden Leaf Milk Tea (Iced)",
+        "price": 6.04
+       },
+       {
+        "name": "B01. Golden Leaf Tea (Iced)",
+        "price": 5.75
+       },
+       {
+        "name": "C01. Chi-Chi Golden Leaf Tea",
+        "price": 6.9
+       },
+       {
+        "name": "M04. Boba Milk Tea (Iced)",
+        "price": 6.9
+       }
+      ],
+      "notable_options": [
+       "Most drinks available hot or iced",
+       "Chi-Chi Series features salty cheese foam",
+       "Menu categories include Milk Tea, Brewed Tea, Li-Li (fresh fruit), Fresh Milk and Macu Specialties",
+       "Some drinks contain milk and wheat ingredients (allergen note)",
+       "Grubhub prices may be lower in-store",
+       "Sugar/ice levels, sizes and milk alternatives not shown on pages"
+      ],
+      "price_source": "delivery app",
+      "likely_marked_up": true,
+      "source_urls": [
+       "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072",
+       "https://www.doordash.com/store/macu-tea-seattle-28030130"
+      ],
+      "yelp_price": null,
+      "price_note": "Price from a delivery app; likely marked up vs in-store",
+      "benchmark_url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072",
+      "sources": [
+       {
+        "title": "Macu Tea Delivery Menu | 1100 NE 45th St STE 100 Seattle - Grubhub",
+        "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
+       },
+       {
+        "title": "Order Macu Tea - Seattle, WA Menu Delivery [Menu & Prices]",
+        "url": "https://www.doordash.com/store/macu-tea-seattle-28030130"
+       },
+       {
+        "title": "Macu Tea's Menu: Prices and Delivery - DoorDash",
+        "url": "https://www.doordash.com/business/macu-tea-12815912/menu"
+       },
+       {
+        "title": "MACU TEA - UW (1100 Northeast 45th Street) - Uber Eats",
+        "url": "https://www.ubereats.com/store/macu-tea-uw-1100-northeast-45th-street/hqky8Cd5Uei7gtkjfBDTdQ"
+       },
+       {
+        "title": "Order MACU TEA - Bellevue (10435 Northeast 4th Street ... - Uber Eats",
+        "url": "https://www.ubereats.com/store/macu-tea-bellevue-10435-northeast-4th-street-bellevue/FNeOunbwWte6NuoXSDvY9g"
+       },
+       {
+        "title": "Order Macu Tea - Bellevue, WA Menu Delivery [Menu & Prices]",
+        "url": "https://www.doordash.com/store/macu-tea-bellevue-34019277"
+       },
+       {
+        "title": "Order Macu tea - San Jose, CA Menu Delivery [Menu & Prices]",
+        "url": "https://www.doordash.com/store/macu-tea-san-jose-25259030"
+       },
+       {
+        "title": "Order Macu Tea - Houston, TX Menu Delivery [Menu & Prices]",
+        "url": "https://www.doordash.com/store/macu-tea-houston-37844113"
+       }
+      ]
+     }
+    },
+    {
+     "place": {
+      "id": "oh-bear-cafe-teahouse",
+      "name": "OH! Bear Cafe & TeaHouse",
+      "rating": 4.6,
+      "review_count": 426,
+      "type": "Cafe",
+      "address": "4708 11th Ave NE, Seattle, WA 98105",
+      "lat": 47.6635347,
+      "lng": -122.31618569999999,
+      "hours_week": {
+       "saturday": "11 AM–3 PM",
+       "sunday": "11 AM–3 PM",
+       "monday": "Closed",
+       "tuesday": "11 AM–3 PM",
+       "wednesday": "11 AM–3 PM",
+       "thursday": "11 AM–3 PM",
+       "friday": "11 AM–3 PM"
+      },
+      "website": "https://www.ohbearcafeteahousewa.com/",
+      "google_position": 5,
+      "source": "Google Maps (SerpApi)",
+      "deep": true,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Leaders",
+      "press": []
+     },
+     "sources": {
+      "google": {
+       "label": "Google reviews (SerpApi)",
+       "fetched": 30,
+       "complete": false,
+       "total_available": null
+      }
+     },
+     "stats": {
+      "overall_rating": 4.6,
+      "overall_count": 426,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "last30_avg": null,
+      "last30_count": 0,
+      "last30_text_count": 0,
+      "last30_complete": true,
+      "low_share_30d": null,
+      "weekly_counts": [
+       {
+        "week_end": "2026-10-24",
+        "count": 0
+       },
+       {
+        "week_end": "2026-10-31",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-07",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-14",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-21",
+        "count": 0
+       },
+       {
+        "week_end": "2026-11-28",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-05",
+        "count": 0
+       },
+       {
+        "week_end": "2026-12-12",
+        "count": 0
+       }
+      ],
+      "reviews_per_week": 0.0,
+      "reviews_per_week_basis_days": 56,
+      "owner_response_rate": 0.0,
+      "newest_review_date": "2026-08-08",
+      "fetched": 30,
+      "covered_since": "2026-01-19",
+      "complete": false,
+      "by_source": {
+       "google": {
+        "fetched": 30,
+        "with_text": 24,
+        "last30": 0,
+        "oldest": "2026-01-19",
+        "newest": "2026-08-08",
+        "complete": false,
+        "owner_response_rate": 0.0
+       }
+      },
+      "as_of": "2026-12-12",
+      "source": "Google reviews (SerpApi)"
+     },
+     "analysis": {
+      "name": "OH! Bear Cafe & TeaHouse",
+      "source": "Claude (claude-sonnet-5-5) on Google reviews (SerpApi)",
+      "reviews_analyzed": 24,
+      "reviews_analyzed_by_source": {
+       "google": 24
+      },
+      "rating_only": 6,
+      "known_for": [
+       {
+        "keyword": "taiyaki",
+        "mentions": 110
+       },
+       {
+        "keyword": "boba",
+        "mentions": 61
+       },
+       {
+        "keyword": "crepes",
+        "mentions": 31
+       }
+      ],
+      "reviews_tagged": 24,
+      "segments": [
+       {
+        "segment": "regulars",
+        "count": 5
+       },
+       {
+        "segment": "studiers/remote workers",
+        "count": 3
+       },
+       {
+        "segment": "friends/groups",
+        "count": 2
+       },
+       {
+        "segment": "health-conscious",
+        "count": 2
+       },
+       {
+        "segment": "students",
+        "count": 1
+       }
+      ],
+      "summary": "Customers praise the pho, taiyaki, boba and coffee drinks, the cute cozy decor, and kind owners and staff. Criticisms include outdated hours, an inside-seating restriction, weak-tasting coffee, a somewhat long wait, and some regret over menu and concept changes.",
+      "quotes_dropped": 0,
+      "pros": [
+       {
+        "theme": "taste",
+        "count": 16
+       },
+       {
+        "theme": "music/vibe",
+        "count": 10
+       },
+       {
+        "theme": "staff/service",
+        "count": 10
+       },
+       {
+        "theme": "price/value",
+        "count": 3
+       },
+       {
+        "theme": "toppings/texture",
+        "count": 1
+       },
+       {
+        "theme": "seating/space",
+        "count": 1
+       },
+       {
+        "theme": "cleanliness",
+        "count": 1
+       }
+      ],
+      "cons": [
+       {
+        "theme": "taste",
+        "count": 1
+       },
+       {
+        "theme": "wait time",
+        "count": 1
+       },
+       {
+        "theme": "hours",
+        "count": 1
+       },
+       {
+        "theme": "seating/space",
+        "count": 1
+       }
+      ],
+      "wishes": [
+       {
+        "wish": "bring back crepes"
+       }
+      ]
+     },
+     "excerpts": [
+      {
+       "text": "The coffee is well‑crafted and enjoyable.",
+       "sentiment": "pro",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-08"
+      },
+      {
+       "text": "Tried two different types of coffee, one tasted like lightly flavored water, the other was just so bad.",
+       "sentiment": "con",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-07"
+      },
+      {
+       "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
+       "sentiment": "pro",
+       "theme": "music/vibe",
+       "source": "Google",
+       "month": "2026-07"
+      }
+     ],
+     "rough_patch": {
+      "flag": false,
+      "reason": null,
+      "recent_text_reviews": 0,
+      "note": "not enough recent text reviews (0 in 30 days, need 8)"
+     },
+     "menu": {
+      "name": "OH! Bear Cafe & TeaHouse",
+      "benchmark_item": "Milk Black Tea",
+      "benchmark_price": 6.56,
+      "price_range": "$6.04-$7.30",
+      "signature_items": [
+       {
+        "name": "Pearl Boba Milk Black Tea",
+        "price": 6.85
+       },
+       {
+        "name": "White Rabbit Candy Milk Tea",
+        "price": 7.3
+       },
+       {
+        "name": "Black Tea with Sea Salt Crema",
+        "price": 6.85
+       },
+       {
+        "name": "Custard Croissant Taiyaki",
+        "price": 6.04
+       },
+       {
+        "name": "Red Bean Croissant Taiyaki",
+        "price": 6.04
+       }
+      ],
+      "notable_options": [
+       "Online ordering temporarily unavailable; call (206) 453-3097 to order",
+       "Pickup about 15 min; delivery about 30 min",
+       "Menu categories: Milk Tea, Coffee, Crema, Flavored Tea, Croissant Taiyaki",
+       "Boba options such as Pearl Boba Milk Black Tea and White Rabbit Candy Fresh Milk with Boba",
+       "Sea Salt Crema topping available on black tea, green tea and coffee",
+       "No milk alternative, sugar/ice level or size info on the pages"
+      ],
+      "price_source": "own site",
+      "likely_marked_up": false,
+      "source_urls": [
+       "https://ohbearcafeteahousewa.com",
+       "https://www.tripadvisor.com/Restaurant_Review-g60878-d23718110-Reviews-Oh_Bear_Cafe_Teahouse-Seattle_Washington.html"
+      ],
+      "yelp_price": null,
+      "price_note": null,
+      "benchmark_url": "https://ohbearcafeteahousewa.com",
+      "sources": [
+       {
+        "title": "Order Oh Bear Cafe & Teahouse Menu Delivery in Seattle | Menu & Prices | Uber Eats",
+        "url": "https://www.ubereats.com/store/oh-bear-cafe-%26-teahouse/AdC-bjtdSrqd78kuEdKfWQ"
+       },
+       {
+        "title": "Order Oh Bear Cafe & Teahouse - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/oh-bear-cafe-&-teahouse-seattle-789961"
+       },
+       {
+        "title": "Order Oh Bear Cafe & Teahouse - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/en/store/oh-bear-cafe-&-teahouse-seattle-789961"
+       },
+       {
+        "title": "Oh Bear Cafe & Teahouse - Seattle, WA",
+        "url": "https://www.grubhub.com/restaurant/oh-bear-cafe--teahouse-4708-11th-ave-ne-seattle/5920728"
+       },
+       {
+        "title": "Order Authentic American Online | OH! Bear Cafe & TeaHouse - Pickup or Delivery Available",
+        "url": "https://ohbearcafeteahousewa.com"
+       },
+       {
+        "title": "OH! BEAR CAFE & TEAHOUSE, Seattle - Photos & Restaurant Reviews - Order Online Food Delivery - Tripadvisor",
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23718110-Reviews-Oh_Bear_Cafe_Teahouse-Seattle_Washington.html"
+       },
+       {
+        "title": "Order Kiki Cafe & Teahouse - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/kiki-cafe-&-teahouse-seattle-356727"
+       },
+       {
+        "title": "Order YUU TEA CAFE - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+        "url": "https://www.doordash.com/store/yuu-tea-cafe-seattle-35670745"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "signals": {
+   "source": "Python",
+   "data": {
+    "universe_size": 20,
+    "median_rating": 4.4,
+    "median_review_count": 254.5,
+    "quadrants": {
+     "Leaders": [
+      "Boba Up",
+      "Dont Yell At Me",
+      "OH! Bear Cafe & TeaHouse",
+      "MACU TEA",
+      "Tea Republik",
+      "Sunright Tea Studio",
+      "Sip House"
+     ],
+     "Hidden gems": [
+      "TP TEA",
+      "CoCo Bubble Tea",
+      "The Alley UW",
+      "Luu’s Cafe"
+     ],
+     "Vulnerable incumbents": [
+      "Ding Tea Seattle",
+      "YAN tea",
+      "Timeless Tea Dessert Cafe 茶千岁(UW)"
+     ],
+     "Strugglers": [
+      "Cafe Happy",
+      "Happy Lemon U Village",
+      "UW Seattle Best Tea",
+      "CHAYAN 茶宴 UW",
+      "Yifang Taiwan Fruit Tea UW",
+      "BobaLust"
+     ]
+    },
+    "hours_gap": {
+     "per_day": {
+      "monday": {
+       "shops_reporting": 20,
+       "past_10pm": 3,
+       "past_11pm": 1,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      },
+      "tuesday": {
+       "shops_reporting": 20,
+       "past_10pm": 3,
+       "past_11pm": 1,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      },
+      "wednesday": {
+       "shops_reporting": 20,
+       "past_10pm": 3,
+       "past_11pm": 1,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      },
+      "thursday": {
+       "shops_reporting": 20,
+       "past_10pm": 3,
+       "past_11pm": 1,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      },
+      "friday": {
+       "shops_reporting": 20,
+       "past_10pm": 6,
+       "past_11pm": 2,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "YAN tea",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "BobaLust",
+        "The Alley UW"
+       ]
+      },
+      "saturday": {
+       "shops_reporting": 20,
+       "past_10pm": 6,
+       "past_11pm": 1,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "YAN tea",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "BobaLust",
+        "The Alley UW"
+       ]
+      },
+      "sunday": {
+       "shops_reporting": 20,
+       "past_10pm": 3,
+       "past_11pm": 0,
+       "past_10pm_names": [
+        "Boba Up",
+        "Cafe Happy",
+        "Timeless Tea Dessert Cafe 茶千岁(UW)"
+       ]
+      }
+     },
+     "days_with_at_most_2_open_past_10pm": 0
+    },
+    "price_ladder": {
+     "benchmark_item": "regular classic milk tea",
+     "entries": [
+      {
+       "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "price": 5.25,
+       "item": "MILK TEA (L)",
+       "price_source": "own site",
+       "likely_marked_up": false,
+       "url": "https://www.timelessteaseattle.com/menu"
+      },
+      {
+       "name": "MACU TEA",
+       "price": 6.04,
+       "item": "M01. Black Milk Tea (Iced)",
+       "price_source": "delivery app",
+       "likely_marked_up": true,
+       "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
+      },
+      {
+       "name": "OH! Bear Cafe & TeaHouse",
+       "price": 6.56,
+       "item": "Milk Black Tea",
+       "price_source": "own site",
+       "likely_marked_up": false,
+       "url": "https://ohbearcafeteahousewa.com"
+      },
+      {
+       "name": "Dont Yell At Me",
+       "price": 6.9,
+       "item": "Original Milk Tea 錫蘭鮮奶茶",
+       "price_source": "delivery app",
+       "likely_marked_up": true,
+       "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+      }
+     ],
+     "median": 6.3,
+     "empty_bands": [],
+     "no_price": [
+      {
+       "name": "Boba Up",
+       "note": "No menu price found; Yelp price level $$"
+      },
+      {
+       "name": "Tea Republik",
+       "note": "No menu price found; Yelp price level $$"
+      }
+     ]
+    },
+    "complaint_share": [
+     {
+      "theme": "sweetness control",
+      "shops_complaining": 3,
+      "shops_with_data": 5,
+      "shops_with_any_complaint": 5,
+      "complaints": 20,
+      "share": 0.6
+     },
+     {
+      "theme": "price/value",
+      "shops_complaining": 3,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 5,
+      "complaints": 16,
+      "share": 0.5
+     },
+     {
+      "theme": "toppings/texture",
+      "shops_complaining": 2,
+      "shops_with_data": 5,
+      "shops_with_any_complaint": 4,
+      "complaints": 15,
+      "share": 0.4
+     },
+     {
+      "theme": "taste",
+      "shops_complaining": 2,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 6,
+      "complaints": 46,
+      "share": 0.33
+     },
+     {
+      "theme": "wait time",
+      "shops_complaining": 2,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 5,
+      "complaints": 16,
+      "share": 0.33
+     },
+     {
+      "theme": "seating/space",
+      "shops_complaining": 2,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 5,
+      "complaints": 14,
+      "share": 0.33
+     },
+     {
+      "theme": "cups/straws/packaging",
+      "shops_complaining": 1,
+      "shops_with_data": 5,
+      "shops_with_any_complaint": 3,
+      "complaints": 4,
+      "share": 0.2
+     },
+     {
+      "theme": "music/vibe",
+      "shops_complaining": 1,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 3,
+      "complaints": 8,
+      "share": 0.17
+     },
+     {
+      "theme": "staff/service",
+      "shops_complaining": 0,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 5,
+      "complaints": 14,
+      "share": 0.0
+     },
+     {
+      "theme": "ordering/app",
+      "shops_complaining": 0,
+      "shops_with_data": 4,
+      "shops_with_any_complaint": 4,
+      "complaints": 5,
+      "share": 0.0
+     },
+     {
+      "theme": "hours",
+      "shops_complaining": 0,
+      "shops_with_data": 5,
+      "shops_with_any_complaint": 1,
+      "complaints": 1,
+      "share": 0.0
+     },
+     {
+      "theme": "cleanliness",
+      "shops_complaining": 0,
+      "shops_with_data": 6,
+      "shops_with_any_complaint": 1,
+      "complaints": 1,
+      "share": 0.0
+     }
+    ],
+    "theme_totals": {
+     "taste": {
+      "mentions": 213,
+      "pos": 167,
+      "neg": 46
+     },
+     "sweetness control": {
+      "mentions": 51,
+      "pos": 31,
+      "neg": 20
+     },
+     "toppings/texture": {
+      "mentions": 51,
+      "pos": 36,
+      "neg": 15
+     },
+     "price/value": {
+      "mentions": 42,
+      "pos": 26,
+      "neg": 16
+     },
+     "wait time": {
+      "mentions": 45,
+      "pos": 29,
+      "neg": 16
+     },
+     "hours": {
+      "mentions": 12,
+      "pos": 11,
+      "neg": 1
+     },
+     "seating/space": {
+      "mentions": 68,
+      "pos": 54,
+      "neg": 14
+     },
+     "cups/straws/packaging": {
+      "mentions": 10,
+      "pos": 6,
+      "neg": 4
+     },
+     "music/vibe": {
+      "mentions": 93,
+      "pos": 85,
+      "neg": 8
+     },
+     "staff/service": {
+      "mentions": 101,
+      "pos": 87,
+      "neg": 14
+     },
+     "cleanliness": {
+      "mentions": 27,
+      "pos": 26,
+      "neg": 1
+     },
+     "ordering/app": {
+      "mentions": 26,
+      "pos": 21,
+      "neg": 5
+     }
+    },
+    "segment_totals": {
+     "regulars": 49,
+     "friends/groups": 41,
+     "studiers/remote workers": 33,
+     "first-timers": 27,
+     "tourists/visitors": 21,
+     "students": 19,
+     "couples": 13,
+     "families": 8,
+     "dairy-free/vegan": 4,
+     "health-conscious": 3
+    },
+    "labeling_complaints": 1,
+    "median_owner_reply_rate": 0.04,
+    "opportunities": [
+     {
+      "id": "theme:taste",
+      "kind": "theme",
+      "label": "taste",
+      "demand": 213,
+      "failing_share": 0.33,
+      "evidence": "46 complaints, 2 of 6 shops with repeat complaints",
+      "score": 70.3
+     },
+     {
+      "id": "hours:late_night",
+      "kind": "hours",
+      "label": "open past 10 PM",
+      "demand": 45,
+      "failing_share": 0.85,
+      "evidence": "45 hours/study mentions; past 10 PM per day: mon 3, tue 3, wed 3, thu 3, fri 6, sat 6, sun 3",
+      "score": 38.2
+     },
+     {
+      "id": "theme:sweetness control",
+      "kind": "theme",
+      "label": "sweetness control",
+      "demand": 51,
+      "failing_share": 0.6,
+      "evidence": "20 complaints, 3 of 5 shops with repeat complaints",
+      "score": 30.6
+     },
+     {
+      "id": "theme:seating/space",
+      "kind": "theme",
+      "label": "seating/space",
+      "demand": 68,
+      "failing_share": 0.33,
+      "evidence": "14 complaints, 2 of 6 shops with repeat complaints",
+      "score": 22.4
+     },
+     {
+      "id": "theme:price/value",
+      "kind": "theme",
+      "label": "price/value",
+      "demand": 42,
+      "failing_share": 0.5,
+      "evidence": "16 complaints, 3 of 6 shops with repeat complaints",
+      "score": 21.0
+     },
+     {
+      "id": "theme:toppings/texture",
+      "kind": "theme",
+      "label": "toppings/texture",
+      "demand": 51,
+      "failing_share": 0.4,
+      "evidence": "15 complaints, 2 of 5 shops with repeat complaints",
+      "score": 20.4
+     },
+     {
+      "id": "reply:owner_replies",
+      "kind": "owner replies",
+      "label": "owner replies to reviews",
+      "demand": 24,
+      "failing_share": 0.67,
+      "evidence": "median reply rate 4%; 24 fetched 1-2 star reviews",
+      "score": 16.1
+     },
+     {
+      "id": "theme:music/vibe",
+      "kind": "theme",
+      "label": "music/vibe",
+      "demand": 93,
+      "failing_share": 0.17,
+      "evidence": "8 complaints, 1 of 6 shops with repeat complaints",
+      "score": 15.8
+     },
+     {
+      "id": "theme:wait time",
+      "kind": "theme",
+      "label": "wait time",
+      "demand": 45,
+      "failing_share": 0.33,
+      "evidence": "16 complaints, 2 of 6 shops with repeat complaints",
+      "score": 14.9
+     },
+     {
+      "id": "menu:diet",
+      "kind": "menu",
+      "label": "dairy-free / vegan / low-sugar trust",
+      "demand": 8,
+      "failing_share": 0.83,
+      "evidence": "8 diet/health mentions; 5 of 6 menus show no dairy-free option",
+      "score": 6.6
+     },
+     {
+      "id": "theme:cups/straws/packaging",
+      "kind": "theme",
+      "label": "cups/straws/packaging",
+      "demand": 10,
+      "failing_share": 0.2,
+      "evidence": "4 complaints, 1 of 5 shops with repeat complaints",
+      "score": 2.0
+     }
+    ],
+    "vulnerable": [
+     {
+      "name": "Boba Up",
+      "why": "last-30-day average 3.6 vs 4.5 overall (n=5)"
+     },
+     {
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "why": "above-median review count (600) with below-median rating (4.3)"
+     },
+     {
+      "name": "Dont Yell At Me",
+      "why": "last-30-day average 2.3 vs 4.4 overall (n=3)"
+     }
+    ],
+    "today": "2026-12-12",
+    "calendar_next_30d": [
+     {
+      "id": "uw_finals_autumn",
+      "name": "UW autumn quarter finals",
+      "kind": "finals",
+      "demand_effect": "Students study late: more demand for late hours, caffeine and fast pickup",
+      "start": "2026-12-12",
+      "end": "2026-12-18",
+      "source_url": "https://www.washington.edu/students/reg/2627cal.html",
+      "days_until": 0,
+      "status": "ongoing"
+     },
+     {
+      "id": "uw_winter_break",
+      "name": "UW winter break",
+      "kind": "break",
+      "demand_effect": "Campus empties: walk-in traffic drops; locals and delivery matter more",
+      "start": "2026-12-19",
+      "end": "2027-01-03",
+      "source_url": "https://www.washington.edu/students/reg/2627cal.html",
+      "days_until": 7,
+      "status": "upcoming"
+     },
+     {
+      "id": "uw_winter_start",
+      "name": "UW winter quarter starts",
+      "kind": "quarter_start",
+      "demand_effect": "Students return: a window to win new regulars",
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "source_url": "https://www.washington.edu/students/reg/2627cal.html",
+      "days_until": 23,
+      "status": "upcoming"
+     },
+     {
+      "id": "sea_min_wage_2027",
+      "name": "Seattle minimum wage rises to $22.14",
+      "kind": "wage",
+      "demand_effect": "Labor cost rises: review prices, staffing and add-on margins",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "source_url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/",
+      "days_until": 20,
+      "status": "upcoming"
+     },
+     {
+      "id": "sea_rain_season",
+      "name": "Seattle rain season (Oct to Apr)",
+      "kind": "rain",
+      "demand_effect": "Rainy days cut foot traffic: warm drinks, cozy seating and delivery",
+      "recurring_months": [
+       10,
+       11,
+       12,
+       1,
+       2,
+       3,
+       4
+      ],
+      "source_url": null,
+      "days_until": 0,
+      "status": "ongoing"
+     }
+    ],
+    "pain_matrix": [
+     {
+      "theme": "taste",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 21,
+        "pos": 11,
+        "neg": 10,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 41,
+        "pos": 25,
+        "neg": 16,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 42,
+        "pos": 40,
+        "neg": 2,
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "The lavender london fog is delicious",
+         "source": "Google",
+         "month": "2026-12"
+        }
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 43,
+        "pos": 35,
+        "neg": 8,
+        "excerpt": {
+         "rival": "Dont Yell At Me",
+         "text": "Their creme brulee drink is amazing",
+         "source": "Google",
+         "month": "2026-10"
+        }
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 49,
+        "pos": 40,
+        "neg": 9,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 17,
+        "pos": 16,
+        "neg": 1,
+        "excerpt": {
+         "rival": "OH! Bear Cafe & TeaHouse",
+         "text": "The coffee is well‑crafted and enjoyable.",
+         "source": "Google",
+         "month": "2026-08"
+        }
+       }
+      ]
+     },
+     {
+      "theme": "sweetness control",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "complained",
+        "count": 8,
+        "pos": 2,
+        "neg": 6,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 9,
+        "pos": 7,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 11,
+        "pos": 9,
+        "neg": 2,
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "It is also super customizable with milk, sweetness, etc., which is great.",
+         "source": "Google",
+         "month": "2026-09"
+        }
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "complained",
+        "count": 11,
+        "pos": 5,
+        "neg": 6,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 12,
+        "pos": 8,
+        "neg": 4,
+        "excerpt": {
+         "rival": "MACU TEA",
+         "text": "At a reduced sweetness, it was still a tad too sweet for me.",
+         "source": "Yelp",
+         "month": "2025-11"
+        }
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "toppings/texture",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 20,
+        "pos": 16,
+        "neg": 4,
+        "excerpt": {
+         "rival": "Boba Up",
+         "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
+         "source": "Yelp",
+         "month": "2026-07"
+        }
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 5,
+        "pos": 3,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "complained",
+        "count": 15,
+        "pos": 7,
+        "neg": 8,
+        "excerpt": {
+         "rival": "Dont Yell At Me",
+         "text": "boba is chewy but definitely not freshly made",
+         "source": "Yelp",
+         "month": "2026-09"
+        }
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 10,
+        "pos": 9,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "price/value",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 11,
+        "pos": 9,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 9,
+        "pos": 5,
+        "neg": 4,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "complained",
+        "count": 6,
+        "pos": 3,
+        "neg": 3,
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
+         "source": "Yelp",
+         "month": "2025-03"
+        }
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "complained",
+        "count": 6,
+        "pos": 1,
+        "neg": 5,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 7,
+        "pos": 5,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "wait time",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 7,
+        "pos": 5,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "complained",
+        "count": 7,
+        "pos": 1,
+        "neg": 6,
+        "excerpt": {
+         "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+         "text": "it did indeed take 50 minutes to make",
+         "source": "Yelp",
+         "month": "2024-11"
+        }
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 2,
+        "pos": 2,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 16,
+        "pos": 13,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 12,
+        "pos": 8,
+        "neg": 4,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "complained",
+        "count": 1,
+        "pos": 0,
+        "neg": 1,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "hours",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 4,
+        "pos": 4,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "complained",
+        "count": 1,
+        "pos": 0,
+        "neg": 1,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "seating/space",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 11,
+        "pos": 7,
+        "neg": 4,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 20,
+        "pos": 20,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 11,
+        "pos": 9,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "mixed",
+        "count": 19,
+        "pos": 13,
+        "neg": 6,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 5,
+        "pos": 4,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "cups/straws/packaging",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "complained",
+        "count": 4,
+        "pos": 2,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "music/vibe",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 10,
+        "pos": 10,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 8,
+        "pos": 8,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 41,
+        "pos": 39,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "mixed",
+        "count": 10,
+        "pos": 7,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 14,
+        "pos": 11,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 10,
+        "pos": 10,
+        "neg": 0,
+        "excerpt": {
+         "rival": "OH! Bear Cafe & TeaHouse",
+         "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
+         "source": "Google",
+         "month": "2026-07"
+        }
+       }
+      ]
+     },
+     {
+      "theme": "staff/service",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 14,
+        "pos": 11,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 11,
+        "pos": 8,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 33,
+        "pos": 32,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "mixed",
+        "count": 20,
+        "pos": 15,
+        "neg": 5,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 13,
+        "pos": 11,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 10,
+        "pos": 10,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "cleanliness",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 7,
+        "pos": 6,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 4,
+        "pos": 4,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 6,
+        "pos": 6,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 8,
+        "pos": 8,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "ordering/app",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 7,
+        "pos": 6,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 9,
+        "pos": 8,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 8,
+        "pos": 6,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     }
+    ],
+    "rival_watch": [
+     {
+      "name": "Boba Up",
+      "rating": 4.5,
+      "review_count": 1201,
+      "yelp_rating": 4.0,
+      "last_30d_rating": 3.6,
+      "last_30d_count": 5,
+      "last_30d_text_count": 4,
+      "new_last_7d": 1,
+      "slipping": true,
+      "status": "Steady",
+      "status_reason": "last-30-day average 3.6 vs 4.5 overall (n=5)",
+      "rough_patch": false,
+      "rough_patch_reason": "not enough recent text reviews (4 in 30 days, need 8)",
+      "reply_rate": 0.8,
+      "quadrant": "Leaders",
+      "newest_low_review": {
+       "rating": 1.0,
+       "source": "Google",
+       "review_month": "2026-12",
+       "excerpt": null
+      }
+     },
+     {
+      "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+      "rating": 4.3,
+      "review_count": 600,
+      "yelp_rating": 4.2,
+      "last_30d_rating": 4.6,
+      "last_30d_count": 5,
+      "last_30d_text_count": 2,
+      "new_last_7d": 0,
+      "slipping": false,
+      "status": "Steady",
+      "status_reason": "last-30-day average 4.6 vs 4.3 overall (n=5)",
+      "rough_patch": false,
+      "rough_patch_reason": "not enough recent text reviews (2 in 30 days, need 8)",
+      "reply_rate": 0.0,
+      "quadrant": "Vulnerable incumbents",
+      "newest_low_review": {
+       "rating": 2,
+       "source": "Yelp",
+       "review_month": "2026-07",
+       "excerpt": null
+      }
+     },
+     {
+      "name": "Tea Republik",
+      "rating": 4.7,
+      "review_count": 579,
+      "yelp_rating": 4.6,
+      "last_30d_rating": 5.0,
+      "last_30d_count": 2,
+      "last_30d_text_count": 1,
+      "new_last_7d": 2,
+      "slipping": false,
+      "status": "Steady",
+      "status_reason": "last-30-day average 5.0 vs 4.7 overall (n=2)",
+      "rough_patch": false,
+      "rough_patch_reason": "not enough recent text reviews (1 in 30 days, need 8)",
+      "reply_rate": 0.0,
+      "quadrant": "Leaders",
+      "newest_low_review": {
+       "rating": 2,
+       "source": "Yelp",
+       "review_month": "2024-06",
+       "excerpt": null
+      }
+     },
+     {
+      "name": "Dont Yell At Me",
+      "rating": 4.4,
+      "review_count": 575,
+      "yelp_rating": 4.3,
+      "last_30d_rating": 2.33,
+      "last_30d_count": 3,
+      "last_30d_text_count": 3,
+      "new_last_7d": 0,
+      "slipping": true,
+      "status": "Early warning",
+      "status_reason": "last-30-day average 2.3 vs 4.4 overall (n=3 text reviews, 3 ratings)",
+      "rough_patch": false,
+      "rough_patch_reason": "not enough recent text reviews (3 in 30 days, need 8)",
+      "reply_rate": 0.78,
+      "quadrant": "Leaders",
+      "newest_low_review": {
+       "rating": 1.0,
+       "source": "Google",
+       "review_month": "2026-11",
+       "excerpt": null
+      }
+     },
+     {
+      "name": "MACU TEA",
+      "rating": 4.7,
+      "review_count": 429,
+      "yelp_rating": 4.6,
+      "last_30d_rating": 4.5,
+      "last_30d_count": 2,
+      "last_30d_text_count": 1,
+      "new_last_7d": 0,
+      "slipping": false,
+      "status": "Steady",
+      "status_reason": "last-30-day average 4.5 vs 4.7 overall (n=2)",
+      "rough_patch": false,
+      "rough_patch_reason": "not enough recent text reviews (1 in 30 days, need 8)",
+      "reply_rate": 0.07,
+      "quadrant": "Leaders",
+      "newest_low_review": {
+       "rating": 1.0,
+       "source": "Google",
+       "review_month": "2026-11",
+       "excerpt": null
+      }
+     },
+     {
+      "name": "OH! Bear Cafe & TeaHouse",
+      "rating": 4.6,
+      "review_count": 426,
+      "yelp_rating": null,
+      "last_30d_rating": null,
+      "last_30d_count": 0,
+      "last_30d_text_count": 0,
+      "new_last_7d": 0,
+      "slipping": false,
+      "status": "Quiet",
+      "status_reason": "no reviews in the last 30 days (n=0)",
+      "rough_patch": false,
+      "rough_patch_reason": "not enough recent text reviews (0 in 30 days, need 8)",
+      "reply_rate": 0.0,
+      "quadrant": "Leaders",
+      "newest_low_review": {
+       "rating": 2.0,
+       "source": "Google",
+       "review_month": "2026-08",
+       "excerpt": null
+      }
+     }
+    ],
+    "coming_soon": []
+   }
+  },
+  "analysis": {
+   "source": "Claude (claude-sonnet-5-5)",
+   "data": {
+    "gaps": [
+     {
+      "opportunity_id": "theme:taste",
+      "gap": "Taste is the largest complaint theme in the area, and it shows up at every shop with complaint data, including the Leaders.",
+      "number": "46 taste complaints; demand 213; score 70.3",
+      "evidence": "Complaints about taste at Boba Up (10), Timeless Tea Dessert Cafe (16), Dont Yell At Me (8) and MACU TEA (9).",
+      "how_to_win": "Make drink quality the core promise: brew fresh tea, cook boba in small batches throughout the day, and keep a tight menu you can execute well.",
+      "score": 70.3,
+      "excerpt": {
+       "rival": "Dont Yell At Me",
+       "text": "boba is chewy but definitely not freshly made",
+       "source": "Yelp",
+       "month": "2026-09"
+      }
+     },
+     {
+      "opportunity_id": "hours:late_night",
+      "gap": "Few shops stay open past 10 PM despite steady study and hangout demand.",
+      "number": "45 hours/study mentions; only 3 shops open past 10 PM on weekdays, 6 on Fri/Sat",
+      "evidence": "Shops open past 10 PM per day: Mon-Thu 3, Fri 6, Sat 6, Sun 3. Failing share is 0.85.",
+      "how_to_win": "Stay open until 11 PM or later, especially Fri/Sat, with seating that works for studying and groups.",
+      "score": 38.2,
+      "excerpt": null
+     },
+     {
+      "opportunity_id": "theme:sweetness control",
+      "gap": "Sweetness control is the most widespread complaint across shops.",
+      "number": "20 complaints; 3 of 5 shops with data (60%)",
+      "evidence": "Boba Up customers also wish for a way to self-sweeten.",
+      "how_to_win": "Offer fine-grained sweetness levels (such as 0/25/50/75/100%), calibrate the low settings so they are actually less sweet, and consider a syrup station.",
+      "score": 30.6,
+      "excerpt": null
+     },
+     {
+      "opportunity_id": "theme:seating/space",
+      "gap": "Seating is tight at several shops, while spacious seating is a praised strength elsewhere.",
+      "number": "14 complaints; demand 68; score 22.4",
+      "evidence": "Timeless Tea has 20 praise mentions for space.",
+      "how_to_win": "Provide ample, flexible seating for groups and laptops with outlets, and allow customers to stay without a minimum purchase.",
+      "score": 22.4,
+      "excerpt": null
+     },
+     {
+      "opportunity_id": "theme:price/value",
+      "gap": "Price/value complaints appear at half of shops with data, with a median price near $6.30.",
+      "number": "16 complaints; 3 of 6 shops (50%); median $6.30",
+      "evidence": "Timeless Tea's own-site price of $5.25 is the lowest on the ladder.",
+      "how_to_win": "Price the classic milk tea at or below the $6.30 median, and make toppings and size choices transparent.",
+      "score": 21.0,
+      "excerpt": null
+     }
+    ],
+    "insight_cards": [
+     {
+      "question": "Who am I up against?",
+      "headline": "A crowded field of 20 shops, with 7 Leaders that already hold strong ratings",
+      "number": "7 Leaders of 20 shops",
+      "so_what": "Leaders such as Tea Republik (4.7 Google, 579 reviews) and MACU TEA (4.7, 429) set a high bar, but each wins on a different specialty (tea selection, mango, self-serve), not on general bubble tea.",
+      "play": "Don't compete head-on with generalist menus; pick a clear specialty and execute it with consistent quality.",
+      "evidence": [
+       {
+        "kind": "stat",
+        "text": "Boba Up has 4.5 on Google across 1201 reviews",
+        "source": "Boba Up"
+       },
+       {
+        "kind": "stat",
+        "text": "Quadrants: 7 Leaders, 4 Hidden gems, 3 Vulnerable incumbents, 6 Strugglers",
+        "source": "quadrants"
+       }
+      ],
+      "excerpt": null
+     },
+     {
+      "question": "What do customers love and hate here?",
+      "headline": "Customers love taste, vibe and service, and complain most about taste and sweetness",
+      "number": "46 taste complaints; 20 sweetness complaints",
+      "so_what": "Taste is both the top praise and top complaint theme, so execution consistency separates shops. Sweetness control is a repeat frustration.",
+      "play": "Invest in freshness and sweetness customization from day one.",
+      "evidence": [],
+      "excerpt": {
+       "rival": "Boba Up",
+       "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+       "source": "Yelp",
+       "month": "2026-07"
+      }
+     },
+     {
+      "question": "Where's the gap?",
+      "headline": "Quality execution, late hours and sweetness control are under-served",
+      "number": "Top opportunity score 70.3 (taste); 45 late-night mentions",
+      "so_what": "Taste has the highest opportunity score, late-night hours show 0.85 failing share, and sweetness control is a complaint at 60% of shops with data.",
+      "play": "Open late with a fresh-made, finely customizable menu.",
+      "evidence": [
+       {
+        "kind": "stat",
+        "text": "Shops open past 10 PM: 3 on weekdays, 6 on Fri/Sat",
+        "source": "hours_past_10pm_per_day"
+       },
+       {
+        "kind": "stat",
+        "text": "5 of 6 menus show no dairy-free option",
+        "source": "menu:diet"
+       }
+      ],
+      "excerpt": null
+     },
+     {
+      "question": "Who are the customers?",
+      "headline": "Regulars, friend groups and studiers dominate the customer mix",
+      "number": "49 regulars; 41 friends/groups; 33 studiers",
+      "so_what": "Demand is repeat-driven and social, with a sizable study crowd who need seating and long hours. Students are only 19 mentions, though the shops sit next to a university.",
+      "play": "Build for repeat visits (loyalty, daily specials) and for groups and laptops.",
+      "evidence": [
+       {
+        "kind": "stat",
+        "text": "Segment totals: regulars 49, friends/groups 41, studiers/remote workers 33, first-timers 27",
+        "source": "segment_totals"
+       }
+      ],
+      "excerpt": {
+       "rival": "MACU TEA",
+       "text": "Pleasant ambiance, soft music, good for getting some work done.",
+       "source": "Google",
+       "month": "2026-10"
+      }
+     },
+     {
+      "question": "Should I open, and how?",
+      "headline": "Yes, if you can differentiate on quality, sweetness control and late hours",
+      "number": "Median price $6.30",
+      "so_what": "The market has strong players but leaves repeat complaints unaddressed, and Strugglers and Vulnerable incumbents show openings. A new shop needs a clear edge to win share.",
+      "play": "Open with fresh-made drinks, granular sweetness and dairy-free options, price near the median, spacious seating, and hours past 10 PM. Reply to reviews, since the median owner reply rate is only 4%.",
+      "evidence": [
+       {
+        "kind": "stat",
+        "text": "Median reply rate 4%; 24 fetched 1-2 star reviews",
+        "source": "reply:owner_replies"
+       },
+       {
+        "kind": "stat",
+        "text": "Price ladder median $6.30 for a classic milk tea",
+        "source": "price_ladder"
+       }
+      ],
+      "excerpt": null
+     }
+    ],
+    "wishes": [
+     {
+      "wish": "Dairy-free, lactose-free or alternative milk options",
+      "count": 3,
+      "excerpt": {
+       "rival": "Dont Yell At Me",
+       "text": "I would have purchased two drinks if I could have substituted the dairy for lactose free.",
+       "source": "Yelp",
+       "month": "2026-02"
+      }
+     },
+     {
+      "wish": "Sweetness customization and less sugar",
+      "count": 3,
+      "excerpt": {
+       "rival": "Boba Up",
+       "text": "it would be great if they added less sugar to the drinks so you can customize the sweetness yourself",
+       "source": "Yelp",
+       "month": "2026-07"
+      }
+     },
+     {
+      "wish": "More menu variety, flavors or pastries",
+      "count": 4,
+      "excerpt": null
+     },
+     {
+      "wish": "Smaller size options",
+      "count": 1,
+      "excerpt": {
+       "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+       "text": "I wish I was able to order a smaller size.",
+       "source": "Yelp",
+       "month": "2024-03"
+      }
+     },
+     {
+      "wish": "Better comfort or more locations",
+      "count": 2,
+      "excerpt": {
+       "rival": "MACU TEA",
+       "text": "Wish they had a location south end.",
+       "source": "Yelp",
+       "month": "2025-06"
+      }
+     }
+    ],
+    "menu_gaps": [
+     {
+      "item_or_option": "Dairy-free / plant-based milk options",
+      "offered_by_count": 1,
+      "demand_evidence": "Timeless Tea lists soy and almond milk drinks; 5 of 6 menus show no dairy-free option; the Accio trend report cites plant-based milks and healthier options, and Blinktea lists oat milk bubble tea."
+     },
+     {
+      "item_or_option": "Low-sugar / customizable sweetness",
+      "offered_by_count": 1,
+      "demand_evidence": "Timeless Tea lists sugar levels (Regular, Half, Quarter, Sugar free); 20 sweetness complaints across shops; Blinktea notes many cafés offer customizable sugar levels."
+     },
+     {
+      "item_or_option": "Mango drinks",
+      "offered_by_count": 2,
+      "demand_evidence": "Tastewise reports mango is the fastest-growing fruit in mango bubble tea at +12.7%; MACU TEA's known-for includes mango smoothie (29 mentions)."
+     },
+     {
+      "item_or_option": "Matcha",
+      "offered_by_count": 0,
+      "demand_evidence": "Tastewise reports matcha is up 56.3% as a rising modifier in the bubble tea space."
+     },
+     {
+      "item_or_option": "Guava fruit tea",
+      "offered_by_count": 0,
+      "demand_evidence": "Trend report 'Chinese Bubble Tea Trends 2026' names guava the breakout fruit of 2026."
+     }
+    ],
+    "errc": {
+     "eliminate": [
+      {
+       "item": "Boba held out and left stale",
+       "evidence": null,
+       "excerpt": {
+        "rival": "Boba Up",
+        "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+        "source": "Yelp",
+        "month": "2026-07"
+       }
+      },
+      {
+       "item": "Single-staff shifts at busy times",
+       "evidence": null,
+       "excerpt": null
+      }
+     ],
+     "reduce": [
+      {
+       "item": "Default sweetness",
+       "evidence": "20 sweetness complaints across 3 of 5 shops with data.",
+       "excerpt": null
+      },
+      {
+       "item": "Wait times",
+       "evidence": "16 wait complaints.",
+       "excerpt": {
+        "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "text": "it did indeed take 50 minutes to make",
+        "source": "Yelp",
+        "month": "2024-11"
+       }
+      }
+     ],
+     "raise": [
+      {
+       "item": "Taste consistency and freshness",
+       "evidence": "46 taste complaints, the top opportunity (score 70.3).",
+       "excerpt": null
+      },
+      {
+       "item": "Owner replies to reviews",
+       "evidence": "Median reply rate is 4%; Boba Up replies to 80% and Dont Yell At Me to 78%.",
+       "excerpt": null
+      },
+      {
+       "item": "Seating comfort and space",
+       "evidence": "Timeless Tea has 20 praise mentions for spacious seating; 14 seating complaints elsewhere.",
+       "excerpt": null
+      }
+     ],
+     "create": [
+      {
+       "item": "Late-night hours past 10 PM",
+       "evidence": "45 hours/study mentions; only 3 shops open late on weekdays.",
+       "excerpt": null
+      },
+      {
+       "item": "Dairy-free and plant-milk menu with clear labeling",
+       "evidence": "5 of 6 menus show no dairy-free option; 8 diet/health mentions.",
+       "excerpt": null
+      },
+      {
+       "item": "Trend-led fruit and matcha drinks (mango, guava, matcha)",
+       "evidence": "Tastewise: mango +12.7%, matcha +56.3%.",
+       "excerpt": null
+      }
+     ]
+    },
+    "coming_soon_threats": [],
+    "pain_matrix": [
+     {
+      "theme": "taste",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 21,
+        "pos": 11,
+        "neg": 10,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 41,
+        "pos": 25,
+        "neg": 16,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 42,
+        "pos": 40,
+        "neg": 2,
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "The lavender london fog is delicious",
+         "source": "Google",
+         "month": "2026-12"
+        }
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 43,
+        "pos": 35,
+        "neg": 8,
+        "excerpt": {
+         "rival": "Dont Yell At Me",
+         "text": "Their creme brulee drink is amazing",
+         "source": "Google",
+         "month": "2026-10"
+        }
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 49,
+        "pos": 40,
+        "neg": 9,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 17,
+        "pos": 16,
+        "neg": 1,
+        "excerpt": {
+         "rival": "OH! Bear Cafe & TeaHouse",
+         "text": "The coffee is well‑crafted and enjoyable.",
+         "source": "Google",
+         "month": "2026-08"
+        }
+       }
+      ]
+     },
+     {
+      "theme": "sweetness control",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "complained",
+        "count": 8,
+        "pos": 2,
+        "neg": 6,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 9,
+        "pos": 7,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 11,
+        "pos": 9,
+        "neg": 2,
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "It is also super customizable with milk, sweetness, etc., which is great.",
+         "source": "Google",
+         "month": "2026-09"
+        }
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "complained",
+        "count": 11,
+        "pos": 5,
+        "neg": 6,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 12,
+        "pos": 8,
+        "neg": 4,
+        "excerpt": {
+         "rival": "MACU TEA",
+         "text": "At a reduced sweetness, it was still a tad too sweet for me.",
+         "source": "Yelp",
+         "month": "2025-11"
+        }
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "toppings/texture",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 20,
+        "pos": 16,
+        "neg": 4,
+        "excerpt": {
+         "rival": "Boba Up",
+         "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
+         "source": "Yelp",
+         "month": "2026-07"
+        }
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 5,
+        "pos": 3,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "complained",
+        "count": 15,
+        "pos": 7,
+        "neg": 8,
+        "excerpt": {
+         "rival": "Dont Yell At Me",
+         "text": "boba is chewy but definitely not freshly made",
+         "source": "Yelp",
+         "month": "2026-09"
+        }
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 10,
+        "pos": 9,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "price/value",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 11,
+        "pos": 9,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 9,
+        "pos": 5,
+        "neg": 4,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "complained",
+        "count": 6,
+        "pos": 3,
+        "neg": 3,
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
+         "source": "Yelp",
+         "month": "2025-03"
+        }
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "complained",
+        "count": 6,
+        "pos": 1,
+        "neg": 5,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 7,
+        "pos": 5,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "wait time",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 7,
+        "pos": 5,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "complained",
+        "count": 7,
+        "pos": 1,
+        "neg": 6,
+        "excerpt": {
+         "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+         "text": "it did indeed take 50 minutes to make",
+         "source": "Yelp",
+         "month": "2024-11"
+        }
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 2,
+        "pos": 2,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 16,
+        "pos": 13,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 12,
+        "pos": 8,
+        "neg": 4,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "complained",
+        "count": 1,
+        "pos": 0,
+        "neg": 1,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "hours",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 4,
+        "pos": 4,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 3,
+        "pos": 3,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "complained",
+        "count": 1,
+        "pos": 0,
+        "neg": 1,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "seating/space",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 11,
+        "pos": 7,
+        "neg": 4,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 20,
+        "pos": 20,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 11,
+        "pos": 9,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "mixed",
+        "count": 19,
+        "pos": 13,
+        "neg": 6,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 5,
+        "pos": 4,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "cups/straws/packaging",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "complained",
+        "count": 4,
+        "pos": 2,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "music/vibe",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 10,
+        "pos": 10,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 8,
+        "pos": 8,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 41,
+        "pos": 39,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "mixed",
+        "count": 10,
+        "pos": 7,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 14,
+        "pos": 11,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 10,
+        "pos": 10,
+        "neg": 0,
+        "excerpt": {
+         "rival": "OH! Bear Cafe & TeaHouse",
+         "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
+         "source": "Google",
+         "month": "2026-07"
+        }
+       }
+      ]
+     },
+     {
+      "theme": "staff/service",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "mixed",
+        "count": 14,
+        "pos": 11,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "mixed",
+        "count": 11,
+        "pos": 8,
+        "neg": 3,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 33,
+        "pos": 32,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "mixed",
+        "count": 20,
+        "pos": 15,
+        "neg": 5,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 13,
+        "pos": 11,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 10,
+        "pos": 10,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "cleanliness",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "praised",
+        "count": 7,
+        "pos": 6,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "praised",
+        "count": 4,
+        "pos": 4,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 6,
+        "pos": 6,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "praised",
+        "count": 8,
+        "pos": 8,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "praised",
+        "count": 1,
+        "pos": 1,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     },
+     {
+      "theme": "ordering/app",
+      "cells": [
+       {
+        "competitor": "Boba Up",
+        "value": "complained",
+        "count": 2,
+        "pos": 1,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+        "value": "praised",
+        "count": 7,
+        "pos": 6,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "Tea Republik",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       },
+       {
+        "competitor": "Dont Yell At Me",
+        "value": "praised",
+        "count": 9,
+        "pos": 8,
+        "neg": 1,
+        "excerpt": null
+       },
+       {
+        "competitor": "MACU TEA",
+        "value": "mixed",
+        "count": 8,
+        "pos": 6,
+        "neg": 2,
+        "excerpt": null
+       },
+       {
+        "competitor": "OH! Bear Cafe & TeaHouse",
+        "value": "no data",
+        "count": 0,
+        "pos": 0,
+        "neg": 0,
+        "excerpt": null
+       }
+      ]
+     }
+    ],
+    "segments": [
+     {
+      "segment": "regulars",
+      "mentions": 49
+     },
+     {
+      "segment": "friends/groups",
+      "mentions": 41
+     },
+     {
+      "segment": "studiers/remote workers",
+      "mentions": 33
+     },
+     {
+      "segment": "first-timers",
+      "mentions": 27
+     },
+     {
+      "segment": "tourists/visitors",
+      "mentions": 21
+     },
+     {
+      "segment": "students",
+      "mentions": 19
+     },
+     {
+      "segment": "couples",
+      "mentions": 13
+     },
+     {
+      "segment": "families",
+      "mentions": 8
+     },
+     {
+      "segment": "dairy-free/vegan",
+      "mentions": 4
+     },
+     {
+      "segment": "health-conscious",
+      "mentions": 3
+     }
+    ],
+    "quotes_dropped": 0
+   }
+  },
+  "plays": {
+   "source": "Python",
+   "data": [
+    {
+     "id": 1,
+     "lane": "Place",
+     "play": "Own the late night",
+     "fires_when": "at most 2 shops open past 10 PM on most days AND late-hours/study mentions >= 5",
+     "kpi": "late-night share of sales",
+     "fires": false,
+     "evidence": "0 of 7 days have at most 2 shops open past 10 PM; 45 late-hours/study mentions"
+    },
+    {
+     "id": 2,
+     "lane": "Promotion",
+     "play": "Exam-week hours and study perks",
+     "fires_when": "a university finals week starts within 14 days AND students are a top segment",
+     "kpi": "sales during finals week",
+     "fires": false,
+     "evidence": "UW autumn quarter finals in 0 days; top segments: regulars, friends/groups, studiers/remote workers"
+    },
+    {
+     "id": 3,
+     "lane": "Place",
+     "play": "Break-period pivot",
+     "fires_when": "an academic break starts within 14 days",
+     "kpi": "sales vs prior week, delivery orders",
+     "fires": true,
+     "evidence": "UW winter break starts in 7 days"
+    },
+    {
+     "id": 4,
+     "lane": "Product",
+     "play": "Fix the market's #1 complaint",
+     "fires_when": "one theme is complained about at half the shops or more",
+     "kpi": "share of our reviews praising that theme",
+     "fires": true,
+     "evidence": "top complaint: sweetness control at 3 of 5 shops"
+    },
+    {
+     "id": 5,
+     "lane": "Promotion",
+     "play": "Win the vulnerable incumbent's customers",
+     "fires_when": "above-median review count and below-median rating, or slipping in the last 30 days",
+     "kpi": "new customers from that block",
+     "fires": true,
+     "evidence": "Boba Up: last-30-day average 3.6 vs 4.5 overall (n=5); Timeless Tea Dessert Cafe 茶千岁(UW): above-median review count (600) with below-median rating (4.3); Dont Yell At Me: last-30-day average 2.3 vs 4.4 overall (n=3)"
+    },
+    {
+     "id": 6,
+     "lane": "Product",
+     "play": "Diet-trust niche",
+     "fires_when": "vegan / dairy-free / low-sugar mentions >= 5 OR labeling complaints",
+     "kpi": "repeat rate of that segment",
+     "fires": true,
+     "evidence": "7 diet/health mentions; 1 labeling complaints"
+    },
+    {
+     "id": 7,
+     "lane": "Price",
+     "play": "Price wedge",
+     "fires_when": "an empty price band on the ladder OR price/value complaints at 2+ shops",
+     "kpi": "conversion at the new price point",
+     "fires": true,
+     "evidence": "empty interior price bands: none; price/value complaints at 5 shops"
+    },
+    {
+     "id": 8,
+     "lane": "Product",
+     "play": "Trend capture",
+     "fires_when": "a trending item carried by at most 1 rival",
+     "kpi": "share of sales from the signature item",
+     "fires": true,
+     "evidence": "Dairy-free / plant-based milk options offered by 1; Low-sugar / customizable sweetness offered by 1; Matcha offered by 0"
+    },
+    {
+     "id": 9,
+     "lane": "Promotion",
+     "play": "Reputation edge",
+     "fires_when": "median owner reply rate below 50%",
+     "kpi": "rating after 30 days, 100% reply rate",
+     "fires": true,
+     "evidence": "median owner reply rate 4%"
+    },
+    {
+     "id": 10,
+     "lane": "Place",
+     "play": "Speed lane",
+     "fires_when": "wait-time complaints at 2+ shops OR the leader owns the \"experience\" lane",
+     "kpi": "average wait, pre-order share",
+     "fires": true,
+     "evidence": "wait-time complaints at 5 shops"
+    },
+    {
+     "id": 11,
+     "lane": "Promotion",
+     "play": "Rainy-day hook",
+     "fires_when": "Seattle rain season or rain in the forecast",
+     "kpi": "rainy-day traffic",
+     "fires": true,
+     "evidence": "Seattle rain season is on"
+    },
+    {
+     "id": 12,
+     "lane": "Price",
+     "play": "Cost-shock response",
+     "fires_when": "a wage or tax increase takes effect within 30 days",
+     "kpi": "gross margin",
+     "fires": true,
+     "evidence": "Seattle minimum wage rises to $22.14 in 20 days"
+    },
+    {
+     "id": 13,
+     "lane": "Promotion",
+     "play": "Community moments",
+     "fires_when": "a local event or student-org season within 30 days",
+     "kpi": "event-day sales",
+     "fires": null,
+     "evidence": "no local events in the calendar; needs judgment"
+    },
+    {
+     "id": 14,
+     "lane": "Promotion",
+     "play": "Pre-empt a new entrant",
+     "fires_when": "a coming-soon rival in the area",
+     "kpi": "loyalty sign-ups before it opens",
+     "fires": false,
+     "evidence": "no coming-soon rival found"
+    }
+   ]
+  },
+  "moves": {
+   "source": "Claude (claude-opus-5-5)",
+   "data": {
+    "moves": [
+     {
+      "play_id": 10,
+      "lane": "Place",
+      "move": "Run a finals-week speed lane. Take orders ahead by phone or app and set up a labeled pickup shelf so students can grab drinks and get back to studying. Keep a short 'study fuel' menu of fast-to-make caffeinated teas so the line keeps moving at peak times.",
+      "why_now": "UW autumn quarter finals run 2026-12-12 to 2026-12-18 and start today, which means late studying and demand for caffeine and fast pickup. The data shows wait-time complaints at 5 shops. MACU TEA (Steady, n=2) got a 1-star review on 2026-11-04 about a long wait for one drink with one employee working.",
+      "when": "Today 2026-12-12 through 2026-12-18; staff the pickup shelf most heavily in afternoon and evening study hours",
+      "promo_copy": "Finals week fuel 📚 Order ahead, skip the line and grab your tea from the pickup shelf. Fresh-brewed and ready when you are. Good luck on exams, Huskies!",
+      "in_store_sign": "Order ahead, grab from the pickup shelf",
+      "kpi": "Average wait time and pre-order share of orders, Dec 12-18 vs. the prior week",
+      "label": "Catalog",
+      "excerpt": null
+     },
+     {
+      "play_id": 4,
+      "lane": "Product",
+      "move": "Make sweetness control our signature. Offer 0/25/50/75/100% sweetness and recalibrate the low settings so 25% and 50% taste clearly less sweet. Train staff to ask for a sweetness level on every order, and print the level on each cup label.",
+      "why_now": "Sweetness control is the most widespread complaint, with 20 complaints at 3 of 5 shops with data. Boba Up customers say reduced sweetness is still too sweet and wish they could self-sweeten. Boba Up is listed as Steady, but its last-30-day average is 3.6 vs 4.5 overall (n=5), so dissatisfaction is visible right now. Fixing this during finals foot traffic seeds reviews before the 2027-01-04 winter quarter start.",
+      "when": "Recalibrate recipes and train staff 2026-12-12 to 2026-12-14; launch on the menu board and Instagram by 2026-12-15",
+      "promo_copy": "Your tea, your sweetness: 0, 25, 50, 75 or 100%. We retuned our low levels so 25% really tastes like 25%. Tell us your perfect level 👇",
+      "in_store_sign": "Pick your sweetness: 0 25 50 75 100%",
+      "kpi": "Share of our new reviews that praise sweetness or customization",
+      "label": "Catalog",
+      "excerpt": null
+     },
+     {
+      "play_id": 3,
+      "lane": "Place",
+      "move": "Prepare the winter-break pivot this week. Get the delivery listing live and tested, with photos and the sweetness options. Plan a neighbors offer of a free topping with any drink, to run for local residents and delivery orders during break. Shift staffing from late-night student peaks to delivery and resident hours.",
+      "why_now": "UW winter break runs 2026-12-19 to 2027-01-03 and starts in 7 days; the campus empties, so walk-in traffic drops and locals and delivery matter more. Rain season is ongoing, which also cuts foot traffic. The Seattle minimum wage rises to $22.14 on 2027-01-01, so staffing needs to match the lower break traffic.",
+      "when": "Set up delivery and staffing plan 2026-12-15 to 2026-12-18; announce the offer on 2026-12-18; run it 2026-12-19 to 2027-01-03",
+      "promo_copy": "Staying in Seattle over break? We're here for you 🌧️ Order delivery or swing by. Neighbors get a free topping with any drink, Dec 19 to Jan 3.",
+      "in_store_sign": "Here all break: delivery and free topping",
+      "kpi": "Sales vs. prior week and number of delivery orders during Dec 19 to Jan 3",
+      "label": "Catalog",
+      "excerpt": null
+     }
+    ],
+    "problems": []
+   }
+  },
+  "strategy": {
+   "source": "Claude (claude-opus-5-5)",
+   "data": {
+    "verdict": "go with a twist",
+    "confidence": "medium",
+    "positioning": "The University District bubble tea shop for people who care what is in the cup: fresh tea, boba cooked in small batches, sweetness that actually drops at each level, real plant milks, and comfortable seating open late. It competes on consistent execution rather than a novelty niche.",
+    "target_segment": {
+     "segment": "Repeat regulars plus friend groups and studiers who want a reliable drink and a place to sit, especially in the evening",
+     "why": "Demand here depends on repeat visits and socializing more than on a raw student rush. A shop that delivers the same quality every time, with seats and late hours, earns frequency from these customers.",
+     "evidence": "Segment mentions: regulars 49, friends/groups 41, studiers/remote workers 33, and students only 19. Seating complaints total 14, and Timeless Tea has 20 praise mentions for space. There are 45 hours/study mentions."
+    },
+    "marketing_mix": {
+     "product": "Keep the menu tight so it can be executed well. It should include classic milk teas, fresh-brewed fruit teas (mango and guava), and a matcha line. Cook boba in small batches with posted cook times. Offer five sweetness levels (0/25/50/75/100%) calibrated by a recipe spec so the low settings are truly lower. Make oat and soy milk standard, with clear dairy-free labels, and offer a smaller size option.",
+     "price": "Set the regular classic milk tea at $6.25, just under the $6.30 median. Show topping and size upcharges on the menu board. Plant milk should be free or cost no more than $0.50. Protect margin through toppings and size upgrades rather than raising the base price.",
+     "place": "Find a storefront near University Way NE / NE 45th St with ample group and laptop seating and outlets. Stay open until 11 PM Sunday through Thursday and until midnight Friday and Saturday. Sell through your own pre-order app plus delivery, and staff at least 2 people during peak and late shifts.",
+     "promotion": "Launch around UW winter quarter start (Jan 4, 2027). Use a regulars punch card, sweetness-calibration sampling, and rainy-day warm-drink offers. Commit to replying to 100% of reviews."
+    },
+    "recommended_price": {
+     "item": "regular classic milk tea",
+     "price": 6.25,
+     "rationale": "The ladder median is $6.30. Own-site prices are $5.25 at Timeless Tea and $6.56 at OH! Bear. The MACU TEA ($6.04) and Dont Yell At Me ($6.90) prices come from delivery apps and are likely marked up. Price/value complaints appear at 50% of shops with data, so pricing slightly under the median avoids that complaint. Seattle's minimum wage rises to $22.14 on 2027-01-01, so $6.25 should be paired with transparent add-on pricing to absorb the labor cost increase rather than pricing at the $5.25 floor."
+    },
+    "reasons": [
+     "The market's complaints are well documented and not yet addressed. Taste is the top opportunity (46 complaints, score 70.3), and sweetness control draws complaints at 60% of shops with data.",
+     "There is clear white space on the menu. No shop offers matcha (+56.3%) or guava, only 1 of 6 menus offers dairy-free milk, and only 1 lists sugar levels.",
+     "Demand rests on repeat visits and socializing (49 regulars, 41 groups, 33 studiers), while the median owner reply rate is 4%. Consistency and service can therefore win loyalty even against 7 Leaders."
+    ],
+    "risks": [
+     "The field is crowded: 20 shops, including 7 Leaders such as Tea Republik (4.7, 579 reviews) and MACU TEA (4.7, 429). If quality is merely average, the new shop becomes another struggler.",
+     "Seattle's minimum wage rises to $22.14 on 2027-01-01. Combined with late hours, two-person staffing and a $6.25 base price, this squeezes margins unless toppings and upsizes carry the profit.",
+     "Timing is seasonal. UW winter break (Dec 19 to Jan 3) and the Oct to Apr rain season cut foot traffic, so open for the Jan 4 quarter start and build delivery from day one."
+    ],
+    "notes": [],
+    "win_plays": [
+     {
+      "play_id": 4,
+      "play": "Make sweetness control a promise you can taste",
+      "lane": "Product",
+      "why_now": "Sweetness control draws complaints at 3 of 5 shops with data (60%), with 20 complaints in total. Only 1 menu (Timeless Tea) lists sugar levels.",
+      "what_to_do": "Offer 0/25/50/75/100% sweetness with syrup measured by pump spec, and post the grams of sugar per level on the menu. Set the default at 50%. Add a small self-sweeten syrup station for customers who prefer to adjust themselves.",
+      "kpi": "Share of our reviews that praise sweetness or customization; target zero sweetness complaints in the first 90 days",
+      "wildcard": false,
+      "label": "Catalog",
+      "original": false,
+      "excerpt": {
+       "rival": "MACU TEA",
+       "text": "At a reduced sweetness, it was still a tad too sweet for me.",
+       "source": "Yelp",
+       "month": "2025-11"
+      }
+     },
+     {
+      "play_id": 8,
+      "play": "Own matcha, guava and plant milks",
+      "lane": "Product",
+      "why_now": "No rival menu offers matcha (Tastewise: +56.3%) or guava fruit tea (named the 2026 breakout fruit). Only 1 shop offers dairy-free milk, and 5 of 6 menus show none. Customers wish for lactose-free options (3 mentions).",
+      "what_to_do": "Launch three signature drinks: an oat matcha latte, a fresh guava green tea, and a mango fresh-fruit tea. Label every drink as dairy-free possible or not.",
+      "kpi": "Share of sales from signature drinks (target 25%) and repeat rate of plant-milk buyers",
+      "wildcard": false,
+      "label": "Catalog",
+      "original": false,
+      "excerpt": null
+     },
+     {
+      "play_id": 5,
+      "play": "Welcome customers looking for consistency",
+      "lane": "Promotion",
+      "why_now": "Recent ratings are below long-run averages at Boba Up (last-30-day 3.6 vs 4.5 overall, n=5) and Dont Yell At Me (2.3 vs 4.4, n=3). Timeless Tea has 600 reviews with a 4.3 rating, below the median.",
+      "what_to_do": "Run a first-visit offer within walking distance of these shops, such as a free topping upgrade on a first classic milk tea. Lead with freshness and fast-service messaging rather than comparisons, since the small recent samples mean these trends may not hold.",
+      "kpi": "New customers redeeming the first-visit offer within 30 days of opening",
+      "wildcard": false,
+      "label": "Catalog",
+      "original": false,
+      "excerpt": null
+     },
+     {
+      "play_id": 9,
+      "play": "Reply to every review",
+      "lane": "Promotion",
+      "why_now": "The median owner reply rate is only 4%. Boba Up (80%) and Dont Yell At Me (78%) show that some local shops already engage closely with reviewers.",
+      "what_to_do": "Reply to 100% of Google and Yelp reviews within 48 hours. When a reviewer raises taste or wait issues, invite them back with a remake on us.",
+      "kpi": "100% reply rate and an average rating of 4.6 or higher after 30 days",
+      "wildcard": false,
+      "label": "Catalog",
+      "original": false,
+      "excerpt": null
+     },
+     {
+      "play_id": 1,
+      "play": "Be the reliable late-night seat",
+      "lane": "Place",
+      "why_now": "The play did not formally fire because 3 shops are open past 10 PM Monday through Thursday and Sunday, and 6 on Friday and Saturday. Still, there are 45 hours/study mentions, a 0.85 failing share on late hours, and 33 studier mentions. UW finals run through 2026-12-18.",
+      "what_to_do": "Stay open until 11 PM on weeknights and midnight Friday and Saturday, with outlets and group tables. Staff two people after 9 PM to avoid single-staff delays. Revisit the hours after 8 weeks of sales data.",
+      "kpi": "Share of sales after 10 PM (target 15%)",
+      "wildcard": true,
+      "label": "Wildcard",
+      "original": false,
+      "excerpt": null
+     },
+     {
+      "play_id": null,
+      "play": "Boba freshness clock",
+      "lane": "Product",
+      "why_now": "Taste is the top opportunity, with 46 complaints and a score of 70.3. The ERRC eliminate list targets boba that is held out and left stale.",
+      "what_to_do": "Cook boba in small batches roughly every 2 hours and show the last cook time on a visible board at the counter. Discard any batch past its window. Make 'cooked at' times part of the in-store signage and social posts.",
+      "kpi": "Taste-related share of our negative reviews (target under 10%) and pearls discarded as a percentage of pearls cooked",
+      "wildcard": false,
+      "label": "Claude's idea",
+      "original": true,
+      "excerpt": {
+       "rival": "Boba Up",
+       "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+       "source": "Yelp",
+       "month": "2026-07"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

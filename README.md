@@ -89,7 +89,30 @@ python block_scout.py "bubble tea" "University District"
 | `llm.py` | Claude client and structured JSON helper |
 | `cache.py` | 24 h JSON file cache |
 | `probe.py`, `smoke.py` | Data probe and API smoke test |
+| `offline.py` | Offline guard: no call to SerpApi, Tavily or Anthropic while it is on |
+| `tools/make_sample.py` | Turns the latest saved run into a public sample in `samples/` |
+| `tools/sample_safety.py` | The checks a sample must pass before it is written or committed |
+| `tests/` | Offline-guard and sample-safety tests (standard library `unittest`) |
 
-`cache/` and `runs/` stay out of git because they hold copied review text.
+`cache/` and `runs/` stay out of git because they hold copied review text. `samples/` is public.
+
+## Offline mode
+
+`BLOCKSCOUT_OFFLINE=1` stops every engine call to SerpApi, Tavily and Anthropic: the call raises `OfflineError` instead of leaving the machine. Cached responses and saved runs still load. With no API key configured the guard is on by default, so a fresh clone cannot call out; `BLOCKSCOUT_OFFLINE=0` turns it off.
+
+## Public sample
+
+`samples/bubble-tea-university-district.json` is a snapshot of one real run, made safe to publish:
+
+```powershell
+python tools/make_sample.py            # newest run in runs/block_scout/ -> samples/
+python -m unittest discover -s tests   # offline guard + sample safety
+```
+
+- **Kept:** aggregates, scores, prices, hours, coordinates, themes, counts, source links (title and URL), and Claude's analysis, strategy and moves.
+- **Review text:** at most 3 excerpts per rival and 1 per insight, each at most 25 words, with its source (Google or Yelp) and month. No reviewer names, no review IDs. Excerpts about a person, staff conduct or hygiene are never picked.
+- **Dropped:** raw reviews, per-review tags, raw Tavily page text, rival-check news, internal IDs and API metadata.
+
+Every sample carries a `snapshot_date` and the note "Based on public reviews. A snapshot, not an endorsement or criticism." The tool refuses to write a file that fails the safety checks, and the tests fail on raw review arrays, reviewer names, emails, or anything that looks like an API key or token.
 
 Built at Claude Community x Tavily Build Day, Seattle, Dec 12 2026.
