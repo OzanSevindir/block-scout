@@ -1,0 +1,7 @@
+# Dev-only tools for tools/shoot.py (screenshots) and tools/make_video.py (demo video).
+# Not needed to run the app. After installing: python -m playwright install chromium
+playwright==1.66.0
+edge-tts==7.4.2
+imageio-ffmpeg==0.8.2
+mutagen==1.48.1
+PyYAML==6.0.4

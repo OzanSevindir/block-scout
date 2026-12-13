@@ -1,0 +1,139 @@
+# Block Scout demo video script, rendered by tools/make_video.py.
+#
+# Each sentence becomes one TTS clip. The video holds each sentence for its audio length + 0.4 s.
+# Actions run at the sentence start; "at: <seconds>" delays an action inside the sentence.
+# "pre" actions run before a sentence starts (a short silent transition, e.g. a tab switch).
+# {placeholders} are filled from the latest saved run in runs/block_scout/, so the narration
+# stays true to the data. Keep it neutral; no em dashes.
+#
+# Targets (how an element is found on the page):
+#   {css: SELECTOR, text: "contains", index: N, closest: SELECTOR}
+#   {after_text: "Heading text", css: SELECTOR}   first visible SELECTOR after a visible heading
+#   {heading: "Heading text", closest: SELECTOR}
+# Actions: title, focus (scroll + ring + cursor), ring, click, click_tab, js_click, type, hover_cell,
+#          wait_text, close_toasts, scroll_top, pause
+
+voice: en-US-AndrewNeural
+rate: "+8%"
+url: http://localhost:8501
+
+scenes:
+  - id: S0
+    chip: null
+    sentences:
+      - text: "Opening a small business means betting your savings on a block you don't really know."
+        actions:
+          - {do: title, show: true, title: "Block Scout", subtitle: "Local market intelligence for Seattle small businesses"}
+      - text: "Block Scout reads that block for you."
+
+  - id: S1
+    chip: "Scout a block"
+    sentences:
+      - text: "Type a business idea and a neighborhood."
+        actions:
+          - {do: title, show: false}
+          - {do: ring, target: {union: [{css: "[data-testid=stTextInput]", index: 0}, {css: "[data-testid=stTextInput]", index: 1}]}}
+          # the inputs already hold the demo values; click Run early so the replay has time to finish
+          - {do: click, target: {css: "[data-testid=stBaseButton-primary]"}, at: 0.9}
+      - text: "Block Scout maps the competitors, reads hundreds of their Google and Yelp reviews, and pulls their menus and prices with Tavily."
+        actions:
+          - {do: ring, target: {css: "[data-testid=stMain] [data-testid=stExpander]", index: 0}}
+
+  - id: S2
+    chip: "The answer"
+    sentences:
+      - text: "The answer comes first."
+        actions:
+          - {do: focus, target: {css: ".bs-hero"}}
+      - text: "For {concept} in {area}: {verdict}."
+        pre:
+          - {do: wait_text, text: "Done:", timeout: 40}   # the replay must finish before the verdict is read
+        actions:
+          - {do: focus, target: {css: ".bs-hero .bs-pill"}, ring: {css: ".bs-hero"}, cursor: right}
+      - text: "{n_rivals} rivals, {n_reviews} reviews read, and a recommended price of {our_price} against a {median_price} market median."
+        actions:
+          - {do: focus, target: {css: ".bs-kpis"}}
+          # preselect Monday in the hours chart (hidden tab) so the Competition scene shows a weeknight
+          - {do: js_click, target: {css: "[data-testid=stButtonGroup] button", text: "Mon", any: true}, at: 7.0}
+
+  - id: S3
+    chip: "Competition"
+    sentences:
+      - text: "Who am I up against?"
+        pre:
+          - {do: click_tab, name: "Competition"}
+      - text: "Leaders, hidden gems and vulnerable incumbents, plotted by rating and review volume."
+        actions:
+          - {do: focus, target: {after_text: "Rating x review volume", css: "[data-testid=stVegaLiteChart]"}}
+      - text: "Tavily found the menus, so you see the real price ladder."
+        actions:
+          - {do: focus, target: {after_text: "Price ladder", css: "[data-testid=stVegaLiteChart]"}}
+      - text: "And the hours chart shows a gap: only {late_weekday} shops stay open past 10 PM on weeknights."
+        actions:
+          - {do: focus, target: {after_text: "Opening hours", css: "[data-testid=stVegaLiteChart]"}}
+
+  - id: S4
+    chip: "Customers"
+    sentences:
+      - text: "What do customers love and hate?"
+        pre:
+          - {do: click_tab, name: "Customers"}
+        actions:
+          - {do: focus, target: {after_text: "Pain matrix", css: "[data-testid=stVegaLiteChart]"}}
+      - text: "Every cell is counted from real reviews, and every quote is checked word for word."
+        actions:
+          - {do: hover_cell, chart: {after_text: "Pain matrix", css: "[data-testid=stVegaLiteChart]"}, theme: "{cell_theme}", rival: "{cell_rival}"}
+      - text: "{top_theme} and {second_theme} are the market's weak spots."
+
+  - id: S5
+    chip: "Gaps"
+    sentences:
+      - text: "Where's the gap?"
+        pre:
+          - {do: click_tab, name: "Gaps"}
+        actions:
+          - {do: focus, target: {css: ".bs-eq-gap"}}
+      - text: "Gaps are ranked by demand times how many shops fail them."
+        actions:
+          - {do: focus, target: {css: ".bs-eq-gap .bs-bar"}, ring: {css: ".bs-eq-gap"}}
+      - text: "Customers are asking for {top_wish}."
+        actions:
+          - {do: focus, target: {heading: "Customers are asking for", closest: "[data-testid=stColumn]"}}
+
+  - id: S6
+    chip: "Plan"
+    sentences:
+      - text: "Should I open, and how?"
+        pre:
+          - {do: click_tab, name: "Plan"}
+        actions:
+          - {do: focus, target: {css: ".bs-section", text: "Should I open"}}
+      - text: "Claude turns the evidence into a positioning and a full marketing mix, then picks plays from a proven playbook, each with a why-now number and a KPI."
+        actions:
+          - {do: focus, target: {after_text: "Marketing mix", css: "[data-testid=stHorizontalBlock]"}}
+          - {do: focus, target: {after_text: "Win plays", css: ".bs-card"}, at: 4.8}
+      - text: "It adds one idea of its own: {claude_idea}."
+        actions:
+          - {do: focus, target: {css: ".bs-card", text: "Claude's idea"}}
+
+  - id: S7
+    chip: "Run your business"
+    sentences:
+      - text: "Once you're open, it watches your rivals."
+        pre:
+          - {do: click_tab, name: "Run your business"}
+        actions:
+          - {do: focus, target: {css: ".bs-section", text: "This week for your shop"}, cursor: right}
+      - text: "UW finals, winter break and Seattle's January wage rise are on the calendar, a slipping rival gets an early warning, and you get three ready-to-post moves for the week."
+        actions:
+          - {do: focus, target: {css: ".bs-tl"}}
+          - {do: focus, target: {css: ".bs-eq-watch", text: "Early warning"}, at: 4.0}
+          - {do: focus, target: {css: ".bs-num-circle", closest: "[data-testid=stColumn]"}, at: 7.2}
+          - {do: ring, target: null, at: 10.2}
+          - {do: title, show: true, title: "Block Scout", subtitle: "Claude + Tavily · Any business, any neighborhood", at: 10.25}
+
+  - id: S8
+    chip: null
+    sentences:
+      - text: "Block Scout."
+      - text: "Know your block before you bet on it."
