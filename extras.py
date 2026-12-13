@@ -83,6 +83,66 @@ def hours_by_day(place: dict | None) -> dict:
     return {k.lower(): v for k, v in (hours or {}).items()} if isinstance(hours, dict) else {}
 
 
+def _clock(label: str, half: str | None = None) -> int | None:
+    """Minutes after midnight: "9:30 PM" -> 1290. half ("a" or "p") is used when the label has no AM or PM."""
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?(?:\s*([ap])\.?m\.?)?", clean_time(label).lower())
+    half = (m.group(3) if m else None) or half
+    if not m or half is None:
+        return None
+    return (int(m.group(1)) % 12 + (12 if half == "p" else 0)) * 60 + int(m.group(2) or 0)
+
+
+def open_spans(spec) -> list[tuple[int, int]] | None:
+    """One day's posted hours as (opens, closes) in minutes; closing past midnight runs over 24 hours.
+    [] when the shop is closed that day, None when the hours are missing or unreadable."""
+    if not isinstance(spec, str) or not spec.strip():
+        return None
+    if "closed" in spec.lower():
+        return []
+    if "24 hours" in spec.lower():
+        return [(0, 24 * 60)]
+    spans = []
+    for part in clean_time(spec).split(","):
+        ends = re.split(r"\s*[\u2013\u2014-]\s*", part.strip())
+        closes = _clock(ends[1]) if len(ends) == 2 else None
+        opens = _clock(ends[0], "p" if closes is not None and closes >= 12 * 60 else "a") if closes is not None else None
+        if opens is None or closes is None:
+            return None
+        spans.append((opens, closes + 24 * 60 if closes <= opens else closes))
+    return spans
+
+
+def _median(values: list[float]) -> float:
+    xs = sorted(values)
+    mid = len(xs) // 2
+    return xs[mid] if len(xs) % 2 else (xs[mid - 1] + xs[mid]) / 2
+
+
+def typical_week(universe: list[dict]) -> dict | None:
+    """The typical shop's week from posted hours: hours open on a day it opens, days open, weeknight closing time.
+    Each is the middle value across shops whose seven days are all readable. None when no shop qualifies."""
+    hours, days, closes = [], [], []
+    for p in universe:
+        week = {d: open_spans(hours_by_day({"hours": p.get("hours_week")}).get(d)) for d in DAYS}
+        if any(v is None for v in week.values()):
+            continue
+        open_days = [sum(b - a for a, b in spans) / 60 for spans in week.values() if spans]
+        if not open_days:
+            continue
+        hours.append(sum(open_days) / len(open_days))
+        days.append(len(open_days))
+        nights = [week[d][-1][1] for d in DAYS[:4] if week[d]]          # Monday to Thursday
+        if nights:
+            closes.append(_median(nights))
+    if not hours:
+        return None
+    close = _median(closes) if closes else None
+    return {"shops": len(hours), "hours_per_day": round(_median(hours) * 2) / 2, "days_per_week": round(_median(days)),
+            "weeknight_close": None if close is None else hour_label(int(close // 60)) if close % 60 == 0
+            else f"{int(close // 60) % 12 or 12}:{int(close % 60):02d} {'AM' if int(close // 60) % 24 < 12 else 'PM'}",
+            "source": "posted hours"}
+
+
 # ---------- busy hours ----------
 
 def shop_curve(place: dict | None) -> dict | None:

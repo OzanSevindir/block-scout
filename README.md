@@ -115,6 +115,16 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 - **New arrivals.** Seattle's Active Business License dataset (`wnbq-64tb`), NAICS 722515 plus tea, boba or drink trade names under 722513, in the ZIP codes of the area's shops, started in the last 18 months. Each row is matched to the map by name and street number. Only the trade name, start date, street address and ZIP are requested and kept; phone, UBI, city account number and legal name are never requested, and rows with no trade name are dropped. A chain's new location may not get a new license.
 - **Kept from a place lookup:** popular times (hour and score), hours, price, the rating summary, and the service, amenity, crowd, highlight and offering groups. Reviews, photos and phone numbers are dropped before anything is cached.
 
+## Money check
+
+`money.py` answers one question: how many drinks cover the costs? `money_check(inputs)` is pure, and `web/lib/money.ts` is its twin, so the screens can recompute when an owner changes a number. Both give the same results to the cent on the five input sets in `tests/fixtures/money_cases.json` (`python -m unittest tests.test_money`, or `npm run test:money` in `web/`).
+
+- **Inputs.** Eleven numbers, each `{id, label, value, unit, source_url, editable, note}` and each saying where its default comes from: the drink price from the price tip; opening hours and days from the typical shop's posted hours; the hourly wage from Seattle's minimum wage (the calendar entry in `plays.py`); staff on a shift and extra late hours as labeled assumptions.
+- **Researched defaults.** Ingredient-and-cup cost, card fees and payroll taxes get a default only when two independent sources agree: two different sites whose figures overlap. The default sits in the middle of the overlap, both sources are cited, and the range they give is shown. `tools/money_sources.py` is the search log (Tavily, capped at 10 credits).
+- **Your numbers.** Rent and other fixed costs have no default. Without rent, the drinks-a-day figure is an "add your rent" state, never a guess.
+- **Outputs.** What a drink leaves, staff cost a month, fixed costs a month, drinks a day to cover the costs, drinks that pay for one more late hour (staff x wage x (1 + payroll taxes) / what a drink leaves), and the same check at 50 cents less and 50 cents more. Money is rounded to the cent; drinks are rounded up to the next whole drink.
+- **Evidence, not a forecast.** The late-hour figure sits next to the busy-hours late check and the count of reviews that mention opening hours or studying, under the line "This is the bar to clear, not a forecast." It never says how many drinks a shop will sell.
+
 ## Files
 
 | File | Role |
@@ -125,6 +135,7 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 | `enrich.py` | Live lookups with the offline guard: place details and popular times (SerpApi), new business licenses (Seattle open data) |
 | `extras.py` | Pure Python: busy hours, feature counts and new arrivals from those two stages |
 | `stakes.py` | Pure Python: stars at stake per theme (review table, ridge fit with shop fixed effects, bootstrap range, groups) |
+| `money.py` | Pure Python: the money check (inputs with their sources, break-even drinks, the late-hour bar). Twin: `web/lib/money.ts` |
 | `settings.py` | Every tunable number of the analysis: radius, review window, dip thresholds, stars-at-stake thresholds |
 | `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging |
 | `plays.py` | Local calendar, play catalog, play conditions |

@@ -48,6 +48,7 @@ export interface ReportView {
   busy_hours: BusyHours;
   features: Features;
   new_arrivals: NewArrivals;
+  money_check: MoneyCheck;
   this_week: ThisWeek;
   proof: PageProof;
   for_marketers: ForMarketers;
@@ -580,6 +581,116 @@ export interface NewArrival {
   on_maps: boolean;
   status_text: string;
   matched_shop: string | null;
+}
+/**
+ * What one drink earns and how many drinks cover the costs, for the default inputs. A bar to clear, not a forecast.
+ * The screens recompute it with web/lib/money.ts when the owner changes an input.
+ */
+export interface MoneyCheck {
+  /**
+   * False when a required input has no default in this run.
+   */
+  available: boolean;
+  state: "ok" | "add_rent" | "no_margin" | "missing_inputs";
+  summary: string;
+  line: string;
+  inputs: MoneyInput[];
+  outputs: MoneyOutput[];
+  /**
+   * The same check at 50 cents less, the current price and 50 cents more.
+   */
+  what_if: PriceWhatIf[];
+  late_evidence: LateEvidence;
+  notes: string[];
+}
+/**
+ * One number the money check starts from. Every one can be changed; each says where its default comes from.
+ */
+export interface MoneyInput {
+  id: string;
+  label: string;
+  /**
+   * Null when there is no default: the owner's own number.
+   */
+  value: number | null;
+  /**
+   * Ready to show, e.g. "$6.25" or "Your number".
+   */
+  shown: string;
+  unit: string;
+  source_url: string | null;
+  editable: boolean;
+  note: string;
+  /**
+   * run: from this report; law: a legal minimum; sources: two sources that agree; assumption: ours, labeled; yours: no default.
+   */
+  origin: "run" | "law" | "sources" | "assumption" | "yours";
+  /**
+   * For a number with no default: where the owner finds it.
+   */
+  hint: string | null;
+  /**
+   * What the two cited sources state, low to high.
+   */
+  range: MoneyRange | null;
+  sources: SourceLink[];
+  fetched_at: string | null;
+}
+export interface MoneyRange {
+  low: number;
+  high: number;
+  text: string;
+}
+export interface MoneyOutput {
+  id: string;
+  label: string;
+  /**
+   * Null unless state is ok.
+   */
+  value: number | null;
+  shown: string | null;
+  unit: string;
+  /**
+   * add_rent: needs the owner's rent, so there is no number to show.
+   */
+  state: "ok" | "add_rent" | "no_margin" | "missing_inputs";
+  sentence: string;
+}
+export interface PriceWhatIf {
+  price_change: number;
+  label: string;
+  drink_price: number;
+  margin_per_drink: number;
+  break_even_drinks_per_day: number | null;
+  staff_only_drinks_per_day: number | null;
+  late_hour_break_even_drinks: number | null;
+  sentence: string;
+}
+/**
+ * What sits next to the late-hour bar: evidence about late demand, never a sales forecast.
+ */
+export interface LateEvidence {
+  /**
+   * Always "This is the bar to clear, not a forecast."
+   */
+  line: string;
+  drinks_per_late_hour: number | null;
+  bar_sentence: string;
+  /**
+   * The busy-hours late check.
+   */
+  busy_sentence: string | null;
+  /**
+   * Busyness is relative to each shop's own peak, not visitor counts.
+   */
+  busy_note: string | null;
+  /**
+   * Reviews we counted that mention opening hours or studying.
+   */
+  mentions: number | null;
+  mentions_sentence: string | null;
+  open_late_sentence: string | null;
+  sources: DataSource[];
 }
 export interface ThisWeek {
   /**

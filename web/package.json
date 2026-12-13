@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:report": "node scripts/sync-report.mjs"
+    "sync:report": "node scripts/sync-report.mjs",
+    "test:money": "node --experimental-strip-types --no-warnings scripts/check-money.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

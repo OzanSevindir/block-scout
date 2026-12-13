@@ -3865,6 +3865,353 @@
    }
   ]
  },
+ "money_check": {
+  "available": true,
+  "state": "add_rent",
+  "summary": "A $6.25 drink leaves about $5.41 after ingredients, cup and card fees. Add your rent to see how many drinks a day cover your costs.",
+  "line": "This is the bar to clear, not a forecast.",
+  "inputs": [
+   {
+    "id": "drink_price",
+    "label": "Price of a drink",
+    "value": 6.25,
+    "shown": "$6.25",
+    "unit": "dollars",
+    "source_url": null,
+    "editable": true,
+    "note": "From the price tip in this report.",
+    "origin": "run",
+    "hint": null,
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   },
+   {
+    "id": "ingredient_and_cup_cost",
+    "label": "Ingredients and cup for a drink",
+    "value": 0.65,
+    "shown": "$0.65",
+    "unit": "dollars",
+    "source_url": "https://dojobusiness.com/blogs/news/boba-tea-food-cost",
+    "editable": true,
+    "note": "Two sources agree. These are wholesale prices, before waste and spills.",
+    "origin": "sources",
+    "hint": null,
+    "range": {
+     "low": 0.54,
+     "high": 1.0,
+     "text": "The two sources give $0.54 to $1.00."
+    },
+    "sources": [
+     {
+      "title": "What is the product cost for boba tea? (BusinessDojo)",
+      "url": "https://dojobusiness.com/blogs/news/boba-tea-food-cost"
+     },
+     {
+      "title": "How Much Does it Cost to Make a Cup of Bubble Tea? (Bubbleteaology)",
+      "url": "https://www.bubbleteaology.com/how-much-does-it-cost-to-make-a-cup-of-bubble-tea"
+     }
+    ],
+    "fetched_at": "2026-12-13"
+   },
+   {
+    "id": "card_fee_pct",
+    "label": "Card fees",
+    "value": 3.0,
+    "shown": "3%",
+    "unit": "percent",
+    "source_url": "https://paymentusa.com/blog/credit-card-processing-fees-small-business",
+    "editable": true,
+    "note": "Two sources agree, with every fee counted. A flat fee on each sale weighs more on small sales.",
+    "origin": "sources",
+    "hint": null,
+    "range": {
+     "low": 2.5,
+     "high": 3.5,
+     "text": "The two sources give 2.5% to 3.5%."
+    },
+    "sources": [
+     {
+      "title": "Credit Card Processing Fees for Small Business: What You Actually Pay (Payment USA)",
+      "url": "https://paymentusa.com/blog/credit-card-processing-fees-small-business"
+     },
+     {
+      "title": "Free Credit Card Processing for Small Business (Nickel)",
+      "url": "https://www.nickel.com/post/free-credit-card-processing-for-small-business"
+     }
+    ],
+    "fetched_at": "2026-12-13"
+   },
+   {
+    "id": "hourly_wage",
+    "label": "Hourly wage",
+    "value": 22.14,
+    "shown": "$22.14 an hour",
+    "unit": "dollars_per_hour",
+    "source_url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/",
+    "editable": true,
+    "note": "Seattle's minimum wage from Jan 1, 2027.",
+    "origin": "law",
+    "hint": null,
+    "range": null,
+    "sources": [
+     {
+      "title": "Seattle minimum wage rises to $22.14",
+      "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
+     }
+    ],
+    "fetched_at": null
+   },
+   {
+    "id": "payroll_overhead_pct",
+    "label": "Payroll taxes on top of wages",
+    "value": 10.0,
+    "shown": "10%",
+    "unit": "percent",
+    "source_url": "https://www.employeecostcalculator.com/blog/payroll-taxes-small-business-2026",
+    "editable": true,
+    "note": "Two sources agree. Payroll taxes only: workers' comp insurance and benefits come on top.",
+    "origin": "sources",
+    "hint": null,
+    "range": {
+     "low": 8.0,
+     "high": 14.0,
+     "text": "The two sources give 8% to 14%."
+    },
+    "sources": [
+     {
+      "title": "Understanding Payroll Taxes for Small Businesses in 2026 (Employee Cost Calculator)",
+      "url": "https://www.employeecostcalculator.com/blog/payroll-taxes-small-business-2026"
+     },
+     {
+      "title": "What Percentage of Expenses Should Payroll Be? (Hourly)",
+      "url": "https://hourly.io/post/what-percentage-of-expenses-should-payroll-be"
+     }
+    ],
+    "fetched_at": "2026-12-13"
+   },
+   {
+    "id": "staff_per_shift",
+    "label": "Staff on a shift",
+    "value": 2.0,
+    "shown": "2 people",
+    "unit": "people",
+    "source_url": null,
+    "editable": true,
+    "note": "Our assumption. Change it to your plan.",
+    "origin": "assumption",
+    "hint": null,
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   },
+   {
+    "id": "open_hours_per_day",
+    "label": "Hours open a day",
+    "value": 10.0,
+    "shown": "10 hours",
+    "unit": "hours",
+    "source_url": null,
+    "editable": true,
+    "note": "The typical shop here, from the posted hours of 19 shops.",
+    "origin": "run",
+    "hint": null,
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   },
+   {
+    "id": "days_open_per_week",
+    "label": "Days open a week",
+    "value": 7.0,
+    "shown": "7 days",
+    "unit": "days",
+    "source_url": null,
+    "editable": true,
+    "note": "The typical shop here, from the posted hours of 19 shops.",
+    "origin": "run",
+    "hint": null,
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   },
+   {
+    "id": "rent_per_month",
+    "label": "Rent",
+    "value": null,
+    "shown": "Your number",
+    "unit": "dollars_per_month",
+    "source_url": null,
+    "editable": true,
+    "note": "Your number.",
+    "origin": "yours",
+    "hint": "Use the monthly rent from your lease or from a listing you like, with shared building costs.",
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   },
+   {
+    "id": "other_fixed_per_month",
+    "label": "Other fixed costs",
+    "value": null,
+    "shown": "Your number",
+    "unit": "dollars_per_month",
+    "source_url": null,
+    "editable": true,
+    "note": "Your number.",
+    "origin": "yours",
+    "hint": "Add up a month of insurance, utilities, software, loan payments and licenses.",
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   },
+   {
+    "id": "late_extra_hours_per_day",
+    "label": "Extra late hours a night",
+    "value": 2.0,
+    "shown": "2 hours",
+    "unit": "hours",
+    "source_url": null,
+    "editable": true,
+    "note": "Our assumption: how much longer you stay open each night.",
+    "origin": "assumption",
+    "hint": null,
+    "range": null,
+    "sources": [],
+    "fetched_at": null
+   }
+  ],
+  "outputs": [
+   {
+    "id": "margin_per_drink",
+    "label": "What a drink leaves",
+    "value": 5.41,
+    "shown": "$5.41",
+    "unit": "dollars",
+    "state": "ok",
+    "sentence": "A $6.25 drink leaves about $5.41 after ingredients, cup and card fees."
+   },
+   {
+    "id": "labor_per_month",
+    "label": "Staff cost a month",
+    "value": 14774.76,
+    "shown": "$14,775 a month",
+    "unit": "dollars_per_month",
+    "state": "ok",
+    "sentence": "Staff cost about $14,775 a month, for 2 on a shift over 10 hours a day."
+   },
+   {
+    "id": "fixed_per_month",
+    "label": "Rent and other fixed costs a month",
+    "value": null,
+    "shown": null,
+    "unit": "dollars_per_month",
+    "state": "add_rent",
+    "sentence": "Add your rent to see your fixed costs."
+   },
+   {
+    "id": "break_even_drinks_per_day",
+    "label": "Drinks a day to cover your costs",
+    "value": null,
+    "shown": null,
+    "unit": "drinks_per_day",
+    "state": "add_rent",
+    "sentence": "Add your rent to see how many drinks a day cover your costs."
+   },
+   {
+    "id": "staff_only_drinks_per_day",
+    "label": "Drinks a day to pay the staff alone",
+    "value": 90.0,
+    "shown": "90 a day",
+    "unit": "drinks_per_day",
+    "state": "ok",
+    "sentence": "About 90 drinks a day pay for the staff alone. Rent comes on top."
+   },
+   {
+    "id": "late_hour_break_even_drinks",
+    "label": "Drinks to pay for one more late hour",
+    "value": 9.0,
+    "shown": "9 an hour",
+    "unit": "drinks_per_hour",
+    "state": "ok",
+    "sentence": "Each extra late hour needs about 9 drinks to pay for its staff."
+   },
+   {
+    "id": "late_night_break_even_drinks",
+    "label": "Extra drinks a night for the late hours",
+    "value": 18.0,
+    "shown": "18 a night",
+    "unit": "drinks_per_night",
+    "state": "ok",
+    "sentence": "Staying open 2 more hours needs about 18 extra drinks a night."
+   },
+   {
+    "id": "late_labor_per_month",
+    "label": "Staff cost of the late hours a month",
+    "value": 2954.95,
+    "shown": "$2,955 a month",
+    "unit": "dollars_per_month",
+    "state": "ok",
+    "sentence": "Those late hours add about $2,955 a month in staff cost."
+   }
+  ],
+  "what_if": [
+   {
+    "price_change": -0.5,
+    "label": "50 cents less",
+    "drink_price": 5.75,
+    "margin_per_drink": 4.93,
+    "break_even_drinks_per_day": null,
+    "staff_only_drinks_per_day": 99,
+    "late_hour_break_even_drinks": 10,
+    "sentence": "At $5.75 a drink leaves $4.93. The staff alone need about 99 drinks a day."
+   },
+   {
+    "price_change": 0.0,
+    "label": "Your price",
+    "drink_price": 6.25,
+    "margin_per_drink": 5.41,
+    "break_even_drinks_per_day": null,
+    "staff_only_drinks_per_day": 90,
+    "late_hour_break_even_drinks": 9,
+    "sentence": "At $6.25 a drink leaves $5.41. The staff alone need about 90 drinks a day."
+   },
+   {
+    "price_change": 0.5,
+    "label": "50 cents more",
+    "drink_price": 6.75,
+    "margin_per_drink": 5.9,
+    "break_even_drinks_per_day": null,
+    "staff_only_drinks_per_day": 83,
+    "late_hour_break_even_drinks": 9,
+    "sentence": "At $6.75 a drink leaves $5.90. The staff alone need about 83 drinks a day."
+   }
+  ],
+  "late_evidence": {
+   "line": "This is the bar to clear, not a forecast.",
+   "drinks_per_late_hour": 9,
+   "bar_sentence": "Each extra late hour needs about 9 drinks to pay for its staff.",
+   "busy_sentence": "From 9 PM to close, the 5 late shops with data run at about 64% of their own peak.",
+   "busy_note": "Busyness is relative to each shop's own peak, not visitor counts.",
+   "mentions": 25,
+   "mentions_sentence": "25 reviews we counted mention opening hours or studying. That is about 16 of every 100, each shop counted equally.",
+   "open_late_sentence": "Only 3 of 19 shops are open past 10 PM on weeknights.",
+   "sources": [
+    {
+     "name": "Google Search knowledge panel, popular times (SerpApi)",
+     "url": null,
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  "notes": [
+   "The defaults are starting points. Replace them with your own numbers.",
+   "Drinks are rounded up to the next whole drink.",
+   "A month counts as one twelfth of a year.",
+   "Staff cost covers opening hours only. Prep and closing time come on top.",
+   "Card fees are a share of the price, so they move with it."
+  ]
+ },
  "this_week": {
   "label": "Week of Dec 12, 2026, from the sample",
   "date_range": "Dec 12 to Dec 18, 2026",
@@ -4086,6 +4433,36 @@
      "title": "Seattle minimum wage rises to $22.14",
      "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
     }
+   ],
+   "money_check": [
+    {
+     "title": "What is the product cost for boba tea? (BusinessDojo)",
+     "url": "https://dojobusiness.com/blogs/news/boba-tea-food-cost"
+    },
+    {
+     "title": "How Much Does it Cost to Make a Cup of Bubble Tea? (Bubbleteaology)",
+     "url": "https://www.bubbleteaology.com/how-much-does-it-cost-to-make-a-cup-of-bubble-tea"
+    },
+    {
+     "title": "Credit Card Processing Fees for Small Business: What You Actually Pay (Payment USA)",
+     "url": "https://paymentusa.com/blog/credit-card-processing-fees-small-business"
+    },
+    {
+     "title": "Free Credit Card Processing for Small Business (Nickel)",
+     "url": "https://www.nickel.com/post/free-credit-card-processing-for-small-business"
+    },
+    {
+     "title": "Seattle minimum wage rises to $22.14",
+     "url": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/"
+    },
+    {
+     "title": "Understanding Payroll Taxes for Small Businesses in 2026 (Employee Cost Calculator)",
+     "url": "https://www.employeecostcalculator.com/blog/payroll-taxes-small-business-2026"
+    },
+    {
+     "title": "What Percentage of Expenses Should Payroll Be? (Hourly)",
+     "url": "https://hourly.io/post/what-percentage-of-expenses-should-payroll-be"
+    }
    ]
   },
   "single_review_wishes": [
@@ -4154,6 +4531,8 @@
    "Typical means the middle value: half the shops are above it and half below.",
    "Open late means open past 10 PM at least one night a week.",
    "Prices come from a shop's own menu when we found one. Delivery-app prices are marked.",
+   "A money check default needs two sources that agree. Anything else is your number or a labeled assumption.",
+   "The money check is a bar to clear, not a sales forecast.",
    "Excerpts are short quotes from public reviews, at most 3 per shop.",
    "We never show excerpts or alerts about staff, named people or hygiene.",
    "Recent ratings cover the 30 days before Dec 12, 2026.",

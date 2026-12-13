@@ -20,6 +20,10 @@ Busy hours, shop features and new arrivals come from the places and licenses sta
 its source and the date it was fetched. Busyness is relative to each shop's own peak, never a visitor count,
 and a feature Google does not list is shown as unknown, never as zero.
 
+Money check (money.py): what one drink earns and how many drinks cover a month or one more late hour, from
+inputs that each say where they come from. Rent has no default, so the daily figure asks for it instead of
+guessing. It sits next to the busy-hours late check and the late-hours mentions as a bar to clear, not a forecast.
+
 Numbers in a plain block are never typed by hand: they are named slots ("only {late_weeknight} of
 {shops_in_area} shops") that slots() fills from the run, and plain_digit_problems() fails on any typed digit.
 
@@ -42,6 +46,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import analyze as engine  # noqa: E402  (pure Python: the same rules the signals were computed with)
+import money as ledger  # noqa: E402  (pure Python: the money check; "money" here is the dollar formatter)
 DISCLAIMER = "Based on public reviews. A snapshot, not an endorsement or criticism."
 MAX_SENTENCE_WORDS = 19
 LATE_HOUR = "10 PM"
@@ -58,6 +63,8 @@ Direction = Literal["up", "down"]
 Level = Literal["strong", "fair", "thin"]
 Status = Literal["unusual_dip", "possible_dip", "steady", "quiet"]
 StakeCode = Literal["fix_first", "must_match", "low_stakes"]
+MoneyState = Literal["ok", "add_rent", "no_margin", "missing_inputs"]
+MoneyOrigin = Literal["run", "law", "sources", "assumption", "yours"]
 
 
 # ---------- the contract ----------
@@ -434,6 +441,78 @@ class NewArrivals(Model):
     sources: list[DataSource]
 
 
+class MoneyRange(Model):
+    low: float
+    high: float
+    text: str
+
+
+class MoneyInput(Model):
+    """One number the money check starts from. Every one can be changed; each says where its default comes from."""
+    id: str
+    label: str
+    value: Optional[float] = Field(description="Null when there is no default: the owner's own number.")
+    shown: str = Field(description='Ready to show, e.g. "$6.25" or "Your number".')
+    unit: str
+    source_url: Optional[str]
+    editable: bool
+    note: str
+    origin: MoneyOrigin = Field(description="run: from this report; law: a legal minimum; sources: two sources that agree; "
+                                            "assumption: ours, labeled; yours: no default.")
+    hint: Optional[str] = Field(description="For a number with no default: where the owner finds it.")
+    range: Optional[MoneyRange] = Field(description="What the two cited sources state, low to high.")
+    sources: list[SourceLink]
+    fetched_at: Optional[str]
+
+
+class MoneyOutput(Model):
+    id: str
+    label: str
+    value: Optional[float] = Field(description="Null unless state is ok.")
+    shown: Optional[str]
+    unit: str
+    state: MoneyState = Field(description="add_rent: needs the owner's rent, so there is no number to show.")
+    sentence: str
+
+
+class PriceWhatIf(Model):
+    price_change: float
+    label: str
+    drink_price: float
+    margin_per_drink: float
+    break_even_drinks_per_day: Optional[int]
+    staff_only_drinks_per_day: Optional[int]
+    late_hour_break_even_drinks: Optional[int]
+    sentence: str
+
+
+class LateEvidence(Model):
+    """What sits next to the late-hour bar: evidence about late demand, never a sales forecast."""
+    line: str = Field(description='Always "This is the bar to clear, not a forecast."')
+    drinks_per_late_hour: Optional[int]
+    bar_sentence: str
+    busy_sentence: Optional[str] = Field(description="The busy-hours late check.")
+    busy_note: Optional[str] = Field(description="Busyness is relative to each shop's own peak, not visitor counts.")
+    mentions: Optional[int] = Field(description="Reviews we counted that mention opening hours or studying.")
+    mentions_sentence: Optional[str]
+    open_late_sentence: Optional[str]
+    sources: list[DataSource]
+
+
+class MoneyCheck(Model):
+    """What one drink earns and how many drinks cover the costs, for the default inputs. A bar to clear, not a forecast.
+    The screens recompute it with web/lib/money.ts when the owner changes an input."""
+    available: bool = Field(description="False when a required input has no default in this run.")
+    state: MoneyState
+    summary: str
+    line: str
+    inputs: list[MoneyInput]
+    outputs: list[MoneyOutput]
+    what_if: list[PriceWhatIf] = Field(description="The same check at 50 cents less, the current price and 50 cents more.")
+    late_evidence: LateEvidence
+    notes: list[str]
+
+
 class PageProof(Model):
     sources_by_section: dict[str, list[SourceLink]]
     single_review_wishes: list[Wish] = Field(description="Wishes only 1 review asks for: for the proof drawer, not the Customers list.")
@@ -496,6 +575,7 @@ class ReportView(Model):
     busy_hours: BusyHours
     features: Features
     new_arrivals: NewArrivals
+    money_check: MoneyCheck
     this_week: ThisWeek
     proof: PageProof
     for_marketers: ForMarketers
@@ -1054,6 +1134,10 @@ def slots(f: Facts) -> dict[str, str]:
     if tip:
         put("our_price", money(tip.our_price))
         put("typical_price", money(tip.typical_price))
+    cash = ledger.money_check(money_inputs(f, tip))              # the money check, for its default inputs
+    put("drink_margin", None if cash["margin_per_drink"] is None else money(cash["margin_per_drink"]))
+    put("late_hour_drinks", cash["late_hour_break_even_drinks"])
+    put("staff_only_drinks", cash["staff_only_drinks_per_day"])
     diet = (f.claims.get("menu:diet") or {}).get("raw")
     if diet:
         put("menus_checked", diet["menus"])
@@ -1678,6 +1762,131 @@ def new_arrivals(f: Facts) -> NewArrivals:
                                            fetched_at=x.get("fetched_at"))])
 
 
+MONEY_OUTPUTS = [   # id, label, unit
+    ("margin_per_drink", "What a drink leaves", "dollars"),
+    ("labor_per_month", "Staff cost a month", "dollars_per_month"),
+    ("fixed_per_month", "Rent and other fixed costs a month", "dollars_per_month"),
+    ("break_even_drinks_per_day", "Drinks a day to cover your costs", "drinks_per_day"),
+    ("staff_only_drinks_per_day", "Drinks a day to pay the staff alone", "drinks_per_day"),
+    ("late_hour_break_even_drinks", "Drinks to pay for one more late hour", "drinks_per_hour"),
+    ("late_night_break_even_drinks", "Extra drinks a night for the late hours", "drinks_per_night"),
+    ("late_labor_per_month", "Staff cost of the late hours a month", "dollars_per_month"),
+]
+MONEY_STATE_WORDS = {"no_margin": "At this price a drink does not cover its own costs.",
+                     "missing_inputs": "Fill in every number above to see this."}
+MONEY_NOTES = [
+    "The defaults are starting points. Replace them with your own numbers.",
+    "Drinks are rounded up to the next whole drink.",
+    "A month counts as one twelfth of a year.",
+    "Staff cost covers opening hours only. Prep and closing time come on top.",
+    "Card fees are a share of the price, so they move with it.",
+]
+
+
+def dollars(x: float) -> str:
+    return f"${half_up(x):,}"
+
+
+def plural(n: float, word: str) -> str:
+    return f"{n:g} {word}" if n == 1 else f"{n:g} {word}s"
+
+
+def money_shown(value: float | None, unit: str) -> str | None:
+    if value is None:
+        return None
+    return {"dollars": money(value), "percent": f"{value:g}%", "dollars_per_hour": f"{money(value)} an hour",
+            "dollars_per_month": f"{dollars(value)} a month", "people": plural(value, "person") if value == 1 else f"{value:g} people",
+            "hours": plural(value, "hour"), "days": plural(value, "day"),
+            "drinks_per_day": f"{value:g} a day", "drinks_per_hour": f"{value:g} an hour",
+            "drinks_per_night": f"{value:g} a night"}.get(unit, f"{value:g}")
+
+
+def money_inputs(f: Facts, tip: PriceTip | None) -> list[dict]:
+    """The money check's inputs for this run: the price tip, the typical shop's posted hours, and the defaults."""
+    return ledger.default_inputs(tip.our_price if tip else None, engine.extras.typical_week(f.universe))
+
+
+def money_check(f: Facts, tip: PriceTip | None, busy: BusyHours) -> MoneyCheck:
+    """The money check for the default inputs. Arithmetic is money.py's; this only puts it into sentences."""
+    rows = money_inputs(f, tip)
+    res, v = ledger.money_check(rows), ledger.values(rows)
+    status = res["status"]
+
+    def view_range(row: dict) -> MoneyRange | None:
+        r = row.get("range")
+        if not r:
+            return None
+        low, high = money_shown(r["low"], row["unit"]), money_shown(r["high"], row["unit"])
+        return MoneyRange(low=r["low"], high=r["high"], text=f"The two sources give {low} to {high}.")
+
+    inputs = [MoneyInput(id=r["id"], label=r["label"], value=r["value"], unit=r["unit"], source_url=r["source_url"],
+                         shown=money_shown(r["value"], r["unit"]) or "Your number", editable=r["editable"],
+                         note=r["note"] or "Your number.", origin=r["origin"], hint=r["hint"], range=view_range(r),
+                         sources=[SourceLink(**x) for x in r["sources"]], fetched_at=r["fetched_at"]) for r in rows]
+
+    staff, hours, late = v["staff_per_shift"], v["open_hours_per_day"], v["late_extra_hours_per_day"]
+    words = {    # what each output says when it has a number
+        "margin_per_drink": lambda x: f"A {money(v['drink_price'])} drink leaves about {money(x)} after ingredients, cup and card fees.",
+        "labor_per_month": lambda x: f"Staff cost about {dollars(x)} a month, for {staff:g} on a shift over {plural(hours, 'hour')} a day.",
+        "fixed_per_month": lambda x: f"Rent and other fixed costs come to {dollars(x)} a month.",
+        "break_even_drinks_per_day": lambda x: f"You need about {x} drinks a day to cover staff, rent and other fixed costs.",
+        "staff_only_drinks_per_day": lambda x: f"About {x} drinks a day pay for the staff alone. Rent comes on top.",
+        "late_hour_break_even_drinks": lambda x: f"Each extra late hour needs about {x} drinks to pay for its staff.",
+        "late_night_break_even_drinks": lambda x: f"Staying open {plural(late, 'more hour')} needs about {x} extra drinks a night.",
+        "late_labor_per_month": lambda x: f"Those late hours add about {dollars(x)} a month in staff cost.",
+    }
+    needs_rent = {"fixed_per_month": "Add your rent to see your fixed costs.",
+                  "break_even_drinks_per_day": "Add your rent to see how many drinks a day cover your costs."}
+    outputs = []
+    for oid, label, unit in MONEY_OUTPUTS:
+        value = res.get(oid)
+        if value is not None:
+            state, sentence = "ok", words[oid](value)
+        elif status == "missing_inputs" or (status == "ok" and oid.startswith("late_")):
+            state, sentence = "missing_inputs", MONEY_STATE_WORDS["missing_inputs"]
+        elif oid in needs_rent and v["rent_per_month"] is None:
+            state, sentence = "add_rent", needs_rent[oid]
+        elif status == "no_margin":
+            state, sentence = "no_margin", MONEY_STATE_WORDS["no_margin"]
+        else:
+            state, sentence = "missing_inputs", MONEY_STATE_WORDS["missing_inputs"]
+        outputs.append(MoneyOutput(id=oid, label=label, value=value, shown=money_shown(value, unit), unit=unit,
+                                   state=state, sentence=sentence))
+    by_id = {o.id: o for o in outputs}
+
+    what_if = []
+    for row in res["what_if"]:
+        step, bar = row["price_change"], row["late_hour_break_even_drinks"]
+        label = "Your price" if step == 0 else f"{half_up(abs(step) * 100)} cents {'less' if step < 0 else 'more'}"
+        leaves = f"At {money(row['drink_price'])} a drink leaves {money(row['margin_per_drink'])}"
+        sentence = (MONEY_STATE_WORDS["no_margin"] if bar is None
+                    else f"{leaves}, so about {row['break_even_drinks_per_day']} drinks a day cover your costs."
+                    if row["break_even_drinks_per_day"] is not None
+                    else f"{leaves}. The staff alone need about {row['staff_only_drinks_per_day']} drinks a day.")
+        what_if.append(PriceWhatIf(label=label, sentence=sentence, **row))
+
+    gap = f.supply.get("hours:late_night") or {}
+    mentions, rate = gap.get("mentions"), gap.get("mentions_per_100_reviews")
+    evidence = LateEvidence(
+        line=ledger.BAR_LINE, drinks_per_late_hour=res["late_hour_break_even_drinks"],
+        bar_sentence=by_id["late_hour_break_even_drinks"].sentence,
+        busy_sentence=busy.late_sentence, busy_note=busy.note if busy.late_sentence else None,
+        mentions=mentions,
+        mentions_sentence=(f"{mentions} reviews we counted mention opening hours or studying."
+                           + (f" That is about {half_up(rate)} of every 100, each shop counted equally." if rate else "")
+                           if mentions else None),
+        open_late_sentence=(f"Only {gap['shops_open']} of {gap['shops']} shops are open past {LATE_HOUR} on weeknights."
+                            if gap.get("shops") else None),
+        sources=busy.sources if busy.late_sentence else [])
+
+    margin = by_id["margin_per_drink"]
+    daily = by_id["break_even_drinks_per_day"]
+    summary = (MONEY_STATE_WORDS["missing_inputs"].replace("above ", "") if status == "missing_inputs"
+               else f"{margin.sentence} {daily.sentence if status != 'no_margin' else MONEY_STATE_WORDS['no_margin']}")
+    return MoneyCheck(available=status != "missing_inputs", state=status, summary=summary, line=ledger.BAR_LINE,
+                      inputs=inputs, outputs=outputs, what_if=what_if, late_evidence=evidence, notes=MONEY_NOTES)
+
+
 def this_week(f: Facts, w: Words) -> ThisWeek:
     calendar = []
     for ev in sorted((e for e in f.sig.get("calendar_next_30d") or [] if e.get("source_url") and as_date(e.get("start"))),
@@ -1777,6 +1986,8 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         "Typical means the middle value: half the shops are above it and half below.",
         f"Open late means open past {LATE_HOUR} at least one night a week.",
         "Prices come from a shop's own menu when we found one. Delivery-app prices are marked.",
+        "A money check default needs two sources that agree. Anything else is your number or a labeled assumption.",
+        "The money check is a bar to clear, not a sales forecast.",
         "Excerpts are short quotes from public reviews, at most 3 per shop.",
         "We never show excerpts or alerts about staff, named people or hygiene.",
         f"Recent ratings cover the 30 days before {md(f.today)}, {f.today.year}.",
@@ -1827,14 +2038,18 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
     # a wish only one review asks for is not a pattern: it moves from the Customers list to the proof drawer
     single = [x for x in said.wishes if x.count < 2]
     said = said.model_copy(update={"wishes": [x for x in said.wishes if x.count >= 2]})
+    busy = busy_hours(f)
+    cash = money_check(f, tip, busy)
+    proof = page_proof(f, w, week, tip, single)
+    proof.sources_by_section["money_check"] = unique([s for i in cash.inputs for s in i.sources])
     return ReportView(
         concept=f.concept, area=f.area, **verdict_block(f, w),
         reasons=reasons(f, w), recipe=steps, watch_outs=watch_outs(f, w), price_tip=tip,
         area_center=LatLon(lat=round(center[0], 6), lon=round(center[1], 6)) if center else None,
         area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"),
         rival_groups=rival_groups(f), rivals=rivals(f, w), also_nearby=also_nearby(f),
-        customers=said, stars_at_stake=stars_at_stake(f), busy_hours=busy_hours(f), features=features(f),
-        new_arrivals=new_arrivals(f), this_week=week, proof=page_proof(f, w, week, tip, single),
+        customers=said, stars_at_stake=stars_at_stake(f), busy_hours=busy, features=features(f),
+        new_arrivals=new_arrivals(f), money_check=cash, this_week=week, proof=proof,
         for_marketers=for_marketers(f, play_ids))
 
 
@@ -1842,7 +2057,8 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
 
 SKIP_KEYS = {"url", "id", "group", "verdict", "timing", "kind", "effect", "trend", "source", "month", "sentiment",
              "snapshot_date", "concept", "area", "name", "rival", "item", "depth", "level", "unit", "status",
-             "address", "zip", "since", "zips", "fetched_at", "license_start", "matched_shop", "shop", "day"}
+             "address", "zip", "since", "zips", "fetched_at", "license_start", "matched_shop", "shop", "day",
+             "state", "origin", "source_url"}
 
 
 def copy_strings(view: ReportView | dict):
@@ -2136,6 +2352,28 @@ def render_text(view: ReportView) -> str:
     for x in na.arrivals:
         add(f"    {x.name}: license from {x.started}, {x.address} {x.zip}. {x.status_text}.")
     add(f"  Sources: {sources(na.sources)}")
+    mc = view.money_check
+    add("\nMONEY CHECK")
+    add(f"  {mc.summary}")
+    add("  Inputs")
+    for x in mc.inputs:
+        where = f"  [{x.range.text}]" if x.range else ""
+        add(f"    {x.label}: {x.shown}  ({x.origin}) {x.note}{where}" + (f" Hint: {x.hint}" if x.hint else ""))
+        for src in x.sources:
+            add(f"        source: {src.title}")
+    add("  Outputs")
+    for x in mc.outputs:
+        add(f"    [{x.state}] {x.sentence}")
+    add("  Price what-if")
+    for x in mc.what_if:
+        add(f"    {x.label}: {x.sentence}")
+    le = mc.late_evidence
+    add(f"  Late hours: {le.bar_sentence} {le.line}")
+    for line in (le.open_late_sentence, le.busy_sentence, le.busy_note, le.mentions_sentence):
+        if line:
+            add(f"    {line}")
+    for n in mc.notes:
+        add(f"  - {n}")
     wk = view.this_week
     add(f"\nTHIS WEEK: {wk.label} ({wk.date_range})")
     add("  Calendar")

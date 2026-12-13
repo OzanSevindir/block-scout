@@ -22,6 +22,7 @@ sys.path[:0] = [ROOT, os.path.join(ROOT, "tools")]
 
 try:
     import export_report
+    import money as ledger
     import viewmodel as vm
     READY = True
 except ImportError:  # pydantic not installed
@@ -81,6 +82,13 @@ MAY_BE_EMPTY = [
     (r"\.features\.(counts\[\d+\]|study_friendly)\.shops$", "Google's listings did not say: unknown, never zero"),
     (r"\.new_arrivals\.arrivals\[\d+\]\.matched_shop$", "the license matches no shop our map search listed"),
     (r"\.fluke\.compared_with$", "too little history of the same source to compare with"),
+    (r"\.money_check\.inputs\[\d+\]\.value$", "rent and other fixed costs have no default: the owner's own number"),
+    (r"\.money_check\.inputs\[\d+\]\.hint$", "only a number with no default needs a hint on where to find it"),
+    (r"\.money_check\.inputs\[\d+\]\.(range|fetched_at)$", "only a researched default has a range from two sources"),
+    (r"\.money_check\.inputs\[\d+\]\.(source_url|sources)$", "from this report, our labeled assumption, or the owner's own number"),
+    (r"\.money_check\.outputs\[\d+\]\.(value|shown)$", "needs the owner's rent: the state says add_rent"),
+    (r"\.money_check\.what_if\[\d+\]\.break_even_drinks_per_day$", "needs the owner's rent"),
+    (r"\.money_check\.late_evidence\.sources\[\d+\]\.url$", "a SerpApi lookup has no public page to link to"),
 ]
 
 
@@ -546,6 +554,103 @@ class BusyFeaturesArrivalsTest(Base):
         self.assertEqual((view.busy_hours.available, view.features.available, view.new_arrivals.available), (False, False, False))
         self.assertEqual(view.new_arrivals.summary, "Not collected for this run.")
         self.assertEqual(vm.copy_problems(view), [])
+
+
+class MoneyCheckTest(Base):
+    """E4: the money check for the sample's defaults. A bar to clear, not a forecast."""
+
+    def test_the_eleven_inputs_say_where_they_come_from(self):
+        mc = self.view.money_check
+        self.assertEqual([i.id for i in mc.inputs], ledger.INPUT_IDS)
+        by = {i.id: i for i in mc.inputs}
+        self.assertEqual(by["drink_price"].value, self.view.price_tip.our_price)             # from the price tip
+        self.assertEqual((by["hourly_wage"].value, by["hourly_wage"].origin), (22.14, "law"))
+        self.assertIn("kiro7.com", by["hourly_wage"].source_url)                             # the calendar entry in plays.py
+        self.assertEqual((by["open_hours_per_day"].value, by["days_open_per_week"].value), (10.0, 7.0))
+        self.assertIn(f"posted hours of {len(self.view.rivals)} shops", by["open_hours_per_day"].note)
+        for key in ("ingredient_and_cup_cost", "card_fee_pct", "payroll_overhead_pct"):
+            i = by[key]
+            self.assertEqual((i.origin, len(i.sources)), ("sources", 2), key)
+            self.assertTrue(i.range.low <= i.value <= i.range.high and i.fetched_at, key)
+            self.assertTrue(i.note.startswith("Two sources agree"), key)
+            self.assertTrue(i.range.text.startswith("The two sources give "), key)
+        for key in ("staff_per_shift", "late_extra_hours_per_day"):
+            self.assertEqual(by[key].origin, "assumption")
+            self.assertTrue(by[key].note.startswith("Our assumption"), key)
+        for i in mc.inputs:
+            self.assertTrue(i.editable and i.note and i.shown, i.id)
+            self.assertEqual(i.source_url, i.sources[0].url if i.sources else None, i.id)
+
+    def test_rent_has_no_default_so_the_daily_number_asks_for_it(self):
+        mc = self.view.money_check
+        by_in, by_out = {i.id: i for i in mc.inputs}, {o.id: o for o in mc.outputs}
+        for key in ("rent_per_month", "other_fixed_per_month"):
+            self.assertIsNone(by_in[key].value)
+            self.assertEqual((by_in[key].shown, by_in[key].origin), ("Your number", "yours"))
+            self.assertTrue(by_in[key].hint)
+        self.assertEqual((mc.available, mc.state), (True, "add_rent"))
+        daily = by_out["break_even_drinks_per_day"]
+        self.assertEqual((daily.value, daily.shown, daily.state), (None, None, "add_rent"))
+        self.assertEqual(daily.sentence, "Add your rent to see how many drinks a day cover your costs.")
+        self.assertEqual(by_out["fixed_per_month"].state, "add_rent")
+        self.assertTrue(mc.summary.endswith(daily.sentence))
+        self.assertTrue(all(x.break_even_drinks_per_day is None for x in mc.what_if))
+        self.assertNotRegex(daily.sentence + by_out["fixed_per_month"].sentence, r"\d")       # no number is hinted at
+
+    def test_outputs_are_the_engines_numbers_for_those_inputs(self):
+        mc = self.view.money_check
+        res = ledger.money_check({i.id: i.value for i in mc.inputs})
+        for o in mc.outputs:
+            self.assertEqual(o.value, res[o.id], o.id)
+            self.assertEqual(o.state == "ok", o.value is not None, o.id)
+        by = {o.id: o for o in mc.outputs}
+        # 6.25 - 0.65 - 3% of 6.25 (0.1875) = 5.4125;  2 x 22.14 x 1.10 = 48.708 an hour;  48.708 / 5.4125 = 8.999
+        self.assertEqual((by["margin_per_drink"].value, by["late_hour_break_even_drinks"].value), (5.41, 9))
+        self.assertEqual(by["labor_per_month"].value, 14774.76)                             # 48.708 x 10 hours x 7 x 52 / 12 days
+        self.assertEqual((by["staff_only_drinks_per_day"].value, by["late_night_break_even_drinks"].value), (90, 18))
+        self.assertEqual(by["late_hour_break_even_drinks"].sentence, "Each extra late hour needs about 9 drinks to pay for its staff.")
+        self.assertEqual(by["staff_only_drinks_per_day"].sentence, "About 90 drinks a day pay for the staff alone. Rent comes on top.")
+        self.assertEqual([(x.price_change, x.label, x.drink_price) for x in mc.what_if],
+                         [(-0.5, "50 cents less", 5.75), (0.0, "Your price", 6.25), (0.5, "50 cents more", 6.75)])
+        self.assertEqual([x.model_dump(exclude={"label", "sentence"}) for x in mc.what_if], res["what_if"])
+        margins = [x.margin_per_drink for x in mc.what_if]
+        self.assertEqual(margins, sorted(margins))                                          # a higher price leaves more
+
+    def test_late_hours_sit_next_to_evidence_not_a_forecast(self):
+        le, busy = self.view.money_check.late_evidence, self.view.busy_hours
+        self.assertEqual(le.line, "This is the bar to clear, not a forecast.")
+        self.assertEqual(self.view.money_check.line, le.line)
+        self.assertEqual((le.drinks_per_late_hour, le.busy_sentence, le.busy_note), (9, busy.late_sentence, busy.note))
+        gap = next(g for g in self.sample["stages"]["signals"]["data"]["supply_gaps"] if g["id"] == "hours:late_night")
+        self.assertEqual(le.mentions, gap["mentions"])
+        self.assertTrue(le.mentions_sentence.startswith(f"{gap['mentions']} reviews we counted mention opening hours or studying."))
+        self.assertEqual(le.open_late_sentence, f"Only {gap['shops_open']} of {gap['shops']} shops are open past 10 PM on weeknights.")
+        self.assertEqual(le.sources, busy.sources)
+        text = json.dumps(self.data["money_check"]).lower()
+        for word in ("forecast sales", "you will sell", "expected sales", "expect to sell", "projected", "revenue of"):
+            self.assertNotIn(word, text)
+
+    def test_missing_defaults_switch_the_check_off_instead_of_guessing(self):
+        bare = copy.deepcopy(self.sample)
+        for p in bare["stages"]["competitors"]["data"]["universe"]:
+            p.pop("hours_week", None)
+        mc = vm.build_report_view(bare, self.plain).money_check
+        self.assertEqual((mc.available, mc.state, mc.what_if), (False, "missing_inputs", []))
+        self.assertTrue(all(o.value is None and o.state == "missing_inputs" for o in mc.outputs))
+        self.assertEqual({i.id for i in mc.inputs if i.value is None},
+                         {"open_hours_per_day", "days_open_per_week", "rent_per_month", "other_fixed_per_month"})
+
+    def test_sources_are_listed_in_the_proof_drawer(self):
+        links = self.view.proof.sources_by_section["money_check"]
+        self.assertEqual(len(links), 7)                                    # two each for the three researched defaults, one for the wage
+        self.assertEqual(len({ledger.site(x.url) for x in links}), 7)
+        notes = " ".join(self.view.proof.method_notes)
+        self.assertIn("A money check default needs two sources that agree.", notes)
+        self.assertIn("The money check is a bar to clear, not a sales forecast.", notes)
+
+    def test_slots_carry_the_money_check_for_the_plain_copy(self):
+        s = vm.slots(vm.Facts(self.sample, from_sample=True))
+        self.assertEqual((s["drink_margin"], s["late_hour_drinks"], s["staff_only_drinks"]), ("$5.41", "9", "90"))
 
 
 class StarsAtStakeTest(Base):

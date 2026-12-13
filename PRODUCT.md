@@ -69,6 +69,7 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 - The UI never invents or rewrites numbers, prices, names or quotes. Unknown values are null and shown as unknown.
 - `web/lib/report.ts` and the sample JSON are generated (`npm run sync:report`); they are never edited by hand.
 - No API calls from the web app in the sample build.
+- The money check is the one place the UI computes: `web/lib/money.ts` reruns the same arithmetic as `money.py` when an owner changes an input. Rent and other fixed costs are the owner's numbers and never get a default. Its results are a bar to clear, not a forecast: no line says how many drinks a shop will sell.
 
 ## Brand Commitments
 

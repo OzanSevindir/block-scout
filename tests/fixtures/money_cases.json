@@ -1,0 +1,271 @@
+{
+ "about": "Five input sets for the money check. 'expected' is what money.py gives; web/lib/money.ts must give the same, to the cent. If the arithmetic changes on purpose, rewrite the expected blocks from money.money_check and re-check the hand-worked case in tests/test_money.py.",
+ "cases": [
+  {
+   "name": "sample_defaults_no_rent",
+   "inputs": {
+    "drink_price": 6.25,
+    "ingredient_and_cup_cost": 0.65,
+    "card_fee_pct": 3.0,
+    "hourly_wage": 22.14,
+    "payroll_overhead_pct": 10.0,
+    "staff_per_shift": 2,
+    "open_hours_per_day": 10.0,
+    "days_open_per_week": 7,
+    "rent_per_month": null,
+    "other_fixed_per_month": null,
+    "late_extra_hours_per_day": 2
+   },
+   "expected": {
+    "status": "add_rent",
+    "missing": [],
+    "assumed_zero": [],
+    "margin_per_drink": 5.41,
+    "labor_per_month": 14774.76,
+    "fixed_per_month": null,
+    "costs_per_month": null,
+    "break_even_drinks_per_day": null,
+    "staff_only_drinks_per_day": 90,
+    "late_hour_cost": 48.71,
+    "late_hour_break_even_drinks": 9,
+    "late_night_break_even_drinks": 18,
+    "late_labor_per_month": 2954.95,
+    "what_if": [
+     {
+      "price_change": -0.5,
+      "drink_price": 5.75,
+      "margin_per_drink": 4.93,
+      "break_even_drinks_per_day": null,
+      "staff_only_drinks_per_day": 99,
+      "late_hour_break_even_drinks": 10
+     },
+     {
+      "price_change": 0.0,
+      "drink_price": 6.25,
+      "margin_per_drink": 5.41,
+      "break_even_drinks_per_day": null,
+      "staff_only_drinks_per_day": 90,
+      "late_hour_break_even_drinks": 9
+     },
+     {
+      "price_change": 0.5,
+      "drink_price": 6.75,
+      "margin_per_drink": 5.9,
+      "break_even_drinks_per_day": null,
+      "staff_only_drinks_per_day": 83,
+      "late_hour_break_even_drinks": 9
+     }
+    ]
+   }
+  },
+  {
+   "name": "round_numbers_hand_checked",
+   "inputs": {
+    "drink_price": 5.0,
+    "ingredient_and_cup_cost": 0.9,
+    "card_fee_pct": 2,
+    "hourly_wage": 20,
+    "payroll_overhead_pct": 10,
+    "staff_per_shift": 2,
+    "open_hours_per_day": 10,
+    "days_open_per_week": 6,
+    "rent_per_month": 4000,
+    "other_fixed_per_month": 1160,
+    "late_extra_hours_per_day": 2
+   },
+   "expected": {
+    "status": "ok",
+    "missing": [],
+    "assumed_zero": [],
+    "margin_per_drink": 4.0,
+    "labor_per_month": 11440.0,
+    "fixed_per_month": 5160.0,
+    "costs_per_month": 16600.0,
+    "break_even_drinks_per_day": 160,
+    "staff_only_drinks_per_day": 110,
+    "late_hour_cost": 44.0,
+    "late_hour_break_even_drinks": 11,
+    "late_night_break_even_drinks": 22,
+    "late_labor_per_month": 2288.0,
+    "what_if": [
+     {
+      "price_change": -0.5,
+      "drink_price": 4.5,
+      "margin_per_drink": 3.51,
+      "break_even_drinks_per_day": 182,
+      "staff_only_drinks_per_day": 126,
+      "late_hour_break_even_drinks": 13
+     },
+     {
+      "price_change": 0.0,
+      "drink_price": 5.0,
+      "margin_per_drink": 4.0,
+      "break_even_drinks_per_day": 160,
+      "staff_only_drinks_per_day": 110,
+      "late_hour_break_even_drinks": 11
+     },
+     {
+      "price_change": 0.5,
+      "drink_price": 5.5,
+      "margin_per_drink": 4.49,
+      "break_even_drinks_per_day": 143,
+      "staff_only_drinks_per_day": 98,
+      "late_hour_break_even_drinks": 10
+     }
+    ]
+   }
+  },
+  {
+   "name": "awkward_decimals_with_rent",
+   "inputs": {
+    "drink_price": 6.35,
+    "ingredient_and_cup_cost": 0.87,
+    "card_fee_pct": 2.75,
+    "hourly_wage": 22.14,
+    "payroll_overhead_pct": 11.5,
+    "staff_per_shift": 2.5,
+    "open_hours_per_day": 10.5,
+    "days_open_per_week": 6,
+    "rent_per_month": 6480.5,
+    "other_fixed_per_month": 1234.56,
+    "late_extra_hours_per_day": 1.5
+   },
+   "expected": {
+    "status": "ok",
+    "missing": [],
+    "assumed_zero": [],
+    "margin_per_drink": 5.31,
+    "labor_per_month": 16848.26,
+    "fixed_per_month": 7715.06,
+    "costs_per_month": 24563.32,
+    "break_even_drinks_per_day": 179,
+    "staff_only_drinks_per_day": 123,
+    "late_hour_cost": 61.72,
+    "late_hour_break_even_drinks": 12,
+    "late_night_break_even_drinks": 18,
+    "late_labor_per_month": 2406.89,
+    "what_if": [
+     {
+      "price_change": -0.5,
+      "drink_price": 5.85,
+      "margin_per_drink": 4.82,
+      "break_even_drinks_per_day": 197,
+      "staff_only_drinks_per_day": 135,
+      "late_hour_break_even_drinks": 13
+     },
+     {
+      "price_change": 0.0,
+      "drink_price": 6.35,
+      "margin_per_drink": 5.31,
+      "break_even_drinks_per_day": 179,
+      "staff_only_drinks_per_day": 123,
+      "late_hour_break_even_drinks": 12
+     },
+     {
+      "price_change": 0.5,
+      "drink_price": 6.85,
+      "margin_per_drink": 5.79,
+      "break_even_drinks_per_day": 164,
+      "staff_only_drinks_per_day": 112,
+      "late_hour_break_even_drinks": 11
+     }
+    ]
+   }
+  },
+  {
+   "name": "no_margin_today_and_no_other_fixed",
+   "inputs": {
+    "drink_price": 0.45,
+    "ingredient_and_cup_cost": 0.5,
+    "card_fee_pct": 3,
+    "hourly_wage": 22.14,
+    "payroll_overhead_pct": 10,
+    "staff_per_shift": 1,
+    "open_hours_per_day": 8,
+    "days_open_per_week": 5,
+    "rent_per_month": 3000,
+    "other_fixed_per_month": null,
+    "late_extra_hours_per_day": null
+   },
+   "expected": {
+    "status": "no_margin",
+    "missing": [],
+    "assumed_zero": [
+     "other_fixed_per_month"
+    ],
+    "margin_per_drink": -0.06,
+    "labor_per_month": 4221.36,
+    "fixed_per_month": 3000.0,
+    "costs_per_month": 7221.36,
+    "break_even_drinks_per_day": null,
+    "staff_only_drinks_per_day": null,
+    "late_hour_cost": 24.35,
+    "late_hour_break_even_drinks": null,
+    "late_night_break_even_drinks": null,
+    "late_labor_per_month": null,
+    "what_if": [
+     {
+      "price_change": -0.5,
+      "drink_price": -0.05,
+      "margin_per_drink": -0.55,
+      "break_even_drinks_per_day": null,
+      "staff_only_drinks_per_day": null,
+      "late_hour_break_even_drinks": null
+     },
+     {
+      "price_change": 0.0,
+      "drink_price": 0.45,
+      "margin_per_drink": -0.06,
+      "break_even_drinks_per_day": null,
+      "staff_only_drinks_per_day": null,
+      "late_hour_break_even_drinks": null
+     },
+     {
+      "price_change": 0.5,
+      "drink_price": 0.95,
+      "margin_per_drink": 0.42,
+      "break_even_drinks_per_day": 791,
+      "staff_only_drinks_per_day": 463,
+      "late_hour_break_even_drinks": 58
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing_and_invalid_inputs",
+   "inputs": {
+    "drink_price": 6.25,
+    "ingredient_and_cup_cost": 0.65,
+    "card_fee_pct": 3.0,
+    "hourly_wage": null,
+    "payroll_overhead_pct": 10.0,
+    "staff_per_shift": -1,
+    "open_hours_per_day": 10.0,
+    "days_open_per_week": 9,
+    "rent_per_month": "ask the landlord",
+    "other_fixed_per_month": 900,
+    "late_extra_hours_per_day": 2
+   },
+   "expected": {
+    "status": "missing_inputs",
+    "missing": [
+     "hourly_wage",
+     "staff_per_shift",
+     "days_open_per_week"
+    ],
+    "assumed_zero": [],
+    "margin_per_drink": null,
+    "labor_per_month": null,
+    "fixed_per_month": null,
+    "costs_per_month": null,
+    "break_even_drinks_per_day": null,
+    "staff_only_drinks_per_day": null,
+    "late_hour_cost": null,
+    "late_hour_break_even_drinks": null,
+    "late_night_break_even_drinks": null,
+    "late_labor_per_month": null,
+    "what_if": []
+   }
+  }
+ ]
+}

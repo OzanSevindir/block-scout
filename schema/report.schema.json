@@ -897,6 +897,110 @@
    "title": "LatLon",
    "type": "object"
   },
+  "LateEvidence": {
+   "additionalProperties": false,
+   "description": "What sits next to the late-hour bar: evidence about late demand, never a sales forecast.",
+   "properties": {
+    "line": {
+     "description": "Always \"This is the bar to clear, not a forecast.\"",
+     "title": "Line",
+     "type": "string"
+    },
+    "drinks_per_late_hour": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Drinks Per Late Hour"
+    },
+    "bar_sentence": {
+     "title": "Bar Sentence",
+     "type": "string"
+    },
+    "busy_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The busy-hours late check.",
+     "title": "Busy Sentence"
+    },
+    "busy_note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Busyness is relative to each shop's own peak, not visitor counts.",
+     "title": "Busy Note"
+    },
+    "mentions": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Reviews we counted that mention opening hours or studying.",
+     "title": "Mentions"
+    },
+    "mentions_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Mentions Sentence"
+    },
+    "open_late_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Open Late Sentence"
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/DataSource"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "line",
+    "drinks_per_late_hour",
+    "bar_sentence",
+    "busy_sentence",
+    "busy_note",
+    "mentions",
+    "mentions_sentence",
+    "open_late_sentence",
+    "sources"
+   ],
+   "title": "LateEvidence",
+   "type": "object"
+  },
   "LateShop": {
    "additionalProperties": false,
    "properties": {
@@ -926,6 +1030,294 @@
     "sentence"
    ],
    "title": "LateShop",
+   "type": "object"
+  },
+  "MoneyCheck": {
+   "additionalProperties": false,
+   "description": "What one drink earns and how many drinks cover the costs, for the default inputs. A bar to clear, not a forecast.\nThe screens recompute it with web/lib/money.ts when the owner changes an input.",
+   "properties": {
+    "available": {
+     "description": "False when a required input has no default in this run.",
+     "title": "Available",
+     "type": "boolean"
+    },
+    "state": {
+     "enum": [
+      "ok",
+      "add_rent",
+      "no_margin",
+      "missing_inputs"
+     ],
+     "title": "State",
+     "type": "string"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "line": {
+     "title": "Line",
+     "type": "string"
+    },
+    "inputs": {
+     "items": {
+      "$ref": "#/$defs/MoneyInput"
+     },
+     "title": "Inputs",
+     "type": "array"
+    },
+    "outputs": {
+     "items": {
+      "$ref": "#/$defs/MoneyOutput"
+     },
+     "title": "Outputs",
+     "type": "array"
+    },
+    "what_if": {
+     "description": "The same check at 50 cents less, the current price and 50 cents more.",
+     "items": {
+      "$ref": "#/$defs/PriceWhatIf"
+     },
+     "title": "What If",
+     "type": "array"
+    },
+    "late_evidence": {
+     "$ref": "#/$defs/LateEvidence"
+    },
+    "notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    }
+   },
+   "required": [
+    "available",
+    "state",
+    "summary",
+    "line",
+    "inputs",
+    "outputs",
+    "what_if",
+    "late_evidence",
+    "notes"
+   ],
+   "title": "MoneyCheck",
+   "type": "object"
+  },
+  "MoneyInput": {
+   "additionalProperties": false,
+   "description": "One number the money check starts from. Every one can be changed; each says where its default comes from.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when there is no default: the owner's own number.",
+     "title": "Value"
+    },
+    "shown": {
+     "description": "Ready to show, e.g. \"$6.25\" or \"Your number\".",
+     "title": "Shown",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "source_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Source Url"
+    },
+    "editable": {
+     "title": "Editable",
+     "type": "boolean"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    },
+    "origin": {
+     "description": "run: from this report; law: a legal minimum; sources: two sources that agree; assumption: ours, labeled; yours: no default.",
+     "enum": [
+      "run",
+      "law",
+      "sources",
+      "assumption",
+      "yours"
+     ],
+     "title": "Origin",
+     "type": "string"
+    },
+    "hint": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "For a number with no default: where the owner finds it.",
+     "title": "Hint"
+    },
+    "range": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/MoneyRange"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "What the two cited sources state, low to high."
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/SourceLink"
+     },
+     "title": "Sources",
+     "type": "array"
+    },
+    "fetched_at": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Fetched At"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "value",
+    "shown",
+    "unit",
+    "source_url",
+    "editable",
+    "note",
+    "origin",
+    "hint",
+    "range",
+    "sources",
+    "fetched_at"
+   ],
+   "title": "MoneyInput",
+   "type": "object"
+  },
+  "MoneyOutput": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null unless state is ok.",
+     "title": "Value"
+    },
+    "shown": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Shown"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "state": {
+     "description": "add_rent: needs the owner's rent, so there is no number to show.",
+     "enum": [
+      "ok",
+      "add_rent",
+      "no_margin",
+      "missing_inputs"
+     ],
+     "title": "State",
+     "type": "string"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "value",
+    "shown",
+    "unit",
+    "state",
+    "sentence"
+   ],
+   "title": "MoneyOutput",
+   "type": "object"
+  },
+  "MoneyRange": {
+   "additionalProperties": false,
+   "properties": {
+    "low": {
+     "title": "Low",
+     "type": "number"
+    },
+    "high": {
+     "title": "High",
+     "type": "number"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "text"
+   ],
+   "title": "MoneyRange",
    "type": "object"
   },
   "NearbyShop": {
@@ -1358,6 +1750,76 @@
     "rival_prices"
    ],
    "title": "PriceTip",
+   "type": "object"
+  },
+  "PriceWhatIf": {
+   "additionalProperties": false,
+   "properties": {
+    "price_change": {
+     "title": "Price Change",
+     "type": "number"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "drink_price": {
+     "title": "Drink Price",
+     "type": "number"
+    },
+    "margin_per_drink": {
+     "title": "Margin Per Drink",
+     "type": "number"
+    },
+    "break_even_drinks_per_day": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Break Even Drinks Per Day"
+    },
+    "staff_only_drinks_per_day": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Staff Only Drinks Per Day"
+    },
+    "late_hour_break_even_drinks": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Late Hour Break Even Drinks"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "price_change",
+    "label",
+    "drink_price",
+    "margin_per_drink",
+    "break_even_drinks_per_day",
+    "staff_only_drinks_per_day",
+    "late_hour_break_even_drinks",
+    "sentence"
+   ],
+   "title": "PriceWhatIf",
    "type": "object"
   },
   "Proof": {
@@ -2507,6 +2969,9 @@
   "new_arrivals": {
    "$ref": "#/$defs/NewArrivals"
   },
+  "money_check": {
+   "$ref": "#/$defs/MoneyCheck"
+  },
   "this_week": {
    "$ref": "#/$defs/ThisWeek"
   },
@@ -2539,6 +3004,7 @@
   "busy_hours",
   "features",
   "new_arrivals",
+  "money_check",
   "this_week",
   "proof",
   "for_marketers"
