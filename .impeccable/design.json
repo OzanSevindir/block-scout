@@ -208,7 +208,7 @@
       "Flat and ruled: sheets lie on the page, rows are separated by hairlines, nothing floats at rest.",
       "One accent: cobalt means your shop or the thing to press. Nothing else is cobalt.",
       "Words carry meaning, colour repeats it: every status has a word and a mark.",
-      "Figures in a mono face, everything else in a humanist sans.",
+      "Stand-alone figures in a mono face, everything else in a humanist sans.",
       "Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words."
     ],
     "rules": [
@@ -234,7 +234,7 @@
       },
       {
         "name": "The Figures Only Rule",
-        "body": "Mono is for a number and its unit sign. The words after a number (\"a month\", \"of its own peak\") go back to the text face.",
+        "body": "Mono is for a number that stands alone (a table cell, a big stat, a field), with its unit sign. A number inside a sentence stays in the text face with tabular figures, because a mono comma reads as a gap.",
         "section": "typography"
       },
       {
@@ -251,7 +251,7 @@
     "dos": [
       "Do keep cobalt (#1f2de6) for your shop and the one main action on a view.",
       "Do pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted, hatched).",
-      "Do set figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.",
+      "Do set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.",
       "Do separate rows with a hairline (ink at 13%) and keep sheets flat.",
       "Do show an unknown value as \"Not known\" in muted ink with the dashed ring.",
       "Do keep reading text at 14 pixels or more and body copy at 60 to 65 characters a line.",
@@ -261,7 +261,7 @@
       "Don't use a second accent, a gradient, glass, or a shadow on anything at rest.",
       "Don't make a card darker than the page, or put a framed box inside a sheet.",
       "Don't tell a state by colour alone, or use red and green as the only difference between two things.",
-      "Don't set sentences, labels or buttons in the mono face.",
+      "Don't set sentences, labels or buttons in the mono face, nor a number inside a sentence.",
       "Don't track capitals, add a kicker above a heading, or number sections that have no order.",
       "Don't animate an entrance, fade sections in on scroll, or move anything when reduced motion is on.",
       "Don't let the UI write or change a number, a price, a name or a quote: it renders the report."

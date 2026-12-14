@@ -98,12 +98,12 @@ class WhereScores(Model):
 
 
 class Stability(Model):
-    share: float = Field(description="Share of random slider mixes in which the neighborhood lands in the top 2.")
+    share: float = Field(description="Share of random slider settings in which the neighborhood lands in the top 2.")
     times: int
     draws: int
-    text: str = Field(description='Ready to show, e.g. "Top 2 in 7 of 10 slider mixes".')
+    text: str = Field(description='Ready to show, e.g. "Top 2 in 7 of 10 slider settings".')
     tenths: int = Field(ge=0, le=10, description="The share in tenths, halves up: the 7 in the text. For the ten marks.")
-    detail: str = Field(description="For the tooltip: how many random mixes of the three sliders were tried, and how many it led.")
+    detail: str = Field(description="For the tooltip: how many random settings of the three sliders were tried, and how many it led.")
 
 
 Geometry = vm.Geometry      # one shape for both contracts: the report's area outline and a neighborhood's polygon
@@ -245,7 +245,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             stability=None if not top else Stability(
                 share=top["share"], times=top["times"], draws=stab["draws"], text=rank.stability_copy(top["share"], stab["top"]),
                 tenths=rank.tenths(top["share"]),
-                detail=(f"We tried {stab['draws']:,} random mixes of the three sliders. "
+                detail=(f"We tried {stab['draws']:,} random settings of the three sliders. "
                         f"It landed in the top {stab['top']} in {top['times']:,} of them.")),
             take=words["takes"][name], full_report_slug=report_slug(run["concept"], r.get("asked") or name, samples_dir),
             coverage=Coverage(zoom=search.get("zoom") or 0, pages=len(search.get("pages") or []),
@@ -279,7 +279,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             weight_shops=weight, overall=[OverallShare(id=k, count=v["count"], of=v["of"], share=v["share"]) for k, v in overall.items()],
             note="A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."),
         thin_under_shops=settings.SCAN_THIN_SHOPS,
-        stability_note=(f"We tried {stab['draws']:,} random mixes of the three sliders. "
+        stability_note=(f"We tried {stab['draws']:,} random settings of the three sliders. "
                         f"A steady neighborhood lands in the top {stab['top']} in most of them."),
         measure_notes=[
             "Typical rating: the middle shop's Google rating.",
@@ -287,7 +287,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             f"Strong leaders: well-known shops rated {settings.LEADER_MIN_RATING:g} or higher.",
             "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
             f"Rated below typical: of the well-known shops, those rated under {settings.BELOW_TYPICAL_RATING:g}.",
-            f"Top {stab['top']}, of 10 slider mixes: how often it lands in the top {stab['top']} when the sliders move.",
+            f"Top {stab['top']}, of 10 slider settings: how often it lands in the top {stab['top']} when the sliders move.",
         ],
         best_fit=best, no_best_fit=None if best else engine.NO_BEST_FIT, limit=words["limit"],
         method_notes=[

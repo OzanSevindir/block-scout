@@ -21,17 +21,17 @@ export function HunchCard({ hunch, status = "ready", onRetry }: { hunch: Hunch |
       <RulingTag hunch={hunch} />
       <h3 className="mt-3 text-h3 [overflow-wrap:anywhere]">{hunch.hunch}</h3>
       <p className="mt-3 max-w-[60ch]">{hunch.ruling}</p>
-      <dl className="mt-5">
-        <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
-          <dt className="label">Why it matters</dt>
-          <dd>{hunch.why_it_matters}</dd>
-        </div>
-        <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
-          <dt className="label">What is at stake</dt>
-          <dd>{hunch.if_fails}</dd>
-        </div>
-      </dl>
-      <Disclosure label={`The ${hunch.checks.length === 1 ? "check" : `${hunch.checks.length} checks`} we ran`}>
+      <Disclosure label={`Why it matters, and the ${hunch.checks.length === 1 ? "check" : `${hunch.checks.length} checks`}`} className="mt-4">
+        <dl>
+          <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
+            <dt className="label">Why it matters</dt>
+            <dd>{hunch.why_it_matters}</dd>
+          </div>
+          <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
+            <dt className="label">What is at stake</dt>
+            <dd>{hunch.if_fails}</dd>
+          </div>
+        </dl>
         <ul>
           {hunch.checks.map((c) => (
             <li key={`${c.check}-${c.args.map((a) => a.values.join()).join()}`} className="ruled py-3">

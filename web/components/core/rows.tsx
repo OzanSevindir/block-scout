@@ -4,18 +4,19 @@ import { Sparkles } from "lucide-react";
 import type { HowSure, Hunch, RecipeStep as Step, WatchOut } from "@/lib/report";
 import { RulingTag } from "@/components/core/chips";
 import { HowSureChip } from "@/components/core/how-sure-chip";
-import { ProofDrawer } from "@/components/core/proof-drawer";
+import { Disclosure, ProofBody, ProofDrawer } from "@/components/core/proof-drawer";
 import { stateView, type StateProps } from "@/components/core/states";
+import { cx } from "@/lib/format";
 
 /**
  * How sure we are, with what the level grades said beside it ("Strong evidence: a count of all 20 shops").
  * The level belongs to the count behind a claim, not to the advice built on it, so the words say which.
  */
-export function SureLine({ sure, className }: { sure: HowSure; className?: string }) {
+export function SureLine({ sure, className, chipOnlyOnPhone = false }: { sure: HowSure; className?: string; /** On a phone the chip alone: its words wait in the drawer below. */ chipOnlyOnPhone?: boolean }) {
   return (
     <p className={["flex flex-wrap items-center gap-x-3 gap-y-1", className].filter(Boolean).join(" ")}>
       <HowSureChip sure={sure} />
-      <span className="min-w-0 text-small text-ink-muted [overflow-wrap:anywhere]">{sure.sentence.replace(/^(Strong|Fair|Thin) evidence:\s*/i, "Based on ")}</span>
+      <span className={["min-w-0 text-small text-ink-muted [overflow-wrap:anywhere]", chipOnlyOnPhone ? "hidden sm:inline" : ""].join(" ")}>{sure.sentence.replace(/^(Strong|Fair|Thin) evidence:\s*/i, "Based on ")}</span>
     </p>
   );
 }
@@ -33,7 +34,7 @@ export function WatchOutList({ items, status = "ready", onRetry }: { items: Watc
   });
   if (state) return state;
   return (
-    <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-6 lg:grid-cols-3">
+    <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((w) => (
         <li key={w.headline} className="ruled flex min-w-0 flex-col py-5">
           <h3 className="text-h3 [overflow-wrap:anywhere]">{w.headline}</h3>
@@ -50,16 +51,19 @@ export function WatchOutList({ items, status = "ready", onRetry }: { items: Watc
 
 const TIMING = { do_first: "Do first", next: "Next", later: "Later" } as const;
 
-/** One step as a row: its number, what to do, why (one sentence, one number), how you'll know, and the proof. */
+/** One step as a row: its number, what to do, why (one sentence that the reasons do not already say, else left out), how you'll know, and the proof. */
 export function StepItem({
   step,
   number,
   showTiming = false,
   hunch,
+  foldOnPhone = false,
 }: {
   step: Step;
   number: number;
   showTiming?: boolean;
+  /** In a long list on a phone: how you'll know moves into the drawer, so the steps can be scanned in order. */
+  foldOnPhone?: boolean;
   /** The tested hunch this step rests on. When it did not simply hold, the step says so. */
   hunch?: Pick<Hunch, "verdict" | "verdict_label"> | null;
 }) {
@@ -80,8 +84,8 @@ export function StepItem({
             </span>
           ) : null}
         </p>
-        <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{step.why}</p>
-        <p className="mt-2 max-w-[60ch] text-ink-muted [overflow-wrap:anywhere]">
+        {step.why ? <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{step.why}</p> : null}
+        <p className={cx("mt-2 max-w-[60ch] text-ink-muted [overflow-wrap:anywhere]", foldOnPhone && "hidden sm:block")}>
           <span className="font-medium text-ink">How you’ll know: </span>
           {step.how_to_measure}
         </p>
@@ -91,8 +95,24 @@ export function StepItem({
             <span className="text-small text-ink-muted">So treat this step as a trial.</span>
           </p>
         ) : null}
-        {step.proof.how_sure ? <SureLine sure={step.proof.how_sure} className="mt-3" /> : null}
-        <ProofDrawer proof={step.proof} className="mt-3" />
+        {step.proof.how_sure ? <SureLine sure={step.proof.how_sure} className="mt-3" chipOnlyOnPhone={foldOnPhone} /> : null}
+        {foldOnPhone ? (
+          <>
+            <ProofDrawer proof={step.proof} className="mt-3 hidden sm:block" />
+            {/* the same drawer on a phone, with how you'll know as its first line */}
+            <Disclosure label="How you’ll know, and why" className="mt-3 sm:hidden">
+              <p className="[overflow-wrap:anywhere]">
+                <span className="font-medium">How you’ll know: </span>
+                {step.how_to_measure}
+              </p>
+              <div className="ruled mt-3 pt-3">
+                <ProofBody proof={step.proof} />
+              </div>
+            </Disclosure>
+          </>
+        ) : (
+          <ProofDrawer proof={step.proof} className="mt-3" />
+        )}
       </div>
     </li>
   );
@@ -118,7 +138,7 @@ export function StepList({
   });
   if (state) return state;
   return (
-    <ol className="grid grid-cols-[minmax(0,1fr)] gap-x-6 lg:grid-cols-3">
+    <ol className="grid grid-cols-[minmax(0,1fr)] gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
       {steps.map((s, i) => (
         <StepItem key={s.title} step={s} number={startAt + i} showTiming={showTiming} hunch={hunches.find((h) => h.id === s.hunch_id)} />
       ))}

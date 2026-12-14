@@ -756,7 +756,7 @@
      "type": "string"
     },
     "text": {
-     "description": "As it reads in a sentence, e.g. \"18 of every 100\".",
+     "description": "As it reads alone, a count with its total: \"18 of every 100\", \"3 of 20\".",
      "title": "Text",
      "type": "string"
     },
@@ -2444,9 +2444,16 @@
      "type": "string"
     },
     "why": {
-     "description": "One sentence with one number.",
-     "title": "Why",
-     "type": "string"
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "One sentence with one number that the three reasons do not already give. Null when the step's own line would only repeat a reason.",
+     "title": "Why"
     },
     "how_to_measure": {
      "title": "How To Measure",
@@ -3128,6 +3135,11 @@
      "title": "No Clear Link",
      "type": "array"
     },
+    "no_clear_link_label": {
+     "description": "The name of the line, e.g. \"No clear link to stars\".",
+     "title": "No Clear Link Label",
+     "type": "string"
+    },
     "no_clear_link_sentence": {
      "anyOf": [
       {
@@ -3137,7 +3149,7 @@
        "type": "null"
       }
      ],
-     "description": "e.g. \"No clear link to stars: waiting.\"",
+     "description": "e.g. \"Waiting: reviews mention it, but it shows no clear link to stars.\"",
      "title": "No Clear Link Sentence"
     },
     "not_enough_data": {
@@ -3173,6 +3185,7 @@
     "range_note",
     "groups",
     "no_clear_link",
+    "no_clear_link_label",
     "no_clear_link_sentence",
     "not_enough_data",
     "not_enough_sentence",
@@ -3229,6 +3242,11 @@
      "description": "The true span of the calendar's events, first start to last end, e.g. \"Dec 12, 2026 to Jan 4, 2027\". Null with no events.",
      "title": "Calendar Range"
     },
+    "calendar_days": {
+     "description": "How many days ahead the calendar looks for dated events.",
+     "title": "Calendar Days",
+     "type": "integer"
+    },
     "calendar": {
      "items": {
       "$ref": "#/$defs/CalendarItem"
@@ -3255,6 +3273,7 @@
     "label",
     "date_range",
     "calendar_range",
+    "calendar_days",
     "calendar",
     "alerts",
     "captions"
@@ -3588,6 +3607,11 @@
    "title": "Rivals",
    "type": "array"
   },
+  "recent_days": {
+   "description": "How many days count as a shop's recent reviews: the window its status is tested on.",
+   "title": "Recent Days",
+   "type": "integer"
+  },
   "also_nearby": {
    "items": {
     "$ref": "#/$defs/NearbyShop"
@@ -3653,6 +3677,7 @@
   "area_drawn",
   "rival_groups",
   "rivals",
+  "recent_days",
   "also_nearby",
   "customers",
   "stars_at_stake",

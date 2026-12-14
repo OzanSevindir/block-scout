@@ -53,7 +53,7 @@ export function PriceBars({ tip, status = "ready", onRetry }: { tip: PriceTip | 
       <p className="ruled flex items-center gap-2.5 py-3">
         <span aria-hidden="true" className="h-4 w-px shrink-0 bg-ink" />
         <span>
-          Typical price here: <span className="figure font-medium">{money(tip.typical_price)}</span> for a {tip.item}
+          Typical price here: <span className="num font-medium">{money(tip.typical_price)}</span> for a {tip.item}
         </span>
       </p>
     </div>

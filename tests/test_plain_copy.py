@@ -627,7 +627,8 @@ class HunchesAndCostTest(Base):
             self.assertTrue(h.cited)
             for x in h.cited:
                 self.assertIn(x.id, known)                                   # a ruling cites only facts that exist
-                self.assertEqual(x.text, known[x.id]["text"])
+                self.assertEqual(x.text, vm.fact_ref(known[x.id], known).text)       # as it reads alone: a count carries its total
+                self.assertTrue(x.text.startswith(known[x.id]["text"]) or x.text == vm.NO_CLEAR_EFFECT)
             for slot in vm.SLOT.findall(raw["sentence"]):
                 self.assertIn(slot, raw["fact_ids"])
             for c in h.checks:

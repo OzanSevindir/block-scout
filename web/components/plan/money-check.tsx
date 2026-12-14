@@ -1,14 +1,16 @@
 "use client";
 
 // The money check: what one drink leaves, and how many drinks cover the costs.
-// Every input can be changed and says where its default comes from. Rent and other fixed costs are
-// the owner's own numbers: they start empty. Every result is computed by web/lib/money.ts (the twin of
+// Four numbers sit up front: rent, the price of a drink, staff on a shift and hours open a day. The other
+// assumptions wait under "Change the other assumptions". Every input can be changed and says where its
+// default comes from. Rent and other fixed costs are the owner's own numbers: they start empty. Every result is computed by web/lib/money.ts (the twin of
 // money.py) and by nothing else. It is a bar to clear, not a forecast.
 import { useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import type { MoneyCheck as Check, MoneyInput } from "@/lib/report";
 import { moneyCheck, type MoneyOutputs } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
+import { Mono } from "@/components/core/figures";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { buttonSecondary, EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
 import { useKeptRent } from "@/components/plan/kept-rent";
@@ -34,6 +36,8 @@ const UNIT_WORDS: Record<string, string> = {
 };
 
 const ANSWER = "break_even_drinks_per_day";
+// the numbers an owner reaches for first, in this order; every other input is an assumption that can wait
+const FRONT = ["rent_per_month", "drink_price", "staff_per_shift", "open_hours_per_day"];
 
 type OutKey = Exclude<keyof MoneyOutputs, "status" | "missing" | "assumed_zero" | "what_if" | "costs_per_month" | "late_hour_cost">;
 
@@ -94,30 +98,11 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
     ...check.outputs.filter((o) => o.id !== ANSWER && !isLate(o.id)),
     ...check.outputs.filter((o) => isLate(o.id)),
   ];
-  const firstLate = ordered.find((o) => isLate(o.id))?.id;
 
-  return (
-    <Sheet>
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        <div className="min-w-0">
-          <h3 className="text-h3">The money check</h3>
-          <p className="mt-1 font-medium">{check.line}</p>
-        </div>
-        {changed ? (
-          <button type="button" className={buttonSecondary} onClick={() => setText(defaults)}>
-            <RotateCcw aria-hidden="true" className="size-4" />
-            Back to the report’s numbers
-          </button>
-        ) : null}
-      </div>
-
-      <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        {/* inputs */}
-        <form className="min-w-0 pb-2" onSubmit={(e) => e.preventDefault()} noValidate>
-          <p className="label">What it starts from: your numbers first</p>
-          <ul className="mt-2">
-            {/* the numbers only the owner knows come first: the check waits for them */}
-            {[...check.inputs.filter((i) => i.origin === "yours"), ...check.inputs.filter((i) => i.origin !== "yours")].map((i) => {
+  const front = FRONT.map((id) => check.inputs.find((i) => i.id === id)).filter((i): i is MoneyInput => Boolean(i));
+  const others = check.inputs.filter((i) => !FRONT.includes(i.id));
+  const othersChanged = others.filter((i) => (text[i.id] ?? "") !== defaults[i.id]).length;
+  const field = (i: MoneyInput) => {
               const u = UNIT[i.unit] ?? { step: 1 };
               const bad = invalid(i);
               const empty = (text[i.id] ?? "").trim() === "";
@@ -165,22 +150,47 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                   ) : null}
                 </li>
               );
-            })}
-          </ul>
+  };
+
+  return (
+    <Sheet>
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <h3 className="text-h3">The money check</h3>
+          <p className="mt-1 font-medium">{check.line}</p>
+        </div>
+        {changed ? (
+          <button type="button" className={buttonSecondary} onClick={() => setText(defaults)}>
+            <RotateCcw aria-hidden="true" className="size-4" />
+            Back to the report’s numbers
+          </button>
+        ) : null}
+      </div>
+
+      <div className="mt-6 grid gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {/* inputs */}
+        <form className="min-w-0 pb-2" onSubmit={(e) => e.preventDefault()} noValidate>
+          <p className="label">Your numbers</p>
+          <ul className="mt-2">{front.map(field)}</ul>
+          {others.length > 0 ? (
+            <Disclosure label={`Change the other assumptions${othersChanged > 0 ? ` (${othersChanged} changed)` : ""}`} className="border-b border-rule">
+              <ul>{others.map(field)}</ul>
+            </Disclosure>
+          ) : null}
           {/* on a phone the results sit far below the fields: this line keeps the answer in sight while typing */}
           <p role="status" className="sticky bottom-3 mt-3 rounded-panel border border-rule-strong bg-sheet px-4 py-2.5 text-small shadow-overlay lg:static lg:sr-only">
             {out.margin_per_drink === null ? (
               "Fill in the numbers to see what a drink leaves."
             ) : (
               <>
-                A drink leaves <span className="figure font-medium">{money(out.margin_per_drink)}</span>.{" "}
+                A drink leaves <span className="num font-medium">{money(out.margin_per_drink)}</span>.{" "}
                 {out.break_even_drinks_per_day !== null ? (
                   <>
-                    You need <span className="figure font-medium">{count(out.break_even_drinks_per_day)}</span> drinks a day to cover your costs.
+                    You need <span className="num font-medium">{count(out.break_even_drinks_per_day)}</span> drinks a day to cover your costs.
                   </>
                 ) : out.staff_only_drinks_per_day !== null ? (
                   <>
-                    You need <span className="figure font-medium">{count(out.staff_only_drinks_per_day)}</span> drinks a day to pay the staff alone.
+                    You need <span className="num font-medium">{count(out.staff_only_drinks_per_day)}</span> drinks a day to pay the staff alone.
                   </>
                 ) : null}
               </>
@@ -201,22 +211,19 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
             </EmptyState>
           ) : (
             <dl className="mt-2">
-              {ordered.map((o) => {
+              {ordered.filter((o) => !isLate(o.id)).map((o) => {
                 const v = out[o.id as OutKey];
                 const waits = v === null || v === undefined;
                 const answer = o.id === ANSWER;
                 return (
                   <div key={o.id} className={cx("ruled grid grid-cols-[1fr_auto] items-baseline gap-x-4", answer ? "py-4 text-lead font-medium" : "py-3")}>
-                    <dt className="min-w-0 [overflow-wrap:anywhere]">
-                      {o.id === firstLate ? <span className="label mb-1 block">Late hours</span> : null}
-                      {o.label}
-                    </dt>
+                    <dt className="min-w-0 [overflow-wrap:anywhere]">{o.label}</dt>
                     <dd className={cx("text-right", waits && "font-normal text-ink-muted")}>
                       {waits ? (
                         needsRent ? "Add your rent" : "Not known"
                       ) : (
                         <>
-                          <span className="figure font-medium">{shown(o.unit, v as number)[0]}</span>
+                          <Mono className="font-medium">{shown(o.unit, v as number)[0]}</Mono>
                           {shown(o.unit, v as number)[1] ? <span className="text-ink-muted"> {shown(o.unit, v as number)[1]}</span> : null}
                         </>
                       )}
@@ -226,16 +233,9 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
               })}
             </dl>
           )}
-          {needsRent && out.status !== "missing_inputs" ? (
-            <EmptyState bare title="Add your rent to see the drinks a day you need" className="ruled mt-0 pt-4">
-              Rent is your number: we do not guess it. Until then, the staff-only figure is the floor, and rent comes on top.
-            </EmptyState>
-          ) : null}
-
           {out.what_if.length > 0 ? (
-            <>
-              <p className="label mt-6">If you moved the price</p>
-              <div className="relative mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="If you moved the price, scrolls sideways">
+            <Disclosure label="If you moved the price">
+              <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="If you moved the price, scrolls sideways">
                 <table className="w-full text-left">
                   <caption className="sr-only">The same check at a lower price, your price and a higher price</caption>
                   <thead>
@@ -263,7 +263,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                   </tbody>
                 </table>
               </div>
-            </>
+            </Disclosure>
           ) : null}
         </div>
       </div>
@@ -278,21 +278,46 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
               : `Each extra late hour needs about ${count(out.late_hour_break_even_drinks)} drinks to pay for its staff.`}{" "}
             {check.late_evidence.line}
           </p>
-          <ul className="mt-2 text-ink-muted">
-            {[check.late_evidence.busy_sentence, check.late_evidence.mentions_sentence, check.late_evidence.open_late_sentence]
-              .filter((x): x is string => Boolean(x))
-              .map((x) => (
-                <li key={x} className="ruled py-2">{x}</li>
-              ))}
-          </ul>
-          {check.late_evidence.busy_note ? <p className="ruled py-2 text-small text-ink-muted">{check.late_evidence.busy_note}</p> : null}
+          <Disclosure label="Late-hour numbers and evidence" className="mt-2">
+            <dl>
+              {ordered.filter((o) => isLate(o.id)).map((o) => {
+                const v = out[o.id as OutKey];
+                const waits = v === null || v === undefined;
+                return (
+                  <div key={o.id} className="ruled grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-2.5">
+                    <dt className="min-w-0 [overflow-wrap:anywhere]">{o.label}</dt>
+                    <dd className={cx("text-right", waits && "text-ink-muted")}>
+                      {waits ? (
+                        "Not known"
+                      ) : (
+                        <>
+                          <Mono className="font-medium">{shown(o.unit, v as number)[0]}</Mono>
+                          {shown(o.unit, v as number)[1] ? <span className="text-ink-muted"> {shown(o.unit, v as number)[1]}</span> : null}
+                        </>
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <ul className="text-ink-muted">
+              {[check.late_evidence.busy_sentence, check.late_evidence.mentions_sentence, check.late_evidence.open_late_sentence]
+                .filter((x): x is string => Boolean(x))
+                .map((x) => (
+                  <li key={x} className="ruled py-2">{x}</li>
+                ))}
+            </ul>
+            {check.late_evidence.busy_note ? <p className="ruled py-2 text-small text-ink-muted">{check.late_evidence.busy_note}</p> : null}
+          </Disclosure>
         </div>
       </div>
-      <ul className="ruled pt-3 text-small text-ink-muted">
-        {check.notes.map((n) => (
-          <li key={n}>{n}</li>
-        ))}
-      </ul>
+      <Disclosure label="How this is counted" className="border-b border-rule">
+        <ul className="text-small text-ink-muted">
+          {check.notes.map((n) => (
+            <li key={n} className="py-0.5">{n}</li>
+          ))}
+        </ul>
+      </Disclosure>
     </Sheet>
   );
 }

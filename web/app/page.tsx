@@ -63,7 +63,7 @@ export default async function Home() {
                 </div>
               </dl>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link href={`${base}/building`} className={buttonPrimary}>
+                <Link href={base} className={buttonPrimary}>
                   See a sample report
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
@@ -100,7 +100,7 @@ export default async function Home() {
               Block Scout reads the public reviews of the shops around you in Seattle. It answers your question first: should you open here, and how? Every claim shows its proof.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href={`${base}/building`} className={buttonPrimary}>
+              <Link href={base} className={buttonPrimary}>
                 See a sample report
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
@@ -111,8 +111,13 @@ export default async function Home() {
                 </Link>
               ) : null}
             </div>
-            <p className="mt-2 text-ink-muted">
-              The sample: {report.concept} in the {report.area}.
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-ink-muted">
+              <span>
+                The sample: {report.concept} in the {report.area}.
+              </span>
+              <Link href={`${base}/building`} className="link inline-flex min-h-11 items-center text-ink">
+                Watch how a report is built
+              </Link>
             </p>
           </div>
           <div className="order-3 min-w-0 lg:mt-6">

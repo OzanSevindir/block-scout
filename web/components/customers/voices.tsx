@@ -15,7 +15,7 @@ function WishRow({ wish }: { wish: Wish }) {
       <p className="font-medium [overflow-wrap:anywhere]">{sentenceCase(wish.wish)}</p>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="text-ink-muted">
-          Asked for in <span className="figure text-ink">{wish.count}</span> {wish.count === 1 ? "review" : "reviews"}
+          Asked for in <span className="num text-ink">{wish.count}</span> {wish.count === 1 ? "review" : "reviews"}
         </span>
         <HowSureChip sure={wish.how_sure} />
       </div>
@@ -24,11 +24,45 @@ function WishRow({ wish }: { wish: Wish }) {
   );
 }
 
+/** What people love, short: the top lines, one sentence each, before anything that costs stars. */
+export function TopLoves({ customers, limit = 3, status = "ready", onRetry }: { customers: Customers | null; limit?: number } & StateProps) {
+  const state = stateView({
+    status: customers && customers.loves.length > 0 ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "what people love",
+    lines: 3,
+    emptyTitle: "Nothing came up often enough to name",
+    emptyBody: "What people love appears once the report has read the shops’ reviews.",
+  });
+  if (state || !customers) return state;
+  const top = customers.loves.slice(0, limit);
+  return (
+    <Sheet>
+      <h2 className="inline-flex items-center gap-2 text-h3">
+        <Heart aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+        What people love
+      </h2>
+      <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-3">
+        {top.map((l) => (
+          <li key={l.sentence} className="ruled flex flex-col py-3">
+            <p className="font-medium [overflow-wrap:anywhere]">
+              <Figures text={l.sentence} />
+            </p>
+            {l.proof.how_sure ? <HowSureChip sure={l.proof.how_sure} range={l.proof.counts[0]?.range?.text ?? null} className="mt-2" /> : null}
+            <ProofDrawer proof={l.proof} className="mt-auto border-t-0 pt-1" />
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+  );
+}
+
 /** What people love beside what they wish for. A wish only one review asks for is not a pattern: it waits in a drawer. */
 export function LovesAndWishes({
   customers,
   singleWishes = [],
   stacked = false,
+  skipLoves = 0,
   status = "ready",
   onRetry,
 }: {
@@ -36,6 +70,8 @@ export function LovesAndWishes({
   singleWishes?: Wish[];
   /** In a narrow column: love above wishes, never side by side. */
   stacked?: boolean;
+  /** How many loves the screen already showed above (TopLoves): this sheet lists the rest, or none. */
+  skipLoves?: number;
 } & StateProps) {
   const state = stateView({
     status: customers ? status : status === "ready" ? "empty" : status,
@@ -46,19 +82,22 @@ export function LovesAndWishes({
     emptyBody: "What people love and wish for appears once the report has read the shops’ reviews.",
   });
   if (state || !customers) return state;
+  const loves = customers.loves.slice(skipLoves);
+  const showLoves = skipLoves === 0 || loves.length > 0;
   return (
     <Sheet>
-      <div className={cx("grid gap-x-10 gap-y-8", !stacked && "lg:grid-cols-2")}>
+      <div className={cx("grid gap-x-10 gap-y-8", !stacked && showLoves && "lg:grid-cols-2")}>
+        {showLoves ? (
         <section aria-labelledby="loves-title" className="min-w-0">
           <h3 id="loves-title" className="inline-flex items-center gap-2 text-h3">
             <Heart aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
-            What people love
+            {skipLoves > 0 ? "What else people love" : "What people love"}
           </h3>
-          {customers.loves.length === 0 ? (
+          {loves.length === 0 ? (
             <EmptyState bare title="Nothing came up often enough to name" className="mt-4" />
           ) : (
             <ul className="mt-4">
-              {customers.loves.map((l) => (
+              {loves.map((l) => (
                 <li key={l.sentence} className="ruled py-3">
                   <p className="[overflow-wrap:anywhere]">
                     <Figures text={l.sentence} />
@@ -70,6 +109,7 @@ export function LovesAndWishes({
             </ul>
           )}
         </section>
+        ) : null}
         <section aria-labelledby="wishes-title" className="min-w-0">
           <h3 id="wishes-title" className="inline-flex items-center gap-2 text-h3">
             <Lightbulb aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
@@ -120,7 +160,7 @@ export function WhoComes({ customers, status = "ready", onRetry }: { customers: 
         Who comes
       </h3>
       <p className="mt-1 text-ink-muted">
-        From <span className="figure">{customers.reviews_counted}</span> reviews at <span className="figure">{customers.shops_read}</span> shops, each shop counted equally.
+        From <span className="num">{customers.reviews_counted}</span> reviews at <span className="num">{customers.shops_read}</span> shops, each shop counted equally.
       </p>
       <ul className="mt-4">
         {customers.who_comes.map((w) => (

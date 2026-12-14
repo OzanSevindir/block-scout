@@ -163,8 +163,8 @@ export function BusyHoursStrip({
         <span className="font-medium">
           {shown.day}, {shown.label}:
         </span>{" "}
-        <span className="figure">{shown.busyness}%</span> of each shop’s own peak ({WORDS[seqStep(shown.busyness) - 1].toLowerCase()}), from{" "}
-        <span className="figure">{shown.shops}</span> {shown.shops === 1 ? "shop" : "shops"} open with data.
+        <span className="num">{shown.busyness}%</span> of each shop’s own peak ({WORDS[seqStep(shown.busyness) - 1].toLowerCase()}), from{" "}
+        <span className="num">{shown.shops}</span> {shown.shops === 1 ? "shop" : "shops"} open with data.
         {shown.shops < few ? <span className="text-ink-muted"> Thin: only {shown.shops} {shown.shops === 1 ? "shop" : "shops"}.</span> : null}
       </p>
       <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-ink-muted">
@@ -199,7 +199,7 @@ export function BusyHoursStrip({
                   <li key={s.shop} className="ruled flex items-baseline justify-between gap-4 py-2 text-small">
                     <span className="min-w-0 [overflow-wrap:anywhere]">{s.shop}</span>
                     <span className="shrink-0 text-ink-muted">
-                      <span className="figure text-ink">{s.busyness}%</span> of its own peak
+                      <span className="num text-ink">{s.busyness}%</span> of its own peak
                     </span>
                   </li>
                 ))}

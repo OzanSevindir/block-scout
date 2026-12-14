@@ -2,7 +2,8 @@
 // dip's odds mean, the method notes, and what a run like this would cost.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import type { DataSource } from "@/lib/report";
 import { dayLabel } from "@/lib/format";
 import { defaultSlug, getReport, whereFor } from "@/lib/samples";
@@ -51,6 +52,12 @@ export default async function HowItWorks() {
       <Band>
         <PageHead title="How Block Scout works" lead="Code does the counting, Claude does the reading and the writing, and every number is checked before you see it." />
         <Pipeline steps={report.how_it_works.steps} />
+        <p className="mt-4">
+          <Link href={`/report/${slug}/building`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
+            Watch how a report is built
+            <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+          </Link>
+        </p>
       </Band>
 
       <Section id="sure" title="How we grade the evidence">

@@ -267,7 +267,11 @@
       width: min(calc(var(--container-page) - 3rem), calc(100% - 3rem));
     }
   }
-  /* figures and measurements: prices, counts, distances, odds */
+  /* a figure inside a sentence: the text face with tabular figures, so a comma reads as a comma and not as a gap */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* figures that stand alone: a table cell, a big stat, a number in a ring, a field. Never inside a sentence */
   .figure {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;

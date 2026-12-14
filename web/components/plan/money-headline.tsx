@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import type { MoneyCheck } from "@/lib/report";
 import { moneyCheck } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
+import { Mono } from "@/components/core/figures";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 import { useKeptRent } from "@/components/plan/kept-rent";
 
@@ -59,13 +60,13 @@ export function MoneyHeadline({
         {full !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>
-            <span className="figure mt-1 block text-h2 leading-none font-medium">{count(full)}</span>
+            <Mono className="mt-1 block text-h2 leading-none font-medium">{count(full)}</Mono>
             <span className="mt-2 block text-lead font-medium">drinks a day to cover your costs{price?.shown ? ` at ${price.shown}` : ""}.</span>
           </>
         ) : staff !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>
-            <span className="figure mt-1 block text-h2 leading-none font-medium">{count(staff)}</span>
+            <Mono className="mt-1 block text-h2 leading-none font-medium">{count(staff)}</Mono>
             <span className="mt-2 block text-lead font-medium">drinks a day to pay the staff alone{price?.shown ? ` at ${price.shown}` : ""}. Rent comes on top.</span>
           </>
         ) : (
@@ -110,7 +111,7 @@ Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted
           <div key={r.label} className="ruled flex items-baseline justify-between gap-4 py-3">
             <dt className="min-w-0 [overflow-wrap:anywhere]">{r.label}</dt>
             <dd className="shrink-0 text-right">
-              <span className="figure font-medium">{r.figure}</span>
+              <Mono className="font-medium">{r.figure}</Mono>
               {r.after ? <span className="text-ink-muted"> {r.after}</span> : null}
             </dd>
           </div>

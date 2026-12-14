@@ -1,6 +1,7 @@
 "use client";
 
-// One row per neighborhood, every measure in plain words. Any column sorts. Shares show the raw count
+// Every number behind the ranking: one row per neighborhood, every measure in plain words. Any column sorts.
+// It opens from "See all the numbers", at the page's full width. Shares show the raw count
 // ("17 of 20"); the score uses the share pulled toward the average, and the note says so.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -9,6 +10,8 @@ import type { WhereNeighborhood } from "@/lib/where";
 import type { Ranked } from "@/lib/rank";
 import { count, cx, oneDecimal } from "@/lib/format";
 import { SureMeter } from "@/components/core/chips";
+import { Mono } from "@/components/core/figures";
+import { HoodName } from "@/components/where/ranked-cards";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
 type Col = { id: string; label: string; value: (n: WhereNeighborhood, r?: Ranked) => number | null; numeric?: boolean };
@@ -23,7 +26,7 @@ const COLS: Col[] = [
   { id: "residents", label: "Residents", value: (n) => n.measures.residents },
   { id: "age", label: "Median age", value: (n) => n.measures.median_age },
   { id: "per10k", label: "Shops per 10,000", value: (n) => n.measures.shops_per_10k_residents },
-  { id: "steady", label: "Top 2, of 10 mixes", value: (n) => n.stability?.share ?? null },
+  { id: "steady", label: "Top 2, of 10 settings", value: (n) => n.stability?.share ?? null },
 ];
 
 
@@ -45,7 +48,7 @@ function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
       if (!m.well_known_shops) return <span className="font-sans text-ink-muted">None<span className="sr-only"> well known</span></span>;
       return <>{m.well_known_below_typical}<span className="font-sans"> of </span>{m.well_known_shops}</>;
     case "residents":
-      return m.residents === null ? none : <>{count(m.residents)}</>;
+      return m.residents === null ? none : <Mono>{count(m.residents)}</Mono>;
     case "age":
       return m.median_age === null ? none : <>{oneDecimal(m.median_age)}</>;
     case "per10k":
@@ -121,7 +124,7 @@ export function CompareTable({
   });
   return (
     <Sheet>
-      <h3 className="text-h3">Side by side</h3>
+      <h3 className="text-h3">All the numbers, side by side</h3>
       {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
       <div
         ref={scroller}
@@ -134,7 +137,7 @@ export function CompareTable({
           <caption className="sr-only">One row per neighborhood, one column per measure. A column head sorts the table.</caption>
           <thead>
             <tr>
-              <th scope="col" className="sticky left-0 z-10 w-28 min-w-28 bg-sheet py-2 pr-3 pl-1 align-bottom text-small font-medium text-ink-muted sm:w-36 sm:min-w-36 sm:pr-2">Neighborhood</th>
+              <th scope="col" className="sticky left-0 z-10 w-32 min-w-32 bg-sheet py-2 pr-3 pl-1 align-bottom text-small font-medium text-ink-muted sm:w-40 sm:min-w-40 lg:w-60 lg:min-w-60">Neighborhood</th>
               {COLS.map((c) => {
                 const on = sort.id === c.id;
                 const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
@@ -145,7 +148,7 @@ export function CompareTable({
                       onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}
                       className={cx("inline-flex min-h-11 cursor-pointer items-end gap-1 text-right text-small font-medium hover:text-ink", on ? "text-ink" : "text-ink-muted")}
                     >
-                      <span className="max-w-[4.75rem]">{c.label}</span>
+                      <span className="max-w-[4.75rem] lg:max-w-[6.5rem]">{c.label}</span>
                       <Icon aria-hidden="true" className="mb-0.5 size-3.5 shrink-0" />
                     </button>
                   </th>
@@ -159,13 +162,17 @@ export function CompareTable({
               const on = selected === n.name;
               return (
                 <tr key={n.name} className={cx("ruled", on && "bg-cobalt-wash", !r && "text-ink-muted")}>
-                  <th scope="row" className={cx("sticky left-0 z-10 w-28 min-w-28 py-1 pr-3 pl-1 text-left align-top font-normal sm:w-36 sm:min-w-36 sm:pr-2", on ? "bg-cobalt-wash" : "bg-sheet")}>
+                  <th scope="row" className={cx("sticky left-0 z-10 w-32 min-w-32 py-1 pr-3 pl-1 text-left align-top font-normal sm:w-40 sm:min-w-40 lg:w-60 lg:min-w-60", on ? "bg-cobalt-wash" : "bg-sheet")}>
                     {onSelect ? (
-                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link inline-flex min-h-11 cursor-pointer items-center text-left font-medium text-ink [overflow-wrap:anywhere]">
-                        {n.name}
+                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link inline-flex min-h-11 cursor-pointer items-center text-left font-medium text-ink">
+                        <span>
+                          <HoodName name={n.name} />
+                        </span>
                       </button>
                     ) : (
-                      <span className="font-medium [overflow-wrap:anywhere]">{n.name}</span>
+                      <span className="font-medium">
+                        <HoodName name={n.name} />
+                      </span>
                     )}
                     <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-small text-ink-muted">
                       {n.how_sure ? (

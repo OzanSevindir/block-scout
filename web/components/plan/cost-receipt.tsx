@@ -1,6 +1,7 @@
 // What a run like this would cost at API list prices, step by step. An estimate, never money spent.
 import type { CostReceipt as Receipt } from "@/lib/report";
 import { count } from "@/lib/format";
+import { Mono } from "@/components/core/figures";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
 export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: Receipt | null } & StateProps) {
@@ -30,7 +31,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
       <p className="mt-1 max-w-[65ch] text-ink-muted">{receipt.note}</p>
       {/* the total up front: on a phone the table's last column is off to the right */}
       <p className="mt-3 text-lead font-medium">
-        About <span className="figure">{usd(receipt.total_usd)}</span> a run.
+        About <span className="num">{usd(receipt.total_usd)}</span> a run.
       </p>
       <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Cost by step, scrolls sideways">
         <table className="w-full min-w-[20rem] text-left sm:min-w-[30rem]">
@@ -51,8 +52,8 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
                 <th scope="row" className="sticky left-0 z-10 max-w-40 bg-sheet py-2.5 pr-4 font-normal sm:max-w-none">{l.step}</th>
                 <td className="hidden py-2.5 pr-4 text-small text-ink-muted sm:table-cell">{l.model}</td>
                 <td className="figure hidden py-2.5 pr-4 text-right sm:table-cell">{count(l.calls)}</td>
-                <td className="figure py-2.5 pr-4 text-right">{count(l.input_tokens)}</td>
-                <td className="figure py-2.5 pr-4 text-right">{count(l.output_tokens)}</td>
+                <td className="py-2.5 pr-4 text-right"><Mono>{count(l.input_tokens)}</Mono></td>
+                <td className="py-2.5 pr-4 text-right"><Mono>{count(l.output_tokens)}</Mono></td>
                 <td className="figure py-2.5 text-right">{usd(l.cost_usd)}</td>
               </tr>
             ))}
@@ -61,8 +62,8 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
             <tr className="border-t border-ink font-medium">
               <th scope="row" className="py-3 pr-4">Estimated cost per run</th>
               <td className="hidden sm:table-cell" colSpan={2} />
-              <td className="figure py-3 pr-4 text-right">{count(receipt.input_tokens)}</td>
-              <td className="figure py-3 pr-4 text-right">{count(receipt.output_tokens)}</td>
+              <td className="py-3 pr-4 text-right"><Mono>{count(receipt.input_tokens)}</Mono></td>
+              <td className="py-3 pr-4 text-right"><Mono>{count(receipt.output_tokens)}</Mono></td>
               <td className="figure py-3 text-right">{usd(receipt.total_usd)}</td>
             </tr>
           </tfoot>

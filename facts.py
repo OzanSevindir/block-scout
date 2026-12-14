@@ -482,6 +482,41 @@ def by_id(table: list[dict]) -> dict[str, dict]:
     return {x["id"]: x for x in table}
 
 
+# A count read alone says little: 3 shops, of how many? The total each count belongs to, by fact id.
+TOTAL_OF = {"late_weeknight": "hours_shops", "late_weekend": "hours_shops", "popular_shops": "shops_in_area",
+            "menus_with_dairy_free": "menus_checked", "late_mentions": "reviews_counted"}
+
+
+def total_of(fact: dict, known: dict[str, dict]) -> int | None:
+    """The total a count is out of, or None when the fact is not a count of part of something."""
+    fid = fact.get("id") or ""
+    if not isinstance(fact.get("value"), int) or isinstance(fact.get("value"), bool):
+        return None
+    if fid.startswith("said_") and not fid.endswith("_of"):          # a word search carries its own total: reviews searched, shops read
+        n = fact.get("n")
+        return n if isinstance(n, int) and n >= fact["value"] else None
+    total = TOTAL_OF.get(fid)
+    if total is None and fid.startswith("wish_"):
+        total = "reviews_read"
+    if total is None:
+        for ending, to in (("_complaint_shops", "_shops"), ("_praise_shops", "_shops")):
+            if fid.endswith(ending):
+                total = fid[:-len(ending)] + to
+    if total is None and fid.endswith("_complaints") and f"{fid[:-len('_complaints')]}_stars_lost" in known:
+        total = "reviews_read"                                       # complaints about a topic, of every review we read
+    if total is None and fid.endswith("_shops") and f"{fid[:-len('_shops')]}_complaint_shops" in known:
+        total = "shops_read"                                         # read shops with enough comments on a topic, of the read shops
+    whole = (known.get(total or "") or {}).get("value")
+    return whole if isinstance(whole, int) and not isinstance(whole, bool) and whole >= fact["value"] else None
+
+
+def shown(fact: dict, known: dict[str, dict]) -> str:
+    """A fact as it reads alone, outside a sentence: a count with its total ("3 of 20"), anything else as its text.
+    The slot text stays bare, because a sentence names the total itself ("only {late_weeknight} of {hours_shops} shops")."""
+    total = total_of(fact, known)
+    return fact["text"] if total is None else f"{fact['text']} of {total:,}"
+
+
 def slots(table: list[dict]) -> dict[str, str]:
     """{fact id: the text that fills its slot}."""
     return {x["id"]: x["text"] for x in table}

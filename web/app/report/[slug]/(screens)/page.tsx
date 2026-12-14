@@ -26,7 +26,7 @@ export default async function Summary({ params }: PageProps<"/report/[slug]">) {
       <Band>
       <PageHead title={report.question} quiet />
       {/* a twelve-column grid with 24-pixel gutters: every card starts and ends on one of its lines */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-12">
         <div className="grid min-w-0 lg:col-span-7">
           <VerdictCard view={report} showQuestion={false} headingAs="p" reasonsHref={`${base}/plan`} actionLabel="See the full plan" />
         </div>
@@ -37,7 +37,8 @@ export default async function Summary({ params }: PageProps<"/report/[slug]">) {
       </Band>
 
       <Section id="reasons" title="Why this answer?">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-3">
+        {/* two columns on a tablet (the third reason spans both), three on a laptop */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
           {report.reasons.map((r) => (
             <ReasonCard key={r.headline} reason={r} />
           ))}

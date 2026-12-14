@@ -47,14 +47,14 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 Each report screen is headed by the owner's question. A screen holds at most five sheets and one filled button; the rest opens with "Show more" or a proof drawer.
 
-1. **Home** (`/`). The promise, the idea and the neighborhood with examples, the way into the sample, "Run a live report" (which for now says a live run needs your own keys), and a link to compare neighborhoods.
-2. **Building your report** (`/report/[slug]/building`). The steps of a run, replayed in about six seconds for the sample, with the way past it from the first second.
+1. **Home** (`/`). The promise, the idea and the neighborhood with examples, "See a sample report" (it opens Summary), "Run a live report" (which for now says a live run needs your own keys), a link to compare neighborhoods, and a text link, "Watch how a report is built".
+2. **Building your report** (`/report/[slug]/building`). The steps of a run, replayed in about six seconds for the sample, with the way past it from the first second. Reached from "Watch how a report is built" on Home and on How it works; it becomes the loading screen of a live run.
 3. **Summary** (`/report/[slug]`). The verdict and its parts beside the money headline, the three reasons, the watch-outs, and the steps to do first.
 4. **Competition** (`/report/[slug]/competition`). The map with the area's outline beside the shop list, full cards for the shops whose reviews we read, shops just outside the area, prices and new arrivals.
-5. **Customers** (`/report/[slug]/customers`). What costs stars in its three groups, what people love and wish for, when people come and who they are.
-6. **Plan** (`/report/[slug]/plan`). Do first, Next and Later; Claude's own idea with the hunch it rests on; what we checked; the money check; and the marketing terms for those who want them.
+5. **Customers** (`/report/[slug]/customers`). What people love in three lines, then what costs stars in its three groups and what people wish for, then when people come and who they are.
+6. **Plan** (`/report/[slug]/plan`). Do first, Next and Later; Claude's own idea with the hunch it rests on; what we checked; the money check (four numbers up front, the other assumptions one tap away); and the marketing terms for those who want them.
 7. **This week** (`/report/[slug]/this-week`). The calendar, rival alerts with their odds, captions ready to post and the sign for the counter.
-8. **Where to open** (`/where/[concept]`). Neighborhoods compared for the idea: the best fit, the map beside the table (ranked rows on a phone), the sliders, and one line per neighborhood.
+8. **Where to open** (`/where/[concept]`). Neighborhoods compared for the idea: the best fit, the sliders beside the map they recolor, the ranked cards (two to a row on a laptop), and every number behind "See all the numbers".
 9. **How it works** (`/how-it-works`). The steps, how the evidence is graded and what a dip's odds mean, the method notes, the sources with their fetch dates, and the estimated cost of a run.
 
 **The design system.** `DESIGN.md` at the repo root is the single source of truth for tokens, components, motion and voice. `/design-system` shows every token and every component in every state.

@@ -58,9 +58,10 @@ export function VerdictCard({
   });
   if (state || !view) return state;
   return (
-    <Sheet>
+    // the card lays itself out by its own width, not the screen's: beside the money check on a tablet it is narrow
+    <Sheet className="@container">
       {showQuestion ? <p className="mb-6 text-lead text-ink-muted">{view.question}</p> : null}
-      <Heading className="max-w-[22ch] font-display text-h1 text-balance sm:text-display [overflow-wrap:anywhere]">{view.verdict_sentence}</Heading>
+      <Heading className="max-w-[22ch] font-display text-h1 text-balance @lg:text-display [overflow-wrap:anywhere]">{view.verdict_sentence}</Heading>
       {/* on a phone the way on sits right under the answer, so it is seen without scrolling past the parts */}
       {reasonsHref ? (
         <div className="mt-5 sm:hidden">
@@ -75,8 +76,8 @@ export function VerdictCard({
           const test = clause.stance === "test";
           const Icon = test ? FlaskConical : Check;
           return (
-            <li key={clause.text} className="ruled grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[10rem_1fr]">
-              <p className="inline-flex items-center gap-2 self-start text-small font-medium text-ink-muted sm:pt-1">
+            <li key={clause.text} className="ruled grid gap-x-6 gap-y-2 py-4 @lg:grid-cols-[10rem_1fr]">
+              <p className="inline-flex items-center gap-2 self-start text-small font-medium text-ink-muted @lg:pt-1">
                 <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
                 {clause.stance_label}
               </p>
@@ -95,7 +96,7 @@ export function VerdictCard({
             </li>
           );
         })}
-        <li className="ruled grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[10rem_1fr]">
+        <li className="ruled grid gap-x-6 gap-y-1 py-4 @lg:grid-cols-[10rem_1fr]">
           <p className="label">How sure</p>
           <p>
             <span className="mr-2 inline-flex items-center gap-2 font-medium">

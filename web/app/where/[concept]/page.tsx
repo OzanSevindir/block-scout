@@ -1,5 +1,5 @@
-// Where to open: neighborhoods compared for one idea. The best fit first; the map beside the table;
-// the sliders; then one line per neighborhood.
+// Where to open: neighborhoods compared for one idea. The best fit first; the sliders beside the map they
+// recolor; the ranked cards; then every number behind "See all the numbers".
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { defaultSlug, getWhere, reportSlugs, whereConcepts } from "@/lib/samples";
@@ -47,7 +47,7 @@ export default async function Where({ params }: PageProps<"/where/[concept]">) {
       />
       <BestFit view={view} showQuestion={false} />
       </Band>
-      <Section id="compare" title="How do the neighborhoods compare?" lead="Set what matters to you. The map, the table and the lines below follow.">
+      <Section id="compare" title="How do the neighborhoods compare?" lead="Set what matters to you. The map and the ranking follow.">
         <WhereBoard view={{ ...view, neighborhoods: hoods }} reportBase="/report" />
       </Section>
       <Band>

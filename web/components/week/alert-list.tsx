@@ -1,4 +1,4 @@
-// Rival alerts: a shop whose last 30 days dipped further than chance explains, with the odds.
+// Rival alerts: a shop whose recent reviews dipped further than chance explains, with the odds.
 // Only an unusual dip raises an alert. A possible dip stays on the shop's card, because when several
 // shops are checked at once, one possible dip is expected by chance.
 import type { Alert } from "@/lib/report";
@@ -22,7 +22,7 @@ export function AlertList({
       <h3 className="text-h3">Who is slipping?</h3>
       {alerts.length === 0 ? (
         <EmptyState bare title="No unusual dips this week" className="mt-4">
-          {note ?? "No shop’s last 30 days fell further than chance would explain."}
+          {note ?? "No shop’s recent reviews fell further than chance would explain."}
         </EmptyState>
       ) : (
         <ul className="mt-4">
@@ -32,7 +32,7 @@ export function AlertList({
               <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <StatusBadge value={a.status} label={a.status_label} />
                 <span className="text-small text-ink-muted">
-                  From <span className="figure">{a.recent_reviews}</span> recent {a.recent_reviews === 1 ? "review" : "reviews"}
+                  From <span className="num">{a.recent_reviews}</span> recent {a.recent_reviews === 1 ? "review" : "reviews"}
                 </span>
               </p>
               <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{a.sentence}</p>

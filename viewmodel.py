@@ -49,6 +49,8 @@ import analyze as engine  # noqa: E402  (pure Python: the same rules the signals
 import area as area_layer  # noqa: E402  (the City's neighborhood layer in data/: the outline the area was drawn from)
 import facts as fact_book  # noqa: E402  (pure Python: every number the report can state, by name)
 import money as ledger  # noqa: E402  (pure Python: the money check; "money" here is the dollar formatter)
+import plays as calendar_book  # noqa: E402  (plain data: the calendar and how far ahead it looks)
+import settings  # noqa: E402  (every tunable: the recent window)
 DISCLAIMER = "Based on public reviews. A snapshot, not an endorsement or criticism."
 MAX_SENTENCE_WORDS = 19
 LATE_HOUR = "10 PM"
@@ -138,7 +140,8 @@ class Reason(Model):
 
 class RecipeStep(Model):
     title: str
-    why: str = Field(description="One sentence with one number.")
+    why: Optional[str] = Field(description="One sentence with one number that the three reasons do not already give. "
+                                           "Null when the step's own line would only repeat a reason.")
     how_to_measure: str
     timing: Timing
     kind: Literal["playbook", "claude_idea"]
@@ -317,6 +320,7 @@ class ThisWeek(Model):
     date_range: str
     calendar_range: Optional[str] = Field(description='The true span of the calendar\'s events, first start to last end, '
                                                       'e.g. "Dec 12, 2026 to Jan 4, 2027". Null with no events.')
+    calendar_days: int = Field(description="How many days ahead the calendar looks for dated events.")
     calendar: list[CalendarItem]
     alerts: list[Alert]
     captions: list[Caption]
@@ -369,7 +373,8 @@ class StarsAtStake(Model):
     groups: list[StakeGroup] = Field(description="Always three, in order: fix_first, must_match, low_stakes.")
     no_clear_link: list[StakeLine] = Field(description="Topics that would be Fix first or Must match by their estimate, but whose "
                                                        "likely range reaches zero. Shown on one muted line, in no group.")
-    no_clear_link_sentence: Optional[str] = Field(description='e.g. "No clear link to stars: waiting."')
+    no_clear_link_label: str = Field(description='The name of the line, e.g. "No clear link to stars".')
+    no_clear_link_sentence: Optional[str] = Field(description='e.g. "Waiting: reviews mention it, but it shows no clear link to stars."')
     not_enough_data: list[str] = Field(description="Topics with fewer than 10 complaints: no estimate.")
     not_enough_sentence: Optional[str]
     supply_gaps: list[SupplyGap]
@@ -535,7 +540,7 @@ class MoneyCheck(Model):
 class FactRef(Model):
     """A number the report states, by name, with how sure we are."""
     id: str
-    text: str = Field(description='As it reads in a sentence, e.g. "18 of every 100".')
+    text: str = Field(description='As it reads alone, a count with its total: "18 of every 100", "3 of 20".')
     meaning: str
     how_sure: Optional[Level]
 
@@ -686,6 +691,7 @@ class ReportView(Model):
     area_drawn: AreaView
     rival_groups: list[RivalGroup]
     rivals: list[Rival] = Field(description="Shops inside the area's edge. Market numbers count these.")
+    recent_days: int = Field(description="How many days count as a shop's recent reviews: the window its status is tested on.")
     also_nearby: list[NearbyShop]
     customers: Customers
     stars_at_stake: StarsAtStake
@@ -1640,7 +1646,7 @@ def verdict_clauses(f: Facts, w: Words) -> list[VerdictClause]:
         if missing:
             raise ValueError(f"plain block: verdict clause cites facts this run does not have: {missing}")
         out.append(VerdictClause(text=c.get("text") or "", stance=stance, stance_label=STANCE_LABEL[stance],
-                                 facts=[fact_ref(known[x]) for x in c.get("fact_ids") or []]))
+                                 facts=[fact_ref(known[x], known) for x in c.get("fact_ids") or []]))
     return out
 
 
@@ -1757,6 +1763,8 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
             chosen = plays[:4] + [idea]
         picks = [(p, {}) for p in chosen]
     top_complaint = next((c["theme"] for c in f.sig.get("complaint_share") or []), None)
+    # the facts the three reasons already give: a step's why that names only these adds nothing, so it is left out
+    given = {s for r in (getattr(w, "raw", {}) or {}).get("reasons") or [] for s in SLOT.findall(r.get("number_phrase") or "")}
     out = []
     for i, (play, item) in enumerate(picks):
         pid = play.get("play_id")
@@ -1767,13 +1775,19 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
         proof = stake_proof(f, about, item.get("_as_written") or item, f.evidence(about, f.excerpt(play.get("excerpt"))))
         out.append(RecipeStep(
             title=item.get("title") or plain_words(play.get("play")),
-            why=item.get("why") or proof.counts[0].text + ".",
+            why=None if repeats_a_reason(item.get("_as_written"), given) else item.get("why") or proof.counts[0].text + ".",
             how_to_measure=item.get("how_to_measure") or cap(shorten(plain_words(play.get("kpi") or "Track weekly sales"))),
             timing=item.get("timing") or ("do_first" if i < 2 else "next" if i < 4 else "later"),
             kind="claude_idea" if is_idea(play) else "playbook",
             hunch_id=play.get("hunch_id") if play.get("hunch_id") in tested else None,
             proof=proof))
     return out, [play.get("play_id") for play, _ in picks]
+
+
+def repeats_a_reason(written: dict | None, given: set[str]) -> bool:
+    """True when a step's why, as written, names only facts a reason's number already gives."""
+    named = set(SLOT.findall((written or {}).get("why") or ""))
+    return bool(named) and named <= given
 
 
 def watch_words(f: Facts, about: str) -> dict:
@@ -1901,7 +1915,7 @@ def status_plain(row: dict | None) -> str:
         return "On the map only. We did not read its reviews."
     fl = fluke(row)
     if fl is None:
-        return "No new reviews in the last 30 days."
+        return f"No new reviews in the last {settings.RECENT_DAYS} days."
     last = "Its last review is" if fl.recent_reviews == 1 else f"Its last {fl.recent_reviews} reviews average"
     if fl.earlier_stars is None or fl.odds is None:
         return f"{last} {fl.recent_stars:.1f} stars. Too few older reviews to compare."
@@ -2074,8 +2088,28 @@ def a_or_an(word: str) -> str:
     return "An" if word[:1].lower() in "aeiou" else "A"
 
 
+NO_CLEAR_EFFECT = "no clear effect"
+
+
 def star_range(r: dict) -> StarRange:
-    return StarRange(low=r["low"], high=r["high"], text=f"Likely between {r['low']:.1f} and {r['high']:.1f} stars.")
+    """A likely range in words. One that reaches zero says so: a minus sign in front of stars reads as a typo."""
+    low, high = round(r["low"], 1), round(r["high"], 1)
+    if high <= 0:
+        text = f"{cap(NO_CLEAR_EFFECT)}."
+    elif low <= 0:
+        text = f"From {NO_CLEAR_EFFECT} up to {high:.1f} stars."
+    else:
+        text = f"Likely between {low:.1f} and {high:.1f} stars."
+    return StarRange(low=r["low"], high=r["high"], text=text)
+
+
+def no_link_sentence(topics: list[str]) -> Optional[str]:
+    """ "Waiting: reviews mention it, but it shows no clear link to stars." """
+    if not topics:
+        return None
+    names = topics[0] if len(topics) == 1 else f"{', '.join(topics[:-1])} and {topics[-1]}"
+    it, shows = ("it", "it shows") if len(topics) == 1 else ("them", "they show")
+    return f"{cap(names)}: reviews mention {it}, but {shows} no clear link to stars."
 
 
 def stake_sentence(short: str, cost: dict) -> str:
@@ -2130,7 +2164,8 @@ def stars_at_stake(f: Facts) -> StarsAtStake:
         groups=[StakeGroup(group=code, label=STAKE_TEXT[code][0], meaning=STAKE_TEXT[code][1], topics=groups[code])
                 for code in STAKE_TEXT],
         no_clear_link=unclear,
-        no_clear_link_sentence=f"{NO_CLEAR_LINK}: {', '.join(x.topic for x in unclear)}." if unclear else None,
+        no_clear_link_label=NO_CLEAR_LINK,
+        no_clear_link_sentence=no_link_sentence([x.topic for x in unclear]),
         not_enough_data=not_enough,
         not_enough_sentence=(f"Fewer than {need} complaints each, too few to estimate: {', '.join(not_enough)}."
                              if not_enough and need else None),
@@ -2402,7 +2437,7 @@ def this_week(f: Facts, w: Words) -> ThisWeek:
     first, last = (min(span), max(span)) if span else (None, None)
     return ThisWeek(label=label, date_range=f"{md(f.today)} to {md(f.today + timedelta(days=6))}, {(f.today + timedelta(days=6)).year}",
                     calendar_range=(f"{md(first)}, {first.year}" + ("" if first == last else f" to {md(last)}, {last.year}")) if span else None,
-                    calendar=calendar, alerts=alerts, captions=captions)
+                    calendar_days=calendar_book.CALENDAR_DAYS, calendar=calendar, alerts=alerts, captions=captions)
 
 
 def unique(links: list[SourceLink]) -> list[SourceLink]:
@@ -2481,7 +2516,7 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
            f"A count of all {f.shops_total} shops is strong evidence too: nothing is sampled.",
            "Hours and ratings are as listed on Google Maps.",
            "A range shows where a share likely sits, 9 times in 10.",
-           f"Dip odds compare the last 30 days with {rule.FLUKE_DRAWS:,} random draws from a shop's own rating history.",
+           f"Dip odds compare the last {settings.RECENT_DAYS} days with {rule.FLUKE_DRAWS:,} random draws from a shop's own rating history.",
            "Google ratings are tested against Google ratings, and Yelp against Yelp.",
            *([f"We check {f.shops_read} shops for dips, so a possible dip somewhere is expected by chance.",
               "Only an unusual dip raises an alert."] if f.watch else []),
@@ -2502,7 +2537,7 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         *([area_drawn(f).sentence] if (f.sig.get("area") or {}).get("kind") == "polygon" else []),
         *(["Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
            "A hunch holds only when its evidence is Fair or Strong."] if (fact_book.stage(f.doc, "hunches") or {}).get("hunches") else []),
-        f"Recent ratings cover the 30 days before {md(f.today)}, {f.today.year}.",
+        f"Recent ratings cover the {settings.RECENT_DAYS} days before {md(f.today)}, {f.today.year}.",
         ("Distance is a straight line from the middle of the neighborhood." if (f.sig.get("area") or {}).get("kind") == "polygon"
          else f"Distance is a straight line from the middle of the {f.shops_listed} listed shops."),
         *(["A rate per 100 reviews counts reviews of 20 words or more, the ones that describe a visit."]
@@ -2550,8 +2585,13 @@ HOW_STEPS = [
 ]
 
 
-def fact_ref(x: dict) -> FactRef:
-    return FactRef(id=x["id"], text=x["text"], meaning=x["label"], how_sure=(x.get("how_sure") or "").lower() or None)
+def fact_ref(x: dict, known: dict[str, dict] | None = None) -> FactRef:
+    """A fact as a chip shows it, alone: a count carries its total, and the low end of a range that reaches zero
+    reads as what it means."""
+    text = fact_book.shown(x, known or {})
+    if x["id"].endswith("_stars_lost_low") and isinstance(x.get("value"), (int, float)) and round(x["value"], 1) <= 0:
+        text = NO_CLEAR_EFFECT
+    return FactRef(id=x["id"], text=text, meaning=x["label"], how_sure=(x.get("how_sure") or "").lower() or None)
 
 
 def hunches(f: Facts) -> list[Hunch]:
@@ -2567,12 +2607,12 @@ def hunches(f: Facts) -> list[Hunch]:
             args = [CheckArg(name=k.replace("_", " "), values=[str(x) for x in (v if isinstance(v, list) else [v])])
                     for k, v in (c.get("args") or {}).items()]
             checks.append(HunchCheck(check=c["check"], asked=CHECK_WORDS.get(c["check"], c["check"]), args=args,
-                                     facts=[fact_ref(x) for x in c.get("facts") or []]))
+                                     facts=[fact_ref(x, known) for x in c.get("facts") or []]))
         out.append(Hunch(
             id=h["id"], hunch=fill(h["hunch"], numbers, "hunch"), why_it_matters=fill(h.get("why_it_matters") or "", numbers, "hunch"),
             if_fails=fill(h["if_fails"], numbers, "hunch"), verdict=code, verdict_label=label,
             ruling=fill(h["sentence"], numbers, "hunch ruling"),
-            cited=[fact_ref(known[i]) for i in h.get("fact_ids") or [] if i in known], checks=checks))
+            cited=[fact_ref(known[i], known) for i in h.get("fact_ids") or [] if i in known], checks=checks))
     return out
 
 
@@ -2636,7 +2676,7 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
         reasons=reasons(f, w), recipe=steps, watch_outs=watch_outs(f, w), price_tip=tip,
         area_center=LatLon(lat=round(center[0], 6), lon=round(center[1], 6)) if center else None,
         area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"), area_drawn=area_drawn(f),
-        rival_groups=rival_groups(f), rivals=rivals(f, w), also_nearby=also_nearby(f),
+        rival_groups=rival_groups(f), rivals=rivals(f, w), recent_days=settings.RECENT_DAYS, also_nearby=also_nearby(f),
         customers=said, stars_at_stake=stars_at_stake(f), busy_hours=busy, features=features(f),
         new_arrivals=new_arrivals(f), money_check=cash, hunches=hunches(f), how_it_works=how_it_works(f),
         this_week=week, proof=proof,
@@ -2691,7 +2731,7 @@ def copy_problems(view: ReportView | dict) -> list[str]:
         if not (r.get("proof") or {}).get("counts") or not (r.get("proof") or {}).get("sources"):
             out.append(f"$.reasons[{i}].proof: needs counts and source links")
     for i, s in enumerate(data.get("recipe") or []):
-        if len(sentences(s.get("why") or "")) != 1 or not re.search(r"\d", s.get("why") or ""):
+        if s.get("why") is not None and (len(sentences(s["why"])) != 1 or not re.search(r"\d", s["why"])):
             out.append(f"$.recipe[{i}].why: must be one sentence with one number")
         if not (s.get("proof") or {}).get("counts") or not (s.get("proof") or {}).get("sources"):
             out.append(f"$.recipe[{i}].proof: needs counts and source links")
@@ -2845,7 +2885,8 @@ def render_text(view: ReportView) -> str:
     add("\nTHE RECIPE")
     for i, s in enumerate(view.recipe, 1):
         add(f"  {i}. {s.title}  [{s.timing}, {s.kind}]")
-        add(f"      Why: {s.why}")
+        if s.why:
+            add(f"      Why: {s.why}")
         add(f"      Measure: {s.how_to_measure}")
         proof(s.proof)
     add("\nWATCH OUT")

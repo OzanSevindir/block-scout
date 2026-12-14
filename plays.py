@@ -63,7 +63,10 @@ CATALOG = [
 PLAY_BY_ID = {p["id"]: p for p in CATALOG}
 
 
-def calendar_within(today: date, days: int = 30) -> list[dict]:
+CALENDAR_DAYS = 30            # how far ahead the calendar of dated events looks
+
+
+def calendar_within(today: date, days: int = CALENDAR_DAYS) -> list[dict]:
     """Calendar items that are ongoing or start within `days` days, with days_until (0 = today/ongoing)."""
     out = []
     horizon = today + timedelta(days=days)
@@ -83,7 +86,7 @@ def calendar_within(today: date, days: int = 30) -> list[dict]:
 def signals(computed: dict, today: date | None = None) -> dict:
     """The numbers from block_scout.compute(), today's date and calendar items within 30 days."""
     today = today or date.today()
-    return {**computed, "today": today.isoformat(), "calendar_next_30d": calendar_within(today, 30)}
+    return {**computed, "today": today.isoformat(), "calendar_next_30d": calendar_within(today, CALENDAR_DAYS)}
 
 
 def _starts_within(sig: dict, kind: str, days: int) -> dict | None:

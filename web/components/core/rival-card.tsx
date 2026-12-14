@@ -1,5 +1,5 @@
 // A rival, fairly told: the public figures first, what people love before what they complain about,
-// its last 30 days with the odds that a dip is a fluke, and up to three short review excerpts.
+// its recent reviews with the odds that a dip is a fluke, and up to three short review excerpts.
 import type { ReactNode } from "react";
 import { Clock, ExternalLink, Heart, MapPin, MessageCircle, Star, Tag } from "lucide-react";
 import type { NearbyShop, Rival, RivalGroup as Group } from "@/lib/report";
@@ -13,7 +13,18 @@ function mapLink(links: { title: string; url: string }[]) {
   return links.find((l) => /google maps/i.test(l.title)) ?? links[0] ?? null;
 }
 
-export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { rival: Rival | null; groupLabel?: string } & StateProps) {
+export function RivalCard({
+  rival,
+  groupLabel,
+  recentDays,
+  status = "ready",
+  onRetry,
+}: {
+  rival: Rival | null;
+  groupLabel?: string;
+  /** The length of the recent window a status is tested on (ReportView.recent_days). */
+  recentDays?: number;
+} & StateProps) {
   const state = stateView({
     status: rival ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -95,7 +106,7 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
             </div>
           </div>
           <div className="ruled grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[10rem_1fr]">
-            <p className="label">Last 30 days</p>
+            <p className="label">{recentDays ? `Last ${recentDays} days` : "Recent reviews"}</p>
             <div className="min-w-0">
               <StatusBadge value={rival.status} label={rival.status_label} flukeLine={rival.fluke?.sentence ?? null} />
               {!rival.fluke ? <p className="mt-1.5 text-small text-ink-muted">{rival.status_plain}</p> : null}
@@ -181,7 +192,7 @@ export function RivalGroup({ group, children, status = "ready", onRetry }: { gro
   );
 }
 
-/** The shops whose reviews we read, one compact row each: the name, the Google rating, and the last 30 days. */
+/** The shops whose reviews we read, one compact row each: the name, the Google rating, and its recent status. */
 export function ReadShopsList({ shops, title, note, status = "ready", onRetry }: { shops: Rival[]; title: string; note?: string } & StateProps) {
   const state = stateView({
     status: shops.length > 0 ? status : status === "ready" ? "empty" : status,

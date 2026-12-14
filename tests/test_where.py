@@ -297,9 +297,9 @@ class ViewTest(Base):
         notch = self.hood("Notch Hill")
         for key in ("name", "geometry", "measures", "scores", "rank_default", "stability", "take", "full_report_slug"):
             self.assertIn(key, notch)
-        self.assertEqual((notch["rank_default"], notch["stability"]["text"]), (1, "Top 2 in 10 of 10 slider mixes"))
-        self.assertEqual(notch["stability"]["detail"],                            # the tooltip: what a slider mix is
-                         "We tried 200 random mixes of the three sliders. It landed in the top 2 in 200 of them.")
+        self.assertEqual((notch["rank_default"], notch["stability"]["text"]), (1, "Top 2 in 10 of 10 slider settings"))
+        self.assertEqual(notch["stability"]["detail"],                            # the tooltip: what a slider setting is
+                         "We tried 200 random settings of the three sliders. It landed in the top 2 in 200 of them.")
         self.assertEqual(notch["measures"]["shop_count"], 23)
         self.assertEqual(notch["geometry"]["type"], "MultiPolygon")
         self.assertEqual(len(notch["geometry"]["coordinates"][0][0]), 9)           # the U's eight corners and the closing point, [lng, lat]
@@ -424,7 +424,7 @@ class SampleTest(unittest.TestCase):
         for n in self.data["neighborhoods"]:
             if n["enough_data"]:
                 self.assertEqual((n["rank_default"], n["scores"]["total"]), (again[n["name"]]["rank"], again[n["name"]]["total"]), n["name"])
-                self.assertRegex(n["stability"]["text"], r"^Top 2 in \d+ of 10 slider mixes$")
+                self.assertRegex(n["stability"]["text"], r"^Top 2 in \d+ of 10 slider settings$")
                 self.assertTrue(n["coverage"]["complete"] and n["measures"]["rated_shops"] >= 3)
             else:
                 self.assertEqual((n["rank_default"], n["scores"], n["stability"]), (None, None, None), n["name"])

@@ -420,7 +420,7 @@
    "additionalProperties": false,
    "properties": {
     "share": {
-     "description": "Share of random slider mixes in which the neighborhood lands in the top 2.",
+     "description": "Share of random slider settings in which the neighborhood lands in the top 2.",
      "title": "Share",
      "type": "number"
     },
@@ -433,7 +433,7 @@
      "type": "integer"
     },
     "text": {
-     "description": "Ready to show, e.g. \"Top 2 in 7 of 10 slider mixes\".",
+     "description": "Ready to show, e.g. \"Top 2 in 7 of 10 slider settings\".",
      "title": "Text",
      "type": "string"
     },
@@ -445,7 +445,7 @@
      "type": "integer"
     },
     "detail": {
-     "description": "For the tooltip: how many random mixes of the three sliders were tried, and how many it led.",
+     "description": "For the tooltip: how many random settings of the three sliders were tried, and how many it led.",
      "title": "Detail",
      "type": "string"
     }

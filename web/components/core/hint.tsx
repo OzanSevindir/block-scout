@@ -1,7 +1,7 @@
 "use client";
 
 // A small panel that opens from a chip or a line of text: by pointing at it, pressing it, or with Enter.
-// It carries the detail behind a short label (how sure we are, what a slider mix is).
+// It carries the detail behind a short label (how sure we are, what a slider setting is).
 import type { ReactNode } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { cx } from "@/lib/format";

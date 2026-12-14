@@ -77,33 +77,12 @@ export function Disclosure({
   );
 }
 
-export function ProofDrawer({
-  proof,
-  label = "Why we say this",
-  defaultOpen = false,
-  status = "ready",
-  onRetry,
-  className,
-}: {
-  proof: Proof | null;
-  label?: string;
-  defaultOpen?: boolean;
-  className?: string;
-} & StateProps) {
+/** What a proof holds, without its drawer: where it comes from, how sure, the counts, an excerpt, the sources. */
+export function ProofBody({ proof }: { proof: Proof }) {
   // the range in the chip's panel is the headline count's own; the other counts print theirs beside them below
-  const firstRange = proof?.counts[0]?.range?.text ?? null;
+  const firstRange = proof.counts[0]?.range?.text ?? null;
   return (
-    <Disclosure label={label} defaultOpen={defaultOpen} className={className}>
-        {status === "loading" ? (
-          <SkeletonBlock lines={3} label="the proof" />
-        ) : status === "error" ? (
-          <ErrorState bare title="We could not load the proof." onRetry={onRetry}>
-            The claim above still stands. Try again to see what it rests on.
-          </ErrorState>
-        ) : status === "empty" || !proof ? (
-          <EmptyState bare title="No proof recorded for this">This line is advice, not a count from the data.</EmptyState>
-        ) : (
-          <>
+    <>
             <p className="text-ink-muted">{proof.summary}</p>
             {proof.how_sure ? (
               <div className="mt-3">
@@ -127,7 +106,35 @@ export function ProofDrawer({
                 <SourceList sources={proof.sources} className="mt-1" />
               </>
             ) : null}
-          </>
+    </>
+  );
+}
+
+export function ProofDrawer({
+  proof,
+  label = "Why we say this",
+  defaultOpen = false,
+  status = "ready",
+  onRetry,
+  className,
+}: {
+  proof: Proof | null;
+  label?: string;
+  defaultOpen?: boolean;
+  className?: string;
+} & StateProps) {
+  return (
+    <Disclosure label={label} defaultOpen={defaultOpen} className={className}>
+        {status === "loading" ? (
+          <SkeletonBlock lines={3} label="the proof" />
+        ) : status === "error" ? (
+          <ErrorState bare title="We could not load the proof." onRetry={onRetry}>
+            The claim above still stands. Try again to see what it rests on.
+          </ErrorState>
+        ) : status === "empty" || !proof ? (
+          <EmptyState bare title="No proof recorded for this">This line is advice, not a count from the data.</EmptyState>
+        ) : (
+          <ProofBody proof={proof} />
         )}
     </Disclosure>
   );

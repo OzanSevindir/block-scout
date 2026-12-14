@@ -8,15 +8,16 @@ import { Sheet, stateView, type StateProps } from "@/components/core/states";
 export function CalendarStrip({
   items,
   rangeLabel,
+  days,
   status = "ready",
   onRetry,
-}: { items: CalendarItem[]; rangeLabel?: string } & StateProps) {
+}: { items: CalendarItem[]; rangeLabel?: string; /** How many days ahead the calendar looks (this_week.calendar_days). */ days?: number } & StateProps) {
   const state = stateView({
     status: items.length > 0 ? status : status === "ready" ? "empty" : status,
     onRetry,
     what: "the calendar",
     emptyTitle: "Nothing on the calendar",
-    emptyBody: "No dated event near the shop falls in the next 30 days.",
+    emptyBody: days ? `No dated event near the shop falls in the next ${days} days.` : "No dated event near the shop is coming up.",
   });
   if (state) return state;
   return (

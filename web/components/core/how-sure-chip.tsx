@@ -53,14 +53,14 @@ export function HowSureChip({
         <div className="ruled flex justify-between gap-4 py-2">
           <dt className="text-ink-muted">Rests on</dt>
           <dd className="text-right">
-            <span className="figure">{count(sure.n)}</span> {unitWord(sure)}
+            <span className="num">{count(sure.n)}</span> {unitWord(sure)}
           </dd>
         </div>
         {sure.shops_agreeing !== null && sure.shops_total !== null && !sure.counted_all ? (
           <div className="ruled flex justify-between gap-4 py-2">
             <dt className="text-ink-muted">Shops that agree</dt>
             <dd className="text-right">
-              <span className="figure">{sure.shops_agreeing}</span> of <span className="figure">{sure.shops_total}</span>
+              <span className="num">{sure.shops_agreeing}</span> of <span className="num">{sure.shops_total}</span>
             </dd>
           </div>
         ) : null}

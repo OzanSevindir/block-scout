@@ -46,7 +46,8 @@ export const TYPE_SCALE = [
   { role: "Lead", cls: "text-lead", spec: "Funnel Sans 400 · 18/28", sample: "Only 3 of 20 shops open past 10 PM on weeknights." },
   { role: "Body", cls: "text-body", spec: "Funnel Sans 400 · 16/24", sample: "Evenings here are thinly served, so later hours are worth a trial before you commit." },
   { role: "Small", cls: "text-small text-ink-muted", spec: "Funnel Sans 400 or 500 · 14/20 · the smallest text people read", sample: "Google review, Nov 2026" },
-  { role: "Figure", cls: "figure text-lead", spec: "DM Mono 400 or 500 · tabular figures · prices, counts, distances, odds", sample: "$6.50   4.5   1,201   0.3 mi   1 in 9" },
+  { role: "Figure", cls: "figure text-lead", spec: "DM Mono 400 or 500 · tabular figures · a table cell, a big stat, a field", sample: "$6.50   4.5   92   0.3 mi" },
+  { role: "Number in a sentence", cls: "num text-lead", spec: "Funnel Sans · tabular figures · never mono, so a comma reads as a comma", sample: "1,201 reviews at 6 of 20 shops" },
 ];
 
 export const SPACING = [4, 8, 12, 16, 24, 32, 48, 64, 96];

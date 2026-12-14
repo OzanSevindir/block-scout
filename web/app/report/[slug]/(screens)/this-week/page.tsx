@@ -57,7 +57,7 @@ export default async function ThisWeek({ params }: PageProps<"/report/[slug]/thi
 
       <Section id="why" title="Why these moves?" lead="What is coming up near the shop, and which shop slipped further than chance explains.">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-          <CalendarStrip items={week.calendar} rangeLabel={week.calendar_range ?? undefined} />
+          <CalendarStrip items={week.calendar} rangeLabel={week.calendar_range ?? undefined} days={week.calendar_days} />
           <AlertList alerts={week.alerts} note={dipNote} />
         </div>
       </Section>

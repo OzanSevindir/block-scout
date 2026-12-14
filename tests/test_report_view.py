@@ -61,6 +61,7 @@ MAY_BE_EMPTY = [
     (r"\.proof\.excerpts$", "the sample holds no excerpt: counts and source links carry the proof"),
     (r"\.sentiment$", "excerpt cited by an insight, tone not recorded"),
     (r"\.out_of$", "a count with no denominator"),
+    (r"\.recipe\[\d+\]\.why$", "the step's own line would only repeat a reason, so it is left out"),
     (r"\.note$", "price taken from the shop's own menu"),
     (r"\.customers\.wishes\[\d+\]\.excerpt$", "the sample holds no excerpt for this wish"),
     (r"\.for_marketers\.errc\.\w+\[\d+\]\.evidence$", "the evidence was a review quote the sample withheld"),
@@ -323,8 +324,57 @@ class CopyRulesTest(Base):
         for x in single + self.view.customers.wishes:
             self.assertEqual(x.how_sure.level, "thin")              # a handful of reviews is thin evidence, and says so
 
+    def test_a_why_that_repeats_a_reason_is_left_out(self):
+        """R4b: a step's why adds something the three reasons do not already say, or it is left out."""
+        given = {"taste_stars_lost", "service_stars_lost", "late_weeknight", "hours_shops"}
+        self.assertTrue(vm.repeats_a_reason({"why": "A taste complaint goes with about {taste_stars_lost} fewer stars."}, given))
+        self.assertFalse(vm.repeats_a_reason({"why": "The typical shop replies to only {reply_share} reviews."}, given))
+        self.assertFalse(vm.repeats_a_reason({"why": "Late shops stay at {late_busy_share} of peak, and {late_weeknight} open late."}, given))
+        self.assertFalse(vm.repeats_a_reason({"why": "No number here."}, given))
+        self.assertFalse(vm.repeats_a_reason(None, given))
+        said = " ".join(r.number_phrase for r in self.view.reasons)
+        whys = [s.why for s in self.view.recipe]
+        self.assertIn(None, whys)                                    # the taste and service steps repeated their reasons
+        self.assertTrue(any(whys))
+        for why in filter(None, whys):
+            numbers = set(re.findall(r"\d+(?:\.\d+)?", why))
+            self.assertTrue(numbers - set(re.findall(r"\d+(?:\.\d+)?", said)), why)     # each line left says a number the reasons do not
+
+    def test_a_count_shown_alone_carries_its_total(self):
+        """R4b: "3 shops" of how many? A fact chip shows a count with its total; the slot text stays bare."""
+        import facts
+        table = vm.fact_table(vm.Facts(self.sample))
+        known = facts.by_id(table)
+        self.assertEqual(facts.shown(known["late_weeknight"], known), f"{known['late_weeknight']['value']} of {known['hours_shops']['value']}")
+        self.assertEqual(known["late_weeknight"]["text"], str(known["late_weeknight"]["value"]))       # what fills a {slot} is unchanged
+        self.assertEqual(facts.shown(known["popular_shops"], known), f"{known['popular_shops']['value']} of {known['shops_in_area']['value']}")
+        self.assertEqual(facts.shown(known["taste_complaint_shops"], known), f"{known['taste_complaint_shops']['value']} of {known['taste_shops']['value']}")
+        self.assertEqual(facts.shown(known["taste_complaints"], known), f"{known['taste_complaints']['value']} of {known['reviews_read']['value']}")
+        self.assertEqual(facts.shown(known["taste_shops"], known), f"{known['taste_shops']['value']} of {known['shops_read']['value']}")
+        for fid in ("hours_shops", "shops_in_area", "reviews_read", "taste_stars_lost", "taste_complaint_share_of_reviews", "typical_stars", "our_price"):
+            self.assertEqual(facts.shown(known[fid], known), known[fid]["text"], fid)                   # a total, a rate or a price reads as it is
+        self.assertIsNone(facts.total_of({"id": "late_weeknight", "value": 30, "unit": "shops"}, known))  # never "30 of 20"
+        said = {"id": "said_late_any", "value": 7, "unit": "reviews", "n": 240}
+        self.assertEqual(facts.shown({**said, "text": "7"}, known), "7 of 240")
+        self.assertEqual(facts.shown({"id": "said_late_any_of", "value": 240, "unit": "reviews", "n": 240, "text": "240"}, known), "240")
+        clause = next(c for c in self.view.verdict_clauses if any(x.id == "late_weeknight" for x in c.facts))
+        self.assertRegex(next(x.text for x in clause.facts if x.id == "late_weeknight"), r"^\d+ of \d+$")
+        low = vm.fact_ref(known["waiting_stars_lost_low"], known)
+        self.assertEqual(low.text, "no clear effect")                 # the low end of a range that reaches zero, not "-0.4"
+
+    def test_the_windows_come_from_the_settings(self):
+        """R4b: "last 30 days" is never typed on a screen: the view carries the window's length."""
+        import plays
+        import settings
+        self.assertEqual(self.view.recent_days, settings.RECENT_DAYS)
+        self.assertEqual(self.view.this_week.calendar_days, plays.CALENDAR_DAYS)
+        said = json.dumps(self.data)
+        self.assertIn(f"the last {settings.RECENT_DAYS} days", said)             # the method note, built from the setting
+
     def test_recipe_why_is_one_sentence_with_a_number(self):
         for step in self.view.recipe:
+            if step.why is None:              # left out: it would only repeat a reason (test_a_why_that_repeats_a_reason_is_left_out)
+                continue
             self.assertEqual(len(vm.sentences(step.why)), 1, step.why)
             self.assertRegex(step.why, r"\d")
         data = copy.deepcopy(self.data)
@@ -814,6 +864,30 @@ class StarsAtStakeTest(Base):
         self.assertLess(len(json.dumps(self.data["area_drawn"]["outline"])), 10_000)
         self.assertIsNone(vm.outline("No Such Place"))
 
+    def test_a_range_that_crosses_zero_says_so_in_words(self):
+        """R4b: no minus sign in front of stars. A range that reaches zero reads "from no clear effect up to"."""
+        self.assertEqual(vm.star_range({"low": -0.38, "high": 1.55}).text, "From no clear effect up to 1.6 stars.")
+        self.assertEqual(vm.star_range({"low": -0.02, "high": 0.33}).text, "From no clear effect up to 0.3 stars.")
+        self.assertEqual(vm.star_range({"low": 0.03, "high": 0.39}).text, "From no clear effect up to 0.4 stars.")     # 0.03 prints as 0.0
+        self.assertEqual(vm.star_range({"low": 0.9, "high": 1.8}).text, "Likely between 0.9 and 1.8 stars.")
+        self.assertEqual(vm.star_range({"low": -0.4, "high": -0.04}).text, "No clear effect.")
+        kept = vm.star_range({"low": -0.38, "high": 1.55})
+        self.assertEqual((kept.low, kept.high), (-0.38, 1.55))                                 # the numbers themselves are untouched
+        texts = [t.range.text for g in self.k.groups for t in g.topics] + [t.range.text for t in self.k.no_clear_link]
+        texts += [t.praise_range.text for g in self.k.groups for t in g.topics if t.praise_range]
+        self.assertTrue(texts)
+        for text in texts:
+            self.assertNotIn("-", text)
+        self.assertEqual(self.k.no_clear_link[0].range.text, "From no clear effect up to 1.6 stars.")
+
+    def test_the_no_clear_link_line_names_its_topics(self):
+        self.assertEqual(vm.no_link_sentence(["waiting"]), "Waiting: reviews mention it, but it shows no clear link to stars.")
+        self.assertEqual(vm.no_link_sentence(["waiting", "seating"]),
+                         "Waiting and seating: reviews mention them, but they show no clear link to stars.")
+        self.assertEqual(vm.no_link_sentence(["waiting", "seating", "price"]),
+                         "Waiting, seating and price: reviews mention them, but they show no clear link to stars.")
+        self.assertIsNone(vm.no_link_sentence([]))
+
     def test_a_range_that_reaches_zero_is_in_no_group(self):
         """R3b: "a real loss of stars" cannot be said of waiting, whose likely range reaches zero."""
         self.assertEqual([x.topic for x in self.k.no_clear_link], ["waiting"])
@@ -821,7 +895,8 @@ class StarsAtStakeTest(Base):
         self.assertEqual((waiting.group, waiting.close_call), ("no_clear_link", None))
         self.assertLessEqual(waiting.range.low, 0)
         self.assertIn("no clear link", waiting.sentence)
-        self.assertEqual(self.k.no_clear_link_sentence, "No clear link to stars: waiting.")
+        self.assertEqual(self.k.no_clear_link_label, "No clear link to stars")
+        self.assertEqual(self.k.no_clear_link_sentence, "Waiting: reviews mention it, but it shows no clear link to stars.")
         for g in self.k.groups[:2]:                               # Fix first and Must match hold only clear losses
             for x in g.topics:
                 self.assertGreater(x.range.low, 0, x.topic)

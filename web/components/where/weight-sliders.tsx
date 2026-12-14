@@ -38,11 +38,11 @@ export function WeightSliders({
   const moved = groups.some((g) => (weights[g.id as GroupId] ?? g.weight_default) !== g.weight_default);
   const allZero = groups.every((g) => (weights[g.id as GroupId] ?? g.weight_default) === 0);
   return (
-    <Sheet>
+    <Sheet className="flex flex-col">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h3 className="text-h3">What matters most to you?</h3>
-          <p className="mt-1 text-ink-muted">Move a slider and the ranking follows. They all start equal.</p>
+          <p className="mt-1 text-ink-muted">Move a slider and the map and the ranking follow. They all start equal.</p>
         </div>
         {moved && onReset ? (
           <button type="button" className={buttonSecondary} onClick={onReset}>
@@ -55,7 +55,7 @@ export function WeightSliders({
         {groups.map((g) => {
           const value = weights[g.id as GroupId] ?? g.weight_default;
           return (
-            <li key={g.id} className="ruled grid gap-x-8 gap-y-2 py-4 md:grid-cols-[1fr_minmax(14rem,20rem)]">
+            <li key={g.id} className="ruled grid gap-x-8 gap-y-2 py-4 md:grid-cols-[1fr_minmax(14rem,20rem)] lg:grid-cols-1">
               <div className="min-w-0">
                 <label htmlFor={`weight-${g.id}`} className="font-medium">
                   {g.label}
@@ -83,7 +83,7 @@ export function WeightSliders({
         })}
       </ul>
       {result ? (
-        <p role="status" className="ruled pt-3 font-medium">
+        <p role="status" className="ruled mt-auto pt-3 font-medium">
           {result}
         </p>
       ) : null}

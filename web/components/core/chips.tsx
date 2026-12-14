@@ -1,4 +1,4 @@
-// Small labels that carry one fact: a stat, how sure a single fact is, a rival's last 30 days.
+// Small labels that carry one fact: a stat, how sure a single fact is, a rival's recent reviews.
 // Colour never works alone here: each chip has a word, and a shape or an icon.
 // (HowSureChip, which opens a panel, lives in how-sure-chip.tsx.)
 import type { ReactNode } from "react";
@@ -32,7 +32,7 @@ export function StatChip({
         <span className="text-ink-muted">{status === "error" ? "Could not load" : "Not known"}</span>
       ) : (
         <span className="min-w-0 [overflow-wrap:anywhere]">
-          {typeof value === "string" ? <Figures text={value} /> : <span className="figure font-medium">{value}</span>}
+          {typeof value === "string" ? <Figures text={value} /> : <span className="num font-medium">{value}</span>}
           {label ? (
             <span>
               {" "}
@@ -91,7 +91,7 @@ const STATUS: Record<RivalStatus, { icon: LucideIcon; text: string; bg: string; 
 };
 
 /**
- * A rival's last 30 days: Steady, Possible dip, Unusual dip or Quiet, with the odds that the dip is a fluke
+ * A rival's recent reviews: Steady, Possible dip, Unusual dip or Quiet, with the odds that the dip is a fluke
  * ("A dip this deep happens about 1 time in 9 by chance (6 reviews).").
  */
 export function StatusBadge({
@@ -114,7 +114,7 @@ export function StatusBadge({
     return (
       <span className={cx("inline-flex min-h-7 py-1 items-center gap-1.5 rounded-control border border-dashed border-rule-control px-2 text-small text-ink-muted", className)}>
         <CircleDashed aria-hidden="true" className="size-3.5" />
-        {status === "error" ? "Could not load its last 30 days" : "Reviews not read"}
+        {status === "error" ? "Could not load its recent reviews" : "Reviews not read"}
       </span>
     );
   }

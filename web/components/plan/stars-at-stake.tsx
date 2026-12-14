@@ -31,17 +31,12 @@ export function StakeTag({ group, label }: { group: Code; label: string }) {
   );
 }
 
-/** "No clear link to stars: waiting." -> the label before the colon */
-function unclearLabel(sentence: string | null): string {
-  return (sentence ?? "No clear link").split(":")[0];
-}
-
 /** One bar per topic: the bar ends at the estimate, the bracket spans the likely range. */
 export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: Stakes | null } & StateProps) {
   const lines = stakes
     ? [
         ...stakes.groups.flatMap((g) => g.topics.map((t) => ({ ...t, label: g.label }))),
-        ...stakes.no_clear_link.map((t) => ({ ...t, label: unclearLabel(stakes.no_clear_link_sentence) })),
+        ...stakes.no_clear_link.map((t) => ({ ...t, label: stakes.no_clear_link_label })),
       ]
     : [];
   const state = stateView({
@@ -116,7 +111,16 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
 }
 
 /** The three groups side by side: Fix first, Must match, Low stakes, each with what puts a topic in it. */
-export function StakesGroups({ stakes, status = "ready", onRetry }: { stakes: Stakes | null } & StateProps) {
+export function StakesGroups({
+  stakes,
+  headingless = false,
+  status = "ready",
+  onRetry,
+}: {
+  stakes: Stakes | null;
+  /** True when the section above already asks "Which complaints cost stars?". */
+  headingless?: boolean;
+} & StateProps) {
   const state = stateView({
     status: stakes && stakes.groups.length > 0 ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -128,8 +132,8 @@ export function StakesGroups({ stakes, status = "ready", onRetry }: { stakes: St
   if (state || !stakes) return state;
   return (
     <Sheet>
-      <h3 className="text-h3">Which complaints cost stars?</h3>
-      <div className="mt-4 grid gap-x-8 lg:grid-cols-3">
+      {headingless ? null : <h3 className="text-h3">Which complaints cost stars?</h3>}
+      <div className={cx("grid gap-x-8 lg:grid-cols-3", !headingless && "mt-4")}>
         {stakes.groups.map((g) => (
           <section key={g.group} aria-label={g.label} className="ruled min-w-0 py-4">
             <StakeTag group={g.group} label={g.label} />

@@ -50,7 +50,7 @@
    "facts": [
     {
      "id": "late_weeknight",
-     "text": "3",
+     "text": "3 of 20",
      "meaning": "shops open past 10 PM on a typical weeknight",
      "how_sure": "strong"
     }
@@ -381,7 +381,7 @@
   },
   {
    "title": "Brew in small batches and post the times",
-   "why": "A taste complaint goes with about 1.4 fewer stars out of five.",
+   "why": null,
    "how_to_measure": "Aim for taste complaints in fewer than the market's 14 of every 100 reviews.",
    "timing": "do_first",
    "kind": "claude_idea",
@@ -471,7 +471,7 @@
   },
   {
    "title": "Train a greeting and handoff routine before opening",
-   "why": "A service complaint goes with about 1.3 fewer stars out of five.",
+   "why": null,
    "how_to_measure": "Aim for service complaints in fewer than the market's 8 of every 100 reviews.",
    "timing": "do_first",
    "kind": "playbook",
@@ -2386,6 +2386,7 @@
    ]
   }
  ],
+ "recent_days": 30,
  "also_nearby": [
   {
    "id": "young-tea",
@@ -3341,7 +3342,7 @@
       "praise_range": {
        "low": -0.07,
        "high": 0.16,
-       "text": "Likely between -0.1 and 0.2 stars."
+       "text": "From no clear effect up to 0.2 stars."
       },
       "praise_sentence": "Praise for service shows no clear link to stars.",
       "close_call": "A close call: a slightly different cut-off would make this Must match."
@@ -3402,7 +3403,7 @@
       "range": {
        "low": -0.05,
        "high": 0.92,
-       "text": "Likely between -0.1 and 0.9 stars."
+       "text": "From no clear effect up to 0.9 stars."
       },
       "complaints": 19,
       "how_sure": {
@@ -3436,7 +3437,7 @@
       "range": {
        "low": -0.07,
        "high": 0.85,
-       "text": "Likely between -0.1 and 0.8 stars."
+       "text": "From no clear effect up to 0.8 stars."
       },
       "complaints": 20,
       "how_sure": {
@@ -3457,7 +3458,7 @@
       "praise_range": {
        "low": -0.23,
        "high": 0.2,
-       "text": "Likely between -0.2 and 0.2 stars."
+       "text": "From no clear effect up to 0.2 stars."
       },
       "praise_sentence": "Praise for seating shows no clear link to stars.",
       "close_call": null
@@ -3470,7 +3471,7 @@
       "range": {
        "low": -0.05,
        "high": 0.65,
-       "text": "Likely between -0.1 and 0.7 stars."
+       "text": "From no clear effect up to 0.7 stars."
       },
       "complaints": 21,
       "how_sure": {
@@ -3491,7 +3492,7 @@
       "praise_range": {
        "low": 0.03,
        "high": 0.39,
-       "text": "Likely between 0.0 and 0.4 stars."
+       "text": "From no clear effect up to 0.4 stars."
       },
       "praise_sentence": "Praise for sweetness goes with about 0.2 more stars.",
       "close_call": null
@@ -3504,7 +3505,7 @@
       "range": {
        "low": -0.1,
        "high": 0.61,
-       "text": "Likely between -0.1 and 0.6 stars."
+       "text": "From no clear effect up to 0.6 stars."
       },
       "complaints": 23,
       "how_sure": {
@@ -3525,7 +3526,7 @@
       "praise_range": {
        "low": -0.02,
        "high": 0.33,
-       "text": "Likely between -0.0 and 0.3 stars."
+       "text": "From no clear effect up to 0.3 stars."
       },
       "praise_sentence": "Praise for price shows no clear link to stars.",
       "close_call": null
@@ -3538,7 +3539,7 @@
       "range": {
        "low": -0.37,
        "high": 0.48,
-       "text": "Likely between -0.4 and 0.5 stars."
+       "text": "From no clear effect up to 0.5 stars."
       },
       "complaints": 16,
       "how_sure": {
@@ -3576,7 +3577,7 @@
     "range": {
      "low": -0.38,
      "high": 1.55,
-     "text": "Likely between -0.4 and 1.6 stars."
+     "text": "From no clear effect up to 1.6 stars."
     },
     "complaints": 11,
     "how_sure": {
@@ -3597,13 +3598,14 @@
     "praise_range": {
      "low": -0.0,
      "high": 0.33,
-     "text": "Likely between -0.0 and 0.3 stars."
+     "text": "From no clear effect up to 0.3 stars."
     },
     "praise_sentence": "Praise for waiting shows no clear link to stars.",
     "close_call": null
    }
   ],
-  "no_clear_link_sentence": "No clear link to stars: waiting.",
+  "no_clear_link_label": "No clear link to stars",
+  "no_clear_link_sentence": "Waiting: reviews mention it, but it shows no clear link to stars.",
   "not_enough_data": [
    "ordering",
    "cleanliness",
@@ -4846,7 +4848,7 @@
     },
     {
      "id": "taste_complaints",
-     "text": "51",
+     "text": "51 of 424",
      "meaning": "reviews we read that complain about taste",
      "how_sure": "fair"
     }
@@ -4884,19 +4886,19 @@
       },
       {
        "id": "taste_complaints",
-       "text": "51",
+       "text": "51 of 424",
        "meaning": "reviews we read that complain about taste",
        "how_sure": "fair"
       },
       {
        "id": "taste_complaint_shops",
-       "text": "1",
+       "text": "1 of 6",
        "meaning": "read shops where taste is a frequent complaint",
        "how_sure": "fair"
       },
       {
        "id": "taste_shops",
-       "text": "6",
+       "text": "6 of 6",
        "meaning": "read shops with enough comments on taste to judge",
        "how_sure": "fair"
       },
@@ -4928,7 +4930,7 @@
      "facts": [
       {
        "id": "taste_shops",
-       "text": "6",
+       "text": "6 of 6",
        "meaning": "read shops with enough comments on taste to judge",
        "how_sure": "fair"
       },
@@ -4940,7 +4942,7 @@
       },
       {
        "id": "taste_complaint_shops",
-       "text": "1",
+       "text": "1 of 6",
        "meaning": "read shops where taste is a frequent complaint",
        "how_sure": "fair"
       },
@@ -4983,7 +4985,7 @@
     },
     {
      "id": "service_complaints",
-     "text": "26",
+     "text": "26 of 424",
      "meaning": "reviews we read that complain about service",
      "how_sure": "fair"
     }
@@ -5021,19 +5023,19 @@
       },
       {
        "id": "service_complaints",
-       "text": "26",
+       "text": "26 of 424",
        "meaning": "reviews we read that complain about service",
        "how_sure": "fair"
       },
       {
        "id": "service_complaint_shops",
-       "text": "2",
+       "text": "2 of 6",
        "meaning": "read shops where service is a frequent complaint",
        "how_sure": "fair"
       },
       {
        "id": "service_shops",
-       "text": "6",
+       "text": "6 of 6",
        "meaning": "read shops with enough comments on service to judge",
        "how_sure": "fair"
       },
@@ -5065,7 +5067,7 @@
      "facts": [
       {
        "id": "service_shops",
-       "text": "6",
+       "text": "6 of 6",
        "meaning": "read shops with enough comments on service to judge",
        "how_sure": "fair"
       },
@@ -5077,7 +5079,7 @@
       },
       {
        "id": "service_complaint_shops",
-       "text": "2",
+       "text": "2 of 6",
        "meaning": "read shops where service is a frequent complaint",
        "how_sure": "fair"
       },
@@ -5102,7 +5104,7 @@
    "cited": [
     {
      "id": "late_weeknight",
-     "text": "3",
+     "text": "3 of 20",
      "meaning": "shops open past 10 PM on a typical weeknight",
      "how_sure": "strong"
     },
@@ -5145,13 +5147,13 @@
      "facts": [
       {
        "id": "late_weeknight",
-       "text": "3",
+       "text": "3 of 20",
        "meaning": "shops open past 10 PM on a typical weeknight",
        "how_sure": "strong"
       },
       {
        "id": "late_weekend",
-       "text": "6",
+       "text": "6 of 20",
        "meaning": "shops open past 10 PM on a Friday or Saturday",
        "how_sure": "strong"
       },
@@ -5175,7 +5177,7 @@
       },
       {
        "id": "late_mentions",
-       "text": "23",
+       "text": "23 of 234",
        "meaning": "reviews that mention opening hours or studying",
        "how_sure": "thin"
       },
@@ -5250,7 +5252,7 @@
     },
     {
      "id": "waiting_stars_lost_low",
-     "text": "-0.4",
+     "text": "no clear effect",
      "meaning": "low end of the likely range for waiting",
      "how_sure": "fair"
     },
@@ -5262,7 +5264,7 @@
     },
     {
      "id": "waiting_complaints",
-     "text": "11",
+     "text": "11 of 424",
      "meaning": "reviews we read that complain about waiting",
      "how_sure": "fair"
     }
@@ -5288,7 +5290,7 @@
       },
       {
        "id": "waiting_stars_lost_low",
-       "text": "-0.4",
+       "text": "no clear effect",
        "meaning": "low end of the likely range for waiting",
        "how_sure": "fair"
       },
@@ -5300,19 +5302,19 @@
       },
       {
        "id": "waiting_complaints",
-       "text": "11",
+       "text": "11 of 424",
        "meaning": "reviews we read that complain about waiting",
        "how_sure": "fair"
       },
       {
        "id": "waiting_complaint_shops",
-       "text": "1",
+       "text": "1 of 6",
        "meaning": "read shops where waiting is a frequent complaint",
        "how_sure": "thin"
       },
       {
        "id": "waiting_shops",
-       "text": "6",
+       "text": "6 of 6",
        "meaning": "read shops with enough comments on waiting to judge",
        "how_sure": "thin"
       },
@@ -5344,7 +5346,7 @@
      "facts": [
       {
        "id": "waiting_shops",
-       "text": "6",
+       "text": "6 of 6",
        "meaning": "read shops with enough comments on waiting to judge",
        "how_sure": "thin"
       },
@@ -5356,7 +5358,7 @@
       },
       {
        "id": "waiting_complaint_shops",
-       "text": "1",
+       "text": "1 of 6",
        "meaning": "read shops where waiting is a frequent complaint",
        "how_sure": "thin"
       },
@@ -5465,6 +5467,7 @@
   "label": "Week of Dec 13, 2026, from the sample",
   "date_range": "Dec 13 to Dec 19, 2026",
   "calendar_range": "Dec 12, 2026 to Jan 4, 2027",
+  "calendar_days": 30,
   "calendar": [
    {
     "date": "Dec 12 to 18",

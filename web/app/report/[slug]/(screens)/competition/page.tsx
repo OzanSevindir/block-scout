@@ -67,16 +67,16 @@ export default async function Competition({ params }: PageProps<"/report/[slug]/
       </Sheet>
       </Band>
 
-      <Section id="read" title="What do people say at each shop?" lead="What people love comes first, then what they complain about, then each shop’s last 30 days.">
+      <Section id="read" title="What do people say at each shop?" lead={`What people love comes first, then what they complain about, then each shop’s last ${report.recent_days} days.`}>
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
           {read.slice(0, SHOWN).map((r) => (
-            <RivalCard key={r.id} rival={r} groupLabel={r.group ? groupLabel.get(r.group) : undefined} />
+            <RivalCard key={r.id} rival={r} recentDays={report.recent_days} groupLabel={r.group ? groupLabel.get(r.group) : undefined} />
           ))}
         </div>
         {rest.length > 0 ? (
           <ShowMore more={`Show the other ${rest.length} ${rest.length === 1 ? "shop" : "shops"}`} less="Show fewer shops" className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
             {rest.map((r) => (
-              <RivalCard key={r.id} rival={r} groupLabel={r.group ? groupLabel.get(r.group) : undefined} />
+              <RivalCard key={r.id} rival={r} recentDays={report.recent_days} groupLabel={r.group ? groupLabel.get(r.group) : undefined} />
             ))}
           </ShowMore>
         ) : null}

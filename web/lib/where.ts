@@ -161,13 +161,13 @@ export interface WhereScores {
 }
 export interface Stability {
   /**
-   * Share of random slider mixes in which the neighborhood lands in the top 2.
+   * Share of random slider settings in which the neighborhood lands in the top 2.
    */
   share: number;
   times: number;
   draws: number;
   /**
-   * Ready to show, e.g. "Top 2 in 7 of 10 slider mixes".
+   * Ready to show, e.g. "Top 2 in 7 of 10 slider settings".
    */
   text: string;
   /**
@@ -175,7 +175,7 @@ export interface Stability {
    */
   tenths: number;
   /**
-   * For the tooltip: how many random mixes of the three sliders were tried, and how many it led.
+   * For the tooltip: how many random settings of the three sliders were tried, and how many it led.
    */
   detail: string;
 }

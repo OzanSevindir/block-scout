@@ -37,7 +37,7 @@ export function PlanBoard({ steps, hunches = [], status = "ready", onRetry }: { 
               <h3 id={`plan-${c.id}`} className="flex items-baseline justify-between gap-3 text-h3">
                 {c.label}
                 <span className="font-sans text-small text-ink-muted">
-                  <span className="figure">{mine.length}</span> {mine.length === 1 ? "step" : "steps"}
+                  <span className="num">{mine.length}</span> {mine.length === 1 ? "step" : "steps"}
                 </span>
               </h3>
               {mine.length === 0 ? (
@@ -47,7 +47,7 @@ export function PlanBoard({ steps, hunches = [], status = "ready", onRetry }: { 
               ) : (
                 <ol className="mt-3">
                   {mine.map((x) => (
-                    <StepItem key={x.step.title} step={x.step} number={x.number} hunch={hunches.find((h) => h.id === x.step.hunch_id)} />
+                    <StepItem key={x.step.title} step={x.step} number={x.number} foldOnPhone hunch={hunches.find((h) => h.id === x.step.hunch_id)} />
                   ))}
                 </ol>
               )}
@@ -95,8 +95,7 @@ export function IdeaCard({
             <Sparkles aria-hidden="true" className="size-4" strokeWidth={1.75} />
             {stepNumber ? `Step ${stepNumber} of the plan above` : "A step of the plan above"}
           </p>
-          <h3 className="mt-2 text-h2 [overflow-wrap:anywhere]">{step.title}</h3>
-          <p className="mt-3 max-w-[60ch] text-ink-muted">Not a standard move for a new shop. Claude, the AI model that wrote this plan, designed it for this market.</p>
+          <h3 className="mt-2 text-h3 sm:text-h2 [overflow-wrap:anywhere]">{step.title}</h3>
         </div>
         <div className="ruled min-w-0 pt-5 lg:border-t-0 lg:border-l lg:border-rule lg:pt-0 lg:pl-10">
           <p className="label">The hunch it rests on</p>
@@ -106,8 +105,7 @@ export function IdeaCard({
               <div className="mt-3">
                 <RulingTag hunch={hunch} />
               </div>
-              <p className="mt-3 max-w-[60ch]">{hunch.ruling}</p>
-              <p className="mt-2 max-w-[60ch] text-ink-muted">{hunch.if_fails}</p>
+              <p className="mt-3 hidden max-w-[60ch] sm:block">{hunch.ruling}</p>
             </>
           ) : (
             <EmptyState bare title="This idea rests on no tested hunch" className="mt-3">

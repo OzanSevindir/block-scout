@@ -54,6 +54,10 @@ export interface ReportView {
    * Shops inside the area's edge. Market numbers count these.
    */
   rivals: Rival[];
+  /**
+   * How many days count as a shop's recent reviews: the window its status is tested on.
+   */
+  recent_days: number;
   also_nearby: NearbyShop[];
   customers: Customers;
   stars_at_stake: StarsAtStake;
@@ -85,7 +89,7 @@ export interface VerdictClause {
 export interface FactRef {
   id: string;
   /**
-   * As it reads in a sentence, e.g. "18 of every 100".
+   * As it reads alone, a count with its total: "18 of every 100", "3 of 20".
    */
   text: string;
   meaning: string;
@@ -195,9 +199,9 @@ export interface SourceLink {
 export interface RecipeStep {
   title: string;
   /**
-   * One sentence with one number.
+   * One sentence with one number that the three reasons do not already give. Null when the step's own line would only repeat a reason.
    */
-  why: string;
+  why: string | null;
   how_to_measure: string;
   timing: "do_first" | "next" | "later";
   kind: "playbook" | "claude_idea";
@@ -469,7 +473,11 @@ export interface StarsAtStake {
    */
   no_clear_link: StakeLine[];
   /**
-   * e.g. "No clear link to stars: waiting."
+   * The name of the line, e.g. "No clear link to stars".
+   */
+  no_clear_link_label: string;
+  /**
+   * e.g. "Waiting: reviews mention it, but it shows no clear link to stars."
    */
   no_clear_link_sentence: string | null;
   /**
@@ -877,6 +885,10 @@ export interface ThisWeek {
    * The true span of the calendar's events, first start to last end, e.g. "Dec 12, 2026 to Jan 4, 2027". Null with no events.
    */
   calendar_range: string | null;
+  /**
+   * How many days ahead the calendar looks for dated events.
+   */
+  calendar_days: number;
   calendar: CalendarItem[];
   alerts: Alert[];
   captions: Caption[];

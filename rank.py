@@ -150,8 +150,8 @@ def stability(measures: list[dict], draws: int = STABILITY_DRAWS, seed: int = ST
 
 
 def stability_copy(share: float, top: int = TOP_N) -> str:
-    """ "Top 2 in 7 of 10 slider mixes": the share in tenths, halves up. A mix is one random weighting of the sliders."""
-    return f"Top {top} in {tenths(share)} of 10 slider mixes"
+    """ "Top 2 in 7 of 10 slider settings": the share in tenths, halves up. A setting is one random weighting of the sliders."""
+    return f"Top {top} in {tenths(share)} of 10 slider settings"
 
 
 def tenths(share: float) -> int:

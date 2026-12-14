@@ -37,7 +37,7 @@ export function RecipeStep({
         ) : null}
       </div>
       <h3 className="mt-3 text-h3 [overflow-wrap:anywhere]">{step.title}</h3>
-      <p className="mt-3 max-w-[60ch]">{step.why}</p>
+      {step.why ? <p className="mt-3 max-w-[60ch]">{step.why}</p> : null}
       <dl className="mt-5 mb-1">
         <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
           <dt className="label">How you’ll know</dt>

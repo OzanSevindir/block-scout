@@ -36,11 +36,10 @@ import { RankStability } from "@/components/where/rank-stability";
 import { WeightSliders } from "@/components/where/weight-sliders";
 import { BestFit } from "@/components/where/best-fit";
 import { RankedCards } from "@/components/where/ranked-cards";
-import { TakesList } from "@/components/where/takes-list";
 import { PageHead, Section } from "@/components/core/app-shell";
 import { StepList, WatchOutList } from "@/components/core/rows";
 import { ShowMore } from "@/components/core/show-more";
-import { LovesAndWishes, WhoComes } from "@/components/customers/voices";
+import { LovesAndWishes, TopLoves, WhoComes } from "@/components/customers/voices";
 import { BuildReplay } from "@/components/home/build-replay";
 import { HomeStart } from "@/components/home/start";
 import { HowSureGuide, MethodNotes } from "@/components/how/method-notes";
@@ -242,7 +241,7 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
           </Sheet>
         </Specimen>
 
-        <Specimen name="StatusBadge" what="A rival’s last 30 days, with the odds that a dip is a fluke. Only an unusual dip raises an alert; a possible dip stays on the shop’s card.">
+        <Specimen name="StatusBadge" what="A rival’s recent reviews, with the odds that a dip is a fluke. Only an unusual dip raises an alert; a possible dip stays on the shop’s card.">
           <Sheet as="div">
             <ul className="grid gap-4 md:grid-cols-2">
               <li><StatusBadge value="steady" label="Steady" flukeLine={r.rivals.find((x) => x.status === "steady")?.fluke?.sentence} /></li>
@@ -264,11 +263,11 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
           </Sheet>
         </Specimen>
 
-        <Specimen name="RivalCard" what="A rival, fairly told: public figures first, what people love before what they complain about, the last 30 days, up to three short excerpts. A shop we only listed says so." states={three((s) => <RivalCard rival={s === "empty" ? null : rival} status={s} onRetry={retry} />, <RivalCard rival={longRival} groupLabel={LONG_LINE} />)}>
+        <Specimen name="RivalCard" what="A rival, fairly told: public figures first, what people love before what they complain about, its recent reviews, up to three short excerpts. A shop we only listed says so." states={three((s) => <RivalCard rival={s === "empty" ? null : rival} status={s} onRetry={retry} />, <RivalCard rival={longRival} groupLabel={LONG_LINE} />)}>
           <div className="grid items-start gap-5 lg:grid-cols-2">
-            <RivalCard rival={rival} groupLabel={r.rival_groups.find((g) => g.group === rival.group)?.label} />
+            <RivalCard rival={rival} recentDays={r.recent_days} groupLabel={r.rival_groups.find((g) => g.group === rival.group)?.label} />
             <div className="grid gap-5">
-              <RivalCard rival={dipped} groupLabel={r.rival_groups.find((g) => g.group === dipped.group)?.label} />
+              <RivalCard rival={dipped} recentDays={r.recent_days} groupLabel={r.rival_groups.find((g) => g.group === dipped.group)?.label} />
               {mapOnly[0] ? <RivalCard rival={mapOnly[0]} groupLabel={r.rival_groups.find((g) => g.group === mapOnly[0].group)?.label} /> : null}
             </div>
           </div>
@@ -394,7 +393,7 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
         </Specimen>
 
         <Specimen name="CalendarStrip" what="Dated events near the shop from public calendars, each saying whether it likely helps or hurts sales, in words and with an arrow." states={three((s) => <CalendarStrip items={s === "empty" ? [] : r.this_week.calendar} status={s} onRetry={retry} />, <CalendarStrip rangeLabel={LONG_LINE} items={[{ ...r.this_week.calendar[0], date: LONG_WORD, what: LONG_LINE, source: { ...r.this_week.calendar[0].source, title: LONG_NAME } }]} />)}>
-          <CalendarStrip items={r.this_week.calendar} rangeLabel={r.this_week.calendar_range ?? undefined} />
+          <CalendarStrip items={r.this_week.calendar} rangeLabel={r.this_week.calendar_range ?? undefined} days={r.this_week.calendar_days} />
         </Specimen>
 
         <Specimen name="CaptionCard and InStoreSign" what="Copy the owner can post as it is, and the sign for the counter, each with a copy button that says when it worked. Neither ever names a rival.">
@@ -422,7 +421,7 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
       </Family>
 
       {/* ------------------------------------------------------------ Where to open */}
-      <Family id="where" title="Where to open" lead="Neighborhoods compared for one idea. The sliders, the map and the table below share one ranking: move a slider and all three follow." index={["BestFit", "WeightSliders", "NeighborhoodMap", "CompareTable", "RankStability"]}>
+      <Family id="where" title="Where to open" lead="Neighborhoods compared for one idea. The sliders, the map, the cards and the table share one ranking: move a slider and they all follow." index={["BestFit", "WeightSliders", "NeighborhoodMap", "CompareTable", "RankStability"]}>
         <Specimen name="BestFit" what="The best fit is picked in code: the highest-ranked neighborhood with Fair or better evidence. A neighborhood that rests on a handful of shops can rank above it, and the line says so." states={three((s) => <BestFit view={s === "empty" ? null : where} status={s} onRetry={retry} />, <BestFit view={{ ...where, question: LONG_LINE, limit: LONG_LINE, best_fit: where.best_fit ? { ...where.best_fit, name: LONG_NAME, why: LONG_LINE } : null }} />)}>
           <div className="grid items-start gap-5 lg:grid-cols-2">
             <BestFit view={where} />
@@ -475,7 +474,7 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
         id="screens"
         title="Screen pieces"
         lead="What the nine screens add to the library: the page head, ruled rows that lie on the paper, and the pieces of Home, Customers, Plan, This week, Where to open and How it works."
-        index={["PageHead and Section", "ShowMore", "WatchOutList", "StepList", "MoneyHeadline", "LovesAndWishes", "WhoComes", "PlanBoard", "IdeaCard", "ForMarketers", "AlertList", "RankedCards", "TakesList", "Pipeline", "HowSureGuide", "MethodNotes", "HomeStart", "BuildReplay"]}
+        index={["PageHead and Section", "ShowMore", "WatchOutList", "StepList", "MoneyHeadline", "TopLoves", "LovesAndWishes", "WhoComes", "PlanBoard", "IdeaCard", "ForMarketers", "AlertList", "RankedCards", "Pipeline", "HowSureGuide", "MethodNotes", "HomeStart", "BuildReplay"]}
       >
         <Specimen name="PageHead and Section" what="The top of a screen: its question as the one first-level heading, and a line that says what the screen holds. A section is a second-level heading with room above it. Neither has data states.">
           <div className="rounded-panel border border-rule-strong p-6">
@@ -512,6 +511,10 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
           </div>
         </Specimen>
 
+        <Specimen name="TopLoves" what="What people love, short: the top three lines, one sentence each, with how sure we are and the proof. It opens Customers, before anything that costs stars." states={three((s) => <TopLoves customers={s === "empty" ? null : r.customers} status={s} onRetry={retry} />, <TopLoves customers={{ ...r.customers, loves: r.customers.loves.slice(0, 2).map((l) => ({ ...l, sentence: LONG_LINE })) }} />)}>
+          <TopLoves customers={r.customers} />
+        </Specimen>
+
         <Specimen name="LovesAndWishes" what="What people love, then what they wish for. A wish only one review asks for waits in a drawer, because one review is not a pattern." states={three((s) => <LovesAndWishes customers={s === "empty" ? null : r.customers} status={s} onRetry={retry} />, <LovesAndWishes stacked customers={{ ...r.customers, loves: [{ ...r.customers.loves[0], sentence: LONG_LINE }], wishes: r.customers.wishes.slice(0, 1).map((w) => ({ ...w, wish: LONG_NAME })) }} />)}>
           <LovesAndWishes customers={r.customers} singleWishes={r.proof.single_review_wishes} />
         </Specimen>
@@ -536,20 +539,14 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
           </Sheet>
         </Specimen>
 
-        <Specimen name="AlertList" what="A shop whose last 30 days dipped further than chance explains, with the odds. Only an unusual dip raises an alert." states={three((s) => <AlertList alerts={[]} status={s === "empty" ? "ready" : s} onRetry={retry} note={dipNote} />, <AlertList alerts={r.this_week.alerts.slice(0, 1).map((a) => ({ ...a, rival: LONG_NAME, sentence: LONG_LINE }))} note={LONG_LINE} />)}>
+        <Specimen name="AlertList" what="A shop whose recent reviews dipped further than chance explains, with the odds. Only an unusual dip raises an alert." states={three((s) => <AlertList alerts={[]} status={s === "empty" ? "ready" : s} onRetry={retry} note={dipNote} />, <AlertList alerts={r.this_week.alerts.slice(0, 1).map((a) => ({ ...a, rival: LONG_NAME, sentence: LONG_LINE }))} note={LONG_LINE} />)}>
           <div className="max-w-md">
             <AlertList alerts={r.this_week.alerts} note={dipNote} />
           </div>
         </Specimen>
 
-        <Specimen name="RankedCards" what="The comparison on a phone, in place of the wide table: rank, score, three group bars against the average, how sure we are, and the take. An unranked neighborhood stays, greyed, with the reason." states={three((s) => <RankedCards neighborhoods={s === "empty" ? [] : where.neighborhoods} ranking={ranking} groups={where.groups} status={s} onRetry={retry} />)}>
-          <div className="max-w-md">
-            <RankedCards neighborhoods={where.neighborhoods} ranking={ranking} groups={where.groups} selected={picked} onSelect={(n) => setPicked((p) => (p === n ? null : n))} reportHref={() => "#verdictcard"} />
-          </div>
-        </Specimen>
-
-        <Specimen name="TakesList" what="One line per neighborhood: its rank, the take, how steady the rank is, and how sure we are. The one with a full sample report links to it." states={three((s) => <TakesList neighborhoods={s === "empty" ? [] : where.neighborhoods} ranking={ranking} status={s} onRetry={retry} />, <TakesList neighborhoods={where.neighborhoods.slice(0, 1).map((n) => ({ ...n, take: LONG_LINE }))} ranking={ranking} limit={LONG_LINE} weightsMoved />)}>
-          <TakesList neighborhoods={where.neighborhoods} ranking={ranking} limit={where.limit} reportHref={() => "#verdictcard"} />
+        <Specimen name="RankedCards" what="The ranking as cards, two to a row from a laptop up and one to a row on a phone: rank, three group bars against the average, how sure we are, the take and how steady the place is. Unranked neighborhoods stay in one quieter list, each with the reason." states={three((s) => <RankedCards neighborhoods={s === "empty" ? [] : where.neighborhoods} ranking={ranking} groups={where.groups} status={s} onRetry={retry} />, <RankedCards neighborhoods={where.neighborhoods.slice(0, 2).map((n) => ({ ...n, name: `${n.name}/${LONG_NAME}`, take: LONG_LINE }))} ranking={ranking.slice(0, 1).map((x) => ({ ...x, name: `${x.name}/${LONG_NAME}` }))} groups={where.groups} />)}>
+          <RankedCards neighborhoods={where.neighborhoods} ranking={ranking} groups={where.groups} selected={picked} bestFit={where.best_fit?.name ?? null} onSelect={(n) => setPicked((p) => (p === n ? null : n))} reportHref={() => "#verdictcard"} />
         </Specimen>
 
         <Specimen name="Pipeline" what="How a report is made, as a line of steps. The words of each step come from the report; the tag says whether code or Claude does it." states={three((s) => <Pipeline steps={s === "empty" ? [] : r.how_it_works.steps} status={s} onRetry={retry} />, <Pipeline steps={[LONG_LINE, `Claude ${LONG_LINE}`]} sourcesLabel={LONG_NAME} />)}>

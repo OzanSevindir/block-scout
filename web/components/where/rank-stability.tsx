@@ -1,6 +1,6 @@
-// How much a neighborhood's place depends on the sliders: "Top 2 in 7 of 10 slider mixes",
+// How much a neighborhood's place depends on the sliders: "Top 2 in 7 of 10 slider settings",
 // drawn as ten marks so the share reads at a glance and in words. Pointing at it or pressing it says
-// what a slider mix is: one of the random weightings we tried.
+// what a slider setting is: one of the random weightings we tried.
 import type { Stability } from "@/lib/where";
 import { cx } from "@/lib/format";
 import { Hint } from "@/components/core/hint";
@@ -25,7 +25,7 @@ export function RankStability({
             ))}
           </span>
           <span className="min-w-0 underline decoration-rule-control decoration-dotted underline-offset-4 [overflow-wrap:anywhere]">{stability.text}</span>
-          <span className="sr-only">. What a slider mix is: show the detail</span>
+          <span className="sr-only">. What a slider setting is: show the detail</span>
         </>
       }
       title={stability.detail}

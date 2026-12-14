@@ -177,7 +177,7 @@ screen. It rejects the dashboard look (dark panels, glowing charts, a grid of me
 - Flat and ruled: sheets lie on the page, rows are separated by hairlines, nothing floats at rest.
 - One accent: cobalt means your shop or the thing to press. Nothing else is cobalt.
 - Words carry meaning, colour repeats it: every status has a word and a mark.
-- Figures in a mono face, everything else in a humanist sans.
+- Stand-alone figures in a mono face, everything else in a humanist sans.
 - Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words.
 
 ## Colors
@@ -248,7 +248,8 @@ pattern or the shape still says it.
 **Figure Font:** DM Mono (with ui-monospace, Menlo, Consolas)
 
 A humanist grotesque with a little width in its display cut: plain-spoken, not techy. Headings are set light
-(weight 400) and tight, so size does the work. The mono face is for figures and measurements only.
+(weight 400) and tight, so size does the work. The mono face is for figures that stand alone: a table cell, a big
+stat, a number in a ring, a field. A figure inside a sentence stays in Funnel Sans with tabular figures.
 
 ### Hierarchy
 
@@ -264,14 +265,19 @@ one level on a phone.
 - **Body** (400, 16/24, measure 60 to 65ch): everything people read.
 - **Small** (400, 14/20): attributions, notes, legends. The smallest text people read.
 - **Label** (500, 14/20, ink-muted): the name of a row. Sentence case, never tracked capitals.
-- **Figure** (DM Mono 400 or 500, tabular): prices, counts, distances, odds, dates in a list.
+- **Figure** (DM Mono 400 or 500, tabular; `.figure`, or `Mono` where a thousands comma can occur): a table cell, a
+  big stat, a number in a ring, a field.
+- **Number in a sentence** (Funnel Sans, tabular figures; `.num`, set by `Figures`): "1,201 reviews", "14 of every
+  100". A weight heavier where the number is the point.
 
 ### Named Rules
 
 **The Fourteen Rule.** Nothing a person reads is under 14 pixels, and labels use the darker muted ink.
 
-**The Figures Only Rule.** Mono is for a number and its unit sign. The words after a number ("a month", "of its
-own peak") go back to the text face.
+**The Figures Only Rule.** Mono is for a number that stands alone, with its unit sign: a table cell, a big stat, a
+field. The words after it ("a month", "of its own peak") go back to the text face. A number inside a sentence is
+never mono: a mono comma opens a gap as wide as a digit ("1 , 201"), so sentences use the text face with tabular
+figures, and `Mono` pulls the comma in where a stand-alone figure has one.
 
 ## Layout
 
@@ -393,8 +399,10 @@ Added with the nine screens (R4). They follow the same rules as the library abov
 - **MoneyHeadline**: the drinks a day that cover the costs, with rent as the owner's number.
 - **ReadShopsList, LovesAndWishes, WhoComes, PlanBoard, IdeaCard, ForMarketers, AlertList**: the lists of
   Competition, Customers, Plan and This week. A share out of 100 is drawn on a track of 100.
-- **RankedCards, TakesList, BestFit**: Where to open. On a phone ranked rows stand in for the table. A bar to the
-  right of the line is above the average; an outline to the left is below it. Hatching is kept for doubt.
+- **RankedCards, BestFit**: Where to open. The sliders sit beside the map they recolor; the ranking is cards, two
+  to a row from a laptop up and one on a phone, with unranked neighborhoods in one quieter list; every number waits
+  behind "See all the numbers" at full width. A name wraps between words or after a slash, never inside a word. A
+  bar to the right of the line is above the average; an outline to the left is below it. Hatching is kept for doubt.
 - **Pipeline, HowSureGuide, MethodNotes**: How it works. The steps are sheets set on the paper.
 - **HomeStart, BuildReplay**: Home's fields and actions, and the replay of the build steps.
 
@@ -448,7 +456,7 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
 - **Do** keep cobalt (#1f2de6) for your shop and the one main action on a view.
 - **Do** pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted,
   hatched).
-- **Do** set figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.
+- **Do** set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.
 - **Do** separate rows with a hairline (ink at 13%) and keep sheets flat.
 - **Do** show an unknown value as "Not known" in muted ink with the dashed ring.
 - **Do** keep reading text at 14 pixels or more and body copy at 60 to 65 characters a line.
@@ -459,7 +467,7 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
 - **Don't** use a second accent, a gradient, glass, or a shadow on anything at rest.
 - **Don't** make a card darker than the page, or put a framed box inside a sheet.
 - **Don't** tell a state by colour alone, or use red and green as the only difference between two things.
-- **Don't** set sentences, labels or buttons in the mono face.
+- **Don't** set sentences, labels or buttons in the mono face, nor a number inside a sentence.
 - **Don't** track capitals, add a kicker above a heading, or number sections that have no order.
 - **Don't** animate an entrance, fade sections in on scroll, or move anything when reduced motion is on.
 - **Don't** let the UI write or change a number, a price, a name or a quote: it renders the report.

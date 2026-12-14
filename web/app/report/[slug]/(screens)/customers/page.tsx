@@ -1,8 +1,8 @@
-// Customers: what costs stars first (Fix first leads), then what people love and wish for,
-// then when they come and who they are.
+// Customers: what people love first, in three lines; then what costs stars (Fix first leads) beside what
+// people wish for; then when they come and who they are.
 import type { Metadata } from "next";
 import { Band, PageHead, Section } from "@/components/core/app-shell";
-import { LovesAndWishes, WhoComes } from "@/components/customers/voices";
+import { LovesAndWishes, TopLoves, WhoComes } from "@/components/customers/voices";
 import { BusyHoursStrip } from "@/components/market/busy-hours-strip";
 import { StakesGroups, StarsAtStake } from "@/components/plan/stars-at-stake";
 import { loadReport, ReportFrame, screenTitle, slugParams } from "../../frame";
@@ -14,18 +14,25 @@ export async function generateMetadata({ params }: PageProps<"/report/[slug]/cus
   return { title: screenTitle("Customers", report) };
 }
 
+const LOVES_FIRST = 3; // lines of love the screen opens with
+
 export default async function Customers({ params }: PageProps<"/report/[slug]/customers">) {
   const { report, screens } = await loadReport((await params).slug);
   return (
     <ReportFrame report={report} screens={screens} current="customers">
       <Band>
       <PageHead title="What do customers love and complain about?" lead={report.confidence_reason} />
-      <StakesGroups stakes={report.stars_at_stake} />
+      {/* love before complaints: the top lines, one sentence each */}
+      <TopLoves customers={report.customers} limit={LOVES_FIRST} />
+      </Band>
+
+      <Section id="stars" title="Which complaints cost stars?">
+      <StakesGroups stakes={report.stars_at_stake} headingless />
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <StarsAtStake stakes={report.stars_at_stake} />
-        <LovesAndWishes stacked customers={report.customers} singleWishes={report.proof.single_review_wishes} />
+        <LovesAndWishes stacked skipLoves={LOVES_FIRST} customers={report.customers} singleWishes={report.proof.single_review_wishes} />
       </div>
-      </Band>
+      </Section>
 
       <Section id="when" title="When do people come, and who are they?">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
