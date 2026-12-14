@@ -1,8 +1,22 @@
-"""Claude client + structured-output JSON helper (json_call / _json_call)."""
+"""Claude client + structured-output JSON helper (json_call / _json_call).
+
+Two backends, chosen by BLOCKSCOUT_LLM:
+  - "api" (default): the Anthropic API, through the offline guard.
+  - "handoff": no API call. json_call hashes the request (model, effort, system, prompt, schema). If
+    runs/handoff/<stage>-<hash>.answer.json exists and matches the schema it is returned; otherwise
+    <stage>-<hash>.request.json is written and HandoffPending is raised. Whoever answers reads only that
+    request file, acts as the model it names, and writes the answer file. An answer that breaks the schema is
+    moved aside and the request is written again carrying the errors, as the API retry loop would.
+
+Usage: every call is logged in usage_log with its stage. The API reports real tokens; a handoff answer or a
+cached answer is estimated at characters / 4 and marked estimated. receipt() prices the log at API list prices.
+"""
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import math
 import os
 import re
 import threading
@@ -28,6 +42,200 @@ _lock = threading.Lock()
 _use_fallbacks = os.getenv("CLAUDE_FALLBACKS", "1") == "1"
 stats = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
 stats_by_model: dict[str, dict] = {}  # model -> {calls, input_tokens, output_tokens}
+
+BACKEND_VAR = "BLOCKSCOUT_LLM"
+HANDOFF_DIR_VAR = "BLOCKSCOUT_HANDOFF_DIR"
+HANDOFF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs", "handoff")
+HOW_TO_ANSWER = ('You are answering as the model named in "model". Follow "system" and "prompt", and return one JSON '
+                 'object that matches "schema". Write only that JSON object, as UTF-8, to the file named in '
+                 '"answer_file", in the same folder as this request. Read no other file. If "rejected" is not empty, '
+                 "your earlier answer broke the schema in the ways listed: fix them.")
+# API list prices, dollars per million tokens (input, output). Used only to estimate what a run would cost.
+PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0)}
+RECEIPT_LABEL = "estimated at API prices"
+usage_log: list[dict] = []     # one entry per call: {stage, model, effort, input_tokens, output_tokens, estimated, cached}
+_pending: list[dict] = []      # handoff requests waiting for an answer
+
+
+class HandoffPending(Exception):
+    """A handoff request was written and has no valid answer yet. Not an error: answer it and run again."""
+
+    def __init__(self, stage: str, request_path: str, rejected: int = 0):
+        self.stage, self.request_path, self.rejected = stage, request_path, rejected
+        super().__init__(f"waiting for an answer to {os.path.basename(request_path)}"
+                         + (f" (an earlier answer was rejected {rejected} time(s))" if rejected else ""))
+
+
+def backend() -> str:
+    """"handoff" or "api". Read from the environment on every call."""
+    return "handoff" if (os.getenv(BACKEND_VAR) or "").strip().lower() == "handoff" else "api"
+
+
+def handoff_dir() -> str:
+    return os.getenv(HANDOFF_DIR_VAR) or HANDOFF_DIR
+
+
+def pending() -> list[dict]:
+    with _lock:
+        return [dict(p) for p in _pending]
+
+
+def clear_pending() -> None:
+    with _lock:
+        _pending.clear()
+
+
+def estimate_tokens(*texts: str) -> int:
+    """Characters / 4, rounded up. An estimate, always labeled as one."""
+    return math.ceil(sum(len(t) for t in texts) / 4)
+
+
+def log_usage(stage: str, model: str, effort: str | None, input_tokens: int, output_tokens: int,
+              estimated: bool, cached: bool = False) -> None:
+    with _lock:
+        usage_log.append({"stage": stage, "model": model, "effort": effort, "input_tokens": int(input_tokens),
+                          "output_tokens": int(output_tokens), "estimated": estimated, "cached": cached})
+
+
+def log_estimate(stage: str, model: str, effort: str | None, system: str, prompt: str, schema: dict, answer,
+                 cached: bool = False) -> None:
+    """Log a call whose tokens the API did not report (a handoff answer or a cached answer)."""
+    log_usage(stage, model, effort, estimate_tokens(system, prompt, json.dumps(schema)),
+              estimate_tokens(json.dumps(answer, ensure_ascii=False)), estimated=True, cached=cached)
+
+
+def receipt(log: list[dict]) -> dict:
+    """Tokens per stage and what each stage would cost at API list prices. An estimate of cost per run,
+    never money spent: a cached or handed-off call costs nothing and is still priced here."""
+    rows: dict[tuple, dict] = {}
+    for e in log:
+        r = rows.setdefault((e["stage"], e["model"]), {"stage": e["stage"], "model": e["model"], "calls": 0,
+                                                       "input_tokens": 0, "output_tokens": 0, "estimated": False})
+        r["calls"] += 1
+        r["input_tokens"] += e["input_tokens"]
+        r["output_tokens"] += e["output_tokens"]
+        r["estimated"] = r["estimated"] or bool(e.get("estimated"))
+    out = []
+    for r in rows.values():
+        price = PRICES.get(r["model"])
+        cost = None if price is None else round((r["input_tokens"] * price[0] + r["output_tokens"] * price[1]) / 1e6, 4)
+        out.append({**r, "price_per_million": None if price is None else {"input": price[0], "output": price[1]},
+                    "cost_usd": cost})
+    known = [r["cost_usd"] for r in out if r["cost_usd"] is not None]
+    return {"label": RECEIPT_LABEL, "tokens_estimated": any(r["estimated"] for r in out),
+            "token_rule": "characters / 4 where the API did not report tokens",
+            "stages": out, "input_tokens": sum(r["input_tokens"] for r in out),
+            "output_tokens": sum(r["output_tokens"] for r in out), "total_usd": round(sum(known), 4)}
+
+
+# ---------- schema check (the subset of JSON Schema the engine's schemas use) ----------
+
+_TYPES = {"string": str, "boolean": bool, "object": dict, "array": list, "null": type(None)}
+
+
+def _is_type(value, name: str) -> bool:
+    if name == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if name == "integer":
+        return (isinstance(value, int) and not isinstance(value, bool)) or (isinstance(value, float) and value.is_integer())
+    return isinstance(value, _TYPES.get(name, ()))
+
+
+def schema_errors(value, schema: dict, path: str = "$") -> list[str]:
+    """Every way value breaks schema. Covers type, enum, const, properties, required, additionalProperties,
+    items, minItems, maxItems and anyOf: what the engine's schemas use. Empty list = valid."""
+    if "anyOf" in schema:
+        tries = [schema_errors(value, s, path) for s in schema["anyOf"]]
+        return [] if any(not t for t in tries) else [f"{path}: matches none of the allowed shapes ({min(tries, key=len)[0]})"]
+    errors = []
+    kinds = schema.get("type")
+    if kinds is not None:
+        kinds = kinds if isinstance(kinds, list) else [kinds]
+        if not any(_is_type(value, k) for k in kinds):
+            return [f"{path}: expected {' or '.join(kinds)}, got {type(value).__name__}"]
+    if "enum" in schema and value not in schema["enum"]:
+        errors.append(f"{path}: {value!r} is not one of {schema['enum'][:12]}")
+    if "const" in schema and value != schema["const"]:
+        errors.append(f"{path}: must be {schema['const']!r}")
+    if isinstance(value, dict):
+        props = schema.get("properties") or {}
+        for key in schema.get("required") or []:
+            if key not in value:
+                errors.append(f"{path}: missing {key!r}")
+        if schema.get("additionalProperties") is False:
+            for key in value:
+                if key not in props:
+                    errors.append(f"{path}: unexpected key {key!r}")
+        for key, sub in props.items():
+            if key in value:
+                errors += schema_errors(value[key], sub, f"{path}.{key}")
+    if isinstance(value, list):
+        if "minItems" in schema and len(value) < schema["minItems"]:
+            errors.append(f"{path}: needs at least {schema['minItems']} items, has {len(value)}")
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            errors.append(f"{path}: allows at most {schema['maxItems']} items, has {len(value)}")
+        if isinstance(schema.get("items"), dict):
+            for i, item in enumerate(value):
+                errors += schema_errors(item, schema["items"], f"{path}[{i}]")
+    return errors
+
+
+# ---------- handoff backend ----------
+
+def request_hash(model: str, effort: str, system: str, prompt: str, schema: dict) -> str:
+    """Stable id of a request: the same model, effort, system, prompt and schema always give the same hash."""
+    blob = json.dumps({"model": model, "effort": effort, "system": system, "prompt": prompt, "schema": schema},
+                      sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def handoff_paths(stage: str, model: str, effort: str, system: str, prompt: str, schema: dict) -> tuple[str, str]:
+    """(request file, answer file) for a request."""
+    name = re.sub(r"[^a-z0-9_]+", "-", stage.lower()).strip("-") or "call"
+    base = os.path.join(handoff_dir(), f"{name}-{request_hash(model, effort, system, prompt, schema)}")
+    return base + ".request.json", base + ".answer.json"
+
+
+def _write_json(path: str, obj) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def _handoff(stage: str, system: str, prompt: str, schema: dict, model: str, effort: str, max_tokens: int) -> dict:
+    req_path, ans_path = handoff_paths(stage, model, effort, system, prompt, schema)
+    rejected: list[dict] = []
+    if os.path.exists(req_path):
+        try:
+            with open(req_path, encoding="utf-8") as f:
+                rejected = list(json.load(f).get("rejected") or [])
+        except (OSError, ValueError):
+            rejected = []
+    if os.path.exists(ans_path):
+        try:
+            with open(ans_path, encoding="utf-8-sig") as f:
+                answer = json.load(f)
+            errors = schema_errors(answer, schema)
+        except ValueError as e:
+            answer, errors = None, [f"the answer file is not valid JSON: {e}"]
+        if not errors:
+            log_estimate(stage, model, effort, f"Today's date is {today()}.\n\n{system}", prompt, schema, answer)
+            return answer
+        os.replace(ans_path, ans_path[:-len(".answer.json")] + f".rejected-{len(rejected) + 1}.json")
+        rejected.append({"errors": errors[:30]})
+        log.warning("handoff answer for %s rejected: %s", stage, "; ".join(errors[:3]))
+    _write_json(req_path, {
+        "handoff": 1, "stage": stage, "hash": request_hash(model, effort, system, prompt, schema), "model": model,
+        "effort": effort, "max_tokens": max_tokens, "how_to_answer": HOW_TO_ANSWER,
+        "answer_file": os.path.basename(ans_path), "rejected": rejected,
+        "system": f"Today's date is {today()}.\n\n{system}", "prompt": prompt, "schema": schema})
+    with _lock:
+        if not any(p["request"] == req_path for p in _pending):
+            _pending.append({"stage": stage, "model": model, "effort": effort, "request": req_path,
+                             "answer": ans_path, "rejected": len(rejected)})
+    raise HandoffPending(stage, req_path, len(rejected))
 
 
 def client() -> anthropic.Anthropic:
@@ -71,13 +279,15 @@ def create(**kw):
     return client().messages.create(**kw)
 
 
-def _track(resp) -> None:
+def _track(resp, stage: str = "call", effort: str | None = None) -> None:
+    u = getattr(resp, "usage", None)
+    log_usage(stage, getattr(resp, "model", None) or "unknown", effort, getattr(u, "input_tokens", 0) or 0,
+              getattr(u, "output_tokens", 0) or 0, estimated=False)
     with _lock:
         m = stats_by_model.setdefault(getattr(resp, "model", None) or "unknown",
                                       {"calls": 0, "input_tokens": 0, "output_tokens": 0})
         stats["calls"] += 1
         m["calls"] += 1
-        u = getattr(resp, "usage", None)
         if u:
             for k in ("input_tokens", "output_tokens"):
                 n = getattr(u, k, 0) or 0
@@ -111,13 +321,18 @@ def json_call(
     model: str | None = None,
     effort: str | None = None,
     max_tokens: int = 12000,
+    stage: str = "call",
 ) -> dict:
     """One Claude call that returns a dict matching `schema` (structured outputs).
 
-    Falls back to prompt-only JSON if the API rejects the schema.
+    Falls back to prompt-only JSON if the API rejects the schema. With BLOCKSCOUT_LLM=handoff nothing is
+    called: the request is answered through a file (see the module docstring) and HandoffPending is raised
+    until a valid answer is there. stage names the call in the usage log and in the handoff file name.
     """
     model = model or MODEL
     effort = effort or EFFORT
+    if backend() == "handoff":
+        return _handoff(stage, system, prompt, schema, model, effort, max_tokens)
     sys_full = f"Today's date is {today()}.\n\n{system}"
     msgs = [{"role": "user", "content": prompt}]
     try:
@@ -141,7 +356,7 @@ def json_call(
             messages=msgs,
             output_config={"effort": effort},
         )
-    _track(resp)
+    _track(resp, stage, effort)
     if resp.stop_reason == "refusal":
         raise RuntimeError(f"Claude refused: {getattr(resp, 'stop_details', None)}")
     if resp.stop_reason == "max_tokens":

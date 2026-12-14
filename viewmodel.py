@@ -46,6 +46,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import analyze as engine  # noqa: E402  (pure Python: the same rules the signals were computed with)
+import facts as fact_book  # noqa: E402  (pure Python: every number the report can state, by name)
 import money as ledger  # noqa: E402  (pure Python: the money check; "money" here is the dollar formatter)
 DISCLAIMER = "Based on public reviews. A snapshot, not an endorsement or criticism."
 MAX_SENTENCE_WORDS = 19
@@ -513,6 +514,64 @@ class MoneyCheck(Model):
     notes: list[str]
 
 
+class FactRef(Model):
+    """A number the report states, by name, with how sure we are."""
+    id: str
+    text: str = Field(description='As it reads in a sentence, e.g. "18 of every 100".')
+    meaning: str
+    how_sure: Optional[Level]
+
+
+class CheckArg(Model):
+    name: str
+    values: list[str]
+
+
+class HunchCheck(Model):
+    check: str = Field(description="Which check from the menu Python ran.")
+    asked: str = Field(description="What the check answers, in words.")
+    args: list[CheckArg] = Field(description="What it was asked about: days, hours, a theme, words to look for.")
+    facts: list[FactRef]
+
+
+class Hunch(Model):
+    """A belief the plan leans on: Claude proposed it, Python ran the checks, Claude ruled on the results."""
+    id: str
+    hunch: str
+    why_it_matters: str
+    if_fails: str = Field(description='Starts "If this fails, the plan changes by".')
+    verdict: Literal["holds", "mixed", "doesnt_hold"]
+    verdict_label: str
+    ruling: str = Field(description="One plain sentence; its numbers are the facts in cited.")
+    cited: list[FactRef]
+    checks: list[HunchCheck]
+
+
+class CostLine(Model):
+    step: str
+    model: str
+    calls: int
+    input_tokens: int
+    output_tokens: int
+    cost_usd: Optional[float]
+
+
+class CostReceipt(Model):
+    """What a run like this would cost at API list prices. An estimate of cost per run, never money spent."""
+    available: bool
+    label: str = Field(description='Always "Estimated cost per run at API prices".')
+    note: str
+    lines: list[CostLine]
+    input_tokens: int
+    output_tokens: int
+    total_usd: Optional[float]
+
+
+class HowItWorks(Model):
+    steps: list[str]
+    cost: CostReceipt
+
+
 class PageProof(Model):
     sources_by_section: dict[str, list[SourceLink]]
     single_review_wishes: list[Wish] = Field(description="Wishes only 1 review asks for: for the proof drawer, not the Customers list.")
@@ -576,6 +635,8 @@ class ReportView(Model):
     features: Features
     new_arrivals: NewArrivals
     money_check: MoneyCheck
+    hunches: list[Hunch] = Field(description="Beliefs the plan leans on, each tested against the data.")
+    how_it_works: HowItWorks
     this_week: ThisWeek
     proof: PageProof
     for_marketers: ForMarketers
@@ -583,10 +644,7 @@ class ReportView(Model):
 
 # ---------- plain words for the engine's labels ----------
 
-SHORT = {"taste": "taste", "sweetness control": "sweetness", "toppings/texture": "toppings", "price/value": "price",
-         "wait time": "waiting", "hours": "opening hours", "seating/space": "seating",
-         "cups/straws/packaging": "cups and packaging", "music/vibe": "atmosphere", "staff/service": "service",
-         "cleanliness": "cleanliness", "ordering/app": "ordering"}
+SHORT = fact_book.SHORT
 COMPLAINT = {"taste": "how the drinks taste", "sweetness control": "drinks that are too sweet",
              "toppings/texture": "toppings and texture", "price/value": "prices", "wait time": "long waits",
              "hours": "opening hours", "seating/space": "too little seating",
@@ -682,7 +740,8 @@ def sure(claim: dict | None) -> HowSure | None:
     k, total = claim.get("shops_agreeing"), claim.get("shops_total")
     if claim.get("census"):          # every shop in the area was counted: nothing sampled, so Strong and no range
         return HowSure(level="strong", label="Strong", n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=True,
-                       caveat=claim.get("caveat"), sentence=f"Strong evidence: a count of all {n} shops.")
+                       caveat=claim.get("caveat"),      # ratings exist only for shops Google rates, and the count says so
+                       sentence=f"Strong evidence: a count of all {n} shops" + (" that have a rating." if claim.get("kind") == "crowd" else "."))
     if unit in ("reviews", "comments"):
         sentence = f"{label} evidence: {n} {unit}, and {k} of {total} shops agree."
     elif unit == "shops":
@@ -965,6 +1024,8 @@ class Facts:
                 ranked = sorted(cells, key=lambda c: -(c.get("pos") or 0))
                 default = self.excerpt_for(key, "pro")
             sources = self.links_for([c["competitor"] for c in ranked if (c.get("count") or 0) > 0])
+            if key in SENSITIVE_THEMES:      # service and cleanliness are market-level: every shop we read, in no ranking
+                sources = self.links_for([p["place"]["name"] for p in self.profs], limit=99)
         elif kind == "hours":
             k, n, names = self.weeknights_late()
             weekend = self.weekend_late()
@@ -1052,7 +1113,7 @@ class Facts:
             counts.append(Count(text=f"{self.reviews_read} reviews read, from {self.shops_read} of {self.shops_total} shops",
                                 value=self.reviews_read))
             sources = self.links_for([p["place"]["name"] for p in self.profs])
-        chosen = excerpt or default
+        chosen = None if key in SENSITIVE_THEMES else (excerpt or default)    # service and cleanliness: market-level, no excerpt
         return Proof(summary=summary, how_sure=sure(claim), counts=counts, excerpts=[chosen] if chosen else [], sources=sources)
 
 
@@ -1090,6 +1151,75 @@ def plain_copy(plain: dict | None):
     yield from walk(plain or {}, "plain")
 
 
+ASKS_FOR_A_LOCATION = re.compile(r"\b(locations?|branch(?:es)?|franchises?|another (?:shop|store|one)|closer to)\b", re.I)
+HEDGES = re.compile(r"\b(may|might|could|can|some|many|often|likely|about|early|suggests?|hints?|appears?|seems?|"
+                    r"small sample|so far|tends? to|roughly)\b", re.I)
+ABSOLUTES = re.compile(r"\b(empties|everyone|everybody|nobody|no one|guarantee\w*|all students|will sell|will flock|certain to)\b", re.I)
+GROUP_LABELS = re.compile(r"\b(fix[- ]first|must[- ]match|low[- ]stakes)\b", re.I)
+SERVICE_WORD = re.compile(r"\bservice\b", re.I)
+
+
+def hinge_themes(f: Facts) -> set[str]:
+    """Themes whose group would change if a threshold moved a little: copy leans on their stars, not the label."""
+    return {t for t, row in f.stake.items() if ((row.get("sensitivity") or {}).get("changes"))}
+
+
+def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None = None) -> list[str]:
+    """Rules for an engine-written plain block that the view alone cannot check: nothing about people, staff or
+    hygiene; service never in a shop's lines; no rival named in customer-facing copy; thin facts only in a hedged
+    watch-out; no absolutes about what the data does not measure; no group label for a theme whose group hinges
+    on a threshold. Typed digits are plain_digit_problems; jargon and sentence length are copy_problems."""
+    plain = plain or {}
+    table = fact_table(f) if table is None else table
+    weak, out = fact_book.weak_ids(table), []
+    names = [p["name"] for p in f.listed if p.get("name")]
+    hinge = hinge_themes(f)
+    hinge_words = {w.lower() for t in hinge for w in (t, SHORT.get(t, t))}
+    for path, text in plain_copy(plain):
+        inside = path.split(".")[1].split("[")[0] if "." in path else ""
+        word = PEOPLE_STAFF_HYGIENE.search(text)
+        if word:
+            out.append(f"{path}: mentions people, staff or hygiene ('{word.group()}')")
+        if inside == "rivals" and SERVICE_WORD.search(text):
+            out.append(f"{path}: service is never tied to a shop; it appears only as a market-level line")
+        absolute = ABSOLUTES.search(text)
+        if absolute:
+            out.append(f"{path}: '{absolute.group()}' claims more than the data measures; hedge it (many, some, may)")
+        label = GROUP_LABELS.search(text)
+        if label and any(re.search(rf"\b{re.escape(w)}\b", text, re.I) for w in hinge_words):
+            out.append(f"{path}: '{label.group()}' hinges on a threshold for this topic; lean on its stars at stake instead")
+        thin = sorted(set(SLOT.findall(text)) & weak)
+        if thin and inside != "watch_outs":
+            out.append(f"{path}: {thin} are thin facts; only a hedged watch-out may use them")
+        elif thin and not HEDGES.search(text):
+            out.append(f"{path}: uses thin facts {thin} without a hedge (may, might, could, some, early sign)")
+    for key, item in ((plain.get("this_week") or {}).get("captions") or {}).items():
+        for field in ("title", "when"):
+            for name in names:
+                if re.search(rf"\b{re.escape(name)}\b", (item or {}).get(field) or "", re.I):
+                    out.append(f"plain.this_week.captions.{key}.{field}: customer-facing copy names a rival ({name})")
+    return out
+
+
+def plain_problems(run: dict, plain: dict) -> list[str]:
+    """Everything that must stop a plain block: it has to build, and the built report has to pass every copy
+    check. The engine's write_plain stage sends these back to Claude; the export refuses to write with any."""
+    doc = as_sample(run)
+    f = Facts(doc, from_sample=doc is run)
+    out = plain_digit_problems(plain) + plain_rule_problems(plain, f)
+    try:
+        view = build_report_view(doc, plain)
+    except ValueError as e:
+        return out + [str(e)]
+    except Exception as e:  # noqa: BLE001  (pydantic: a list too short or long, a wrong value)
+        return out + [f"the report does not build with this copy: {str(e)[:300]}"]
+    for i, r in enumerate(view.reasons):          # a reason is only as sure as the weakest thing it points at
+        if r.proof.how_sure and r.proof.how_sure.level == "thin":
+            out.append(f"plain.reasons[{i}]: its proof is thin; a reason may rest only on Strong or Fair evidence "
+                       "(pick about keys that are not thin)")
+    return out + copy_problems(view) + ungrounded_numbers(view, doc)
+
+
 def plain_digit_problems(plain: dict | None) -> list[str]:
     """Numbers in plain copy must be slots the run fills. Any digit typed by hand is a problem."""
     out = []
@@ -1100,74 +1230,27 @@ def plain_digit_problems(plain: dict | None) -> list[str]:
     return out
 
 
-def slots(f: Facts) -> dict[str, str]:
-    """Every number a plain block may use, by name, from the run. A *_share slot is a whole phrase,
-    "18 of every 100", so the hundred is never typed by hand either."""
-    out: dict[str, str] = {}
-
-    def put(name: str, value) -> None:
-        if value is not None:
-            out[name] = str(value)
-
-    def share(name: str, value: float | None) -> None:
-        if value is not None:
-            out[name] = f"{per_100(value)} of every 100"
-
-    put("shops_in_area", f.shops_total)
-    put("shops_listed", f.shops_listed)
-    put("shops_nearby", len(f.nearby))
-    put("shops_read", f.shops_read)
-    put("reviews_read", f.reviews_read)
-    put("reviews_counted", f.reviews_counted)
-    late, reporting, _ = f.weeknights_late()
-    put("late_hour", LATE_HOUR)
-    put("late_weeknight", late)
-    put("late_weekend", f.weekend_late())
-    put("hours_shops", reporting)
-    put("popular_shops", len(f.leaders()))
-    put("typical_stars", f.sig.get("median_rating"))
-    typical = f.sig.get("median_review_count")
-    put("typical_reviews", None if typical is None else half_up(typical))
-    rate = f.sig.get("median_owner_reply_rate")
-    share("reply_share", rate)
-    tip = price_tip(f, {})
-    if tip:
-        put("our_price", money(tip.our_price))
-        put("typical_price", money(tip.typical_price))
-    cash = ledger.money_check(money_inputs(f, tip))              # the money check, for its default inputs
-    put("drink_margin", None if cash["margin_per_drink"] is None else money(cash["margin_per_drink"]))
-    put("late_hour_drinks", cash["late_hour_break_even_drinks"])
-    put("staff_only_drinks", cash["staff_only_drinks_per_day"])
-    diet = (f.claims.get("menu:diet") or {}).get("raw")
-    if diet:
-        put("menus_checked", diet["menus"])
-        put("menus_with_dairy_free", diet["menus"] - diet["menus_without"])
-    for theme, tt in f.themes.items():
-        t = slug(SHORT.get(theme, theme))
-        put(f"{t}_shops", tt.get("shops_with_data"))
-        put(f"{t}_complaint_shops", tt.get("shops_complaining"))
-        put(f"{t}_praise_shops", tt.get("shops_praising"))
-        share(f"{t}_complaint_share_of_reviews", tt.get("complaint_rate"))     # of every 100 reviews
-        share(f"{t}_praise_share_of_reviews", tt.get("praise_rate"))
-        share(f"{t}_complaint_share_of_comments", tt.get("negative_share"))    # of every 100 comments on the topic
-        share(f"{t}_praise_share_of_comments", tt.get("positive_share"))
-        cost = f.stake.get(theme) or {}
-        put(f"{t}_stars_lost", None if cost.get("stars_lost") is None else f"{cost['stars_lost']:.1f}")    # stars at stake
-        put(f"{t}_praise_lift", None if cost.get("praise_lift") is None else f"{cost['praise_lift']:.1f}")
-    for x in f.who():
-        share(f"who_{slug(x['segment'])}_share", x["share"])
-    for ev in f.sig.get("calendar_next_30d") or []:
-        start, end = as_date(ev.get("start")), as_date(ev.get("end"))
-        if not ev.get("id") or not start:
-            continue
-        put(f"{ev['id']}_start", md(start))
-        put(f"{ev['id']}_dates", date_span(start, end))
-        put(f"{ev['id']}_days", ((end or start) - start).days + 1)
-        amount = re.search(r"\$\d[\d,]*(?:\.\d+)?", ev.get("name") or "")
-        put(f"{ev['id']}_amount", amount.group() if amount else None)
-    for i in range(7):                       # the report's week: day_1 is the snapshot day
-        put(f"day_{i + 1}", md(f.today + timedelta(days=i)))
+def check_facts(doc: dict) -> list[dict]:
+    """Facts the hunch checks returned, saved with the hunches stage."""
+    out, seen = [], set()
+    for h in ((fact_book.stage(doc, "hunches") or {}).get("hunches") or []):
+        for c in h.get("checks") or []:
+            for x in c.get("facts") or []:
+                if x.get("id") and x["id"] not in seen:
+                    seen.add(x["id"])
+                    out.append(x)
     return out
+
+
+def fact_table(f: Facts) -> list[dict]:
+    """Every number this report can state, by name: facts.build on the run, plus the facts the hunch checks returned."""
+    return fact_book.build(f.doc, check_facts(f.doc))
+
+
+def slots(f: Facts) -> dict[str, str]:
+    """Every number a plain block may use, by name: {fact id: its text}. A share is a whole phrase,
+    "18 of every 100", so the hundred is never typed by hand either."""
+    return fact_book.slots(fact_table(f))
 
 
 def alert_slots(row: dict) -> dict[str, str]:
@@ -1475,7 +1558,8 @@ def rivals(f: Facts, w: Words) -> list[Rival]:
     for p in f.universe:
         name, prof = p["name"], f.prof.get(p["name"])
         an = (prof or {}).get("analysis") or {}
-        loves = [LOVE.get(x["theme"], x["theme"]) for x in sorted(an.get("pros") or [], key=lambda x: -(x.get("count") or 0))[:3]]
+        loves = [LOVE.get(x["theme"], x["theme"]) for x in sorted(an.get("pros") or [], key=lambda x: -(x.get("count") or 0))
+                 if x["theme"] not in SENSITIVE_THEMES][:3]         # service is never tied to a shop
         cons = [x for x in an.get("cons") or [] if (x.get("count") or 0) >= 2 and x["theme"] not in SENSITIVE_THEMES]
         # a shop's complaints line always names the topic of any complaint excerpt shown next to it
         shown = [e["theme"] for e in (prof or {}).get("excerpts") or [] if e.get("sentiment") == "con" and e.get("theme")]
@@ -1562,7 +1646,9 @@ def customers(f: Facts, w: Words) -> Customers:
                  if v.get("pos")][:4]
     wishes_in = f.an.get("wishes") or []
     wishes = []
-    for item in w.get("customers", "wishes", default=[{"index": i} for i in range(len(wishes_in))]):
+    # a wish for a shop somewhere else says nothing about what to offer here: it is not listed
+    listed_wishes = [{"index": i} for i, x in enumerate(wishes_in) if not ASKS_FOR_A_LOCATION.search(x.get("wish") or "")]
+    for item in w.get("customers", "wishes", default=listed_wishes):
         if "index" in item:           # a wish the run grouped across shops, with its count and excerpt
             if not isinstance(item["index"], int) or not 0 <= item["index"] < len(wishes_in):
                 raise ValueError(f"plain block: customers.wishes index {item['index']!r} is not in this run")
@@ -2007,6 +2093,63 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         snapshot_date=f.doc.get("snapshot_date") or f.today.isoformat(), disclaimer=DISCLAIMER)
 
 
+CHECK_WORDS = {"busy_share": "How busy the shops are in those hours", "late_check": "Who is open late, and how busy",
+               "mentions": "How often reviews bring it up", "stars_at_stake": "What a complaint goes with, in stars",
+               "price_position": "Where a price sits among posted prices", "new_arrivals": "New licenses nearby",
+               "calendar": "Dated events coming up"}
+VERDICT_WORDS = {"holds": ("holds", "Holds"), "mixed": ("mixed", "Mixed"), "doesn't hold": ("doesnt_hold", "Does not hold")}
+COST_STEPS = {"coming_soon": "Finding new openings in the news", "menu": "Reading menu pages", "themes": "Choosing review topics",
+              "tagging": "Sorting reviews by topic", "analysis": "Reading the market", "hunches": "Proposing hunches",
+              "judge": "Ruling on the hunches", "strategy": "Writing the plan", "moves": "Planning this week",
+              "write_plain": "Writing the report in plain words"}
+COST_LABEL = "Estimated cost per run at API prices"
+HOW_STEPS = [
+    "Python lists the shops, reads their reviews and counts everything.",
+    "Claude sorts each review by topic and proposes hunches about this market.",
+    "Python tests each hunch against the data, and Claude rules on the results.",
+    "Claude writes the plan and the words. Python fills in every number and checks the copy.",
+]
+
+
+def fact_ref(x: dict) -> FactRef:
+    return FactRef(id=x["id"], text=x["text"], meaning=x["label"], how_sure=(x.get("how_sure") or "").lower() or None)
+
+
+def hunches(f: Facts) -> list[Hunch]:
+    """The tested hunches, with their numbers filled in and the facts each ruling cites."""
+    stage = fact_book.stage(f.doc, "hunches") or {}
+    table = fact_table(f)
+    known, numbers = fact_book.by_id(table), fact_book.slots(table)
+    out = []
+    for h in stage.get("hunches") or []:
+        code, label = VERDICT_WORDS.get(h.get("verdict"), ("mixed", "Mixed"))
+        checks = []
+        for c in h.get("checks") or []:
+            args = [CheckArg(name=k.replace("_", " "), values=[str(x) for x in (v if isinstance(v, list) else [v])])
+                    for k, v in (c.get("args") or {}).items()]
+            checks.append(HunchCheck(check=c["check"], asked=CHECK_WORDS.get(c["check"], c["check"]), args=args,
+                                     facts=[fact_ref(x) for x in c.get("facts") or []]))
+        out.append(Hunch(
+            id=h["id"], hunch=fill(h["hunch"], numbers, "hunch"), why_it_matters=fill(h.get("why_it_matters") or "", numbers, "hunch"),
+            if_fails=fill(h["if_fails"], numbers, "hunch"), verdict=code, verdict_label=label,
+            ruling=fill(h["sentence"], numbers, "hunch ruling"),
+            cited=[fact_ref(known[i]) for i in h.get("fact_ids") or [] if i in known], checks=checks))
+    return out
+
+
+def how_it_works(f: Facts) -> HowItWorks:
+    receipt = f.doc.get("cost_receipt") or {}
+    lines = [CostLine(step=COST_STEPS.get(r["stage"], cap(r["stage"].replace("_", " "))), model=r["model"], calls=r["calls"],
+                      input_tokens=r["input_tokens"], output_tokens=r["output_tokens"], cost_usd=r.get("cost_usd"))
+             for r in receipt.get("stages") or []]
+    note = ("What Claude's steps would cost at list prices. Tokens are estimated from the length of the text."
+            if receipt.get("tokens_estimated") else "What Claude's steps would cost at list prices.")
+    return HowItWorks(steps=HOW_STEPS, cost=CostReceipt(
+        available=bool(lines), label=COST_LABEL, note=note if lines else "Not recorded for this run.", lines=lines,
+        input_tokens=receipt.get("input_tokens") or 0, output_tokens=receipt.get("output_tokens") or 0,
+        total_usd=receipt.get("total_usd") if lines else None))
+
+
 def for_marketers(f: Facts, recipe_ids: list) -> ForMarketers:
     mix = f.strat.get("marketing_mix") or {}
     used: dict[int, list[str]] = {}
@@ -2025,11 +2168,17 @@ def for_marketers(f: Facts, recipe_ids: list) -> ForMarketers:
                         errc=errc, playbook_refs=refs)
 
 
+def saved_plain(run: dict) -> dict | None:
+    """The plain block a run or sample carries: written by the engine's write_plain stage (or run["plain"])."""
+    stage = (fact_book.stage(run, "plain") or {})
+    return run.get("plain") or (stage.get("block") if isinstance(stage, dict) else None)
+
+
 def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
     """Everything the screens show. plain (or run["plain"]) replaces template words; facts always come from the run."""
     doc = as_sample(run)
     f = Facts(doc, from_sample=doc is run)
-    w = Words(plain if plain is not None else run.get("plain"), slots(f))
+    w = Words(plain if plain is not None else saved_plain(run), slots(f))
     week, tip = this_week(f, w), price_tip(f, w)
     w.check_refs(f, week)
     steps, play_ids = recipe(f, w)
@@ -2049,7 +2198,8 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
         area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"),
         rival_groups=rival_groups(f), rivals=rivals(f, w), also_nearby=also_nearby(f),
         customers=said, stars_at_stake=stars_at_stake(f), busy_hours=busy, features=features(f),
-        new_arrivals=new_arrivals(f), money_check=cash, this_week=week, proof=proof,
+        new_arrivals=new_arrivals(f), money_check=cash, hunches=hunches(f), how_it_works=how_it_works(f),
+        this_week=week, proof=proof,
         for_marketers=for_marketers(f, play_ids))
 
 
@@ -2058,7 +2208,7 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
 SKIP_KEYS = {"url", "id", "group", "verdict", "timing", "kind", "effect", "trend", "source", "month", "sentiment",
              "snapshot_date", "concept", "area", "name", "rival", "item", "depth", "level", "unit", "status",
              "address", "zip", "since", "zips", "fetched_at", "license_start", "matched_shop", "shop", "day",
-             "state", "origin", "source_url"}
+             "state", "origin", "source_url", "model", "check"}
 
 
 def copy_strings(view: ReportView | dict):
@@ -2401,6 +2551,24 @@ def render_text(view: ReportView) -> str:
     for section, links in p.sources_by_section.items():
         add(f"    {section} ({len(links)}): " + "; ".join(s.title for s in links))
     m = view.for_marketers
+    add("\nHUNCHES, TESTED")
+    for h in view.hunches:
+        add(f"  [{h.verdict_label}] {h.hunch}")
+        add(f"      Ruling: {h.ruling}")
+        add(f"      {h.if_fails}")
+        for c in h.checks:
+            add(f"      Check: {c.asked}" + "".join(f"; {a.name}: {', '.join(a.values)}" for a in c.args))
+            for x in c.facts:
+                add(f"        {x.id} = {x.text}  ({x.meaning}; {x.how_sure or 'n/a'})")
+    hw = view.how_it_works
+    add("\nHOW IT WORKS")
+    for x in hw.steps:
+        add(f"  - {x}")
+    add(f"  {hw.cost.label}: " + (f"${hw.cost.total_usd:.2f}" if hw.cost.total_usd is not None else "not recorded")
+        + f"  ({hw.cost.input_tokens:,} tokens in, {hw.cost.output_tokens:,} out). {hw.cost.note}")
+    for x in hw.cost.lines:
+        add(f"    {x.step:<36} {x.model:<18} {x.calls:>2} calls {x.input_tokens:>8,} in {x.output_tokens:>7,} out"
+            + (f"  ${x.cost_usd:.2f}" if x.cost_usd is not None else ""))
     add("\nFOR MARKETERS")
     if m.trend_note:
         add(f"  Note: {m.trend_note}")

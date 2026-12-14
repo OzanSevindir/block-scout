@@ -1,80 +1,71 @@
 {
  "concept": "bubble tea",
  "area": "University District",
- "question": "Should I open a bubble tea shop in the University District?",
+ "question": "Should I open a bubble tea shop in University District?",
  "verdict": "go_with_twist",
- "verdict_sentence": "Yes, if you win on fresh taste, real sweetness control and late hours.",
+ "verdict_sentence": "Yes, if you match the leaders on taste, keep orders on time, and stay open later on weeknights.",
  "confidence_words": "Fairly confident",
- "confidence_reason": "We read 303 reviews, but from only 6 of the 19 shops.",
+ "confidence_reason": "We read 427 reviews, from 6 of the 20 shops here.",
  "reasons": [
   {
-   "headline": "Customers here come back",
-   "number_phrase": "regulars in 18 of every 100 reviews, people studying in 13 of every 100",
-   "meaning": "Regulars are the largest group, so a shop that earns loyalty has a steady base.",
+   "headline": "Customers here notice service",
+   "number_phrase": "about 1.2 fewer stars per service complaint, frequent at 2 of 6 shops read",
+   "meaning": "Service complaints go with a bigger star drop than price or toppings complaints.",
    "proof": {
-    "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+    "summary": "From 234 reviews at 6 shops, each shop counted equally.",
     "how_sure": {
-     "level": "strong",
-     "label": "Strong",
-     "n": 136,
-     "unit": "reviews",
-     "shops_agreeing": 6,
+     "level": "fair",
+     "label": "Fair",
+     "n": 62,
+     "unit": "comments",
+     "shops_agreeing": 2,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Strong evidence: 136 reviews, and 6 of 6 shops agree."
+     "sentence": "Fair evidence: 62 comments, and 2 of 6 shops agree."
     },
     "counts": [
      {
-      "text": "Regulars are named in 18 of every 100 reviews",
-      "value": 18.0,
+      "text": "28 of every 100 comments about service are complaints",
+      "value": 28.0,
       "out_of": 100.0,
       "raw": false,
       "range": {
-       "low": 13,
-       "high": 24,
-       "text": "Likely between 13 and 24 of every 100."
+       "low": 19,
+       "high": 39,
+       "text": "Likely between 19 and 39 of every 100."
       }
      },
      {
-      "text": "People studying or working are named in 13 of every 100 reviews",
-      "value": 13.0,
+      "text": "A frequent complaint about service at 2 of 6 shops",
+      "value": 2.0,
+      "out_of": 6.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "7 of every 100 reviews complain about service",
+      "value": 7.0,
       "out_of": 100.0,
       "raw": false,
-      "range": {
-       "low": 9,
-       "high": 19,
-       "text": "Likely between 9 and 19 of every 100."
-      }
+      "range": null
      },
      {
-      "text": "Groups of friends are named in 11 of every 100 reviews",
-      "value": 11.0,
-      "out_of": 100.0,
+      "text": "A service complaint goes with about 1.2 fewer stars",
+      "value": 1.2,
+      "out_of": null,
       "raw": false,
-      "range": {
-       "low": 7,
-       "high": 16,
-       "text": "Likely between 7 and 16 of every 100."
-      }
+      "range": null
      },
      {
-      "text": "Raw count, all 303 reviews we read: 49 of 303 name regulars",
-      "value": 49.0,
-      "out_of": 303.0,
+      "text": "Raw count, all 427 reviews we read: 26 of 127 comments about service are complaints",
+      "value": 26.0,
+      "out_of": 127.0,
       "raw": true,
       "range": null
      }
     ],
-    "excerpts": [
-     {
-      "rival": "MACU TEA",
-      "text": "Pleasant ambiance, soft music, good for getting some work done.",
-      "source": "Google",
-      "month": "2026-10",
-      "sentiment": "pro"
-     }
-    ],
+    "excerpts": [],
     "sources": [
      {
       "title": "Boba Up on Google Maps",
@@ -85,12 +76,12 @@
       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
      },
      {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      "title": "Young Tea on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
      },
      {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
      },
      {
       "title": "Tea Republik on Google Maps",
@@ -99,46 +90,55 @@
      {
       "title": "Tea Republik on Yelp",
       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+     },
+     {
+      "title": "Dont Yell At Me on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Dont Yell At Me on Yelp",
+      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+     },
+     {
+      "title": "MACU TEA on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "MACU TEA on Yelp",
+      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
      }
     ]
    }
   },
   {
-   "headline": "Few shops stay open late",
-   "number_phrase": "only 3 of 19 shops are open past 10 PM on weeknights",
-   "meaning": "People here talk about late hours and studying, yet most doors close by 10 PM.",
+   "headline": "Few reviews get a reply",
+   "number_phrase": "the typical shop replies to only 14 of every 100 reviews",
+   "meaning": "Answering every review is a low-cost way for a newcomer to stand out.",
    "proof": {
-    "summary": "From the opening hours of 19 shops on Google Maps.",
+    "summary": "From 293 rated reviews at 6 shops, inside each shop's review window.",
     "how_sure": {
      "level": "strong",
      "label": "Strong",
-     "n": 19,
-     "unit": "shops",
-     "shops_agreeing": 16,
-     "shops_total": 19,
-     "counted_all": true,
-     "caveat": "Hours are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 19 shops."
+     "n": 293,
+     "unit": "reviews",
+     "shops_agreeing": 4,
+     "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Strong evidence: 293 reviews, and 4 of 6 shops agree."
     },
     "counts": [
      {
-      "text": "3 of 19 shops are open past 10 PM on weeknights",
-      "value": 3.0,
-      "out_of": 19.0,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "6 of 19 shops are open past 10 PM on Fridays or Saturdays",
-      "value": 6.0,
-      "out_of": 19.0,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "16 of every 100 reviews mention opening hours or studying",
-      "value": 16.0,
+      "text": "The typical shop replies to 14 of every 100 reviews",
+      "value": 14.0,
       "out_of": 100.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "4 of 6 shops reply to fewer than half their reviews",
+      "value": 4.0,
+      "out_of": 6.0,
       "raw": false,
       "range": null
      }
@@ -150,8 +150,12 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
      },
      {
-      "title": "Cafe Happy on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "Young Tea on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
      },
      {
       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
@@ -161,78 +165,52 @@
    }
   },
   {
-   "headline": "Quality slips where it matters",
-   "number_phrase": "too sweet at 2 of 5 shops, and 14 of every 100 reviews fault the taste",
-   "meaning": "Taste draws more complaints than any other topic, though 81 of every 100 taste comments are positive.",
+   "headline": "Room on hours and price",
+   "number_phrase": "only 3 of 20 shops stay open past 10 PM on weeknights",
+   "meaning": "Late weeknights are mostly open ground, and a price under the typical $6.40 adds a second draw.",
    "proof": {
-    "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+    "summary": "From the opening hours of 20 shops on Google Maps.",
     "how_sure": {
-     "level": "thin",
-     "label": "Thin",
-     "n": 20,
-     "unit": "comments",
-     "shops_agreeing": 2,
-     "shops_total": 5,
+     "level": "fair",
+     "label": "Fair",
+     "n": 4,
+     "unit": "menus",
+     "shops_agreeing": 4,
+     "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 20 comments, and 2 of 5 shops agree."
+     "sentence": "Fair evidence: 4 menus checked, and 4 fit the claim."
     },
     "counts": [
      {
-      "text": "37 of every 100 comments about sweetness are complaints",
-      "value": 37.0,
-      "out_of": 100.0,
-      "raw": false,
-      "range": {
-       "low": 22,
-       "high": 56,
-       "text": "Likely between 22 and 56 of every 100."
-      }
-     },
-     {
-      "text": "A frequent complaint about sweetness at 2 of 5 shops",
-      "value": 2.0,
-      "out_of": 5.0,
+      "text": "3 of 20 shops are open past 10 PM on weeknights",
+      "value": 3.0,
+      "out_of": 20.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "19 of every 100 comments about taste are complaints",
-      "value": 19.0,
-      "out_of": 100.0,
-      "raw": false,
-      "range": {
-       "low": 13,
-       "high": 27,
-       "text": "Likely between 13 and 27 of every 100."
-      }
-     },
-     {
-      "text": "A frequent complaint about taste at 2 of 6 shops",
-      "value": 2.0,
-      "out_of": 6.0,
+      "text": "6 of 20 shops are open past 10 PM on Fridays or Saturdays",
+      "value": 6.0,
+      "out_of": 20.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "81 of every 100 comments about taste are positive",
-      "value": 81.0,
-      "out_of": 100.0,
+      "text": "$5.95 against a typical $6.40",
+      "value": 5.95,
+      "out_of": 6.4,
       "raw": false,
-      "range": {
-       "low": 73,
-       "high": 87,
-       "text": "Likely between 73 and 87 of every 100."
-      }
+      "range": null
      }
     ],
     "excerpts": [
      {
-      "rival": "Boba Up",
-      "text": "The lychee jelly is a bit too sweet but everything else was good.",
+      "rival": "Tea Republik",
+      "text": "wish it was open later!",
       "source": "Google",
-      "month": "2026-11",
-      "sentiment": "con"
+      "month": "2026-04",
+      "sentiment": "wish"
      }
     ],
     "sources": [
@@ -241,24 +219,24 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
      },
      {
-      "title": "Boba Up on Yelp",
-      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
      },
      {
-      "title": "Dont Yell At Me on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      "title": "Cafe Happy on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
      },
      {
-      "title": "Dont Yell At Me on Yelp",
-      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) menu (own site)",
+      "url": "https://www.timelessteaseattle.com/menu"
      },
      {
-      "title": "Tea Republik on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      "title": "MACU TEA menu (delivery app)",
+      "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
      },
      {
-      "title": "Tea Republik on Yelp",
-      "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      "title": "Boba Up menu (own site)",
+      "url": "https://bobaupseattle.com/menu"
      }
     ]
    }
@@ -266,171 +244,66 @@
  ],
  "recipe": [
   {
-   "title": "Cook boba in small batches and post the cook time",
-   "why": "14 of every 100 reviews complain about taste, more than any other topic.",
-   "how_to_measure": "Fewer than one in ten of your low-star reviews should mention taste.",
+   "title": "Make service and on-time orders your edge",
+   "why": "A service complaint goes with about 1.2 fewer stars, nearly as much as taste.",
+   "how_to_measure": "Aim for nine in ten online orders ready by the promised pickup time.",
    "timing": "do_first",
-   "kind": "claude_idea",
+   "kind": "playbook",
    "proof": {
-    "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+    "summary": "From 234 reviews at 6 shops, each shop counted equally.",
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 98,
+     "n": 62,
      "unit": "comments",
      "shops_agreeing": 2,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 98 comments, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 62 comments, and 2 of 6 shops agree."
     },
     "counts": [
      {
-      "text": "19 of every 100 comments about taste are complaints",
-      "value": 19.0,
+      "text": "28 of every 100 comments about service are complaints",
+      "value": 28.0,
       "out_of": 100.0,
       "raw": false,
       "range": {
-       "low": 13,
-       "high": 27,
-       "text": "Likely between 13 and 27 of every 100."
+       "low": 19,
+       "high": 39,
+       "text": "Likely between 19 and 39 of every 100."
       }
      },
      {
-      "text": "A frequent complaint about taste at 2 of 6 shops",
+      "text": "A frequent complaint about service at 2 of 6 shops",
       "value": 2.0,
       "out_of": 6.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "14 of every 100 reviews complain about taste",
-      "value": 14.0,
-      "out_of": 100.0,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "A taste complaint goes with about 1.2 fewer stars",
-      "value": 1.2,
-      "out_of": null,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "Raw count, all 303 reviews we read: 46 of 213 comments about taste are complaints",
-      "value": 46.0,
-      "out_of": 213.0,
-      "raw": true,
-      "range": null
-     }
-    ],
-    "excerpts": [
-     {
-      "rival": "Boba Up",
-      "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
-      "source": "Yelp",
-      "month": "2026-07",
-      "sentiment": "con"
-     }
-    ],
-    "sources": [
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-     },
-     {
-      "title": "Dont Yell At Me on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Dont Yell At Me on Yelp",
-      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
-     },
-     {
-      "title": "Boba Up on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Boba Up on Yelp",
-      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
-     }
-    ]
-   }
-  },
-  {
-   "title": "Offer five sweetness levels that really taste different",
-   "why": "Too-sweet drinks are a frequent complaint at 2 of 5 shops.",
-   "how_to_measure": "Count reviews that praise your sweetness options. Aim for no too-sweet complaints in your first three months.",
-   "timing": "do_first",
-   "kind": "playbook",
-   "proof": {
-    "summary": "From 136 reviews at 6 shops, each shop counted equally.",
-    "how_sure": {
-     "level": "thin",
-     "label": "Thin",
-     "n": 20,
-     "unit": "comments",
-     "shops_agreeing": 2,
-     "shops_total": 5,
-     "counted_all": false,
-     "caveat": null,
-     "sentence": "Thin evidence: 20 comments, and 2 of 5 shops agree."
-    },
-    "counts": [
-     {
-      "text": "37 of every 100 comments about sweetness are complaints",
-      "value": 37.0,
-      "out_of": 100.0,
-      "raw": false,
-      "range": {
-       "low": 22,
-       "high": 56,
-       "text": "Likely between 22 and 56 of every 100."
-      }
-     },
-     {
-      "text": "A frequent complaint about sweetness at 2 of 5 shops",
-      "value": 2.0,
-      "out_of": 5.0,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "7 of every 100 reviews complain about sweetness",
+      "text": "7 of every 100 reviews complain about service",
       "value": 7.0,
       "out_of": 100.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "A sweetness complaint goes with about 0.4 fewer stars",
-      "value": 0.4,
+      "text": "A service complaint goes with about 1.2 fewer stars",
+      "value": 1.2,
       "out_of": null,
       "raw": false,
       "range": null
      },
      {
-      "text": "Raw count, all 303 reviews we read: 20 of 51 comments about sweetness are complaints",
-      "value": 20.0,
-      "out_of": 51.0,
+      "text": "Raw count, all 427 reviews we read: 26 of 127 comments about service are complaints",
+      "value": 26.0,
+      "out_of": 127.0,
       "raw": true,
       "range": null
      }
     ],
-    "excerpts": [
-     {
-      "rival": "MACU TEA",
-      "text": "At a reduced sweetness, it was still a tad too sweet for me.",
-      "source": "Yelp",
-      "month": "2025-11",
-      "sentiment": "con"
-     }
-    ],
+    "excerpts": [],
     "sources": [
      {
       "title": "Boba Up on Google Maps",
@@ -441,12 +314,12 @@
       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
      },
      {
-      "title": "Dont Yell At Me on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      "title": "Young Tea on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
      },
      {
-      "title": "Dont Yell At Me on Yelp",
-      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
      },
      {
       "title": "Tea Republik on Google Maps",
@@ -455,14 +328,131 @@
      {
       "title": "Tea Republik on Yelp",
       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+     },
+     {
+      "title": "Dont Yell At Me on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Dont Yell At Me on Yelp",
+      "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+     },
+     {
+      "title": "MACU TEA on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "MACU TEA on Yelp",
+      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
      }
     ]
    }
   },
   {
-   "title": "Add oat and soy milk, plus matcha and guava drinks",
-   "why": "Only 1 of 6 menus we checked offers a dairy-free milk.",
-   "how_to_measure": "Aim for one in four sales to come from these drinks.",
+   "title": "Answer every review within two days",
+   "why": "The typical shop here replies to only 14 of every 100 reviews.",
+   "how_to_measure": "Reply to every review, and aim to rate above the typical 4.4 stars here.",
+   "timing": "do_first",
+   "kind": "playbook",
+   "proof": {
+    "summary": "From 293 rated reviews at 6 shops, inside each shop's review window.",
+    "how_sure": {
+     "level": "strong",
+     "label": "Strong",
+     "n": 293,
+     "unit": "reviews",
+     "shops_agreeing": 4,
+     "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Strong evidence: 293 reviews, and 4 of 6 shops agree."
+    },
+    "counts": [
+     {
+      "text": "The typical shop replies to 14 of every 100 reviews",
+      "value": 14.0,
+      "out_of": 100.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "4 of 6 shops reply to fewer than half their reviews",
+      "value": 4.0,
+      "out_of": 6.0,
+      "raw": false,
+      "range": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Boba Up on Yelp",
+      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+     },
+     {
+      "title": "Young Tea on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Price the classic milk tea below the typical",
+   "why": "The typical classic milk tea here costs $6.40, so a lower price gives a clear draw.",
+   "how_to_measure": "Check that each drink still leaves about $4.77 after ingredients, cup and card fees.",
+   "timing": "next",
+   "kind": "playbook",
+   "proof": {
+    "summary": "From 4 menus with a posted price.",
+    "how_sure": {
+     "level": "fair",
+     "label": "Fair",
+     "n": 4,
+     "unit": "menus",
+     "shops_agreeing": 4,
+     "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Fair evidence: 4 menus checked, and 4 fit the claim."
+    },
+    "counts": [
+     {
+      "text": "$5.95 against a typical $6.40",
+      "value": 5.95,
+      "out_of": 6.4,
+      "raw": false,
+      "range": null
+     }
+    ],
+    "excerpts": [],
+    "sources": [
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) menu (own site)",
+      "url": "https://www.timelessteaseattle.com/menu"
+     },
+     {
+      "title": "MACU TEA menu (delivery app)",
+      "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
+     },
+     {
+      "title": "Boba Up menu (own site)",
+      "url": "https://bobaupseattle.com/menu"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Launch a matcha drink and a guava tea, with oat milk",
+   "why": "Only 2 of the menus we checked offer a dairy-free milk.",
+   "how_to_measure": "Aim for one in four sales to come from the signature drinks.",
    "timing": "next",
    "kind": "playbook",
    "proof": {
@@ -472,30 +462,30 @@
      "label": "Fair",
      "n": 6,
      "unit": "menus",
-     "shops_agreeing": 5,
+     "shops_agreeing": 4,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 6 menus checked, and 5 fit the claim."
+     "sentence": "Fair evidence: 6 menus checked, and 4 fit the claim."
     },
     "counts": [
      {
-      "text": "1 of 6 menus we checked offers dairy-free or plant-based milk options",
+      "text": "0 of 6 menus we checked offer matcha drinks",
+      "value": 0.0,
+      "out_of": 6.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "1 of 6 menus we checked offers guava fruit tea",
       "value": 1.0,
       "out_of": 6.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "1 of 6 menus we checked offers low-sugar or customizable sweetness",
-      "value": 1.0,
-      "out_of": 6.0,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "2 of 6 menus we checked offer mango drinks",
-      "value": 2.0,
+      "text": "3 of 6 menus we checked offer mango drinks",
+      "value": 3.0,
       "out_of": 6.0,
       "raw": false,
       "range": null
@@ -508,53 +498,53 @@
       "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
      },
      {
-      "title": "Most Viral Bubble Tea Combos in 2026",
-      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
+      "title": "2026 Bubble Tea Trends & Menu Guide-Taiwan Bubble Tea Supplier | OEM/ODM Ingredients & Packaging - Fokus Inc.",
+      "url": "https://www.fokusinc.com/news/blog/2026-Bubble-Tea-Trends-Menu-Guide"
      },
      {
-      "title": "Bubble Tea Industry Trends UK: 2026 Predictions for Bubble Tea Businesses - Bubble Tea House Company",
-      "url": "https://bubbleteahousecompany.com/blog/bubble-tea-industry-trends-uk-2026"
+      "title": "Most Viral Bubble Tea Combos in 2026",
+      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
      }
     ]
    }
   },
   {
-   "title": "Stay open until eleven, and until midnight on Fridays and Saturdays",
-   "why": "Only 3 of 19 shops are open past 10 PM on weeknights.",
-   "how_to_measure": "Aim for about one in seven sales to come after 10 PM.",
-   "timing": "next",
+   "title": "Try later weeknight hours in winter quarter",
+   "why": "The few late shops run at 64% of their own peak late in the evening.",
+   "how_to_measure": "Keep each extra hour only if it sells at least 11 drinks, enough to pay for it.",
+   "timing": "later",
    "kind": "playbook",
    "proof": {
-    "summary": "From the opening hours of 19 shops on Google Maps.",
+    "summary": "From the opening hours of 20 shops on Google Maps.",
     "how_sure": {
      "level": "strong",
      "label": "Strong",
-     "n": 19,
+     "n": 20,
      "unit": "shops",
-     "shops_agreeing": 16,
-     "shops_total": 19,
+     "shops_agreeing": 17,
+     "shops_total": 20,
      "counted_all": true,
      "caveat": "Hours are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 19 shops."
+     "sentence": "Strong evidence: a count of all 20 shops."
     },
     "counts": [
      {
-      "text": "3 of 19 shops are open past 10 PM on weeknights",
+      "text": "3 of 20 shops are open past 10 PM on weeknights",
       "value": 3.0,
-      "out_of": 19.0,
+      "out_of": 20.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "6 of 19 shops are open past 10 PM on Fridays or Saturdays",
+      "text": "6 of 20 shops are open past 10 PM on Fridays or Saturdays",
       "value": 6.0,
-      "out_of": 19.0,
+      "out_of": 20.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "16 of every 100 reviews mention opening hours or studying",
-      "value": 16.0,
+      "text": "10 of every 100 reviews mention opening hours or studying",
+      "value": 10.0,
       "out_of": 100.0,
       "raw": false,
       "range": null
@@ -565,78 +555,14 @@
      {
       "title": "Boba Up on Google Maps",
       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
      },
      {
       "title": "Cafe Happy on Google Maps",
       "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-     }
-    ]
-   }
-  },
-  {
-   "title": "Reply to every review within two days",
-   "why": "The typical shop here replies to only 7 of every 100 reviews.",
-   "how_to_measure": "Reply to every review and aim to rate above the typical 4.4 stars here.",
-   "timing": "later",
-   "kind": "playbook",
-   "proof": {
-    "summary": "From 158 rated reviews at 6 shops, inside each shop's review window.",
-    "how_sure": {
-     "level": "strong",
-     "label": "Strong",
-     "n": 158,
-     "unit": "reviews",
-     "shops_agreeing": 5,
-     "shops_total": 6,
-     "counted_all": false,
-     "caveat": null,
-     "sentence": "Strong evidence: 158 reviews, and 5 of 6 shops agree."
-    },
-    "counts": [
-     {
-      "text": "The typical shop replies to 7 of every 100 reviews",
-      "value": 7.0,
-      "out_of": 100.0,
-      "raw": false,
-      "range": null
-     },
-     {
-      "text": "5 of 6 shops reply to fewer than half their reviews",
-      "value": 5.0,
-      "out_of": 6.0,
-      "raw": false,
-      "range": null
-     }
-    ],
-    "excerpts": [],
-    "sources": [
-     {
-      "title": "Boba Up on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Boba Up on Yelp",
-      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
-     },
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-      "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-     },
-     {
-      "title": "Tea Republik on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Tea Republik on Yelp",
-      "url": "https://www.yelp.com/biz/tea-republik-seattle"
      }
     ]
    }
@@ -644,10 +570,10 @@
  ],
  "watch_outs": [
   {
-   "headline": "A crowded block",
-   "sentence": "19 shops sell bubble tea here, and 7 are popular and well rated. Average quality will not stand out.",
+   "headline": "Taste is the bar to clear",
+   "sentence": "7 of 20 shops here are both popular and well rated, at a typical 4.4 stars. An average drink may not stand out.",
    "proof": {
-    "summary": "From 19 shops on Google Maps and Yelp.",
+    "summary": "From 20 shops on Google Maps and Yelp.",
     "how_sure": {
      "level": "strong",
      "label": "Strong",
@@ -657,13 +583,13 @@
      "shops_total": 19,
      "counted_all": true,
      "caveat": "Ratings and review counts are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 19 shops."
+     "sentence": "Strong evidence: a count of all 19 shops that have a rating."
     },
     "counts": [
      {
-      "text": "7 of 19 shops are popular and well rated",
+      "text": "7 of 20 shops are popular and well rated",
       "value": 7.0,
-      "out_of": 19.0,
+      "out_of": 20.0,
       "raw": false,
       "range": null
      },
@@ -682,26 +608,26 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
      },
      {
-      "title": "Tea Republik on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      "title": "Young Tea on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
      },
      {
-      "title": "Dont Yell At Me on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      "title": "Tea Republik on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
      }
     ]
    }
   },
   {
-   "headline": "Costs are rising",
-   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. Late hours also need more staff.",
+   "headline": "Costs rise in the new year",
+   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. That squeezes the margin on late hours and a lower price.",
    "proof": {
     "summary": "From the public source linked here.",
     "how_sure": null,
     "counts": [
      {
-      "text": "Seattle minimum wage rises to $22.14: Jan 1, 20 days after this snapshot",
-      "value": 20.0,
+      "text": "Seattle minimum wage rises to $22.14: Jan 1, 19 days after this snapshot",
+      "value": 19.0,
       "out_of": null,
       "raw": false,
       "range": null
@@ -717,23 +643,40 @@
    }
   },
   {
-   "headline": "The winter-break dip",
-   "sentence": "Many students leave for the 16-day break, so expect fewer walk-ins.",
+   "headline": "Late demand is thinly measured",
+   "sentence": "Late weeknights may run near 53% of each shop's own peak, but that is a small sample. Test late hours before you commit to them.",
    "proof": {
-    "summary": "From the public source linked here.",
-    "how_sure": null,
+    "summary": "From the opening hours of 20 shops on Google Maps.",
+    "how_sure": {
+     "level": "strong",
+     "label": "Strong",
+     "n": 20,
+     "unit": "shops",
+     "shops_agreeing": 17,
+     "shops_total": 20,
+     "counted_all": true,
+     "caveat": "Hours are as listed on Google Maps.",
+     "sentence": "Strong evidence: a count of all 20 shops."
+    },
     "counts": [
      {
-      "text": "UW winter break runs 16 days, Dec 19 to Jan 3",
-      "value": 16.0,
-      "out_of": null,
+      "text": "3 of 20 shops are open past 10 PM on weeknights",
+      "value": 3.0,
+      "out_of": 20.0,
       "raw": false,
       "range": null
      },
      {
-      "text": "UW winter break: Dec 19, 7 days after this snapshot",
-      "value": 7.0,
-      "out_of": null,
+      "text": "6 of 20 shops are open past 10 PM on Fridays or Saturdays",
+      "value": 6.0,
+      "out_of": 20.0,
+      "raw": false,
+      "range": null
+     },
+     {
+      "text": "10 of every 100 reviews mention opening hours or studying",
+      "value": 10.0,
+      "out_of": 100.0,
       "raw": false,
       "range": null
      }
@@ -741,18 +684,26 @@
     "excerpts": [],
     "sources": [
      {
-      "title": "UW winter break",
-      "url": "https://www.washington.edu/students/reg/2627cal.html"
+      "title": "Boba Up on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     },
+     {
+      "title": "Cafe Happy on Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
      }
     ]
    }
   }
  ],
  "price_tip": {
-  "sentence": "Charge $6.25 for a classic milk tea, just under the typical $6.30 here.",
+  "sentence": "Charge $5.95 for a regular classic milk tea, just under the typical $6.40 here.",
   "item": "classic milk tea",
-  "our_price": 6.25,
-  "typical_price": 6.3,
+  "our_price": 5.95,
+  "typical_price": 6.4,
   "how_sure": {
    "level": "fair",
    "label": "Fair",
@@ -769,8 +720,8 @@
   "rival_prices": [
    {
     "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-    "price": 5.25,
-    "item": "MILK TEA (L)",
+    "price": 4.5,
+    "item": "MILK TEA (S)",
     "from_delivery_app": false,
     "note": null,
     "source": {
@@ -781,7 +732,7 @@
    {
     "name": "MACU TEA",
     "price": 6.04,
-    "item": "M01. Black Milk Tea (Iced)",
+    "item": "M01. Black Milk Tea (iced)",
     "from_delivery_app": true,
     "note": "Delivery-app price, often higher than in the shop.",
     "source": {
@@ -790,31 +741,31 @@
     }
    },
    {
-    "name": "OH! Bear Cafe & TeaHouse",
-    "price": 6.56,
-    "item": "Milk Black Tea",
+    "name": "Boba Up",
+    "price": 6.77,
+    "item": "Black Milk Tea",
     "from_delivery_app": false,
     "note": null,
     "source": {
-     "title": "OH! Bear Cafe & TeaHouse menu (own site)",
-     "url": "https://ohbearcafeteahousewa.com"
+     "title": "Boba Up menu (own site)",
+     "url": "https://bobaupseattle.com/menu"
     }
    },
    {
     "name": "Dont Yell At Me",
-    "price": 6.9,
-    "item": "Original Milk Tea 錫蘭鮮奶茶",
+    "price": 7.55,
+    "item": "Osmanthus Jasmine Milk Tea / 桂花茉莉鮮奶茶",
     "from_delivery_app": true,
     "note": "Delivery-app price, often higher than in the shop.",
     "source": {
      "title": "Dont Yell At Me menu (delivery app)",
-     "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+     "url": "https://www.doordash.com/en/store/dont-yell-at-me-seattle-1062934"
     }
    }
   ]
  },
  "area_center": {
-  "lat": 47.662411,
+  "lat": 47.662083,
   "lon": -122.313408
  },
  "area_radius_miles": 1.0,
@@ -829,7 +780,7 @@
    "group": "loved_small",
    "label": "Well rated, less known",
    "meaning": "An adjusted rating of 4.4 or more, with fewer reviews than the typical 275.",
-   "count": 3
+   "count": 4
   },
   {
    "group": "busy_slipping",
@@ -841,7 +792,7 @@
    "group": "struggling",
    "label": "Less known, rated below typical",
    "meaning": "Fewer reviews than the typical 275, and an adjusted rating under 4.4.",
-   "count": 6
+   "count": 5
   }
  ],
  "rivals": [
@@ -852,64 +803,64 @@
    "stars": 4.5,
    "adjusted_stars": 4.5,
    "reviews": 1201,
-   "price": "$$ on Yelp",
+   "price": "$6.77 (own menu)",
    "open_late": true,
    "lat": 47.658094,
    "lon": -122.313437,
    "distance_miles": 0.3,
    "distance_text": "0.3 mi away",
    "depth": "read",
-   "reviews_read": 57,
+   "reviews_read": 84,
    "window": {
     "months": 12,
-    "reviews": 21,
-    "google": 8,
+    "reviews": 48,
+    "google": 35,
     "yelp": 13,
-    "text": "21 reviews from the last 12 months, 8 from Google and 13 from Yelp."
+    "text": "48 reviews from the last 12 months, 35 from Google and 13 from Yelp."
    },
    "loves": [
-    "a wide choice of self-serve toppings and flavors",
-    "board games and plenty of seats",
-    "staying open later than most"
+    "building your own drink at the self-serve bar",
+    "a wide choice of teas and toppings",
+    "board games and a playful feel"
    ],
    "complaints": [
-    "mixed views on drink quality",
-    "drinks and jellies that come out too sweet",
-    "toppings that are not always fresh"
+    "mixed views on drink flavor",
+    "drinks that can come out too sweet",
+    "boba that is sometimes firmer than expected"
    ],
    "status": "possible_dip",
    "status_label": "Possible dip",
-   "status_plain": "Its last 5 reviews average 3.6 stars, against a usual 4.5. A dip this deep happens about 1 time in 15 by chance (5 reviews). That is a small sample.",
+   "status_plain": "Its last 6 reviews average 3.8 stars, against a usual 4.5. A dip this deep happens about 1 time in 9 by chance (6 reviews). That is a small sample.",
    "fluke": {
-    "recent_reviews": 5,
-    "recent_stars": 3.6,
+    "recent_reviews": 6,
+    "recent_stars": 3.83,
     "earlier_reviews": 1201,
     "earlier_stars": 4.46,
     "compared_with": "all 1,201 of its Google ratings",
-    "odds": 0.0654,
-    "one_in": 15,
-    "sentence": "A dip this deep happens about 1 time in 15 by chance (5 reviews)."
+    "odds": 0.1078,
+    "one_in": 9,
+    "sentence": "A dip this deep happens about 1 time in 9 by chance (6 reviews)."
    },
    "excerpts": [
     {
      "rival": "Boba Up",
-     "text": "The topping selection is just as good, featuring boba, egg pudding, crystal jelly, aloe, popping boba, and more.",
-     "source": "Yelp",
-     "month": "2026-07",
+     "text": "Honeydew Slushie!!",
+     "source": "Google",
+     "month": "2026-12",
      "sentiment": "pro"
     },
     {
      "rival": "Boba Up",
-     "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+     "text": "allowing everyone to self-sweeten with a simple syrup dispenser",
      "source": "Yelp",
-     "month": "2026-07",
-     "sentiment": "con"
+     "month": "2026-06",
+     "sentiment": "wish"
     },
     {
      "rival": "Boba Up",
-     "text": "The lychee jelly is a bit too sweet but everything else was good.",
+     "text": "Certainly not the place to go if you are looking for a quality boba experience.",
      "source": "Google",
-     "month": "2026-11",
+     "month": "2026-12",
      "sentiment": "con"
     }
    ],
@@ -929,12 +880,91 @@
    ]
   },
   {
+   "id": "young-tea",
+   "group": "strong_popular",
+   "name": "Young Tea",
+   "stars": 4.5,
+   "adjusted_stars": 4.5,
+   "reviews": 808,
+   "price": null,
+   "open_late": false,
+   "lat": 47.661501,
+   "lon": -122.333094,
+   "distance_miles": 0.9,
+   "distance_text": "0.9 mi away",
+   "depth": "read",
+   "reviews_read": 41,
+   "window": {
+    "months": 12,
+    "reviews": 25,
+    "google": 25,
+    "yelp": 0,
+    "text": "25 reviews from the last 12 months, all from Google."
+   },
+   "loves": [
+    "strong, real-tea flavor",
+    "hojicha and freshly brewed teas",
+    "sweetness and ice options"
+   ],
+   "complaints": [
+    "some drinks that taste watered down or bitter",
+    "long waits at times",
+    "prices on the higher side"
+   ],
+   "status": "steady",
+   "status_label": "Steady",
+   "status_plain": "No dip. Its last 4 reviews average 4.5 stars, against a usual 4.5.",
+   "fluke": {
+    "recent_reviews": 4,
+    "recent_stars": 4.5,
+    "earlier_reviews": 808,
+    "earlier_stars": 4.47,
+    "compared_with": "all 808 of its Google ratings",
+    "odds": 0.5149,
+    "one_in": 2,
+    "sentence": null
+   },
+   "excerpts": [
+    {
+     "rival": "Young Tea",
+     "text": "Overall tea quality is good",
+     "source": "Google",
+     "month": "2026-12",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Young Tea",
+     "text": "Ordered online, waited for 15 minutes",
+     "source": "Google",
+     "month": "2026-04",
+     "sentiment": "con"
+    },
+    {
+     "rival": "Young Tea",
+     "text": "Could not finish the entire thing though, was quite heavy.",
+     "source": "Google",
+     "month": "2026-08",
+     "sentiment": "con"
+    }
+   ],
+   "links": [
+    {
+     "title": "Young Tea on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
+    },
+    {
+     "title": "Young Tea website",
+     "url": "http://youngteaglobal.com/"
+    }
+   ]
+  },
+  {
    "id": "tea-republik",
    "group": "strong_popular",
    "name": "Tea Republik",
    "stars": 4.7,
    "adjusted_stars": 4.69,
-   "reviews": 579,
+   "reviews": 581,
    "price": "$$ on Yelp",
    "open_late": false,
    "lat": 47.662103,
@@ -942,27 +972,29 @@
    "distance_miles": 0.0,
    "distance_text": "under 0.1 mi away",
    "depth": "read",
-   "reviews_read": 55,
+   "reviews_read": 81,
    "window": {
-    "months": 24,
-    "reviews": 28,
-    "google": 6,
-    "yelp": 22,
-    "text": "28 reviews from the last 24 months, 6 from Google and 22 from Yelp."
+    "months": 12,
+    "reviews": 34,
+    "google": 28,
+    "yelp": 6,
+    "text": "34 reviews from the last 12 months, 28 from Google and 6 from Yelp."
    },
    "loves": [
-    "freshly brewed teas with a wide selection",
-    "a quiet, cozy place to study",
-    "friendly, knowledgeable service"
+    "a wide selection of freshly brewed teas",
+    "lavender earl grey",
+    "a calm, cozy place to study"
    ],
    "complaints": [
+    "few power outlets",
+    "noise at busy times",
     "prices on the higher side"
    ],
    "status": "steady",
    "status_label": "Steady",
-   "status_plain": "No dip. Its last 2 reviews average 5.0 stars, against a usual 4.8.",
+   "status_plain": "No dip. Its last 4 reviews average 5.0 stars, against a usual 4.8.",
    "fluke": {
-    "recent_reviews": 2,
+    "recent_reviews": 4,
     "recent_stars": 5.0,
     "earlier_reviews": 581,
     "earlier_stars": 4.75,
@@ -974,24 +1006,24 @@
    "excerpts": [
     {
      "rival": "Tea Republik",
-     "text": "It is also super customizable with milk, sweetness, etc., which is great.",
+     "text": "a really nice place to sit for awhile and study",
+     "source": "Google",
+     "month": "2026-10",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "Tea Republik",
+     "text": "wish it was open later!",
+     "source": "Google",
+     "month": "2026-04",
+     "sentiment": "wish"
+    },
+    {
+     "rival": "Tea Republik",
+     "text": "I wish there were more pastry options",
      "source": "Google",
      "month": "2026-09",
-     "sentiment": "pro"
-    },
-    {
-     "rival": "Tea Republik",
-     "text": "The lavender london fog is delicious",
-     "source": "Google",
-     "month": "2026-12",
-     "sentiment": "pro"
-    },
-    {
-     "rival": "Tea Republik",
-     "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
-     "source": "Yelp",
-     "month": "2025-03",
-     "sentiment": "con"
+     "sentiment": "wish"
     }
    ],
    "links": [
@@ -1016,42 +1048,43 @@
    "stars": 4.4,
    "adjusted_stars": 4.4,
    "reviews": 575,
-   "price": "$6.90 (delivery app)",
+   "price": "$7.55 (delivery app)",
    "open_late": false,
    "lat": 47.661684,
    "lon": -122.31329,
-   "distance_miles": 0.1,
-   "distance_text": "0.1 mi away",
+   "distance_miles": 0.0,
+   "distance_text": "under 0.1 mi away",
    "depth": "read",
-   "reviews_read": 56,
+   "reviews_read": 93,
    "window": {
     "months": 12,
-    "reviews": 17,
-    "google": 7,
+    "reviews": 37,
+    "google": 27,
     "yelp": 10,
-    "text": "17 reviews from the last 12 months, 7 from Google and 10 from Yelp."
+    "text": "37 reviews from the last 12 months, 27 from Google and 10 from Yelp."
    },
    "loves": [
-    "flavorful teas with cheese foam",
-    "quick service",
+    "cheese foam drinks",
+    "osmanthus and milk tea flavors",
     "a bright, roomy shop"
    ],
    "complaints": [
-    "boba texture and freshness that vary",
-    "drinks that come out too sweet"
+    "boba amounts that vary",
+    "sweetness that varies from drink to drink",
+    "prices on the higher side"
    ],
    "status": "unusual_dip",
    "status_label": "Unusual dip",
-   "status_plain": "Its last 3 reviews average 2.3 stars, against 4.3 in earlier reviews. A dip this deep happens about 1 time in 60 by chance (3 reviews). That is a small sample.",
+   "status_plain": "Its last 3 reviews average 2.3 stars, against 4.4 in earlier reviews. A dip this deep happens less than 1 time in 100 by chance (3 reviews). That is a small sample.",
    "fluke": {
     "recent_reviews": 3,
     "recent_stars": 2.33,
-    "earlier_reviews": 56,
-    "earlier_stars": 4.29,
-    "compared_with": "8 older Google reviews and 48 older Yelp reviews",
-    "odds": 0.0167,
-    "one_in": 60,
-    "sentence": "A dip this deep happens about 1 time in 60 by chance (3 reviews)."
+    "earlier_reviews": 623,
+    "earlier_stars": 4.39,
+    "compared_with": "all 575 of its Google ratings and 48 older Yelp reviews",
+    "odds": 0.0061,
+    "one_in": 164,
+    "sentence": "A dip this deep happens less than 1 time in 100 by chance (3 reviews)."
    },
    "excerpts": [
     {
@@ -1063,16 +1096,16 @@
     },
     {
      "rival": "Dont Yell At Me",
-     "text": "boba is chewy but definitely not freshly made",
+     "text": "definitely not freshly made",
      "source": "Yelp",
      "month": "2026-09",
      "sentiment": "con"
     },
     {
      "rival": "Dont Yell At Me",
-     "text": "I would have purchased two drinks if I could have substituted the dairy for lactose free.",
+     "text": "just wish they had more variety in the menu",
      "source": "Yelp",
-     "month": "2026-02",
+     "month": "2025-11",
      "sentiment": "wish"
     }
    ],
@@ -1101,45 +1134,38 @@
    "distance_miles": 0.1,
    "distance_text": "0.1 mi away",
    "depth": "read",
-   "reviews_read": 57,
+   "reviews_read": 95,
    "window": {
     "months": 12,
-    "reviews": 19,
-    "google": 8,
+    "reviews": 57,
+    "google": 46,
     "yelp": 11,
-    "text": "19 reviews from the last 12 months, 8 from Google and 11 from Yelp."
+    "text": "57 reviews from the last 12 months, 46 from Google and 11 from Yelp."
    },
    "loves": [
     "fresh fruit drinks, mango above all",
     "soft, chewy boba",
-    "a clean, bright shop"
+    "a bright, open space"
    ],
    "complaints": [
-    "drinks still sweet at reduced sugar",
-    "flavor that varies",
-    "waits on busy days"
+    "a few drinks that tasted watery",
+    "long waits on busy days",
+    "prices on the higher side"
    ],
    "status": "steady",
    "status_label": "Steady",
-   "status_plain": "No dip. Its last 2 reviews average 4.5 stars, against 3.9 in earlier reviews.",
+   "status_plain": "Its last 2 reviews average 4.5 stars, against a usual 4.7. A dip this deep happens about 1 time in 4 by chance (2 reviews). That is a small sample.",
    "fluke": {
     "recent_reviews": 2,
     "recent_stars": 4.5,
-    "earlier_reviews": 8,
-    "earlier_stars": 3.88,
-    "compared_with": "8 older Google reviews",
-    "odds": 0.6072,
-    "one_in": 2,
-    "sentence": null
+    "earlier_reviews": 429,
+    "earlier_stars": 4.7,
+    "compared_with": "all 429 of its Google ratings",
+    "odds": 0.255,
+    "one_in": 4,
+    "sentence": "A dip this deep happens about 1 time in 4 by chance (2 reviews)."
    },
    "excerpts": [
-    {
-     "rival": "MACU TEA",
-     "text": "Pleasant ambiance, soft music, good for getting some work done.",
-     "source": "Google",
-     "month": "2026-10",
-     "sentiment": "pro"
-    },
     {
      "rival": "MACU TEA",
      "text": "Tasty drinks",
@@ -1149,9 +1175,16 @@
     },
     {
      "rival": "MACU TEA",
-     "text": "At a reduced sweetness, it was still a tad too sweet for me.",
-     "source": "Yelp",
-     "month": "2025-11",
+     "text": "there are quite a few games",
+     "source": "Google",
+     "month": "2026-10",
+     "sentiment": "pro"
+    },
+    {
+     "rival": "MACU TEA",
+     "text": "It’s always watered down, not enough strawberries so you don’t taste the strawberry much.",
+     "source": "Google",
+     "month": "2026-08",
      "sentiment": "con"
     }
    ],
@@ -1177,78 +1210,10 @@
    "stars": 4.6,
    "adjusted_stars": 4.59,
    "reviews": 426,
-   "price": "$6.56 (own menu)",
+   "price": null,
    "open_late": false,
    "lat": 47.663535,
    "lon": -122.316186,
-   "distance_miles": 0.1,
-   "distance_text": "0.1 mi away",
-   "depth": "read",
-   "reviews_read": 24,
-   "window": {
-    "months": 12,
-    "reviews": 24,
-    "google": 24,
-    "yelp": 0,
-    "text": "24 reviews from the last 12 months, all from Google."
-   },
-   "loves": [
-    "taiyaki, boba and coffee drinks",
-    "cute, cozy decor",
-    "kind service"
-   ],
-   "complaints": [
-    "coffee that misses at times"
-   ],
-   "status": "quiet",
-   "status_label": "Quiet",
-   "status_plain": "No new reviews in the last 30 days.",
-   "fluke": null,
-   "excerpts": [
-    {
-     "rival": "OH! Bear Cafe & TeaHouse",
-     "text": "The coffee is well‑crafted and enjoyable.",
-     "source": "Google",
-     "month": "2026-08",
-     "sentiment": "pro"
-    },
-    {
-     "rival": "OH! Bear Cafe & TeaHouse",
-     "text": "The decor of the shop is very cute and cozy so it was a great place to relax while I enjoyed the food.",
-     "source": "Google",
-     "month": "2026-07",
-     "sentiment": "pro"
-    },
-    {
-     "rival": "OH! Bear Cafe & TeaHouse",
-     "text": "Tried two different types of coffee, one tasted like lightly flavored water, the other was just so bad.",
-     "source": "Google",
-     "month": "2026-07",
-     "sentiment": "con"
-    }
-   ],
-   "links": [
-    {
-     "title": "OH! Bear Cafe & TeaHouse on Google Maps",
-     "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
-    },
-    {
-     "title": "OH! Bear Cafe & TeaHouse website",
-     "url": "https://www.ohbearcafeteahousewa.com/"
-    }
-   ]
-  },
-  {
-   "id": "sip-house",
-   "group": "strong_popular",
-   "name": "Sip House",
-   "stars": 4.4,
-   "adjusted_stars": 4.4,
-   "reviews": 398,
-   "price": "$$ on Yelp",
-   "open_late": false,
-   "lat": 47.665103,
-   "lon": -122.314487,
    "distance_miles": 0.2,
    "distance_text": "0.2 mi away",
    "depth": "map_only",
@@ -1263,16 +1228,12 @@
    "excerpts": [],
    "links": [
     {
-     "title": "Sip House on Google Maps",
-     "url": "https://www.google.com/maps/search/?api=1&query=Sip+House+5001+Brooklyn+Ave+NE%2C+Seattle%2C+WA+98105"
+     "title": "OH! Bear Cafe & TeaHouse on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
     },
     {
-     "title": "Sip House on Yelp",
-     "url": "https://www.yelp.com/biz/sip-house-seattle"
-    },
-    {
-     "title": "Sip House website",
-     "url": "http://www.siphousewa.com/"
+     "title": "OH! Bear Cafe & TeaHouse website",
+     "url": "https://www.ohbearcafeteahousewa.com/"
     }
    ]
   },
@@ -1281,7 +1242,7 @@
    "group": "strong_popular",
    "name": "Sunright Tea Studio",
    "stars": 4.7,
-   "adjusted_stars": 4.68,
+   "adjusted_stars": 4.69,
    "reviews": 368,
    "price": null,
    "open_late": false,
@@ -1321,7 +1282,7 @@
    "stars": 4.4,
    "adjusted_stars": 4.4,
    "reviews": 157,
-   "price": null,
+   "price": "$$ on Yelp",
    "open_late": false,
    "lat": 47.661377,
    "lon": -122.313671,
@@ -1341,6 +1302,44 @@
     {
      "title": "TP TEA on Google Maps",
      "url": "https://www.google.com/maps/search/?api=1&query=TP+TEA+1312+NE+45th+St%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "TP TEA on Yelp",
+     "url": "https://www.yelp.com/biz/tp-tea-seattle-2"
+    }
+   ]
+  },
+  {
+   "id": "grean-matcha",
+   "group": "loved_small",
+   "name": "Grean Matcha",
+   "stars": 4.6,
+   "adjusted_stars": 4.58,
+   "reviews": 131,
+   "price": null,
+   "open_late": false,
+   "lat": 47.662064,
+   "lon": -122.313005,
+   "distance_miles": 0.0,
+   "distance_text": "under 0.1 mi away",
+   "depth": "map_only",
+   "reviews_read": 0,
+   "window": null,
+   "loves": [],
+   "complaints": [],
+   "status": null,
+   "status_label": null,
+   "status_plain": "On the map only. We did not read its reviews.",
+   "fluke": null,
+   "excerpts": [],
+   "links": [
+    {
+     "title": "Grean Matcha on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Grean+Matcha+4524+University+Wy+NE%2C+Seattle%2C+WA+98105"
+    },
+    {
+     "title": "Grean Matcha website",
+     "url": "http://drinkgrean.com/"
     }
    ]
   },
@@ -1383,7 +1382,7 @@
    "group": "loved_small",
    "name": "CoCo Bubble Tea",
    "stars": 4.9,
-   "adjusted_stars": 4.63,
+   "adjusted_stars": 4.64,
    "reviews": 17,
    "price": null,
    "open_late": false,
@@ -1419,64 +1418,63 @@
    "stars": 4.3,
    "adjusted_stars": 4.3,
    "reviews": 600,
-   "price": "$5.25 (own menu)",
+   "price": "$4.50 (own menu)",
    "open_late": true,
    "lat": 47.66532,
    "lon": -122.317201,
    "distance_miles": 0.3,
    "distance_text": "0.3 mi away",
    "depth": "read",
-   "reviews_read": 54,
+   "reviews_read": 33,
    "window": {
-    "months": 24,
-    "reviews": 27,
-    "google": 5,
-    "yelp": 22,
-    "text": "27 reviews from the last 24 months, 5 from Google and 22 from Yelp."
+    "months": 12,
+    "reviews": 33,
+    "google": 33,
+    "yelp": 0,
+    "text": "33 reviews from the last 12 months, all from Google."
    },
    "loves": [
-    "fruit teas and crepe cakes",
-    "roomy seating for study or groups",
-    "late hours"
+    "crepe cakes and mochi desserts",
+    "drinks that are not overly sweet",
+    "staying open late"
    ],
    "complaints": [
-    "flavor that varies from visit to visit",
-    "long waits at busy times",
-    "some items priced on the high side"
+    "a few drinks or cakes that fell short",
+    "long waits for orders at times"
    ],
    "status": "steady",
    "status_label": "Steady",
-   "status_plain": "No dip. Its last 5 reviews average 4.6 stars, against 4.4 in earlier reviews.",
+   "status_plain": "No dip. Its last 4 reviews average 4.5 stars, against 4.1 in earlier reviews.",
    "fluke": {
-    "recent_reviews": 5,
-    "recent_stars": 4.6,
-    "earlier_reviews": 5,
-    "earlier_stars": 4.4,
-    "compared_with": "5 older Google reviews",
-    "odds": 0.7889,
-    "one_in": 1,
+    "recent_reviews": 4,
+    "recent_stars": 4.5,
+    "earlier_reviews": 46,
+    "earlier_stars": 4.11,
+    "compared_with": "46 older Google reviews",
+    "odds": 0.6664,
+    "one_in": 2,
     "sentence": null
    },
    "excerpts": [
     {
      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-     "text": "honeydew tea was very honeydew forward",
+     "text": "Decent boba, and desserts are cute and fun to try.",
      "source": "Google",
      "month": "2026-12",
      "sentiment": "pro"
     },
     {
      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-     "text": "it did indeed take 50 minutes to make",
-     "source": "Yelp",
-     "month": "2024-11",
-     "sentiment": "con"
+     "text": "they really don’t make their drinks overly sweet",
+     "source": "Google",
+     "month": "2026-10",
+     "sentiment": "pro"
     },
     {
      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-     "text": "a little overpriced for just one mochi",
-     "source": "Yelp",
-     "month": "2025-01",
+     "text": "idk like putting a lump of cold chocolate in your mouth?",
+     "source": "Google",
+     "month": "2026-11",
      "sentiment": "con"
     }
    ],
@@ -1484,10 +1482,6 @@
     {
      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-    },
-    {
-     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-     "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
     },
     {
      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) website",
@@ -1502,7 +1496,7 @@
    "stars": 4.3,
    "adjusted_stars": 4.31,
    "reviews": 357,
-   "price": null,
+   "price": "$ on Yelp",
    "open_late": false,
    "lat": 47.663849,
    "lon": -122.313282,
@@ -1524,6 +1518,10 @@
      "url": "https://www.google.com/maps/search/?api=1&query=Ding+Tea+Seattle+4725+University+Wy+NE%2C+Seattle%2C+WA+98105"
     },
     {
+     "title": "Ding Tea Seattle on Yelp",
+     "url": "https://www.yelp.com/biz/ding-tea-seattle-seattle-2"
+    },
+    {
      "title": "Ding Tea Seattle website",
      "url": "https://www.clover.com/online-ordering/ding-tea-seattle-seattle-2"
     }
@@ -1540,8 +1538,8 @@
    "open_late": true,
    "lat": 47.664419,
    "lon": -122.312965,
-   "distance_miles": 0.1,
-   "distance_text": "0.1 mi away",
+   "distance_miles": 0.2,
+   "distance_text": "0.2 mi away",
    "depth": "map_only",
    "reviews_read": 0,
    "window": null,
@@ -1645,7 +1643,7 @@
    "name": "Cafe Happy",
    "stars": 3.9,
    "adjusted_stars": 3.95,
-   "reviews": 188,
+   "reviews": 189,
    "price": null,
    "open_late": true,
    "lat": 47.655463,
@@ -1718,8 +1716,8 @@
    "open_late": false,
    "lat": 47.656988,
    "lon": -122.313992,
-   "distance_miles": 0.4,
-   "distance_text": "0.4 mi away",
+   "distance_miles": 0.3,
+   "distance_text": "0.3 mi away",
    "depth": "map_only",
    "reviews_read": 0,
    "window": null,
@@ -1747,17 +1745,17 @@
   },
   {
    "id": "bobalust",
-   "group": "struggling",
+   "group": null,
    "name": "BobaLust",
-   "stars": 4.3,
-   "adjusted_stars": 4.32,
-   "reviews": 84,
+   "stars": null,
+   "adjusted_stars": null,
+   "reviews": null,
    "price": null,
    "open_late": true,
    "lat": 47.662838,
    "lon": -122.31338,
-   "distance_miles": 0.0,
-   "distance_text": "under 0.1 mi away",
+   "distance_miles": 0.1,
+   "distance_text": "0.1 mi away",
    "depth": "map_only",
    "reviews_read": 0,
    "window": null,
@@ -1780,84 +1778,67 @@
    ]
   }
  ],
- "also_nearby": [
-  {
-   "id": "luus-cafe",
-   "name": "Luu’s Cafe",
-   "stars": 4.7,
-   "reviews": 217,
-   "lat": 47.690304,
-   "lon": -122.291134,
-   "distance_miles": 2.2,
-   "distance_text": "2.2 mi away",
-   "links": [
-    {
-     "title": "Luu’s Cafe on Google Maps",
-     "url": "https://www.google.com/maps/search/?api=1&query=Luu%E2%80%99s+Cafe+3252+NE+85th+St%2C+Seattle%2C+WA+98115"
-    }
-   ]
-  }
- ],
+ "also_nearby": [],
  "customers": {
-  "reviews_read": 303,
-  "reviews_counted": 136,
+  "reviews_read": 427,
+  "reviews_counted": 234,
   "shops_read": 6,
-  "shops_total": 19,
+  "shops_total": 20,
   "complaints": [
    {
-    "sentence": "Taste draws the most complaints: 14 of every 100 reviews fault it. It is a frequent issue at 2 of 6 shops.",
-    "shops_with_it": 2,
+    "sentence": "People complain about how the drinks taste at 1 of 6 shops.",
+    "shops_with_it": 1,
     "shops_total": 6,
     "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
      "how_sure": {
       "level": "fair",
       "label": "Fair",
-      "n": 98,
+      "n": 176,
       "unit": "comments",
-      "shops_agreeing": 2,
+      "shops_agreeing": 1,
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 98 comments, and 2 of 6 shops agree."
+      "sentence": "Fair evidence: 176 comments, and 1 of 6 shops agree."
      },
      "counts": [
       {
-       "text": "19 of every 100 comments about taste are complaints",
-       "value": 19.0,
+       "text": "16 of every 100 comments about taste are complaints",
+       "value": 16.0,
        "out_of": 100.0,
        "raw": false,
        "range": {
-        "low": 13,
-        "high": 27,
-        "text": "Likely between 13 and 27 of every 100."
+        "low": 12,
+        "high": 21,
+        "text": "Likely between 12 and 21 of every 100."
        }
       },
       {
-       "text": "A frequent complaint about taste at 2 of 6 shops",
-       "value": 2.0,
+       "text": "A frequent complaint about taste at 1 of 6 shops",
+       "value": 1.0,
        "out_of": 6.0,
        "raw": false,
        "range": null
       },
       {
-       "text": "14 of every 100 reviews complain about taste",
-       "value": 14.0,
+       "text": "13 of every 100 reviews complain about taste",
+       "value": 13.0,
        "out_of": 100.0,
        "raw": false,
        "range": null
       },
       {
-       "text": "A taste complaint goes with about 1.2 fewer stars",
-       "value": 1.2,
+       "text": "A taste complaint goes with about 1.3 fewer stars",
+       "value": 1.3,
        "out_of": null,
        "raw": false,
        "range": null
       },
       {
-       "text": "Raw count, all 303 reviews we read: 46 of 213 comments about taste are complaints",
-       "value": 46.0,
-       "out_of": 213.0,
+       "text": "Raw count, all 427 reviews we read: 57 of 324 comments about taste are complaints",
+       "value": 57.0,
+       "out_of": 324.0,
        "raw": true,
        "range": null
       }
@@ -1865,14 +1846,6 @@
      "excerpts": [],
      "sources": [
       {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-      },
-      {
        "title": "Dont Yell At Me on Google Maps",
        "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
       },
@@ -1881,138 +1854,47 @@
        "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
       },
       {
-       "title": "Boba Up on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
       },
       {
-       "title": "Boba Up on Yelp",
-       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Young Tea on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
       }
      ]
     }
    },
    {
-    "sentence": "Some find the drinks too sweet. It is a frequent complaint at 2 of 5 shops.",
-    "shops_with_it": 2,
-    "shops_total": 5,
-    "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
-     "how_sure": {
-      "level": "thin",
-      "label": "Thin",
-      "n": 20,
-      "unit": "comments",
-      "shops_agreeing": 2,
-      "shops_total": 5,
-      "counted_all": false,
-      "caveat": null,
-      "sentence": "Thin evidence: 20 comments, and 2 of 5 shops agree."
-     },
-     "counts": [
-      {
-       "text": "37 of every 100 comments about sweetness are complaints",
-       "value": 37.0,
-       "out_of": 100.0,
-       "raw": false,
-       "range": {
-        "low": 22,
-        "high": 56,
-        "text": "Likely between 22 and 56 of every 100."
-       }
-      },
-      {
-       "text": "A frequent complaint about sweetness at 2 of 5 shops",
-       "value": 2.0,
-       "out_of": 5.0,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "7 of every 100 reviews complain about sweetness",
-       "value": 7.0,
-       "out_of": 100.0,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "A sweetness complaint goes with about 0.4 fewer stars",
-       "value": 0.4,
-       "out_of": null,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "Raw count, all 303 reviews we read: 20 of 51 comments about sweetness are complaints",
-       "value": 20.0,
-       "out_of": 51.0,
-       "raw": true,
-       "range": null
-      }
-     ],
-     "excerpts": [
-      {
-       "rival": "Boba Up",
-       "text": "The lychee jelly is a bit too sweet but everything else was good.",
-       "source": "Google",
-       "month": "2026-11",
-       "sentiment": "con"
-      }
-     ],
-     "sources": [
-      {
-       "title": "Boba Up on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Boba Up on Yelp",
-       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
-      },
-      {
-       "title": "Dont Yell At Me on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Dont Yell At Me on Yelp",
-       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
-      },
-      {
-       "title": "Tea Republik on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Tea Republik on Yelp",
-       "url": "https://www.yelp.com/biz/tea-republik-seattle"
-      }
-     ]
-    }
-   },
-   {
-    "sentence": "Price is a frequent complaint at 2 of 6 shops.",
+    "sentence": "People complain about prices at 2 of 6 shops.",
     "shops_with_it": 2,
     "shops_total": 6,
     "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
      "how_sure": {
       "level": "thin",
       "label": "Thin",
-      "n": 22,
+      "n": 28,
       "unit": "comments",
       "shops_agreeing": 2,
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Thin evidence: 22 comments, and 2 of 6 shops agree."
+      "sentence": "Thin evidence: 28 comments, and 2 of 6 shops agree."
      },
      "counts": [
       {
-       "text": "33 of every 100 comments about price are complaints",
-       "value": 33.0,
+       "text": "44 of every 100 comments about price are complaints",
+       "value": 44.0,
        "out_of": 100.0,
        "raw": false,
        "range": {
-        "low": 18,
-        "high": 51,
-        "text": "Likely between 18 and 51 of every 100."
+        "low": 27,
+        "high": 64,
+        "text": "Likely between 27 and 64 of every 100."
        }
       },
       {
@@ -2030,271 +1912,16 @@
        "range": null
       },
       {
-       "text": "A price complaint goes with about 0.3 fewer stars",
-       "value": 0.3,
+       "text": "A price complaint goes with about 0.4 fewer stars",
+       "value": 0.4,
        "out_of": null,
        "raw": false,
        "range": null
       },
       {
-       "text": "Raw count, all 303 reviews we read: 16 of 42 comments about price are complaints",
-       "value": 16.0,
-       "out_of": 42.0,
-       "raw": true,
-       "range": null
-      }
-     ],
-     "excerpts": [
-      {
-       "rival": "Tea Republik",
-       "text": "the drinks definitely aren't cheap - a pot of tea will drop you ~8 bucks",
-       "source": "Yelp",
-       "month": "2025-03",
-       "sentiment": "con"
-      }
-     ],
-     "sources": [
-      {
-       "title": "Tea Republik on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Tea Republik on Yelp",
-       "url": "https://www.yelp.com/biz/tea-republik-seattle"
-      },
-      {
-       "title": "Dont Yell At Me on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Dont Yell At Me on Yelp",
-       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
-      },
-      {
-       "title": "Boba Up on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Boba Up on Yelp",
-       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
-      }
-     ]
-    }
-   },
-   {
-    "sentence": "Boba and toppings sometimes miss on texture or freshness. It is a frequent complaint at 1 of 5 shops.",
-    "shops_with_it": 1,
-    "shops_total": 5,
-    "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
-     "how_sure": {
-      "level": "thin",
-      "label": "Thin",
-      "n": 21,
-      "unit": "comments",
-      "shops_agreeing": 1,
-      "shops_total": 5,
-      "counted_all": false,
-      "caveat": null,
-      "sentence": "Thin evidence: 21 comments, and 1 of 5 shops agree."
-     },
-     "counts": [
-      {
-       "text": "22 of every 100 comments about toppings are complaints",
-       "value": 22.0,
-       "out_of": 100.0,
-       "raw": false,
-       "range": {
-        "low": 9,
-        "high": 44,
-        "text": "Likely between 9 and 44 of every 100."
-       }
-      },
-      {
-       "text": "A frequent complaint about toppings at 1 of 5 shops",
-       "value": 1.0,
-       "out_of": 5.0,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "4 of every 100 reviews complain about toppings",
-       "value": 4.0,
-       "out_of": 100.0,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "A toppings complaint goes with about 0.8 fewer stars",
-       "value": 0.8,
-       "out_of": null,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "Raw count, all 303 reviews we read: 15 of 51 comments about toppings are complaints",
-       "value": 15.0,
-       "out_of": 51.0,
-       "raw": true,
-       "range": null
-      }
-     ],
-     "excerpts": [
-      {
-       "rival": "Dont Yell At Me",
-       "text": "boba is chewy but definitely not freshly made",
-       "source": "Yelp",
-       "month": "2026-09",
-       "sentiment": "con"
-      }
-     ],
-     "sources": [
-      {
-       "title": "Dont Yell At Me on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Dont Yell At Me on Yelp",
-       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
-      },
-      {
-       "title": "Boba Up on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Boba Up on Yelp",
-       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-      }
-     ]
-    }
-   }
-  ],
-  "loves": [
-   {
-    "sentence": "Taste also earns the most praise: 81 of every 100 taste comments are positive.",
-    "shops_with_it": 3,
-    "shops_total": 6,
-    "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
-     "how_sure": {
-      "level": "fair",
-      "label": "Fair",
-      "n": 98,
-      "unit": "comments",
-      "shops_agreeing": 3,
-      "shops_total": 6,
-      "counted_all": false,
-      "caveat": null,
-      "sentence": "Fair evidence: 98 comments, and 3 of 6 shops agree."
-     },
-     "counts": [
-      {
-       "text": "81 of every 100 comments about taste are positive",
-       "value": 81.0,
-       "out_of": 100.0,
-       "raw": false,
-       "range": {
-        "low": 73,
-        "high": 87,
-        "text": "Likely between 73 and 87 of every 100."
-       }
-      },
-      {
-       "text": "Mostly praise for taste at 3 of 6 shops",
-       "value": 3.0,
-       "out_of": 6.0,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "Raw count, all 303 reviews we read: 167 of 213 comments about taste are positive",
-       "value": 167.0,
-       "out_of": 213.0,
-       "raw": true,
-       "range": null
-      }
-     ],
-     "excerpts": [
-      {
-       "rival": "Tea Republik",
-       "text": "The lavender london fog is delicious",
-       "source": "Google",
-       "month": "2026-12",
-       "sentiment": "pro"
-      }
-     ],
-     "sources": [
-      {
-       "title": "Tea Republik on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Tea Republik on Yelp",
-       "url": "https://www.yelp.com/biz/tea-republik-seattle"
-      },
-      {
-       "title": "OH! Bear Cafe & TeaHouse on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-      }
-     ]
-    }
-   },
-   {
-    "sentence": "Friendly service comes up often: 89 of every 100 service comments are positive.",
-    "shops_with_it": 4,
-    "shops_total": 6,
-    "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
-     "how_sure": {
-      "level": "fair",
-      "label": "Fair",
-      "n": 52,
-      "unit": "comments",
-      "shops_agreeing": 4,
-      "shops_total": 6,
-      "counted_all": false,
-      "caveat": null,
-      "sentence": "Fair evidence: 52 comments, and 4 of 6 shops agree."
-     },
-     "counts": [
-      {
-       "text": "89 of every 100 comments about service are positive",
-       "value": 89.0,
-       "out_of": 100.0,
-       "raw": false,
-       "range": {
-        "low": 79,
-        "high": 94,
-        "text": "Likely between 79 and 94 of every 100."
-       }
-      },
-      {
-       "text": "Mostly praise for service at 4 of 6 shops",
-       "value": 4.0,
-       "out_of": 6.0,
-       "raw": false,
-       "range": null
-      },
-      {
-       "text": "Raw count, all 303 reviews we read: 87 of 101 comments about service are positive",
-       "value": 87.0,
-       "out_of": 101.0,
+       "text": "Raw count, all 427 reviews we read: 28 of 56 comments about price are complaints",
+       "value": 28.0,
+       "out_of": 56.0,
        "raw": true,
        "range": null
       }
@@ -2302,6 +1929,343 @@
      "excerpts": [],
      "sources": [
       {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "People complain about drinks that are too sweet at 2 of 6 shops.",
+    "shops_with_it": 2,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
+     "how_sure": {
+      "level": "thin",
+      "label": "Thin",
+      "n": 27,
+      "unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
+      "sentence": "Thin evidence: 27 comments, and 2 of 6 shops agree."
+     },
+     "counts": [
+      {
+       "text": "29 of every 100 comments about sweetness are complaints",
+       "value": 29.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": {
+        "low": 16,
+        "high": 46,
+        "text": "Likely between 16 and 46 of every 100."
+       }
+      },
+      {
+       "text": "A frequent complaint about sweetness at 2 of 6 shops",
+       "value": 2.0,
+       "out_of": 6.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "4 of every 100 reviews complain about sweetness",
+       "value": 4.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "A sweetness complaint goes with about 0.4 fewer stars",
+       "value": 0.4,
+       "out_of": null,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "Raw count, all 427 reviews we read: 23 of 60 comments about sweetness are complaints",
+       "value": 23.0,
+       "out_of": 60.0,
+       "raw": true,
+       "range": null
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "Young Tea on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "People complain about long waits at 2 of 6 shops.",
+    "shops_with_it": 2,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
+     "how_sure": {
+      "level": "thin",
+      "label": "Thin",
+      "n": 23,
+      "unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
+      "sentence": "Thin evidence: 23 comments, and 2 of 6 shops agree."
+     },
+     "counts": [
+      {
+       "text": "35 of every 100 comments about waiting are complaints",
+       "value": 35.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": {
+        "low": 19,
+        "high": 56,
+        "text": "Likely between 19 and 56 of every 100."
+       }
+      },
+      {
+       "text": "A frequent complaint about waiting at 2 of 6 shops",
+       "value": 2.0,
+       "out_of": 6.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "4 of every 100 reviews complain about waiting",
+       "value": 4.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "Raw count, all 427 reviews we read: 13 of 52 comments about waiting are complaints",
+       "value": 13.0,
+       "out_of": 52.0,
+       "raw": true,
+       "range": null
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Young Tea",
+       "text": "Ordered online, waited for 15 minutes",
+       "source": "Google",
+       "month": "2026-04",
+       "sentiment": "con"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Young Tea on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "People complain about ordering at 2 of 3 shops.",
+    "shops_with_it": 2,
+    "shops_total": 3,
+    "proof": {
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
+     "how_sure": {
+      "level": "thin",
+      "label": "Thin",
+      "n": 20,
+      "unit": "comments",
+      "shops_agreeing": 2,
+      "shops_total": 3,
+      "counted_all": false,
+      "caveat": null,
+      "sentence": "Thin evidence: 20 comments, and 2 of 3 shops agree."
+     },
+     "counts": [
+      {
+       "text": "50 of every 100 comments about ordering are complaints",
+       "value": 50.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": {
+        "low": 31,
+        "high": 69,
+        "text": "Likely between 31 and 69 of every 100."
+       }
+      },
+      {
+       "text": "A frequent complaint about ordering at 2 of 3 shops",
+       "value": 2.0,
+       "out_of": 3.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "3 of every 100 reviews complain about ordering",
+       "value": 3.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "An ordering complaint goes with about 0.8 fewer stars",
+       "value": 0.8,
+       "out_of": null,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "Raw count, all 427 reviews we read: 10 of 49 comments about ordering are complaints",
+       "value": 10.0,
+       "out_of": 49.0,
+       "raw": true,
+       "range": null
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Young Tea on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      }
+     ]
+    }
+   }
+  ],
+  "loves": [
+   {
+    "sentence": "People praise the taste of the drinks at 5 of 6 shops.",
+    "shops_with_it": 5,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
+     "how_sure": {
+      "level": "strong",
+      "label": "Strong",
+      "n": 176,
+      "unit": "comments",
+      "shops_agreeing": 5,
+      "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
+      "sentence": "Strong evidence: 176 comments, and 5 of 6 shops agree."
+     },
+     "counts": [
+      {
+       "text": "84 of every 100 comments about taste are positive",
+       "value": 84.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": {
+        "low": 79,
+        "high": 88,
+        "text": "Likely between 79 and 88 of every 100."
+       }
+      },
+      {
+       "text": "Mostly praise for taste at 5 of 6 shops",
+       "value": 5.0,
+       "out_of": 6.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "Raw count, all 427 reviews we read: 267 of 324 comments about taste are positive",
+       "value": 267.0,
+       "out_of": 324.0,
+       "raw": true,
+       "range": null
+      }
+     ],
+     "excerpts": [
+      {
+       "rival": "Boba Up",
+       "text": "Honeydew Slushie!!",
+       "source": "Google",
+       "month": "2026-12",
+       "sentiment": "pro"
+      }
+     ],
+     "sources": [
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
        "title": "Tea Republik on Google Maps",
        "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
       },
@@ -2310,47 +2274,43 @@
        "url": "https://www.yelp.com/biz/tea-republik-seattle"
       },
       {
-       "title": "OH! Bear Cafe & TeaHouse on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
       },
       {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
       }
      ]
     }
    },
    {
-    "sentence": "People like the atmosphere: 93 of every 100 comments on it are positive.",
+    "sentence": "People praise the atmosphere at 5 of 6 shops.",
     "shops_with_it": 5,
     "shops_total": 6,
     "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
      "how_sure": {
       "level": "fair",
       "label": "Fair",
-      "n": 47,
+      "n": 53,
       "unit": "comments",
       "shops_agreeing": 5,
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 47 comments, and 5 of 6 shops agree."
+      "sentence": "Fair evidence: 53 comments, and 5 of 6 shops agree."
      },
      "counts": [
       {
-       "text": "93 of every 100 comments about atmosphere are positive",
-       "value": 93.0,
+       "text": "95 of every 100 comments about atmosphere are positive",
+       "value": 95.0,
        "out_of": 100.0,
        "raw": false,
        "range": {
-        "low": 81,
-        "high": 98,
-        "text": "Likely between 81 and 98 of every 100."
+        "low": 82,
+        "high": 99,
+        "text": "Likely between 82 and 99 of every 100."
        }
       },
       {
@@ -2361,9 +2321,9 @@
        "range": null
       },
       {
-       "text": "Raw count, all 303 reviews we read: 85 of 93 comments about atmosphere are positive",
-       "value": 85.0,
-       "out_of": 93.0,
+       "text": "Raw count, all 427 reviews we read: 110 of 125 comments about atmosphere are positive",
+       "value": 110.0,
+       "out_of": 125.0,
        "raw": true,
        "range": null
       }
@@ -2371,7 +2331,7 @@
      "excerpts": [
       {
        "rival": "MACU TEA",
-       "text": "Pleasant ambiance, soft music, good for getting some work done.",
+       "text": "there are quite a few games",
        "source": "Google",
        "month": "2026-10",
        "sentiment": "pro"
@@ -2387,8 +2347,101 @@
        "url": "https://www.yelp.com/biz/tea-republik-seattle"
       },
       {
-       "title": "OH! Bear Cafe & TeaHouse on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
+      },
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      }
+     ]
+    }
+   },
+   {
+    "sentence": "People praise friendly service at 3 of 6 shops.",
+    "shops_with_it": 3,
+    "shops_total": 6,
+    "proof": {
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
+     "how_sure": {
+      "level": "fair",
+      "label": "Fair",
+      "n": 62,
+      "unit": "comments",
+      "shops_agreeing": 3,
+      "shops_total": 6,
+      "counted_all": false,
+      "caveat": null,
+      "sentence": "Fair evidence: 62 comments, and 3 of 6 shops agree."
+     },
+     "counts": [
+      {
+       "text": "72 of every 100 comments about service are positive",
+       "value": 72.0,
+       "out_of": 100.0,
+       "raw": false,
+       "range": {
+        "low": 61,
+        "high": 81,
+        "text": "Likely between 61 and 81 of every 100."
+       }
+      },
+      {
+       "text": "Mostly praise for service at 3 of 6 shops",
+       "value": 3.0,
+       "out_of": 6.0,
+       "raw": false,
+       "range": null
+      },
+      {
+       "text": "Raw count, all 427 reviews we read: 101 of 127 comments about service are positive",
+       "value": 101.0,
+       "out_of": 127.0,
+       "raw": true,
+       "range": null
+      }
+     ],
+     "excerpts": [],
+     "sources": [
+      {
+       "title": "Boba Up on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Boba Up on Yelp",
+       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      },
+      {
+       "title": "Young Tea on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
+      },
+      {
+       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Tea Republik on Yelp",
+       "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
       },
       {
        "title": "MACU TEA on Google Maps",
@@ -2402,45 +2455,45 @@
     }
    },
    {
-    "sentence": "Room to sit and stay is praised in 67 of every 100 seating comments.",
-    "shops_with_it": 3,
-    "shops_total": 6,
+    "sentence": "People praise the toppings at 2 of 5 shops.",
+    "shops_with_it": 2,
+    "shops_total": 5,
     "proof": {
-     "summary": "From 136 reviews at 6 shops, each shop counted equally.",
+     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
      "how_sure": {
       "level": "fair",
       "label": "Fair",
-      "n": 27,
+      "n": 36,
       "unit": "comments",
-      "shops_agreeing": 3,
-      "shops_total": 6,
+      "shops_agreeing": 2,
+      "shops_total": 5,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 27 comments, and 3 of 6 shops agree."
+      "sentence": "Fair evidence: 36 comments, and 2 of 5 shops agree."
      },
      "counts": [
       {
-       "text": "67 of every 100 comments about seating are positive",
-       "value": 67.0,
+       "text": "73 of every 100 comments about toppings are positive",
+       "value": 73.0,
        "out_of": 100.0,
        "raw": false,
        "range": {
-        "low": 45,
-        "high": 83,
-        "text": "Likely between 45 and 83 of every 100."
+        "low": 56,
+        "high": 85,
+        "text": "Likely between 56 and 85 of every 100."
        }
       },
       {
-       "text": "Mostly praise for seating at 3 of 6 shops",
-       "value": 3.0,
-       "out_of": 6.0,
+       "text": "Mostly praise for toppings at 2 of 5 shops",
+       "value": 2.0,
+       "out_of": 5.0,
        "raw": false,
        "range": null
       },
       {
-       "text": "Raw count, all 303 reviews we read: 54 of 68 comments about seating are positive",
-       "value": 54.0,
-       "out_of": 68.0,
+       "text": "Raw count, all 427 reviews we read: 55 of 77 comments about toppings are positive",
+       "value": 55.0,
+       "out_of": 77.0,
        "raw": true,
        "range": null
       }
@@ -2448,28 +2501,28 @@
      "excerpts": [],
      "sources": [
       {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-       "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
-      },
-      {
-       "title": "Tea Republik on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
-      },
-      {
-       "title": "Tea Republik on Yelp",
-       "url": "https://www.yelp.com/biz/tea-republik-seattle"
-      },
-      {
        "title": "Boba Up on Google Maps",
        "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
       },
       {
        "title": "Boba Up on Yelp",
        "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      },
+      {
+       "title": "Dont Yell At Me on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Dont+Yell+At+Me+4511+University+Wy+NE%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Dont Yell At Me on Yelp",
+       "url": "https://www.yelp.com/biz/dont-yell-at-me-seattle"
+      },
+      {
+       "title": "MACU TEA on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=MACU+TEA+1100+NE+45th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "MACU TEA on Yelp",
+       "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
       }
      ]
     }
@@ -2477,190 +2530,196 @@
   ],
   "wishes": [
    {
-    "wish": "Dairy-free or lactose-free milk",
-    "count": 3,
+    "wish": "Dairy milk and more dairy options",
+    "count": 2,
     "how_sure": {
      "level": "thin",
      "label": "Thin",
-     "n": 3,
+     "n": 2,
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 3 reviews."
+     "sentence": "Thin evidence: 2 reviews."
+    },
+    "excerpt": null
+   },
+   {
+    "wish": "Control over sweetness",
+    "count": 2,
+    "how_sure": {
+     "level": "thin",
+     "label": "Thin",
+     "n": 2,
+     "unit": "reviews",
+     "shops_agreeing": null,
+     "shops_total": null,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Thin evidence: 2 reviews."
     },
     "excerpt": {
-     "rival": "Dont Yell At Me",
-     "text": "I would have purchased two drinks if I could have substituted the dairy for lactose free.",
+     "rival": "Boba Up",
+     "text": "allowing everyone to self-sweeten with a simple syrup dispenser",
      "source": "Yelp",
-     "month": "2026-02",
+     "month": "2026-06",
      "sentiment": "wish"
     }
    },
    {
-    "wish": "Less sugar and more control over sweetness",
-    "count": 3,
+    "wish": "More menu variety, including hot options",
+    "count": 2,
     "how_sure": {
      "level": "thin",
      "label": "Thin",
-     "n": 3,
+     "n": 2,
      "unit": "reviews",
      "shops_agreeing": null,
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 3 reviews."
+     "sentence": "Thin evidence: 2 reviews."
     },
-    "excerpt": null
-   },
-   {
-    "wish": "More variety: flavors, drinks or pastries",
-    "count": 4,
-    "how_sure": {
-     "level": "thin",
-     "label": "Thin",
-     "n": 4,
-     "unit": "reviews",
-     "shops_agreeing": null,
-     "shops_total": null,
-     "counted_all": false,
-     "caveat": null,
-     "sentence": "Thin evidence: 4 reviews."
-    },
-    "excerpt": null
+    "excerpt": {
+     "rival": "Dont Yell At Me",
+     "text": "just wish they had more variety in the menu",
+     "source": "Yelp",
+     "month": "2025-11",
+     "sentiment": "wish"
+    }
    }
   ],
   "who_comes": [
    {
     "who": "Regulars",
-    "per_100": 18,
-    "range": {
-     "low": 13,
-     "high": 24,
-     "text": "Likely between 13 and 24 of every 100."
-    },
-    "how_sure": {
-     "level": "strong",
-     "label": "Strong",
-     "n": 136,
-     "unit": "reviews",
-     "shops_agreeing": 6,
-     "shops_total": 6,
-     "counted_all": false,
-     "caveat": null,
-     "sentence": "Strong evidence: 136 reviews, and 6 of 6 shops agree."
-    },
-    "mentions": 25,
-    "reviews_counted": 136,
-    "raw_mentions": 49,
-    "raw_reviews": 303,
-    "sentence": "Regulars come up most, in 18 of every 100 reviews."
-   },
-   {
-    "who": "People studying or working",
-    "per_100": 13,
-    "range": {
-     "low": 9,
-     "high": 19,
-     "text": "Likely between 9 and 19 of every 100."
-    },
-    "how_sure": {
-     "level": "fair",
-     "label": "Fair",
-     "n": 136,
-     "unit": "reviews",
-     "shops_agreeing": 3,
-     "shops_total": 6,
-     "counted_all": false,
-     "caveat": null,
-     "sentence": "Fair evidence: 136 reviews, and 3 of 6 shops agree."
-    },
-    "mentions": 21,
-    "reviews_counted": 136,
-    "raw_mentions": 33,
-    "raw_reviews": 303,
-    "sentence": "People studying or working appear in 13 of every 100 reviews."
-   },
-   {
-    "who": "Groups of friends",
     "per_100": 11,
     "range": {
-     "low": 7,
-     "high": 16,
-     "text": "Likely between 7 and 16 of every 100."
+     "low": 8,
+     "high": 15,
+     "text": "Likely between 8 and 15 of every 100."
     },
     "how_sure": {
      "level": "strong",
      "label": "Strong",
-     "n": 136,
+     "n": 234,
      "unit": "reviews",
      "shops_agreeing": 5,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Strong evidence: 136 reviews, and 5 of 6 shops agree."
+     "sentence": "Strong evidence: 234 reviews, and 5 of 6 shops agree."
     },
-    "mentions": 15,
-    "reviews_counted": 136,
-    "raw_mentions": 41,
-    "raw_reviews": 303,
-    "sentence": "Friends meeting up appear in 11 of every 100 reviews."
+    "mentions": 26,
+    "reviews_counted": 234,
+    "raw_mentions": 50,
+    "raw_reviews": 427,
+    "sentence": "Regulars appear in 11 of every 100 reviews."
    },
    {
-    "who": "First-time visitors",
-    "per_100": 7,
+    "who": "People studying or working",
+    "per_100": 6,
     "range": {
      "low": 4,
-     "high": 12,
-     "text": "Likely between 4 and 12 of every 100."
+     "high": 10,
+     "text": "Likely between 4 and 10 of every 100."
     },
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 136,
+     "n": 234,
      "unit": "reviews",
      "shops_agreeing": 2,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 136 reviews, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 234 reviews, and 2 of 6 shops agree."
+    },
+    "mentions": 14,
+    "reviews_counted": 234,
+    "raw_mentions": 37,
+    "raw_reviews": 427,
+    "sentence": "People studying or working appear in 6 of every 100 reviews."
+   },
+   {
+    "who": "Groups of friends",
+    "per_100": 5,
+    "range": {
+     "low": 3,
+     "high": 8,
+     "text": "Likely between 3 and 8 of every 100."
+    },
+    "how_sure": {
+     "level": "strong",
+     "label": "Strong",
+     "n": 234,
+     "unit": "reviews",
+     "shops_agreeing": 4,
+     "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Strong evidence: 234 reviews, and 4 of 6 shops agree."
+    },
+    "mentions": 12,
+    "reviews_counted": 234,
+    "raw_mentions": 32,
+    "raw_reviews": 427,
+    "sentence": "Groups of friends appear in 5 of every 100 reviews."
+   },
+   {
+    "who": "Families",
+    "per_100": 3,
+    "range": {
+     "low": 2,
+     "high": 6,
+     "text": "Likely between 2 and 6 of every 100."
+    },
+    "how_sure": {
+     "level": "fair",
+     "label": "Fair",
+     "n": 234,
+     "unit": "reviews",
+     "shops_agreeing": 2,
+     "shops_total": 6,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Fair evidence: 234 reviews, and 2 of 6 shops agree."
     },
     "mentions": 9,
-    "reviews_counted": 136,
-    "raw_mentions": 27,
-    "raw_reviews": 303,
-    "sentence": "First-time visitors appear in 7 of every 100 reviews."
+    "reviews_counted": 234,
+    "raw_mentions": 12,
+    "raw_reviews": 427,
+    "sentence": "Families appear in 3 of every 100 reviews."
    },
    {
     "who": "Students",
-    "per_100": 7,
+    "per_100": 3,
     "range": {
-     "low": 4,
-     "high": 11,
-     "text": "Likely between 4 and 11 of every 100."
+     "low": 2,
+     "high": 6,
+     "text": "Likely between 2 and 6 of every 100."
     },
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 136,
+     "n": 234,
      "unit": "reviews",
      "shops_agreeing": 2,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 136 reviews, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 234 reviews, and 2 of 6 shops agree."
     },
-    "mentions": 10,
-    "reviews_counted": 136,
-    "raw_mentions": 19,
-    "raw_reviews": 303,
-    "sentence": "Students are named in only 7 of every 100 reviews, though many of those studying are likely students."
+    "mentions": 7,
+    "reviews_counted": 234,
+    "raw_mentions": 12,
+    "raw_reviews": 427,
+    "sentence": "Students appear in 3 of every 100 reviews."
    }
   ]
  },
  "stars_at_stake": {
-  "summary": "From all 303 reviews we read at 6 shops, comparing each shop with itself.",
+  "summary": "From all 427 reviews we read at 6 shops, comparing each shop with itself.",
   "caution": "This shows what goes together in reviews. It does not prove that a fix adds stars.",
   "groups": [
    {
@@ -2669,37 +2728,105 @@
     "meaning": "A complaint here goes with a real loss of stars, and shops here draw repeat complaints.",
     "topics": [
      {
-      "topic": "taste",
+      "topic": "service",
       "group": "fix_first",
-      "sentence": "A taste complaint goes with about 1.2 fewer stars.",
-      "stars_lost": 1.16,
+      "sentence": "A service complaint goes with about 1.2 fewer stars.",
+      "stars_lost": 1.23,
       "range": {
-       "low": 0.88,
-       "high": 1.45,
-       "text": "Likely between 0.9 and 1.4 stars."
+       "low": 0.84,
+       "high": 1.74,
+       "text": "Likely between 0.8 and 1.7 stars."
       },
-      "complaints": 46,
+      "complaints": 26,
       "how_sure": {
        "level": "fair",
        "label": "Fair",
-       "n": 46,
+       "n": 26,
        "unit": "reviews",
        "shops_agreeing": 5,
        "shops_total": 5,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 46 reviews, and 5 of 5 shops agree."
+       "sentence": "Fair evidence: 26 reviews, and 5 of 5 shops agree."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
-      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about taste.",
-      "praise_lift": 0.43,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about service.",
+      "praise_lift": 0.05,
       "praise_range": {
-       "low": 0.25,
-       "high": 0.59,
-       "text": "Likely between 0.2 and 0.6 stars."
+       "low": -0.08,
+       "high": 0.17,
+       "text": "Likely between -0.1 and 0.2 stars."
       },
-      "praise_sentence": "Praise for taste goes with about 0.4 more stars.",
+      "praise_sentence": "Praise for service shows no clear link to stars.",
+      "close_call": "A close call: a slightly different cut-off would make this Must match."
+     },
+     {
+      "topic": "waiting",
+      "group": "fix_first",
+      "sentence": "A waiting complaint shows no clear link to stars.",
+      "stars_lost": 0.82,
+      "range": {
+       "low": -0.04,
+       "high": 1.59,
+       "text": "Likely between -0.0 and 1.6 stars."
+      },
+      "complaints": 13,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 13,
+       "unit": "reviews",
+       "shops_agreeing": 4,
+       "shops_total": 5,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 13 reviews, and 4 of 5 shops agree."
+      },
+      "shops_with_gap": 2,
+      "shops_read": 6,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about waiting.",
+      "praise_lift": 0.17,
+      "praise_range": {
+       "low": 0.0,
+       "high": 0.34,
+       "text": "Likely between 0.0 and 0.3 stars."
+      },
+      "praise_sentence": "Praise for waiting shows no clear link to stars.",
+      "close_call": "A close call: a slightly different cut-off would make this Must match."
+     },
+     {
+      "topic": "ordering",
+      "group": "fix_first",
+      "sentence": "An ordering complaint goes with about 0.8 fewer stars.",
+      "stars_lost": 0.79,
+      "range": {
+       "low": 0.27,
+       "high": 1.35,
+       "text": "Likely between 0.3 and 1.4 stars."
+      },
+      "complaints": 10,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 10,
+       "unit": "reviews",
+       "shops_agreeing": 3,
+       "shops_total": 3,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 10 reviews, and 3 of 3 shops agree."
+      },
+      "shops_with_gap": 2,
+      "shops_read": 6,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about ordering.",
+      "praise_lift": 0.17,
+      "praise_range": {
+       "low": -0.06,
+       "high": 0.4,
+       "text": "Likely between -0.1 and 0.4 stars."
+      },
+      "praise_sentence": "Praise for ordering shows no clear link to stars.",
       "close_call": "A close call: a slightly different cut-off would make this Must match."
      }
     ]
@@ -2710,71 +2837,37 @@
     "meaning": "A complaint here goes with a real loss of stars, but shops here mostly get it right.",
     "topics": [
      {
-      "topic": "service",
+      "topic": "taste",
       "group": "must_match",
-      "sentence": "A service complaint goes with about 1.4 fewer stars.",
-      "stars_lost": 1.4,
+      "sentence": "A taste complaint goes with about 1.3 fewer stars.",
+      "stars_lost": 1.29,
       "range": {
-       "low": 0.89,
-       "high": 1.91,
-       "text": "Likely between 0.9 and 1.9 stars."
+       "low": 1.04,
+       "high": 1.58,
+       "text": "Likely between 1.0 and 1.6 stars."
       },
-      "complaints": 14,
+      "complaints": 57,
       "how_sure": {
        "level": "fair",
        "label": "Fair",
-       "n": 14,
+       "n": 57,
        "unit": "reviews",
-       "shops_agreeing": 4,
-       "shops_total": 4,
+       "shops_agreeing": 6,
+       "shops_total": 6,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 14 reviews, and 4 of 4 shops agree."
-      },
-      "shops_with_gap": 0,
-      "shops_read": 6,
-      "gap_sentence": "None of the 6 shops we read draws repeat complaints about service.",
-      "praise_lift": 0.06,
-      "praise_range": {
-       "low": -0.07,
-       "high": 0.18,
-       "text": "Likely between -0.1 and 0.2 stars."
-      },
-      "praise_sentence": "Praise for service shows no clear link to stars.",
-      "close_call": null
-     },
-     {
-      "topic": "toppings",
-      "group": "must_match",
-      "sentence": "A toppings complaint goes with about 0.8 fewer stars.",
-      "stars_lost": 0.76,
-      "range": {
-       "low": 0.41,
-       "high": 1.15,
-       "text": "Likely between 0.4 and 1.1 stars."
-      },
-      "complaints": 15,
-      "how_sure": {
-       "level": "fair",
-       "label": "Fair",
-       "n": 15,
-       "unit": "reviews",
-       "shops_agreeing": 3,
-       "shops_total": 3,
-       "counted_all": false,
-       "caveat": null,
-       "sentence": "Fair evidence: 15 reviews, and 3 of 3 shops agree."
+       "sentence": "Fair evidence: 57 reviews, and 6 of 6 shops agree."
       },
       "shops_with_gap": 1,
       "shops_read": 6,
-      "gap_sentence": "1 of the 6 shops we read draws repeat complaints about toppings.",
-      "praise_lift": 0.32,
+      "gap_sentence": "1 of the 6 shops we read draws repeat complaints about taste.",
+      "praise_lift": 0.59,
       "praise_range": {
-       "low": 0.1,
-       "high": 0.54,
-       "text": "Likely between 0.1 and 0.5 stars."
+       "low": 0.42,
+       "high": 0.74,
+       "text": "Likely between 0.4 and 0.7 stars."
       },
-      "praise_sentence": "Praise for toppings goes with about 0.3 more stars.",
+      "praise_sentence": "Praise for taste goes with about 0.6 more stars.",
       "close_call": null
      }
     ]
@@ -2788,64 +2881,64 @@
       "topic": "sweetness",
       "group": "low_stakes",
       "sentence": "A sweetness complaint goes with about 0.4 fewer stars.",
-      "stars_lost": 0.36,
+      "stars_lost": 0.39,
       "range": {
-       "low": 0.01,
-       "high": 0.72,
-       "text": "Likely between 0.0 and 0.7 stars."
+       "low": 0.02,
+       "high": 0.76,
+       "text": "Likely between 0.0 and 0.8 stars."
       },
-      "complaints": 20,
+      "complaints": 23,
       "how_sure": {
        "level": "fair",
        "label": "Fair",
-       "n": 20,
+       "n": 23,
        "unit": "reviews",
        "shops_agreeing": 5,
        "shops_total": 5,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 20 reviews, and 5 of 5 shops agree."
+       "sentence": "Fair evidence: 23 reviews, and 5 of 5 shops agree."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
       "gap_sentence": "2 of the 6 shops we read draw repeat complaints about sweetness.",
-      "praise_lift": 0.36,
+      "praise_lift": 0.19,
       "praise_range": {
-       "low": 0.17,
-       "high": 0.54,
-       "text": "Likely between 0.2 and 0.5 stars."
+       "low": 0.04,
+       "high": 0.34,
+       "text": "Likely between 0.0 and 0.3 stars."
       },
-      "praise_sentence": "Praise for sweetness goes with about 0.4 more stars.",
+      "praise_sentence": "Praise for sweetness goes with about 0.2 more stars.",
       "close_call": null
      },
      {
       "topic": "price",
       "group": "low_stakes",
-      "sentence": "A price complaint goes with about 0.3 fewer stars.",
-      "stars_lost": 0.3,
+      "sentence": "A price complaint goes with about 0.4 fewer stars.",
+      "stars_lost": 0.38,
       "range": {
-       "low": 0.01,
-       "high": 0.63,
-       "text": "Likely between 0.0 and 0.6 stars."
+       "low": 0.07,
+       "high": 0.72,
+       "text": "Likely between 0.1 and 0.7 stars."
       },
-      "complaints": 16,
+      "complaints": 28,
       "how_sure": {
        "level": "fair",
        "label": "Fair",
-       "n": 16,
+       "n": 28,
        "unit": "reviews",
        "shops_agreeing": 5,
        "shops_total": 5,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 16 reviews, and 5 of 5 shops agree."
+       "sentence": "Fair evidence: 28 reviews, and 5 of 5 shops agree."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
       "gap_sentence": "2 of the 6 shops we read draw repeat complaints about price.",
-      "praise_lift": 0.12,
+      "praise_lift": 0.14,
       "praise_range": {
-       "low": -0.09,
+       "low": -0.05,
        "high": 0.34,
        "text": "Likely between -0.1 and 0.3 stars."
       },
@@ -2853,119 +2946,151 @@
       "close_call": null
      },
      {
+      "topic": "toppings",
+      "group": "low_stakes",
+      "sentence": "A toppings complaint shows no clear link to stars.",
+      "stars_lost": 0.36,
+      "range": {
+       "low": -0.04,
+       "high": 0.8,
+       "text": "Likely between -0.0 and 0.8 stars."
+      },
+      "complaints": 22,
+      "how_sure": {
+       "level": "fair",
+       "label": "Fair",
+       "n": 22,
+       "unit": "reviews",
+       "shops_agreeing": 4,
+       "shops_total": 4,
+       "counted_all": false,
+       "caveat": null,
+       "sentence": "Fair evidence: 22 reviews, and 4 of 4 shops agree."
+      },
+      "shops_with_gap": 0,
+      "shops_read": 6,
+      "gap_sentence": "None of the 6 shops we read draws repeat complaints about toppings.",
+      "praise_lift": 0.29,
+      "praise_range": {
+       "low": 0.09,
+       "high": 0.46,
+       "text": "Likely between 0.1 and 0.5 stars."
+      },
+      "praise_sentence": "Praise for toppings goes with about 0.3 more stars.",
+      "close_call": null
+     },
+     {
       "topic": "seating",
       "group": "low_stakes",
       "sentence": "A seating complaint shows no clear link to stars.",
-      "stars_lost": 0.02,
+      "stars_lost": 0.2,
       "range": {
-       "low": -0.46,
-       "high": 0.57,
-       "text": "Likely between -0.5 and 0.6 stars."
+       "low": -0.24,
+       "high": 0.66,
+       "text": "Likely between -0.2 and 0.7 stars."
       },
-      "complaints": 14,
+      "complaints": 20,
       "how_sure": {
        "level": "thin",
        "label": "Thin",
-       "n": 14,
+       "n": 20,
        "unit": "reviews",
-       "shops_agreeing": 1,
+       "shops_agreeing": 2,
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Thin evidence: 14 reviews, and 1 of 3 shops agree."
+       "sentence": "Thin evidence: 20 reviews, and 2 of 3 shops agree."
       },
-      "shops_with_gap": 1,
+      "shops_with_gap": 2,
       "shops_read": 6,
-      "gap_sentence": "1 of the 6 shops we read draws repeat complaints about seating.",
-      "praise_lift": 0.06,
+      "gap_sentence": "2 of the 6 shops we read draw repeat complaints about seating.",
+      "praise_lift": -0.01,
       "praise_range": {
-       "low": -0.15,
-       "high": 0.24,
-       "text": "Likely between -0.1 and 0.2 stars."
+       "low": -0.24,
+       "high": 0.19,
+       "text": "Likely between -0.2 and 0.2 stars."
       },
       "praise_sentence": "Praise for seating shows no clear link to stars.",
       "close_call": null
      },
      {
-      "topic": "waiting",
+      "topic": "atmosphere",
       "group": "low_stakes",
-      "sentence": "A waiting complaint shows no clear link to stars.",
-      "stars_lost": -0.08,
+      "sentence": "An atmosphere complaint shows no clear link to stars.",
+      "stars_lost": 0.05,
       "range": {
-       "low": -0.63,
-       "high": 0.52,
-       "text": "Likely between -0.6 and 0.5 stars."
+       "low": -0.41,
+       "high": 0.49,
+       "text": "Likely between -0.4 and 0.5 stars."
       },
-      "complaints": 16,
+      "complaints": 15,
       "how_sure": {
        "level": "fair",
        "label": "Fair",
-       "n": 16,
+       "n": 15,
        "unit": "reviews",
        "shops_agreeing": 3,
-       "shops_total": 4,
+       "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 16 reviews, and 3 of 4 shops agree."
+       "sentence": "Fair evidence: 15 reviews, and 3 of 3 shops agree."
       },
       "shops_with_gap": 0,
       "shops_read": 6,
-      "gap_sentence": "None of the 6 shops we read draws repeat complaints about waiting.",
-      "praise_lift": 0.22,
+      "gap_sentence": "None of the 6 shops we read draws repeat complaints about atmosphere.",
+      "praise_lift": 0.28,
       "praise_range": {
-       "low": 0.03,
-       "high": 0.4,
-       "text": "Likely between 0.0 and 0.4 stars."
+       "low": 0.14,
+       "high": 0.41,
+       "text": "Likely between 0.1 and 0.4 stars."
       },
-      "praise_sentence": "Praise for waiting goes with about 0.2 more stars.",
+      "praise_sentence": "Praise for atmosphere goes with about 0.3 more stars.",
       "close_call": null
      }
     ]
    }
   ],
   "not_enough_data": [
-   "atmosphere",
-   "ordering",
-   "cups and packaging",
+   "cleanliness",
    "opening hours",
-   "cleanliness"
+   "cups and packaging"
   ],
-  "not_enough_sentence": "Fewer than 10 complaints each, too few to estimate: atmosphere, ordering, cups and packaging, opening hours, cleanliness.",
+  "not_enough_sentence": "Fewer than 10 complaints each, too few to estimate: cleanliness, opening hours, cups and packaging.",
   "supply_gaps": [
    {
     "headline": "Few shops stay open late",
-    "sentence": "Only 3 of 19 shops are open past 10 PM on weeknights.",
+    "sentence": "Only 3 of 20 shops are open past 10 PM on weeknights.",
     "proof": {
-     "summary": "From the opening hours of 19 shops on Google Maps.",
+     "summary": "From the opening hours of 20 shops on Google Maps.",
      "how_sure": {
       "level": "strong",
       "label": "Strong",
-      "n": 19,
+      "n": 20,
       "unit": "shops",
-      "shops_agreeing": 16,
-      "shops_total": 19,
+      "shops_agreeing": 17,
+      "shops_total": 20,
       "counted_all": true,
       "caveat": "Hours are as listed on Google Maps.",
-      "sentence": "Strong evidence: a count of all 19 shops."
+      "sentence": "Strong evidence: a count of all 20 shops."
      },
      "counts": [
       {
-       "text": "3 of 19 shops are open past 10 PM on weeknights",
+       "text": "3 of 20 shops are open past 10 PM on weeknights",
        "value": 3.0,
-       "out_of": 19.0,
+       "out_of": 20.0,
        "raw": false,
        "range": null
       },
       {
-       "text": "6 of 19 shops are open past 10 PM on Fridays or Saturdays",
+       "text": "6 of 20 shops are open past 10 PM on Fridays or Saturdays",
        "value": 6.0,
-       "out_of": 19.0,
+       "out_of": 20.0,
        "raw": false,
        "range": null
       },
       {
-       "text": "16 of every 100 reviews mention opening hours or studying",
-       "value": 16.0,
+       "text": "10 of every 100 reviews mention opening hours or studying",
+       "value": 10.0,
        "out_of": 100.0,
        "raw": false,
        "range": null
@@ -2978,12 +3103,12 @@
        "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
       },
       {
-       "title": "Cafe Happy on Google Maps",
-       "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
-      },
-      {
        "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
        "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+      },
+      {
+       "title": "Cafe Happy on Google Maps",
+       "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
       }
      ]
     }
@@ -2993,73 +3118,61 @@
  "busy_hours": {
   "available": true,
   "note": "Busyness is relative to each shop's own peak, not visitor counts.",
-  "summary": "Google shows busy hours for 15 of the 19 shops.",
-  "shops_with_data": 15,
-  "shops_total": 19,
+  "summary": "Google shows busy hours for 14 of the 20 shops.",
+  "shops_with_data": 14,
+  "shops_total": 20,
   "days": [
    {
     "day": "Monday",
     "peak_label": "7 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 34,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 30,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 34,
-      "shops": 2
+      "busyness": 24,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
-      "busyness": 33,
-      "shops": 7
+      "busyness": 30,
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
-      "busyness": 43,
-      "shops": 13
+      "busyness": 41,
+      "shops": 12
      },
      {
       "hour": 13,
       "label": "1 PM",
       "busyness": 44,
-      "shops": 14
+      "shops": 13
      },
      {
       "hour": 14,
       "label": "2 PM",
       "busyness": 49,
-      "shops": 14
+      "shops": 13
      },
      {
       "hour": 15,
       "label": "3 PM",
       "busyness": 52,
-      "shops": 14
+      "shops": 13
      },
      {
       "hour": 16,
       "label": "4 PM",
-      "busyness": 54,
-      "shops": 14
+      "busyness": 55,
+      "shops": 13
      },
      {
       "hour": 17,
       "label": "5 PM",
-      "busyness": 54,
-      "shops": 14
+      "busyness": 56,
+      "shops": 13
      },
      {
       "hour": 18,
@@ -3098,64 +3211,52 @@
     "peak_label": "6 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 32,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 39,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 34,
-      "shops": 2
+      "busyness": 18,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
-      "busyness": 37,
-      "shops": 7
+      "busyness": 35,
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
-      "busyness": 40,
-      "shops": 13
+      "busyness": 39,
+      "shops": 12
      },
      {
       "hour": 13,
       "label": "1 PM",
       "busyness": 47,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 14,
       "label": "2 PM",
-      "busyness": 51,
-      "shops": 15
+      "busyness": 50,
+      "shops": 14
      },
      {
       "hour": 15,
       "label": "3 PM",
       "busyness": 53,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 16,
       "label": "4 PM",
       "busyness": 57,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 17,
       "label": "5 PM",
-      "busyness": 59,
-      "shops": 15
+      "busyness": 60,
+      "shops": 14
      },
      {
       "hour": 18,
@@ -3194,64 +3295,52 @@
     "peak_label": "8 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 66,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 67,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 38,
-      "shops": 2
+      "busyness": 18,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
-      "busyness": 33,
-      "shops": 7
+      "busyness": 30,
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
       "busyness": 37,
-      "shops": 13
+      "shops": 12
      },
      {
       "hour": 13,
       "label": "1 PM",
-      "busyness": 44,
-      "shops": 15
+      "busyness": 43,
+      "shops": 14
      },
      {
       "hour": 14,
       "label": "2 PM",
-      "busyness": 48,
-      "shops": 15
+      "busyness": 47,
+      "shops": 14
      },
      {
       "hour": 15,
       "label": "3 PM",
-      "busyness": 50,
-      "shops": 15
+      "busyness": 48,
+      "shops": 14
      },
      {
       "hour": 16,
       "label": "4 PM",
-      "busyness": 49,
-      "shops": 15
+      "busyness": 48,
+      "shops": 14
      },
      {
       "hour": 17,
       "label": "5 PM",
       "busyness": 47,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 18,
@@ -3290,64 +3379,52 @@
     "peak_label": "8 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 37,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 50,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 32,
-      "shops": 2
+      "busyness": 20,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
       "busyness": 37,
-      "shops": 7
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
-      "busyness": 42,
-      "shops": 13
+      "busyness": 43,
+      "shops": 12
      },
      {
       "hour": 13,
       "label": "1 PM",
-      "busyness": 47,
-      "shops": 15
+      "busyness": 48,
+      "shops": 14
      },
      {
       "hour": 14,
       "label": "2 PM",
-      "busyness": 49,
-      "shops": 15
+      "busyness": 50,
+      "shops": 14
      },
      {
       "hour": 15,
       "label": "3 PM",
       "busyness": 54,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 16,
       "label": "4 PM",
       "busyness": 53,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 17,
       "label": "5 PM",
       "busyness": 54,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 18,
@@ -3386,64 +3463,52 @@
     "peak_label": "9 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 35,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 46,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 43,
-      "shops": 2
+      "busyness": 22,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
-      "busyness": 38,
-      "shops": 7
+      "busyness": 35,
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
-      "busyness": 40,
-      "shops": 14
+      "busyness": 39,
+      "shops": 13
      },
      {
       "hour": 13,
       "label": "1 PM",
       "busyness": 45,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 14,
       "label": "2 PM",
       "busyness": 49,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 15,
       "label": "3 PM",
-      "busyness": 53,
-      "shops": 15
+      "busyness": 54,
+      "shops": 14
      },
      {
       "hour": 16,
       "label": "4 PM",
-      "busyness": 53,
-      "shops": 15
+      "busyness": 54,
+      "shops": 14
      },
      {
       "hour": 17,
       "label": "5 PM",
       "busyness": 55,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 18,
@@ -3488,64 +3553,52 @@
     "peak_label": "7 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 23,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 34,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 42,
-      "shops": 2
+      "busyness": 35,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
-      "busyness": 45,
-      "shops": 7
+      "busyness": 43,
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
-      "busyness": 46,
-      "shops": 14
+      "busyness": 45,
+      "shops": 13
      },
      {
       "hour": 13,
       "label": "1 PM",
       "busyness": 53,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 14,
       "label": "2 PM",
       "busyness": 64,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 15,
       "label": "3 PM",
       "busyness": 66,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 16,
       "label": "4 PM",
       "busyness": 66,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 17,
       "label": "5 PM",
-      "busyness": 65,
-      "shops": 15
+      "busyness": 66,
+      "shops": 14
      },
      {
       "hour": 18,
@@ -3590,58 +3643,46 @@
     "peak_label": "5 PM",
     "hours": [
      {
-      "hour": 8,
-      "label": "8 AM",
-      "busyness": 52,
-      "shops": 1
-     },
-     {
-      "hour": 9,
-      "label": "9 AM",
-      "busyness": 82,
-      "shops": 1
-     },
-     {
       "hour": 10,
       "label": "10 AM",
-      "busyness": 64,
-      "shops": 2
+      "busyness": 28,
+      "shops": 1
      },
      {
       "hour": 11,
       "label": "11 AM",
-      "busyness": 50,
-      "shops": 7
+      "busyness": 43,
+      "shops": 6
      },
      {
       "hour": 12,
       "label": "12 PM",
-      "busyness": 48,
-      "shops": 14
+      "busyness": 45,
+      "shops": 13
      },
      {
       "hour": 13,
       "label": "1 PM",
-      "busyness": 53,
-      "shops": 15
+      "busyness": 51,
+      "shops": 14
      },
      {
       "hour": 14,
       "label": "2 PM",
-      "busyness": 62,
-      "shops": 15
+      "busyness": 61,
+      "shops": 14
      },
      {
       "hour": 15,
       "label": "3 PM",
       "busyness": 62,
-      "shops": 15
+      "shops": 14
      },
      {
       "hour": 16,
       "label": "4 PM",
-      "busyness": 65,
-      "shops": 15
+      "busyness": 66,
+      "shops": 14
      },
      {
       "hour": 17,
@@ -3727,7 +3768,7 @@
   "available": false,
   "note": "Google returned no service, amenity or crowd attributes for these shops, so these counts are unknown.",
   "shops_checked": 0,
-  "shops_total": 19,
+  "shops_total": 20,
   "counts": [
    {
     "feature": "Wi-Fi",
@@ -3769,8 +3810,8 @@
   "open_late": {
    "feature": "open past 10 PM",
    "shops": 6,
-   "shops_checked": 19,
-   "sentence": "6 of 19 shops are open past 10 PM at least one night a week."
+   "shops_checked": 20,
+   "sentence": "6 of 20 shops are open past 10 PM at least one night a week."
   },
   "study_friendly": {
    "feature": "study-friendly",
@@ -3788,14 +3829,45 @@
  },
  "new_arrivals": {
   "available": true,
-  "summary": "6 new drink-shop licenses in ZIP 98105 since Jun 12, 2025. 1 of them is on our map.",
+  "summary": "13 new drink-shop licenses in ZIP 98103 and 98105 since Jun 13, 2025. 1 of them is on our map.",
   "note": "A chain's new location may not get a new license, so some openings will be missing here.",
   "match_note": "Not on Maps yet means Google Maps did not list it in our search for this kind of shop.",
-  "since": "2025-06-12",
+  "since": "2025-06-13",
   "zips": [
+   "98103",
    "98105"
   ],
   "arrivals": [
+   {
+    "name": "GOING BANANAS",
+    "license_start": "2027-02-01",
+    "started": "Feb 2027",
+    "address": "5859 WOODLAWN AVE N",
+    "zip": "98103",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "MLEM MILK TEA & BANH MI",
+    "license_start": "2026-10-01",
+    "started": "Oct 2026",
+    "address": "6013 PHINNEY AVE N",
+    "zip": "98103",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "BOBA BUDDIES",
+    "license_start": "2026-09-10",
+    "started": "Sep 2026",
+    "address": "8551 GREENWOOD AVE N # 2",
+    "zip": "98103",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
    {
     "name": "BREW CULTURE LLC",
     "license_start": "2026-07-01",
@@ -3817,6 +3889,16 @@
     "matched_shop": "The Alley UW"
    },
    {
+    "name": "MOMENT COFFEE",
+    "license_start": "2026-04-10",
+    "started": "Apr 2026",
+    "address": "3401 FREMONT AVE N",
+    "zip": "98103",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
     "name": "MOKA & CO",
     "license_start": "2026-01-25",
     "started": "Jan 2026",
@@ -3827,11 +3909,31 @@
     "matched_shop": null
    },
    {
+    "name": "BAGEL FACTORY LLC",
+    "license_start": "2025-11-01",
+    "started": "Nov 2025",
+    "address": "4310 FREMONT AVE N",
+    "zip": "98103",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
     "name": "MUDDY WATERS UNIVERSITY",
     "license_start": "2025-10-20",
     "started": "Oct 2025",
     "address": "1116 NE 47TH ST",
     "zip": "98105",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
+   },
+   {
+    "name": "BACKYARD BAGEL",
+    "license_start": "2025-10-01",
+    "started": "Oct 2025",
+    "address": "4310 FREMONT AVE N",
+    "zip": "98103",
     "on_maps": false,
     "status_text": "Not on Maps yet",
     "matched_shop": null
@@ -3855,6 +3957,16 @@
     "on_maps": false,
     "status_text": "Not on Maps yet",
     "matched_shop": null
+   },
+   {
+    "name": "COFFEEHOLIC HOUSE LLC",
+    "license_start": "2025-07-17",
+    "started": "Jul 2025",
+    "address": "4417 WALLINGFORD AVE N",
+    "zip": "98103",
+    "on_maps": false,
+    "status_text": "Not on Maps yet",
+    "matched_shop": null
    }
   ],
   "sources": [
@@ -3868,14 +3980,14 @@
  "money_check": {
   "available": true,
   "state": "add_rent",
-  "summary": "A $6.25 drink leaves about $5.41 after ingredients, cup and card fees. Add your rent to see how many drinks a day cover your costs.",
+  "summary": "A $5.95 drink leaves about $4.77 after ingredients, cup and card fees. Add your rent to see how many drinks a day cover your costs.",
   "line": "This is the bar to clear, not a forecast.",
   "inputs": [
    {
     "id": "drink_price",
     "label": "Price of a drink",
-    "value": 6.25,
-    "shown": "$6.25",
+    "value": 5.95,
+    "shown": "$5.95",
     "unit": "dollars",
     "source_url": null,
     "editable": true,
@@ -3889,12 +4001,12 @@
    {
     "id": "ingredient_and_cup_cost",
     "label": "Ingredients and cup for a drink",
-    "value": 0.65,
-    "shown": "$0.65",
+    "value": 1.0,
+    "shown": "$1.00",
     "unit": "dollars",
     "source_url": "https://dojobusiness.com/blogs/news/boba-tea-food-cost",
     "editable": true,
-    "note": "Two sources agree. These are wholesale prices, before waste and spills.",
+    "note": "The top of the range two sources give. Fresh-brewed tea and small-batch boba cost more than powder.",
     "origin": "sources",
     "hint": null,
     "range": {
@@ -4013,7 +4125,7 @@
     "unit": "hours",
     "source_url": null,
     "editable": true,
-    "note": "The typical shop here, from the posted hours of 19 shops.",
+    "note": "The typical shop here, from the posted hours of 20 shops.",
     "origin": "run",
     "hint": null,
     "range": null,
@@ -4028,7 +4140,7 @@
     "unit": "days",
     "source_url": null,
     "editable": true,
-    "note": "The typical shop here, from the posted hours of 19 shops.",
+    "note": "The typical shop here, from the posted hours of 20 shops.",
     "origin": "run",
     "hint": null,
     "range": null,
@@ -4085,11 +4197,11 @@
    {
     "id": "margin_per_drink",
     "label": "What a drink leaves",
-    "value": 5.41,
-    "shown": "$5.41",
+    "value": 4.77,
+    "shown": "$4.77",
     "unit": "dollars",
     "state": "ok",
-    "sentence": "A $6.25 drink leaves about $5.41 after ingredients, cup and card fees."
+    "sentence": "A $5.95 drink leaves about $4.77 after ingredients, cup and card fees."
    },
    {
     "id": "labor_per_month",
@@ -4121,29 +4233,29 @@
    {
     "id": "staff_only_drinks_per_day",
     "label": "Drinks a day to pay the staff alone",
-    "value": 90.0,
-    "shown": "90 a day",
+    "value": 103.0,
+    "shown": "103 a day",
     "unit": "drinks_per_day",
     "state": "ok",
-    "sentence": "About 90 drinks a day pay for the staff alone. Rent comes on top."
+    "sentence": "About 103 drinks a day pay for the staff alone. Rent comes on top."
    },
    {
     "id": "late_hour_break_even_drinks",
     "label": "Drinks to pay for one more late hour",
-    "value": 9.0,
-    "shown": "9 an hour",
+    "value": 11.0,
+    "shown": "11 an hour",
     "unit": "drinks_per_hour",
     "state": "ok",
-    "sentence": "Each extra late hour needs about 9 drinks to pay for its staff."
+    "sentence": "Each extra late hour needs about 11 drinks to pay for its staff."
    },
    {
     "id": "late_night_break_even_drinks",
     "label": "Extra drinks a night for the late hours",
-    "value": 18.0,
-    "shown": "18 a night",
+    "value": 21.0,
+    "shown": "21 a night",
     "unit": "drinks_per_night",
     "state": "ok",
-    "sentence": "Staying open 2 more hours needs about 18 extra drinks a night."
+    "sentence": "Staying open 2 more hours needs about 21 extra drinks a night."
    },
    {
     "id": "late_labor_per_month",
@@ -4159,43 +4271,43 @@
    {
     "price_change": -0.5,
     "label": "50 cents less",
-    "drink_price": 5.75,
-    "margin_per_drink": 4.93,
+    "drink_price": 5.45,
+    "margin_per_drink": 4.29,
     "break_even_drinks_per_day": null,
-    "staff_only_drinks_per_day": 99,
-    "late_hour_break_even_drinks": 10,
-    "sentence": "At $5.75 a drink leaves $4.93. The staff alone need about 99 drinks a day."
+    "staff_only_drinks_per_day": 114,
+    "late_hour_break_even_drinks": 12,
+    "sentence": "At $5.45 a drink leaves $4.29. The staff alone need about 114 drinks a day."
    },
    {
     "price_change": 0.0,
     "label": "Your price",
-    "drink_price": 6.25,
-    "margin_per_drink": 5.41,
+    "drink_price": 5.95,
+    "margin_per_drink": 4.77,
     "break_even_drinks_per_day": null,
-    "staff_only_drinks_per_day": 90,
-    "late_hour_break_even_drinks": 9,
-    "sentence": "At $6.25 a drink leaves $5.41. The staff alone need about 90 drinks a day."
+    "staff_only_drinks_per_day": 103,
+    "late_hour_break_even_drinks": 11,
+    "sentence": "At $5.95 a drink leaves $4.77. The staff alone need about 103 drinks a day."
    },
    {
     "price_change": 0.5,
     "label": "50 cents more",
-    "drink_price": 6.75,
-    "margin_per_drink": 5.9,
+    "drink_price": 6.45,
+    "margin_per_drink": 5.26,
     "break_even_drinks_per_day": null,
-    "staff_only_drinks_per_day": 83,
-    "late_hour_break_even_drinks": 9,
-    "sentence": "At $6.75 a drink leaves $5.90. The staff alone need about 83 drinks a day."
+    "staff_only_drinks_per_day": 93,
+    "late_hour_break_even_drinks": 10,
+    "sentence": "At $6.45 a drink leaves $5.26. The staff alone need about 93 drinks a day."
    }
   ],
   "late_evidence": {
    "line": "This is the bar to clear, not a forecast.",
-   "drinks_per_late_hour": 9,
-   "bar_sentence": "Each extra late hour needs about 9 drinks to pay for its staff.",
+   "drinks_per_late_hour": 11,
+   "bar_sentence": "Each extra late hour needs about 11 drinks to pay for its staff.",
    "busy_sentence": "From 9 PM to close, the 5 late shops with data run at about 64% of their own peak.",
    "busy_note": "Busyness is relative to each shop's own peak, not visitor counts.",
-   "mentions": 25,
-   "mentions_sentence": "25 reviews we counted mention opening hours or studying. That is about 16 of every 100, each shop counted equally.",
-   "open_late_sentence": "Only 3 of 19 shops are open past 10 PM on weeknights.",
+   "mentions": 22,
+   "mentions_sentence": "22 reviews we counted mention opening hours or studying. That is about 10 of every 100, each shop counted equally.",
+   "open_late_sentence": "Only 3 of 20 shops are open past 10 PM on weeknights.",
    "sources": [
     {
      "name": "Google Search knowledge panel, popular times (SerpApi)",
@@ -4212,13 +4324,876 @@
    "Card fees are a share of the price, so they move with it."
   ]
  },
+ "hunches": [
+  {
+   "id": "h1",
+   "hunch": "Weeknight customers want boba after 10 PM, but only 3 of 20 shops stay open that late.",
+   "why_it_matters": "The plan would keep the shop open late on weeknights and staff those hours.",
+   "if_fails": "If this fails, the plan changes by closing at the usual hour and saving the late wages.",
+   "verdict": "mixed",
+   "verdict_label": "Mixed",
+   "ruling": "Only 3 of 20 shops open late weeknights; late shops hit 64% of peak, but weeknight data is thin.",
+   "cited": [
+    {
+     "id": "late_weeknight",
+     "text": "3",
+     "meaning": "shops open past 10 PM on a typical weeknight",
+     "how_sure": "strong"
+    },
+    {
+     "id": "hours_shops",
+     "text": "20",
+     "meaning": "shops with posted hours",
+     "how_sure": "strong"
+    },
+    {
+     "id": "late_busy_share",
+     "text": "64%",
+     "meaning": "how busy late shops are from 9 PM to close, against their own peak",
+     "how_sure": "fair"
+    },
+    {
+     "id": "busy_weeknights_21_24",
+     "text": "53%",
+     "meaning": "average busyness 9 PM to 12 AM, weeknights, against each shop's own peak",
+     "how_sure": "thin"
+    },
+    {
+     "id": "busy_weeknights_21_24_shops",
+     "text": "2",
+     "meaning": "fewest shops open with data in any of those hours (9 PM to 12 AM, weeknights)",
+     "how_sure": "thin"
+    },
+    {
+     "id": "said_open_late_late_night_closes_early_closed_any",
+     "text": "4",
+     "meaning": "reviews that say \"open late\" or \"late night\" or \"closes early\" or \"closed early\"",
+     "how_sure": "fair"
+    }
+   ],
+   "checks": [
+    {
+     "check": "late_check",
+     "asked": "Who is open late, and how busy",
+     "args": [],
+     "facts": [
+      {
+       "id": "late_weeknight",
+       "text": "3",
+       "meaning": "shops open past 10 PM on a typical weeknight",
+       "how_sure": "strong"
+      },
+      {
+       "id": "late_weekend",
+       "text": "6",
+       "meaning": "shops open past 10 PM on a Friday or Saturday",
+       "how_sure": "strong"
+      },
+      {
+       "id": "hours_shops",
+       "text": "20",
+       "meaning": "shops with posted hours",
+       "how_sure": "strong"
+      },
+      {
+       "id": "late_busy_share",
+       "text": "64%",
+       "meaning": "how busy late shops are from 9 PM to close, against their own peak",
+       "how_sure": "fair"
+      },
+      {
+       "id": "late_busy_shops",
+       "text": "5",
+       "meaning": "late shops with busy-hours data",
+       "how_sure": "fair"
+      },
+      {
+       "id": "late_mentions",
+       "text": "22",
+       "meaning": "reviews that mention opening hours or studying",
+       "how_sure": "thin"
+      },
+      {
+       "id": "late_mentions_share",
+       "text": "10 of every 100",
+       "meaning": "reviews that mention opening hours or studying",
+       "how_sure": "thin"
+      }
+     ]
+    },
+    {
+     "check": "busy_share",
+     "asked": "How busy the shops are in those hours",
+     "args": [
+      {
+       "name": "days",
+       "values": [
+        "weeknights"
+       ]
+      },
+      {
+       "name": "from hour",
+       "values": [
+        "21"
+       ]
+      },
+      {
+       "name": "to hour",
+       "values": [
+        "24"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "busy_weeknights_21_24",
+       "text": "53%",
+       "meaning": "average busyness 9 PM to 12 AM, weeknights, against each shop's own peak",
+       "how_sure": "thin"
+      },
+      {
+       "id": "busy_weeknights_21_24_shops",
+       "text": "2",
+       "meaning": "fewest shops open with data in any of those hours (9 PM to 12 AM, weeknights)",
+       "how_sure": "thin"
+      },
+      {
+       "id": "busy_week_average",
+       "text": "51%",
+       "meaning": "average busyness across every open hour of the week, against each shop's own peak",
+       "how_sure": "fair"
+      }
+     ]
+    },
+    {
+     "check": "mentions",
+     "asked": "How often reviews bring it up",
+     "args": [
+      {
+       "name": "terms",
+       "values": [
+        "open late",
+        "late night",
+        "closes early",
+        "closed early"
+       ]
+      },
+      {
+       "name": "sentiment",
+       "values": [
+        "any"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "said_open_late_late_night_closes_early_closed_any",
+       "text": "4",
+       "meaning": "reviews that say \"open late\" or \"late night\" or \"closes early\" or \"closed early\"",
+       "how_sure": "fair"
+      },
+      {
+       "id": "said_open_late_late_night_closes_early_closed_any_of",
+       "text": "234",
+       "meaning": "reviews searched",
+       "how_sure": "strong"
+      },
+      {
+       "id": "said_open_late_late_night_closes_early_closed_any_shops",
+       "text": "3",
+       "meaning": "read shops with a review that says \"open late\" or \"late night\" or \"closes early\" or \"closed early\"",
+       "how_sure": "fair"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "hunch": "Complaints about waiting go with lower stars here, so fast service would earn better ratings.",
+   "why_it_matters": "The plan would spend on a second drink station and order-ahead to keep waits short.",
+   "if_fails": "If this fails, the plan changes by putting that money into drink quality and friendly service instead.",
+   "verdict": "mixed",
+   "verdict_label": "Mixed",
+   "ruling": "Waiting complaints go with 0.8 fewer stars, but the range reaches 0.0 and speed praise adds little.",
+   "cited": [
+    {
+     "id": "waiting_stars_lost",
+     "text": "0.8",
+     "meaning": "fewer stars that go with a complaint about waiting",
+     "how_sure": "fair"
+    },
+    {
+     "id": "waiting_stars_lost_low",
+     "text": "0.0",
+     "meaning": "low end of the likely range for waiting",
+     "how_sure": "fair"
+    },
+    {
+     "id": "waiting_stars_lost_high",
+     "text": "1.6",
+     "meaning": "high end of the likely range for waiting",
+     "how_sure": "fair"
+    },
+    {
+     "id": "waiting_complaints",
+     "text": "13",
+     "meaning": "reviews we read that complain about waiting",
+     "how_sure": "fair"
+    },
+    {
+     "id": "waiting_praise_lift",
+     "text": "0.2",
+     "meaning": "more stars that go with praise for waiting",
+     "how_sure": "fair"
+    }
+   ],
+   "checks": [
+    {
+     "check": "stars_at_stake",
+     "asked": "What a complaint goes with, in stars",
+     "args": [
+      {
+       "name": "theme",
+       "values": [
+        "wait time"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "waiting_stars_lost",
+       "text": "0.8",
+       "meaning": "fewer stars that go with a complaint about waiting",
+       "how_sure": "fair"
+      },
+      {
+       "id": "waiting_stars_lost_low",
+       "text": "0.0",
+       "meaning": "low end of the likely range for waiting",
+       "how_sure": "fair"
+      },
+      {
+       "id": "waiting_stars_lost_high",
+       "text": "1.6",
+       "meaning": "high end of the likely range for waiting",
+       "how_sure": "fair"
+      },
+      {
+       "id": "waiting_complaints",
+       "text": "13",
+       "meaning": "reviews we read that complain about waiting",
+       "how_sure": "fair"
+      },
+      {
+       "id": "waiting_complaint_shops",
+       "text": "2",
+       "meaning": "read shops where waiting is a frequent complaint",
+       "how_sure": "thin"
+      },
+      {
+       "id": "waiting_shops",
+       "text": "6",
+       "meaning": "read shops with enough comments on waiting to judge",
+       "how_sure": "thin"
+      },
+      {
+       "id": "waiting_praise_lift",
+       "text": "0.2",
+       "meaning": "more stars that go with praise for waiting",
+       "how_sure": "fair"
+      }
+     ]
+    },
+    {
+     "check": "mentions",
+     "asked": "How often reviews bring it up",
+     "args": [
+      {
+       "name": "theme",
+       "values": [
+        "wait time"
+       ]
+      },
+      {
+       "name": "sentiment",
+       "values": [
+        "neg"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "waiting_shops",
+       "text": "6",
+       "meaning": "read shops with enough comments on waiting to judge",
+       "how_sure": "thin"
+      },
+      {
+       "id": "waiting_complaint_share_of_reviews",
+       "text": "4 of every 100",
+       "meaning": "reviews that complain about waiting",
+       "how_sure": "thin"
+      },
+      {
+       "id": "waiting_complaint_shops",
+       "text": "2",
+       "meaning": "read shops where waiting is a frequent complaint",
+       "how_sure": "thin"
+      },
+      {
+       "id": "waiting_complaint_share_of_comments",
+       "text": "35 of every 100",
+       "meaning": "comments on waiting that are complaints",
+       "how_sure": "thin"
+      }
+     ]
+    },
+    {
+     "check": "stars_at_stake",
+     "asked": "What a complaint goes with, in stars",
+     "args": [
+      {
+       "name": "theme",
+       "values": [
+        "ordering/app"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "ordering_stars_lost",
+       "text": "0.8",
+       "meaning": "fewer stars that go with a complaint about ordering",
+       "how_sure": "fair"
+      },
+      {
+       "id": "ordering_stars_lost_low",
+       "text": "0.3",
+       "meaning": "low end of the likely range for ordering",
+       "how_sure": "fair"
+      },
+      {
+       "id": "ordering_stars_lost_high",
+       "text": "1.4",
+       "meaning": "high end of the likely range for ordering",
+       "how_sure": "fair"
+      },
+      {
+       "id": "ordering_complaints",
+       "text": "10",
+       "meaning": "reviews we read that complain about ordering",
+       "how_sure": "fair"
+      },
+      {
+       "id": "ordering_complaint_shops",
+       "text": "2",
+       "meaning": "read shops where ordering is a frequent complaint",
+       "how_sure": "thin"
+      },
+      {
+       "id": "ordering_shops",
+       "text": "3",
+       "meaning": "read shops with enough comments on ordering to judge",
+       "how_sure": "thin"
+      },
+      {
+       "id": "ordering_praise_lift",
+       "text": "0.2",
+       "meaning": "more stars that go with praise for ordering",
+       "how_sure": "fair"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "hunch": "A drink priced a little under the typical $6.40 would win customers who mention price.",
+   "why_it_matters": "The plan would set the main drink price under the typical price here and accept thinner margins.",
+   "if_fails": "If this fails, the plan changes by pricing at the typical level and competing on speed or hours.",
+   "verdict": "mixed",
+   "verdict_label": "Mixed",
+   "ruling": "Pricing $0.90 under $6.40 undercuts most posted prices, but price complaints go with only 0.4 fewer stars.",
+   "cited": [
+    {
+     "id": "price_550_gap",
+     "text": "$0.90",
+     "meaning": "how far $5.50 is under the typical price here",
+     "how_sure": "fair"
+    },
+    {
+     "id": "typical_price",
+     "text": "$6.40",
+     "meaning": "the typical price of the benchmark drink here",
+     "how_sure": "fair"
+    },
+    {
+     "id": "price_550_below",
+     "text": "1",
+     "meaning": "posted prices here that are lower than $5.50",
+     "how_sure": "fair"
+    },
+    {
+     "id": "prices_found",
+     "text": "4",
+     "meaning": "shops with a posted price for the benchmark drink",
+     "how_sure": "strong"
+    },
+    {
+     "id": "price_stars_lost",
+     "text": "0.4",
+     "meaning": "fewer stars that go with a complaint about price",
+     "how_sure": "fair"
+    },
+    {
+     "id": "price_stars_lost_low",
+     "text": "0.1",
+     "meaning": "low end of the likely range for price",
+     "how_sure": "fair"
+    },
+    {
+     "id": "price_stars_lost_high",
+     "text": "0.7",
+     "meaning": "high end of the likely range for price",
+     "how_sure": "fair"
+    },
+    {
+     "id": "price_complaint_share_of_reviews",
+     "text": "5 of every 100",
+     "meaning": "reviews that complain about price",
+     "how_sure": "thin"
+    }
+   ],
+   "checks": [
+    {
+     "check": "price_position",
+     "asked": "Where a price sits among posted prices",
+     "args": [
+      {
+       "name": "price",
+       "values": [
+        "5.5"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "price_550_below",
+       "text": "1",
+       "meaning": "posted prices here that are lower than $5.50",
+       "how_sure": "fair"
+      },
+      {
+       "id": "prices_found",
+       "text": "4",
+       "meaning": "shops with a posted price for the benchmark drink",
+       "how_sure": "strong"
+      },
+      {
+       "id": "prices_own_menu",
+       "text": "2",
+       "meaning": "of those, prices from a shop's own menu rather than a delivery app",
+       "how_sure": "strong"
+      },
+      {
+       "id": "price_550_gap",
+       "text": "$0.90",
+       "meaning": "how far $5.50 is under the typical price here",
+       "how_sure": "fair"
+      },
+      {
+       "id": "typical_price",
+       "text": "$6.40",
+       "meaning": "the typical price of the benchmark drink here",
+       "how_sure": "fair"
+      }
+     ]
+    },
+    {
+     "check": "mentions",
+     "asked": "How often reviews bring it up",
+     "args": [
+      {
+       "name": "theme",
+       "values": [
+        "price/value"
+       ]
+      },
+      {
+       "name": "sentiment",
+       "values": [
+        "neg"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "price_shops",
+       "text": "6",
+       "meaning": "read shops with enough comments on price to judge",
+       "how_sure": "thin"
+      },
+      {
+       "id": "price_complaint_share_of_reviews",
+       "text": "5 of every 100",
+       "meaning": "reviews that complain about price",
+       "how_sure": "thin"
+      },
+      {
+       "id": "price_complaint_shops",
+       "text": "2",
+       "meaning": "read shops where price is a frequent complaint",
+       "how_sure": "thin"
+      },
+      {
+       "id": "price_complaint_share_of_comments",
+       "text": "44 of every 100",
+       "meaning": "comments on price that are complaints",
+       "how_sure": "thin"
+      }
+     ]
+    },
+    {
+     "check": "stars_at_stake",
+     "asked": "What a complaint goes with, in stars",
+     "args": [
+      {
+       "name": "theme",
+       "values": [
+        "price/value"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "price_stars_lost",
+       "text": "0.4",
+       "meaning": "fewer stars that go with a complaint about price",
+       "how_sure": "fair"
+      },
+      {
+       "id": "price_stars_lost_low",
+       "text": "0.1",
+       "meaning": "low end of the likely range for price",
+       "how_sure": "fair"
+      },
+      {
+       "id": "price_stars_lost_high",
+       "text": "0.7",
+       "meaning": "high end of the likely range for price",
+       "how_sure": "fair"
+      },
+      {
+       "id": "price_complaints",
+       "text": "28",
+       "meaning": "reviews we read that complain about price",
+       "how_sure": "fair"
+      },
+      {
+       "id": "price_complaint_shops",
+       "text": "2",
+       "meaning": "read shops where price is a frequent complaint",
+       "how_sure": "thin"
+      },
+      {
+       "id": "price_shops",
+       "text": "6",
+       "meaning": "read shops with enough comments on price to judge",
+       "how_sure": "thin"
+      },
+      {
+       "id": "price_praise_lift",
+       "text": "0.1",
+       "meaning": "more stars that go with praise for price",
+       "how_sure": "fair"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "hunch": "Students and people who study are a core crowd, so the UW calendar will swing sales.",
+   "why_it_matters": "The plan would time its opening and offers around finals and the break starting Dec 19.",
+   "if_fails": "If this fails, the plan changes by aiming at regulars and friend groups instead of the school year.",
+   "verdict": "mixed",
+   "verdict_label": "Mixed",
+   "ruling": "Only 11 of 234 reviews mention students or studying, so the UW calendar's pull is unproven.",
+   "cited": [
+    {
+     "id": "said_student_studying_finals_uw_campus_homewo_any",
+     "text": "11",
+     "meaning": "reviews that say \"student\" or \"studying\" or \"finals\" or \"uw\" or \"campus\" or \"homework\"",
+     "how_sure": "fair"
+    },
+    {
+     "id": "said_student_studying_finals_uw_campus_homewo_any_of",
+     "text": "234",
+     "meaning": "reviews searched",
+     "how_sure": "strong"
+    },
+    {
+     "id": "said_student_studying_finals_uw_campus_homewo_any_shops",
+     "text": "4",
+     "meaning": "read shops with a review that says \"student\" or \"studying\" or \"finals\" or \"uw\" or \"campus\" or \"homework\"",
+     "how_sure": "fair"
+    },
+    {
+     "id": "uw_finals_autumn_dates",
+     "text": "Dec 12 to 18",
+     "meaning": "UW autumn quarter finals: dates",
+     "how_sure": "strong"
+    },
+    {
+     "id": "uw_winter_break_dates",
+     "text": "Dec 19 to Jan 3",
+     "meaning": "UW winter break: dates",
+     "how_sure": "strong"
+    }
+   ],
+   "checks": [
+    {
+     "check": "mentions",
+     "asked": "How often reviews bring it up",
+     "args": [
+      {
+       "name": "terms",
+       "values": [
+        "student",
+        "studying",
+        "finals",
+        "UW",
+        "campus",
+        "homework"
+       ]
+      },
+      {
+       "name": "sentiment",
+       "values": [
+        "any"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "said_student_studying_finals_uw_campus_homewo_any",
+       "text": "11",
+       "meaning": "reviews that say \"student\" or \"studying\" or \"finals\" or \"uw\" or \"campus\" or \"homework\"",
+       "how_sure": "fair"
+      },
+      {
+       "id": "said_student_studying_finals_uw_campus_homewo_any_of",
+       "text": "234",
+       "meaning": "reviews searched",
+       "how_sure": "strong"
+      },
+      {
+       "id": "said_student_studying_finals_uw_campus_homewo_any_shops",
+       "text": "4",
+       "meaning": "read shops with a review that says \"student\" or \"studying\" or \"finals\" or \"uw\" or \"campus\" or \"homework\"",
+       "how_sure": "fair"
+      }
+     ]
+    },
+    {
+     "check": "calendar",
+     "asked": "Dated events coming up",
+     "args": [
+      {
+       "name": "days ahead",
+       "values": [
+        "30"
+       ]
+      }
+     ],
+     "facts": [
+      {
+       "id": "events_next_30d",
+       "text": "4",
+       "meaning": "dated events in the next 30 days",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_finals_autumn_start",
+       "text": "Dec 12",
+       "meaning": "UW autumn quarter finals: first day",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_finals_autumn_dates",
+       "text": "Dec 12 to 18",
+       "meaning": "UW autumn quarter finals: dates",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_finals_autumn_days",
+       "text": "7",
+       "meaning": "UW autumn quarter finals: how many days it lasts",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_winter_break_start",
+       "text": "Dec 19",
+       "meaning": "UW winter break: first day",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_winter_break_dates",
+       "text": "Dec 19 to Jan 3",
+       "meaning": "UW winter break: dates",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_winter_break_days",
+       "text": "16",
+       "meaning": "UW winter break: how many days it lasts",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_winter_start_start",
+       "text": "Jan 4",
+       "meaning": "UW winter quarter starts: first day",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_winter_start_dates",
+       "text": "Jan 4",
+       "meaning": "UW winter quarter starts: dates",
+       "how_sure": "strong"
+      },
+      {
+       "id": "uw_winter_start_days",
+       "text": "1",
+       "meaning": "UW winter quarter starts: how many days it lasts",
+       "how_sure": "strong"
+      },
+      {
+       "id": "sea_min_wage_2027_start",
+       "text": "Jan 1",
+       "meaning": "Seattle minimum wage rises to $22.14: first day",
+       "how_sure": "strong"
+      },
+      {
+       "id": "sea_min_wage_2027_dates",
+       "text": "Jan 1",
+       "meaning": "Seattle minimum wage rises to $22.14: dates",
+       "how_sure": "strong"
+      },
+      {
+       "id": "sea_min_wage_2027_days",
+       "text": "1",
+       "meaning": "Seattle minimum wage rises to $22.14: how many days it lasts",
+       "how_sure": "strong"
+      },
+      {
+       "id": "sea_min_wage_2027_amount",
+       "text": "$22.14",
+       "meaning": "Seattle minimum wage rises to $22.14: the amount",
+       "how_sure": "strong"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "how_it_works": {
+  "steps": [
+   "Python lists the shops, reads their reviews and counts everything.",
+   "Claude sorts each review by topic and proposes hunches about this market.",
+   "Python tests each hunch against the data, and Claude rules on the results.",
+   "Claude writes the plan and the words. Python fills in every number and checks the copy."
+  ],
+  "cost": {
+   "available": true,
+   "label": "Estimated cost per run at API prices",
+   "note": "What Claude's steps would cost at list prices. Tokens are estimated from the length of the text.",
+   "lines": [
+    {
+     "step": "Finding new openings in the news",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "input_tokens": 1289,
+     "output_tokens": 53,
+     "cost_usd": 0.0031
+    },
+    {
+     "step": "Reading menu pages",
+     "model": "claude-sonnet-5-5",
+     "calls": 6,
+     "input_tokens": 17545,
+     "output_tokens": 937,
+     "cost_usd": 0.0445
+    },
+    {
+     "step": "Sorting reviews by topic",
+     "model": "claude-sonnet-5-5",
+     "calls": 6,
+     "input_tokens": 44124,
+     "output_tokens": 32194,
+     "cost_usd": 0.4102
+    },
+    {
+     "step": "Reading the market",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "input_tokens": 8101,
+     "output_tokens": 2499,
+     "cost_usd": 0.0412
+    },
+    {
+     "step": "Planning this week",
+     "model": "claude-opus-5-5",
+     "calls": 1,
+     "input_tokens": 3099,
+     "output_tokens": 621,
+     "cost_usd": 0.0248
+    },
+    {
+     "step": "Proposing hunches",
+     "model": "claude-opus-5-5",
+     "calls": 1,
+     "input_tokens": 8173,
+     "output_tokens": 875,
+     "cost_usd": 0.0502
+    },
+    {
+     "step": "Ruling on the hunches",
+     "model": "claude-opus-5-5",
+     "calls": 1,
+     "input_tokens": 3169,
+     "output_tokens": 387,
+     "cost_usd": 0.0204
+    },
+    {
+     "step": "Writing the plan",
+     "model": "claude-opus-5-5",
+     "calls": 1,
+     "input_tokens": 12509,
+     "output_tokens": 1856,
+     "cost_usd": 0.0872
+    },
+    {
+     "step": "Writing the report in plain words",
+     "model": "claude-opus-5-5",
+     "calls": 1,
+     "input_tokens": 16713,
+     "output_tokens": 1445,
+     "cost_usd": 0.0958
+    }
+   ],
+   "input_tokens": 114722,
+   "output_tokens": 40867,
+   "total_usd": 0.7774
+  }
+ },
  "this_week": {
-  "label": "Week of Dec 12, 2026, from the sample",
-  "date_range": "Dec 12 to Dec 18, 2026",
+  "label": "Week of Dec 13, 2026, from the sample",
+  "date_range": "Dec 13 to Dec 19, 2026",
   "calendar": [
    {
     "date": "Dec 12 to 18",
-    "what": "UW finals week. Students study late and want caffeine and quick pickup.",
+    "what": "UW autumn quarter finals. Students study late, more demand for late hours, caffeine and fast pickup.",
     "effect": "up",
     "source": {
      "title": "UW autumn quarter finals",
@@ -4227,7 +5202,7 @@
    },
    {
     "date": "Dec 19 to Jan 3",
-    "what": "UW winter break. Campus empties, so walk-in visits drop.",
+    "what": "UW winter break. Many students leave, expect fewer walk-ins.",
     "effect": "down",
     "source": {
      "title": "UW winter break",
@@ -4236,7 +5211,7 @@
    },
    {
     "date": "Jan 1",
-    "what": "Seattle's minimum wage goes up. Staffing costs rise.",
+    "what": "Seattle minimum wage rises to $22.14. Labor cost rises, review prices, staffing and add-on margins.",
     "effect": "down",
     "source": {
      "title": "Seattle minimum wage rises to $22.14",
@@ -4245,7 +5220,7 @@
    },
    {
     "date": "Jan 4",
-    "what": "UW winter quarter starts. Students return, a chance to win new regulars.",
+    "what": "UW winter quarter starts. Students return, a window to win new regulars.",
     "effect": "up",
     "source": {
      "title": "UW winter quarter starts",
@@ -4260,29 +5235,29 @@
     "status": "unusual_dip",
     "status_label": "Unusual dip",
     "recent_reviews": 3,
-    "odds": 0.0167,
-    "one_in": 60,
-    "sentence": "Over the past month Dont Yell At Me's 3 new reviews average 2.3 stars, against 4.3 in earlier reviews. A dip this deep happens about 1 time in 60 by chance (3 reviews). That is a small sample."
+    "odds": 0.0061,
+    "one_in": 164,
+    "sentence": "Dont Yell At Me's last 3 reviews average 2.3 stars, against 4.4 in earlier reviews. A dip this deep happens less than 1 time in 100 by chance (3 reviews). That is a small sample."
    }
   ],
   "captions": [
    {
-    "title": "Finals-week speed lane",
-    "caption": "Finals week fuel 📚 Order ahead, skip the line and grab your tea from the pickup shelf. Fresh-brewed and ready when you are. Good luck on exams, Huskies!",
-    "sign": "Order ahead, grab from the pickup shelf",
-    "when": "Dec 12 to 18"
+    "title": "Finals-week pickup lane",
+    "caption": "Finals fuel, no waiting around. Order ahead, pick your pickup time, and your drink is ready when you walk in. Good luck this week, Huskies! #UWFinals #UDistrict",
+    "sign": "Finals week: order ahead, skip the wait",
+    "when": "Dec 13 to Dec 18, during finals week"
    },
    {
-    "title": "Make sweetness your signature",
-    "caption": "Your tea, your sweetness: 0, 25, 50, 75 or 100%. We retuned our low levels so 25% really tastes like 25%. Tell us your perfect level 👇",
-    "sign": "Pick your sweetness: 0 25 50 75 100%",
-    "when": "Train staff Dec 12 to Dec 14, launch by Dec 15"
+    "title": "A free topping on your first visit",
+    "caption": "First visit? Your first drink comes with a free topping, made the way you like it. Tell us your order once and we'll remember it. #UDistrict #bubbletea",
+    "sign": "First visit? Free topping on us.",
+    "when": "Dec 14 to Dec 18, before winter break"
    },
    {
-    "title": "Get ready for winter break",
-    "caption": "Staying in Seattle over break? We're here for you 🌧️ Order delivery or swing by. Neighbors get a free topping with any drink, Dec 19 to Jan 3.",
-    "sign": "Here all break: delivery and free topping",
-    "when": "Announce Dec 18, run Dec 19 to Jan 3"
+    "title": "Warm drinks for winter break",
+    "caption": "Staying around the U District over break? Warm milk tea for gray, rainy days. Order ahead for pickup or get it delivered to your door. #UDistrict #SeattleRain",
+    "sign": "Rainy day? Warm milk tea, delivered too.",
+    "when": "Set up Dec 14 to Dec 18, run Dec 19 to Jan 3"
    }
   ]
  },
@@ -4294,36 +5269,40 @@
      "url": "https://seekseattle.com/best-bubble-tea-in-seattle-2026-where-locals-line-up"
     },
     {
-     "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
-     "url": "https://bobaupseattle.com"
+     "title": "The 49 best bubble tea (boba) in Seattle",
+     "url": "https://wanderlog.com/list/geoCategory/14307/best-bubble-tea-boba-in-seattle"
     },
     {
-     "title": "Bring on the bubble tea! - Seattle's Child",
-     "url": "https://www.seattleschild.com/bring-on-the-bubble-tea"
+     "title": "Best Boba in University District, Seattle | Boba Up | Boba near me",
+     "url": "https://bobaupseattle.com"
     },
     {
      "title": "Where to Get the Best Bubble Tea in Seattle | Seattle Met",
      "url": "https://www.seattlemet.com/eat-and-drink/best-boba-bubble-tea-shops-seattle"
     },
     {
-     "title": "Best Boba Tea Spots in Greater Seattle",
-     "url": "https://www.parentmap.com/home-life/boba-bubble-tea-seattle"
+     "title": "Bring on the bubble tea! - Seattle's Child",
+     "url": "https://www.seattleschild.com/bring-on-the-bubble-tea"
     },
     {
-     "title": "The best bubble tea in Seattle, according to Yelp",
-     "url": "https://www.seattlepi.com/lifestyle/food/article/Yelp-bubble-tea-boba-seattle-ranking-list-best-13904171.php"
+     "title": "16 Boba Shops in Seattle’s University District - The Ticket",
+     "url": "https://theticket.seattletimes.com/city-guides/16-boba-shops-in-seattles-university-district"
     },
     {
-     "title": "DING TEA SEATTLE - Bubble Tea Delights in Seattles University District",
-     "url": "https://ding-tea-seattle.res-menu.net"
+     "title": "Boba Fest Menu | U District Seattle",
+     "url": "https://udistrictseattle.com/bobafest/menu"
     },
     {
      "title": "UW Seattle Best Tea - Bubble tea store in University District, Seattle | Reviews, Photos & Information on Postcard",
      "url": "https://www.postcard.inc/places/uw-seattle-best-tea-seattle-5o8SzDJm24Q"
     },
     {
-     "title": "The Alley boba shop coming soon to UW Seattle",
-     "url": "https://www.facebook.com/thealleyusa/posts/uw-seattle-weve-got-something-special-brewing-the-alley-is-coming-soon-to-uw-sea/1599564652177027"
+     "title": "DING TEA SEATTLE - Bubble Tea Delights in Seattles University District",
+     "url": "https://ding-tea-seattle.res-menu.net"
+    },
+    {
+     "title": "Marie Beltran on Instagram: \"A new addition to the bubble tea scene in Seattle's University District, The Alley UW, near 45th & B…\"",
+     "url": "https://www.instagram.com/p/DYxqrzTEsHG"
     }
    ],
    "customers": [
@@ -4336,12 +5315,12 @@
      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
     },
     {
-     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-     "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
+     "title": "Young Tea on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Young+Tea+2110+N+45th+St%2C+Seattle%2C+WA+98103"
     },
     {
-     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Yelp",
-     "url": "https://www.yelp.com/biz/timeless-tea-seattle-7"
+     "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
+     "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
     },
     {
      "title": "Tea Republik on Google Maps",
@@ -4366,10 +5345,6 @@
     {
      "title": "MACU TEA on Yelp",
      "url": "https://www.yelp.com/biz/macu-tea-uw-seattle-2"
-    },
-    {
-     "title": "OH! Bear Cafe & TeaHouse on Google Maps",
-     "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
     }
    ],
    "price_tip": [
@@ -4382,12 +5357,12 @@
      "url": "https://www.grubhub.com/restaurant/macu-tea-1100-ne-45th-st-ste-100-seattle/9671072"
     },
     {
-     "title": "OH! Bear Cafe & TeaHouse menu (own site)",
-     "url": "https://ohbearcafeteahousewa.com"
+     "title": "Boba Up menu (own site)",
+     "url": "https://bobaupseattle.com/menu"
     },
     {
      "title": "Dont Yell At Me menu (delivery app)",
-     "url": "https://www.ubereats.com/da-en/store/dont-yell-at-me-seattle-4511-university-way-ne/Vd0CTMTIXaO7nluKVDXIjg"
+     "url": "https://www.doordash.com/en/store/dont-yell-at-me-seattle-1062934"
     }
    ],
    "trends": [
@@ -4396,28 +5371,28 @@
      "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
     },
     {
+     "title": "2026 Bubble Tea Trends & Menu Guide-Taiwan Bubble Tea Supplier | OEM/ODM Ingredients & Packaging - Fokus Inc.",
+     "url": "https://www.fokusinc.com/news/blog/2026-Bubble-Tea-Trends-Menu-Guide"
+    },
+    {
      "title": "Most Viral Bubble Tea Combos in 2026",
      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
     },
     {
-     "title": "Bubble Tea Industry Trends UK: 2026 Predictions for Bubble Tea Businesses - Bubble Tea House Company",
-     "url": "https://bubbleteahousecompany.com/blog/bubble-tea-industry-trends-uk-2026"
+     "title": "bubble tea trend 2026: Growth & Innovation",
+     "url": "https://www.accio.com/business/bubble_tea_trend"
     },
     {
      "title": "Mango Bubble Tea UK Summer Retail And Drink Trends 2026",
      "url": "https://tastewise.io/blog/mango-bubble-tea-uk-summer-trends"
     },
     {
-     "title": "bubble tea trend 2026: Growth & Innovation",
-     "url": "https://www.accio.com/business/bubble-tea-trend"
+     "title": "Bubble Tea Market Size, Share & 2032 Growth Trends Report",
+     "url": "https://www.mordorintelligence.com/industry-reports/bubble-tea-market"
     },
     {
      "title": "Brown Sugar Bubble Tea UK Summer Retail And Drink Trends 2026",
      "url": "https://tastewise.io/blog/brown-sugar-bubble-tea-uk-summer-trend"
-    },
-    {
-     "title": "Bubble Tea Equipment Trends 2026: AI & Sustainability",
-     "url": "https://www.accio.com/business/bubble-tea-equipment-trends-2026"
     },
     {
      "title": "Bubble Tea Market Size, Trends, Share & Forecast, 2026-2033",
@@ -4467,7 +5442,7 @@
   },
   "single_review_wishes": [
    {
-    "wish": "A smaller cup size",
+    "wish": "Later opening hours",
     "count": 1,
     "how_sure": {
      "level": "thin",
@@ -4480,10 +5455,16 @@
      "caveat": null,
      "sentence": "Thin evidence: 1 review."
     },
-    "excerpt": null
+    "excerpt": {
+     "rival": "Tea Republik",
+     "text": "wish it was open later!",
+     "source": "Google",
+     "month": "2026-04",
+     "sentiment": "wish"
+    }
    },
    {
-    "wish": "Air conditioning in the shop",
+    "wish": "More pastry options",
     "count": 1,
     "how_sure": {
      "level": "thin",
@@ -4496,36 +5477,39 @@
      "caveat": null,
      "sentence": "Thin evidence: 1 review."
     },
-    "excerpt": null
+    "excerpt": {
+     "rival": "Tea Republik",
+     "text": "I wish there were more pastry options",
+     "source": "Google",
+     "month": "2026-09",
+     "sentiment": "wish"
+    }
    }
   ],
   "method_notes": [
    "We listed 20 bubble tea shops from Google Maps and Yelp.",
-   "19 sit within 1 mile of the middle. Market numbers count only those.",
-   "The other 1 is listed as nearby, with no part in the numbers.",
-   "We read the 303 newest reviews from 6 of them, the ones with the most reviews.",
+   "We read the 427 newest reviews from 6 of them, the ones with the most reviews.",
    "Some of those reviews go back to 2023.",
-   "Market numbers use 136 of the 303: each shop's last 12 months of reviews.",
+   "Market numbers use 234 of the 427: each shop's last 12 months of reviews.",
    "A shop with under 15 reviews in 12 months gets 24 months instead.",
    "Each shop we read counts equally, however many reviews it has.",
-   "Raw counts cover all 303 reviews, with no time limit and no equal weighting.",
+   "Raw counts cover all 427 reviews, with no time limit and no equal weighting.",
    "Strong evidence means 100 or more reviews and 4 or more shops agreeing.",
    "Fair means 30 or more reviews, or 3 shops agreeing. Thin is anything less.",
-   "A count of all 19 shops is strong evidence too: nothing is sampled.",
+   "A count of all 20 shops is strong evidence too: nothing is sampled.",
    "Hours and ratings are as listed on Google Maps.",
    "A range shows where a share likely sits, 9 times in 10.",
    "Dip odds compare the last 30 days with 10,000 random draws from a shop's own rating history.",
    "Google ratings are tested against Google ratings, and Yelp against Yelp.",
    "We check 6 shops for dips, so a possible dip somewhere is expected by chance.",
    "Only an unusual dip raises an alert.",
-   "Stars at stake use all 303 reviews, because what a complaint costs changes slowly.",
+   "Stars at stake use all 427 reviews, because what a complaint costs changes slowly.",
    "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
    "Fix first: a complaint goes with 0.5 fewer stars or more, at 2 or more shops.",
    "Must match: the same loss of stars, with repeat complaints at fewer shops.",
    "A topic needs 10 complaints before we estimate what it costs.",
    "Star ranges come from 1,000 resamples of the reviews.",
    "Groups use an adjusted rating: stars pulled toward the area average, with the weight of 20 reviews.",
-   "The advice and captions were written before these numbers were recounted. They are due a refresh.",
    "Claude sorted each review by topic. Python did all the counting.",
    "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
    "Typical means the middle value: half the shops are above it and half below.",
@@ -4535,89 +5519,84 @@
    "The money check is a bar to clear, not a sales forecast.",
    "Excerpts are short quotes from public reviews, at most 3 per shop.",
    "We never show excerpts or alerts about staff, named people or hygiene.",
-   "Recent ratings cover the 30 days before Dec 12, 2026.",
+   "Recent ratings cover the 30 days before Dec 13, 2026.",
    "Distance is a straight line from the middle of the 20 listed shops.",
    "Trend articles are national or global, not Seattle data."
   ],
-  "snapshot_date": "2026-12-12",
+  "snapshot_date": "2026-12-13",
   "disclaimer": "Based on public reviews. A snapshot, not an endorsement or criticism."
  },
  "for_marketers": {
   "trend_note": "Trend articles are national or global, not Seattle data.",
   "four_p": {
-   "product": "Keep the menu tight so it can be executed well. It should include classic milk teas, fresh-brewed fruit teas (mango and guava), and a matcha line. Cook boba in small batches with posted cook times. Offer five sweetness levels (0/25/50/75/100%) calibrated by a recipe spec so the low settings are truly lower. Make oat and soy milk standard, with clear dairy-free labels, and offer a smaller size option.",
-   "price": "Set the regular classic milk tea at $6.25, just under the $6.30 median. Show topping and size upcharges on the menu board. Plant milk should be free or cost no more than $0.50. Protect margin through toppings and size upgrades rather than raising the base price.",
-   "place": "Find a storefront near University Way NE / NE 45th St with ample group and laptop seating and outlets. Stay open until 11 PM Sunday through Thursday and until midnight Friday and Saturday. Sell through your own pre-order app plus delivery, and staff at least 2 people during peak and late shifts.",
-   "promotion": "Launch around UW winter quarter start (Jan 4, 2027). Use a regulars punch card, sweetness-calibration sampling, and rainy-day warm-drink offers. Commit to replying to 100% of reviews."
+   "product": "Match the market on taste first. Taste praise shows up in 64 of every 100 reviews (Strong). A taste complaint goes with about 1.3 fewer stars (range 1.0 to 1.6, Fair). Brew tea fresh and make toppings fresh through the day. Offer set sweetness levels, plus dairy and non-dairy milks. Only 2 of 6 checked menus list a dairy-free milk. Add one signature matcha or guava drink.",
+   "price": "Set the regular classic milk tea at $5.95. That sits inside the empty $5-6 band and $0.45 under the $6.40 typical price. Charge for toppings and size-ups to hold margin when the minimum wage rises to $22.14 on Jan 1.",
+   "place": "A University District storefront with counter ordering and order-ahead in one simple system. Open for winter quarter on Jan 4, not during winter break (Dec 19 to Jan 3). Trial an 11 PM weeknight close; only 3 of 20 shops stay open past 10 PM on weeknights.",
+   "promotion": "Answer every review; the typical shop here answers 14 of every 100. Run the opening push in the first week of winter quarter. Lead with warm service, the under-$6 price and later weeknight hours. During the rain season (Oct to Apr), feature warm drinks and quick pickup."
   },
   "errc": {
    "eliminate": [
     {
-     "item": "Boba held out and left stale",
-     "evidence": null,
+     "item": "Stale or not-freshly-made toppings",
+     "evidence": "Boba Up has 7 toppings/texture complaints and Dont Yell At Me has 9.",
      "excerpt": {
-      "rival": "Boba Up",
-      "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
+      "rival": "Dont Yell At Me",
+      "text": "definitely not freshly made",
       "source": "Yelp",
-      "month": "2026-07",
+      "month": "2026-09",
       "sentiment": "con"
      }
     },
     {
-     "item": "Single-staff shifts at busy times",
+     "item": "Order-ahead drinks that are not ready on time",
      "evidence": null,
-     "excerpt": null
+     "excerpt": {
+      "rival": "Young Tea",
+      "text": "Ordered online, waited for 15 minutes",
+      "source": "Google",
+      "month": "2026-04",
+      "sentiment": "con"
+     }
     }
    ],
    "reduce": [
     {
-     "item": "Default sweetness",
-     "evidence": "20 sweetness complaints across 3 of 5 shops with data.",
+     "item": "Wait time at peak hours",
+     "evidence": "13 wait-time complaints go with about 0.82 fewer stars (90% range -0.04 to 1.59); MACU TEA has 4 wait-time complaints.",
      "excerpt": null
     },
     {
-     "item": "Wait times",
-     "evidence": "16 wait complaints.",
-     "excerpt": {
-      "rival": "Timeless Tea Dessert Cafe 茶千岁(UW)",
-      "text": "it did indeed take 50 minutes to make",
-      "source": "Yelp",
-      "month": "2024-11",
-      "sentiment": "con"
-     }
+     "item": "Sweetness that cannot be adjusted",
+     "evidence": "Boba Up has 7 sweetness-control complaints, and 2 of its wish quotes ask for self-sweetening or less sugar.",
+     "excerpt": null
     }
    ],
    "raise": [
     {
-     "item": "Taste consistency and freshness",
-     "evidence": "46 taste complaints, the top opportunity (score 70.3).",
+     "item": "Friendly, attentive service",
+     "evidence": "26 service complaints go with about 1.23 fewer stars; Tea Republik earns 41 service praise mentions.",
      "excerpt": null
     },
     {
-     "item": "Owner replies to reviews",
-     "evidence": "Median reply rate is 4%; Boba Up replies to 80% and Dont Yell At Me to 78%.",
-     "excerpt": null
-    },
-    {
-     "item": "Seating comfort and space",
-     "evidence": "Timeless Tea has 20 praise mentions for spacious seating; 14 seating complaints elsewhere.",
+     "item": "Drink quality and consistency",
+     "evidence": "57 taste complaints go with about 1.29 fewer stars; Dont Yell At Me has 21 taste complaints and 56 taste praise mentions.",
      "excerpt": null
     }
    ],
    "create": [
     {
-     "item": "Late-night hours past 10 PM",
-     "evidence": "45 hours/study mentions; only 3 shops open late on weekdays.",
+     "item": "Evening hours past 10 PM",
+     "evidence": "3 of 20 shops are open past 10 PM on weeknights; 22 reviews mention hours or studying.",
      "excerpt": null
     },
     {
-     "item": "Dairy-free and plant-milk menu with clear labeling",
-     "evidence": "5 of 6 menus show no dairy-free option; 8 diet/health mentions.",
+     "item": "A simple order-ahead flow",
+     "evidence": "10 ordering/app complaints go with about 0.79 fewer stars (90% range 0.27 to 1.35).",
      "excerpt": null
     },
     {
-     "item": "Trend-led fruit and matcha drinks (mango, guava, matcha)",
-     "evidence": "Tastewise: mango +12.7%, matcha +56.3%.",
+     "item": "Dairy and non-dairy milk choices",
+     "evidence": "5 mentions of dairy-free/vegan customers at Dont Yell At Me.",
      "excerpt": null
     }
    ]
@@ -4629,7 +5608,7 @@
     "lane": "Place",
     "fires_when": "at most 2 shops open past 10 PM on most days AND late-hours/study mentions >= 5",
     "condition_met": false,
-    "evidence": "0 of 7 days have at most 2 shops open past 10 PM; 25 late-hours/study mentions",
+    "evidence": "0 of 7 days have at most 2 shops open past 10 PM; 22 late-hours/study mentions",
     "kpi": "late-night share of sales",
     "used_in": [
      "recipe"
@@ -4641,7 +5620,7 @@
     "lane": "Place",
     "fires_when": "an academic break starts within 14 days",
     "condition_met": true,
-    "evidence": "UW winter break starts in 7 days",
+    "evidence": "UW winter break starts in 6 days",
     "kpi": "sales vs prior week, delivery orders",
     "used_in": [
      "this_week"
@@ -4653,11 +5632,34 @@
     "lane": "Product",
     "fires_when": "a theme is in Fix first: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
     "condition_met": true,
-    "evidence": "Fix first: taste (a complaint goes with about 1.16 fewer stars; repeat complaints at 2 of 6 read shops)",
+    "evidence": "Fix first: staff/service (a complaint goes with about 1.23 fewer stars; repeat complaints at 2 of 6 read shops); Fix first: wait time (a complaint goes with about 0.82 fewer stars; repeat complaints at 2 of 6 read shops); Fix first: ordering/app (a complaint goes with about 0.79 fewer stars; repeat complaints at 2 of 6 read shops)",
     "kpi": "share of our reviews praising that theme",
     "used_in": [
-     "recipe",
+     "recipe"
+    ]
+   },
+   {
+    "play_id": 5,
+    "name": "Win the vulnerable incumbent's customers",
+    "lane": "Promotion",
+    "fires_when": "above-median review count and below-median rating, or slipping in the last 30 days",
+    "condition_met": true,
+    "evidence": "Boba Up: possible dip: a dip this deep happens about 1 time in 9 by chance (6 reviews); Timeless Tea Dessert Cafe 茶千岁(UW): more reviews than the area's middle shop (600) with a below-middle adjusted rating (4.3); Dont Yell At Me: unusual dip: a dip this deep happens less than 1 time in 100 by chance (3 reviews)",
+    "kpi": "new customers from that block",
+    "used_in": [
      "this_week"
+    ]
+   },
+   {
+    "play_id": 7,
+    "name": "Price wedge",
+    "lane": "Price",
+    "fires_when": "an empty price band on the ladder OR price/value complaints at 2+ shops",
+    "condition_met": true,
+    "evidence": "empty interior price bands: $5-6; price/value complaints at 5 shops",
+    "kpi": "conversion at the new price point",
+    "used_in": [
+     "recipe"
     ]
    },
    {
@@ -4666,7 +5668,7 @@
     "lane": "Product",
     "fires_when": "a trending item carried by at most 1 rival",
     "condition_met": true,
-    "evidence": "Dairy-free / plant-based milk options offered by 1; Low-sugar / customizable sweetness offered by 1; Matcha offered by 0",
+    "evidence": "Matcha drinks offered by 0; Guava fruit tea offered by 1",
     "kpi": "share of sales from the signature item",
     "used_in": [
      "recipe"
@@ -4678,7 +5680,7 @@
     "lane": "Promotion",
     "fires_when": "median owner reply rate below 50%",
     "condition_met": true,
-    "evidence": "median owner reply rate 7%",
+    "evidence": "median owner reply rate 14%",
     "kpi": "rating after 30 days, 100% reply rate",
     "used_in": [
      "recipe"
@@ -4690,7 +5692,7 @@
     "lane": "Place",
     "fires_when": "wait-time complaints at 2+ shops OR the leader owns the \"experience\" lane",
     "condition_met": true,
-    "evidence": "wait-time complaints at 3 shops",
+    "evidence": "wait-time complaints at 4 shops",
     "kpi": "average wait, pre-order share",
     "used_in": [
      "this_week"

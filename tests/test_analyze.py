@@ -325,6 +325,9 @@ class PureTest(unittest.TestCase):
                          json.dumps(analyze.analyze(fixture()), sort_keys=True))
 
 
+SAVED_CLAUDE_STAGES = ("analysis", "strategy", "moves")     # the Claude stages this small fixture run holds
+
+
 @unittest.skipUnless(ENGINE, "engine dependencies not installed")
 class RescoreTest(unittest.TestCase):
     """python block_scout.py --rescore: Python stages recomputed, Claude's stages kept and flagged, no API calls."""
@@ -361,7 +364,7 @@ class RescoreTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.saved_run(tmp)
             old, new = block_scout.load_run(path), self.rescored(path)
-        for name in block_scout.CLAUDE_STAGES:
+        for name in SAVED_CLAUDE_STAGES:
             self.assertEqual(new["stages"][name]["data"], old["stages"][name]["data"], name)
             self.assertEqual((new["stages"][name]["stale"], new["stages"][name]["stale_inputs"]), (False, []), name)
         self.assertEqual(new["stages"]["signals"]["data"], old["stages"]["signals"]["data"])
@@ -378,7 +381,7 @@ class RescoreTest(unittest.TestCase):
                 json.dump(old, f)
             new = self.rescored(path)
         self.assertEqual((wide["universe_size"], new["stages"]["signals"]["data"]["universe_size"]), (5, 4))
-        for name in block_scout.CLAUDE_STAGES:
+        for name in SAVED_CLAUDE_STAGES:
             self.assertEqual(new["stages"][name]["data"], old["stages"][name]["data"], name)   # kept exactly
         self.assertTrue(new["stages"]["analysis"]["stale"])
         self.assertIn("universe_size", new["stages"]["analysis"]["stale_inputs"])
@@ -399,7 +402,7 @@ class RescoreTest(unittest.TestCase):
                 json.dump(first, f)
             second = self.rescored(first_path)                                        # second re-score: nothing changes
         self.assertEqual(second["stages"]["signals"]["data"], first["stages"]["signals"]["data"])
-        for name in block_scout.CLAUDE_STAGES:
+        for name in SAVED_CLAUDE_STAGES:
             self.assertTrue(second["stages"][name]["stale"], name)                    # still written from the old numbers
             self.assertEqual(second["stages"][name]["stale_inputs"], first["stages"][name]["stale_inputs"], name)
         self.assertEqual(second["rescored"]["original"], os.path.basename(path))

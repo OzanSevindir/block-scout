@@ -51,7 +51,8 @@ HEALTH_CLAIM = re.compile(
 CONTACT = re.compile(r"@\w|https?://|www\.|\d{3}[\s.-]\d{3}[\s.-]\d{4}")
 # A wish for a shop somewhere else is about another neighborhood, not about this market.
 ASKS_FOR_A_LOCATION = re.compile(r"\b(locations?|branch(?:es)?|franchises?|another (?:shop|store|one)|closer to)\b", re.I)
-SENSITIVE_CON_THEMES = {"staff/service", "cleanliness"}
+SENSITIVE_THEMES = {"staff/service", "cleanliness"}      # never shown as an excerpt, praise or complaint: market-level only
+ABOUT_SERVICE = re.compile(r"\b(service|served?|servers?)\b", re.I)
 MASK = ""
 OPENERS, CLOSERS = "'\"‘“", "'\"’”"
 
@@ -111,6 +112,9 @@ def links(xs, extra: tuple[str, ...] = ()) -> list[dict]:
     for x in xs or []:
         item = link(x)
         if not item["url"] or item["url"] in seen:
+            continue
+        if safety.url_problems(item["url"]):          # a link that still carries a token after cleaning is left out
+            report["source links left out (the URL carries an opaque token or id)"] += 1
             continue
         seen.add(item["url"])
         for k in extra:
@@ -187,7 +191,9 @@ def publishable(c: dict) -> bool:
         return False
     if c["sentiment"] == "wish" and ASKS_FOR_A_LOCATION.search(t):
         return False
-    return not (c["sentiment"] == "con" and c["theme"] in SENSITIVE_CON_THEMES)
+    if ABOUT_SERVICE.search(t):                # service is never tied to a shop, in praise or in complaint
+        return False
+    return c["theme"] not in SENSITIVE_THEMES
 
 
 class Excerpts:
@@ -372,7 +378,7 @@ def insight(obj: dict, keys: list[str], where: str, quotes: list[tuple[str, str 
 
 # ---------- sections ----------
 
-PLACE_KEYS = ["name", "rating", "review_count", "type", "address", "lat", "lng", "hours_week", "website",
+PLACE_KEYS = ["name", "rating", "review_count", "rating_source", "type", "address", "lat", "lng", "hours_week", "website",
               "google_position", "source", "deep", "yelp_rating", "yelp_review_count", "yelp_price", "yelp_link",
               "presence", "quadrant", "distance_miles", "in_area", "shrunk_rating"]
 
@@ -514,7 +520,9 @@ def analysis(d: dict, final: bool):
 
 
 MOVE_KEYS = ["play_id", "lane", "move", "why_now", "when", "promo_copy", "in_store_sign", "kpi", "label"]
-WIN_PLAY_KEYS = ["play_id", "play", "lane", "why_now", "what_to_do", "kpi", "wildcard", "label", "original"]
+WIN_PLAY_KEYS = ["play_id", "play", "lane", "why_now", "what_to_do", "kpi", "wildcard", "label", "original", "hunch_id"]
+FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label"]
+RECEIPT_KEYS = ["stage", "model", "calls", "input_tokens", "output_tokens", "estimated", "cost_usd"]
 
 
 def moves(d: dict, final: bool):
@@ -536,6 +544,32 @@ def strategy(d: dict, final: bool):
     dropped_fields.pop("strategy.win_plays", None)
     out["win_plays"] = plays
     return out
+
+
+def fact(x: dict) -> dict:
+    return {k: (clean_url(x.get(k)) if isinstance(x.get(k), str) and x[k].startswith("http") else x.get(k)) for k in FACT_KEYS}
+
+
+def hunches(d: dict) -> dict:
+    """The tested hunches: Claude's sentences (scrubbed like all of Claude's prose), the checks Python ran, the facts."""
+    out = []
+    for h in d.get("hunches") or []:
+        row = {k: scrub(h[k])[0] if isinstance(h.get(k), str) else h.get(k)
+               for k in ("id", "hunch", "why_it_matters", "if_fails", "verdict", "sentence")}
+        row["fact_ids"] = list(h.get("fact_ids") or [])
+        row["checks"] = [{"check": c.get("check"), "args": plain(c.get("args") or {}, "hunches.args"), "note": c.get("note"),
+                          "error": c.get("error"), "facts": [fact(x) for x in c.get("facts") or []]} for c in h.get("checks") or []]
+        out.append(row)
+    return {"hunches": out, "counts": d.get("counts") or {}}
+
+
+def cost_receipt(d: dict | None) -> dict | None:
+    """Estimated cost per run at API prices: tokens and dollars per stage. Never which backend made the calls."""
+    if not d:
+        return None
+    return {"label": d.get("label"), "tokens_estimated": bool(d.get("tokens_estimated")), "token_rule": d.get("token_rule"),
+            "stages": [{k: r.get(k) for k in RECEIPT_KEYS} for r in d.get("stages") or []],
+            "input_tokens": d.get("input_tokens"), "output_tokens": d.get("output_tokens"), "total_usd": d.get("total_usd")}
 
 
 # ---------- build ----------
@@ -584,11 +618,20 @@ def build(run: dict, snapshot_date: str) -> dict:
         return out
 
     for k in run:
-        if k not in ("concept", "area", "as_of", "stages"):
-            dropped_fields[k] += 1
+        if k not in ("concept", "area", "as_of", "stages", "cost_receipt"):
+            dropped_fields[k] += 1               # the run's metadata (which backend made the calls) stays in the run
     for name in st:
-        if name not in ("competitors", "profiles", "signals", "analysis", "plays", "moves", "strategy"):
+        if name not in ("competitors", "profiles", "signals", "analysis", "plays", "moves", "strategy", "facts", "hunches", "plain"):
             dropped_fields[f"stages.{name}"] += 1
+    more = {}
+    if data("hunches", None):
+        more["hunches"] = stage("hunches", hunches(data("hunches", {})))
+    if data("facts", None):
+        more["facts"] = stage("facts", [fact(x) for x in data("facts", [])])
+    block = data("plain", {}).get("block")
+    if block:
+        more["plain"] = stage("plain", {"block": plain(block, "plain"), "attempts": data("plain", {}).get("attempts")})
+    receipt = cost_receipt(run.get("cost_receipt"))
     report["review quotes in the run"] = sum(len(r.tagged) for r in EX.rivals)
     report["cited quotes withheld (about a person, staff conduct or hygiene, or asking for a new location)"] = EX.withheld
     return {
@@ -602,7 +645,9 @@ def build(run: dict, snapshot_date: str) -> dict:
             "plays": stage("plays", plain(data("plays", []), "plays")),
             "moves": stage("moves", moves(mv, True)),
             "strategy": stage("strategy", strategy(strat, True)),
+            **more,
         },
+        **({"cost_receipt": receipt} if receipt else {}),
     }
 
 

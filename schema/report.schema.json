@@ -267,6 +267,130 @@
    "title": "Caption",
    "type": "object"
   },
+  "CheckArg": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "values": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Values",
+     "type": "array"
+    }
+   },
+   "required": [
+    "name",
+    "values"
+   ],
+   "title": "CheckArg",
+   "type": "object"
+  },
+  "CostLine": {
+   "additionalProperties": false,
+   "properties": {
+    "step": {
+     "title": "Step",
+     "type": "string"
+    },
+    "model": {
+     "title": "Model",
+     "type": "string"
+    },
+    "calls": {
+     "title": "Calls",
+     "type": "integer"
+    },
+    "input_tokens": {
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "cost_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Cost Usd"
+    }
+   },
+   "required": [
+    "step",
+    "model",
+    "calls",
+    "input_tokens",
+    "output_tokens",
+    "cost_usd"
+   ],
+   "title": "CostLine",
+   "type": "object"
+  },
+  "CostReceipt": {
+   "additionalProperties": false,
+   "description": "What a run like this would cost at API list prices. An estimate of cost per run, never money spent.",
+   "properties": {
+    "available": {
+     "title": "Available",
+     "type": "boolean"
+    },
+    "label": {
+     "description": "Always \"Estimated cost per run at API prices\".",
+     "title": "Label",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    },
+    "lines": {
+     "items": {
+      "$ref": "#/$defs/CostLine"
+     },
+     "title": "Lines",
+     "type": "array"
+    },
+    "input_tokens": {
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "total_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Total Usd"
+    }
+   },
+   "required": [
+    "available",
+    "label",
+    "note",
+    "lines",
+    "input_tokens",
+    "output_tokens",
+    "total_usd"
+   ],
+   "title": "CostReceipt",
+   "type": "object"
+  },
   "Count": {
    "additionalProperties": false,
    "description": "One number with its reference point, as a plain sentence and as values for a chart.",
@@ -512,6 +636,49 @@
     "sentiment"
    ],
    "title": "Excerpt",
+   "type": "object"
+  },
+  "FactRef": {
+   "additionalProperties": false,
+   "description": "A number the report states, by name, with how sure we are.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "text": {
+     "description": "As it reads in a sentence, e.g. \"18 of every 100\".",
+     "title": "Text",
+     "type": "string"
+    },
+    "meaning": {
+     "title": "Meaning",
+     "type": "string"
+    },
+    "how_sure": {
+     "anyOf": [
+      {
+       "enum": [
+        "strong",
+        "fair",
+        "thin"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "How Sure"
+    }
+   },
+   "required": [
+    "id",
+    "text",
+    "meaning",
+    "how_sure"
+   ],
+   "title": "FactRef",
    "type": "object"
   },
   "FeatureCount": {
@@ -785,6 +952,27 @@
    "title": "FourP",
    "type": "object"
   },
+  "HowItWorks": {
+   "additionalProperties": false,
+   "properties": {
+    "steps": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Steps",
+     "type": "array"
+    },
+    "cost": {
+     "$ref": "#/$defs/CostReceipt"
+    }
+   },
+   "required": [
+    "steps",
+    "cost"
+   ],
+   "title": "HowItWorks",
+   "type": "object"
+  },
   "HowSure": {
    "additionalProperties": false,
    "description": "How much evidence stands behind a market-level claim.",
@@ -876,6 +1064,112 @@
     "sentence"
    ],
    "title": "HowSure",
+   "type": "object"
+  },
+  "Hunch": {
+   "additionalProperties": false,
+   "description": "A belief the plan leans on: Claude proposed it, Python ran the checks, Claude ruled on the results.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "hunch": {
+     "title": "Hunch",
+     "type": "string"
+    },
+    "why_it_matters": {
+     "title": "Why It Matters",
+     "type": "string"
+    },
+    "if_fails": {
+     "description": "Starts \"If this fails, the plan changes by\".",
+     "title": "If Fails",
+     "type": "string"
+    },
+    "verdict": {
+     "enum": [
+      "holds",
+      "mixed",
+      "doesnt_hold"
+     ],
+     "title": "Verdict",
+     "type": "string"
+    },
+    "verdict_label": {
+     "title": "Verdict Label",
+     "type": "string"
+    },
+    "ruling": {
+     "description": "One plain sentence; its numbers are the facts in cited.",
+     "title": "Ruling",
+     "type": "string"
+    },
+    "cited": {
+     "items": {
+      "$ref": "#/$defs/FactRef"
+     },
+     "title": "Cited",
+     "type": "array"
+    },
+    "checks": {
+     "items": {
+      "$ref": "#/$defs/HunchCheck"
+     },
+     "title": "Checks",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "hunch",
+    "why_it_matters",
+    "if_fails",
+    "verdict",
+    "verdict_label",
+    "ruling",
+    "cited",
+    "checks"
+   ],
+   "title": "Hunch",
+   "type": "object"
+  },
+  "HunchCheck": {
+   "additionalProperties": false,
+   "properties": {
+    "check": {
+     "description": "Which check from the menu Python ran.",
+     "title": "Check",
+     "type": "string"
+    },
+    "asked": {
+     "description": "What the check answers, in words.",
+     "title": "Asked",
+     "type": "string"
+    },
+    "args": {
+     "description": "What it was asked about: days, hours, a theme, words to look for.",
+     "items": {
+      "$ref": "#/$defs/CheckArg"
+     },
+     "title": "Args",
+     "type": "array"
+    },
+    "facts": {
+     "items": {
+      "$ref": "#/$defs/FactRef"
+     },
+     "title": "Facts",
+     "type": "array"
+    }
+   },
+   "required": [
+    "check",
+    "asked",
+    "args",
+    "facts"
+   ],
+   "title": "HunchCheck",
    "type": "object"
   },
   "LatLon": {
@@ -2972,6 +3266,17 @@
   "money_check": {
    "$ref": "#/$defs/MoneyCheck"
   },
+  "hunches": {
+   "description": "Beliefs the plan leans on, each tested against the data.",
+   "items": {
+    "$ref": "#/$defs/Hunch"
+   },
+   "title": "Hunches",
+   "type": "array"
+  },
+  "how_it_works": {
+   "$ref": "#/$defs/HowItWorks"
+  },
   "this_week": {
    "$ref": "#/$defs/ThisWeek"
   },
@@ -3005,6 +3310,8 @@
   "features",
   "new_arrivals",
   "money_check",
+  "hunches",
+  "how_it_works",
   "this_week",
   "proof",
   "for_marketers"

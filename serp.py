@@ -25,8 +25,8 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), ov
 SEARCH_URL = "https://serpapi.com/search.json"
 ACCOUNT_URL = "https://serpapi.com/account.json"
 NAMESPACE = "serpapi"
-MAX_CALLS_PER_RUN = 45
-MAX_HOUR_SEARCHES = 40
+MAX_CALLS_PER_RUN = 60
+MAX_HOUR_SEARCHES = 60
 MIN_PLAN_LEFT = 20
 
 log = logging.getLogger("serpapi")
@@ -175,6 +175,12 @@ def serpapi_usage() -> dict:
         u = _usage_locked()
         return {**u, "mode": mode(), "offline": offline.is_offline(), "calls_this_run": _run["live"], "cached_this_run": _run["cached"],
                 "skipped_this_run": _run["skipped"]}
+
+
+def run_counts() -> dict:
+    """This run's counters: {"live", "cached", "skipped"}."""
+    with _lock:
+        return dict(_run)
 
 
 def run_summary() -> str:

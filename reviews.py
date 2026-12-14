@@ -22,6 +22,7 @@ import cache
 import llm
 import offline
 import serp
+import settings
 from serp import SerpApiUnavailable, serpapi_usage  # noqa: F401  (re-exported for the UI)
 
 log = logging.getLogger("reviews")
@@ -82,7 +83,7 @@ def themes_for(concept: str) -> list[str]:
         "For reference, the boba list is: " + ", ".join(BOBA_THEMES) + ".",
         {"type": "object", "properties": {"themes": {"type": "array", "items": {"type": "string"}}},
          "required": ["themes"], "additionalProperties": False},
-        model=llm.EXTRACT_MODEL, effort="low", max_tokens=4000,
+        model=llm.EXTRACT_MODEL, effort="low", max_tokens=4000, stage="themes",
     )
     themes = []
     for t in out.get("themes") or []:
@@ -100,7 +101,24 @@ def find_places(concept: str, area: str, refresh: bool = False) -> list[dict]:
     """All places Google Maps returns (~20), in Google's order. The top DEEP_SET_SIZE by review count
     get deep=True. Google gives no price here; price comes from Yelp and menus."""
     q = f"{concept} in {area}, Seattle, WA"
-    data = serp.search({"engine": "google_maps", "type": "search", "q": q, "hl": "en"}, refresh=refresh)
+    params = {"engine": "google_maps", "type": "search", "q": q, "hl": "en"}
+    data = serp.search(params, refresh=refresh)
+
+    def unrated(d: dict) -> int:
+        return sum(1 for p in d.get("local_results") or [] if p.get("rating") is None)
+
+    # Google sometimes lists shops without their rating. When a quarter or more come back that way, ask once more
+    # and keep whichever answer rates more shops. A rating is never filled in from anywhere else.
+    found = len(data.get("local_results") or [])
+    if found and unrated(data) * settings.UNRATED_RETRY_SHARE_DEN >= found and not refresh and not offline.is_offline() \
+            and serp.mode() == "live":
+        try:
+            again = serp.search(params, refresh=True, keep=lambda d: d if unrated(d) < unrated(data) else data)
+            log.warning("Google Maps listed %d of %d shops without a rating; asked once more and got %d without",
+                        unrated(data), found, unrated(again))
+            data = again
+        except (SerpApiUnavailable, RuntimeError) as e:
+            log.warning("second Google Maps search skipped: %s", e)
     places = []
     for p in data.get("local_results") or []:
         gps = p.get("gps_coordinates") or {}
@@ -595,17 +613,20 @@ def analyze_reviews(name: str, reviews, topics: list[dict], themes: list[str] | 
 
     by_id, payload, key = _tag_request(name, text_reviews, themes)
     need = MIN_TAGGED_SHARE * len(by_id)
-    raw = None if refresh else cache.read("claude_analyze", key)
+    # with the handoff backend the answer files are the store: the 24 h cache is not read
+    raw = None if refresh or llm.backend() == "handoff" else cache.read("claude_analyze", key)
     if raw is not None and len(_tagged_ids(raw, by_id)) < need:
         raw = None  # never trust a short cached result
+    prompt = (f"Business: {name}\nAllowed themes: {', '.join(themes)}\n"
+              f"Allowed segments: {', '.join(SEGMENTS)}\n\n"
+              f"Reviews, newest first (JSON, one per line; {len(payload)} reviews, ids r1-r{len(payload)}):\n"
+              + "\n".join(json.dumps(p, ensure_ascii=False) for p in payload))
+    if raw is not None:      # a cached answer costs nothing now, and is still counted in the estimated cost per run
+        llm.log_estimate("tagging", llm.EXTRACT_MODEL, "low", ANALYZE_SYSTEM, prompt, _analyze_schema(themes), raw, cached=True)
     if raw is None:
-        prompt = (f"Business: {name}\nAllowed themes: {', '.join(themes)}\n"
-                  f"Allowed segments: {', '.join(SEGMENTS)}\n\n"
-                  f"Reviews, newest first (JSON, one per line; {len(payload)} reviews, ids r1-r{len(payload)}):\n"
-                  + "\n".join(json.dumps(p, ensure_ascii=False) for p in payload))
         for effort in ("low", "medium"):  # one retry at higher effort if Claude skips reviews
             out = llm.json_call(ANALYZE_SYSTEM, prompt, _analyze_schema(themes),
-                                model=llm.EXTRACT_MODEL, effort=effort, max_tokens=16000)
+                                model=llm.EXTRACT_MODEL, effort=effort, max_tokens=16000, stage="tagging")
             if raw is None or len(_tagged_ids(out, by_id)) > len(_tagged_ids(raw, by_id)):
                 raw = out
             if len(_tagged_ids(raw, by_id)) >= need:
@@ -623,7 +644,7 @@ def _pct(x) -> str:
 
 
 def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
-    """Google page 1 + Yelp reviews when matched; Google pages 1-2 when there is no Yelp match."""
+    """The newest Google reviews (settings.GOOGLE_REVIEW_PAGES pages) plus Yelp reviews when the shop is matched."""
     out = {"place": place, "notes": []}
     try:
         yelp = None
@@ -632,7 +653,7 @@ def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
                 yelp = fetch_yelp_reviews(place["yelp_place_id"], refresh=refresh)
             except (SerpApiUnavailable, RuntimeError) as e:
                 out["notes"].append(serp.scrub(f"Yelp reviews unavailable ({e}); using Google page 2"))
-        google = fetch_reviews(place["data_id"], pages=1 if yelp else 2, refresh=refresh)
+        google = fetch_reviews(place["data_id"], pages=settings.GOOGLE_REVIEW_PAGES, refresh=refresh)
         merged = merge_reviews(google, yelp)
         out["sources"] = merged["sources"]
         out["stats"] = review_stats(place, merged)

@@ -76,7 +76,8 @@ class TrimTest(unittest.TestCase):
 
     def test_a_place_with_no_popular_times_parses_to_none(self):
         kept = enrich.trim_place(load("serp_maps_place_no_popular_times.json"))
-        self.assertEqual(set(kept), {"title", "place_id", "price", "rating_summary", "hours", "extensions", "popular_times"})
+        self.assertEqual(set(kept), {"title", "place_id", "price", "rating", "reviews", "rating_summary", "hours", "extensions",
+                                     "popular_times"})
         self.assertIsNone(kept["popular_times"])
         self.assertIsNone(kept["price"])
         self.assertEqual(kept["extensions"], [])                                         # accessibility is not a group we keep
@@ -86,7 +87,8 @@ class TrimTest(unittest.TestCase):
         for gone in ("Made-up", "user_reviews", "most_relevant", "555-0101", "example.com", "images", "photos", " "):
             self.assertNotIn(gone, blob)
         self.assertIsNone(extras.shop_curve(kept))
-        self.assertEqual(enrich.trim_place({}), {"title": None, "place_id": None, "price": None, "rating_summary": [], "hours": None,
+        self.assertEqual(enrich.trim_place({}), {"title": None, "place_id": None, "price": None, "rating": None, "reviews": None,
+                                                 "rating_summary": [], "hours": None,
                                                  "extensions": [], "popular_times": None})
 
     def test_only_five_attribute_groups_are_kept(self):
@@ -106,7 +108,7 @@ class TrimTest(unittest.TestCase):
         self.assertEqual(out, written["data"])
         self.assertNotIn("user_reviews", json.dumps(written["data"]))
         self.assertEqual(enrich.WEEK, 7 * 24 * 3600)
-        self.assertEqual((serp.MAX_CALLS_PER_RUN, enrich.MAX_PLACE_LOOKUPS), (45, 22))
+        self.assertEqual((serp.MAX_CALLS_PER_RUN, enrich.MAX_PLACE_LOOKUPS), (60, 22))
 
 
 class ParsingTest(unittest.TestCase):
@@ -356,6 +358,51 @@ class LikeWithLikeTest(unittest.TestCase):
         sig = analyze.analyze(run)
         self.assertEqual(sig["busy_hours"]["shops_with_data"], 0)
         self.assertIsNone(sig["new_arrivals"])                    # no licenses stage in this run
+
+
+@unittest.skipUnless(ENGINE, "engine dependencies not installed")
+class RatingLookupTest(unittest.TestCase):
+    """A shop the map search lists without a rating is looked up by place id. Never guessed."""
+
+    def test_rating_comes_from_googles_figures_or_its_rating_summary(self):
+        self.assertEqual(enrich.listed_rating({"rating": 4.6, "reviews": 131}), (4.6, 131))
+        summary = [{"stars": 5, "amount": 60}, {"stars": 4, "amount": 30}, {"stars": 1, "amount": 10}]
+        self.assertEqual(enrich.listed_rating({"rating_summary": summary}), (4.3, 100))        # (300 + 120 + 10) / 100
+        for nothing in (None, {}, {"rating": 4.5}, {"rating_summary": []}, {"rating_summary": [{"stars": 5, "amount": 0}]}):
+            self.assertEqual(enrich.listed_rating(nothing), (None, None))
+
+    def test_unrated_shops_are_filled_and_a_shop_the_lookup_cannot_rate_stays_unrated(self):
+        universe = [{"name": "Rated", "place_id": "p1", "rating": 4.4, "review_count": 90},
+                    {"name": "Looked up", "place_id": "p2", "rating": None, "review_count": None},
+                    {"name": "Still unknown", "place_id": "p3", "rating": None, "review_count": None},
+                    {"name": "No id", "rating": None, "review_count": None}]
+        found = {"p2": {"rating": 4.2, "reviews": 234}, "p3": {"rating": None, "reviews": None, "rating_summary": []}}
+        asked = []
+
+        def search(params, refresh=False, ttl=None, keep=None):
+            asked.append((params["place_id"], refresh))
+            return found[params["place_id"]]
+
+        with mock.patch.dict(os.environ, {"BLOCKSCOUT_OFFLINE": "1"}), mock.patch.object(serp, "search", search):
+            filled = enrich.fill_ratings(universe)
+        self.assertEqual(filled, ["Looked up"])
+        self.assertEqual([(p["rating"], p["review_count"]) for p in universe], [(4.4, 90), (4.2, 234), (None, None), (None, None)])
+        self.assertEqual(universe[1]["rating_source"], enrich.SRC_RATING)
+        self.assertNotIn("rating_source", universe[0])
+        self.assertEqual(sorted(asked), [("p2", False), ("p3", False)])            # offline: no second, live lookup
+
+    def test_three_pages_of_google_reviews_per_read_shop(self):
+        import reviews
+        import settings
+        self.assertEqual(settings.GOOGLE_REVIEW_PAGES, 3)
+        calls = []
+        with mock.patch.object(reviews, "fetch_reviews", lambda data_id, pages=1, refresh=False: calls.append(pages) or
+                               {"source": "google", "source_label": "g", "reviews": [], "topics": [], "complete": True}), \
+                mock.patch.object(reviews, "fetch_yelp_reviews", lambda *a, **k: None), \
+                mock.patch.object(reviews, "analyze_reviews", lambda *a, **k: {}):
+            reviews.deep_dive({"name": "X", "data_id": "d1", "yelp_place_id": "y1"}, [], False)
+            reviews.deep_dive({"name": "Y", "data_id": "d2"}, [], False)
+        self.assertEqual(calls, [3, 3])                                              # with or without a Yelp match
 
 
 class PureTest(unittest.TestCase):

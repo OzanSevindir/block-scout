@@ -12,7 +12,7 @@ UW_CAL = "https://www.washington.edu/students/reg/2627cal.html"
 LOCAL_CALENDAR = [
     {"id": "uw_finals_autumn", "name": "UW autumn quarter finals", "kind": "finals", "demand_effect": "Students study late: more demand for late hours, caffeine and fast pickup",
      "start": "2026-12-12", "end": "2026-12-18", "source_url": UW_CAL},
-    {"id": "uw_winter_break", "name": "UW winter break", "kind": "break", "demand_effect": "Campus empties: walk-in traffic drops; locals and delivery matter more",
+    {"id": "uw_winter_break", "name": "UW winter break", "kind": "break", "demand_effect": "Many students leave: expect fewer walk-ins; locals and delivery matter more",
      "start": "2026-12-19", "end": "2027-01-03", "source_url": UW_CAL},
     {"id": "uw_winter_start", "name": "UW winter quarter starts", "kind": "quarter_start", "demand_effect": "Students return: a window to win new regulars",
      "start": "2027-01-04", "end": "2027-01-04", "source_url": UW_CAL},

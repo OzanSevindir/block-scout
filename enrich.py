@@ -38,6 +38,8 @@ SRC_BUSY = "Google Search knowledge panel, popular times (SerpApi)"
 SRC_FEATURES = "Google Maps place details (SerpApi)"
 SRC_LICENSES = "Seattle open data: Active Business License Tax Certificate"
 WEEK = 7 * cache.DAY
+SRC_RATING = "Google Maps place details (SerpApi)"
+MAX_RATING_LOOKUPS = 12           # shops the map search listed without a rating, looked up by place id
 MAX_PLACE_LOOKUPS = 22            # live place lookups per run, on top of serp.MAX_CALLS_PER_RUN for the run as a whole
 PANEL_LOCATION = "Seattle, Washington, United States"
 LICENSE_DATASET = "wnbq-64tb"
@@ -83,6 +85,8 @@ def trim_place(raw: dict) -> dict:
     summary = [{"stars": r.get("stars"), "amount": r.get("amount")} for r in pr.get("rating_summary") or []
                if isinstance(r, dict) and isinstance(r.get("stars"), int) and isinstance(r.get("amount"), int)]
     return {"title": pr.get("title"), "place_id": pr.get("place_id"), "price": pr.get("price"),
+            "rating": pr.get("rating") if isinstance(pr.get("rating"), (int, float)) else None,
+            "reviews": pr.get("reviews") if isinstance(pr.get("reviews"), int) else None,
             "rating_summary": summary, "hours": _clean(pr.get("hours")), "extensions": ext,
             "popular_times": _graph(pr.get("popular_times"))}
 
@@ -109,7 +113,47 @@ def place_params(place: dict) -> dict:
     return {"engine": "google_maps", "place_id": place["place_id"], "hl": "en"}
 
 
-def place_details(universe: list[dict], refresh: bool = False) -> dict:
+def listed_rating(place: dict | None) -> tuple[float | None, int | None]:
+    """(rating, number of ratings) from a place lookup: Google's own figures, else worked out from its rating
+    summary (how many 5-star, 4-star ... ratings there are). (None, None) when the lookup has neither."""
+    place = place or {}
+    if place.get("rating") is not None and place.get("reviews"):
+        return float(place["rating"]), int(place["reviews"])
+    rows = [r for r in place.get("rating_summary") or [] if r.get("amount")]
+    total = sum(r["amount"] for r in rows)
+    if not total:
+        return None, None
+    return round(sum(r["stars"] * r["amount"] for r in rows) / total, 1), total
+
+
+def fill_ratings(universe: list[dict], refresh: bool = False) -> list[str]:
+    """Google's map search sometimes lists a shop without its rating. For each such shop (MAX_RATING_LOOKUPS at
+    most) look the place up by its id and take the rating and the number of ratings from there: the same
+    source, never a guess. A shop the lookup cannot rate stays unrated. Returns the names that were filled."""
+    missing = [p for p in universe if p.get("rating") is None and p.get("place_id")][:MAX_RATING_LOOKUPS]
+
+    def one(p: dict) -> bool:
+        try:
+            place = serp.search(place_params(p), refresh=refresh, ttl=WEEK, keep=_stamped(trim_place))
+            rating, count = listed_rating(place)
+            if rating is None and not refresh and not offline.is_offline():      # a saved lookup with no rating: once more
+                rating, count = listed_rating(serp.search(place_params(p), refresh=True, ttl=WEEK, keep=_stamped(trim_place)))
+        except offline.OfflineError:
+            raise
+        except (serp.SerpApiUnavailable, RuntimeError) as e:
+            log.warning("rating lookup for %s skipped: %s", p.get("name"), serp.scrub(str(e)))
+            return False
+        if rating is None:
+            return False
+        p.update(rating=rating, review_count=count, rating_source=SRC_RATING)
+        return True
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        done = list(pool.map(one, missing))
+    return [p["name"] for p, ok in zip(missing, done) if ok]
+
+
+def place_details(universe: list[dict], refresh: bool = False, retry_missing_summary: bool = True) -> dict:
     """The "places" stage: a knowledge panel per shop in the area (most-reviewed first, MAX_PLACE_LOOKUPS at
     most), and Google Maps place details for the shops whose reviews we read."""
     inside = sorted((p for p in universe if p.get("in_area", True) and p.get("place_id")),
@@ -133,6 +177,11 @@ def place_details(universe: list[dict], refresh: bool = False) -> dict:
         if p.get("deep"):
             try:
                 row["place"] = serp.search(place_params(p), refresh=refresh, ttl=WEEK, keep=_stamped(trim_place))
+                if (not row["place"].get("rating_summary") and not refresh and retry_missing_summary
+                        and not offline.is_offline()):
+                    # a saved lookup that came back without the rating summary is asked for once more
+                    row["notes"].append("place details had no rating summary; looked up once more")
+                    row["place"] = serp.search(place_params(p), refresh=True, ttl=WEEK, keep=_stamped(trim_place))
             except offline.OfflineError:
                 raise
             except (serp.SerpApiUnavailable, RuntimeError) as e:

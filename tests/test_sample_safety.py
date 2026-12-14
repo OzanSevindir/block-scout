@@ -64,7 +64,7 @@ class CommittedSamplesTest(unittest.TestCase):
 
     def test_demo_sample_header(self):
         doc = load(DEMO)
-        self.assertEqual(doc["snapshot_date"], "2026-12-12")
+        self.assertEqual(doc["snapshot_date"], "2026-12-13")
         self.assertEqual(doc["note"], "Based on public reviews. A snapshot, not an endorsement or criticism.")
         self.assertEqual((doc["concept"], doc["area"]), ("bubble tea", "University District"))
 

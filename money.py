@@ -11,7 +11,8 @@ Inputs, each {id, label, value, unit, source_url, editable, note}:
   - from the run: drink_price (the price tip), open hours and days (the typical shop's posted hours);
   - from the law: hourly_wage (Seattle's minimum wage, the calendar entry in plays.py);
   - researched: ingredient_and_cup_cost, card_fee_pct, payroll_overhead_pct. A default is used only when two
-    independent sources agree (agreed_default); both are cited and the range they give is shown;
+    independent sources agree (agreed_default); both are cited and the range they give is shown. The default
+    is the middle of where they overlap, except ingredient_and_cup_cost, which takes the top of the range;
   - assumptions: staff_per_shift, late_extra_hours_per_day, labeled as such;
   - "your number": rent_per_month and other_fixed_per_month have no default. Without rent the daily
     break-even is not a number: its state is "add_rent".
@@ -57,7 +58,10 @@ YOUR_NUMBERS = {
 RESEARCHED = {
     "ingredient_and_cup_cost": {
         "step": 0.05, "fetched_at": "2026-12-13",
-        "note": "Two sources agree. These are wholesale prices, before waste and spills.",
+        # The plan is fresh-brewed tea and small-batch boba, which cost more than the powder-based drink behind the
+        # lower figures: the default is the top of what the two sources give, not the middle of where they overlap.
+        "use": "high",
+        "note": "The top of the range two sources give. Fresh-brewed tea and small-batch boba cost more than powder.",
         "sources": [
             {"title": "What is the product cost for boba tea? (BusinessDojo)",
              "url": "https://dojobusiness.com/blogs/news/boba-tea-food-cost", "low": 0.54, "high": 1.00,
@@ -156,7 +160,8 @@ def default_inputs(drink_price: float | None = None, typical_week: dict | None =
         elif key in RESEARCHED:
             hit = found[key]
             if hit:
-                row.update(value=hit["value"], origin="sources", note=RESEARCHED[key]["note"], sources=hit["sources"],
+                value = hit["high"] if RESEARCHED[key].get("use") == "high" else hit["value"]
+                row.update(value=value, origin="sources", note=RESEARCHED[key]["note"], sources=hit["sources"],
                            source_url=hit["sources"][0]["url"], range={"low": hit["low"], "high": hit["high"]},
                            fetched_at=RESEARCHED[key]["fetched_at"])
             else:

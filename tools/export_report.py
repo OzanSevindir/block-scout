@@ -1,6 +1,6 @@
 """Build the report for a sample and export it with its JSON Schema.
 
-  samples/{name}.json  +  samples/{name}.plain.json (hand-written words, optional)
+  samples/{name}.json (its plain stage holds the words the engine wrote; samples/{name}.plain.json overrides it, optional)
       ->  samples/{name}.report.json     the ReportView the screens render
       ->  schema/report.schema.json      the contract (TypeScript types are generated from it)
 
@@ -51,10 +51,11 @@ def build(sample_path: str) -> tuple[vm.ReportView, dict, list[str]]:
     """The view, its JSON form, and every problem that should stop an export."""
     sample = load(sample_path)
     plain_path, _ = paths(sample_path)
-    plain = load(plain_path) if os.path.exists(plain_path) else None
+    # the words: a plain file next to the sample if there is one, else the block the engine wrote into the run
+    plain = load(plain_path) if os.path.exists(plain_path) else vm.saved_plain(sample)
     view = vm.build_report_view(sample, plain)
     data = view.model_dump(mode="json")
-    problems = (vm.plain_digit_problems(plain) + vm.copy_problems(view)
+    problems = (vm.plain_digit_problems(plain) + vm.plain_rule_problems(plain, vm.Facts(sample)) + vm.copy_problems(view)
                 + ["excerpt not in the sample: " + e for e in vm.foreign_excerpts(view, sample)]
                 + vm.ungrounded_numbers(view, sample) + safety.problems(data))
     return view, data, problems
@@ -74,7 +75,8 @@ def main() -> int:
     if not args.quiet:
         print(vm.render_text(view))
         print()
-    words = "hand-written plain copy" if os.path.exists(plain_path) else "Python templates"
+    words = ("a plain file" if os.path.exists(plain_path) else "engine-written plain copy" if vm.saved_plain(load(args.sample))
+             else "Python templates")
     print(f"Report built from samples/{os.path.basename(args.sample)} ({words}).")
     if problems:
         print(f"NOT WRITTEN: {len(problems)} problem(s)")

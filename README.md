@@ -37,7 +37,12 @@ Screenshots are taken in demo mode by `tools/shoot.py` (Playwright, headless Chr
    - Tavily **Monitor**: the "Check rivals now" button, which pulls the past week's news per rival.
 2. **Understand** (Claude Sonnet 5.5): tags every review with themes, sentiment, wishes and customer segments, and reads menu pages for benchmark prices and signature items.
 3. **Compute** (Python, `analyze.py` and `stakes.py`): every count, the area's edge, the rating x review-volume quadrant, the price ladder, the late-hours gap, balanced complaint and praise shares, how sure each claim is, rival status with fluke odds, stars at stake (what a complaint costs), and which plays' conditions are met. This step is pure: it reads a saved run and calls nothing.
-4. **Decide** (Claude Opus 5.5): verdict, positioning, 4Ps, ERRC (eliminate / reduce / raise / create), win plays adapted from a 14-play catalog plus one original idea, and 3 weekly moves with an Instagram caption and an in-store sign.
+4. **Test and decide** (Claude Opus 5.5, with Python in between):
+   - **Facts table** (`facts.py`): every number the report can state becomes a fact with an id, its value, how much is behind it and how sure we are (Strong, Fair or Thin).
+   - **Hunches.** Claude proposes 3 or 4 beliefs the plan would lean on, each with 1 to 3 checks from a fixed menu (`checks.py`: busy hours, the late check, mentions, stars at stake, price position, new arrivals, the calendar) and a line on what changes if it fails. Python runs the checks. Claude then rules each hunch holds, mixed or doesn't hold in one sentence that cites fact ids; Python rejects any id that does not exist. No web access in either call.
+   - **Strategy.** Verdict, positioning, 4Ps, ERRC (eliminate / reduce / raise / create) and win plays adapted from a 14-play catalog, which is a starting point, not a limit. An original "Claude's idea" play is kept only when it cites a hunch that holds.
+   - **Moves.** 3 weekly moves with an Instagram caption and an in-store sign.
+   - **Plain report.** Claude writes the verdict sentence, three reasons, recipe, watch-outs, price tip, rival lines and caption titles, naming a fact id wherever a number goes. Python fills the numbers in and checks the copy; a rejection goes back with the problems listed.
 5. **Show** (Streamlit): two tabs, **Open a business** (the market report) and **Run your business** (rival watch, coming-up calendar, this week's moves).
 
 ## Trust
@@ -136,6 +141,8 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 | `extras.py` | Pure Python: busy hours, feature counts and new arrivals from those two stages |
 | `stakes.py` | Pure Python: stars at stake per theme (review table, ridge fit with shop fixed effects, bootstrap range, groups) |
 | `money.py` | Pure Python: the money check (inputs with their sources, break-even drinks, the late-hour bar). Twin: `web/lib/money.ts` |
+| `facts.py` | Pure Python: the facts table, every number the report can state, by id, with how sure we are |
+| `checks.py` | Pure Python: the check menu that tests a hunch against a saved run |
 | `settings.py` | Every tunable number of the analysis: radius, review window, dip thresholds, stars-at-stake thresholds |
 | `reviews.py` | Google + Yelp universe, reviews, stats, Claude review tagging |
 | `plays.py` | Local calendar, play catalog, play conditions |
@@ -169,7 +176,7 @@ python tools/make_sample.py            # newest run in runs/block_scout/ -> samp
 python -m unittest discover -s tests   # offline guard + sample safety
 ```
 
-- **Kept:** aggregates, scores, prices, hours, coordinates, themes, counts, source links (title and URL), and Claude's analysis, strategy and moves.
+- **Kept:** aggregates, scores, prices, hours, coordinates, themes, counts, source links (title and URL), the facts table, the tested hunches, Claude's analysis, strategy, moves and plain report, and the estimated cost per run.
 - **Review text:** at most 3 excerpts per rival and 1 per insight, each at most 25 words, with its source (Google or Yelp) and month. No reviewer names, no review IDs. Excerpts about a person, staff conduct or hygiene are never picked.
 - **Dropped:** raw reviews, per-review tags, raw Tavily page text, rival-check news, internal IDs and API metadata.
 
@@ -184,7 +191,8 @@ python tools/export_report.py          # samples/*.report.json + schema/report.s
 - **Plain words.** Marketing terms (4P, ERRC, KPI and the like) appear only under `for_marketers`. Sentences stay under 20 words, and headline numbers come with a comparison ("only 3 of 19 shops").
 - **Proof.** Every claim carries its counts and source links, how sure we are (Strong, Fair or Thin), a 90% range on shares, and an excerpt when the sample holds one. The report never contains an excerpt that is not in the sample.
 - **Fairness.** Each shop shows what people love before what they complain about. Alerts and complaint lists never mention people, staff or hygiene.
-- **Words and facts are separate.** Counts, prices and excerpts always come from the run. The wording comes from Python templates, or from a `plain` block when there is one: `samples/bubble-tea-university-district.plain.json` is the hand-written copy for the sample. Plain copy never types a number: it uses named slots ("only {late_weeknight} of {hours_shops} shops") that `viewmodel.slots()` fills from the run, and the export fails on any digit typed by hand.
+- **Words and facts are separate.** Counts, prices and excerpts always come from the run. The wording comes from the run's `plain` stage, which Claude writes and Python checks, or from Python templates when a run has none. Plain copy never types a number: it names a fact ("only {late_weeknight} of {hours_shops} shops") and `viewmodel.slots()` fills it from the facts table. The export fails on any typed digit, on anything about people, staff or hygiene, on a rival named in customer-facing copy, on a Thin fact outside a hedged watch-out, and on a group label for a theme whose group hinges on a threshold. `prompts/plain_style_example.json` is the hand-written copy from an earlier sample, kept as the style example the writer is shown.
+- **Hunches and cost.** The report lists each tested hunch with its ruling and the facts behind it, and "Estimated cost per run at API prices": tokens per step priced at list prices (Opus 5.5 $4 and $20, Sonnet 5.5 $2 and $10 per million input and output tokens). It is an estimate of what a run costs, not money spent; where token counts were not reported they are estimated from the length of the text.
 
 Every sample carries a `snapshot_date` and the note "Based on public reviews. A snapshot, not an endorsement or criticism." The tool refuses to write a file that fails the safety checks, and the tests fail on raw review arrays, reviewer names, emails, or anything that looks like an API key or token.
 

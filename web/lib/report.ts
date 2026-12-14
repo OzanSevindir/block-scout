@@ -49,6 +49,11 @@ export interface ReportView {
   features: Features;
   new_arrivals: NewArrivals;
   money_check: MoneyCheck;
+  /**
+   * Beliefs the plan leans on, each tested against the data.
+   */
+  hunches: Hunch[];
+  how_it_works: HowItWorks;
   this_week: ThisWeek;
   proof: PageProof;
   for_marketers: ForMarketers;
@@ -691,6 +696,84 @@ export interface LateEvidence {
   mentions_sentence: string | null;
   open_late_sentence: string | null;
   sources: DataSource[];
+}
+/**
+ * A belief the plan leans on: Claude proposed it, Python ran the checks, Claude ruled on the results.
+ */
+export interface Hunch {
+  id: string;
+  hunch: string;
+  why_it_matters: string;
+  /**
+   * Starts "If this fails, the plan changes by".
+   */
+  if_fails: string;
+  verdict: "holds" | "mixed" | "doesnt_hold";
+  verdict_label: string;
+  /**
+   * One plain sentence; its numbers are the facts in cited.
+   */
+  ruling: string;
+  cited: FactRef[];
+  checks: HunchCheck[];
+}
+/**
+ * A number the report states, by name, with how sure we are.
+ */
+export interface FactRef {
+  id: string;
+  /**
+   * As it reads in a sentence, e.g. "18 of every 100".
+   */
+  text: string;
+  meaning: string;
+  how_sure: ("strong" | "fair" | "thin") | null;
+}
+export interface HunchCheck {
+  /**
+   * Which check from the menu Python ran.
+   */
+  check: string;
+  /**
+   * What the check answers, in words.
+   */
+  asked: string;
+  /**
+   * What it was asked about: days, hours, a theme, words to look for.
+   */
+  args: CheckArg[];
+  facts: FactRef[];
+}
+export interface CheckArg {
+  name: string;
+  values: string[];
+}
+export interface HowItWorks {
+  steps: string[];
+  cost: CostReceipt;
+}
+/**
+ * What a run like this would cost at API list prices. An estimate of cost per run, never money spent.
+ */
+export interface CostReceipt {
+  available: boolean;
+  /**
+   * Always "Estimated cost per run at API prices".
+   */
+  label: string;
+  note: string;
+  lines: CostLine[];
+  input_tokens: number;
+  output_tokens: number;
+  total_usd: number | null;
+}
+export interface CostLine {
+  step: string;
+  model: string;
+  calls: number;
+  input_tokens: number;
+  output_tokens: number;
+  cost_usd: number | null;
 }
 export interface ThisWeek {
   /**

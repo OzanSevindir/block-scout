@@ -38,7 +38,11 @@ NAME_KEYS = {"user", "username", "user_name", "user_id", "user_link", "author", 
 META_KEYS = {"usage", "timings", "started_at", "api_key", "search_metadata", "search_parameters", "request_id",
              "credits", "plan_searches_left", "this_hour_searches", "input_tokens", "output_tokens",
              "response_time", "errors", "search_error", "serpapi", "tavily"}
-ALLOWED_ID_KEYS = {"id", "play_id", "opportunity_id"}
+ALLOWED_ID_KEYS = {"id", "play_id", "opportunity_id", "hunch_id", "fact_ids"}
+# The cost receipt is public on purpose: "estimated cost per run at API prices". Its token counts are estimates of
+# what a run would use, not an account's usage, and are allowed only inside the receipt.
+RECEIPT_PATH = re.compile(r"\.(cost_receipt|cost)(\.|\[|$)")
+RECEIPT_FIELDS = {"input_tokens", "output_tokens"}
 SENSITIVE_PARAMS = re.compile(r"key|token|secret|passw|auth|signature|session|credential|^sig$", re.I)
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
@@ -123,6 +127,13 @@ def _check_string(s: str, where: str, out: list[str]) -> None:
         out.append(f"{where}: looks like a key, token or internal ID ({hit})")
 
 
+def url_problems(url: str) -> list[str]:
+    """Why a link may not be published as it is (an opaque token, a credential, a key-like id). Empty = fine."""
+    out: list[str] = []
+    _check_string(url, "url", out)
+    return out
+
+
 def _check_excerpt(x: dict, where: str, out: list[str]) -> None:
     extra = set(x) - EXCERPT_KEYS
     if extra:
@@ -181,11 +192,11 @@ def problems(doc) -> list[str]:
                 out.append(f"{where}: quote outside an excerpt")
             for k, v in x.items():
                 kl, here = str(k).lower(), f"{where}.{k}"
-                if kl in RAW_KEYS and not (isinstance(v, (int, float)) and not isinstance(v, bool)):
-                    out.append(f"{here}: raw-material field")     # a plain count ("reviews": 1201) is not raw material
+                if kl in RAW_KEYS and v is not None and not (isinstance(v, (int, float)) and not isinstance(v, bool)):
+                    out.append(f"{here}: raw-material field")     # a plain count ("reviews": 1201) or an unknown one (null) is not raw material
                 if kl in NAME_KEYS:
                     out.append(f"{here}: reviewer identity field")
-                if kl in META_KEYS:
+                if kl in META_KEYS and not (kl in RECEIPT_FIELDS and RECEIPT_PATH.search(where)):
                     out.append(f"{here}: API or run metadata field")
                 if re.search(r"_ids?$", kl) and kl not in ALLOWED_ID_KEYS:
                     out.append(f"{here}: internal ID field")

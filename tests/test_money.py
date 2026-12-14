@@ -148,7 +148,8 @@ class DefaultsTest(unittest.TestCase):
 
     def test_the_three_researched_defaults_cite_two_sites_and_a_range(self):
         rows = {r["id"]: r for r in money.default_inputs(6.25, {"shops": 19, "hours_per_day": 10.0, "days_per_week": 7})}
-        want = {"ingredient_and_cup_cost": (0.65, 0.54, 1.0), "card_fee_pct": (3.0, 2.5, 3.5), "payroll_overhead_pct": (10.0, 8, 14)}
+        # ingredient and cup: the top of the sourced range (fresh-brewed tea and small-batch boba cost more than powder)
+        want = {"ingredient_and_cup_cost": (1.0, 0.54, 1.0), "card_fee_pct": (3.0, 2.5, 3.5), "payroll_overhead_pct": (10.0, 8, 14)}
         for key, (value, low, high) in want.items():
             r = rows[key]
             self.assertEqual((r["value"], r["range"]), (value, {"low": low, "high": high}), key)
@@ -157,9 +158,17 @@ class DefaultsTest(unittest.TestCase):
             self.assertEqual(len({money.site(s["url"]) for s in r["sources"]}), 2, key)
             self.assertEqual(r["source_url"], r["sources"][0]["url"])
             self.assertTrue(low <= r["value"] <= high)
-            for s in money.RESEARCHED[key]["sources"]:                     # the value is inside what each cited page states
-                self.assertTrue(s["low"] <= r["value"] <= s["high"], (key, s["url"]))
+            for s in money.RESEARCHED[key]["sources"]:
                 self.assertTrue(s["url"].startswith("https://") and s["says"])
+            agreed = money.agreed_default(money.RESEARCHED[key]["sources"], money.RESEARCHED[key]["step"])
+            if money.RESEARCHED[key].get("use") == "high":                 # the top of what the two sources give
+                self.assertEqual((key, r["value"]), ("ingredient_and_cup_cost", agreed["high"]))
+                self.assertEqual(agreed["value"], 0.65)                    # the middle of the overlap, which powder-based drinks cost
+                self.assertIn("Fresh-brewed tea and small-batch boba cost more than powder", r["note"])
+            else:                                                          # the middle of where they overlap, inside both
+                self.assertEqual(r["value"], agreed["value"])
+                for s in money.RESEARCHED[key]["sources"]:
+                    self.assertTrue(s["low"] <= r["value"] <= s["high"], (key, s["url"]))
 
     def test_no_default_when_the_sources_stop_agreeing(self):
         spec = copy.deepcopy(money.RESEARCHED)
@@ -251,7 +260,7 @@ class PureTest(unittest.TestCase):
                 mock.patch.object(socket, "getaddrinfo", side_effect=boom):
             rows = money.default_inputs(6.25, {"shops": 19, "hours_per_day": 10.0, "days_per_week": 7})
             out = money.money_check(rows)
-        self.assertEqual((out["status"], out["margin_per_drink"], out["late_hour_break_even_drinks"]), ("add_rent", 5.41, 9))
+        self.assertEqual((out["status"], out["margin_per_drink"], out["late_hour_break_even_drinks"]), ("add_rent", 5.06, 10))        # 6.25 - 1.00 - 0.1875 = 5.0625; 48.708 / 5.0625 = 9.6
 
     def test_money_imports_nothing_that_calls_out(self):
         allowed = {"money.py": {"__future__", "math", "datetime", "urllib", "json", "plays"}, "plays.py": {"__future__", "datetime"}}

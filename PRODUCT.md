@@ -80,7 +80,7 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 ## Evidence on Hand
 
 - `samples/bubble-tea-university-district.report.json`: the full sample report (19 shops inside the area's edge and 1 nearby, 303 reviews read from 6 of them, 136 counted in the market numbers, 18 review excerpts).
-- `samples/bubble-tea-university-district.plain.json`: the hand-written plain copy.
+- The sample's `plain` stage: the plain copy the engine wrote and checked. `prompts/plain_style_example.json` is the earlier hand-written copy, kept as the style example.
 - `schema/report.schema.json`: the contract.
 - `docs/screenshots/`: the hackathon Streamlit app, kept as history, not as a design reference.
 
