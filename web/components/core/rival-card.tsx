@@ -1,0 +1,214 @@
+// A rival, fairly told: the public figures first, what people love before what they complain about,
+// its last 30 days with the odds that a dip is a fluke, and up to three short review excerpts.
+import type { ReactNode } from "react";
+import { Clock, ExternalLink, Heart, MapPin, MessageCircle, Star, Tag } from "lucide-react";
+import type { NearbyShop, Rival, RivalGroup as Group } from "@/lib/report";
+import { count, oneDecimal, sentenceCase } from "@/lib/format";
+import { StatChip, StatusBadge } from "@/components/core/chips";
+import { QuoteCard } from "@/components/core/quote-card";
+import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+
+function mapLink(links: { title: string; url: string }[]) {
+  return links.find((l) => /google maps/i.test(l.title)) ?? links[0] ?? null;
+}
+
+export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { rival: Rival | null; groupLabel?: string } & StateProps) {
+  const state = stateView({
+    status: rival ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "this shop",
+    errorBody: "The other shops are still listed. Try again to see this one.",
+    lines: 5,
+    emptyTitle: "No shop to show",
+    emptyBody: "Shops appear here once the map search has listed them.",
+  });
+  if (state || !rival) return state;
+  const read = rival.depth === "read";
+  // "$6.77 (own menu)" -> the figure and the note beside it; a price in another shape is shown whole
+  const price = rival.price ? (rival.price.match(/^(\$[\d.,]+)\s*(.*)$/) ?? ["", rival.price, ""]) : null;
+  const map = mapLink(rival.links);
+  return (
+    <Sheet as="article">
+      <h3 className="text-h3 [overflow-wrap:anywhere]">{rival.name}</h3>
+      {groupLabel ? <p className="mt-1 text-ink-muted">{groupLabel}</p> : null}
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <li>
+          <StatChip icon={Star} value={rival.stars === null ? null : oneDecimal(rival.stars)} label={rival.reviews === null ? "stars" : `stars from ${count(rival.reviews)} Google reviews`} />
+        </li>
+        <li>
+          {price ? (
+            <span className="inline-flex items-center gap-1.5">
+              <Tag aria-hidden="true" className="size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
+              <span className="[overflow-wrap:anywhere]">
+                <span className="figure font-medium">{price[1]}</span>
+                {price[2] ? <span className="text-ink-muted"> {price[2]}</span> : null}
+              </span>
+            </span>
+          ) : (
+            <StatChip icon={Tag} value={null} />
+          )}
+        </li>
+        <li className="inline-flex items-center gap-1.5">
+          <Clock aria-hidden="true" className="size-4 text-ink-muted" strokeWidth={1.75} />
+          {rival.open_late === null ? <span className="text-ink-muted">Hours not known</span> : rival.open_late ? "Open past 10 PM" : "Closes by 10 PM"}
+        </li>
+        {rival.distance_text ? (
+          <li className="inline-flex items-center gap-1.5">
+            <MapPin aria-hidden="true" className="size-4 text-ink-muted" strokeWidth={1.75} />
+            {rival.distance_text}
+          </li>
+        ) : null}
+      </ul>
+
+      {read ? (
+        <>
+          <div className="ruled mt-5 grid gap-x-8 sm:grid-cols-2">
+            <div className="py-4">
+              <p className="label inline-flex items-center gap-1.5">
+                <Heart aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                What people love
+              </p>
+              {rival.loves.length > 0 ? (
+                <ul className="mt-2 grid gap-1.5">
+                  {rival.loves.map((x) => (
+                    <li key={x} className="[overflow-wrap:anywhere]">{sentenceCase(x)}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-ink-muted">Nothing came up often enough to name.</p>
+              )}
+            </div>
+            <div className="ruled py-4 sm:border-t-0">
+              <p className="label inline-flex items-center gap-1.5">
+                <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                What they complain about
+              </p>
+              {rival.complaints.length > 0 ? (
+                <ul className="mt-2 grid gap-1.5">
+                  {rival.complaints.map((x) => (
+                    <li key={x} className="[overflow-wrap:anywhere]">{sentenceCase(x)}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-ink-muted">No complaint came up often enough to name.</p>
+              )}
+            </div>
+          </div>
+          <div className="ruled grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[10rem_1fr]">
+            <p className="label">Last 30 days</p>
+            <div className="min-w-0">
+              <StatusBadge value={rival.status} label={rival.status_label} flukeLine={rival.fluke?.sentence ?? null} />
+              {!rival.fluke ? <p className="mt-1.5 text-small text-ink-muted">{rival.status_plain}</p> : null}
+            </div>
+          </div>
+          {rival.excerpts.length > 0 ? (
+            <ul className="ruled grid gap-4 py-4">
+              {rival.excerpts.map((e) => (
+                <li key={e.text}>
+                  <QuoteCard excerpt={e} variant="inline" />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {rival.window ? <p className="ruled py-3 text-small text-ink-muted">We counted {rival.window.text.charAt(0).toLowerCase() + rival.window.text.slice(1)}</p> : null}
+        </>
+      ) : (
+        <p className="ruled mt-5 py-4 text-ink-muted">{rival.status_plain}</p>
+      )}
+      {map ? (
+        <p className="ruled pt-3">
+          <a href={map.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-1.5">
+            {map.title}
+            <ExternalLink aria-hidden="true" className="size-3.5 text-ink-muted" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
+      ) : null}
+    </Sheet>
+  );
+}
+
+/** A group of shops by how popular and how well rated: its name, what puts a shop in it, and the shops. */
+export function RivalGroup({ group, children, status = "ready", onRetry }: { group: Group | null; children?: ReactNode } & StateProps) {
+  const state = stateView({
+    status: group ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "this group of shops",
+    emptyTitle: "No shops in this group",
+    emptyBody: "Every listed shop falls in another group.",
+    framed: false,
+  });
+  if (state || !group) return state;
+  return (
+    <section className="min-w-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-h2">{group.label}</h3>
+        <p className="text-ink-muted">
+          <span className="figure font-medium text-ink">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
+        </p>
+      </div>
+      <p className="mt-1 max-w-[65ch] text-ink-muted">{group.meaning}</p>
+      {group.count === 0 ? (
+        <EmptyState title="No shops in this group" className="mt-4">
+          Every listed shop falls in another group.
+        </EmptyState>
+      ) : (
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">{children}</div>
+      )}
+    </section>
+  );
+}
+
+type Row = Pick<Rival | NearbyShop, "id" | "name" | "stars" | "reviews" | "distance_text" | "links">;
+
+/** The shops we listed but did not read, as compact rows: name, rating, distance, a map link. */
+export function MoreShopsList({
+  shops,
+  title,
+  note,
+  status = "ready",
+  onRetry,
+}: { shops: Row[]; title: string; note?: string } & StateProps) {
+  const state = stateView({
+    status: shops.length > 0 ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "the list of shops",
+    lines: 4,
+    emptyTitle: "No other shops listed",
+    emptyBody: "The map search listed no shop beyond the ones above.",
+  });
+  if (state) return state;
+  return (
+    <Sheet>
+      <h3 className="text-h3">{title}</h3>
+      {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
+      <ul className="mt-4">
+        {shops.map((s) => {
+          const map = mapLink(s.links);
+          return (
+            <li key={s.id} className="ruled grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-2.5">
+              <div className="min-w-0">
+                <p className="font-medium [overflow-wrap:anywhere]">{s.name}</p>
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-ink-muted">
+                  <StatChip icon={Star} value={s.stars === null ? null : oneDecimal(s.stars)} label={s.reviews === null ? undefined : `(${count(s.reviews)})`} />
+                  <span className="inline-flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                    <MapPin aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
+                    {s.distance_text ?? "Distance not known"}
+                  </span>
+                </p>
+              </div>
+              {map ? (
+                <a href={map.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-1.5" aria-label={`${s.name} on the map (opens in a new tab)`}>
+                  Map
+                  <ExternalLink aria-hidden="true" className="size-3.5 text-ink-muted" />
+                </a>
+              ) : (
+                <span className="text-ink-muted">No link</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </Sheet>
+  );
+}

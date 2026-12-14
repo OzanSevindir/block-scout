@@ -1,0 +1,115 @@
+// "Why we say this": the proof behind a claim, one tap away and opened in place.
+// A native <details>, so it works without script, with the keyboard, and when printed.
+import { ChevronDown, ExternalLink } from "lucide-react";
+import type { DataSource, Proof, SourceLink } from "@/lib/report";
+import { cx, dayLabel } from "@/lib/format";
+import { HowSureChip } from "@/components/core/chips";
+import { QuoteCard } from "@/components/core/quote-card";
+import { EmptyState, ErrorState, SkeletonBlock, type StateProps } from "@/components/core/states";
+
+type AnySource = SourceLink | DataSource;
+
+/** Where the numbers come from: a link per source, with the day it was fetched when the report knows it. */
+export function SourceList({
+  sources,
+  status = "ready",
+  onRetry,
+  className,
+}: { sources: AnySource[]; className?: string } & StateProps) {
+  if (status === "loading") return <SkeletonBlock lines={2} label="the sources" className={className} />;
+  if (status === "error")
+    return (
+      <ErrorState bare title="We could not load the sources." onRetry={onRetry} className={className}>
+        The claim above still stands. Try again to see where it comes from.
+      </ErrorState>
+    );
+  if (status === "empty" || sources.length === 0)
+    return (
+      <EmptyState bare title="No source links for this" className={className}>
+        This number was counted from the shops listed in the report.
+      </EmptyState>
+    );
+  return (
+    <ul className={cx("min-w-0", className)}>
+      {sources.map((s, i) => {
+        const title = "title" in s ? s.title : s.name;
+        const fetched = "fetched_at" in s ? dayLabel(s.fetched_at) : null;
+        return (
+          <li key={`${title}-${i}`} className="ruled flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
+            {s.url ? (
+              <a href={s.url} target="_blank" rel="noreferrer" className="link inline-flex min-w-0 items-baseline gap-1.5 [overflow-wrap:anywhere]">
+                {title}
+                <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 translate-y-0.5 text-ink-muted" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : (
+              <span className="min-w-0 [overflow-wrap:anywhere]">{title}</span>
+            )}
+            {fetched ? <span className="text-small text-ink-faint">Fetched {fetched}</span> : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function ProofDrawer({
+  proof,
+  label = "Why we say this",
+  defaultOpen = false,
+  status = "ready",
+  onRetry,
+  className,
+}: {
+  proof: Proof | null;
+  label?: string;
+  defaultOpen?: boolean;
+  className?: string;
+} & StateProps) {
+  const firstRange = proof?.counts.find((c) => c.range)?.range?.text ?? null;
+  return (
+    <details open={defaultOpen} className={cx("group ruled min-w-0", className)}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 font-medium [&::-webkit-details-marker]:hidden">
+        <span className="link">{label}</span>
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-ink-muted transition-transform duration-200 ease-expo group-open:rotate-180" />
+      </summary>
+      <div className="drawer-body pb-2">
+        {status === "loading" ? (
+          <SkeletonBlock lines={3} label="the proof" />
+        ) : status === "error" ? (
+          <ErrorState bare title="We could not load the proof." onRetry={onRetry}>
+            The claim above still stands. Try again to see what it rests on.
+          </ErrorState>
+        ) : status === "empty" || !proof ? (
+          <EmptyState bare title="No proof recorded for this">This line is advice, not a count from the data.</EmptyState>
+        ) : (
+          <>
+            <p className="text-ink-muted">{proof.summary}</p>
+            {proof.how_sure ? (
+              <div className="mt-3">
+                <HowSureChip sure={proof.how_sure} range={firstRange} />
+              </div>
+            ) : null}
+            {proof.counts.length > 0 ? (
+              <ul className="mt-3">
+                {proof.counts.map((c) => (
+                  <li key={c.text} className="ruled py-2.5">
+                    <span className={c.raw ? "text-ink-muted" : ""}>{c.text}.</span>
+                    {c.range ? <span className="text-ink-muted"> {c.range.text}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {proof.excerpts[0] ? <QuoteCard excerpt={proof.excerpts[0]} variant="inline" className="ruled mt-0 pt-4" /> : null}
+            {proof.sources.length > 0 ? (
+              <>
+                <p className="label mt-4">Sources</p>
+                <SourceList sources={proof.sources} className="mt-1" />
+              </>
+            ) : null}
+          </>
+        )}
+      </div>
+    </details>
+  );
+}

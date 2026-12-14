@@ -14,14 +14,17 @@ Next.js (App Router), TypeScript, Tailwind, shadcn/ui and lucide-react in `web/`
 
 Independent shop owners and people thinking about opening a shop. They are not analysts and have no marketing training. They read the report on a phone and on a laptop about equally, so neither size leads.
 
-Their job has two parts:
+Their jobs:
 
 1. **Decide whether and how to open.** "Should I open a bubble tea shop in the University District, and what would make it work?"
-2. **Keep up with rivals once open.** "What changed near me this week, and what should I do about it?"
+2. **Choose where to open.** "Which Seattle neighborhood fits my idea best, and how much does that depend on what I care about?"
+3. **Know what costs stars.** "Which complaints go with lower ratings here, so I fix the ones that matter first?"
+4. **Check the money.** "What does one drink leave, and how many drinks a day cover my costs?"
+5. **Keep up with rivals once open.** "What changed near me this week, and what should I do about it?"
 
 ## Product Purpose
 
-Block Scout is local market intelligence for Seattle small businesses. Given a business idea and a neighborhood, it lists the competing shops, reads their public Google and Yelp reviews, checks menus and prices, and answers the owner's question first: go, go with a twist, or do not go, with the reasons and a short recipe for what to do. After opening, it gives a weekly brief: what is coming up, which rivals are slipping or rising, and ready-to-post copy.
+Block Scout is local market intelligence for Seattle small businesses. Given a business idea and a neighborhood, it lists the competing shops, reads their public Google and Yelp reviews, checks menus and prices, and answers the owner's question first: go, go with a twist, or do not go, with the reasons and a short recipe for what to do. It shows what a complaint goes with in stars, tests the hunches the plan leans on, and gives a money check the owner can fill with their own numbers. A second page compares neighborhoods for the same idea. After opening, it gives a weekly brief: what is coming up, which rivals are slipping or rising, and ready-to-post copy.
 
 Success is an owner who can explain the verdict in their own words, knows the three or four things to do first, and trusts the report because every claim shows where it came from.
 
@@ -33,23 +36,26 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 - The owner arrives with one question and wants the answer before the analysis.
 - The report is a snapshot of one week. It names the week it describes.
-- The demo is a shipped sample: bubble tea in the University District, snapshot 2026-12-12. Live runs come later through an API.
+- The demo is a shipped sample: bubble tea in the University District, snapshot 2026-12-13, with a neighborhood scan for the same idea. Live runs come later through an API.
 - Real businesses are named. The report is read by owners who may know those rivals personally.
 
 ## Capabilities and Constraints
 
-**The contract.** The web app renders one object and nothing else: `ReportView` (defined in `viewmodel.py`, typed in `web/lib/report.ts`, sample at `web/public/samples/*.report.json`). It holds the verdict, three reasons, the recipe, watch-outs, a price tip, the rivals, what customers say, this week, the proof, and a `for_marketers` block.
+**The contracts.** The web app renders two objects and nothing else. `ReportView` (defined in `viewmodel.py`, typed in `web/lib/report.ts`, sample at `web/public/samples/*.report.json`) holds one neighborhood's report: the verdict and its clauses, three reasons, the recipe, watch-outs, a price tip, the rivals, what customers say, what costs stars, busy hours, new arrivals, the money check, the tested hunches, this week, the proof, and a `for_marketers` block. `WhereView` (defined in `whereview.py`, typed in `web/lib/where.ts`, sample at `web/public/samples/*.where.json`) holds the neighborhood comparison: measures, scores, a default ranking, stability, a take per neighborhood and the best fit.
 
-**The screens (provisional).** The plan file `build/portfolio/UX-REDESIGN-PLAN.md` was not in the repo when this was written, so this list is derived from the contract and still needs the owner's confirmation:
+**The screens.**
 
-1. Verdict: the question, the answer, and how sure we are.
-2. Why: the three reasons, each with a number and its proof.
-3. The recipe: three to five steps, what to do first, and how to measure each.
-4. Watch-outs and price: what could go wrong, and what to charge.
-5. Rivals: the map and a card per shop, grouped by how popular and how well rated.
-6. Customers: what people love, what they complain about, what they wish for, and who comes.
-7. This week: the calendar, rival alerts, and captions ready to post.
-8. Proof and for marketers: sources, how we did it, and the marketing terms for those who want them.
+1. **Home.** What Block Scout does, the idea and the neighborhood, and the way into the sample.
+2. **Building your report.** What is happening, step by step, while a report is made.
+3. **Summary.** The question, the verdict and its parts, the three reasons, the watch-outs and the price tip.
+4. **Competition.** The map with the area's outline, the shops grouped by how popular and how well rated, prices, busy hours and new arrivals.
+5. **Customers.** What people love, what they complain about, what they wish for, who comes, and what costs stars.
+6. **Plan.** The recipe, the hunches behind it, and the money check.
+7. **This week.** The calendar, rival alerts, captions ready to post and the sign for the counter.
+8. **Where to open.** Neighborhoods compared for the idea: the best fit, the weights, the map and the table.
+9. **How it works.** The steps, the sources, how sure we are and why, the estimated cost of a run, and the marketing terms for those who want them.
+
+**The design system.** `DESIGN.md` at the repo root is the single source of truth for tokens, components, motion and voice. `/design-system` shows every token and every component in every state.
 
 **Copy rules (from R1, enforced by `viewmodel.copy_problems`).**
 
@@ -69,7 +75,7 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 - The UI never invents or rewrites numbers, prices, names or quotes. Unknown values are null and shown as unknown.
 - `web/lib/report.ts` and the sample JSON are generated (`npm run sync:report`); they are never edited by hand.
 - No API calls from the web app in the sample build.
-- The money check is the one place the UI computes: `web/lib/money.ts` reruns the same arithmetic as `money.py` when an owner changes an input. Rent and other fixed costs are the owner's numbers and never get a default. Its results are a bar to clear, not a forecast: no line says how many drinks a shop will sell.
+- The UI computes in two places only, each with a Python twin and a parity test. `web/lib/rank.ts` re-ranks the neighborhoods when the owner moves a weight (the twin of `rank.py`). `web/lib/money.ts` reruns the same arithmetic as `money.py` when an owner changes an input. Rent and other fixed costs are the owner's numbers and never get a default. Its results are a bar to clear, not a forecast: no line says how many drinks a shop will sell.
 
 ## Brand Commitments
 
@@ -79,9 +85,10 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 ## Evidence on Hand
 
-- `samples/bubble-tea-university-district.report.json`: the full sample report (19 shops inside the area's edge and 1 nearby, 303 reviews read from 6 of them, 136 counted in the market numbers, 18 review excerpts).
+- `samples/bubble-tea-university-district.report.json`: the full sample report (20 shops inside the area's edge and 1 nearby, 424 reviews read from 6 of them, 234 counted in the market numbers, 18 review excerpts on the rival cards).
+- `samples/bubble-tea.where.json`: the neighborhood scan for the same idea (8 neighborhoods, 5 ranked).
 - The sample's `plain` stage: the plain copy the engine wrote and checked. `prompts/plain_style_example.json` is the earlier hand-written copy, kept as the style example.
-- `schema/report.schema.json`: the contract.
+- `schema/report.schema.json` and `schema/where.schema.json`: the contracts.
 - `docs/screenshots/`: the hackathon Streamlit app, kept as history, not as a design reference.
 
 Not on hand, and not to be invented: testimonials, customer logos, usage numbers, pricing for the product itself, photographs of the shops.

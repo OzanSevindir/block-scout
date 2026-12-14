@@ -1,0 +1,55 @@
+// New drink-shop licenses near the area: public records, trade names only.
+// Each row says whether our map search listed the shop, in words and with a mark.
+import { CircleDashed, MapPinCheck } from "lucide-react";
+import type { NewArrivals as Arrivals } from "@/lib/report";
+import { SourceList } from "@/components/core/proof-drawer";
+import { Sheet, stateView, type StateProps } from "@/components/core/states";
+
+/** Names and addresses stay exactly as the license writes them: "THE ALLEY UW" is not re-cased by guesswork. */
+export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals: Arrivals | null } & StateProps) {
+  const state = stateView({
+    status: arrivals && arrivals.available && arrivals.arrivals.length > 0 ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "the new licenses",
+    lines: 4,
+    emptyTitle: "No new drink-shop licenses here",
+    emptyBody: arrivals?.note ?? "The City lists no new license of this kind in these ZIP codes.",
+  });
+  if (state || !arrivals) return state;
+  return (
+    <Sheet>
+      <h3 className="text-h3">New arrivals</h3>
+      <p className="mt-1 max-w-[65ch] text-ink-muted">{arrivals.summary}</p>
+      <ul className="mt-4">
+        {arrivals.arrivals.map((a) => {
+          const Icon = a.on_maps ? MapPinCheck : CircleDashed;
+          return (
+            <li key={`${a.name}-${a.license_start}`} className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[1fr_7rem_12rem]">
+              <div className="min-w-0">
+                <p className="font-medium [overflow-wrap:anywhere]">{a.name}</p>
+                {a.address ? (
+                  <p className="max-w-[60ch] text-small text-ink-muted [overflow-wrap:anywhere]">
+                    {a.address}
+                    {a.zip ? `, ${a.zip}` : ""}
+                  </p>
+                ) : null}
+              </div>
+              <p className="text-ink-muted">
+                <span className="sr-only">Licensed from </span>
+                <span className="figure">{a.started}</span>
+              </p>
+              <p className="inline-flex items-start gap-1.5">
+                <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
+                <span className={a.on_maps ? "" : "text-ink-muted"}>{a.status_text}</span>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="ruled py-3 text-small text-ink-muted">
+        {arrivals.match_note} {arrivals.note}
+      </p>
+      <SourceList sources={arrivals.sources} />
+    </Sheet>
+  );
+}

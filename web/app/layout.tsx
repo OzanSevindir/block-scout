@@ -1,29 +1,28 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// The survey sheet's three faces (DESIGN.md, Typography). Self-hosted by next/font.
+const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
+const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
   title: "Block Scout",
   description: "Local market reports for independent shop owners.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#f3f0e8",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${funnelDisplay.variable} ${funnelSans.variable} ${dmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

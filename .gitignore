@@ -6,3 +6,9 @@ runs/
 run3.txt
 shots/
 videos/
+
+# impeccable: this machine's hook consent and cache stay local
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+# taste-skill: its working folder (history, gate state, check shots)
+.taste-skill/

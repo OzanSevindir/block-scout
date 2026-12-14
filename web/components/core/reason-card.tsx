@@ -1,0 +1,46 @@
+// One reason, one claim: a headline, the number with its reference point, what it means, and the proof.
+import type { Reason } from "@/lib/report";
+import { sentenceCase } from "@/lib/format";
+import { ProofDrawer } from "@/components/core/proof-drawer";
+import { Sheet, stateView, type StateProps } from "@/components/core/states";
+
+/** One mark per shop, the first `filled` in ink. The same count is always written beside it. */
+export function Dots({ filled, total, label }: { filled: number; total: number; label: string }) {
+  return (
+    <div role="img" aria-label={label} className="grid w-fit grid-cols-10 gap-1.5">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className={i < filled ? "size-3.5 rounded-[3px] bg-ink" : "size-3.5 rounded-[3px] border border-rule-strong"}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function ReasonCard({ reason, status = "ready", onRetry }: { reason: Reason | null } & StateProps) {
+  const state = stateView({
+    status: reason ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "this reason",
+    emptyTitle: "No reason here yet",
+    emptyBody: "A reason needs a number the report can prove.",
+  });
+  if (state || !reason) return state;
+  const first = reason.proof.counts[0];
+  // a count of shops small enough to draw one mark each: 3 of 20, not 14 of every 100
+  const drawable =
+    first && first.out_of !== null && Number.isInteger(first.value) && Number.isInteger(first.out_of) && first.out_of <= 30 && first.out_of !== 100;
+  return (
+    <Sheet as="article" className="flex flex-col">
+      <h3 className="text-h3 [overflow-wrap:anywhere]">{reason.headline}</h3>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+        {drawable ? <Dots filled={first.value} total={first.out_of ?? first.value} label={first.text} /> : null}
+        <p className="min-w-0 max-w-[30ch] text-lead font-medium [overflow-wrap:anywhere]">{sentenceCase(reason.number_phrase)}</p>
+      </div>
+      <p className="mt-4 mb-6 max-w-[60ch]">{reason.meaning}</p>
+      <ProofDrawer proof={reason.proof} className="mt-auto" />
+    </Sheet>
+  );
+}

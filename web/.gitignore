@@ -43,3 +43,6 @@ next-env.d.ts
 # taste-skill: keep history.json (what was dealt), ignore local build and gate state
 /.taste-skill/*
 !/.taste-skill/history.json
+
+# copied from node_modules by scripts/copy-vendor.mjs
+/public/vendor/

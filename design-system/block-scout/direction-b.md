@@ -1,11 +1,14 @@
 # Direction B: "Survey sheet"
 
+> Superseded. The owner picked this direction after R2, warmed and with direction A's small icons. `DESIGN.md` at the
+> repo root is now the single source of truth; this file stays as the record of what was dealt for the comparison.
+
 Proposed with the taste-skill (design-taste-frontend 2.5.1). Palette and type were dealt by the skill's
 `start.mjs deal --page software --trade saas --light` (first palette, first pairing, as the skill requires),
 not picked by taste. This is a proposal for the R2 comparison only: no page has been built with the skill's
 kit, and its finish gate was closed without a run (`GATE: DONE`).
 
-Direction A lives in `MASTER.md` beside this file. Tokens for B: `direction-b.tokens.css`.
+Direction A's files were removed when the direction was locked (R3). Tokens as dealt for B: `direction-b.tokens.css`.
 
 ## The idea
 

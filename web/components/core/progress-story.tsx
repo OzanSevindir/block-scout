@@ -1,0 +1,83 @@
+// "Building your report": what is happening, step by step, in the report's own words.
+// Finished steps are checked, the current one says so, the rest wait.
+import { ArrowRight, Check, Circle, LoaderCircle } from "lucide-react";
+import { cx } from "@/lib/format";
+import { buttonPrimary, EmptyState, ErrorState, Sheet, SkeletonBlock, type StateProps } from "@/components/core/states";
+
+/** What a run does, in the owner's words. The tools behind each step are named on "How it works", not here. */
+export const BUILD_STEPS = [
+  "Listing the shops in your area",
+  "Reading their public reviews",
+  "Checking menus, prices and opening hours",
+  "Counting what people love and complain about",
+  "Testing the plan's hunches against the data",
+  "Writing your report",
+];
+
+export function ProgressStory({
+  steps,
+  current,
+  title = "Building your report",
+  doneHref,
+  status = "ready",
+  onRetry,
+}: {
+  steps: string[];
+  /** Index of the step under way. steps.length means all are done. */
+  current: number;
+  title?: string;
+  /** Where the finished report opens. Shown as the main action once every step is done. */
+  doneHref?: string;
+} & StateProps) {
+  const allDone = steps.length > 0 && current >= steps.length;
+  return (
+    <Sheet>
+      <h2 className="text-h2">{title}</h2>
+      {status === "loading" ? (
+        <SkeletonBlock lines={4} label="the steps" className="mt-5" />
+      ) : status === "error" ? (
+        <ErrorState bare title="The report stopped before it finished." onRetry={onRetry} className="mt-5">
+          What was collected is saved. Try again to pick up where it stopped.
+        </ErrorState>
+      ) : status === "empty" || steps.length === 0 ? (
+        <EmptyState bare title="Nothing is running" className="mt-5">
+          Start a report with a business idea and a neighborhood.
+        </EmptyState>
+      ) : (
+        <p className="mt-1 text-ink-muted">
+          {allDone ? `All ${steps.length} steps are done.` : `Step ${Math.min(current + 1, steps.length)} of ${steps.length}.`}
+        </p>
+      )}
+      {status === "ready" && steps.length > 0 ? (
+        <ol className="mt-4" aria-live="polite">
+          {steps.map((step, i) => {
+            const done = i < current;
+            const now = i === current;
+            const Icon = done ? Check : now ? LoaderCircle : Circle;
+            return (
+              <li key={step} className="ruled flex items-start gap-3 py-3.5" aria-current={now ? "step" : undefined}>
+                <Icon
+                  aria-hidden="true"
+                  strokeWidth={done ? 2.25 : 1.75}
+                  className={cx("mt-0.5 size-5 shrink-0", done ? "text-ink" : now ? "animate-spin text-cobalt [animation-duration:1.4s]" : "text-ink-faint")}
+                />
+                <p className={cx("min-w-0 [overflow-wrap:anywhere]", !done && !now && "text-ink-muted", now && "font-medium")}>
+                  {step}
+                  <span className="sr-only">{done ? " Done." : now ? " In progress." : " Waiting."}</span>
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
+      {status === "ready" && allDone && doneHref ? (
+        <p className="mt-5">
+          <a href={doneHref} className={buttonPrimary}>
+            Open your report
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
+        </p>
+      ) : null}
+    </Sheet>
+  );
+}

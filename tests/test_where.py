@@ -30,6 +30,7 @@ try:
     import sample_safety as safety  # noqa: E402
     import scan  # noqa: E402
     import serp  # noqa: E402
+    import settings  # noqa: E402
     import test_scan as scan_fixture  # noqa: E402
     import where  # noqa: E402
     import whereview as wv  # noqa: E402
@@ -291,7 +292,7 @@ class ViewTest(Base):
 
     def test_the_view_has_what_the_page_needs(self):
         self.assertEqual(set(self.data), {"concept", "question", "as_of", "note", "neighborhoods", "ranked", "not_ranked", "weights_default",
-                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "best_fit", "no_best_fit", "limit",
+                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "measure_notes", "best_fit", "no_best_fit", "limit",
                                           "method_notes", "sources", "cost"})
         notch = self.hood("Notch Hill")
         for key in ("name", "geometry", "measures", "scores", "rank_default", "stability", "take", "full_report_slug"):
@@ -337,7 +338,7 @@ class ViewTest(Base):
         harbor = self.hood("Harbor Center")
         self.assertEqual((harbor["enough_data"], harbor["rank_default"], harbor["scores"], harbor["stability"]), (False, None, None, None))
         self.assertEqual(harbor["not_enough_data"], ["Only 2 of its shops have a rating (it needs 3)."])
-        self.assertEqual(harbor["polygon_label"], "Regional Center: the layer has no reporting area of this name")
+        self.assertEqual(harbor["polygon_label"], wv.CENTER_NOTE)      # in the owner's words, not the scan's own label
         self.assertTrue(harbor["shops"] and harbor["geometry"]["coordinates"])     # still on the map and in the table
         self.assertIn("too little data to rank", harbor["take"])
 
@@ -431,6 +432,9 @@ class SampleTest(unittest.TestCase):
         fair = [n for n in self.data["neighborhoods"] if n["enough_data"] and n["how_sure"] != "Thin"]
         self.assertEqual(self.data["best_fit"]["name"], min(fair, key=lambda n: n["rank_default"])["name"])    # the highest-ranked Fair one
         self.assertIsNone(self.data["no_best_fit"])
+        notes = " ".join(self.data["measure_notes"])                        # the cut-offs come from the engine's settings, never typed in the UI
+        self.assertIn(f"rated {settings.LEADER_MIN_RATING:g} or higher", notes)
+        self.assertIn(f"rated under {settings.BELOW_TYPICAL_RATING:g}", notes)
         self.assertEqual(sorted(self.data["not_ranked"]), sorted(n["name"] for n in self.data["neighborhoods"] if not n["enough_data"]))
 
     def test_names_are_the_layers_own_and_reporting_areas_come_first(self):
@@ -438,7 +442,7 @@ class SampleTest(unittest.TestCase):
         self.assertIn("Pioneer Square/International District", names)
         self.assertIn("Northgate/Maple Leaf", names)
         labeled = {n["name"]: n["polygon_label"] for n in self.data["neighborhoods"] if n["polygon_label"]}
-        self.assertEqual(labeled, {"South Lake Union": "Regional Center: the layer has no reporting area of this name"})
+        self.assertEqual(labeled, {"South Lake Union": wv.CENTER_NOTE})
 
     def test_the_university_district_links_to_its_report_and_shows_the_same_count(self):
         ud = next(n for n in self.data["neighborhoods"] if n["name"] == "University District")

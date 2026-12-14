@@ -1,0 +1,270 @@
+"use client";
+
+// The map: MapLibre GL on free OpenStreetMap-based tiles (OpenFreeMap, no token).
+// It draws the outline the report uses as its area, the shops, and, for "Where to open", the
+// neighborhood shapes shaded by score. If the map cannot start (no WebGL, tiles unreachable), the same
+// outline and points are drawn as a plain diagram, so the panel never sits empty.
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Geometry } from "@/lib/where";
+import { cx } from "@/lib/format";
+import { EmptyState, ErrorState, Skeleton, type StateProps } from "@/components/core/states";
+
+export type MapPoint = {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  /** read: we read its reviews. listed: on the map only. nearby: just outside the area. */
+  kind: "read" | "listed" | "nearby";
+};
+
+export type MapShape = {
+  name: string;
+  geometry: Geometry;
+  /** 1 (lowest) to 6 (highest) on the sequential scale. Null: not ranked, drawn hatched. */
+  step: number | null;
+  selected?: boolean;
+};
+
+const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+const SEQ = ["#ebe7dc", "#d5cebf", "#b4ab99", "#8b8272", "#5d554a", "#2e2923"];
+const INK = "#1b1814";
+const COBALT = "#1f2de6";
+const SHEET = "#fdfcf9";
+
+function bounds(points: MapPoint[], shapes: MapShape[], outline?: Geometry | null) {
+  let w = 180, s = 90, e = -180, n = -90;
+  const add = (lon: number, lat: number) => {
+    w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
+  };
+  // with an area outline the view fits the area, so its shops spread out; a shop just outside may sit off the edge
+  if (!outline) points.forEach((p) => add(p.lon, p.lat));
+  [...shapes.map((x) => x.geometry), ...(outline ? [outline] : [])].forEach((g) =>
+    g.coordinates.forEach((poly) => poly.forEach((ring) => ring.forEach(([lon, lat]) => add(lon, lat)))),
+  );
+  return w > e ? null : ([w, s, e, n] as [number, number, number, number]);
+}
+
+/** The same picture without tiles: outline, shapes and points on the sheet. */
+function StaticMap({ points, shapes, outline, box }: { points: MapPoint[]; shapes: MapShape[]; outline?: Geometry | null; box: [number, number, number, number] }) {
+  const [w, s, e, n] = box;
+  const k = Math.cos((((s + n) / 2) * Math.PI) / 180); // one degree of longitude is shorter than one of latitude
+  const pad = 0.06;
+  const width = (e - w) * k || 0.01, height = n - s || 0.01;
+  const W = 1000, H = Math.max(360, Math.min(1000, (W * height) / width));
+  const x = (lon: number) => (pad + ((lon - w) * k) / width * (1 - 2 * pad)) * W;
+  const y = (lat: number) => (pad + ((n - lat) / height) * (1 - 2 * pad)) * H;
+  const path = (g: Geometry) =>
+    g.coordinates.map((poly) => poly.map((ring) => "M" + ring.map(([lon, lat]) => `${x(lon).toFixed(1)},${y(lat).toFixed(1)}`).join("L") + "Z").join("")).join("");
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <pattern id="map-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke={INK} strokeOpacity="0.3" strokeWidth="2" />
+        </pattern>
+      </defs>
+      {shapes.map((sh) => (
+        <path key={sh.name} d={path(sh.geometry)} fill={sh.step ? SEQ[sh.step - 1] : "url(#map-hatch)"} stroke={sh.selected ? COBALT : INK} strokeWidth={sh.selected ? 5 : 1.5} strokeOpacity={sh.selected ? 1 : 0.55} fillRule="evenodd" />
+      ))}
+      {outline ? <path d={path(outline)} fill="none" stroke={INK} strokeWidth="2.5" strokeDasharray="10 7" fillRule="evenodd" /> : null}
+      {points.map((p) => (
+        <circle key={p.id} cx={x(p.lon)} cy={y(p.lat)} r={p.kind === "read" ? 9 : 7} fill={p.kind === "read" ? INK : SHEET} stroke={INK} strokeWidth="2.5" strokeDasharray={p.kind === "nearby" ? "4 3" : undefined} />
+      ))}
+    </svg>
+  );
+}
+
+export function MapPanel({
+  points = [],
+  shapes = [],
+  outline,
+  label,
+  onSelectShape,
+  heightClass = "h-[340px] sm:h-[420px]",
+  status = "ready",
+  onRetry,
+}: {
+  points?: MapPoint[];
+  shapes?: MapShape[];
+  /** The area the report counts shops in. */
+  outline?: Geometry | null;
+  /** What the map shows, for a screen reader: "Map of 20 bubble tea shops in the University District". */
+  label: string;
+  onSelectShape?: (name: string) => void;
+  heightClass?: string;
+} & StateProps) {
+  const holder = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<"starting" | "live" | "plain">("starting");
+  const box = useMemo(() => bounds(points, shapes, outline), [points, shapes, outline]);
+  const shapesKey = JSON.stringify(shapes.map((s) => [s.name, s.step, !!s.selected]));
+  const select = useRef(onSelectShape);
+  useEffect(() => {
+    select.current = onSelectShape;
+  }, [onSelectShape]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const mapRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (status !== "ready" || !box || !holder.current) return;
+    let gone = false;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let map: any = null;
+    const giveUp = window.setTimeout(() => !gone && setMode((m) => (m === "live" ? m : "plain")), 9000);
+    (async () => {
+      try {
+        const lib = await import("maplibre-gl");
+        await import("maplibre-gl/dist/maplibre-gl.css");
+        if (gone || !holder.current) return;
+        const maplibre = lib;
+        maplibre.setWorkerUrl("/vendor/maplibre-gl-worker.mjs"); // copied there by scripts/copy-vendor.mjs
+        map = new maplibre.Map({
+          container: holder.current,
+          style: STYLE_URL,
+          bounds: [[box[0], box[1]], [box[2], box[3]]],
+          fitBoundsOptions: { padding: 28 },
+          attributionControl: { compact: true },
+          cooperativeGestures: true, // a page scroll never gets trapped in the map
+        });
+        mapRef.current = map;
+        map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
+        map.on("error", () => !gone && setMode((m) => (m === "live" ? m : "plain")));
+        map.on("load", () => {
+          if (gone) return;
+          const feature = (g: Geometry, props: Record<string, unknown>) => ({ type: "Feature" as const, geometry: g, properties: props });
+          map.addSource("shapes", { type: "geojson", data: { type: "FeatureCollection", features: shapes.map((s) => feature(s.geometry, { name: s.name, step: s.step ?? 0, selected: !!s.selected })) } });
+          map.addLayer({ id: "shapes-fill", type: "fill", source: "shapes", paint: { "fill-color": ["match", ["get", "step"], 1, SEQ[0], 2, SEQ[1], 3, SEQ[2], 4, SEQ[3], 5, SEQ[4], 6, SEQ[5], "#ffffff"], "fill-opacity": ["case", ["==", ["get", "step"], 0], 0, 0.78] } });
+          // the two marks the legend promises, drawn once on a canvas: hatching and a dashed ring
+          const draw = (size: number, paint: (g: CanvasRenderingContext2D) => void) => {
+            const c = document.createElement("canvas");
+            c.width = c.height = size;
+            const g = c.getContext("2d");
+            if (!g) return null;
+            paint(g);
+            return g.getImageData(0, 0, size, size);
+          };
+          const hatch = draw(8, (g) => {
+            g.strokeStyle = "rgba(27,24,20,0.5)";
+            g.lineWidth = 1.4;
+            for (const o of [-8, 0, 8]) {
+              g.beginPath();
+              g.moveTo(o - 1, 9);
+              g.lineTo(o + 9, -1);
+              g.stroke();
+            }
+          });
+          const ring = draw(22, (g) => {
+            g.beginPath();
+            g.arc(11, 11, 7, 0, Math.PI * 2);
+            g.fillStyle = SHEET;
+            g.fill();
+            g.setLineDash([3.2, 2.6]);
+            g.strokeStyle = INK;
+            g.lineWidth = 2;
+            g.stroke();
+          });
+          if (hatch) {
+            map.addImage("hatch", hatch);
+            map.addLayer({ id: "shapes-hatch", type: "fill", source: "shapes", filter: ["==", ["get", "step"], 0], paint: { "fill-pattern": "hatch" } });
+          }
+          map.addLayer({ id: "shapes-line", type: "line", source: "shapes", paint: { "line-color": ["case", ["get", "selected"], COBALT, INK], "line-width": ["case", ["get", "selected"], 3.5, 1], "line-opacity": ["case", ["get", "selected"], 1, 0.6] } });
+          if (outline) {
+            map.addSource("outline", { type: "geojson", data: feature(outline, {}) });
+            map.addLayer({ id: "outline-line", type: "line", source: "outline", paint: { "line-color": INK, "line-width": 2, "line-dasharray": [3, 2] } });
+          }
+          map.addSource("points", { type: "geojson", data: { type: "FeatureCollection", features: points.map((p) => ({ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] }, properties: { name: p.name, kind: p.kind } })) } });
+          map.addLayer({ id: "points-dot", type: "circle", source: "points", paint: { "circle-radius": ["case", ["==", ["get", "kind"], "read"], 6.5, 5], "circle-color": ["case", ["==", ["get", "kind"], "read"], INK, SHEET], "circle-stroke-color": INK, "circle-stroke-width": 2, "circle-stroke-opacity": 1 }, filter: ["!=", ["get", "kind"], "nearby"] });
+          if (ring) {
+            map.addImage("ring-dashed", ring);
+            map.addLayer({ id: "points-nearby", type: "symbol", source: "points", filter: ["==", ["get", "kind"], "nearby"], layout: { "icon-image": "ring-dashed", "icon-allow-overlap": true } });
+          }
+          map.on("click", "shapes-fill", (ev: { features?: { properties?: { name?: string } }[] }) => {
+            const name = ev.features?.[0]?.properties?.name;
+            if (name) select.current?.(name);
+          });
+          map.on("click", "points-dot", (ev: { features?: { properties?: { name?: string }; geometry: { coordinates: [number, number] } }[] }) => {
+            const f = ev.features?.[0];
+            if (!f?.properties?.name) return;
+            const node = document.createElement("p");
+            node.textContent = f.properties.name; // text only: a shop's name is never read as markup
+            node.style.cssText = "margin:0;font:500 14px/20px var(--font-funnel-sans),sans-serif;color:#1b1814";
+            new maplibre.Popup({ closeButton: false, offset: 10 }).setLngLat(f.geometry.coordinates).setDOMContent(node).addTo(map);
+          });
+          window.clearTimeout(giveUp);
+          setMode("live");
+        });
+      } catch {
+        if (!gone) setMode("plain");
+      }
+    })();
+    return () => {
+      gone = true;
+      window.clearTimeout(giveUp);
+      mapRef.current = null;
+      map?.remove();
+    };
+    // the map is built once per data set; a change of selection only repaints (below)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, box?.join(","), points.length, shapes.length, !!outline]);
+
+  useEffect(() => {
+    const src = mapRef.current?.getSource?.("shapes");
+    if (!src) return;
+    src.setData({ type: "FeatureCollection", features: shapes.map((s) => ({ type: "Feature", geometry: s.geometry, properties: { name: s.name, step: s.step ?? 0, selected: !!s.selected } })) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shapesKey]);
+
+  if (status === "loading")
+    return (
+      <div role="status" aria-label={`Loading the map. ${label}`} className={cx("overflow-hidden rounded-panel border border-rule", heightClass)}>
+        <Skeleton className="h-full w-full rounded-none" />
+      </div>
+    );
+  if (status === "error")
+    return (
+      <ErrorState title="We could not load the map." onRetry={onRetry}>
+        The shops are still listed below. Try again to see them on the map.
+      </ErrorState>
+    );
+  if (status === "empty" || !box)
+    return (
+      <EmptyState title="Nothing to put on the map yet">The map fills in once the search has listed shops with a location.</EmptyState>
+    );
+  return (
+    <figure className="min-w-0">
+      <div role="img" aria-label={label} className={cx("relative overflow-hidden rounded-panel border border-rule bg-sunk", heightClass)}>
+        {mode !== "live" ? (
+          <div className="absolute inset-0 p-2">
+            <StaticMap points={points} shapes={shapes} outline={outline} box={box} />
+          </div>
+        ) : null}
+        <div className={cx("absolute inset-0", mode !== "live" && "pointer-events-none opacity-0")}>
+          <div ref={holder} className="h-full w-full" />
+        </div>
+      </div>
+      {mode === "plain" ? (
+        <figcaption className="mt-2 text-small text-ink-muted">The street map did not load, so this is a plain outline. The shapes and shops are in their true places.</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+/** What the marks on the map mean. Shape and fill carry it; the words say it. */
+export function MapLegend({ items }: { items: ("read" | "listed" | "nearby" | "outline")[] }) {
+  const mark = {
+    read: <span className="size-3 rounded-full bg-ink" />,
+    listed: <span className="size-3 rounded-full border-2 border-ink bg-sheet" />,
+    nearby: <span className="size-3 rounded-full border-2 border-dashed border-ink-faint bg-sheet" />,
+    outline: <span className="h-0 w-5 border-t-2 border-dashed border-ink" />,
+  };
+  const word = { read: "We read its reviews", listed: "On the map only", nearby: "Just outside the area", outline: "The area's edge" };
+  return (
+    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-small text-ink-muted">
+      {items.map((i) => (
+        <li key={i} className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="inline-flex">{mark[i]}</span>
+          {word[i]}
+        </li>
+      ))}
+    </ul>
+  );
+}

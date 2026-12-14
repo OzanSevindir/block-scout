@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: Block Scout",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#1f2de6",
+        "tonalRamp": [
+          "#0a0f52",
+          "#111a8a",
+          "#1722b8",
+          "#1f2de6",
+          "#5560ee",
+          "#8f97f4",
+          "#c5c9f9",
+          "#e9eafb"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f3f0e8",
+        "tonalRamp": [
+          "#1b1814",
+          "#2e2923",
+          "#57514a",
+          "#6b645b",
+          "#b4ab99",
+          "#d5cebf",
+          "#ebe7dc",
+          "#f3f0e8"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#fdfcf9"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1b1814"
+      },
+      "praised": {
+        "role": "semantic",
+        "displayName": "Praised",
+        "canonical": "#1f5a3c"
+      },
+      "mixed": {
+        "role": "semantic",
+        "displayName": "Mixed",
+        "canonical": "#6b4a00"
+      },
+      "complaint": {
+        "role": "semantic",
+        "displayName": "Complaint",
+        "canonical": "#8f2f12"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict sentence and a page title."
+      },
+      "h1": {
+        "displayName": "H1",
+        "purpose": "A section of the page."
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "A group inside a section, a large quote."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "The title of a sheet."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one sentence that matters in a card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything people read."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Attributions, notes, legends. The smallest reading size."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The name of a row."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Prices, counts, distances, odds."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 14px 36px -14px rgb(27 24 20 / 0.32), 0 2px 6px -2px rgb(27 24 20 / 0.14)",
+        "purpose": "Only for what floats above the page: a popover, a notice."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-quick",
+        "value": "120ms",
+        "purpose": "A press, a hover."
+      },
+      {
+        "name": "duration-base",
+        "value": "200ms",
+        "purpose": "A drawer or a popover opening."
+      },
+      {
+        "name": "duration-slow",
+        "value": "320ms",
+        "purpose": "A re-rank, a bar finding its length."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Things that arrive."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Colour changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action on a view.",
+      "html": "<button class=\"ds-btn-primary\">See the three reasons</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #1f2de6; color: #fff; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), background-color 120ms; } .ds-btn-primary:hover { background: #1722b8; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action.",
+      "html": "<button class=\"ds-btn-secondary\">Copy the caption</button>",
+      "css": ".ds-btn-secondary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 8px; background: #fdfcf9; color: #1b1814; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), border-color 120ms; } .ds-btn-secondary:hover { border-color: #1b1814; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+    },
+    {
+      "name": "How sure chip",
+      "kind": "chip",
+      "refersTo": "chip-how-sure",
+      "description": "Strong, Fair or Thin: three bars and the word.",
+      "html": "<button class=\"ds-sure\"><span class=\"ds-sure-meter\"><i style=\"height:7px\"></i><i style=\"height:10px\"></i><i style=\"height:13px;opacity:.18\"></i></span>Fair</button>",
+      "css": ".ds-sure { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; font-size: 14px; font-weight: 500; color: #1b1814; background: #fdfcf9; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 8px; cursor: pointer; } .ds-sure:hover { border-color: #1b1814; } .ds-sure:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; } .ds-sure-meter { display: inline-flex; align-items: flex-end; gap: 3px; } .ds-sure-meter i { width: 5px; border-radius: 1px; background: #1b1814; }"
+    },
+    {
+      "name": "Status badge",
+      "kind": "chip",
+      "refersTo": "badge-unusual-dip",
+      "description": "A rival's last 30 days, with the fluke odds under it.",
+      "html": "<span class=\"ds-status\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/></svg>Unusual dip</span>",
+      "css": ".ds-status { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; font-size: 14px; font-weight: 500; color: #8f2f12; background: #f5ddd0; border: 1px solid #8f2f12; border-radius: 8px; }"
+    },
+    {
+      "name": "Sheet with ruled rows",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "The one card style: flat, lighter than the page, rows split by hairlines.",
+      "html": "<div class=\"ds-sheet\"><p class=\"ds-sheet-title\">Few shops stay open late</p><div class=\"ds-row\"><span class=\"ds-label\">How sure we are</span><span>Strong evidence: a count of all 20 shops.</span></div><div class=\"ds-row\"><span class=\"ds-label\">To do</span><span>Test later weeknight hours for one term.</span></div></div>",
+      "css": ".ds-sheet { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; color: #1b1814; background: #fdfcf9; border: 1px solid rgb(27 24 20 / 0.13); border-radius: 20px; padding: 32px; font-size: 16px; line-height: 24px; } .ds-sheet-title { font-family: var(--font-funnel-display, 'Funnel Display'), system-ui, sans-serif; font-size: 20px; line-height: 26px; letter-spacing: -0.015em; margin: 0 0 16px; } .ds-row { display: grid; grid-template-columns: 10rem 1fr; gap: 24px; padding: 12px 0; border-top: 1px solid rgb(27 24 20 / 0.13); } .ds-label { font-size: 14px; line-height: 20px; font-weight: 500; color: #57514a; }"
+    },
+    {
+      "name": "Number field",
+      "kind": "input",
+      "refersTo": "input-number",
+      "description": "A money-check input: figures right-aligned in the mono face.",
+      "html": "<label class=\"ds-field\">Price of a drink <span>$</span><input class=\"ds-input\" type=\"number\" value=\"6.50\" step=\"0.25\"></label>",
+      "css": ".ds-field { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #1b1814; } .ds-field span { color: #57514a; font-family: var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; } .ds-input { height: 44px; width: 112px; padding: 0 12px; text-align: right; font: 400 16px var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; color: #1b1814; background: #f3f0e8; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 8px; } .ds-input:hover { border-color: #1b1814; } .ds-input:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Sheet",
+    "overview": "**Creative North Star: \"The Survey Sheet\"**\n\nBlock Scout reads like a surveyor's report on one city block: a warm paper page, near-black ink, flat white\nsheets ruled into rows, and exactly one colour that is not ink. The owner arrives with one question and gets the\nanswer first. Everything after it is evidence, laid out so a number is never more than one tap from where it came\nfrom. Warmth comes from the paper, the words and the type, not from decoration.\n\nIt is an Operate surface. Its ambition is precision: the same row, the same label, the same chip, on every\nscreen. It rejects the dashboard look (dark panels, glowing charts, a grid of metric cards), the marketing look\n(gradients, big hero numbers) and anything that makes a thin sample look sure of itself.",
+    "keyCharacteristics": [
+      "Flat and ruled: sheets lie on the page, rows are separated by hairlines, nothing floats at rest.",
+      "One accent: cobalt means your shop or the thing to press. Nothing else is cobalt.",
+      "Words carry meaning, colour repeats it: every status has a word and a mark.",
+      "Figures in a mono face, everything else in a humanist sans.",
+      "Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Cobalt marks your shop and the main action. If a second thing on a view wants to be cobalt, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word First Rule",
+        "body": "No state is told by colour alone. Remove the colour and the label, the icon, the pattern or the shape still says it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lighter Sheet Rule",
+        "body": "A card is lighter than the page it lies on, never darker.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fourteen Rule",
+        "body": "Nothing a person reads is under 14 pixels, and labels use the darker muted ink.",
+        "section": "typography"
+      },
+      {
+        "name": "The Figures Only Rule",
+        "body": "Mono is for a number and its unit sign. The words after a number (\"a month\", \"of its own peak\") go back to the text face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat At Rest Rule",
+        "body": "If it is not above the page, it has no shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Box In A Box Rule",
+        "body": "A sheet never holds another framed box of text. Inside a sheet, an empty or error state is bare, and groups are separated by rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep cobalt (#1f2de6) for your shop and the one main action on a view.",
+      "Do pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted, hatched).",
+      "Do set figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.",
+      "Do separate rows with a hairline (ink at 13%) and keep sheets flat.",
+      "Do show an unknown value as \"Not known\" in muted ink with the dashed ring.",
+      "Do keep reading text at 14 pixels or more and body copy at 60 to 65 characters a line.",
+      "Do give every component a loading skeleton, an empty state that teaches, and an error with \"Try again\"."
+    ],
+    "donts": [
+      "Don't use a second accent, a gradient, glass, or a shadow on anything at rest.",
+      "Don't make a card darker than the page, or put a framed box inside a sheet.",
+      "Don't tell a state by colour alone, or use red and green as the only difference between two things.",
+      "Don't set sentences, labels or buttons in the mono face.",
+      "Don't track capitals, add a kicker above a heading, or number sections that have no order.",
+      "Don't animate an entrance, fade sections in on scroll, or move anything when reduced motion is on.",
+      "Don't let the UI write or change a number, a price, a name or a quote: it renders the report."
+    ]
+  }
+}

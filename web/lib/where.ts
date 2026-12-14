@@ -21,6 +21,10 @@ export interface WhereView {
   thin_under_shops: number;
   stability_note: string;
   /**
+   * What each column of the comparison counts, with the cut-offs the engine used.
+   */
+  measure_notes: string[];
+  /**
    * Null when no ranked neighborhood is rated Fair or better.
    */
   best_fit: BestFit | null;
@@ -43,7 +47,7 @@ export interface WhereNeighborhood {
    */
   asked_as: string | null;
   /**
-   * Set when the polygon is a center, not a reporting area.
+   * A plain note, set when the polygon is a center, not a reporting area.
    */
   polygon_label: string | null;
   geometry: Geometry;

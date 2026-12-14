@@ -778,7 +778,7 @@
        "type": "null"
       }
      ],
-     "description": "Set when the polygon is a center, not a reporting area.",
+     "description": "A plain note, set when the polygon is a center, not a reporting area.",
      "title": "Polygon Label"
     },
     "geometry": {
@@ -1065,6 +1065,14 @@
    "title": "Stability Note",
    "type": "string"
   },
+  "measure_notes": {
+   "description": "What each column of the comparison counts, with the cut-offs the engine used.",
+   "items": {
+    "type": "string"
+   },
+   "title": "Measure Notes",
+   "type": "array"
+  },
   "best_fit": {
    "anyOf": [
     {
@@ -1123,6 +1131,7 @@
   "share_shrink",
   "thin_under_shops",
   "stability_note",
+  "measure_notes",
   "best_fit",
   "no_best_fit",
   "limit",

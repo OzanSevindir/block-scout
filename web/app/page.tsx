@@ -1,16 +1,17 @@
 import Link from "next/link";
+import { buttonPrimary } from "@/components/core/states";
 
-// No report screens yet (R2 is the design direction). This page only points at the comparison.
+// The report screens are built in the next step (R4). Until then this page points at the design system.
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-[640px] px-6 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">Block Scout</h1>
-      <p className="mt-2 text-neutral-600">
+    <main className="mx-auto w-full max-w-[640px] px-4 py-16 sm:px-6">
+      <h1 className="text-h1 sm:text-display">Block Scout</h1>
+      <p className="mt-4 text-lead text-ink-muted">
         Local market reports for independent shop owners. The report screens are not built yet.
       </p>
-      <p className="mt-6">
-        <Link className="font-medium underline underline-offset-4" href="/design-directions">
-          Compare the two design directions
+      <p className="mt-8">
+        <Link className={buttonPrimary} href="/design-system">
+          See the design system
         </Link>
       </p>
     </main>

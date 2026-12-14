@@ -1920,7 +1920,7 @@
   {
    "name": "South Lake Union",
    "asked_as": null,
-   "polygon_label": "Regional Center: the layer has no reporting area of this name",
+   "polygon_label": "Drawn from the City's center outline, a rougher boundary.",
    "geometry": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -2774,6 +2774,14 @@
  },
  "thin_under_shops": 8,
  "stability_note": "Stability: across 1,000 random weightings of the three groups, how often a neighborhood lands in the top 2.",
+ "measure_notes": [
+  "Typical rating: the middle shop's Google rating.",
+  "Well known: more Google reviews than the typical scanned shop.",
+  "Strong leaders: well-known shops rated 4.5 or higher.",
+  "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
+  "Rated below typical: of the well-known shops, those rated under 4.2.",
+  "Top 2, of 10 weightings: how often it lands in the top 2 when the weights change."
+ ],
  "best_fit": {
   "name": "Capitol Hill",
   "why": "Capitol Hill has 11 shops for 27,922 residents, and only 1 stays open late, a possible gap. The pick rests on residents, shops and ratings; South Lake Union scores higher but rests on 5 shops.",

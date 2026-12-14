@@ -1,0 +1,186 @@
+"use client";
+
+// One row per neighborhood, every measure in plain words. Any column sorts. Shares show the raw count
+// ("17 of 20"); the score uses the share pulled toward the average, and the note says so.
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowUp, ArrowUpDown, Check } from "lucide-react";
+import type { WhereNeighborhood } from "@/lib/where";
+import type { Ranked } from "@/lib/rank";
+import { count, cx, oneDecimal } from "@/lib/format";
+import { SureMeter } from "@/components/core/chips";
+import { Sheet, stateView, type StateProps } from "@/components/core/states";
+
+type Col = { id: string; label: string; value: (n: WhereNeighborhood, r?: Ranked) => number | null; numeric?: boolean };
+
+const COLS: Col[] = [
+  { id: "rank", label: "Rank", value: (_n, r) => r?.rank ?? null },
+  { id: "shops", label: "Shops", value: (n) => n.measures.shop_count },
+  { id: "rating", label: "Typical rating", value: (n) => n.measures.median_rating },
+  { id: "leaders", label: "Strong leaders", value: (n) => n.measures.strong_leaders },
+  { id: "late", label: "Open late", value: (n) => n.measures.open_past_10pm_weeknights },
+  { id: "below", label: "Rated below typical", value: (n) => n.measures.well_known_below_typical },
+  { id: "residents", label: "Residents", value: (n) => n.measures.residents },
+  { id: "age", label: "Median age", value: (n) => n.measures.median_age },
+  { id: "per10k", label: "Shops per 10,000 residents", value: (n) => n.measures.shops_per_10k_residents },
+  { id: "steady", label: "Top 2, of 10 weightings", value: (n) => n.stability?.share ?? null },
+];
+
+
+function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
+  const m = n.measures;
+  const none = <span className="font-sans text-ink-muted">Not known</span>;
+  switch (col.id) {
+    case "rank":
+      return r ? <span className="font-medium">{r.rank}</span> : <span className="font-sans text-ink-muted">Not ranked</span>;
+    case "shops":
+      return m.shop_count === null ? none : <>{m.shop_count}<span className="font-sans text-ink-muted"> ({m.rated_shops ?? 0} rated)</span></>;
+    case "rating":
+      return m.median_rating === null ? none : <>{oneDecimal(m.median_rating)}</>;
+    case "late":
+      return m.open_past_10pm_weeknights === null ? none : <>{m.open_past_10pm_weeknights}<span className="font-sans"> of </span>{m.shops_with_hours}</>;
+    case "below":
+      if (m.well_known_below_typical === null) return none;
+      // none of none is not zero: with no well-known shop there is nothing to rate
+      if (!m.well_known_shops) return <span className="font-sans text-ink-muted">No well-known shops</span>;
+      return <>{m.well_known_below_typical}<span className="font-sans"> of </span>{m.well_known_shops}</>;
+    case "residents":
+      return m.residents === null ? none : <>{count(m.residents)}</>;
+    case "age":
+      return m.median_age === null ? none : <>{oneDecimal(m.median_age)}</>;
+    case "per10k":
+      return m.shops_per_10k_residents === null ? none : <>{oneDecimal(m.shops_per_10k_residents)}</>;
+    case "steady":
+      return n.stability ? <>{Math.floor(n.stability.share * 10 + 0.5)}<span className="font-sans"> of </span>10</> : <span className="font-sans text-ink-muted">Not ranked</span>;
+    default: {
+      const v = col.value(n, r);
+      return v === null ? none : <>{v}</>;
+    }
+  }
+}
+
+export function CompareTable({
+  neighborhoods,
+  ranking,
+  selected,
+  onSelect,
+  note,
+  columnNotes = [],
+  reportHref,
+  status = "ready",
+  onRetry,
+}: {
+  neighborhoods: WhereNeighborhood[];
+  /** The ranking for the weights in force (from rank.ts). Neighborhoods without enough data are not in it. */
+  ranking: Ranked[];
+  selected?: string | null;
+  onSelect?: (name: string) => void;
+  note?: string;
+  /** What each column counts, with the engine's cut-offs (WhereView.measure_notes). */
+  columnNotes?: string[];
+  /** Where a neighborhood's full report lives, when it has one. Without it no link is shown. */
+  reportHref?: (slug: string) => string;
+} & StateProps) {
+  const [sort, setSort] = useState<{ id: string; dir: 1 | -1 }>({ id: "rank", dir: 1 });
+  const state = stateView({
+    status: neighborhoods.length > 0 ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "the comparison",
+    errorBody: "The scan itself is saved. Try again to see the neighborhoods side by side.",
+    lines: 6,
+    emptyTitle: "No neighborhoods scanned yet",
+    emptyBody: "Run a scan to compare neighborhoods for your idea.",
+  });
+  if (state) return state;
+  const byName = new Map(ranking.map((r) => [r.name, r]));
+  const col = COLS.find((c) => c.id === sort.id) ?? COLS[0];
+  const rows = [...neighborhoods].sort((a, b) => {
+    const va = col.value(a, byName.get(a.name)), vb = col.value(b, byName.get(b.name));
+    if (va === null && vb === null) return a.name.localeCompare(b.name);
+    if (va === null) return 1; // unknown always sinks to the bottom
+    if (vb === null) return -1;
+    return (va - vb) * sort.dir || a.name.localeCompare(b.name);
+  });
+  return (
+    <Sheet>
+      <h3 className="text-h3">Side by side</h3>
+      {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
+      <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Neighborhood comparison, scrolls sideways">
+        <table className="w-full min-w-[62rem] border-collapse text-left">
+          <thead>
+            <tr>
+              <th scope="col" className="sticky left-0 z-10 w-36 min-w-36 bg-sheet py-2 pr-3 align-bottom text-small font-medium text-ink-muted sm:w-56 sm:min-w-56 sm:pr-4">Neighborhood</th>
+              {COLS.map((c) => {
+                const on = sort.id === c.id;
+                const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
+                return (
+                  <th key={c.id} scope="col" aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className="py-2 pl-4 text-right align-bottom">
+                    <button
+                      type="button"
+                      onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}
+                      className={cx("inline-flex min-h-11 cursor-pointer items-end gap-1 text-right text-small font-medium hover:text-ink", on ? "text-ink" : "text-ink-muted")}
+                    >
+                      <span className="max-w-[7rem]">{c.label}</span>
+                      <Icon aria-hidden="true" className="mb-0.5 size-3.5 shrink-0" />
+                    </button>
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((n) => {
+              const r = byName.get(n.name);
+              const on = selected === n.name;
+              return (
+                <tr key={n.name} className={cx("ruled", on && "bg-cobalt-wash")}>
+                  <th scope="row" className={cx("sticky left-0 z-10 w-36 min-w-36 py-3 pr-3 text-left align-top font-normal sm:w-56 sm:min-w-56 sm:pr-4", on ? "bg-cobalt-wash" : "bg-sheet")}>
+                    {onSelect ? (
+                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link cursor-pointer text-left font-medium [overflow-wrap:anywhere]">
+                        {n.name}
+                      </button>
+                    ) : (
+                      <span className="font-medium [overflow-wrap:anywhere]">{n.name}</span>
+                    )}
+                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-small text-ink-muted">
+                      {n.how_sure ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <SureMeter level={n.how_sure === "Thin" ? "thin" : "fair"} />
+                          {n.how_sure === "Thin" ? `Thin: only ${n.measures.shop_count} ${n.measures.shop_count === 1 ? "shop" : "shops"}` : "Fair"}
+                        </span>
+                      ) : null}
+                      {n.polygon_label ? <span>{n.polygon_label}</span> : null}
+                    </span>
+                    {on ? (
+                      <span className="mt-1 flex items-center gap-1 text-small font-medium text-cobalt">
+                        <Check aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
+                        Your pick
+                      </span>
+                    ) : null}
+                    {n.full_report_slug && reportHref ? (
+                      <Link href={reportHref(n.full_report_slug)} className="link mt-1 block w-fit text-small">
+                        Read the full report
+                      </Link>
+                    ) : null}
+                  </th>
+                  {COLS.map((c) => (
+                    <td key={c.id} className="figure py-3 pl-4 text-right align-top whitespace-nowrap">
+                      <Cell col={c} n={n} r={r} />
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {columnNotes.length > 0 ? (
+        <ul className="ruled mt-2 pt-3 text-small text-ink-muted">
+          {columnNotes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      ) : null}
+    </Sheet>
+  );
+}

@@ -29,6 +29,8 @@ import where as engine
 
 Model = vm.Model
 NOTE = "Based on public listings and ratings. A snapshot, not an endorsement or criticism."
+# shown under a neighborhood drawn from a regional center, in the owner's words (the scan's own label is engine talk)
+CENTER_NOTE = "Drawn from the City's center outline, a rougher boundary."
 MAX_GEOMETRY_BYTES = 50_000
 COORD_DECIMALS = 5
 SAMPLES = os.path.join(area.ROOT, "samples")
@@ -116,7 +118,7 @@ class Point(Model):
 class WhereNeighborhood(Model):
     name: str = Field(description="As the City's layer names it.")
     asked_as: Optional[str] = Field(description="The name on the scan list, when it differs.")
-    polygon_label: Optional[str] = Field(description="Set when the polygon is a center, not a reporting area.")
+    polygon_label: Optional[str] = Field(description="A plain note, set when the polygon is a center, not a reporting area.")
     geometry: Geometry
     centroid: Point
     enough_data: bool
@@ -190,6 +192,7 @@ class WhereView(Model):
     share_shrink: ShareShrink
     thin_under_shops: int
     stability_note: str
+    measure_notes: list[str] = Field(description="What each column of the comparison counts, with the cut-offs the engine used.")
     best_fit: Optional[BestFit] = Field(description="Null when no ranked neighborhood is rated Fair or better.")
     no_best_fit: Optional[str] = Field(description="What the page says instead when there is no best fit.")
     limit: str
@@ -223,7 +226,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
         lic, late = r.get("new_licenses"), r.get("open_past_10pm_weeknights") or {}
         hoods.append(WhereNeighborhood(
             name=name, asked_as=r.get("asked") if r.get("asked") and r.get("asked") != name else None,
-            polygon_label=r.get("layer_label"), geometry=geometry(layer), centroid=Point(**layer["centroid"]),
+            polygon_label=CENTER_NOTE if r.get("layer_label") else None, geometry=geometry(layer), centroid=Point(**layer["centroid"]),
             enough_data=bool(r["enough_data"]), how_sure=r.get("how_sure"),
             not_enough_data=[vm.cap(re.sub(r"\bonly 1 of its shops have\b", "only 1 of its shops has", w)) + "." for w in r["not_enough_data"]],
             measures=WhereMeasures(
@@ -276,6 +279,14 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             note="A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."),
         thin_under_shops=settings.SCAN_THIN_SHOPS,
         stability_note=(f"Stability: across {stab['draws']:,} random weightings of the three groups, how often a neighborhood lands in the top {stab['top']}."),
+        measure_notes=[
+            "Typical rating: the middle shop's Google rating.",
+            "Well known: more Google reviews than the typical scanned shop.",
+            f"Strong leaders: well-known shops rated {settings.LEADER_MIN_RATING:g} or higher.",
+            "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
+            f"Rated below typical: of the well-known shops, those rated under {settings.BELOW_TYPICAL_RATING:g}.",
+            f"Top {stab['top']}, of 10 weightings: how often it lands in the top {stab['top']} when the weights change.",
+        ],
         best_fit=best, no_best_fit=None if best else engine.NO_BEST_FIT, limit=words["limit"],
         method_notes=[
             "Each measure is compared across the ranked neighborhoods, then averaged within its group. Equal weights by default.",
@@ -304,6 +315,8 @@ def copy_lines(data: dict):
     for i, n in enumerate(data["neighborhoods"]):
         yield f"$.neighborhoods[{i}].take", n["take"]
         yield f"$.neighborhoods[{i}].coverage.sentence", n["coverage"]["sentence"]
+        if n.get("polygon_label"):
+            yield f"$.neighborhoods[{i}].polygon_label", n["polygon_label"]
         for j, w in enumerate(n["not_enough_data"]):
             yield f"$.neighborhoods[{i}].not_enough_data[{j}]", w
     if data.get("best_fit"):
@@ -313,6 +326,8 @@ def copy_lines(data: dict):
     yield "$.limit", data["limit"]
     yield "$.stability_note", data["stability_note"]
     yield "$.share_shrink.note", data["share_shrink"]["note"]
+    for i, text in enumerate(data["measure_notes"]):
+        yield f"$.measure_notes[{i}]", text
     for i, text in enumerate(data["method_notes"]):
         yield f"$.method_notes[{i}]", text
 
