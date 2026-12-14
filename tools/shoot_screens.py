@@ -1,8 +1,9 @@
 """Screenshot every screen of the web app with headless Chromium (Playwright).
 
-Dev-only, like tools/shoot.py:  pip install playwright && python -m playwright install chromium
+Dev-only, like tools/shoot.py:  pip install playwright && python -m playwright install chromium webkit
 Usage (with the web app running: `cd web && npm run build && npm run start -- --port 3210`):
-    python tools/shoot_screens.py [--url http://localhost:3210] [--out docs/design/r4] [--only home,summary]
+    python tools/shoot_screens.py [--url http://localhost:3210] [--out docs/design/r5] [--only home,summary]
+                                  [--engine chromium|webkit] [--first-only]
 
 For each screen and each size (1440x900 and 390x844) it saves <screen>-<size>-first.png (the first screen) and
 <screen>-<size>-full.png (the full page), and prints the page's width, so a sideways scroll shows up as a number.
@@ -34,7 +35,9 @@ SCREENS = [   # name, path, milliseconds to wait before the full-page shot (maps
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--url", default="http://localhost:3210")
-    ap.add_argument("--out", default=os.path.join(ROOT, "docs", "design", "r4"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "docs", "design", "r5"))
+    ap.add_argument("--engine", default="chromium", choices=["chromium", "webkit"], help="webkit is Safari's engine")
+    ap.add_argument("--first-only", action="store_true", help="only the first-screen shots")
     ap.add_argument("--only", default="", help="comma-separated screen names")
     ap.add_argument("--sizes", default="", help="comma-separated widths, e.g. 390")
     args = ap.parse_args()
@@ -43,12 +46,15 @@ def main() -> int:
     widths = {int(x) for x in args.sizes.split(",") if x}
     bad = 0
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
+        if args.engine == "webkit":
+            browser = p.webkit.launch()
+        else:
+            browser = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
         for w, h in SIZES:
             if widths and w not in widths:
                 continue
             ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
-                                      is_mobile=w < 500, has_touch=w < 500)
+                                      is_mobile=w < 500 and args.engine == "chromium", has_touch=w < 500)
             for name, path, wait in SCREENS:
                 if only and name not in only:
                     continue
@@ -60,6 +66,12 @@ def main() -> int:
                 # a screen with a map gets time for its tiles before the first-screen shot; the build replay does not
                 page.wait_for_timeout(6000 if wait >= 9000 else 700)
                 page.screenshot(path=os.path.join(args.out, f"{name}-{w}x{h}-first.png"))
+                if args.first_only:
+                    size = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
+                    bad += size[0] > w
+                    print(f"{name:13} {w}x{h}  page {size[0]}x{size[1]}" + ("  SIDEWAYS SCROLL" if size[0] > w else ""))
+                    page.close()
+                    continue
                 # walk the page so every map near the screen starts, then go back to the top
                 height = page.evaluate("document.documentElement.scrollHeight")
                 for y in range(0, height, h):

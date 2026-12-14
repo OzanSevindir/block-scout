@@ -87,9 +87,9 @@ export default async function HowItWorks() {
       <Band>
       <p className="max-w-[70ch] text-ink-muted">
         This sample is a snapshot from {dayLabel(p.snapshot_date)}. Block Scout began at the Claude x Tavily Build Day in Seattle.{" "}
-        <a href={HACKATHON_URL} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1.5 text-ink">
+        <a href={HACKATHON_URL} target="_blank" rel="noreferrer" className="link text-ink">
           See the hackathon version
-          <ExternalLink aria-hidden="true" className="size-3.5" />
+          <ExternalLink aria-hidden="true" className="ml-1 inline size-3.5 align-[-0.1em]" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       </p>

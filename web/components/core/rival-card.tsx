@@ -180,7 +180,7 @@ export function RivalGroup({ group, children, status = "ready", onRetry }: { gro
           <span className="figure font-medium text-ink">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
         </p>
       </div>
-      <p className="mt-1 max-w-[65ch] text-ink-muted">{group.meaning}</p>
+      <p className="mt-1 max-w-[60ch] text-ink-muted">{group.meaning}</p>
       {group.count === 0 ? (
         <EmptyState title="No shops in this group" className="mt-4">
           Every listed shop falls in another group.
@@ -208,7 +208,7 @@ export function ReadShopsList({ shops, title, note, status = "ready", onRetry }:
   return (
     <div className="min-w-0">
       <h2 className="text-h3">{title}</h2>
-      {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
+      {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
       <ul className="mt-3">
         {shops.map((s) => (
           <li key={s.id} className="ruled grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2.5">
@@ -262,7 +262,7 @@ export function MoreShopsList({
   return (
     <Frame className="min-w-0">
       <h3 className="text-h3">{title}</h3>
-      {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
+      {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
       <ul
         className={scroll ? "mt-4 max-h-[26rem] overflow-y-auto overscroll-contain border-b border-rule pr-2 lg:max-h-[30rem]" : "mt-4"}
         tabIndex={scroll ? 0 : undefined}

@@ -71,14 +71,15 @@ export function VerdictCard({
           </Link>
         </div>
       ) : null}
-      <ul className="mt-5">
-        {view.verdict_clauses.map((clause) => {
+      {/* the full card is ruled and signed as it arrives (globals.css, .ruled-in); a preview stays still */}
+      <ul className={compact ? "mt-5" : "ruled-in mt-5"}>
+        {view.verdict_clauses.map((clause, i) => {
           const test = clause.stance === "test";
           const Icon = test ? FlaskConical : Check;
           return (
-            <li key={clause.text} className="ruled grid gap-x-6 gap-y-2 py-4 @lg:grid-cols-[10rem_1fr]">
+            <li key={clause.text} style={{ "--i": i } as React.CSSProperties} className="ruled grid gap-x-6 gap-y-2 py-4 @lg:grid-cols-[10rem_1fr]">
               <p className="inline-flex items-center gap-2 self-start text-small font-medium text-ink-muted @lg:pt-1">
-                <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
+                <Icon aria-hidden="true" className="ink-mark size-4 shrink-0" strokeWidth={1.75} />
                 {clause.stance_label}
               </p>
               <div className="min-w-0">
@@ -96,7 +97,7 @@ export function VerdictCard({
             </li>
           );
         })}
-        <li className="ruled grid gap-x-6 gap-y-1 py-4 @lg:grid-cols-[10rem_1fr]">
+        <li style={{ "--i": view.verdict_clauses.length } as React.CSSProperties} className="ruled grid gap-x-6 gap-y-1 py-4 @lg:grid-cols-[10rem_1fr]">
           <p className="label">How sure</p>
           <p>
             <span className="mr-2 inline-flex items-center gap-2 font-medium">

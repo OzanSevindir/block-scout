@@ -1192,6 +1192,11 @@
     "sentence": {
      "title": "Sentence",
      "type": "string"
+    },
+    "basis": {
+     "description": "What the level grades, beside a chip that already shows the level: \"Based on a count of all 20 shops.\"",
+     "title": "Basis",
+     "type": "string"
     }
    },
    "required": [
@@ -1203,7 +1208,8 @@
     "shops_total",
     "counted_all",
     "caveat",
-    "sentence"
+    "sentence",
+    "basis"
    ],
    "title": "HowSure",
    "type": "object"

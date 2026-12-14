@@ -21,6 +21,10 @@ export interface WhereView {
   thin_under_shops: number;
   stability_note: string;
   /**
+   * The table's column head for steadiness, e.g. "Top 2, of 10 settings".
+   */
+  stability_column: string;
+  /**
    * What each column of the comparison counts, with the cut-offs the engine used.
    */
   measure_notes: string[];
@@ -174,6 +178,10 @@ export interface Stability {
    * The share in tenths, halves up: the 7 in the text. For the ten marks.
    */
   tenths: number;
+  /**
+   * For a table cell under the column head: "7 of 10".
+   */
+  short: string;
   /**
    * For the tooltip: how many random settings of the three sliders were tried, and how many it led.
    */

@@ -25,8 +25,9 @@ function CopyButton({ text, what, primary = false }: { text: string; what: strin
     >
       {state === "copied" ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
       {/* the button keeps one name; what happened is said beside it */}
-      <span>{state === "copied" ? "Copied" : `Copy the ${what}`}</span>
+      <span>{`Copy the ${what}`}</span>
     </button>
+    {state === "copied" ? <span aria-hidden="true" className="ml-3 text-small font-medium">Copied</span> : null}
     {state === "failed" ? <span className="ml-3 text-small text-complaint">Could not copy. Select the text instead.</span> : null}
     <span className="sr-only" role="status">
       {state === "copied" ? `The ${what} is copied.` : state === "failed" ? "Could not copy. Select the text instead." : ""}
@@ -38,10 +39,13 @@ function CopyButton({ text, what, primary = false }: { text: string; what: strin
 export function CaptionCard({
   caption,
   primary = false,
+  headingAs: Heading = "h3",
   status = "ready",
   onRetry,
 }: {
   caption: Caption | null;
+  /** "h2" where the card sits directly under the page's own heading. */
+  headingAs?: "h2" | "h3";
   /** The screen's one filled button: set on the first caption only. */
   primary?: boolean;
 } & StateProps) {
@@ -55,7 +59,7 @@ export function CaptionCard({
   if (state || !caption) return state;
   return (
     <Sheet as="article">
-      <h3 className="text-h3 [overflow-wrap:anywhere]">{caption.title}</h3>
+      <Heading className="text-h3 [overflow-wrap:anywhere]">{caption.title}</Heading>
       <p className="mt-4 max-w-[52ch] text-lead [overflow-wrap:anywhere]">{caption.caption}</p>
       <dl className="mt-5">
         <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
@@ -85,7 +89,7 @@ export function InStoreSign({ text, status = "ready", onRetry }: { text: string 
     <article className="min-w-0">
       <p className="label">Sign for the counter</p>
       <div className="mt-2 flex min-h-44 items-center justify-center rounded-card border-2 border-ink bg-sheet p-6 text-center sm:p-8">
-        <p className="max-w-[18ch] font-display text-h1 [overflow-wrap:anywhere]">{text}</p>
+        <p className="max-w-[18ch] font-display text-h1 text-balance [overflow-wrap:anywhere]">{text}</p>
       </div>
       <div className="mt-4">
         <CopyButton text={text} what="sign text" />

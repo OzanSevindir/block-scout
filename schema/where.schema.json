@@ -444,6 +444,11 @@
      "title": "Tenths",
      "type": "integer"
     },
+    "short": {
+     "description": "For a table cell under the column head: \"7 of 10\".",
+     "title": "Short",
+     "type": "string"
+    },
     "detail": {
      "description": "For the tooltip: how many random settings of the three sliders were tried, and how many it led.",
      "title": "Detail",
@@ -456,6 +461,7 @@
     "draws",
     "text",
     "tenths",
+    "short",
     "detail"
    ],
    "title": "Stability",
@@ -1080,6 +1086,11 @@
    "title": "Stability Note",
    "type": "string"
   },
+  "stability_column": {
+   "description": "The table's column head for steadiness, e.g. \"Top 2, of 10 settings\".",
+   "title": "Stability Column",
+   "type": "string"
+  },
   "measure_notes": {
    "description": "What each column of the comparison counts, with the cut-offs the engine used.",
    "items": {
@@ -1146,6 +1157,7 @@
   "share_shrink",
   "thin_under_shops",
   "stability_note",
+  "stability_column",
   "measure_notes",
   "best_fit",
   "no_best_fit",

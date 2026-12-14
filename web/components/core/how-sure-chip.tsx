@@ -43,7 +43,7 @@ export function HowSureChip({
       trigger={
         <>
           <SureMeter level={sure.level} />
-          <span className="min-w-0 truncate">{sureLabel(sure)}</span>
+          <span className="min-w-0 text-left [overflow-wrap:anywhere]">{sureLabel(sure)}</span>
           <span className="sr-only">. How sure we are: show the detail</span>
         </>
       }

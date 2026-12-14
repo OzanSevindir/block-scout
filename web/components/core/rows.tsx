@@ -16,7 +16,7 @@ export function SureLine({ sure, className, chipOnlyOnPhone = false }: { sure: H
   return (
     <p className={["flex flex-wrap items-center gap-x-3 gap-y-1", className].filter(Boolean).join(" ")}>
       <HowSureChip sure={sure} />
-      <span className={["min-w-0 text-small text-ink-muted [overflow-wrap:anywhere]", chipOnlyOnPhone ? "hidden sm:inline" : ""].join(" ")}>{sure.sentence.replace(/^(Strong|Fair|Thin) evidence:\s*/i, "Based on ")}</span>
+      <span className={["min-w-0 text-small text-ink-muted [overflow-wrap:anywhere]", chipOnlyOnPhone ? "hidden sm:inline" : ""].join(" ")}>{sure.basis}</span>
     </p>
   );
 }
@@ -58,7 +58,10 @@ export function StepItem({
   showTiming = false,
   hunch,
   foldOnPhone = false,
+  headingAs: Heading = "h3",
 }: {
+  /** "h3" under a section's h2 (the default); the plan board's steps sit under its own h2 columns. */
+  headingAs?: "h3" | "h4";
   step: Step;
   number: number;
   showTiming?: boolean;
@@ -74,7 +77,7 @@ export function StepItem({
         {number}
       </span>
       <div className="min-w-0">
-        <h3 className="text-h3 [overflow-wrap:anywhere]">{step.title}</h3>
+        <Heading className="font-display text-h3 [overflow-wrap:anywhere]">{step.title}</Heading>
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted">
           {showTiming ? <span className="font-medium">{TIMING[step.timing]}</span> : null}
           {step.kind === "claude_idea" ? (

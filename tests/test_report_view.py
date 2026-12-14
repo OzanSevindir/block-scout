@@ -371,6 +371,27 @@ class CopyRulesTest(Base):
         said = json.dumps(self.data)
         self.assertIn(f"the last {settings.RECENT_DAYS} days", said)             # the method note, built from the setting
 
+    def test_every_how_sure_carries_its_basis(self):
+        """R5: the line beside a chip ("Based on ...") comes from the view, not from a regex in the UI."""
+        self.assertEqual(vm.based_on("Fair evidence: 51 complaints about taste at 6 shops."), "Based on 51 complaints about taste at 6 shops.")
+        self.assertEqual(vm.based_on("Strong evidence: a count of all 20 shops."), "Based on a count of all 20 shops.")
+        seen = 0
+
+        def walk(x):
+            nonlocal seen
+            if isinstance(x, dict):
+                if {"sentence", "basis", "level"} <= set(x):
+                    seen += 1
+                    self.assertTrue(x["basis"].startswith("Based on "), x["basis"])
+                    self.assertEqual(x["basis"][len("Based on "):], x["sentence"].split(": ", 1)[1])
+                for v in x.values():
+                    walk(v)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v)
+        walk(self.data)
+        self.assertGreater(seen, 20)
+
     def test_recipe_why_is_one_sentence_with_a_number(self):
         for step in self.view.recipe:
             if step.why is None:              # left out: it would only repeat a reason (test_a_why_that_repeats_a_reason_is_left_out)
@@ -815,7 +836,7 @@ class StarsAtStakeTest(Base):
         self.assertTrue(any("counts equally" in n for n in by["reviews"].notes))
         self.assertTrue(any("neighborhood" in n and "boundary streets" in n for n in by["area"].notes))
         self.assertTrue(any("Fix first" in n for n in by["stakes"].notes))
-        self.assertTrue(any("Python ran each check" in n for n in by["hunches"].notes))
+        self.assertTrue(any("Code ran each check" in n for n in by["hunches"].notes))
         self.assertEqual(vm.method_sections(["A line no rule knows."])[0].id, "other")
 
     def test_a_recipe_step_names_the_hunch_it_rests_on(self):

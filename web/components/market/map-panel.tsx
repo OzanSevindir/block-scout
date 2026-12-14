@@ -123,6 +123,7 @@ export function MapPanel({
   const holder = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"starting" | "live" | "plain">("starting");
+  const [attempt, setAttempt] = useState(0);
   const [near, setNear] = useState(false);
   const box = useMemo(() => bounds(points, shapes, outline), [points, shapes, outline]);
   const shapesKey = JSON.stringify(shapes.map((s) => [s.name, s.step, !!s.selected]));
@@ -255,7 +256,7 @@ export function MapPanel({
     };
     // the map is built once per data set; a change of selection only repaints (below)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status, near, box?.join(","), points.length, shapes.length, !!outline]);
+  }, [status, near, box?.join(","), points.length, shapes.length, !!outline, attempt]);
 
   useEffect(() => {
     const src = mapRef.current?.getSource?.("shapes");
@@ -286,7 +287,7 @@ export function MapPanel({
   return (
     <figure className="min-w-0">
       {/* a group, not an image: the live map keeps its own zoom buttons and links, each with its own name */}
-      <div ref={frame} role="group" aria-label={label} style={shaped} className={cx("relative overflow-hidden rounded-panel border border-rule bg-sunk", aspect ? "" : heightClass)}>
+      <div ref={frame} role="group" aria-label={label} style={shaped} className={cx("relative overflow-hidden rounded-panel border border-rule bg-sunk", aspect ? "mx-auto" : heightClass)}>
         {mode !== "live" ? (
           <div className="absolute inset-0 p-2">
             <StaticMap points={points} shapes={shapes} outline={outline} box={box} label={label} />
@@ -297,7 +298,19 @@ export function MapPanel({
         </div>
       </div>
       {mode === "plain" ? (
-        <figcaption className="mt-2 text-small text-ink-muted">The street map did not load, so this is a plain outline. The shapes and shops are in their true places.</figcaption>
+        <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 text-small text-ink-muted">
+          <span>The street map did not load, so this is a plain outline. The shapes and shops are in their true places.</span>
+          <button
+            type="button"
+            className="link inline-flex min-h-11 cursor-pointer items-center font-medium text-ink"
+            onClick={() => {
+              setMode("starting");
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Try the street map again
+          </button>
+        </figcaption>
       ) : null}
     </figure>
   );

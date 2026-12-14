@@ -21,7 +21,7 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
   return (
     <Sheet>
       <h3 className="text-h3">New arrivals</h3>
-      <p className="mt-1 max-w-[65ch] text-ink-muted">{arrivals.summary}</p>
+      <p className="mt-1 max-w-[60ch] text-ink-muted">{arrivals.summary}</p>
       <ul className="mt-4">
         {arrivals.arrivals.map((a) => {
           const Icon = a.on_maps ? MapPinCheck : CircleDashed;

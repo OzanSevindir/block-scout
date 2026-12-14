@@ -34,12 +34,12 @@ export function PlanBoard({ steps, hunches = [], status = "ready", onRetry }: { 
           const mine = numbered.filter((x) => x.step.timing === c.id);
           return (
             <section key={c.id} aria-labelledby={`plan-${c.id}`} className="min-w-0">
-              <h3 id={`plan-${c.id}`} className="flex items-baseline justify-between gap-3 text-h3">
+              <h2 id={`plan-${c.id}`} className="flex items-baseline justify-between gap-3 text-h3">
                 {c.label}
                 <span className="font-sans text-small text-ink-muted">
                   <span className="num">{mine.length}</span> {mine.length === 1 ? "step" : "steps"}
                 </span>
-              </h3>
+              </h2>
               {mine.length === 0 ? (
                 <EmptyState bare title="Nothing here yet" className="ruled mt-3 pt-4">
                   The plan puts no step this far out.
@@ -122,7 +122,7 @@ function Term({ term, children }: { term: string; children: ReactNode }) {
   return (
     <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
       <dt className="label">{term}</dt>
-      <dd className="min-w-0 max-w-[75ch] [overflow-wrap:anywhere]">{children}</dd>
+      <dd className="min-w-0 max-w-[60ch] [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
@@ -182,7 +182,7 @@ export function ForMarketers({ block, status = "ready", onRetry }: { block: Mark
                 {p.used_in.length > 0 ? `Used in ${p.used_in.map((u) => (u === "recipe" ? "the plan" : "this week")).join(" and ")}` : "Not used"}
               </span>
             </p>
-            <div className="min-w-0 max-w-[75ch]">
+            <div className="min-w-0 max-w-[60ch]">
               <p className="font-medium [overflow-wrap:anywhere]">{p.name}</p>
               {p.evidence ? <p className="mt-1 text-small text-ink-muted [overflow-wrap:anywhere]">{p.evidence}</p> : null}
               {p.kpi ? (

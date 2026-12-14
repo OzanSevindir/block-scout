@@ -50,7 +50,11 @@ export default async function Summary({ params }: PageProps<"/report/[slug]">) {
       </Section>
 
       <Section id="do-first" title="What should I do first?">
-        <StepList steps={first} hunches={report.hunches} />
+        {first.length > 0 ? (
+          <StepList steps={first} hunches={report.hunches} />
+        ) : (
+          <p className="max-w-[60ch] text-ink-muted">The plan puts no step first. Its steps, in order, are on the plan.</p>
+        )}
         <p className="mt-2">
           <Link href={`${base}/plan`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
             {later > 0 ? `See the full plan, with ${later} more ${later === 1 ? "step" : "steps"}` : "See the full plan"}

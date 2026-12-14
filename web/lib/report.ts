@@ -154,6 +154,10 @@ export interface HowSure {
    */
   caveat: string | null;
   sentence: string;
+  /**
+   * What the level grades, beside a chip that already shows the level: "Based on a count of all 20 shops."
+   */
+  basis: string;
 }
 /**
  * One number with its reference point, as a plain sentence and as values for a chart.

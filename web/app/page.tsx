@@ -89,7 +89,7 @@ export default async function Home() {
     >
       {/* the hero is one screen on a laptop. On a phone: the promise and the way in, then a real piece of the
           sample, then the fields for your own idea */}
-      <section data-enter aria-labelledby="promise" className="flex flex-col justify-center py-10 lg:h-[calc(100svh-3.5625rem)] lg:min-h-[46rem] lg:py-6">
+      <section data-enter aria-labelledby="promise" className="flex flex-col justify-center py-10 lg:min-h-[max(46rem,calc(100svh-3.5625rem))] lg:py-12">
         <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-6 gap-y-10 lg:grid-cols-12">
           <div className="hero-text contents min-w-0 lg:col-span-6 lg:block lg:pr-10">
           <div className="order-1 min-w-0">
@@ -135,7 +135,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="answers" className="flex flex-col justify-center py-16 lg:min-h-svh lg:py-10">
+      <section aria-labelledby="answers" className="py-16 lg:py-24">
         <div className="wrap">
           <h2 id="answers" className="max-w-[20ch] text-h1 sm:text-display">
             What a report answers

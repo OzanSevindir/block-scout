@@ -41,7 +41,7 @@ export function QuoteCard({
       <blockquote
         className={cx(
           "[overflow-wrap:anywhere] text-pretty",
-          variant === "sheet" ? "max-w-[42ch] font-display text-h2" : "max-w-[65ch] text-lead",
+          variant === "sheet" ? "max-w-[42ch] font-display text-h2" : "max-w-[60ch] text-lead",
         )}
       >
         “{excerpt.text}”

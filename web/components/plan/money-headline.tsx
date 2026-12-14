@@ -12,6 +12,21 @@ import { count, cx, dollars, money } from "@/lib/format";
 import { Mono } from "@/components/core/figures";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 import { useKeptRent } from "@/components/plan/kept-rent";
+import { useEffect, useState } from "react";
+
+/** The answer, read out once typing pauses for 700 ms, not on every keystroke. */
+function Announce({ text, wait = 700 }: { text: string; wait?: number }) {
+  const [said, setSaid] = useState(text);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSaid(text), wait);
+    return () => window.clearTimeout(t);
+  }, [text, wait]);
+  return (
+    <span className="sr-only" role="status">
+      {said}
+    </span>
+  );
+}
 
 const RENT = "rent_per_month";
 
@@ -45,6 +60,12 @@ export function MoneyHeadline({
   const out = moneyCheck(check.inputs.map((i) => ({ id: i.id, value: i.id === RENT ? (bad ? null : n) : i.value })));
   const full = out.break_even_drinks_per_day;
   const staff = out.staff_only_drinks_per_day;
+  const answer =
+    full !== null
+      ? `You need ${count(full)} drinks a day to cover your costs${price?.shown ? ` at ${price.shown}` : ""}.`
+      : staff !== null
+        ? `You need ${count(staff)} drinks a day to pay the staff alone${price?.shown ? ` at ${price.shown}` : ""}. Rent comes on top.`
+        : "";
   const label = (id: string, fallback: string) => check.outputs.find((o) => o.id === id)?.label ?? fallback;
   const rows = [
     out.margin_per_drink !== null ? { label: label("margin_per_drink", "What a drink leaves"), figure: money(out.margin_per_drink), after: "" } : null,
@@ -55,8 +76,9 @@ export function MoneyHeadline({
   return (
     <Sheet className="flex flex-col">
       <p className="font-display text-h3">The money check</p>
-      {/* one status line: it changes when rent is typed, and says so to a screen reader */}
-      <p role="status" className="mt-4">
+      {/* the answer changes as rent is typed; a screen reader hears it once the typing pauses (below) */}
+      <Announce text={answer} />
+      <p className="mt-4">
         {full !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>

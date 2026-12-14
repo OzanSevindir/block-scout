@@ -28,10 +28,11 @@ export function ShowMore({
   }, [open]);
   return (
     <>
-      <div ref={region} hidden={!open} tabIndex={-1} className={cx("outline-none", className)}>
+      <div ref={region} tabIndex={-1} className={cx("outline-none", className, open ? "set-down" : "js:hidden")}>
         {children}
       </div>
-      <p className="mt-5">
+      {/* without script the content above is simply shown, and the button that could not work is not */}
+      <p className="mt-5 nojs:hidden">
         <button
           type="button"
           aria-expanded={open}
@@ -59,11 +60,15 @@ export function ShowRest({ more, less, children, className }: { more: string; le
   const cards = Children.count(children);
   return (
     <>
-      <div ref={region} tabIndex={-1} className={cx("outline-none", className, !open && "[&>*:nth-child(n+2)]:hidden lg:[&>*:nth-child(2)]:block")}>
+      <div
+        ref={region}
+        tabIndex={-1}
+        className={cx("outline-none", className, open ? "set-down-rest" : "js:[&>*:nth-child(n+3)]:hidden js:max-lg:[&>*:nth-child(2)]:hidden")}
+      >
         {children}
       </div>
-      {/* with one card there is nothing more to show; with two, only a phone hides one */}
-      <p className={cx("mt-5", cards <= 1 && "hidden", cards === 2 && "lg:hidden")}>
+      {/* with one card there is nothing more to show; with two, only a phone hides one; without script all show */}
+      <p className={cx("mt-5 nojs:hidden", cards <= 1 && "hidden", cards === 2 && "lg:hidden")}>
         <button
           type="button"
           aria-expanded={open}

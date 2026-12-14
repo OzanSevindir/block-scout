@@ -21,7 +21,7 @@ npm run build && npm run lint
   component takes `status` (ready, loading, empty, error) and `onRetry`.
 - The screens are `/`, `/report/[slug]` (Summary) with `/building`, `/competition`, `/customers`, `/plan` and
   `/this-week`, `/where/[concept]` and `/how-it-works`. They read the samples only through `lib/samples.ts`.
-  `python ../tools/shoot_screens.py` screenshots every screen at both sizes into `../docs/design/r4/`.
+  `python ../tools/shoot_screens.py` screenshots every screen at both sizes into `../docs/design/r5/`.
 - `/design-system` shows every token and every component in every state, filled from the two samples.
   `python ../tools/shoot_design_system.py` screenshots it (with `npm run build && npm run start -- --port 3210`).
 - The map is MapLibre GL on OpenFreeMap tiles (free, no token). `scripts/copy-vendor.mjs` copies its worker

@@ -29,7 +29,7 @@ export default async function Plan({ params }: PageProps<"/report/[slug]/plan">)
         <PlanBoard steps={report.recipe} hunches={report.hunches} />
       </Band>
 
-      <Section id="idea" title="What would Claude add?" lead="One step is the idea of Claude, an AI model, and not a standard move for a new shop. It stays in the plan only because a tested hunch supports it.">
+      <Section id="idea" title="What would Claude add?" lead={idea ? "One step is the idea of Claude, an AI model, and not a standard move for a new shop. It stays in the plan only because a tested hunch supports it." : undefined}>
         <IdeaCard step={idea} hunch={ideaHunch} stepNumber={idea ? report.recipe.indexOf(idea) + 1 : undefined} />
       </Section>
 

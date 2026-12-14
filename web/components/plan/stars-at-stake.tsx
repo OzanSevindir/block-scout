@@ -56,7 +56,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
   return (
     <Sheet>
       <h3 className="text-h3">What each complaint goes with</h3>
-      <p className="mt-1 max-w-[65ch] text-ink-muted">
+      <p className="mt-1 max-w-[60ch] text-ink-muted">
         {stakes.summary} {stakes.caution}
       </p>
       <ul className="mt-5">
@@ -85,7 +85,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
                   <span className="figure font-medium">{oneDecimal(l.stars_lost)}</span> <span className="text-small text-ink-muted">stars</span>
                 </p>
               </div>
-              <p className="mt-2 max-w-[75ch] text-small text-ink-muted">
+              <p className="mt-2 max-w-[60ch] text-small text-ink-muted">
                 {l.sentence} {l.range.text} {l.close_call ?? ""}
               </p>
             </li>
@@ -103,7 +103,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
         </div>
         <span className="w-24" />
       </div>
-      <p className="mt-2 max-w-[75ch] text-small text-ink-muted">
+      <p className="mt-2 max-w-[60ch] text-small text-ink-muted">
         Each bar is how many fewer stars go with a complaint. {stakes.range_note} A hatched bar means the loss may be nothing. A line with no left end may go below zero.
       </p>
     </Sheet>

@@ -47,7 +47,7 @@ import serp
 import settings
 
 log = logging.getLogger(__name__)
-SRC = "Google Maps (SerpApi), searched at each neighborhood's centroid"
+SRC = "Google Maps (SerpApi), searched from the middle of each neighborhood"
 WEEK = 7 * cache.DAY
 MIN_SEARCHES_LEFT = 60                 # stop before the first search when the account has fewer left this month
 MAX_SEARCHES = 50                      # live searches one scan may make, pages and rating lookups together

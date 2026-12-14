@@ -106,6 +106,10 @@
   --ring: var(--cobalt);
 }
 
+/* html.js is set by a line in the layout's head before the first paint: "Show more" hides cards only when it can show them */
+@custom-variant js (&:where(html.js *));
+@custom-variant nojs (&:where(html:not(.js) *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -380,11 +384,123 @@ details[open] > .drawer-body {
   animation: drawer-in var(--duration-base) var(--ease-out-expo);
 }
 
+/* ---- the authored moments. The words are on the sheet from the first paint: only rules and marks arrive ---- */
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes meter-in {
+  from {
+    opacity: 0.15;
+    transform: scaleY(0.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* the verdict, ruled and signed: each hairline is drawn from the left, its mark is inked as the line lands,
+   and the meter on the last row, "How sure", fills last. --i is the row's place in the list */
+.ruled-in > li {
+  position: relative;
+  border-top-color: transparent;
+}
+.ruled-in > li::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+  /* a quart, not the expo: an expo curve draws most of the line in the first frames and hides the draw */
+  animation: rule-in 480ms cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.ruled-in .ink-mark {
+  animation: ink-in var(--duration-base) var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 160ms);
+}
+.ruled-in > li:last-child .sure-meter > span {
+  transform-origin: center bottom;
+  animation: meter-in var(--duration-base) var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 200ms);
+}
+.ruled-in > li:last-child .sure-meter > span:nth-child(2) {
+  animation-delay: calc(var(--i, 0) * 80ms + 270ms);
+}
+.ruled-in > li:last-child .sure-meter > span:nth-child(3) {
+  animation-delay: calc(var(--i, 0) * 80ms + 340ms);
+}
+/* a step under way: an ink line crosses its row for as long as the step takes (--step-ms) */
+.step-now {
+  position: relative;
+}
+.step-now::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+  animation: rule-in var(--step-ms, 1000ms) linear both;
+}
+/* a step just finished: its check mark is drawn, not swapped in */
+.check-draw path {
+  stroke-dasharray: 24;
+  animation: check-draw 260ms var(--ease-out-expo) both;
+}
+/* cards opened by "Show more" are set down one after another; the delay is capped at the fourth */
+.set-down > *,
+.set-down-rest > *:nth-child(n + 2) {
+  animation: enter-once var(--duration-slow) var(--ease-out-expo) both;
+}
+.set-down > *:nth-child(2),
+.set-down-rest > *:nth-child(3) {
+  animation-delay: 50ms;
+}
+.set-down > *:nth-child(3),
+.set-down-rest > *:nth-child(4) {
+  animation-delay: 100ms;
+}
+.set-down > *:nth-child(n + 4),
+.set-down-rest > *:nth-child(n + 5) {
+  animation-delay: 150ms;
+}
+@media (min-width: 64rem) {
+  /* from a laptop up the second card was already on screen */
+  .set-down-rest > *:nth-child(2) {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -427,4 +543,16 @@ details[open] > .drawer-body {
 }
 .maplibregl-popup-tip {
   display: none;
+}
+/* MapLibre's "use two fingers" notice: a light veil and a sheet with ink text, readable over any tiles */
+.maplibregl-cooperative-gesture-screen {
+  background: color-mix(in oklab, var(--ink) 35%, transparent) !important;
+}
+.maplibregl-cooperative-gesture-screen > div {
+  background: var(--sheet);
+  color: var(--ink);
+  font: 500 14px/20px var(--font-funnel-sans), sans-serif;
+  padding: 8px 12px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-overlay);
 }

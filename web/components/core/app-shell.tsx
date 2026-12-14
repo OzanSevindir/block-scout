@@ -53,12 +53,12 @@ export function TopNav({
             Skip to the page
           </a>
         ) : null}
-        <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em]">
+        <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em] transition-colors duration-(--duration-quick) hover:text-ink-muted active:text-ink-muted">
           Block Scout
         </Link>
         <nav
           aria-label={label}
-          className="min-w-0 basis-full overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] lg:basis-auto lg:[mask-image:none]"
+          className="min-w-0 basis-full overflow-x-auto lg:basis-auto"
         >
           <CurrentIntoView />
           {status === "loading" ? (
@@ -84,7 +84,7 @@ export function TopNav({
                       aria-current={here ? "page" : undefined}
                       className={cx(
                         "flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2 lg:min-h-14",
-                        here ? "border-ink font-medium text-ink" : "border-transparent text-ink-muted hover:text-ink",
+                        here ? "border-ink font-medium text-ink" : "border-transparent text-ink-muted hover:text-ink active:border-rule-strong active:text-ink",
                       )}
                     >
                       {s.label}
@@ -176,9 +176,9 @@ export function AppShell({
       <main id="main" className={closing ? "flex-1" : "flex-1 pb-8 sm:pb-14"}>
         {children}
       </main>
-      <footer className={cx("footer closing", closing ? "flex flex-col justify-center lg:min-h-svh" : "border-t border-rule")}>
+      <footer className={cx("footer closing", closing ? "flex flex-col" : "border-t border-rule")}>
         <div className={cx("wrap", closing ? "flex flex-1 flex-col" : null)}>
-          {closing ? <div className="flex flex-1 flex-col justify-center py-16 lg:py-10">{closing}</div> : null}
+          {closing ? <div className="py-16 lg:py-24">{closing}</div> : null}
           <p className={cx("py-6 text-small text-ink-muted", closing ? "ruled" : null)}>Block Scout reads public listings and reviews. A snapshot, not an endorsement or criticism.</p>
         </div>
       </footer>
@@ -227,7 +227,7 @@ export function PageHead({
   return (
     <header className="mb-8 sm:mb-10">
       <h1 className={cx("max-w-[24ch] [overflow-wrap:anywhere]", quiet ? "text-h1" : "text-h1 sm:text-display")}>{title}</h1>
-      {lead ? <p className="mt-3 max-w-[65ch] text-lead text-ink-muted">{lead}</p> : null}
+      {lead ? <p className="mt-3 max-w-[60ch] text-lead text-ink-muted">{lead}</p> : null}
       {children}
     </header>
   );
@@ -253,7 +253,7 @@ export function Section({
         <h2 id={id ? `${id}-title` : undefined} className="text-h2">
           {title}
         </h2>
-        {lead ? <p className="mt-2 max-w-[65ch] text-ink-muted">{lead}</p> : null}
+        {lead ? <p className="mt-2 max-w-[60ch] text-ink-muted">{lead}</p> : null}
         <div className="mt-6">{children}</div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 // "Building your report": what is happening, step by step, in the report's own words.
-// Finished steps are checked, the current one says so, the rest wait.
+// Finished steps are checked (the mark is drawn as a step finishes), the current one says so and, in a replay,
+// an ink line crosses its row for as long as the step takes; the rest wait.
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Circle, LoaderCircle } from "lucide-react";
 import { cx } from "@/lib/format";
@@ -22,6 +23,7 @@ export function ProgressStory({
   doneHref,
   doneLabel = "Open your report",
   action,
+  stepMs,
   status = "ready",
   onRetry,
 }: {
@@ -34,6 +36,8 @@ export function ProgressStory({
   doneLabel?: string;
   /** What sits beside the title: the way past a replay. */
   action?: ReactNode;
+  /** How long a step takes, when that is known (a replay): an ink line crosses the step under way in that time. */
+  stepMs?: number;
 } & StateProps) {
   const allDone = steps.length > 0 && current >= steps.length;
   return (
@@ -64,13 +68,19 @@ export function ProgressStory({
           {steps.map((step, i) => {
             const done = i < current;
             const now = i === current;
-            const Icon = done ? Check : now ? LoaderCircle : Circle;
+            // a step whose length is known shows its progress as the ink line; only an open-ended one spins
+            const Icon = done ? Check : now && !stepMs ? LoaderCircle : Circle;
             return (
-              <li key={step} className="ruled flex items-start gap-3 py-3.5" aria-current={now ? "step" : undefined}>
+              <li
+                key={step}
+                className={cx("ruled flex items-start gap-3 py-3.5", now && stepMs ? "step-now" : "")}
+                style={now && stepMs ? ({ "--step-ms": `${stepMs}ms` } as React.CSSProperties) : undefined}
+                aria-current={now ? "step" : undefined}
+              >
                 <Icon
                   aria-hidden="true"
                   strokeWidth={done ? 2.25 : 1.75}
-                  className={cx("mt-0.5 size-5 shrink-0", done ? "text-ink" : now ? "animate-spin text-cobalt [animation-duration:1.4s]" : "text-ink-faint")}
+                  className={cx("mt-0.5 size-5 shrink-0", done ? "check-draw text-ink" : now ? (stepMs ? "fill-cobalt text-cobalt" : "animate-spin text-cobalt [animation-duration:1.4s]") : "text-ink-faint")}
                 />
                 <p className={cx("min-w-0 [overflow-wrap:anywhere]", !done && !now && "text-ink-muted", now && "font-medium")}>
                   {step}

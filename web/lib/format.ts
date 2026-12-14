@@ -38,6 +38,11 @@ export function oneDecimal(n: number): string {
   return n.toFixed(1);
 }
 
+/** "1 shop", "6 shops": the count and the word that goes with it. */
+export function plural(n: number, one: string, many: string = `${one}s`): string {
+  return `${count(n)} ${n === 1 ? one : many}`;
+}
+
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
 }

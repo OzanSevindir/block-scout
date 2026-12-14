@@ -40,14 +40,14 @@ export default async function ThisWeek({ params }: PageProps<"/report/[slug]/thi
           </ol>
         ) : null}
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <CaptionCard caption={first ?? null} primary />
+          <CaptionCard caption={first ?? null} primary headingAs="h2" />
           {first ? <InStoreSign text={first.sign || null} /> : null}
         </div>
         {rest.length > 0 ? (
           <ShowMore more={`Show the ${rest.length === 1 ? "other caption" : `other ${rest.length} captions`} and ${rest.length === 1 ? "its sign" : "their signs"}`} less="Show fewer captions" className="mt-5 grid gap-5">
             {rest.map((c) => (
               <div key={c.title} className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-                <CaptionCard caption={c} />
+                <CaptionCard caption={c} headingAs="h2" />
                 <InStoreSign text={c.sign || null} />
               </div>
             ))}

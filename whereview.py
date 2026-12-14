@@ -97,12 +97,18 @@ class WhereScores(Model):
     room: float
 
 
+def plain_source(name: str | None) -> str:
+    """The scan's own name for its source, in plain words: a scan saved before R5 says "centroid"."""
+    return (name or "Google Maps (SerpApi)").replace("searched at each neighborhood's centroid", "searched from the middle of each neighborhood")
+
+
 class Stability(Model):
     share: float = Field(description="Share of random slider settings in which the neighborhood lands in the top 2.")
     times: int
     draws: int
     text: str = Field(description='Ready to show, e.g. "Top 2 in 7 of 10 slider settings".')
     tenths: int = Field(ge=0, le=10, description="The share in tenths, halves up: the 7 in the text. For the ten marks.")
+    short: str = Field(description='For a table cell under the column head: "7 of 10".')
     detail: str = Field(description="For the tooltip: how many random settings of the three sliders were tried, and how many it led.")
 
 
@@ -191,6 +197,7 @@ class WhereView(Model):
     share_shrink: ShareShrink
     thin_under_shops: int
     stability_note: str
+    stability_column: str = Field(description='The table\'s column head for steadiness, e.g. "Top 2, of 10 settings".')
     measure_notes: list[str] = Field(description="What each column of the comparison counts, with the cut-offs the engine used.")
     best_fit: Optional[BestFit] = Field(description="Null when no ranked neighborhood is rated Fair or better.")
     no_best_fit: Optional[str] = Field(description="What the page says instead when there is no best fit.")
@@ -244,7 +251,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             rank_default=None if not x else x["rank"],
             stability=None if not top else Stability(
                 share=top["share"], times=top["times"], draws=stab["draws"], text=rank.stability_copy(top["share"], stab["top"]),
-                tenths=rank.tenths(top["share"]),
+                tenths=rank.tenths(top["share"]), short=f"{rank.tenths(top['share'])} of 10",
                 detail=(f"We tried {stab['draws']:,} random settings of the three sliders. "
                         f"It landed in the top {stab['top']} in {top['times']:,} of them.")),
             take=words["takes"][name], full_report_slug=report_slug(run["concept"], r.get("asked") or name, samples_dir),
@@ -279,10 +286,12 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             weight_shops=weight, overall=[OverallShare(id=k, count=v["count"], of=v["of"], share=v["share"]) for k, v in overall.items()],
             note="A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."),
         thin_under_shops=settings.SCAN_THIN_SHOPS,
+        stability_column=f"Top {stab['top']}, of 10 settings",
         stability_note=(f"We tried {stab['draws']:,} random settings of the three sliders. "
                         f"A steady neighborhood lands in the top {stab['top']} in most of them."),
         measure_notes=[
             "Typical rating: the middle shop's Google rating.",
+            "Median age: half the residents are younger than this, half are older.",
             "Well known: more Google reviews than the typical scanned shop.",
             f"Strong leaders: well-known shops rated {settings.LEADER_MIN_RATING:g} or higher.",
             "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
@@ -303,7 +312,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             "Income and new business licenses are context. They are not in the score.",
             "Residents are counted, not workers or visitors.",
         ],
-        sources=[vm.DataSource(name=(run.get("scan") or {}).get("source") or "Google Maps (SerpApi)", url=None, fetched_at=run["as_of"]),
+        sources=[vm.DataSource(name=plain_source((run.get("scan") or {}).get("source")), url=None, fetched_at=run["as_of"]),
                  vm.DataSource(name=f"{src.get('title')} (ACS {src.get('acs_vintage')})", url=src.get("source_url"), fetched_at=src.get("downloaded")),
                  vm.DataSource(name=lic_src.get("source") or "Seattle open data: business licenses", url=lic_src.get("url"),
                                fetched_at=lic_src.get("fetched_at"))],

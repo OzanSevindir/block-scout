@@ -56,7 +56,7 @@ export function BestFit({
       ) : (
         <>
           <p className="font-display text-h1">No best fit yet</p>
-          <p className="mt-3 max-w-[65ch] text-lead">{view.no_best_fit}</p>
+          <p className="mt-3 max-w-[60ch] text-lead">{view.no_best_fit}</p>
         </>
       )}
     </Sheet>

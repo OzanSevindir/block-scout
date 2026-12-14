@@ -76,7 +76,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 51 complaints about taste at 6 shops."
+     "sentence": "Fair evidence: 51 complaints about taste at 6 shops.",
+     "basis": "Based on 51 complaints about taste at 6 shops."
     },
     "counts": [
      {
@@ -163,7 +164,8 @@
      "shops_total": 5,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 26 complaints about service at 5 shops."
+     "sentence": "Fair evidence: 26 complaints about service at 5 shops.",
+     "basis": "Based on 26 complaints about service at 5 shops."
     },
     "counts": [
      {
@@ -266,7 +268,8 @@
      "shops_total": 20,
      "counted_all": true,
      "caveat": "Hours are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 20 shops."
+     "sentence": "Strong evidence: a count of all 20 shops.",
+     "basis": "Based on a count of all 20 shops."
     },
     "counts": [
      {
@@ -336,7 +339,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Strong evidence: 297 reviews, and 4 of 6 shops agree."
+     "sentence": "Strong evidence: 297 reviews, and 4 of 6 shops agree.",
+     "basis": "Based on 297 reviews, and 4 of 6 shops agree."
     },
     "counts": [
      {
@@ -397,7 +401,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 51 complaints about taste at 6 shops."
+     "sentence": "Fair evidence: 51 complaints about taste at 6 shops.",
+     "basis": "Based on 51 complaints about taste at 6 shops."
     },
     "counts": [
      {
@@ -487,7 +492,8 @@
      "shops_total": 5,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 26 complaints about service at 5 shops."
+     "sentence": "Fair evidence: 26 complaints about service at 5 shops.",
+     "basis": "Based on 26 complaints about service at 5 shops."
     },
     "counts": [
      {
@@ -593,7 +599,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": "Menus checked online; ask in store.",
-     "sentence": "Fair evidence: 6 menus checked, and 4 fit the claim."
+     "sentence": "Fair evidence: 6 menus checked, and 4 fit the claim.",
+     "basis": "Based on 6 menus checked, and 4 fit the claim."
     },
     "counts": [
      {
@@ -653,7 +660,8 @@
      "shops_total": 20,
      "counted_all": true,
      "caveat": "Hours are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 20 shops."
+     "sentence": "Strong evidence: a count of all 20 shops.",
+     "basis": "Based on a count of all 20 shops."
     },
     "counts": [
      {
@@ -711,7 +719,8 @@
      "shops_total": 20,
      "counted_all": true,
      "caveat": "Ratings and review counts are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 20 shops."
+     "sentence": "Strong evidence: a count of all 20 shops.",
+     "basis": "Based on a count of all 20 shops."
     },
     "counts": [
      {
@@ -784,7 +793,8 @@
      "shops_total": 20,
      "counted_all": true,
      "caveat": "Hours are as listed on Google Maps.",
-     "sentence": "Strong evidence: a count of all 20 shops."
+     "sentence": "Strong evidence: a count of all 20 shops.",
+     "basis": "Based on a count of all 20 shops."
     },
     "counts": [
      {
@@ -841,7 +851,8 @@
    "shops_total": 6,
    "counted_all": false,
    "caveat": null,
-   "sentence": "Fair evidence: 3 menus checked, and 3 fit the claim."
+   "sentence": "Fair evidence: 3 menus checked, and 3 fit the claim.",
+   "basis": "Based on 3 menus checked, and 3 fit the claim."
   },
   "caveat": "1 of the 3 prices compared comes from delivery apps, which often charge more. 2 more prices are for another size or drink and left out.",
   "to_do": "Check the menu boards at 2 or 3 nearby shops before you set your price.",
@@ -2428,7 +2439,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 169 comments, and 1 of 6 shops agree."
+      "sentence": "Fair evidence: 169 comments, and 1 of 6 shops agree.",
+      "basis": "Based on 169 comments, and 1 of 6 shops agree."
      },
      "counts": [
       {
@@ -2515,7 +2527,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 30 comments, and 2 of 6 shops agree."
+      "sentence": "Fair evidence: 30 comments, and 2 of 6 shops agree.",
+      "basis": "Based on 30 comments, and 2 of 6 shops agree."
      },
      "counts": [
       {
@@ -2595,7 +2608,8 @@
       "shops_total": 5,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Thin evidence: 21 comments, and 2 of 5 shops agree."
+      "sentence": "Thin evidence: 21 comments, and 2 of 5 shops agree.",
+      "basis": "Based on 21 comments, and 2 of 5 shops agree."
      },
      "counts": [
       {
@@ -2671,7 +2685,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Thin evidence: 22 comments, and 2 of 6 shops agree."
+      "sentence": "Thin evidence: 22 comments, and 2 of 6 shops agree.",
+      "basis": "Based on 22 comments, and 2 of 6 shops agree."
      },
      "counts": [
       {
@@ -2759,7 +2774,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Thin evidence: 20 comments, and 1 of 6 shops agree."
+      "sentence": "Thin evidence: 20 comments, and 1 of 6 shops agree.",
+      "basis": "Based on 20 comments, and 1 of 6 shops agree."
      },
      "counts": [
       {
@@ -2837,7 +2853,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Strong evidence: 169 comments, and 5 of 6 shops agree."
+      "sentence": "Strong evidence: 169 comments, and 5 of 6 shops agree.",
+      "basis": "Based on 169 comments, and 5 of 6 shops agree."
      },
      "counts": [
       {
@@ -2918,7 +2935,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 68 comments, and 3 of 6 shops agree."
+      "sentence": "Fair evidence: 68 comments, and 3 of 6 shops agree.",
+      "basis": "Based on 68 comments, and 3 of 6 shops agree."
      },
      "counts": [
       {
@@ -3007,7 +3025,8 @@
       "shops_total": 6,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 64 comments, and 6 of 6 shops agree."
+      "sentence": "Fair evidence: 64 comments, and 6 of 6 shops agree.",
+      "basis": "Based on 64 comments, and 6 of 6 shops agree."
      },
      "counts": [
       {
@@ -3084,7 +3103,8 @@
       "shops_total": 5,
       "counted_all": false,
       "caveat": null,
-      "sentence": "Fair evidence: 33 comments, and 2 of 5 shops agree."
+      "sentence": "Fair evidence: 33 comments, and 2 of 5 shops agree.",
+      "basis": "Based on 33 comments, and 2 of 5 shops agree."
      },
      "counts": [
       {
@@ -3164,7 +3184,8 @@
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 2 reviews."
+     "sentence": "Thin evidence: 2 reviews.",
+     "basis": "Based on 2 reviews."
     },
     "excerpt": {
      "rival": "Dont Yell At Me",
@@ -3193,7 +3214,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Strong evidence: 150 reviews, and 5 of 6 shops agree."
+     "sentence": "Strong evidence: 150 reviews, and 5 of 6 shops agree.",
+     "basis": "Based on 150 reviews, and 5 of 6 shops agree."
     },
     "mentions": 20,
     "reviews_counted": 150,
@@ -3218,7 +3240,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 150 reviews, and 3 of 6 shops agree."
+     "sentence": "Fair evidence: 150 reviews, and 3 of 6 shops agree.",
+     "basis": "Based on 150 reviews, and 3 of 6 shops agree."
     },
     "mentions": 16,
     "reviews_counted": 150,
@@ -3243,7 +3266,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Strong evidence: 150 reviews, and 4 of 6 shops agree."
+     "sentence": "Strong evidence: 150 reviews, and 4 of 6 shops agree.",
+     "basis": "Based on 150 reviews, and 4 of 6 shops agree."
     },
     "mentions": 12,
     "reviews_counted": 150,
@@ -3268,7 +3292,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 150 reviews, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 150 reviews, and 2 of 6 shops agree.",
+     "basis": "Based on 150 reviews, and 2 of 6 shops agree."
     },
     "mentions": 7,
     "reviews_counted": 150,
@@ -3293,7 +3318,8 @@
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 150 reviews, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 150 reviews, and 2 of 6 shops agree.",
+     "basis": "Based on 150 reviews, and 2 of 6 shops agree."
     },
     "mentions": 7,
     "reviews_counted": 150,
@@ -3333,7 +3359,8 @@
        "shops_total": 5,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 26 complaints about service at 5 shops."
+       "sentence": "Fair evidence: 26 complaints about service at 5 shops.",
+       "basis": "Based on 26 complaints about service at 5 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3374,7 +3401,8 @@
        "shops_total": 6,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 51 complaints about taste at 6 shops."
+       "sentence": "Fair evidence: 51 complaints about taste at 6 shops.",
+       "basis": "Based on 51 complaints about taste at 6 shops."
       },
       "shops_with_gap": 1,
       "shops_read": 6,
@@ -3415,7 +3443,8 @@
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 19 complaints about toppings at 3 shops."
+       "sentence": "Fair evidence: 19 complaints about toppings at 3 shops.",
+       "basis": "Based on 19 complaints about toppings at 3 shops."
       },
       "shops_with_gap": 0,
       "shops_read": 6,
@@ -3449,7 +3478,8 @@
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Thin evidence: 20 complaints about seating at 3 shops."
+       "sentence": "Thin evidence: 20 complaints about seating at 3 shops.",
+       "basis": "Based on 20 complaints about seating at 3 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3483,7 +3513,8 @@
        "shops_total": 4,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 21 complaints about sweetness at 4 shops."
+       "sentence": "Fair evidence: 21 complaints about sweetness at 4 shops.",
+       "basis": "Based on 21 complaints about sweetness at 4 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3517,7 +3548,8 @@
        "shops_total": 4,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 23 complaints about price at 4 shops."
+       "sentence": "Fair evidence: 23 complaints about price at 4 shops.",
+       "basis": "Based on 23 complaints about price at 4 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3551,7 +3583,8 @@
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 16 complaints about atmosphere at 3 shops."
+       "sentence": "Fair evidence: 16 complaints about atmosphere at 3 shops.",
+       "basis": "Based on 16 complaints about atmosphere at 3 shops."
       },
       "shops_with_gap": 0,
       "shops_read": 6,
@@ -3589,7 +3622,8 @@
      "shops_total": 4,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 11 complaints about waiting at 4 shops."
+     "sentence": "Fair evidence: 11 complaints about waiting at 4 shops.",
+     "basis": "Based on 11 complaints about waiting at 4 shops."
     },
     "shops_with_gap": 1,
     "shops_read": 6,
@@ -3628,7 +3662,8 @@
       "shops_total": 20,
       "counted_all": true,
       "caveat": "Hours are as listed on Google Maps.",
-      "sentence": "Strong evidence: a count of all 20 shops."
+      "sentence": "Strong evidence: a count of all 20 shops.",
+      "basis": "Based on a count of all 20 shops."
      },
      "counts": [
       {
@@ -5375,10 +5410,10 @@
  ],
  "how_it_works": {
   "steps": [
-   "Python lists the shops, reads their reviews and counts everything.",
+   "Code lists the shops, reads their reviews and counts everything.",
    "Claude sorts each review by topic and proposes hunches about this market.",
-   "Python tests each hunch against the data, and Claude rules on the results.",
-   "Claude writes the plan and the words. Python fills in every number and checks the copy."
+   "Code tests each hunch against the data, and Claude rules on the results.",
+   "Claude writes the plan and the words. Code fills in every number and checks the words."
   ],
   "cost": {
    "available": true,
@@ -5735,7 +5770,8 @@
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 1 review."
+     "sentence": "Thin evidence: 1 review.",
+     "basis": "Based on 1 review."
     },
     "excerpt": {
      "rival": "Boba Up",
@@ -5757,7 +5793,8 @@
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 1 review."
+     "sentence": "Thin evidence: 1 review.",
+     "basis": "Based on 1 review."
     },
     "excerpt": null
    },
@@ -5773,7 +5810,8 @@
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 1 review."
+     "sentence": "Thin evidence: 1 review.",
+     "basis": "Based on 1 review."
     },
     "excerpt": {
      "rival": "Tea Republik",
@@ -5795,7 +5833,8 @@
      "shops_total": null,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Thin evidence: 1 review."
+     "sentence": "Thin evidence: 1 review.",
+     "basis": "Based on 1 review."
     },
     "excerpt": {
      "rival": "Dont Yell At Me",
@@ -5815,7 +5854,7 @@
    "Market numbers use 234 of the 424: each shop's last 12 months of reviews.",
    "A shop with under 15 reviews in 12 months gets 24 months instead.",
    "Each shop we read counts equally, however many reviews it has.",
-   "Raw counts cover all 424 reviews, with no time limit and no equal weighting.",
+   "Raw counts cover all 424 reviews, with no time limit, and a busy shop counts for more.",
    "Strong evidence means 100 or more reviews and 4 or more shops agreeing.",
    "Fair means 30 or more reviews, or 3 shops agreeing. Thin is anything less.",
    "A count of all 20 shops is strong evidence too: nothing is sampled.",
@@ -5831,10 +5870,10 @@
    "Must match: the same loss of stars, with repeat complaints at fewer shops.",
    "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
    "A topic needs 10 complaints before we estimate what it costs.",
-   "Star ranges come from 1,000 resamples of the reviews.",
+   "Star ranges come from drawing the reviews again 1,000 times.",
    "Each shop shows its Google rating. Groups use that rating adjusted for how many reviews it has.",
    "The adjustment pulls a rating toward the area average, with the weight of 20 reviews.",
-   "Claude sorted each review by topic. Python did all the counting.",
+   "Claude sorted each review by topic. Code did all the counting.",
    "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
    "Typical means the middle value: half the shops are above it and half below.",
    "Open late means open past 10 PM at least one night a week.",
@@ -5844,7 +5883,7 @@
    "Excerpts are short quotes from public reviews, at most 3 per shop.",
    "We never show excerpts or alerts about staff, named people or hygiene.",
    "The area is the City of Seattle's University District neighborhood, plus 0.1 mile for shops on its boundary streets.",
-   "Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
+   "Claude proposed the hunches the plan leans on. Code ran each check, and Claude ruled on the results.",
    "A hunch holds only when its evidence is Fair or Strong.",
    "Recent ratings cover the 30 days before Dec 13, 2026.",
    "Distance is a straight line from the middle of the neighborhood.",
@@ -5878,8 +5917,8 @@
      "Market numbers use 234 of the 424: each shop's last 12 months of reviews.",
      "A shop with under 15 reviews in 12 months gets 24 months instead.",
      "Each shop we read counts equally, however many reviews it has.",
-     "Raw counts cover all 424 reviews, with no time limit and no equal weighting.",
-     "Claude sorted each review by topic. Python did all the counting.",
+     "Raw counts cover all 424 reviews, with no time limit, and a busy shop counts for more.",
+     "Claude sorted each review by topic. Code did all the counting.",
      "A rate per 100 reviews counts reviews of 20 words or more, the ones that describe a visit."
     ]
    },
@@ -5914,7 +5953,7 @@
      "Must match: the same loss of stars, with repeat complaints at fewer shops.",
      "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
      "A topic needs 10 complaints before we estimate what it costs.",
-     "Star ranges come from 1,000 resamples of the reviews.",
+     "Star ranges come from drawing the reviews again 1,000 times.",
      "A frequent complaint means at least 3 in 10 comments on that topic are negative."
     ]
    },
@@ -5922,7 +5961,7 @@
     "id": "hunches",
     "title": "Hunches, tested",
     "notes": [
-     "Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
+     "Claude proposed the hunches the plan leans on. Code ran each check, and Claude ruled on the results.",
      "A hunch holds only when its evidence is Fair or Strong."
     ]
    },

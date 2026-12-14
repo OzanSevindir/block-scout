@@ -292,12 +292,13 @@ class ViewTest(Base):
 
     def test_the_view_has_what_the_page_needs(self):
         self.assertEqual(set(self.data), {"concept", "question", "as_of", "note", "neighborhoods", "ranked", "not_ranked", "weights_default",
-                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "measure_notes", "best_fit", "no_best_fit", "limit",
+                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "stability_column", "measure_notes", "best_fit", "no_best_fit", "limit",
                                           "method_notes", "sources", "cost"})
         notch = self.hood("Notch Hill")
         for key in ("name", "geometry", "measures", "scores", "rank_default", "stability", "take", "full_report_slug"):
             self.assertIn(key, notch)
         self.assertEqual((notch["rank_default"], notch["stability"]["text"]), (1, "Top 2 in 10 of 10 slider settings"))
+        self.assertEqual((notch["stability"]["short"], self.data["stability_column"]), ("10 of 10", "Top 2, of 10 settings"))   # the table types no number
         self.assertEqual(notch["stability"]["detail"],                            # the tooltip: what a slider setting is
                          "We tried 200 random settings of the three sliders. It landed in the top 2 in 200 of them.")
         self.assertEqual(notch["measures"]["shop_count"], 23)

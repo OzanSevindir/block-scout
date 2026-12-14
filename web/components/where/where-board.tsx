@@ -37,7 +37,7 @@ export function WhereBoard({
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
       {/* the sliders beside the map they recolor; on a phone the map follows the sliders directly */}
-      <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
         <WeightSliders groups={view.groups} weights={weights} onChange={setWeights} onReset={() => setWeights({ ...DEFAULT_WEIGHTS })} result={ranking.length > 0 ? result : undefined} />
         <NeighborhoodMap neighborhoods={view.neighborhoods} ranking={ranking} selected={selected} onSelect={pick} concept={view.concept} />
       </div>
@@ -46,7 +46,7 @@ export function WhereBoard({
       {/* every measure, for those who want the numbers: full width, opened in place */}
       <div>
         <ShowMore more="See all the numbers" less="Hide the numbers">
-          <CompareTable neighborhoods={view.neighborhoods} ranking={ranking} selected={selected} bestFit={best} onSelect={pick} columnNotes={view.measure_notes} reportHref={reportHref} />
+          <CompareTable neighborhoods={view.neighborhoods} ranking={ranking} selected={selected} bestFit={best} onSelect={pick} columnNotes={view.measure_notes} steadyLabel={view.stability_column} reportHref={reportHref} />
         </ShowMore>
       </div>
     </div>

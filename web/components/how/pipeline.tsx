@@ -1,6 +1,7 @@
 // How a report is made, as a line of steps: public sources go in, code counts, Claude sorts and writes,
 // code checks every number, and the report comes out. The words of each step come from the report itself.
 import { ArrowDown, ArrowRight, Calculator, FileText, Globe, Sparkles } from "lucide-react";
+import { Fragment } from "react";
 import { cx } from "@/lib/format";
 import { stateView, type StateProps } from "@/components/core/states";
 
@@ -45,7 +46,7 @@ export function Pipeline({
           const a = actor(s);
           const Icon = a.icon;
           return (
-            <div key={s} className="contents">
+            <Fragment key={s}>
               <Arrow />
               <li className="sheet flex min-w-0 flex-1 flex-col gap-2 p-5">
                 <span className="flex items-center justify-between gap-2 text-small text-ink-muted">
@@ -60,7 +61,7 @@ export function Pipeline({
                 </span>
                 <span className={cx("[overflow-wrap:anywhere]")}>{s}</span>
               </li>
-            </div>
+            </Fragment>
           );
         })}
         <Arrow />

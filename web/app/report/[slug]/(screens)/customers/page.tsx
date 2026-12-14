@@ -18,10 +18,23 @@ const LOVES_FIRST = 3; // lines of love the screen opens with
 
 export default async function Customers({ params }: PageProps<"/report/[slug]/customers">) {
   const { report, screens } = await loadReport((await params).slug);
+  // "Fix first: service. Must match: taste." Groups with no topic are left out; low stakes is not the answer
+  const answer = report.stars_at_stake.groups
+    .filter((g) => g.group !== "low_stakes" && g.topics.length > 0)
+    .map((g) => `${g.label}: ${g.topics.map((t) => t.topic).join(", ")}.`);
   return (
     <ReportFrame report={report} screens={screens} current="customers">
       <Band>
-      <PageHead title="What do customers love and complain about?" lead={report.confidence_reason} />
+      <PageHead
+        title="What do customers love and complain about?"
+        lead={
+          <>
+            {/* the answer first, in the report's own group names and topics; how much was read comes after */}
+            {answer.length > 0 ? <span className="block font-medium text-ink">{answer.join(" ")}</span> : null}
+            {report.confidence_reason}
+          </>
+        }
+      />
       {/* love before complaints: the top lines, one sentence each */}
       <TopLoves customers={report.customers} limit={LOVES_FIRST} />
       </Band>

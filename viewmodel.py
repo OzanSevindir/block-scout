@@ -120,6 +120,12 @@ class HowSure(Model):
     counted_all: bool = Field(description="True when the claim counts every shop in the area: nothing is sampled, so no range.")
     caveat: Optional[str] = Field(description='What a full count can still get wrong, e.g. "Hours are as listed on Google Maps."')
     sentence: str
+    basis: str = Field(description='What the level grades, beside a chip that already shows the level: "Based on a count of all 20 shops."')
+
+
+def based_on(sentence: str) -> str:
+    """ "Fair evidence: 51 complaints about taste at 6 shops." -> "Based on 51 complaints about taste at 6 shops." """
+    return "Based on " + sentence.split(": ", 1)[1] if ": " in sentence else sentence
 
 
 class Proof(Model):
@@ -806,10 +812,10 @@ def sure(claim: dict | None) -> HowSure | None:
     # before the claim carried this caveat get it here)
     note = claim.get("caveat") or (fact_book.MENU_CAVEAT_SENTENCE if claim.get("kind") == "menu" else None)
     if claim.get("census"):          # every shop in the area was counted: nothing sampled, so Strong and no range
+        whole = (f"Strong evidence: a count of all {n} shops"     # a shop Google does not rate cannot be counted as well rated: say so
+                 + (" that have a rating." if ((claim.get("raw") or {}).get("shops_in_area") or n) > n else "."))
         return HowSure(level="strong", label="Strong", n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=True,
-                       caveat=claim.get("caveat"),      # a shop Google does not rate cannot be counted as well rated: say so
-                       sentence=f"Strong evidence: a count of all {n} shops"
-                       + (" that have a rating." if ((claim.get("raw") or {}).get("shops_in_area") or n) > n else "."))
+                       caveat=claim.get("caveat"), sentence=whole, basis=based_on(whole))
     if claim.get("kind") == "stars at stake":     # an effect, not a rate: name what it was estimated from, not who "agrees"
         short = SHORT.get(claim.get("label"), claim.get("label"))
         sentence = f"{label} evidence: {n} {'complaint' if n == 1 else 'complaints'} about {short} at {total} shops."
@@ -820,14 +826,15 @@ def sure(claim: dict | None) -> HowSure | None:
     else:
         sentence = f"{label} evidence: {n} menus checked, and {k} fit the claim."
     return HowSure(level=label.lower(), label=label, n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=False,
-                   caveat=note, sentence=sentence)
+                   caveat=note, sentence=sentence, basis=based_on(sentence))
 
 
 def sure_of_count(n: int) -> HowSure:
     """For a claim that is only a number of reviews (a wish): the run does not record which shops."""
     label = engine.how_sure(n, 0)
+    sentence = f"{label} evidence: {n} {'review' if n == 1 else 'reviews'}."
     return HowSure(level=label.lower(), label=label, n=n, unit="reviews", shops_agreeing=None, shops_total=None,
-                   counted_all=False, caveat=None, sentence=f"{label} evidence: {n} {'review' if n == 1 else 'reviews'}.")
+                   counted_all=False, caveat=None, sentence=sentence, basis=based_on(sentence))
 
 
 def slug(text: str) -> str:
@@ -2461,7 +2468,7 @@ def stake_notes(f: Facts) -> list[str]:
         "Must match: the same loss of stars, with repeat complaints at fewer shops.",
         "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
         f"A topic needs {cfg['min_mentions']} complaints before we estimate what it costs.",
-        f"Star ranges come from {cfg['bootstrap_resamples']:,} resamples of the reviews.",
+        f"Star ranges come from drawing the reviews again {cfg['bootstrap_resamples']:,} times.",
     ]
 
 
@@ -2510,7 +2517,7 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         *([f"Market numbers use {f.reviews_counted} of the {f.reviews_read}: each shop's last {rule.WINDOW_MONTHS} months of reviews.",
            f"A shop with under {rule.MIN_WINDOW_TEXT} reviews in {rule.WINDOW_MONTHS} months gets {rule.WINDOW_FALLBACK_MONTHS} months instead.",
            "Each shop we read counts equally, however many reviews it has.",
-           f"Raw counts cover all {f.reviews_read} reviews, with no time limit and no equal weighting.",
+           f"Raw counts cover all {f.reviews_read} reviews, with no time limit, and a busy shop counts for more.",
            "Strong evidence means 100 or more reviews and 4 or more shops agreeing.",
            "Fair means 30 or more reviews, or 3 shops agreeing. Thin is anything less.",
            f"A count of all {f.shops_total} shops is strong evidence too: nothing is sampled.",
@@ -2525,7 +2532,7 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
            f"The adjustment pulls a rating toward the area average, with the weight of {rule.SHRINK_REVIEWS} reviews."]
           if months else []),
         *([STALE_NOTE] if f.stale else []),
-        "Claude sorted each review by topic. Python did all the counting.",
+        "Claude sorted each review by topic. Code did all the counting.",
         "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
         "Typical means the middle value: half the shops are above it and half below.",
         f"Open late means open past {LATE_HOUR} at least one night a week.",
@@ -2535,7 +2542,7 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         "Excerpts are short quotes from public reviews, at most 3 per shop.",
         "We never show excerpts or alerts about staff, named people or hygiene.",
         *([area_drawn(f).sentence] if (f.sig.get("area") or {}).get("kind") == "polygon" else []),
-        *(["Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
+        *(["Claude proposed the hunches the plan leans on. Code ran each check, and Claude ruled on the results.",
            "A hunch holds only when its evidence is Fair or Strong."] if (fact_book.stage(f.doc, "hunches") or {}).get("hunches") else []),
         f"Recent ratings cover the {settings.RECENT_DAYS} days before {md(f.today)}, {f.today.year}.",
         ("Distance is a straight line from the middle of the neighborhood." if (f.sig.get("area") or {}).get("kind") == "polygon"
@@ -2578,10 +2585,10 @@ def model_name(model_id: str | None) -> str:
     return f"Claude {m.group(1).capitalize()} {m.group(2)}.{m.group(3)}" if m else (model_id or "Not recorded")
 
 HOW_STEPS = [
-    "Python lists the shops, reads their reviews and counts everything.",
+    "Code lists the shops, reads their reviews and counts everything.",
     "Claude sorts each review by topic and proposes hunches about this market.",
-    "Python tests each hunch against the data, and Claude rules on the results.",
-    "Claude writes the plan and the words. Python fills in every number and checks the copy.",
+    "Code tests each hunch against the data, and Claude rules on the results.",
+    "Claude writes the plan and the words. Code fills in every number and checks the words.",
 ]
 
 

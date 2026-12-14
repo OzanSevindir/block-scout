@@ -3,8 +3,9 @@
 // When the area's shops are busy: one row per weekday, one cell per hour.
 // A darker cell is a busier hour, relative to each shop's own peak (never visitor counts).
 // Each cell also knows how many shops are open with data at that hour; a cell that rests on too few
-// shops is dotted, and pointing at any cell reads it out in words.
-import { useEffect, useRef, useState } from "react";
+// shops is dotted, and pointing at any cell reads it out in words. Below a laptop the day and the hour can also
+// be picked from two full-size lists, because a cell is smaller than a fingertip.
+import { useEffect, useId, useRef, useState } from "react";
 import type { BusyHours } from "@/lib/report";
 import { cx } from "@/lib/format";
 import { SourceList } from "@/components/core/proof-drawer";
@@ -30,6 +31,7 @@ export function BusyHoursStrip({
 }: { busy: BusyHours | null; title?: string } & StateProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const pickId = useId();
   // on a narrow screen the evening is off to the right: open the strip on the busiest hour
   useEffect(() => {
     const el = scroller.current;
@@ -81,11 +83,44 @@ export function BusyHoursStrip({
   return (
     <Sheet>
       <h3 className="text-h3">{title}</h3>
-      <p className="mt-1 max-w-[65ch] text-ink-muted">
+      <p className="mt-1 max-w-[60ch] text-ink-muted">
         {busy.summary} {busy.note}
       </p>
-      {/* on a narrow screen the strip scrolls sideways under a pinned day column; each cell keeps a finger's width */}
-      <div ref={scroller} className="relative mt-5 overflow-x-auto pb-1" tabIndex={-1}>
+      {/* a cell is smaller than a fingertip, so below a laptop the same pick is offered as two full-size lists */}
+      <div id={pickId} className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2 lg:hidden">
+        <label className="grid gap-1 text-small font-medium text-ink-muted">
+          Day
+          <select
+            value={shown.day}
+            onChange={(e) => {
+              const day = e.target.value;
+              const row = hours.filter((h) => has.has(`${day}-${h}`));
+              // the same hour on the new day, or that day's nearest hour with data
+              const hour = row.includes(shown.hour) ? shown.hour : row.reduce((a, b) => (Math.abs(b - shown.hour) < Math.abs(a - shown.hour) ? b : a), row[0]);
+              if (hour !== undefined) setPicked(`${day}-${hour}`);
+            }}
+            className="h-11 min-w-32 cursor-pointer rounded-control border border-rule-control bg-sheet px-3 text-body font-normal text-ink"
+          >
+            {dayNames.map((d) => (
+              <option key={d} value={d}>{d}</option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1 text-small font-medium text-ink-muted">
+          Hour
+          <select
+            value={shown.hour}
+            onChange={(e) => setPicked(`${shown.day}-${e.target.value}`)}
+            className="h-11 min-w-28 cursor-pointer rounded-control border border-rule-control bg-sheet px-3 text-body font-normal text-ink"
+          >
+            {hours.filter((h) => has.has(`${shown.day}-${h}`)).map((h) => (
+              <option key={h} value={h}>{labelOf.get(h)}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {/* on a narrow screen the strip scrolls sideways under a pinned day column */}
+      <div ref={scroller} data-tap-equivalent={pickId} className="relative mt-4 overflow-x-auto pb-1" tabIndex={-1}>
         <table
           role="grid"
           aria-label="Busyness by weekday and hour, from 0 to 100 against each shop’s own peak, with the number of shops open. Arrow keys move between hours."

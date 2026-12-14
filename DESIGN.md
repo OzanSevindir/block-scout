@@ -262,7 +262,7 @@ one level on a phone.
 - **H2** (400, 26/31, -0.025em): a group inside a section, a large quote.
 - **H3** (400, 20/26, -0.015em): the title of a sheet.
 - **Lead** (400, 18/28): the one sentence that matters in a card; a quote set inline.
-- **Body** (400, 16/24, measure 60 to 65ch): everything people read.
+- **Body** (400, 16/24, measure at most 60ch, about 74 characters of Funnel Sans): everything people read.
 - **Small** (400, 14/20): attributions, notes, legends. The smallest text people read.
 - **Label** (500, 14/20, ink-muted): the name of a row. Sentence case, never tracked capitals.
 - **Figure** (DM Mono 400 or 500, tabular; `.figure`, or `Mono` where a thousands comma can occur): a table cell, a
@@ -417,9 +417,19 @@ Added with the nine screens (R4). They follow the same rules as the library abov
 
 ## Motion
 
-Motion shows a change of state and nothing else. Nothing moves on scroll. There is one entrance in the whole
-product: on Home, the sample's verdict sheet settles in once on load (320 ms), because Home is the one screen
-that persuades. No report screen has an entrance.
+Motion shows a change of state and nothing else. Nothing moves on scroll. On Home the sample's verdict sheet
+settles in once on load (320 ms), because Home is the one screen that persuades. Beyond that, four authored
+moments, each one-shot and made of the sheet's own material (a rule drawn, a mark inked), never a fade of words:
+
+- **The verdict, ruled and signed** (Summary): each hairline of the full verdict card draws from the left
+  (480 ms, rows 80 ms apart), each stance mark inks in as its line lands, and the meter on the "How sure" row
+  fills last. The words are on the sheet from the first paint. The compact preview on Home stays still.
+- **The step under way** (the build replay): an ink line crosses the step's row for as long as the step takes,
+  and a finished step's check is drawn (260 ms). A step of unknown length (a live run) spins instead.
+- **Cards set down** ("Show more"): the opened cards arrive one after another (320 ms, 50 ms apart, capped at
+  150 ms).
+- **The re-rank glide** (Where to open): when a slider changes the order, the cards that change places glide
+  to their new places (320 ms); the others do not move.
 
 - **Quick** (120 ms): a press, a hover.
 - **Base** (200 ms): a drawer or a popover opening.
@@ -459,7 +469,7 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
 - **Do** set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.
 - **Do** separate rows with a hairline (ink at 13%) and keep sheets flat.
 - **Do** show an unknown value as "Not known" in muted ink with the dashed ring.
-- **Do** keep reading text at 14 pixels or more and body copy at 60 to 65 characters a line.
+- **Do** keep reading text at 14 pixels or more and body copy at most 60ch wide (about 74 characters a line).
 - **Do** give every component a loading skeleton, an empty state that teaches, and an error with "Try again".
 
 ### Don't:
@@ -469,5 +479,6 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
 - **Don't** tell a state by colour alone, or use red and green as the only difference between two things.
 - **Don't** set sentences, labels or buttons in the mono face, nor a number inside a sentence.
 - **Don't** track capitals, add a kicker above a heading, or number sections that have no order.
-- **Don't** animate an entrance, fade sections in on scroll, or move anything when reduced motion is on.
+- **Don't** fade words in, fade sections in on scroll, add an entrance beyond the four moments above, or move
+  anything when reduced motion is on.
 - **Don't** let the UI write or change a number, a price, a name or a quote: it renders the report.

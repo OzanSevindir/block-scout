@@ -9,6 +9,7 @@ import { ShowMore } from "@/components/core/show-more";
 import { Sheet } from "@/components/core/states";
 import { MapLegend, MapPanel, type MapPoint } from "@/components/market/map-panel";
 import { NewArrivals } from "@/components/market/new-arrivals";
+import { plural } from "@/lib/format";
 import { loadReport, ReportFrame, screenTitle, slugParams } from "../../frame";
 
 export const generateStaticParams = slugParams;
@@ -32,7 +33,7 @@ export default async function Competition({ params }: PageProps<"/report/[slug]/
   const rest = read.slice(SHOWN);
   // the answer first, in the report's own counts and its own name for the strongest group
   const top = report.rival_groups[0];
-  const lead = `${report.rivals.length} ${report.concept} shops in the ${report.area}${top ? `, and ${top.count} of them are ${top.label.toLowerCase()}` : ""}. We read the reviews of ${read.length}.`;
+  const lead = `${plural(report.rivals.length, `${report.concept} shop`)} in the ${report.area}${top ? `, and ${top.count} of them ${top.count === 1 ? "is" : "are"} ${top.label.toLowerCase()}` : ""}. We read the reviews of ${read.length}.`;
   return (
     <ReportFrame report={report} screens={screens} current="competition">
       <Band>
@@ -51,11 +52,13 @@ export default async function Competition({ params }: PageProps<"/report/[slug]/
             <p className="mt-2 text-small text-ink-muted">{report.area_drawn.sentence}</p>
           </div>
           <div className="min-w-0">
-            <ReadShopsList title={`The ${read.length} shops we read`} note="The ones with the most reviews. Their full cards are below." shops={read} />
-            <Disclosure label={`${listed.length} more ${listed.length === 1 ? "shop" : "shops"} in the area`} className="mt-4">
-              <p className="text-ink-muted">On the map and in every count. We did not read their reviews.</p>
-              <MoreShopsList bare title="Listed, not read" shops={listed} />
-            </Disclosure>
+            <ReadShopsList title={read.length === 1 ? "The shop we read" : `The ${read.length} shops we read`} note="The ones with the most reviews. Their full cards are below." shops={read} />
+            {listed.length > 0 ? (
+              <Disclosure label={`${plural(listed.length, "more shop")} in the area`} className="mt-4">
+                <p className="text-ink-muted">On the map and in every count. We did not read their reviews.</p>
+                <MoreShopsList bare title="Listed, not read" shops={listed} />
+              </Disclosure>
+            ) : null}
             {report.also_nearby.length > 0 ? (
               <Disclosure label={`Just outside the area (${report.also_nearby.length})`} className="border-b border-rule">
                 <p className="text-ink-muted">Listed by the search, past the neighborhood’s edge. They take no part in the numbers.</p>
@@ -67,6 +70,7 @@ export default async function Competition({ params }: PageProps<"/report/[slug]/
       </Sheet>
       </Band>
 
+      {read.length > 0 ? (
       <Section id="read" title="What do people say at each shop?" lead={`What people love comes first, then what they complain about, then each shop’s last ${report.recent_days} days.`}>
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
           {read.slice(0, SHOWN).map((r) => (
@@ -81,6 +85,7 @@ export default async function Competition({ params }: PageProps<"/report/[slug]/
           </ShowMore>
         ) : null}
       </Section>
+      ) : null}
 
       <Section id="prices" title="What do they charge, and who is new?">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">

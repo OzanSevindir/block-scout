@@ -53,7 +53,7 @@ export type Level = keyof typeof SURE_STEPS;
 /** Three bars: all filled is Strong, two is Fair, one is Thin. The word says the same. */
 export function SureMeter({ level }: { level: Level }) {
   return (
-    <span aria-hidden="true" className="inline-flex items-end gap-[3px]">
+    <span aria-hidden="true" className="sure-meter inline-flex items-end gap-[3px]">
       {[1, 2, 3].map((step) => (
         <span
           key={step}

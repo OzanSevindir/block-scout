@@ -53,8 +53,8 @@ export async function defaultSlug(): Promise<string | null> {
   return (await reportSlugs())[0] ?? null;
 }
 
-/** The scan that goes with a report: the one whose concept the report's slug starts with. */
+/** The scan that goes with a report: the one whose concept the report's slug starts with. None when no scan matches. */
 export async function whereFor(slug: string | null): Promise<string | null> {
   const concepts = await whereConcepts();
-  return concepts.find((c) => slug?.startsWith(`${c}-`)) ?? concepts[0] ?? null;
+  return concepts.find((c) => slug?.startsWith(`${c}-`)) ?? null;
 }

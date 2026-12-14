@@ -5,12 +5,12 @@
 // ("17 of 20"); the score uses the share pulled toward the average, and the note says so.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, ArrowUpDown, Check } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Check, MapPin } from "lucide-react";
 import type { WhereNeighborhood } from "@/lib/where";
 import type { Ranked } from "@/lib/rank";
 import { count, cx, oneDecimal } from "@/lib/format";
 import { SureMeter } from "@/components/core/chips";
-import { Mono } from "@/components/core/figures";
+import { Figures, Mono } from "@/components/core/figures";
 import { HoodName } from "@/components/where/ranked-cards";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
@@ -26,7 +26,7 @@ const COLS: Col[] = [
   { id: "residents", label: "Residents", value: (n) => n.measures.residents },
   { id: "age", label: "Median age", value: (n) => n.measures.median_age },
   { id: "per10k", label: "Shops per 10,000", value: (n) => n.measures.shops_per_10k_residents },
-  { id: "steady", label: "Top 2, of 10 settings", value: (n) => n.stability?.share ?? null },
+  { id: "steady", label: "How steady", value: (n) => n.stability?.share ?? null },
 ];
 
 
@@ -54,7 +54,7 @@ function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
     case "per10k":
       return m.shops_per_10k_residents === null ? none : <>{oneDecimal(m.shops_per_10k_residents)}</>;
     case "steady":
-      return n.stability ? <>{n.stability.tenths}<span className="font-sans"> of </span>10</> : <span className="font-sans text-ink-muted"><span aria-hidden="true">–</span><span className="sr-only">Not ranked</span></span>;
+      return n.stability ? <span className="font-sans"><Figures strong={false} text={n.stability.short} /></span> : <span className="font-sans text-ink-muted"><span aria-hidden="true">–</span><span className="sr-only">Not ranked</span></span>;
     default: {
       const v = col.value(n, r);
       return v === null ? none : <>{v}</>;
@@ -70,6 +70,7 @@ export function CompareTable({
   onSelect,
   note,
   columnNotes = [],
+  steadyLabel,
   reportHref,
   status = "ready",
   onRetry,
@@ -84,6 +85,8 @@ export function CompareTable({
   note?: string;
   /** What each column counts, with the engine's cut-offs (WhereView.measure_notes). */
   columnNotes?: string[];
+  /** The head of the steadiness column, with the scan's own numbers ("Top 2, of 10 settings"; WhereView.stability_column). */
+  steadyLabel?: string;
   /** Where a neighborhood's full report lives, when it has one. Without it no link is shown. */
   reportHref?: (slug: string) => string;
 } & StateProps) {
@@ -97,9 +100,13 @@ export function CompareTable({
     const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
     check();
     el.addEventListener("scroll", check, { passive: true });
+    // the table may start hidden (behind "See all the numbers"): its size changes when it opens
+    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(check);
+    watch?.observe(el);
     window.addEventListener("resize", check);
     return () => {
       el.removeEventListener("scroll", check);
+      watch?.disconnect();
       window.removeEventListener("resize", check);
     };
   }, [neighborhoods.length]);
@@ -125,7 +132,7 @@ export function CompareTable({
   return (
     <Sheet>
       <h3 className="text-h3">All the numbers, side by side</h3>
-      {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
+      {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
       <div
         ref={scroller}
         className={cx("relative mt-4 overflow-x-auto", more && "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]")}
@@ -148,7 +155,7 @@ export function CompareTable({
                       onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}
                       className={cx("inline-flex min-h-11 cursor-pointer items-end gap-1 text-right text-small font-medium hover:text-ink", on ? "text-ink" : "text-ink-muted")}
                     >
-                      <span className="max-w-[4.75rem] lg:max-w-[6.5rem]">{c.label}</span>
+                      <span className="max-w-[4.75rem] lg:max-w-[6.5rem]">{c.id === "steady" && steadyLabel ? steadyLabel : c.label}</span>
                       <Icon aria-hidden="true" className="mb-0.5 size-3.5 shrink-0" />
                     </button>
                   </th>
@@ -164,10 +171,12 @@ export function CompareTable({
                 <tr key={n.name} className={cx("ruled", on && "bg-cobalt-wash", !r && "text-ink-muted")}>
                   <th scope="row" className={cx("sticky left-0 z-10 w-32 min-w-32 py-1 pr-3 pl-1 text-left align-top font-normal sm:w-40 sm:min-w-40 lg:w-60 lg:min-w-60", on ? "bg-cobalt-wash" : "bg-sheet")}>
                     {onSelect ? (
-                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link inline-flex min-h-11 cursor-pointer items-center text-left font-medium text-ink">
+                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-left font-medium text-ink hover:text-cobalt">
                         <span>
                           <HoodName name={n.name} />
+                          <span className="sr-only">, outline on the map</span>
                         </span>
+                        <MapPin aria-hidden="true" className={cx("size-3.5 shrink-0", on ? "text-cobalt" : "text-ink-muted")} strokeWidth={1.75} />
                       </button>
                     ) : (
                       <span className="font-medium">

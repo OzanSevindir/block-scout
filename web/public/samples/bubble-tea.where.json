@@ -515,6 +515,7 @@
     "draws": 1000,
     "text": "Top 2 in 1 of 10 slider settings",
     "tenths": 1,
+    "short": "1 of 10",
     "detail": "We tried 1,000 random settings of the three sliders. It landed in the top 2 in 136 of them."
    },
    "take": "University District has young residents, median age 23.2, but already 20 shops for 23,956 residents.",
@@ -827,6 +828,7 @@
     "draws": 1000,
     "text": "Top 2 in 7 of 10 slider settings",
     "tenths": 7,
+    "short": "7 of 10",
     "detail": "We tried 1,000 random settings of the three sliders. It landed in the top 2 in 733 of them."
    },
    "take": "Capitol Hill has 11 shops for 27,922 residents, and only 1 of them stays open late on weeknights.",
@@ -1112,6 +1114,7 @@
     "draws": 1000,
     "text": "Top 2 in 0 of 10 slider settings",
     "tenths": 0,
+    "short": "0 of 10",
     "detail": "We tried 1,000 random settings of the three sliders. It landed in the top 2 in 0 of them."
    },
    "take": "Pioneer Square/International District has 10 shops for only 6,710 residents, so competition is tight for its size.",
@@ -1475,6 +1478,7 @@
     "draws": 1000,
     "text": "Top 2 in 3 of 10 slider settings",
     "tenths": 3,
+    "short": "3 of 10",
     "detail": "We tried 1,000 random settings of the three sliders. It landed in the top 2 in 262 of them."
    },
    "take": "Ballard has light competition, 3 shops for 11,316 residents, but so few shops make the picture shaky.",
@@ -2180,6 +2184,7 @@
     "draws": 1000,
     "text": "Top 2 in 9 of 10 slider settings",
     "tenths": 9,
+    "short": "9 of 10",
     "detail": "We tried 1,000 random settings of the three sliders. It landed in the top 2 in 869 of them."
    },
    "take": "South Lake Union has 3 of 4 well-known shops rated below typical, but just 5 shops overall.",
@@ -2784,8 +2789,10 @@
  },
  "thin_under_shops": 8,
  "stability_note": "We tried 1,000 random settings of the three sliders. A steady neighborhood lands in the top 2 in most of them.",
+ "stability_column": "Top 2, of 10 settings",
  "measure_notes": [
   "Typical rating: the middle shop's Google rating.",
+  "Median age: half the residents are younger than this, half are older.",
   "Well known: more Google reviews than the typical scanned shop.",
   "Strong leaders: well-known shops rated 4.5 or higher.",
   "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
@@ -2821,7 +2828,7 @@
  ],
  "sources": [
   {
-   "name": "Google Maps (SerpApi), searched at each neighborhood's centroid",
+   "name": "Google Maps (SerpApi), searched from the middle of each neighborhood",
    "url": null,
    "fetched_at": "2026-12-13"
   },

@@ -38,7 +38,7 @@ export function WeightSliders({
   const moved = groups.some((g) => (weights[g.id as GroupId] ?? g.weight_default) !== g.weight_default);
   const allZero = groups.every((g) => (weights[g.id as GroupId] ?? g.weight_default) === 0);
   return (
-    <Sheet className="flex flex-col">
+    <Sheet>
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h3 className="text-h3">What matters most to you?</h3>
@@ -83,7 +83,7 @@ export function WeightSliders({
         })}
       </ul>
       {result ? (
-        <p role="status" className="ruled mt-auto pt-3 font-medium">
+        <p role="status" className="ruled pt-3 font-medium">
           {result}
         </p>
       ) : null}
