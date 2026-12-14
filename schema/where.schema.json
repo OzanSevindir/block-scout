@@ -3,6 +3,7 @@
  "$defs": {
   "BestFit": {
    "additionalProperties": false,
+   "description": "Picked in code: the highest-ranked neighborhood rated Fair or better. Claude words why.",
    "properties": {
     "name": {
      "title": "Name",
@@ -11,11 +12,24 @@
     "why": {
      "title": "Why",
      "type": "string"
+    },
+    "picked_by": {
+     "title": "Picked By",
+     "type": "string"
+    },
+    "ranks_above_but_thin": {
+     "items": {
+      "$ref": "#/$defs/ThinAbove"
+     },
+     "title": "Ranks Above But Thin",
+     "type": "array"
     }
    },
    "required": [
     "name",
-    "why"
+    "why",
+    "picked_by",
+    "ranks_above_but_thin"
    ],
    "title": "BestFit",
    "type": "object"
@@ -430,6 +444,38 @@
     "text"
    ],
    "title": "Stability",
+   "type": "object"
+  },
+  "ThinAbove": {
+   "additionalProperties": false,
+   "description": "A neighborhood that ranks above the best fit but rests on a handful of shops.",
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "rank": {
+     "title": "Rank",
+     "type": "integer"
+    },
+    "shop_count": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Shop Count"
+    }
+   },
+   "required": [
+    "name",
+    "rank",
+    "shop_count"
+   ],
+   "title": "ThinAbove",
    "type": "object"
   },
   "WeightGroup": {
@@ -1020,7 +1066,27 @@
    "type": "string"
   },
   "best_fit": {
-   "$ref": "#/$defs/BestFit"
+   "anyOf": [
+    {
+     "$ref": "#/$defs/BestFit"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Null when no ranked neighborhood is rated Fair or better."
+  },
+  "no_best_fit": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "What the page says instead when there is no best fit.",
+   "title": "No Best Fit"
   },
   "limit": {
    "title": "Limit",
@@ -1058,6 +1124,7 @@
   "thin_under_shops",
   "stability_note",
   "best_fit",
+  "no_best_fit",
   "limit",
   "method_notes",
   "sources",

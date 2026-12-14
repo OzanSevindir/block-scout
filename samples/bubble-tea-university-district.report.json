@@ -3,10 +3,10 @@
  "area": "University District",
  "question": "Should I open a bubble tea shop in University District?",
  "verdict": "go_with_twist",
- "verdict_sentence": "Yes, if you win on fresh taste, get service right, and try later weeknight hours as a test.",
+ "verdict_sentence": "Yes, if you get the taste right, build in steady service, and test later weeknight hours.",
  "verdict_clauses": [
   {
-   "text": "win on fresh taste",
+   "text": "get the taste right",
    "stance": "commit",
    "stance_label": "Do this",
    "facts": [
@@ -17,15 +17,15 @@
      "how_sure": "fair"
     },
     {
-     "id": "taste_praise_share_of_reviews",
-     "text": "59 of every 100",
-     "meaning": "reviews that praise taste",
-     "how_sure": "strong"
+     "id": "taste_complaint_share_of_reviews",
+     "text": "14 of every 100",
+     "meaning": "reviews that complain about taste",
+     "how_sure": "fair"
     }
    ]
   },
   {
-   "text": "get service right",
+   "text": "build in steady service",
    "stance": "commit",
    "stance_label": "Do this",
    "facts": [
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "text": "try later weeknight hours as a test",
+   "text": "test later weeknight hours",
    "stance": "test",
    "stance_label": "Test this first",
    "facts": [
@@ -53,18 +53,6 @@
      "text": "3",
      "meaning": "shops open past 10 PM on a typical weeknight",
      "how_sure": "strong"
-    },
-    {
-     "id": "late_busy_share",
-     "text": "64%",
-     "meaning": "how busy late shops are from 9 PM to close, against their own peak",
-     "how_sure": "fair"
-    },
-    {
-     "id": "who_studiers_remote_workers_share",
-     "text": "12 of every 100",
-     "meaning": "reviews that name studiers/remote workers",
-     "how_sure": "fair"
     }
    ]
   }
@@ -73,21 +61,21 @@
  "confidence_reason": "We read 424 reviews, from 6 of the 20 shops here.",
  "reasons": [
   {
-   "headline": "Taste swings ratings most",
-   "number_phrase": "about 1.4 fewer stars out of five per taste complaint, seen in 14 of every 100 reviews",
-   "meaning": "Taste complaints go with the biggest star drop we found, so fresh drinks come first.",
+   "headline": "Taste moves the rating",
+   "number_phrase": "a taste complaint goes with about 1.4 fewer stars out of five",
+   "meaning": "Fresh, steady taste is where a new shop earns or loses its stars.",
    "proof": {
     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 169,
-     "unit": "comments",
-     "shops_agreeing": 1,
+     "n": 51,
+     "unit": "reviews",
+     "shops_agreeing": 6,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 169 comments, and 1 of 6 shops agree."
+     "sentence": "Fair evidence: 51 complaints about taste at 6 shops."
     },
     "counts": [
      {
@@ -160,21 +148,21 @@
    }
   },
   {
-   "headline": "Service costs stars too",
-   "number_phrase": "about 1.3 fewer stars out of five per service complaint, seen in 8 of every 100 reviews",
-   "meaning": "A newcomer can build steady, warm service in from the first day.",
+   "headline": "Service counts almost as much",
+   "number_phrase": "a service complaint goes with about 1.3 fewer stars out of five",
+   "meaning": "A warm, steady welcome from opening day protects the rating a new shop needs.",
    "proof": {
     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 68,
-     "unit": "comments",
-     "shops_agreeing": 2,
-     "shops_total": 6,
+     "n": 26,
+     "unit": "reviews",
+     "shops_agreeing": 5,
+     "shops_total": 5,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 68 comments, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 26 complaints about service at 5 shops."
     },
     "counts": [
      {
@@ -264,8 +252,8 @@
   },
   {
    "headline": "Few shops stay open late",
-   "number_phrase": "only 3 of 20 shops are open past 10 PM on weeknights",
-   "meaning": "Evenings look thinly served, so later hours are worth a trial before you commit.",
+   "number_phrase": "only 3 of 20 shops open past 10 PM on weeknights",
+   "meaning": "Evenings here are thinly served, so later hours are worth a trial before you commit.",
    "proof": {
     "summary": "From the opening hours of 20 shops on Google Maps.",
     "how_sure": {
@@ -330,9 +318,9 @@
  ],
  "recipe": [
   {
-   "title": "Answer every review within two days",
+   "title": "Answer every review from day one",
    "why": "The typical shop here replies to only 12 of every 100 reviews.",
-   "how_to_measure": "Check each week that every review has a reply within two days.",
+   "how_to_measure": "Reply to every review within two days, then watch your star rating each month.",
    "timing": "do_first",
    "kind": "playbook",
    "proof": {
@@ -392,7 +380,7 @@
   {
    "title": "Brew in small batches and post the times",
    "why": "A taste complaint goes with about 1.4 fewer stars out of five.",
-   "how_to_measure": "Aim for taste complaints in fewer than 14 of every 100 reviews, the market rate.",
+   "how_to_measure": "Aim for taste complaints in fewer than the market's 14 of every 100 reviews.",
    "timing": "do_first",
    "kind": "claude_idea",
    "proof": {
@@ -400,13 +388,13 @@
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 169,
-     "unit": "comments",
-     "shops_agreeing": 1,
+     "n": 51,
+     "unit": "reviews",
+     "shops_agreeing": 6,
      "shops_total": 6,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 169 comments, and 1 of 6 shops agree."
+     "sentence": "Fair evidence: 51 complaints about taste at 6 shops."
     },
     "counts": [
      {
@@ -479,9 +467,9 @@
    }
   },
   {
-   "title": "Train a steady service routine before opening",
+   "title": "Train a greeting and handoff routine before opening",
    "why": "A service complaint goes with about 1.3 fewer stars out of five.",
-   "how_to_measure": "Aim for service complaints in fewer than 8 of every 100 reviews, the market rate.",
+   "how_to_measure": "Aim for service complaints in fewer than the market's 8 of every 100 reviews.",
    "timing": "do_first",
    "kind": "playbook",
    "proof": {
@@ -489,13 +477,13 @@
     "how_sure": {
      "level": "fair",
      "label": "Fair",
-     "n": 68,
-     "unit": "comments",
-     "shops_agreeing": 2,
-     "shops_total": 6,
+     "n": 26,
+     "unit": "reviews",
+     "shops_agreeing": 5,
+     "shops_total": 5,
      "counted_all": false,
      "caveat": null,
-     "sentence": "Fair evidence: 68 comments, and 2 of 6 shops agree."
+     "sentence": "Fair evidence: 26 complaints about service at 5 shops."
     },
     "counts": [
      {
@@ -584,103 +572,68 @@
    }
   },
   {
-   "title": "Offer plant milks and clear sugar levels",
-   "why": "Dairy-free and vegan customers come up in 3 of every 100 reviews.",
-   "how_to_measure": "Track repeat visits from customers who order plant milk or less sugar.",
+   "title": "Add plant milks and clear sugar levels",
+   "why": "Only 2 of the menus we checked online list a dairy-free milk.",
+   "how_to_measure": "Count repeat visits from customers who order plant milk or less sugar.",
    "timing": "next",
    "kind": "playbook",
    "proof": {
-    "summary": "From 234 reviews at 6 shops, each shop counted equally.",
+    "summary": "From 6 menus and 8 trend articles. Trend articles are national or global, not Seattle data.",
     "how_sure": {
-     "level": "strong",
-     "label": "Strong",
-     "n": 150,
-     "unit": "reviews",
-     "shops_agreeing": 5,
+     "level": "fair",
+     "label": "Fair",
+     "n": 6,
+     "unit": "menus",
+     "shops_agreeing": 4,
      "shops_total": 6,
      "counted_all": false,
-     "caveat": null,
-     "sentence": "Strong evidence: 150 reviews, and 5 of 6 shops agree."
+     "caveat": "Menus checked online; ask in store.",
+     "sentence": "Fair evidence: 6 menus checked, and 4 fit the claim."
     },
     "counts": [
      {
-      "text": "Regulars are named in 13 of every 100 reviews",
-      "value": 13.0,
-      "out_of": 100.0,
+      "text": "4 of 6 menus we checked offer mango drinks",
+      "value": 4.0,
+      "out_of": 6.0,
       "raw": false,
-      "range": {
-       "low": 9,
-       "high": 18,
-       "text": "Likely between 9 and 18 of every 100."
-      }
+      "range": null
      },
      {
-      "text": "People studying or working are named in 12 of every 100 reviews",
-      "value": 12.0,
-      "out_of": 100.0,
+      "text": "1 of 6 menus we checked offers guava fruit tea",
+      "value": 1.0,
+      "out_of": 6.0,
       "raw": false,
-      "range": {
-       "low": 8,
-       "high": 17,
-       "text": "Likely between 8 and 17 of every 100."
-      }
+      "range": null
      },
      {
-      "text": "Groups of friends are named in 8 of every 100 reviews",
-      "value": 8.0,
-      "out_of": 100.0,
+      "text": "0 of 6 menus we checked offer matcha",
+      "value": 0.0,
+      "out_of": 6.0,
       "raw": false,
-      "range": {
-       "low": 5,
-       "high": 12,
-       "text": "Likely between 5 and 12 of every 100."
-      }
-     },
-     {
-      "text": "Raw count, all 424 reviews we read: 47 of 424 name regulars",
-      "value": 47.0,
-      "out_of": 424.0,
-      "raw": true,
       "range": null
      }
     ],
-    "excerpts": [
-     {
-      "rival": "Tea Republik",
-      "text": "a really nice place to sit for awhile and study",
-      "source": "Google",
-      "month": "2026-10",
-      "sentiment": "pro"
-     }
-    ],
+    "excerpts": [],
     "sources": [
      {
-      "title": "Boba Up on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Boba+Up+4141+University+Wy+NE+103+%23103%2C+Seattle%2C+WA+98105"
+      "title": "Chinese Bubble Tea Trends 2026: AU Shop Intel",
+      "url": "https://bubbletea-supply.com.au/blogs/tourrific-adelaide/china-bubble-tea-2026-trends-au-shops"
      },
      {
-      "title": "Boba Up on Yelp",
-      "url": "https://www.yelp.com/biz/boba-up-seattle-3"
+      "title": "2026 Bubble Tea Trends & Menu Guide-Taiwan Bubble Tea Supplier | OEM/ODM Ingredients & Packaging - Fokus Inc.",
+      "url": "https://www.fokusinc.com/news/blog/2026-Bubble-Tea-Trends-Menu-Guide"
      },
      {
-      "title": "Timeless Tea Dessert Cafe 茶千岁(UW) on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Timeless+Tea+Dessert+Cafe+%E8%8C%B6%E5%8D%83%E5%B2%81%28UW%29+1000+NE+50th+St%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Tea Republik on Google Maps",
-      "url": "https://www.google.com/maps/search/?api=1&query=Tea+Republik+4527+University+Wy+NE%2C+Seattle%2C+WA+98105"
-     },
-     {
-      "title": "Tea Republik on Yelp",
-      "url": "https://www.yelp.com/biz/tea-republik-seattle"
+      "title": "Most Viral Bubble Tea Combos in 2026",
+      "url": "https://blinktea.com/most-viral-bubble-tea-combos-in-2026"
      }
     ]
    }
   },
   {
-   "title": "Try later weeknight hours for a term",
-   "why": "Shops that stay open late run at 64% of their own peak from late evening to close.",
-   "how_to_measure": "Keep each late hour only while it sells at least 10 drinks, the staff break-even.",
+   "title": "Test later weeknight hours for one term",
+   "why": "The few late shops here stay at 64% of their own peak until close.",
+   "how_to_measure": "Keep a late hour only while it sells 10 drinks, enough to pay its staff.",
    "timing": "next",
    "kind": "playbook",
    "proof": {
@@ -739,8 +692,8 @@
  ],
  "watch_outs": [
   {
-   "headline": "A crowded field",
-   "sentence": "Of the 20 shops here, 6 are both popular and well rated. An average shop may struggle to stand out.",
+   "headline": "A crowded block",
+   "sentence": "Already 6 of 20 shops here are popular and well rated, so an average shop may get lost.",
    "proof": {
     "summary": "From 20 shops on Google Maps and Yelp.",
     "how_sure": {
@@ -788,8 +741,8 @@
    }
   },
   {
-   "headline": "Staff costs rise in January",
-   "sentence": "Seattle's minimum wage rises to $22.14 an hour on Jan 1. Paying staff alone takes about 91 drinks a day, before rent.",
+   "headline": "Costs rise in January",
+   "sentence": "Seattle's minimum wage rises to $22.14 on Jan 1. Paying staff alone takes 92 drinks a day, before rent.",
    "proof": {
     "summary": "From the public source linked here.",
     "how_sure": null,
@@ -813,7 +766,7 @@
   },
   {
    "headline": "Late demand is not proven",
-   "sentence": "Each late hour needs about 10 drinks just to cover staff. Busy late weeknights may rest on a small sample of shops.",
+   "sentence": "Late weeknight demand could be thinner than it looks, since it rests on as few as 2 shops. Each late hour needs 10 drinks to pay its staff.",
    "proof": {
     "summary": "From the opening hours of 20 shops on Google Maps.",
     "how_sure": {
@@ -869,9 +822,9 @@
   }
  ],
  "price_tip": {
-  "sentence": "Charge $6.56 for a regular classic milk tea, at the typical $6.56 here.",
+  "sentence": "Charge $6.50 for a regular classic milk tea, about the typical $6.56 here.",
   "item": "classic milk tea",
-  "our_price": 6.56,
+  "our_price": 6.5,
   "typical_price": 6.56,
   "how_sure": {
    "level": "fair",
@@ -1021,13 +974,14 @@
     "text": "48 reviews from the last 12 months, 35 from Google and 13 from Yelp."
    },
    "loves": [
-    "a build-your-own, self-serve format",
-    "a wide choice of teas and toppings",
-    "board games to play while you sip"
+    "a build-your-own, self-serve setup",
+    "sample cups and lots of toppings",
+    "board games to play"
    ],
    "complaints": [
-    "boba that can come out firm at times",
-    "drinks that can run sweet with little way to adjust"
+    "mixed views on drink flavor",
+    "drinks that some find too sweet",
+    "boba that is sometimes firm or stale"
    ],
    "status": "possible_dip",
    "status_label": "Possible dip",
@@ -1103,12 +1057,12 @@
     "text": "34 reviews from the last 12 months, 28 from Google and 6 from Yelp."
    },
    "loves": [
-    "a wide selection of freshly brewed teas",
-    "lavender earl grey above all",
+    "a wide, freshly brewed tea selection",
+    "lavender earl grey",
     "a calm, cozy place to study"
    ],
    "complaints": [
-    "few power outlets for studying",
+    "few power outlets and seats when busy",
     "noise at busy times",
     "prices on the higher side"
    ],
@@ -1270,7 +1224,7 @@
     "a bright, open space"
    ],
    "complaints": [
-    "a few drinks that tasted watery to some",
+    "a few drinks that tasted watery",
     "long waits on busy days",
     "prices on the higher side"
    ],
@@ -1349,11 +1303,12 @@
    },
    "loves": [
     "taiyaki and crepes",
-    "cute, cozy decor"
+    "cute, cozy decor",
+    "boba milk teas"
    ],
    "complaints": [
     "coffee that some did not enjoy",
-    "opening hours that sometimes differed from the listing"
+    "opening hours that did not match the listing"
    ],
    "status": "quiet",
    "status_label": "Quiet",
@@ -1620,13 +1575,13 @@
     "text": "33 reviews from the last 12 months, all from Google."
    },
    "loves": [
-    "crepe cakes, mochi and other desserts",
+    "mille crepe cakes and snow mochi",
     "drinks that are not overly sweet",
-    "late hours"
+    "open late"
    ],
    "complaints": [
-    "a few drinks or cakes that missed the mark for some",
-    "long waits for orders at times"
+    "a few drinks or cakes that missed",
+    "long waits for orders at busy times"
    ],
    "status": "steady",
    "status_label": "Steady",
@@ -2909,7 +2864,7 @@
        "shops_total": 5,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 26 reviews, and 5 of 5 shops agree."
+       "sentence": "Fair evidence: 26 complaints about service at 5 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -2950,7 +2905,7 @@
        "shops_total": 6,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 51 reviews, and 6 of 6 shops agree."
+       "sentence": "Fair evidence: 51 complaints about taste at 6 shops."
       },
       "shops_with_gap": 1,
       "shops_read": 6,
@@ -2984,7 +2939,7 @@
        "shops_total": 4,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 11 reviews, and 3 of 4 shops agree."
+       "sentence": "Fair evidence: 11 complaints about waiting at 4 shops."
       },
       "shops_with_gap": 1,
       "shops_read": 6,
@@ -3025,7 +2980,7 @@
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 19 reviews, and 3 of 3 shops agree."
+       "sentence": "Fair evidence: 19 complaints about toppings at 3 shops."
       },
       "shops_with_gap": 0,
       "shops_read": 6,
@@ -3059,7 +3014,7 @@
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Thin evidence: 20 reviews, and 2 of 3 shops agree."
+       "sentence": "Thin evidence: 20 complaints about seating at 3 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3093,7 +3048,7 @@
        "shops_total": 4,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 21 reviews, and 4 of 4 shops agree."
+       "sentence": "Fair evidence: 21 complaints about sweetness at 4 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3127,7 +3082,7 @@
        "shops_total": 4,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 23 reviews, and 4 of 4 shops agree."
+       "sentence": "Fair evidence: 23 complaints about price at 4 shops."
       },
       "shops_with_gap": 2,
       "shops_read": 6,
@@ -3161,7 +3116,7 @@
        "shops_total": 3,
        "counted_all": false,
        "caveat": null,
-       "sentence": "Fair evidence: 16 reviews, and 3 of 3 shops agree."
+       "sentence": "Fair evidence: 16 complaints about atmosphere at 3 shops."
       },
       "shops_with_gap": 0,
       "shops_read": 6,
@@ -4038,14 +3993,14 @@
  "money_check": {
   "available": true,
   "state": "add_rent",
-  "summary": "A $6.56 drink leaves about $5.36 after ingredients, cup and card fees. Add your rent to see how many drinks a day cover your costs.",
+  "summary": "A $6.50 drink leaves about $5.31 after ingredients, cup and card fees. Add your rent to see how many drinks a day cover your costs.",
   "line": "This is the bar to clear, not a forecast.",
   "inputs": [
    {
     "id": "drink_price",
     "label": "Price of a drink",
-    "value": 6.56,
-    "shown": "$6.56",
+    "value": 6.5,
+    "shown": "$6.50",
     "unit": "dollars",
     "source_url": null,
     "editable": true,
@@ -4255,11 +4210,11 @@
    {
     "id": "margin_per_drink",
     "label": "What a drink leaves",
-    "value": 5.36,
-    "shown": "$5.36",
+    "value": 5.31,
+    "shown": "$5.31",
     "unit": "dollars",
     "state": "ok",
-    "sentence": "A $6.56 drink leaves about $5.36 after ingredients, cup and card fees."
+    "sentence": "A $6.50 drink leaves about $5.31 after ingredients, cup and card fees."
    },
    {
     "id": "labor_per_month",
@@ -4291,11 +4246,11 @@
    {
     "id": "staff_only_drinks_per_day",
     "label": "Drinks a day to pay the staff alone",
-    "value": 91.0,
-    "shown": "91 a day",
+    "value": 92.0,
+    "shown": "92 a day",
     "unit": "drinks_per_day",
     "state": "ok",
-    "sentence": "About 91 drinks a day pay for the staff alone. Rent comes on top."
+    "sentence": "About 92 drinks a day pay for the staff alone. Rent comes on top."
    },
    {
     "id": "late_hour_break_even_drinks",
@@ -4329,32 +4284,32 @@
    {
     "price_change": -0.5,
     "label": "50 cents less",
-    "drink_price": 6.06,
-    "margin_per_drink": 4.88,
+    "drink_price": 6.0,
+    "margin_per_drink": 4.82,
     "break_even_drinks_per_day": null,
-    "staff_only_drinks_per_day": 100,
-    "late_hour_break_even_drinks": 10,
-    "sentence": "At $6.06 a drink leaves $4.88. The staff alone need about 100 drinks a day."
+    "staff_only_drinks_per_day": 102,
+    "late_hour_break_even_drinks": 11,
+    "sentence": "At $6.00 a drink leaves $4.82. The staff alone need about 102 drinks a day."
    },
    {
     "price_change": 0.0,
     "label": "Your price",
-    "drink_price": 6.56,
-    "margin_per_drink": 5.36,
+    "drink_price": 6.5,
+    "margin_per_drink": 5.31,
     "break_even_drinks_per_day": null,
-    "staff_only_drinks_per_day": 91,
+    "staff_only_drinks_per_day": 92,
     "late_hour_break_even_drinks": 10,
-    "sentence": "At $6.56 a drink leaves $5.36. The staff alone need about 91 drinks a day."
+    "sentence": "At $6.50 a drink leaves $5.31. The staff alone need about 92 drinks a day."
    },
    {
     "price_change": 0.5,
     "label": "50 cents more",
-    "drink_price": 7.06,
-    "margin_per_drink": 5.85,
+    "drink_price": 7.0,
+    "margin_per_drink": 5.79,
     "break_even_drinks_per_day": null,
-    "staff_only_drinks_per_day": 84,
+    "staff_only_drinks_per_day": 85,
     "late_hour_break_even_drinks": 9,
-    "sentence": "At $7.06 a drink leaves $5.85. The staff alone need about 84 drinks a day."
+    "sentence": "At $7.00 a drink leaves $5.79. The staff alone need about 85 drinks a day."
    }
   ],
   "late_evidence": {
@@ -5017,14 +4972,14 @@
      "step": "Writing the report in plain words",
      "model": "claude-opus-5-5",
      "calls": 1,
-     "input_tokens": 24185,
-     "output_tokens": 1488,
-     "cost_usd": 0.1265
+     "input_tokens": 22730,
+     "output_tokens": 1451,
+     "cost_usd": 0.1199
     }
    ],
-   "input_tokens": 131905,
-   "output_tokens": 40810,
-   "total_usd": 0.8456
+   "input_tokens": 130450,
+   "output_tokens": 40773,
+   "total_usd": 0.839
   }
  },
  "this_week": {
@@ -5085,16 +5040,16 @@
     "title": "Finals-week speed lane",
     "caption": "Finals week fuel: open till 11 PM through Fri 12/18. Order ahead, skip the line, get back to the books. Fresh tea, quiet corner, good luck on exams!",
     "sign": "Open till 11 PM all finals week",
-    "when": "Run Dec 13 to Dec 18, post again Dec 16"
+    "when": "Dec 13 to Dec 18, post again Dec 16"
    },
    {
-    "title": "Free topping on your first visit",
+    "title": "Free topping on your first drink",
     "caption": "New to us? Your first drink comes with a free topping. Fresh-brewed tea, a warm hello and fast pickup. Show this post at the counter through Fri 12/18.",
     "sign": "First visit? Free topping on us",
     "when": "Post Dec 14, run through Dec 18"
    },
    {
-    "title": "Here for you over winter break",
+    "title": "Here for you over break",
     "caption": "Staying in the U District over break? We're here: warm drinks for rainy days, delivery to your door, and a neighbor punch card. Every 10th drink is on us.",
     "sign": "Neighbors: punch card, 10th drink on us",
     "when": "Set up Dec 14 to Dec 18, run Dec 19 to Jan 3"
@@ -5370,6 +5325,8 @@
   ],
   "method_notes": [
    "We listed 21 bubble tea shops from Google Maps and Yelp.",
+   "Shops count by their main Google listing.",
+   "Cafes, restaurants and donut shops that sell bubble tea on the side are not counted.",
    "We read the 424 newest reviews from 6 of them, the ones with the most reviews.",
    "Some of those reviews go back to 2023.",
    "Market numbers use 234 of the 424: each shop's last 12 months of reviews.",

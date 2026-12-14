@@ -161,9 +161,19 @@ class WeightGroup(Model):
     measures: list[ScoredMeasure]
 
 
+class ThinAbove(Model):
+    """A neighborhood that ranks above the best fit but rests on a handful of shops."""
+    name: str
+    rank: int
+    shop_count: Optional[int]
+
+
 class BestFit(Model):
+    """Picked in code: the highest-ranked neighborhood rated Fair or better. Claude words why."""
     name: str
     why: str
+    picked_by: str
+    ranks_above_but_thin: list[ThinAbove]
 
 
 class WhereView(Model):
@@ -180,7 +190,8 @@ class WhereView(Model):
     share_shrink: ShareShrink
     thin_under_shops: int
     stability_note: str
-    best_fit: BestFit
+    best_fit: Optional[BestFit] = Field(description="Null when no ranked neighborhood is rated Fair or better.")
+    no_best_fit: Optional[str] = Field(description="What the page says instead when there is no best fit.")
     limit: str
     method_notes: list[str]
     sources: list[vm.DataSource]
@@ -248,6 +259,12 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
     cost_note = ("What Claude's step would cost at list prices, asked once. "
                  + ("Tokens are estimated from the length of the text. " if receipt.get("tokens_estimated") else "")
                  + "Thinking is billed as output and is not counted, so a real run costs more.")
+    pick = engine.pick_best_fit(out["rows"], run["ranking"])
+    best = None
+    if pick and words.get("best_fit"):
+        best = BestFit(name=pick["name"], why=words["best_fit"]["why"],
+                       picked_by="The highest-ranked neighborhood with Fair or better evidence.",
+                       ranks_above_but_thin=[ThinAbove(**t) for t in pick["thin_above"]])
     overall = out.get("overall_shares") or {}
     weight = next((v["weight_shops"] for v in overall.values()), settings.SCAN_SHARE_PRIOR_SHOPS)
     return WhereView(
@@ -259,13 +276,15 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             note="A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."),
         thin_under_shops=settings.SCAN_THIN_SHOPS,
         stability_note=(f"Stability: across {stab['draws']:,} random weightings of the three groups, how often a neighborhood lands in the top {stab['top']}."),
-        best_fit=BestFit(name=words["best_fit"]["neighborhood"], why=words["best_fit"]["why"]), limit=words["limit"],
+        best_fit=best, no_best_fit=None if best else engine.NO_BEST_FIT, limit=words["limit"],
         method_notes=[
             "Each measure is compared across the ranked neighborhoods, then averaged within its group. Equal weights by default.",
-            "A shop counts when its main type on Google, or its name, says it is this kind of shop.",
+            "Shops count by their main Google listing, or by a name that says what they sell.",
+            f"Cafes, restaurants and donut shops that sell {run['concept']} on the side are not counted.",
             "It must sit inside the neighborhood or on a boundary street.",
             "Shares are pulled toward the share across all scanned shops, so a handful of shops cannot swing the ranking.",
-            "A neighborhood with fewer than eight shops is marked Thin.",
+            "A neighborhood with fewer than eight shops is marked Thin. It can rank, but it is never the best fit.",
+            "The best fit is the highest-ranked neighborhood with Fair or better evidence.",
             "A neighborhood needs a complete count and three rated shops to be ranked. The others are shown, not ranked.",
             "The youth measure is median age. The City layer has no college enrollment or age band for young adults.",
             "Income and new business licenses are context. They are not in the score.",
@@ -287,7 +306,10 @@ def copy_lines(data: dict):
         yield f"$.neighborhoods[{i}].coverage.sentence", n["coverage"]["sentence"]
         for j, w in enumerate(n["not_enough_data"]):
             yield f"$.neighborhoods[{i}].not_enough_data[{j}]", w
-    yield "$.best_fit.why", data["best_fit"]["why"]
+    if data.get("best_fit"):
+        yield "$.best_fit.why", data["best_fit"]["why"]
+    if data.get("no_best_fit"):
+        yield "$.no_best_fit", data["no_best_fit"]
     yield "$.limit", data["limit"]
     yield "$.stability_note", data["stability_note"]
     yield "$.share_shrink.note", data["share_shrink"]["note"]
@@ -312,9 +334,17 @@ def where_problems(view: WhereView | dict, run: dict) -> list[str]:
         by_topic.setdefault(x["about"], set()).update(re.findall(r"\d[\d,.]*\d|\d", x["text"]))
     shared = by_topic.get("all neighborhoods", set())
     words = [(f"take for {n['name']}", n["take"], n["name"]) for n in data["neighborhoods"]]
-    words += [("best_fit.why", data["best_fit"]["why"], data["best_fit"]["name"]), ("limit", data["limit"], None)]
+    best = data.get("best_fit")
+    lent: set[str] = set()                      # the shop counts of Thin neighborhoods that rank above the best fit
+    if best:
+        words.append(("best_fit.why", best["why"], best["name"]))
+        for t in best["ranks_above_but_thin"]:
+            lent |= {x["text"] for x in run["facts"] if x["id"] == f"{engine.slug(t['name'])}_shops"}
+    words.append(("limit", data["limit"], None))
     for where, text, name in words:
         allowed = shared | by_topic.get(name, set()) if name else set().union(*by_topic.values())
+        if where == "best_fit.why":
+            allowed = allowed | lent
         stray = [n for n in re.findall(r"\d[\d,.]*\d|\d", text) if n not in allowed]
         if stray:
             out.append(f"{where}: numbers that are not this run's facts: {stray}")
@@ -347,8 +377,19 @@ def where_problems(view: WhereView | dict, run: dict) -> list[str]:
             want = rank.shrink(k, ms[n_id], total["share"], data["share_shrink"]["weight_shops"])
             if want is not None and abs((ms.get(m + rank.SHRUNK) or 0) - want) > 0.0001:
                 out.append(f"{n['name']}: {m}{rank.SHRUNK} is not (count + weight x overall) / (shops + weight)")
-    if data["best_fit"]["name"] not in again:
-        out.append(f"best_fit: {data['best_fit']['name']} is not a ranked neighborhood")
+    # the best fit is the one the code picks from the view's own ranking and chips: never a Thin neighborhood
+    pick = engine.pick_best_fit([{"name": n["name"], "how_sure": n.get("how_sure"), "shop_count": n["measures"].get("shop_count")}
+                                 for n in data["neighborhoods"]], list(again.values()))
+    if (best or {}).get("name") != (pick or {}).get("name"):
+        out.append(f"best_fit: the view says {(best or {}).get('name')!r}, the code picks {(pick or {}).get('name')!r}")
+    if best and pick:
+        if [t["name"] for t in best["ranks_above_but_thin"]] != [t["name"] for t in pick["thin_above"]]:
+            out.append("best_fit: ranks_above_but_thin is not what the ranking gives")
+        for t in pick["thin_above"]:
+            if not re.search(rf"\b{re.escape(t['name'])}\b", best["why"]):
+                out.append(f"best_fit: {t['name']} ranks above it but is Thin, and the why does not say so")
+    if not best and not data.get("no_best_fit"):
+        out.append("no best fit, and no line saying the scan needs more shops")
     size = len(json.dumps([n["geometry"] for n in data["neighborhoods"]], separators=(",", ":")))
     if size > MAX_GEOMETRY_BYTES:
         out.append(f"geometry is {size:,} bytes in all (max {MAX_GEOMETRY_BYTES:,})")

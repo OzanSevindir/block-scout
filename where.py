@@ -10,6 +10,11 @@ structured output) writes a one-line take per neighborhood, the best fit for the
 honest limit of the data. Claude sees only the where facts table; every number in its words is a {fact_id}
 Python fills, and take_problems() sends back anything that breaks the copy rules, as write_plain does.
 
+The best fit is picked in code, not by the writer (pick_best_fit): the highest-ranked neighborhood rated Fair
+or better. A Thin neighborhood (a handful of shops) can rank, but it is never the best fit; when one ranks
+above the best fit, the best-fit line has to say so. With no ranked neighborhood at Fair or better there is no
+best fit, and the page says the scan needs more shops. The takes call only words the choice.
+
 A neighborhood without enough data (an incomplete count, or fewer than three rated shops) is in the table and
 on the map, never in the ranking or the stability count; its take has to say the data is too thin to rank.
 The call goes through the same backends as every other Claude stage (BLOCKSCOUT_LLM=api or handoff).
@@ -38,7 +43,6 @@ SRC_MAP = "Google Maps listings found by the neighborhood scan"
 SRC_PEOPLE = "City of Seattle neighborhood layer: American Community Survey 5-year estimates"
 SRC_RANK = "Python's ranking of the scanned neighborhoods, equal weights"
 SRC_LICENSES = "Seattle business licenses, by ZIP code: coffee and juice bars included; a chain's new location may not get a new license"
-FEW_WORDS = re.compile(r"\b(few|fewer|handful|small|thin|only|just)\b", re.I)
 THIN_WORDS = re.compile(r"\b(not enough|too few|too little|too thin|too small|thin|cannot rank|can't rank|not ranked|unranked|"
                         r"no ranking|left out of the ranking)\b", re.I)
 
@@ -54,11 +58,31 @@ Copy rules. Python checks every one and sends the copy back if any is broken.
 7. Hedge what the data does not measure. No absolutes such as everyone, nobody, guarantee, will sell.
 8. A neighborhood marked enough_data false is not ranked. Its take says plainly that there is too little data to rank it, and why, and promises nothing.
 9. The ranking counts residents, shops and ratings. It does not measure foot traffic, rent or sales: never claim it does.
-10. A neighborhood marked how_sure Thin has only a handful of shops, so its shares can swing on one shop. When the best fit is Thin, its why says the choice rests on few shops (few, a handful, only)."""
+10. A neighborhood marked how_sure Thin has only a handful of shops, so its shares can swing on one shop. Python picks the best fit: the highest-ranked neighborhood that is not Thin. You only word why. When best_fit.ranks_above_but_thin lists a neighborhood, the why says so in one clause that names it and cites its shops fact, such as "South Lake Union scores higher but rests on {south_lake_union_shops} shops"."""
 
 
 def slug(name: str) -> str:
     return facts.slug(name)
+
+
+def pick_best_fit(rows: list[dict], ranked: list[dict]) -> dict | None:
+    """The best fit, picked in code: the highest-ranked neighborhood rated Fair or better. A Thin neighborhood
+    (fewer than SCAN_THIN_SHOPS shops) can rank, but its shares rest on a handful of shops, so it is never the
+    best fit. {"name", "rank", "thin_above": [{"name", "rank", "shop_count"}]}: thin_above are the Thin
+    neighborhoods that rank above the pick, which the best-fit line has to name. None when no ranked
+    neighborhood is Fair or better: then there is no best fit, and the scan needs more shops."""
+    by_name = {r["name"]: r for r in rows}
+    above = []
+    for x in sorted(ranked, key=lambda x: (x["rank"], x["name"])):
+        row = by_name.get(x["name"]) or {}
+        if row.get("how_sure") == "Thin":
+            above.append({"name": x["name"], "rank": x["rank"], "shop_count": row.get("shop_count")})
+            continue
+        return {"name": x["name"], "rank": x["rank"], "thin_above": above}
+    return None
+
+
+NO_BEST_FIT = "No ranked neighborhood has enough shops for a firm pick, so there is no best fit yet. The scan needs more shops."
 
 
 # ---------- the facts table ----------
@@ -74,7 +98,8 @@ def fact_table(out: dict, ranked: list[dict], stab: dict) -> list[dict]:
         if value is None:
             return
         table.append({"id": fid, "value": value, "unit": unit, "n": n, "how_sure": how_sure, "source": source, "as_of": as_of,
-                      "text": str(value) if text is None else str(text), "label": label, "about": about, "role": role, "range": None})
+                      "text": str(value) if text is None else str(text), "label": label, "about": about, "role": role, "range": None,
+                      "mentions": None})
 
     rows = out["rows"]
     put("neighborhoods_scanned", len(rows), "neighborhoods", "neighborhoods the scan covered", "all neighborhoods", role="context")
@@ -146,7 +171,7 @@ def take_problems(answer: dict, table: list[dict], out: dict, ranked: list[dict]
     probs += [f"takes: {n} has more than one take" for n in sorted({n for n in seen if seen.count(n) > 1})]
     probs += [f"takes: no take for {n}" for n in rows if n not in seen]
 
-    def check(text: str, where: str, own: str | None, max_sentences: int) -> set[str]:
+    def check(text: str, where: str, own: str | None, max_sentences: int, lent: set[str] | frozenset = frozenset()) -> set[str]:
         probs.extend(engine._slot_problems(text, known, where))
         probs.extend(engine._word_count_problems(text, slots, where))
         if not 1 <= len(_sentences(text)) <= max_sentences:
@@ -166,7 +191,7 @@ def take_problems(answer: dict, table: list[dict], out: dict, ranked: list[dict]
                 probs.append(f"{where}: '{hit.group()}' {why}")
         used = {m for m in engine._SLOT.findall(text or "") if m in known}
         if own is not None:
-            foreign = sorted(m for m in used if about[m] not in (own, "all neighborhoods"))
+            foreign = sorted(m for m in used if about[m] not in (own, "all neighborhoods") and m not in lent)
             if foreign:
                 probs.append(f"{where}: {foreign} belong to another neighborhood; a take uses its own facts")
         return used
@@ -183,14 +208,24 @@ def take_problems(answer: dict, table: list[dict], out: dict, ranked: list[dict]
         elif not THIN_WORDS.search(t.get("take") or ""):
             probs.append(f"take for {name}: it is not ranked ({'; '.join(rows[name]['not_enough_data'])}); the take must say "
                          "there is too little data to rank it")
-    best = answer.get("best_fit") or {}
-    if best.get("neighborhood") not in ranked_names:
-        probs.append(f"best_fit: {best.get('neighborhood')!r} is not a ranked neighborhood (one of {sorted(ranked_names)})")
+    pick, best = pick_best_fit(out["rows"], ranked), answer.get("best_fit")
+    if pick is None:
+        if best:
+            probs.append("best_fit: no ranked neighborhood is rated Fair or better, so there is no best fit to word")
+    elif not best or best.get("neighborhood") != pick["name"]:
+        probs.append(f"best_fit: Python picks the best fit, the highest-ranked neighborhood rated Fair or better: {pick['name']!r}, "
+                     f"not {(best or {}).get('neighborhood')!r}")
     else:
-        if not check(best.get("why") or "", "best_fit why", best["neighborhood"], 2):
+        why, thin = best.get("why") or "", pick["thin_above"]
+        lent = {f"{slug(t['name'])}_shops" for t in thin}        # the one fact of another neighborhood the line may use
+        used = check(why, "best_fit why", pick["name"], 3 if thin else 2, lent)
+        if not used - lent:
             probs.append("best_fit why: needs at least one fact about that neighborhood")
-        if rows[best["neighborhood"]].get("how_sure") == "Thin" and not FEW_WORDS.search(best.get("why") or ""):
-            probs.append(f"best_fit why: {best['neighborhood']} is Thin (a handful of shops); say the choice rests on few shops")
+        for t in thin:
+            if not re.search(rf"\b{re.escape(t['name'])}\b", why) or f"{slug(t['name'])}_shops" not in used:
+                probs.append(f"best_fit why: {t['name']} ranks above {pick['name']} but is Thin; say so in one clause that names it "
+                             f"and cites {{{slug(t['name'])}_shops}}, such as \"{t['name']} scores higher but rests on "
+                             f"{{{slug(t['name'])}_shops}} shops\"")
     check(answer.get("limit") or "", "limit", None, 1)
     return probs
 
@@ -212,7 +247,18 @@ def takes_inputs(concept: str, out: dict, ranked: list[dict], stab: dict, table:
                            "how_sure": r.get("how_sure"),
                            "why_not_ranked": r["not_enough_data"] or None, "polygon": r.get("layer_label") or "reporting area",
                            "rank": (place.get(r["name"]) or {}).get("rank")} for r in out["rows"]],
+        "best_fit": best_fit_input(out, ranked),
     }
+
+
+def best_fit_input(out: dict, ranked: list[dict]) -> dict | None:
+    """The pick as the writer is shown it. None when there is no best fit."""
+    pick = pick_best_fit(out["rows"], ranked)
+    if pick is None:
+        return None
+    return {"neighborhood": pick["name"], "rank": pick["rank"],
+            "picked_by": "Python: the highest-ranked neighborhood rated Fair or better. A Thin one is never the best fit.",
+            "ranks_above_but_thin": [{"name": t["name"], "rank": t["rank"], "shops_fact": f"{slug(t['name'])}_shops"} for t in pick["thin_above"]]}
 
 
 def takes(concept: str, out: dict, ranked: list[dict], stab: dict, table: list[dict], refresh: bool = False) -> dict:
@@ -222,19 +268,21 @@ def takes(concept: str, out: dict, ranked: list[dict], stab: dict, table: list[d
     if not ranked_names:
         raise RuntimeError("no neighborhood has enough data to rank, so there is no best fit to write about")
     S = engine.S
-    schema = engine._obj({
-        "takes": {"type": "array", "minItems": len(names), "maxItems": len(names),
-                  "items": engine._obj({"neighborhood": {"type": "string", "enum": names}, "take": S})},
-        "best_fit": engine._obj({"neighborhood": {"type": "string", "enum": ranked_names}, "why": S}),
-        "limit": S})
+    pick = pick_best_fit(out["rows"], ranked)
+    fields = {"takes": {"type": "array", "minItems": len(names), "maxItems": len(names),
+                        "items": engine._obj({"neighborhood": {"type": "string", "enum": names}, "take": S})}}
+    if pick:                               # the writer words the choice; it does not make it
+        fields["best_fit"] = engine._obj({"neighborhood": {"type": "string", "enum": [pick["name"]]}, "why": S})
+    schema = engine._obj({**fields, "limit": S})
     data = takes_inputs(concept, out, ranked, stab, table)
     base = (f"Someone wants to open a {concept} shop in Seattle and is choosing a neighborhood. Fields:\n"
             "- takes: one entry per neighborhood, each exactly one sentence. For a ranked neighborhood, say what stands out "
             "for this concept, with at least one of its facts and a reference point. For one that is not ranked, say there is "
             "too little data to rank it, and why.\n"
-            "- best_fit: the ranked neighborhood that fits this concept best, and why in one or two sentences with at least "
-            "one of its facts. It need not be first in the default ranking, but say what the choice rests on.\n"
-            "- limit: one honest limit of this comparison, in one sentence, such as: it counts residents, not workers or visitors.\n\n"
+            + ("- best_fit: Python has picked it (DATA.best_fit.neighborhood). Word why it fits this concept in one or two "
+               "sentences with at least one of its facts, and say what the choice rests on. When ranks_above_but_thin lists a "
+               "neighborhood, add one clause that names it and cites its shops fact (rule 10).\n" if pick else "")
+            + "- limit: one honest limit of this comparison, in one sentence, such as: it counts residents, not workers or visitors.\n\n"
             "DATA:\n" + json.dumps(data, ensure_ascii=False))
     prompt, probs = base, []
     for attempt in range(1, TAKE_ATTEMPTS + 1):
@@ -249,8 +297,9 @@ def takes(concept: str, out: dict, ranked: list[dict], stab: dict, table: list[d
 def filled(answer: dict, table: list[dict]) -> dict:
     """The takes with every slot filled from the table."""
     slots = facts.slots(table)
+    best = answer.get("best_fit")
     return {"takes": {t["neighborhood"]: engine._filled(t["take"], slots) for t in answer["takes"]},
-            "best_fit": {"neighborhood": answer["best_fit"]["neighborhood"], "why": engine._filled(answer["best_fit"]["why"], slots)},
+            "best_fit": None if not best else {"neighborhood": best["neighborhood"], "why": engine._filled(best["why"], slots)},
             "limit": engine._filled(answer["limit"], slots)}
 
 
@@ -273,6 +322,7 @@ def build(scan_path: str, refresh: bool = False) -> dict:
                      "licenses": {k: (raw.get("licenses") or {}).get(k) for k in ("source", "url", "fetched_at", "since")}},
             "layers": {h["name"]: h.get("layer") for h in raw.get("neighborhoods") or []},
             "measures": out, "rank_inputs": rows, "weights_default": dict(rank.DEFAULT_WEIGHTS), "ranking": ranked, "stability": stab,
+            "best_fit": pick_best_fit(out["rows"], ranked),
             "facts": table, "takes": {**written, "filled": filled(written["answer"], table)},
             "usage_log": log, "cost_receipt": llm.receipt(log), "meta": {"llm_backend": llm.backend()}}
 
@@ -321,7 +371,14 @@ def print_run(run: dict) -> None:
     print("\nTAKES")
     for r in out["rows"]:
         print(f"  {r['name']}: {words['takes'][r['name']]}")
-    print(f"\nBEST FIT: {words['best_fit']['neighborhood']}. {words['best_fit']['why']}")
+    pick = run.get("best_fit")
+    if words.get("best_fit"):
+        print(f"\nBEST FIT (picked in code: the highest-ranked neighborhood rated Fair or better): {words['best_fit']['neighborhood']}. "
+              f"{words['best_fit']['why']}")
+        for t in (pick or {}).get("thin_above") or []:
+            print(f"  ranks above it but Thin: {t['name']} (rank {t['rank']}, {t['shop_count']} shops)")
+    else:
+        print(f"\nBEST FIT: none. {NO_BEST_FIT}")
     print(f"LIMIT: {words['limit']}")
     receipt = run["cost_receipt"]
     print(f"\nESTIMATED COST AT API PRICES ({receipt['label']}; not money spent)")

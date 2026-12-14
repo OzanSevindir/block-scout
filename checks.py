@@ -47,7 +47,7 @@ def _fact(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=No
           role: str = "evidence") -> dict:
     about = next((topic for start, topic in TOPICS if fid.startswith(start)), "check")
     return {"id": fid, "value": value, "unit": unit, "n": n, "how_sure": how_sure, "source": source, "as_of": as_of,
-            "text": str(value) if text is None else str(text), "label": label, "about": about, "role": role, "range": None}
+            "text": str(value) if text is None else str(text), "label": label, "about": about, "role": role, "range": None, "mentions": None}
 
 
 def _pick(table: list[dict], ids: list[str]) -> list[dict]:

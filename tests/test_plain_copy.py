@@ -352,7 +352,7 @@ class ClauseRulesTest(Base):
             alone = hits({"text": "fill the gap", "fact_ids": [gap], "stance": "commit"})
             self.assertEqual(len(alone), 1, alone)                           # supply evidence only: it cannot commit
             self.assertIn(f"['{gap}'] is supply only", alone[0])
-            self.assertIn("or make the clause a test", alone[0])
+            self.assertIn("make the clause a test, or move it to the recipe", alone[0])
             self.assertEqual(hits({"text": "try filling the gap for a term", "fact_ids": [gap], "stance": "test"}), [])   # as a test it may stand
             other = hits({"text": "fill the gap", "fact_ids": [gap, "taste_praise_share_of_comments"], "stance": "commit"})
             self.assertEqual(len(other), 1, other)                           # demand for something else is not demand for this
@@ -367,10 +367,37 @@ class ClauseRulesTest(Base):
         for g in shown.values():
             for fid in g["demand_facts"]:
                 self.assertIn(known[fid]["how_sure"], ("Strong", "Fair"))
+                self.assertTrue(fact_book.meets_bar(known[fid]), fid)
                 self.assertNotIn(fid, limits)
                 self.assertEqual(fact_book.side(known[fid]), "demand")
             self.assertTrue(set(g["test_only_demand"]) <= set(limits))
+            for fid in g["demand_below_bar"]:                                # Fair or Strong, yet under ten mentions: for the recipe
+                self.assertLess(fact_book.mentions(known[fid]), 10, fid)
+        # demand under the bar cannot carry a commitment: a few reviews in a hundred is a sign, not a market
+        small = shown["menus_with_dairy_free"]["demand_below_bar"]
+        self.assertIn("who_dairy_free_vegan_share", small)
+        self.assertNotIn("who_dairy_free_vegan_share", shown["menus_with_dairy_free"]["demand_facts"])
+        weak = hits({"text": "fill the gap", "fact_ids": ["menus_with_dairy_free", "who_dairy_free_vegan_share"], "stance": "commit"})
+        self.assertEqual(len(weak), 1, weak)
+        self.assertIn("has only ['who_dairy_free_vegan_share'], which is too small to commit on", weak[0])
+        self.assertEqual(hits({"text": "try plant milks for a term", "fact_ids": ["menus_with_dairy_free", "who_dairy_free_vegan_share"],
+                               "stance": "test"}), [])
         self.assertFalse([p for p in self.problems(self.plain) if said in p])                   # the shipped verdict follows the rule
+
+    def test_a_stars_at_stake_fact_names_its_base_not_who_agrees(self):
+        stake = {"id": "stake:taste", "kind": "stars at stake", "label": "taste", "level": "Fair", "n": 51, "n_unit": "reviews",
+                 "shops_agreeing": 6, "shops_total": 6}
+        self.assertEqual(vm.sure(stake).sentence, "Fair evidence: 51 complaints about taste at 6 shops.")
+        rate = {"id": "theme:taste", "kind": "complaint", "label": "taste", "level": "Fair", "n": 169, "n_unit": "comments",
+                "shops_agreeing": 1, "shops_total": 6}
+        self.assertEqual(vm.sure(rate).sentence, "Fair evidence: 169 comments, and 1 of 6 shops agree.")       # a rate keeps "shops agree"
+        for line in self.view.stars_at_stake.groups:
+            for t in line.topics:
+                self.assertRegex(t.how_sure.sentence, r"^(Strong|Fair|Thin) evidence: \d+ complaints? about .+ at \d+ shops\.$")
+        # a reason or a step that leans on what a complaint costs carries that fact's own how-sure line
+        for item in list(self.view.reasons) + list(self.view.recipe):
+            if "complaints about" in item.proof.how_sure.sentence:
+                self.assertNotIn("agree", item.proof.how_sure.sentence)
 
     def test_a_menu_claim_says_the_menus_were_checked_online(self):
         claim = {"id": "menu:diet", "kind": "menu", "level": "Fair", "n": 6, "n_unit": "menus", "shops_agreeing": 4, "shops_total": 6}
@@ -418,7 +445,7 @@ class ClauseRulesTest(Base):
                 for slot in vm.SLOT.findall(r[k]):
                     self.assertIn(known[slot]["about"], (r["about"], "reading"), (r["headline"], slot))
         for written, shown in zip(self.plain["reasons"], self.view.reasons):       # the proof is that topic's proof, nothing joined to it
-            own = self.f.evidence(written["about"])
+            own = vm.stake_proof(self.f, written["about"], written, self.f.evidence(written["about"]))   # its how-sure line follows the fact it leans on
             self.assertEqual((shown.proof.counts, shown.proof.how_sure, shown.proof.sources, shown.proof.summary),
                              (own.counts, own.how_sure, own.sources, own.summary))
         late = self.f.evidence("hours:late_night")
@@ -450,10 +477,11 @@ class ClauseRulesTest(Base):
         rule, ladder, rec = strat["price_rule"], self.sample["stages"]["signals"]["data"]["price_ladder"], strat["recommended_price"]
         held = any(h["verdict"] == "holds" for h in rule["price_hunches"])
         if held:                                                             # the price hunch holds: the strategist's price stands
-            self.assertEqual(rule["price_is"], "the strategist's choice")
-            self.assertNotIn("suggested_price", rec)
+            self.assertEqual(rule["price_is"], "the strategist's choice, rounded to the nearest 25 cents")
         else:                                                                # otherwise Python sets the typical price for the same size
-            self.assertEqual((rec["price"], rule["price_is"]), (ladder["median"], "the typical price: no hunch about price holds"))
+            self.assertEqual((rec["price"], rule["price_is"]), (fact_book.to_step(ladder["median"]),
+                                                                "the typical price, rounded to the nearest 25 cents: no hunch about price holds"))
+        self.assertEqual(rec["price"] * 4, int(rec["price"] * 4))            # a price a menu board carries: a multiple of 25 cents
         self.assertEqual(self.view.price_tip.our_price, rec["price"])
         self.assertEqual(self.view.price_tip.typical_price, ladder["median"])
         self.assertEqual(next(i.value for i in self.view.money_check.inputs if i.id == "drink_price"), rec["price"])   # the money check uses it
@@ -461,12 +489,14 @@ class ClauseRulesTest(Base):
         silent = self.changed(price_tip="Price the classic milk tea like the shops around you.")
         self.assertTrue(any("must state {our_price}" in p for p in self.problems(silent)))
         # a price at the typical level is never called "under" it: the same sample, with the price the rule would set
-        doc = copy.deepcopy(self.sample)
-        doc["stages"]["strategy"]["data"]["recommended_price"]["price"] = ladder["median"]
-        under = self.changed(price_tip="Charge {our_price} for a classic milk tea, just under the typical {typical_price} here.")
-        self.assertTrue(any("at the typical level, not under it" in p for p in vm.plain_rule_problems(under, vm.Facts(doc))))
-        level = self.changed(price_tip="Charge {our_price} for a classic milk tea, the typical price here.")
-        self.assertFalse(any("price_tip" in p for p in vm.plain_rule_problems(level, vm.Facts(doc))))
+        # (rounding to the nearest 25 cents is not a lower price either)
+        for price in (ladder["median"], fact_book.to_step(ladder["median"])):
+            doc = copy.deepcopy(self.sample)
+            doc["stages"]["strategy"]["data"]["recommended_price"]["price"] = price
+            under = self.changed(price_tip="Charge {our_price} for a classic milk tea, just under the typical {typical_price} here.")
+            self.assertTrue(any("not under it" in p for p in vm.plain_rule_problems(under, vm.Facts(doc))), price)
+            level = self.changed(price_tip="Charge {our_price} for a classic milk tea, about the typical {typical_price} here.")
+            self.assertFalse(any("price_tip" in p for p in vm.plain_rule_problems(level, vm.Facts(doc))), price)
         # like for like: the same drink at a regular size; other sizes and drinks are shown, marked, and left out
         compared = [e for e in ladder["entries"] if e["compared"]]
         self.assertEqual([r.compared for r in self.view.price_tip.rival_prices], [e["compared"] for e in ladder["entries"]])

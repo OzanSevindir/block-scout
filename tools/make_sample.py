@@ -525,7 +525,7 @@ def analysis(d: dict, final: bool):
 
 MOVE_KEYS = ["play_id", "lane", "move", "why_now", "when", "promo_copy", "in_store_sign", "kpi", "label"]
 WIN_PLAY_KEYS = ["play_id", "play", "lane", "why_now", "what_to_do", "kpi", "wildcard", "label", "original", "hunch_id", "test"]
-FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"]
+FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range", "mentions"]
 RECEIPT_KEYS = ["stage", "model", "calls", "input_tokens", "output_tokens", "estimated", "cost_usd"]
 
 
@@ -623,7 +623,7 @@ def build(run: dict, snapshot_date: str) -> dict:
         return out
 
     for k in run:
-        if k not in ("concept", "area", "as_of", "stages", "cost_receipt"):
+        if k not in ("concept", "area", "as_of", "stages", "cost_receipt", "area_list"):
             dropped_fields[k] += 1               # the run's metadata (which backend made the calls) stays in the run
     for name in st:
         if name not in ("competitors", "profiles", "signals", "analysis", "plays", "moves", "strategy", "facts", "hunches", "plain"):
@@ -653,6 +653,9 @@ def build(run: dict, snapshot_date: str) -> dict:
             **more,
         },
         **({"cost_receipt": receipt} if receipt else {}),
+        # the area's shops are the neighborhood scan's list (its kind-of-shop rule applies): only that this is so, and when
+        **({"area_list": {"neighborhood": plain((run["area_list"] or {}).get("neighborhood"), "area_list.neighborhood"),
+                          "scan_as_of": (run["area_list"] or {}).get("scan_as_of")}} if run.get("area_list") else {}),
     }
 
 

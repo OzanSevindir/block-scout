@@ -24,6 +24,10 @@ BELOW_TYPICAL_RATING = 4.2    # well known but rated below this: more reviews th
 SCAN_SHARE_PRIOR_SHOPS = 5    # a share in the scores is pulled toward the share across all scanned shops, with the weight of this many shops
 SCAN_THIN_SHOPS = 8           # a neighborhood with fewer shops than this is Thin: its shares rest on a handful
 
+# --- the plan
+PRICE_STEP = 0.25             # the suggested price is rounded to the nearest 25 cents; the typical price stays exact
+DEMAND_MIN_MENTIONS = 10      # a demand fact that counts reviews backs a commitment only with this many mentions
+
 # --- collecting reviews
 UNRATED_RETRY_SHARE_DEN = 4    # the map search is asked once more when 1 in 4 or more of its shops has no rating
 GOOGLE_REVIEW_PAGES = 3       # pages of newest Google reviews per read shop (10 on the first page, up to 20 on each later one)

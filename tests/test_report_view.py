@@ -934,7 +934,9 @@ class TemplateAndPlainBlockTest(Base):
         self.assertEqual(template.price_tip.rival_prices, self.view.price_tip.rival_prices)
         same_topics = vm.build_report_view(self.sample, {"reasons": [{"about": r["about"]} for r in self.plain["reasons"]]})
         for a, b in zip(same_topics.reasons, self.view.reasons):                    # the same topic has the same proof, whatever the words
-            self.assertEqual(a.proof, b.proof)
+            # (the how-sure line follows the fact the words lean on: a rate says "shops agree", a stars-at-stake fact names its base)
+            self.assertEqual((a.proof.counts, a.proof.sources, a.proof.summary, a.proof.excerpts),
+                             (b.proof.counts, b.proof.sources, b.proof.summary, b.proof.excerpts))
         self.assertNotEqual([(r.headline, r.meaning) for r in same_topics.reasons],  # and the words are the writer's, not the template's
                             [(r.headline, r.meaning) for r in self.view.reasons])
         self.assertEqual([(r.id, r.distance_miles, r.depth) for r in template.rivals],

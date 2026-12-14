@@ -15404,7 +15404,9 @@
      }
     ],
     "quotes_dropped": 0
-   }
+   },
+   "stale": false,
+   "stale_inputs": []
   },
   "plays": {
    "source": "Python",
@@ -15579,7 +15581,9 @@
      }
     ],
     "problems": []
-   }
+   },
+   "stale": false,
+   "stale_inputs": []
   },
   "strategy": {
    "source": "Claude (claude-opus-5-5)",
@@ -15600,10 +15604,10 @@
     },
     "recommended_price": {
      "item": "regular classic milk tea",
-     "price": 6.56,
+     "price": 6.5,
      "rationale": "This is the median of the 3 like-for-like prices found (MACU TEA $6.04 on a delivery app, likely marked up; OH! Bear Cafe & TeaHouse $6.56; Boba Up $6.77). No hunch about price holds, so the price follows the typical level, and price complaints show no clear star effect (about 0.2, range -0.1 to 0.6), so undercutting is not supported.",
      "suggested_price": 6.56,
-     "rule": "the typical price: no hunch about price holds"
+     "rule": "the typical price, rounded to the nearest 25 cents: no hunch about price holds"
     },
     "reasons": [
      "Taste and service are what move stars here, and both hunches hold: a taste complaint goes with about 1.4 fewer stars (likely 1.2 to 1.8) and a service complaint with about 1.3 (likely 0.9 to 1.8), with service complaints repeating at 2 of 6 read shops. A new shop can build both in from the start.",
@@ -15622,7 +15626,7 @@
     "price_rule": {
      "typical_price": 6.56,
      "price_hunches": [],
-     "price_is": "the typical price: no hunch about price holds"
+     "price_is": "the typical price, rounded to the nearest 25 cents: no hunch about price holds"
     },
     "win_plays": [
      {
@@ -15696,7 +15700,9 @@
       "excerpt": null
      }
     ]
-   }
+   },
+   "stale": false,
+   "stale_inputs": []
   },
   "hunches": {
    "source": "Claude (claude-opus-5-5) + Python checks",
@@ -15740,7 +15746,8 @@
           "range": {
            "low": 1.17,
            "high": 1.76
-          }
+          },
+          "mentions": null
          },
          {
           "id": "taste_stars_lost_low",
@@ -15757,7 +15764,8 @@
           "range": {
            "low": 1.17,
            "high": 1.76
-          }
+          },
+          "mentions": null
          },
          {
           "id": "taste_stars_lost_high",
@@ -15774,7 +15782,8 @@
           "range": {
            "low": 1.17,
            "high": 1.76
-          }
+          },
+          "mentions": null
          },
          {
           "id": "taste_complaints",
@@ -15788,7 +15797,8 @@
           "label": "reviews we read that complain about taste",
           "about": "theme:taste",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "taste_complaint_shops",
@@ -15802,7 +15812,8 @@
           "label": "read shops where taste is a frequent complaint",
           "about": "theme:taste",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "taste_shops",
@@ -15816,7 +15827,8 @@
           "label": "read shops with enough comments on taste to judge",
           "about": "theme:taste",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "taste_praise_lift",
@@ -15833,7 +15845,8 @@
           "range": {
            "low": 0.33,
            "high": 0.64
-          }
+          },
+          "mentions": null
          }
         ]
        },
@@ -15858,7 +15871,8 @@
           "label": "read shops with enough comments on taste to judge",
           "about": "theme:taste",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "taste_complaint_share_of_reviews",
@@ -15872,7 +15886,8 @@
           "label": "reviews that complain about taste",
           "about": "theme:taste",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "taste_complaint_shops",
@@ -15886,7 +15901,8 @@
           "label": "read shops where taste is a frequent complaint",
           "about": "theme:taste",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "taste_complaint_share_of_comments",
@@ -15900,7 +15916,8 @@
           "label": "comments on taste that are complaints",
           "about": "theme:taste",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          }
         ]
        }
@@ -15944,7 +15961,8 @@
           "range": {
            "low": 0.89,
            "high": 1.81
-          }
+          },
+          "mentions": null
          },
          {
           "id": "service_stars_lost_low",
@@ -15961,7 +15979,8 @@
           "range": {
            "low": 0.89,
            "high": 1.81
-          }
+          },
+          "mentions": null
          },
          {
           "id": "service_stars_lost_high",
@@ -15978,7 +15997,8 @@
           "range": {
            "low": 0.89,
            "high": 1.81
-          }
+          },
+          "mentions": null
          },
          {
           "id": "service_complaints",
@@ -15992,7 +16012,8 @@
           "label": "reviews we read that complain about service",
           "about": "theme:staff/service",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "service_complaint_shops",
@@ -16006,7 +16027,8 @@
           "label": "read shops where service is a frequent complaint",
           "about": "theme:staff/service",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "service_shops",
@@ -16020,7 +16042,8 @@
           "label": "read shops with enough comments on service to judge",
           "about": "theme:staff/service",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "service_praise_lift",
@@ -16037,7 +16060,8 @@
           "range": {
            "low": -0.07,
            "high": 0.16
-          }
+          },
+          "mentions": null
          }
         ]
        },
@@ -16062,7 +16086,8 @@
           "label": "read shops with enough comments on service to judge",
           "about": "theme:staff/service",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "service_complaint_share_of_reviews",
@@ -16076,7 +16101,8 @@
           "label": "reviews that complain about service",
           "about": "theme:staff/service",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "service_complaint_shops",
@@ -16090,7 +16116,8 @@
           "label": "read shops where service is a frequent complaint",
           "about": "theme:staff/service",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "service_complaint_share_of_comments",
@@ -16104,7 +16131,8 @@
           "label": "comments on service that are complaints",
           "about": "theme:staff/service",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          }
         ]
        }
@@ -16145,7 +16173,8 @@
           "label": "shops open past 10 PM on a typical weeknight",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "late_weekend",
@@ -16159,7 +16188,8 @@
           "label": "shops open past 10 PM on a Friday or Saturday",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "hours_shops",
@@ -16173,7 +16203,8 @@
           "label": "shops with posted hours",
           "about": "hours:late_night",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "late_busy_share",
@@ -16187,7 +16218,8 @@
           "label": "how busy late shops are from 9 PM to close, against their own peak",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "late_busy_shops",
@@ -16201,7 +16233,8 @@
           "label": "late shops with busy-hours data",
           "about": "hours:late_night",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "late_mentions",
@@ -16215,7 +16248,8 @@
           "label": "reviews that mention opening hours or studying",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "late_mentions_share",
@@ -16229,7 +16263,8 @@
           "label": "reviews that mention opening hours or studying",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          }
         ]
        },
@@ -16257,7 +16292,8 @@
           "label": "average busyness 9 PM to 12 AM, weeknights, against each shop's own peak",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "busy_weeknights_21_24_shops",
@@ -16271,7 +16307,8 @@
           "label": "fewest shops open with data in any of those hours (9 PM to 12 AM, weeknights)",
           "about": "hours:late_night",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "busy_week_average",
@@ -16285,7 +16322,8 @@
           "label": "average busyness across every open hour of the week, against each shop's own peak",
           "about": "hours:late_night",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          }
         ]
        }
@@ -16329,7 +16367,8 @@
           "range": {
            "low": -0.38,
            "high": 1.55
-          }
+          },
+          "mentions": null
          },
          {
           "id": "waiting_stars_lost_low",
@@ -16346,7 +16385,8 @@
           "range": {
            "low": -0.38,
            "high": 1.55
-          }
+          },
+          "mentions": null
          },
          {
           "id": "waiting_stars_lost_high",
@@ -16363,7 +16403,8 @@
           "range": {
            "low": -0.38,
            "high": 1.55
-          }
+          },
+          "mentions": null
          },
          {
           "id": "waiting_complaints",
@@ -16377,7 +16418,8 @@
           "label": "reviews we read that complain about waiting",
           "about": "theme:wait time",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "waiting_complaint_shops",
@@ -16391,7 +16433,8 @@
           "label": "read shops where waiting is a frequent complaint",
           "about": "theme:wait time",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "waiting_shops",
@@ -16405,7 +16448,8 @@
           "label": "read shops with enough comments on waiting to judge",
           "about": "theme:wait time",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "waiting_praise_lift",
@@ -16422,7 +16466,8 @@
           "range": {
            "low": -0.0,
            "high": 0.33
-          }
+          },
+          "mentions": null
          }
         ]
        },
@@ -16447,7 +16492,8 @@
           "label": "read shops with enough comments on waiting to judge",
           "about": "theme:wait time",
           "role": "context",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "waiting_complaint_share_of_reviews",
@@ -16461,7 +16507,8 @@
           "label": "reviews that complain about waiting",
           "about": "theme:wait time",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "waiting_complaint_shops",
@@ -16475,7 +16522,8 @@
           "label": "read shops where waiting is a frequent complaint",
           "about": "theme:wait time",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          },
          {
           "id": "waiting_complaint_share_of_comments",
@@ -16489,7 +16537,8 @@
           "label": "comments on waiting that are complaints",
           "about": "theme:wait time",
           "role": "evidence",
-          "range": null
+          "range": null,
+          "mentions": null
          }
         ]
        }
@@ -16501,7 +16550,9 @@
      "mixed": 2,
      "doesn't hold": 0
     }
-   }
+   },
+   "stale": false,
+   "stale_inputs": []
   },
   "facts": {
    "source": "Python",
@@ -16518,7 +16569,8 @@
      "label": "shops of this kind inside the area",
      "about": "crowd",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "shops_listed",
@@ -16532,7 +16584,8 @@
      "label": "shops the map search listed, nearby ones included",
      "about": "crowd",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "shops_nearby",
@@ -16546,7 +16599,8 @@
      "label": "listed shops outside the area's edge",
      "about": "crowd",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "shops_read",
@@ -16560,7 +16614,8 @@
      "label": "shops whose reviews we read",
      "about": "reading",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "reviews_read",
@@ -16574,7 +16629,8 @@
      "label": "reviews we read in all",
      "about": "reading",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "reviews_counted",
@@ -16588,7 +16644,8 @@
      "label": "reviews inside the shops' review windows, which market numbers count",
      "about": "reading",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "visit_reviews",
@@ -16602,7 +16659,8 @@
      "label": "reviews of 20 words or more inside the windows: what a rate per 100 reviews counts",
      "about": "reading",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "late_hour",
@@ -16616,7 +16674,8 @@
      "label": "the hour after which a shop counts as open late",
      "about": "hours:late_night",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "late_weeknight",
@@ -16630,7 +16689,8 @@
      "label": "shops open past 10 PM on a typical weeknight",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "late_weekend",
@@ -16644,7 +16704,8 @@
      "label": "shops open past 10 PM on a Friday or Saturday",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "hours_shops",
@@ -16658,7 +16719,8 @@
      "label": "shops with posted hours",
      "about": "hours:late_night",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "popular_shops",
@@ -16672,7 +16734,8 @@
      "label": "shops that are both popular and well rated",
      "about": "crowd",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "typical_stars",
@@ -16686,7 +16749,8 @@
      "label": "the typical shop's star rating here",
      "about": "crowd",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "typical_reviews",
@@ -16700,7 +16764,8 @@
      "label": "the typical shop's number of Google reviews",
      "about": "crowd",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "reply_share",
@@ -16714,21 +16779,23 @@
      "label": "reviews the typical shop's owner replies to",
      "about": "reply:owner_replies",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "our_price",
-     "value": 6.56,
+     "value": 6.5,
      "unit": "dollars",
      "n": 3,
      "how_sure": "Fair",
      "source": "menu pages",
      "as_of": "2026-12-13",
-     "text": "$6.56",
-     "label": "the price we suggest for the benchmark drink",
+     "text": "$6.50",
+     "label": "the price we suggest for the benchmark drink, rounded to the nearest 25 cents",
      "about": "price",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "typical_price",
@@ -16742,21 +16809,23 @@
      "label": "the typical price of the benchmark drink here, same drink at a regular size",
      "about": "price",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "drink_margin",
-     "value": 5.36,
+     "value": 5.31,
      "unit": "dollars",
      "n": null,
      "how_sure": "Fair",
      "source": "money check, default inputs",
      "as_of": "2026-12-13",
-     "text": "$5.36",
+     "text": "$5.31",
      "label": "what one drink leaves after ingredients, cup and card fees",
      "about": "money",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "late_hour_drinks",
@@ -16770,21 +16839,23 @@
      "label": "drinks that pay the staff for one more late hour",
      "about": "money",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "staff_only_drinks",
-     "value": 91,
+     "value": 92,
      "unit": "drinks",
      "n": null,
      "how_sure": "Fair",
      "source": "money check, default inputs",
      "as_of": "2026-12-13",
-     "text": "91",
+     "text": "92",
      "label": "drinks a day that pay for the staff alone, before rent",
      "about": "money",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "menus_checked",
@@ -16798,7 +16869,8 @@
      "label": "menus we checked",
      "about": "menu",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "menus_with_dairy_free",
@@ -16812,7 +16884,8 @@
      "label": "menus that offer a dairy-free milk",
      "about": "menu",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_shops",
@@ -16826,7 +16899,8 @@
      "label": "read shops with enough comments on taste to judge",
      "about": "theme:taste",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_complaint_shops",
@@ -16840,7 +16914,8 @@
      "label": "read shops where taste is a frequent complaint",
      "about": "theme:taste",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_praise_shops",
@@ -16854,7 +16929,8 @@
      "label": "read shops where taste is praised often",
      "about": "love:taste",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_complaint_share_of_reviews",
@@ -16868,7 +16944,8 @@
      "label": "reviews that complain about taste",
      "about": "theme:taste",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_praise_share_of_reviews",
@@ -16882,7 +16959,8 @@
      "label": "reviews that praise taste",
      "about": "love:taste",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_complaint_share_of_comments",
@@ -16896,7 +16974,8 @@
      "label": "comments on taste that are complaints",
      "about": "theme:taste",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_praise_share_of_comments",
@@ -16910,7 +16989,8 @@
      "label": "comments on taste that are praise",
      "about": "love:taste",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_stars_lost",
@@ -16927,7 +17007,8 @@
      "range": {
       "low": 1.17,
       "high": 1.76
-     }
+     },
+     "mentions": null
     },
     {
      "id": "taste_stars_lost_low",
@@ -16944,7 +17025,8 @@
      "range": {
       "low": 1.17,
       "high": 1.76
-     }
+     },
+     "mentions": null
     },
     {
      "id": "taste_stars_lost_high",
@@ -16961,7 +17043,8 @@
      "range": {
       "low": 1.17,
       "high": 1.76
-     }
+     },
+     "mentions": null
     },
     {
      "id": "taste_complaints",
@@ -16975,7 +17058,8 @@
      "label": "reviews we read that complain about taste",
      "about": "theme:taste",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "taste_praise_lift",
@@ -16992,7 +17076,8 @@
      "range": {
       "low": 0.33,
       "high": 0.64
-     }
+     },
+     "mentions": null
     },
     {
      "id": "sweetness_shops",
@@ -17006,7 +17091,8 @@
      "label": "read shops with enough comments on sweetness to judge",
      "about": "theme:sweetness control",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_complaint_shops",
@@ -17020,7 +17106,8 @@
      "label": "read shops where sweetness is a frequent complaint",
      "about": "theme:sweetness control",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_praise_shops",
@@ -17034,7 +17121,8 @@
      "label": "read shops where sweetness is praised often",
      "about": "love:sweetness control",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_complaint_share_of_reviews",
@@ -17048,7 +17136,8 @@
      "label": "reviews that complain about sweetness",
      "about": "theme:sweetness control",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_praise_share_of_reviews",
@@ -17062,7 +17151,8 @@
      "label": "reviews that praise sweetness",
      "about": "love:sweetness control",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_complaint_share_of_comments",
@@ -17076,7 +17166,8 @@
      "label": "comments on sweetness that are complaints",
      "about": "theme:sweetness control",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_praise_share_of_comments",
@@ -17090,7 +17181,8 @@
      "label": "comments on sweetness that are praise",
      "about": "love:sweetness control",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_stars_lost",
@@ -17107,7 +17199,8 @@
      "range": {
       "low": -0.05,
       "high": 0.65
-     }
+     },
+     "mentions": null
     },
     {
      "id": "sweetness_stars_lost_low",
@@ -17124,7 +17217,8 @@
      "range": {
       "low": -0.05,
       "high": 0.65
-     }
+     },
+     "mentions": null
     },
     {
      "id": "sweetness_stars_lost_high",
@@ -17141,7 +17235,8 @@
      "range": {
       "low": -0.05,
       "high": 0.65
-     }
+     },
+     "mentions": null
     },
     {
      "id": "sweetness_complaints",
@@ -17155,7 +17250,8 @@
      "label": "reviews we read that complain about sweetness",
      "about": "theme:sweetness control",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sweetness_praise_lift",
@@ -17172,7 +17268,8 @@
      "range": {
       "low": 0.03,
       "high": 0.39
-     }
+     },
+     "mentions": null
     },
     {
      "id": "toppings_shops",
@@ -17186,7 +17283,8 @@
      "label": "read shops with enough comments on toppings to judge",
      "about": "theme:toppings/texture",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_complaint_shops",
@@ -17200,7 +17298,8 @@
      "label": "read shops where toppings is a frequent complaint",
      "about": "theme:toppings/texture",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_praise_shops",
@@ -17214,7 +17313,8 @@
      "label": "read shops where toppings is praised often",
      "about": "love:toppings/texture",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_complaint_share_of_reviews",
@@ -17228,7 +17328,8 @@
      "label": "reviews that complain about toppings",
      "about": "theme:toppings/texture",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_praise_share_of_reviews",
@@ -17242,7 +17343,8 @@
      "label": "reviews that praise toppings",
      "about": "love:toppings/texture",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_complaint_share_of_comments",
@@ -17256,7 +17358,8 @@
      "label": "comments on toppings that are complaints",
      "about": "theme:toppings/texture",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_praise_share_of_comments",
@@ -17270,7 +17373,8 @@
      "label": "comments on toppings that are praise",
      "about": "love:toppings/texture",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_stars_lost",
@@ -17287,7 +17391,8 @@
      "range": {
       "low": -0.05,
       "high": 0.92
-     }
+     },
+     "mentions": null
     },
     {
      "id": "toppings_stars_lost_low",
@@ -17304,7 +17409,8 @@
      "range": {
       "low": -0.05,
       "high": 0.92
-     }
+     },
+     "mentions": null
     },
     {
      "id": "toppings_stars_lost_high",
@@ -17321,7 +17427,8 @@
      "range": {
       "low": -0.05,
       "high": 0.92
-     }
+     },
+     "mentions": null
     },
     {
      "id": "toppings_complaints",
@@ -17335,7 +17442,8 @@
      "label": "reviews we read that complain about toppings",
      "about": "theme:toppings/texture",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "toppings_praise_lift",
@@ -17352,7 +17460,8 @@
      "range": {
       "low": 0.09,
       "high": 0.42
-     }
+     },
+     "mentions": null
     },
     {
      "id": "price_shops",
@@ -17366,7 +17475,8 @@
      "label": "read shops with enough comments on price to judge",
      "about": "theme:price/value",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_complaint_shops",
@@ -17380,7 +17490,8 @@
      "label": "read shops where price is a frequent complaint",
      "about": "theme:price/value",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_praise_shops",
@@ -17394,7 +17505,8 @@
      "label": "read shops where price is praised often",
      "about": "love:price/value",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_complaint_share_of_reviews",
@@ -17408,7 +17520,8 @@
      "label": "reviews that complain about price",
      "about": "theme:price/value",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_praise_share_of_reviews",
@@ -17422,7 +17535,8 @@
      "label": "reviews that praise price",
      "about": "love:price/value",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_complaint_share_of_comments",
@@ -17436,7 +17550,8 @@
      "label": "comments on price that are complaints",
      "about": "theme:price/value",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_praise_share_of_comments",
@@ -17450,7 +17565,8 @@
      "label": "comments on price that are praise",
      "about": "love:price/value",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_stars_lost",
@@ -17467,7 +17583,8 @@
      "range": {
       "low": -0.1,
       "high": 0.61
-     }
+     },
+     "mentions": null
     },
     {
      "id": "price_stars_lost_low",
@@ -17484,7 +17601,8 @@
      "range": {
       "low": -0.1,
       "high": 0.61
-     }
+     },
+     "mentions": null
     },
     {
      "id": "price_stars_lost_high",
@@ -17501,7 +17619,8 @@
      "range": {
       "low": -0.1,
       "high": 0.61
-     }
+     },
+     "mentions": null
     },
     {
      "id": "price_complaints",
@@ -17515,7 +17634,8 @@
      "label": "reviews we read that complain about price",
      "about": "theme:price/value",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "price_praise_lift",
@@ -17532,7 +17652,8 @@
      "range": {
       "low": -0.02,
       "high": 0.33
-     }
+     },
+     "mentions": null
     },
     {
      "id": "waiting_shops",
@@ -17546,7 +17667,8 @@
      "label": "read shops with enough comments on waiting to judge",
      "about": "theme:wait time",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_complaint_shops",
@@ -17560,7 +17682,8 @@
      "label": "read shops where waiting is a frequent complaint",
      "about": "theme:wait time",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_praise_shops",
@@ -17574,7 +17697,8 @@
      "label": "read shops where waiting is praised often",
      "about": "love:wait time",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_complaint_share_of_reviews",
@@ -17588,7 +17712,8 @@
      "label": "reviews that complain about waiting",
      "about": "theme:wait time",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_praise_share_of_reviews",
@@ -17602,7 +17727,8 @@
      "label": "reviews that praise waiting",
      "about": "love:wait time",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_complaint_share_of_comments",
@@ -17616,7 +17742,8 @@
      "label": "comments on waiting that are complaints",
      "about": "theme:wait time",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_praise_share_of_comments",
@@ -17630,7 +17757,8 @@
      "label": "comments on waiting that are praise",
      "about": "love:wait time",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_stars_lost",
@@ -17647,7 +17775,8 @@
      "range": {
       "low": -0.38,
       "high": 1.55
-     }
+     },
+     "mentions": null
     },
     {
      "id": "waiting_stars_lost_low",
@@ -17664,7 +17793,8 @@
      "range": {
       "low": -0.38,
       "high": 1.55
-     }
+     },
+     "mentions": null
     },
     {
      "id": "waiting_stars_lost_high",
@@ -17681,7 +17811,8 @@
      "range": {
       "low": -0.38,
       "high": 1.55
-     }
+     },
+     "mentions": null
     },
     {
      "id": "waiting_complaints",
@@ -17695,7 +17826,8 @@
      "label": "reviews we read that complain about waiting",
      "about": "theme:wait time",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "waiting_praise_lift",
@@ -17712,7 +17844,8 @@
      "range": {
       "low": -0.0,
       "high": 0.33
-     }
+     },
+     "mentions": null
     },
     {
      "id": "opening_hours_shops",
@@ -17726,7 +17859,8 @@
      "label": "read shops with enough comments on opening hours to judge",
      "about": "theme:hours",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "opening_hours_complaint_shops",
@@ -17740,7 +17874,8 @@
      "label": "read shops where opening hours is a frequent complaint",
      "about": "theme:hours",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "opening_hours_praise_shops",
@@ -17754,7 +17889,8 @@
      "label": "read shops where opening hours is praised often",
      "about": "love:hours",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "opening_hours_complaint_share_of_reviews",
@@ -17768,7 +17904,8 @@
      "label": "reviews that complain about opening hours",
      "about": "theme:hours",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "opening_hours_praise_share_of_reviews",
@@ -17782,7 +17919,8 @@
      "label": "reviews that praise opening hours",
      "about": "love:hours",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "opening_hours_complaint_share_of_comments",
@@ -17796,7 +17934,8 @@
      "label": "comments on opening hours that are complaints",
      "about": "theme:hours",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "opening_hours_praise_share_of_comments",
@@ -17810,7 +17949,8 @@
      "label": "comments on opening hours that are praise",
      "about": "love:hours",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_shops",
@@ -17824,7 +17964,8 @@
      "label": "read shops with enough comments on seating to judge",
      "about": "theme:seating/space",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_complaint_shops",
@@ -17838,7 +17979,8 @@
      "label": "read shops where seating is a frequent complaint",
      "about": "theme:seating/space",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_praise_shops",
@@ -17852,7 +17994,8 @@
      "label": "read shops where seating is praised often",
      "about": "love:seating/space",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_complaint_share_of_reviews",
@@ -17866,7 +18009,8 @@
      "label": "reviews that complain about seating",
      "about": "theme:seating/space",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_praise_share_of_reviews",
@@ -17880,7 +18024,8 @@
      "label": "reviews that praise seating",
      "about": "love:seating/space",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_complaint_share_of_comments",
@@ -17894,7 +18039,8 @@
      "label": "comments on seating that are complaints",
      "about": "theme:seating/space",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_praise_share_of_comments",
@@ -17908,7 +18054,8 @@
      "label": "comments on seating that are praise",
      "about": "love:seating/space",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_stars_lost",
@@ -17925,7 +18072,8 @@
      "range": {
       "low": -0.07,
       "high": 0.85
-     }
+     },
+     "mentions": null
     },
     {
      "id": "seating_stars_lost_low",
@@ -17942,7 +18090,8 @@
      "range": {
       "low": -0.07,
       "high": 0.85
-     }
+     },
+     "mentions": null
     },
     {
      "id": "seating_stars_lost_high",
@@ -17959,7 +18108,8 @@
      "range": {
       "low": -0.07,
       "high": 0.85
-     }
+     },
+     "mentions": null
     },
     {
      "id": "seating_complaints",
@@ -17973,7 +18123,8 @@
      "label": "reviews we read that complain about seating",
      "about": "theme:seating/space",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "seating_praise_lift",
@@ -17990,7 +18141,8 @@
      "range": {
       "low": -0.23,
       "high": 0.2
-     }
+     },
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_shops",
@@ -18004,7 +18156,8 @@
      "label": "read shops with enough comments on cups and packaging to judge",
      "about": "theme:cups/straws/packaging",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_complaint_shops",
@@ -18018,7 +18171,8 @@
      "label": "read shops where cups and packaging is a frequent complaint",
      "about": "theme:cups/straws/packaging",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_praise_shops",
@@ -18032,7 +18186,8 @@
      "label": "read shops where cups and packaging is praised often",
      "about": "love:cups/straws/packaging",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_complaint_share_of_reviews",
@@ -18046,7 +18201,8 @@
      "label": "reviews that complain about cups and packaging",
      "about": "theme:cups/straws/packaging",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_praise_share_of_reviews",
@@ -18060,7 +18216,8 @@
      "label": "reviews that praise cups and packaging",
      "about": "love:cups/straws/packaging",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_complaint_share_of_comments",
@@ -18074,7 +18231,8 @@
      "label": "comments on cups and packaging that are complaints",
      "about": "theme:cups/straws/packaging",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cups_and_packaging_praise_share_of_comments",
@@ -18088,7 +18246,8 @@
      "label": "comments on cups and packaging that are praise",
      "about": "love:cups/straws/packaging",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_shops",
@@ -18102,7 +18261,8 @@
      "label": "read shops with enough comments on atmosphere to judge",
      "about": "theme:music/vibe",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_complaint_shops",
@@ -18116,7 +18276,8 @@
      "label": "read shops where atmosphere is a frequent complaint",
      "about": "theme:music/vibe",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_praise_shops",
@@ -18130,7 +18291,8 @@
      "label": "read shops where atmosphere is praised often",
      "about": "love:music/vibe",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_complaint_share_of_reviews",
@@ -18144,7 +18306,8 @@
      "label": "reviews that complain about atmosphere",
      "about": "theme:music/vibe",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_praise_share_of_reviews",
@@ -18158,7 +18321,8 @@
      "label": "reviews that praise atmosphere",
      "about": "love:music/vibe",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_complaint_share_of_comments",
@@ -18172,7 +18336,8 @@
      "label": "comments on atmosphere that are complaints",
      "about": "theme:music/vibe",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_praise_share_of_comments",
@@ -18186,7 +18351,8 @@
      "label": "comments on atmosphere that are praise",
      "about": "love:music/vibe",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_stars_lost",
@@ -18203,7 +18369,8 @@
      "range": {
       "low": -0.37,
       "high": 0.48
-     }
+     },
+     "mentions": null
     },
     {
      "id": "atmosphere_stars_lost_low",
@@ -18220,7 +18387,8 @@
      "range": {
       "low": -0.37,
       "high": 0.48
-     }
+     },
+     "mentions": null
     },
     {
      "id": "atmosphere_stars_lost_high",
@@ -18237,7 +18405,8 @@
      "range": {
       "low": -0.37,
       "high": 0.48
-     }
+     },
+     "mentions": null
     },
     {
      "id": "atmosphere_complaints",
@@ -18251,7 +18420,8 @@
      "label": "reviews we read that complain about atmosphere",
      "about": "theme:music/vibe",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "atmosphere_praise_lift",
@@ -18268,7 +18438,8 @@
      "range": {
       "low": 0.15,
       "high": 0.39
-     }
+     },
+     "mentions": null
     },
     {
      "id": "service_shops",
@@ -18282,7 +18453,8 @@
      "label": "read shops with enough comments on service to judge",
      "about": "theme:staff/service",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_complaint_shops",
@@ -18296,7 +18468,8 @@
      "label": "read shops where service is a frequent complaint",
      "about": "theme:staff/service",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_praise_shops",
@@ -18310,7 +18483,8 @@
      "label": "read shops where service is praised often",
      "about": "love:staff/service",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_complaint_share_of_reviews",
@@ -18324,7 +18498,8 @@
      "label": "reviews that complain about service",
      "about": "theme:staff/service",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_praise_share_of_reviews",
@@ -18338,7 +18513,8 @@
      "label": "reviews that praise service",
      "about": "love:staff/service",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_complaint_share_of_comments",
@@ -18352,7 +18528,8 @@
      "label": "comments on service that are complaints",
      "about": "theme:staff/service",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_praise_share_of_comments",
@@ -18366,7 +18543,8 @@
      "label": "comments on service that are praise",
      "about": "love:staff/service",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_stars_lost",
@@ -18383,7 +18561,8 @@
      "range": {
       "low": 0.89,
       "high": 1.81
-     }
+     },
+     "mentions": null
     },
     {
      "id": "service_stars_lost_low",
@@ -18400,7 +18579,8 @@
      "range": {
       "low": 0.89,
       "high": 1.81
-     }
+     },
+     "mentions": null
     },
     {
      "id": "service_stars_lost_high",
@@ -18417,7 +18597,8 @@
      "range": {
       "low": 0.89,
       "high": 1.81
-     }
+     },
+     "mentions": null
     },
     {
      "id": "service_complaints",
@@ -18431,7 +18612,8 @@
      "label": "reviews we read that complain about service",
      "about": "theme:staff/service",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "service_praise_lift",
@@ -18448,7 +18630,8 @@
      "range": {
       "low": -0.07,
       "high": 0.16
-     }
+     },
+     "mentions": null
     },
     {
      "id": "cleanliness_shops",
@@ -18462,7 +18645,8 @@
      "label": "read shops with enough comments on cleanliness to judge",
      "about": "theme:cleanliness",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_complaint_shops",
@@ -18476,7 +18660,8 @@
      "label": "read shops where cleanliness is a frequent complaint",
      "about": "theme:cleanliness",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_praise_shops",
@@ -18490,7 +18675,8 @@
      "label": "read shops where cleanliness is praised often",
      "about": "love:cleanliness",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_complaint_share_of_reviews",
@@ -18504,7 +18690,8 @@
      "label": "reviews that complain about cleanliness",
      "about": "theme:cleanliness",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_praise_share_of_reviews",
@@ -18518,7 +18705,8 @@
      "label": "reviews that praise cleanliness",
      "about": "love:cleanliness",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_complaint_share_of_comments",
@@ -18532,7 +18720,8 @@
      "label": "comments on cleanliness that are complaints",
      "about": "theme:cleanliness",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_praise_share_of_comments",
@@ -18546,7 +18735,8 @@
      "label": "comments on cleanliness that are praise",
      "about": "love:cleanliness",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "cleanliness_praise_lift",
@@ -18563,7 +18753,8 @@
      "range": {
       "low": -0.15,
       "high": 0.2
-     }
+     },
+     "mentions": null
     },
     {
      "id": "ordering_shops",
@@ -18577,7 +18768,8 @@
      "label": "read shops with enough comments on ordering to judge",
      "about": "theme:ordering/app",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_complaint_shops",
@@ -18591,7 +18783,8 @@
      "label": "read shops where ordering is a frequent complaint",
      "about": "theme:ordering/app",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_praise_shops",
@@ -18605,7 +18798,8 @@
      "label": "read shops where ordering is praised often",
      "about": "love:ordering/app",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_complaint_share_of_reviews",
@@ -18619,7 +18813,8 @@
      "label": "reviews that complain about ordering",
      "about": "theme:ordering/app",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_praise_share_of_reviews",
@@ -18633,7 +18828,8 @@
      "label": "reviews that praise ordering",
      "about": "love:ordering/app",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_complaint_share_of_comments",
@@ -18647,7 +18843,8 @@
      "label": "comments on ordering that are complaints",
      "about": "theme:ordering/app",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_praise_share_of_comments",
@@ -18661,7 +18858,8 @@
      "label": "comments on ordering that are praise",
      "about": "love:ordering/app",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "ordering_praise_lift",
@@ -18678,7 +18876,8 @@
      "range": {
       "low": -0.07,
       "high": 0.37
-     }
+     },
+     "mentions": null
     },
     {
      "id": "who_regulars_share",
@@ -18692,7 +18891,8 @@
      "label": "reviews that name regulars",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 20
     },
     {
      "id": "who_studiers_remote_workers_share",
@@ -18706,7 +18906,8 @@
      "label": "reviews that name studiers/remote workers",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 16
     },
     {
      "id": "who_friends_groups_share",
@@ -18720,7 +18921,8 @@
      "label": "reviews that name friends/groups",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 12
     },
     {
      "id": "who_students_share",
@@ -18734,7 +18936,8 @@
      "label": "reviews that name students",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 7
     },
     {
      "id": "who_first_timers_share",
@@ -18748,7 +18951,8 @@
      "label": "reviews that name first-timers",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 7
     },
     {
      "id": "who_families_share",
@@ -18762,7 +18966,8 @@
      "label": "reviews that name families",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 7
     },
     {
      "id": "who_dairy_free_vegan_share",
@@ -18776,7 +18981,8 @@
      "label": "reviews that name dairy-free/vegan",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 5
     },
     {
      "id": "who_tourists_visitors_share",
@@ -18790,7 +18996,8 @@
      "label": "reviews that name tourists/visitors",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 3
     },
     {
      "id": "who_couples_share",
@@ -18804,7 +19011,8 @@
      "label": "reviews that name couples",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 2
     },
     {
      "id": "who_health_conscious_share",
@@ -18818,7 +19026,8 @@
      "label": "reviews that name health-conscious",
      "about": "who",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 1
     },
     {
      "id": "wish_easier_control_over_sweetness",
@@ -18832,7 +19041,8 @@
      "label": "reviews that ask for: easier control over sweetness",
      "about": "wishes",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 1
     },
     {
      "id": "wish_dairy_milk_options",
@@ -18846,7 +19056,8 @@
      "label": "reviews that ask for: dairy milk options",
      "about": "wishes",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 1
     },
     {
      "id": "wish_more_menu_variety_including_pastries",
@@ -18860,7 +19071,8 @@
      "label": "reviews that ask for: more menu variety, including pastries",
      "about": "wishes",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 2
     },
     {
      "id": "wish_later_opening_hours",
@@ -18874,7 +19086,8 @@
      "label": "reviews that ask for: later opening hours",
      "about": "wishes",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 1
     },
     {
      "id": "wish_hot_versions_of_drinks",
@@ -18888,7 +19101,8 @@
      "label": "reviews that ask for: hot versions of drinks",
      "about": "wishes",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 1
     },
     {
      "id": "late_mentions",
@@ -18902,7 +19116,8 @@
      "label": "reviews that mention opening hours or studying",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 23
     },
     {
      "id": "late_mentions_share",
@@ -18916,7 +19131,8 @@
      "label": "reviews that mention opening hours or studying",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": 23
     },
     {
      "id": "busy_shops",
@@ -18930,7 +19146,8 @@
      "label": "shops with busy-hours data",
      "about": "hours:late_night",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "late_busy_share",
@@ -18944,7 +19161,8 @@
      "label": "how busy late shops are from 9 PM to close, against their own peak",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "late_busy_shops",
@@ -18958,7 +19176,8 @@
      "label": "late shops with busy-hours data",
      "about": "hours:late_night",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "new_licenses",
@@ -18972,7 +19191,8 @@
      "label": "new drink-shop licenses nearby in the last 18 months, coffee and juice bars included",
      "about": "arrivals",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "new_licenses_tea",
@@ -18986,7 +19206,8 @@
      "label": "of those, licenses for tea or boba (by trade name, or matched to a listed shop) in the last 18 months",
      "about": "arrivals",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "new_licenses_on_map",
@@ -19000,7 +19221,8 @@
      "label": "of those, shops our map search listed in the last 18 months",
      "about": "arrivals",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_finals_autumn_start",
@@ -19014,7 +19236,8 @@
      "label": "UW autumn quarter finals: first day",
      "about": "calendar:uw_finals_autumn",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_finals_autumn_dates",
@@ -19028,7 +19251,8 @@
      "label": "UW autumn quarter finals: dates",
      "about": "calendar:uw_finals_autumn",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_finals_autumn_days",
@@ -19042,7 +19266,8 @@
      "label": "UW autumn quarter finals: how many days it lasts",
      "about": "calendar:uw_finals_autumn",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_winter_break_start",
@@ -19056,7 +19281,8 @@
      "label": "UW winter break: first day",
      "about": "calendar:uw_winter_break",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_winter_break_dates",
@@ -19070,7 +19296,8 @@
      "label": "UW winter break: dates",
      "about": "calendar:uw_winter_break",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_winter_break_days",
@@ -19084,7 +19311,8 @@
      "label": "UW winter break: how many days it lasts",
      "about": "calendar:uw_winter_break",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_winter_start_start",
@@ -19098,7 +19326,8 @@
      "label": "UW winter quarter starts: first day",
      "about": "calendar:uw_winter_start",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_winter_start_dates",
@@ -19112,7 +19341,8 @@
      "label": "UW winter quarter starts: dates",
      "about": "calendar:uw_winter_start",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "uw_winter_start_days",
@@ -19126,7 +19356,8 @@
      "label": "UW winter quarter starts: how many days it lasts",
      "about": "calendar:uw_winter_start",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sea_min_wage_2027_start",
@@ -19140,7 +19371,8 @@
      "label": "Seattle minimum wage rises to $22.14: first day",
      "about": "calendar:sea_min_wage_2027",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sea_min_wage_2027_dates",
@@ -19154,7 +19386,8 @@
      "label": "Seattle minimum wage rises to $22.14: dates",
      "about": "calendar:sea_min_wage_2027",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sea_min_wage_2027_days",
@@ -19168,7 +19401,8 @@
      "label": "Seattle minimum wage rises to $22.14: how many days it lasts",
      "about": "calendar:sea_min_wage_2027",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "sea_min_wage_2027_amount",
@@ -19182,7 +19416,8 @@
      "label": "Seattle minimum wage rises to $22.14: the amount",
      "about": "calendar:sea_min_wage_2027",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_1",
@@ -19196,7 +19431,8 @@
      "label": "day 1 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_2",
@@ -19210,7 +19446,8 @@
      "label": "day 2 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_3",
@@ -19224,7 +19461,8 @@
      "label": "day 3 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_4",
@@ -19238,7 +19476,8 @@
      "label": "day 4 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_5",
@@ -19252,7 +19491,8 @@
      "label": "day 5 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_6",
@@ -19266,7 +19506,8 @@
      "label": "day 6 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "day_7",
@@ -19280,7 +19521,8 @@
      "label": "day 7 of the report's week",
      "about": "week",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "busy_weeknights_21_24",
@@ -19294,7 +19536,8 @@
      "label": "average busyness 9 PM to 12 AM, weeknights, against each shop's own peak",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "busy_weeknights_21_24_shops",
@@ -19308,7 +19551,8 @@
      "label": "fewest shops open with data in any of those hours (9 PM to 12 AM, weeknights)",
      "about": "hours:late_night",
      "role": "context",
-     "range": null
+     "range": null,
+     "mentions": null
     },
     {
      "id": "busy_week_average",
@@ -19322,7 +19566,8 @@
      "label": "average busyness across every open hour of the week, against each shop's own peak",
      "about": "hours:late_night",
      "role": "evidence",
-     "range": null
+     "range": null,
+     "mentions": null
     }
    ]
   },
@@ -19330,18 +19575,18 @@
    "source": "Claude (claude-opus-5-5)",
    "data": {
     "block": {
-     "verdict_sentence": "Yes, if you win on fresh taste, get service right, and try later weeknight hours as a test.",
+     "verdict_sentence": "Yes, if you get the taste right, build in steady service, and test later weeknight hours.",
      "verdict_clauses": [
       {
-       "text": "win on fresh taste",
+       "text": "get the taste right",
        "fact_ids": [
         "taste_stars_lost",
-        "taste_praise_share_of_reviews"
+        "taste_complaint_share_of_reviews"
        ],
        "stance": "commit"
       },
       {
-       "text": "get service right",
+       "text": "build in steady service",
        "fact_ids": [
         "service_stars_lost",
         "service_complaint_share_of_reviews"
@@ -19349,11 +19594,9 @@
        "stance": "commit"
       },
       {
-       "text": "try later weeknight hours as a test",
+       "text": "test later weeknight hours",
        "fact_ids": [
-        "late_weeknight",
-        "late_busy_share",
-        "who_studiers_remote_workers_share"
+        "late_weeknight"
        ],
        "stance": "test"
       }
@@ -19361,30 +19604,30 @@
      "reasons": [
       {
        "about": "theme:taste",
-       "headline": "Taste swings ratings most",
-       "number_phrase": "about {taste_stars_lost} fewer stars out of five per taste complaint, seen in {taste_complaint_share_of_reviews} reviews",
-       "meaning": "Taste complaints go with the biggest star drop we found, so fresh drinks come first."
+       "headline": "Taste moves the rating",
+       "number_phrase": "a taste complaint goes with about {taste_stars_lost} fewer stars out of five",
+       "meaning": "Fresh, steady taste is where a new shop earns or loses its stars."
       },
       {
        "about": "theme:staff/service",
-       "headline": "Service costs stars too",
-       "number_phrase": "about {service_stars_lost} fewer stars out of five per service complaint, seen in {service_complaint_share_of_reviews} reviews",
-       "meaning": "A newcomer can build steady, warm service in from the first day."
+       "headline": "Service counts almost as much",
+       "number_phrase": "a service complaint goes with about {service_stars_lost} fewer stars out of five",
+       "meaning": "A warm, steady welcome from opening day protects the rating a new shop needs."
       },
       {
        "about": "hours:late_night",
        "headline": "Few shops stay open late",
-       "number_phrase": "only {late_weeknight} of {hours_shops} shops are open past {late_hour} on weeknights",
-       "meaning": "Evenings look thinly served, so later hours are worth a trial before you commit."
+       "number_phrase": "only {late_weeknight} of {hours_shops} shops open past {late_hour} on weeknights",
+       "meaning": "Evenings here are thinly served, so later hours are worth a trial before you commit."
       }
      ],
      "recipe": [
       {
        "play": 9,
        "about": "reply:owner_replies",
-       "title": "Answer every review within two days",
+       "title": "Answer every review from day one",
        "why": "The typical shop here replies to only {reply_share} reviews.",
-       "how_to_measure": "Check each week that every review has a reply within two days.",
+       "how_to_measure": "Reply to every review within two days, then watch your star rating each month.",
        "timing": "do_first"
       },
       {
@@ -19392,97 +19635,101 @@
        "about": "theme:taste",
        "title": "Brew in small batches and post the times",
        "why": "A taste complaint goes with about {taste_stars_lost} fewer stars out of five.",
-       "how_to_measure": "Aim for taste complaints in fewer than {taste_complaint_share_of_reviews} reviews, the market rate.",
+       "how_to_measure": "Aim for taste complaints in fewer than the market's {taste_complaint_share_of_reviews} reviews.",
        "timing": "do_first"
       },
       {
        "play": 4,
        "about": "theme:staff/service",
-       "title": "Train a steady service routine before opening",
+       "title": "Train a greeting and handoff routine before opening",
        "why": "A service complaint goes with about {service_stars_lost} fewer stars out of five.",
-       "how_to_measure": "Aim for service complaints in fewer than {service_complaint_share_of_reviews} reviews, the market rate.",
+       "how_to_measure": "Aim for service complaints in fewer than the market's {service_complaint_share_of_reviews} reviews.",
        "timing": "do_first"
       },
       {
        "play": 6,
-       "about": "who",
-       "title": "Offer plant milks and clear sugar levels",
-       "why": "Dairy-free and vegan customers come up in {who_dairy_free_vegan_share} reviews.",
-       "how_to_measure": "Track repeat visits from customers who order plant milk or less sugar.",
+       "about": "menu",
+       "title": "Add plant milks and clear sugar levels",
+       "why": "Only {menus_with_dairy_free} of the menus we checked online list a dairy-free milk.",
+       "how_to_measure": "Count repeat visits from customers who order plant milk or less sugar.",
        "timing": "next"
       },
       {
        "play": 1,
        "about": "hours:late_night",
-       "title": "Try later weeknight hours for a term",
-       "why": "Shops that stay open late run at {late_busy_share} of their own peak from late evening to close.",
-       "how_to_measure": "Keep each late hour only while it sells at least {late_hour_drinks} drinks, the staff break-even.",
+       "title": "Test later weeknight hours for one term",
+       "why": "The few late shops here stay at {late_busy_share} of their own peak until close.",
+       "how_to_measure": "Keep a late hour only while it sells {late_hour_drinks} drinks, enough to pay its staff.",
        "timing": "next"
       }
      ],
      "watch_outs": [
       {
        "about": "crowd",
-       "headline": "A crowded field",
-       "sentence": "Of the {shops_in_area} shops here, {popular_shops} are both popular and well rated. An average shop may struggle to stand out."
+       "headline": "A crowded block",
+       "sentence": "Already {popular_shops} of {shops_in_area} shops here are popular and well rated, so an average shop may get lost."
       },
       {
        "about": "calendar:sea_min_wage_2027",
-       "headline": "Staff costs rise in January",
-       "sentence": "Seattle's minimum wage rises to {sea_min_wage_2027_amount} an hour on {sea_min_wage_2027_start}. Paying staff alone takes about {staff_only_drinks} drinks a day, before rent."
+       "headline": "Costs rise in January",
+       "sentence": "Seattle's minimum wage rises to {sea_min_wage_2027_amount} on {sea_min_wage_2027_start}. Paying staff alone takes {staff_only_drinks} drinks a day, before rent."
       },
       {
        "about": "hours:late_night",
        "headline": "Late demand is not proven",
-       "sentence": "Each late hour needs about {late_hour_drinks} drinks just to cover staff. Busy late weeknights may rest on a small sample of shops."
+       "sentence": "Late weeknight demand could be thinner than it looks, since it rests on as few as {busy_weeknights_21_24_shops} shops. Each late hour needs {late_hour_drinks} drinks to pay its staff."
       }
      ],
-     "price_tip": "Charge {our_price} for a regular classic milk tea, at the typical {typical_price} here.",
+     "price_tip": "Charge {our_price} for a regular classic milk tea, about the typical {typical_price} here.",
      "rivals": {
       "boba-up": {
        "loves": [
-        "a build-your-own, self-serve format",
-        "a wide choice of teas and toppings",
-        "board games to play while you sip"
+        "a build-your-own, self-serve setup",
+        "sample cups and lots of toppings",
+        "board games to play"
        ],
        "complaints": [
         {
-         "theme": "toppings/texture",
-         "line": "boba that can come out firm at times"
+         "theme": "taste",
+         "line": "mixed views on drink flavor"
         },
         {
          "theme": "sweetness control",
-         "line": "drinks that can run sweet with little way to adjust"
+         "line": "drinks that some find too sweet"
+        },
+        {
+         "theme": "toppings/texture",
+         "line": "boba that is sometimes firm or stale"
         }
        ]
       },
       "timeless-tea-dessert-cafe-uw": {
        "loves": [
-        "crepe cakes, mochi and other desserts",
+        "mille crepe cakes and snow mochi",
         "drinks that are not overly sweet",
-        "late hours"
+        "open late"
        ],
        "complaints": [
         {
          "theme": "taste",
-         "line": "a few drinks or cakes that missed the mark for some"
+         "line": "a few drinks or cakes that missed"
         },
         {
          "theme": "wait time",
-         "line": "long waits for orders at times"
+         "line": "long waits for orders at busy times"
         }
        ]
       },
       "tea-republik": {
        "loves": [
-        "a wide selection of freshly brewed teas",
-        "lavender earl grey above all",
+        "a wide, freshly brewed tea selection",
+        "lavender earl grey",
         "a calm, cozy place to study"
        ],
        "complaints": [
         {
          "theme": "seating/space",
-         "line": "few power outlets for studying"
+         "line": "few power outlets and seats when busy"
         },
         {
          "theme": "music/vibe",
@@ -19524,7 +19771,7 @@
        "complaints": [
         {
          "theme": "taste",
-         "line": "a few drinks that tasted watery to some"
+         "line": "a few drinks that tasted watery"
         },
         {
          "theme": "wait time",
@@ -19539,7 +19786,8 @@
       "oh-bear-cafe-teahouse": {
        "loves": [
         "taiyaki and crepes",
-        "cute, cozy decor"
+        "cute, cozy decor",
+        "boba milk teas"
        ],
        "complaints": [
         {
@@ -19548,7 +19796,7 @@
         },
         {
          "theme": "hours",
-         "line": "opening hours that sometimes differed from the listing"
+         "line": "opening hours that did not match the listing"
         }
        ]
       }
@@ -19557,20 +19805,20 @@
       "captions": {
        "10": {
         "title": "Finals-week speed lane",
-        "when": "Run {day_1} to {day_6}, post again {day_4}"
+        "when": "{day_1} to {day_6}, post again {day_4}"
        },
        "5": {
-        "title": "Free topping on your first visit",
+        "title": "Free topping on your first drink",
         "when": "Post {day_2}, run through {day_6}"
        },
        "3": {
-        "title": "Here for you over winter break",
+        "title": "Here for you over break",
         "when": "Set up {day_2} to {day_6}, run {uw_winter_break_dates}"
        }
       }
      }
     },
-    "attempts": 2
+    "attempts": 1
    }
   }
  },
@@ -19656,14 +19904,18 @@
     "stage": "write_plain",
     "model": "claude-opus-5-5",
     "calls": 1,
-    "input_tokens": 24185,
-    "output_tokens": 1488,
+    "input_tokens": 22730,
+    "output_tokens": 1451,
     "estimated": true,
-    "cost_usd": 0.1265
+    "cost_usd": 0.1199
    }
   ],
-  "input_tokens": 131905,
-  "output_tokens": 40810,
-  "total_usd": 0.8456
+  "input_tokens": 130450,
+  "output_tokens": 40773,
+  "total_usd": 0.839
+ },
+ "area_list": {
+  "neighborhood": "University District",
+  "scan_as_of": "2026-12-13"
  }
 }

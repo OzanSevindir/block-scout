@@ -532,19 +532,28 @@ class HunchTest(unittest.TestCase):
         sig["price_ladder"] = {**sig["price_ladder"], "median": 6.56}
         priced = {"id": "h1", "hunch": "a", "sentence": "s", "if_fails": "f", "checks": [{"check": "price_position", "args": {"price": 5.5}}]}
         other = {"id": "h2", "hunch": "b", "sentence": "s", "if_fails": "f", "verdict": "holds", "checks": [{"check": "late_check", "args": {}}]}
-        for verdict, planned in (("mixed", 6.56), ("doesn't hold", 6.56), ("holds", None)):
+        for verdict, planned in (("mixed", 6.5), ("doesn't hold", 6.5), ("holds", None)):       # the typical 6.56, to the nearest 25 cents
             rule = block_scout.price_rule(sig, {"hunches": [{**priced, "verdict": verdict}, other]})
             self.assertEqual(rule["planned_price"], planned, verdict)
             self.assertEqual(rule["price_hunches"], [{"id": "h1", "verdict": verdict}])
-        self.assertEqual(block_scout.price_rule(sig, {"hunches": [other]})["planned_price"], 6.56)        # no price hunch at all: typical
-        self.assertEqual(block_scout.price_rule(sig, None)["price_is"], "the typical price: no hunch about price holds")
+        self.assertEqual(block_scout.price_rule(sig, {"hunches": [other]})["planned_price"], 6.5)         # no price hunch at all: typical
+        self.assertEqual(block_scout.price_rule(sig, None)["typical_price"], 6.56)                        # the typical price stays exact
+        self.assertEqual(block_scout.price_rule(sig, None)["price_is"],
+                         "the typical price, rounded to the nearest 25 cents: no hunch about price holds")
         # the strategy may suggest a lower price; Python sets the typical one and keeps the suggestion on record
         with mock.patch.dict(self.saved["stages"]["signals"]["data"], {"price_ladder": sig["price_ladder"]}):
             out, _ = self.strategy([], {"hunches": [{**priced, "verdict": "mixed"}]})
-            self.assertEqual({k: out["recommended_price"][k] for k in ("price", "suggested_price")}, {"price": 6.56, "suggested_price": 6.0})
+            self.assertEqual({k: out["recommended_price"][k] for k in ("price", "suggested_price")}, {"price": 6.5, "suggested_price": 6.0})
             held, _ = self.strategy([], {"hunches": [{**priced, "verdict": "holds"}]})
             self.assertEqual(held["recommended_price"]["price"], 6.0)                                     # the hunch holds: Claude's price stands
             self.assertNotIn("suggested_price", held["recommended_price"])
+        # a saved plan follows the current rule on a re-score: the price is set again, Claude's suggestion stays on record
+        old = {"recommended_price": {"item": "milk tea", "price": 6.56, "suggested_price": 6.0, "rule": "the typical price: no hunch about price holds"}}
+        block_scout.settle_price(old, block_scout.price_rule(sig, None))
+        self.assertEqual({k: old["recommended_price"][k] for k in ("price", "suggested_price")}, {"price": 6.5, "suggested_price": 6.0})
+        own = {"recommended_price": {"item": "milk tea", "price": 5.9}}                                   # the strategist's own price is rounded too
+        block_scout.settle_price(own, block_scout.price_rule(sig, {"hunches": [{**priced, "verdict": "holds"}]}))
+        self.assertEqual({k: own["recommended_price"][k] for k in ("price", "suggested_price")}, {"price": 6.0, "suggested_price": 5.9})
 
 
 @unittest.skipUnless(ENGINE, "engine dependencies not installed")

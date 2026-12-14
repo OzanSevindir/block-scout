@@ -193,6 +193,54 @@ class KindTest(Base):
         self.assertFalse(unverified(name="Atulea", type="Cafe", types=["Cafe", "Tea house"]))             # already out
 
 
+class NameSearchTest(unittest.TestCase):
+    """A shop the place lookup cannot rate, searched once by name: only its own listing counts."""
+
+    def shop(self):
+        return {"name": "Quiet Tea", "rating": None, "review_count": None, "place_id": "pid-quiet", "data_id": "did-quiet",
+                "address": "1 Main St, Seattle, WA 98107", "lat": 47.66, "lng": -122.38}
+
+    def run_search(self, answer, names=("Quiet Tea",)):
+        hoods, calls = [{"name": "Notch Hill", "shops": [self.shop()]}], []
+
+        def search(params, refresh=False, ttl=None, keep=None):
+            calls.append(dict(params))
+            return keep(answer) if keep else answer
+        with mock.patch.object(serp, "search", search):
+            out = scan.rate_by_name(hoods, list(names))
+        return hoods[0]["shops"][0], out, calls
+
+    def test_its_own_listing_fills_the_rating(self):
+        shop, out, calls = self.run_search({"place_results": {"title": "Quiet Tea", "place_id": "pid-quiet", "rating": 4.7, "reviews": 1003,
+                                                              "phone": "+1 206-555-0100", "user_reviews": {"most_relevant": [{"description": "Lovely"}]},
+                                                              "images": [{"thumbnail": "https://example.com/x.jpg"}]}})
+        self.assertEqual((shop["rating"], shop["review_count"], shop["rating_source"]), (4.7, 1003, scan.SRC_NAME_SEARCH))
+        self.assertEqual(out, [{"name": "Quiet Tea", "neighborhood": "Notch Hill", "filled": True, "rating": 4.7, "review_count": 1003}])
+        self.assertEqual(len(calls), 1)                                                        # one search per shop
+        self.assertEqual((calls[0]["engine"], calls[0]["q"]), ("google_maps", "Quiet Tea 1 Main St, Seattle, WA 98107"))
+        self.assertTrue(calls[0]["ll"].endswith(",17z"))
+
+    def test_nothing_but_listing_fields_is_kept(self):
+        kept = scan.trim_named({"place_results": {"title": "Quiet Tea", "place_id": "pid-quiet", "rating": 4.7, "reviews": 3, "phone": "+1 206-555-0100",
+                                                  "user_reviews": {"most_relevant": [{"description": "Lovely"}]}, "images": [{"thumbnail": "u"}]},
+                                "local_results": [{"title": "Other", "place_id": "p2", "rating": 4.0, "reviews": 9, "phone": "x", "thumbnail": "u"}]})
+        self.assertEqual(set(kept["place_results"]), set(scan.PLACE_KEYS))
+        self.assertEqual(set(kept["local_results"][0]), set(scan.RESULT_KEYS))
+        self.assertNotIn("Lovely", json.dumps(kept))
+        self.assertNotIn("555", json.dumps(kept))
+
+    def test_a_look_alike_is_never_taken_for_the_shop(self):
+        shop, out, _ = self.run_search({"local_results": [{"title": "Quiet Tea", "place_id": "pid-other", "rating": 4.9, "reviews": 50}]})
+        self.assertIsNone(shop["rating"])
+        self.assertEqual((out[0]["filled"], out[0]["why"]), (False, "the search by name did not return this place"))
+        shop, out, _ = self.run_search({"local_results": [{"title": "Quiet Tea", "place_id": "pid-quiet"}]})       # its own listing, still unrated
+        self.assertEqual((shop["rating"], out[0]["why"]), (None, "the search by name lists it without a rating too"))
+
+    def test_only_named_unrated_shops_are_searched(self):
+        _, out, calls = self.run_search({"local_results": []}, names=("Some Other Shop",))
+        self.assertEqual((out, calls), ([], []))
+
+
 class LookupTest(unittest.TestCase):
     """Place lookups: main types for places kept on a listed type alone, and one neighborhood at a time."""
     TYPES = {"p-hotpot": ["Hot pot restaurant", "Asian restaurant", "Bubble tea store"], "p-real": ["Bubble tea store", "Snack bar"]}

@@ -484,15 +484,31 @@ def hunches_for_strategy(tested: dict | None) -> list[dict]:
 
 def price_rule(sig: dict, tested: dict | None) -> dict:
     """The price follows the price hunch. Unless a hunch that was tested with the price_position check holds,
-    the price is the typical one for the same drink at a regular size; Python sets it, not Claude."""
+    the price is the typical one for the same drink at a regular size, rounded to the nearest 25 cents (a price
+    a menu board would carry); Python sets it, not Claude. The typical price itself stays exact."""
     typical = (sig.get("price_ladder") or {}).get("median")
     priced = [h for h in (tested or {}).get("hunches") or []
               if any(c.get("check") == "price_position" for c in h.get("checks") or [])]
     holds = [h["id"] for h in priced if h.get("verdict") == "holds"]
     fixed = typical is not None and not holds
     return {"typical_price": typical, "price_hunches": [{"id": h["id"], "verdict": h.get("verdict")} for h in priced],
-            "price_is": "the typical price: no hunch about price holds" if fixed else "the strategist's choice",
-            "planned_price": typical if fixed else None}
+            "price_is": ("the typical price, rounded to the nearest 25 cents: no hunch about price holds" if fixed
+                         else "the strategist's choice, rounded to the nearest 25 cents"),
+            "planned_price": facts.to_step(typical) if fixed else None}
+
+
+def settle_price(strat: dict, rule: dict) -> None:
+    """The price rule applied to a strategy, in place. When the rule fixes the price, Python sets it; otherwise
+    the strategist's price stands. Either way it is rounded to the nearest 25 cents, and what Claude suggested
+    stays on record as suggested_price. A re-score applies it again, so a saved plan follows the current rule."""
+    rec = strat.get("recommended_price")
+    if isinstance(rec, dict) and rec:
+        suggested = rec["suggested_price"] if "suggested_price" in rec else rec.get("price")
+        if rule["planned_price"] is not None:
+            strat["recommended_price"] = {**rec, "suggested_price": suggested, "price": rule["planned_price"], "rule": rule["price_is"]}
+        elif rec.get("price") is not None and facts.to_step(rec["price"]) != rec["price"]:      # the strategist's price, rounded
+            strat["recommended_price"] = {**rec, "suggested_price": suggested, "price": facts.to_step(rec["price"]), "rule": rule["price_is"]}
+    strat["price_rule"] = {k: v for k, v in rule.items() if k != "planned_price"}
 
 
 def planned_facts(run: dict, tested: dict | None) -> list[dict]:
@@ -557,7 +573,7 @@ def strategy(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict]
             "- If no hunch holds and none is mixed, add no original play.\n"
             "reasons: exactly 3. recommended_price: for the price ladder's benchmark item, the same drink at a "
             "regular size. price_rule says who sets the price: when it is the typical price, Python sets it there "
-            "and no play may promise a lower price.\n\n"
+            "(rounded to the nearest 25 cents) and no play may promise a lower price.\n\n"
             "DATA:\n" + json.dumps(data, ensure_ascii=False))
     prompt, out = base, {}
     for attempt in range(2):
@@ -597,11 +613,7 @@ def strategy(concept: str, area: str, an: dict, sig: dict, evaluated: list[dict]
         wp["test"] = None                      # only Claude's own play can be a trial
     out["win_plays"] = keep[:5] + ([original] if original else [])
     out["notes"] = [] if original else ["No original play: none rested on a hunch that holds or tested a mixed one"]
-    rec = out.get("recommended_price") or {}
-    if rule["planned_price"] is not None:      # the price rule: Python sets the price, and keeps what Claude suggested on record
-        out["recommended_price"] = {**rec, "suggested_price": rec.get("price"), "price": rule["planned_price"],
-                                    "rule": rule["price_is"]}
-    out["price_rule"] = {k: v for k, v in rule.items() if k != "planned_price"}
+    settle_price(out, rule)                    # the price rule: Python sets or rounds the price, and keeps what Claude suggested
     return out
 
 
@@ -933,11 +945,11 @@ Copy rules. Python checks every one and sends the copy back if any is broken.
 13. One reason, one claim: a reason has one about key, and every fact in it has that same topic (the fact's "about"). Its proof is that topic's proof. Do not join two topics in one reason.
 14. The verdict is a list of clauses. A clause commits only to what the evidence carries. If any of its fact_ids is in test_only_facts, its stance is test and it reads as a trial ("try", "test"); a commit clause never reads as a trial. No clause uses a Thin fact.
 15. Every reason supports a verdict clause: they share a fact id. No watch-out may doubt something a commit clause commits to; if the doubt is real, make the clause a test.
-16. The price tip states {our_price}. When it equals the typical price, say "at the typical", never "under" or "below".
+16. The price tip states {our_price}. When price_rule says it is the typical price (rounded to the nearest 25 cents), say "about the typical" or "at the typical", never "under", "below" or "cheaper": a few cents of rounding is not a lower price.
 17. The verdict has two or three clauses, never more: keep the ones the plan turns on, so the sentence stays punchy.
 18. At least one verdict clause is specific to this area: it rests on a fact marked local (what shops here offer, lack or charge, who comes, the calendar), such as how few shops open late on weeknights. Make it a test when its evidence is unsettled (rule 14). A habit that would work anywhere, such as answering every review, is never a verdict clause: no clause may rest only on facts about replying to reviews. When reply_play names a play, that play is the first recipe step.
 19. When the "idea" play rests on a hunch (rests_on_hunch), its recipe step names at least one fact from hunch_facts, so the step is backed by the hunch it rests on.
-20. A local gap needs both sides. A clause that cites a supply fact from local_gaps (what shops here lack) commits only when it also cites one of that gap's demand_facts (review mentions, wishes or busy hours). With supply evidence only, its stance is test and it reads as a trial. A fact with a caveat (menus checked online; ask in store) is about the menus we checked, never about what a shop does not offer."""
+20. A local gap needs both sides. A clause that cites a supply fact from local_gaps (what shops here lack) commits only when it also cites one of that gap's demand_facts (review mentions, wishes or busy hours that meet the bar: Strong or Fair, and at least ten mentions when the fact counts reviews). With supply evidence only, its stance is test and it reads as a trial. A gap whose only demand is in demand_below_bar is too small for the verdict: put it in the recipe. A fact with a caveat (menus checked online; ask in store) is about the menus we checked, never about what a shop does not offer."""
 
 
 def plain_inputs(run: dict) -> tuple[dict, dict]:
@@ -1382,8 +1394,10 @@ def claude_inputs(run: dict) -> dict:
     an, evaluated, tested = st.get("analysis") or {}, st.get("plays") or [], st.get("hunches") or {}
     table = facts.brief(facts.build(run, check_facts(tested)))
     strat = st.get("strategy") or {}
+    # the hunches are proposed before the plan exists (hunch_stage): they never see the plan's price or its money check
+    before_plan = {**run, "stages": {k: v for k, v in (run.get("stages") or {}).items() if k != "strategy"}}
     return {"analysis": analysis_inputs(run.get("concept"), run.get("area"), comp, profs, sig),
-            "hunches": {"facts": [x for x in table if x["id"] not in {y["id"] for y in check_facts(tested)}]},
+            "hunches": {"facts": facts.brief(facts.build(before_plan))},
             "strategy": strategy_inputs(an, sig, evaluated, planned_facts(run, tested), tested),
             "moves": moves_inputs(an, sig, evaluated),
             "plain": {"facts": table, "verdict": strat.get("verdict"), "plays": strat.get("win_plays"),
@@ -1413,6 +1427,9 @@ def rescore(path: str, fetch_extras: bool = False) -> str:
     st["signals"] = {"source": "Python", "data": sig}
     menu_gaps = ((st.get("analysis") or {}).get("data") or {}).get("menu_gaps")
     st["plays"] = {"source": "Python", "data": plays.evaluate(sig, menu_gaps)}
+    plan = (st.get("strategy") or {}).get("data")
+    if isinstance(plan, dict) and plan.get("recommended_price"):      # the price rule is Python's: a saved plan follows the current one
+        settle_price(plan, price_rule(sig, (st.get("hunches") or {}).get("data")))
     if "facts" in st:
         st["facts"] = {"source": "Python", "data": facts.build(run, check_facts((st.get("hunches") or {}).get("data")))}
 

@@ -91,7 +91,8 @@ class FactsTest(Base):
     def test_a_block_of_facts_per_neighborhood_and_one_about_them_all(self):
         self.assertEqual({x["about"] for x in self.table}, {"all neighborhoods", "Notch Hill", "East Flat", "Harbor Center"})
         for x in self.table:
-            self.assertEqual(set(x), {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"})
+            self.assertEqual(set(x), {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range",
+                                      "mentions"})
             self.assertRegex(x["id"], r"^[a-z0-9_]+$")
         self.assertEqual((self.by["notch_hill_shops"]["text"], self.by["notch_hill_residents"]["text"]), ("23", "20,000"))
         self.assertEqual((self.by["neighborhoods_scanned"]["value"], self.by["neighborhoods_ranked"]["value"]), (3, 2))
@@ -152,26 +153,60 @@ class ValidatorTest(Base):
         bare = self.problems(self.changed(take_0="Notch Hill is a busy part of town."))
         self.assertTrue(any("take for Notch Hill: needs at least one fact" in p for p in bare), bare)
 
-    def test_a_thin_best_fit_must_say_it_rests_on_few_shops(self):
+    def test_the_best_fit_is_picked_in_code_and_is_never_thin(self):
         self.assertEqual({r["name"]: r["how_sure"] for r in self.out["rows"]},
                          {"Notch Hill": "Fair", "East Flat": "Thin", "Harbor Center": "Thin"})
-        best = copy.deepcopy(GOOD)
-        best["best_fit"] = {"neighborhood": "East Flat", "why": "East Flat has {east_flat_shops} shops for {east_flat_residents} residents."}
-        hits = self.problems(best)
-        self.assertTrue(any("best_fit why: East Flat is Thin" in p and "rests on few shops" in p for p in hits), hits)
-        best["best_fit"]["why"] = "East Flat has only {east_flat_shops} shops for {east_flat_residents} residents, so this rests on a handful."
-        self.assertEqual(self.problems(best), [])
-        self.assertEqual(self.problems(GOOD), [])                                  # Notch Hill is Fair: nothing to hedge
+        rows = self.out["rows"]
+        self.assertEqual(where.pick_best_fit(rows, self.ranked), {"name": "Notch Hill", "rank": 1, "thin_above": []})
+        # a Thin neighborhood can rank first, but the best fit is the highest-ranked one rated Fair or better
+        flipped = [{**x, "rank": 3 - x["rank"]} for x in self.ranked]
+        pick = where.pick_best_fit(rows, flipped)
+        self.assertEqual((pick["name"], pick["rank"]), ("Notch Hill", 2))
+        self.assertEqual(pick["thin_above"], [{"name": "East Flat", "rank": 1, "shop_count": 3}])
+        # no ranked neighborhood at Fair or better: no best fit at all
+        self.assertIsNone(where.pick_best_fit(rows, [x for x in self.ranked if x["name"] == "East Flat"]))
+        self.assertIsNone(where.pick_best_fit(rows, []))
+        # the writer cannot choose another one
+        other = copy.deepcopy(GOOD)
+        other["best_fit"] = {"neighborhood": "East Flat", "why": "East Flat has only {east_flat_shops} shops for {east_flat_residents} residents."}
+        hits = self.problems(other)
+        self.assertTrue(any("Python picks the best fit" in p and "'Notch Hill', not 'East Flat'" in p for p in hits), hits)
+        self.assertEqual(self.problems(GOOD), [])
         shown = where.takes_inputs("tea", self.out, self.ranked, self.stab, self.table)
         self.assertEqual({n["name"]: n["how_sure"] for n in shown["neighborhoods"]}["East Flat"], "Thin")
+        self.assertEqual((shown["best_fit"]["neighborhood"], shown["best_fit"]["ranks_above_but_thin"]), ("Notch Hill", []))
         self.assertIn("pulled toward the share across all scanned shops", shown["how_it_is_ranked"]["shares"])
+
+    def test_a_thin_neighborhood_above_the_best_fit_is_named_in_one_clause(self):
+        flipped = [{**x, "rank": 3 - x["rank"]} for x in self.ranked]
+        problems = lambda answer: where.take_problems(answer, self.table, self.out, flipped)  # noqa: E731
+        silent = problems(GOOD)
+        self.assertTrue(any("East Flat ranks above Notch Hill but is Thin" in p and "{east_flat_shops}" in p for p in silent), silent)
+        named = self.changed(why="Notch Hill leaves room: {notch_hill_below_typical} of its {notch_hill_well_known_shops} well-known shops "
+                                 "rate under typical. East Flat scores higher but rests on {east_flat_shops} shops.")
+        self.assertEqual(problems(named), [])
+        # the shop count is the only fact of the other neighborhood the line may borrow
+        more = self.changed(why="Notch Hill has {notch_hill_shops} shops for {notch_hill_residents} residents. East Flat scores higher but "
+                                "rests on {east_flat_shops} shops for {east_flat_residents} residents.")
+        self.assertTrue(any("['east_flat_residents'] belong to another neighborhood" in p for p in problems(more)), problems(more))
+        shown = where.takes_inputs("tea", self.out, flipped, self.stab, self.table)
+        self.assertEqual(shown["best_fit"]["ranks_above_but_thin"], [{"name": "East Flat", "rank": 1, "shops_fact": "east_flat_shops"}])
+
+    def test_with_no_fair_neighborhood_there_is_no_best_fit_to_word(self):
+        only_thin = [x for x in self.ranked if x["name"] == "East Flat"]
+        hits = where.take_problems(GOOD, self.table, self.out, only_thin)
+        self.assertTrue(any("there is no best fit to word" in p for p in hits), hits)
+        none = {k: v for k, v in GOOD.items() if k != "best_fit"}
+        self.assertFalse(any("best_fit" in p for p in where.take_problems(none, self.table, self.out, only_thin)))
+        self.assertIsNone(where.filled(none, self.table)["best_fit"])
+        self.assertIn("The scan needs more shops.", where.NO_BEST_FIT)
 
     def test_an_unranked_neighborhood_must_say_its_data_is_thin(self):
         rosy = self.problems(self.changed(take_2="Harbor Center has just {harbor_center_shops} shops, so the field is open."))
         self.assertTrue(any("take for Harbor Center: it is not ranked" in p and "too little data to rank it" in p for p in rosy), rosy)
         best = copy.deepcopy(GOOD)
         best["best_fit"] = {"neighborhood": "Harbor Center", "why": "Harbor Center has {harbor_center_shops} shops."}
-        self.assertTrue(any("best_fit: 'Harbor Center' is not a ranked neighborhood" in p for p in self.problems(best)))
+        self.assertTrue(any("Python picks the best fit" in p and "not 'Harbor Center'" in p for p in self.problems(best)))
 
     def test_the_limit_may_name_workers_but_a_take_says_nothing_of_staff(self):
         self.assertEqual(self.problems(self.changed(limit="It counts residents, not workers or visitors.")), [])
@@ -221,7 +256,7 @@ class TakesTest(Base):
         with self.assertRaises(RuntimeError):                                      # never accepted on the quiet
             self.takes(bad, bad, bad)
 
-    def test_the_request_names_every_neighborhood_and_only_ranked_ones_can_be_the_best_fit(self):
+    def test_the_request_names_every_neighborhood_and_the_best_fit_is_given_not_chosen(self):
         seen = {}
 
         def capture(tag, system, prompt, schema, model, effort, max_tokens, refresh=False, subject=None):
@@ -232,7 +267,7 @@ class TakesTest(Base):
         props = seen["schema"]["properties"]
         self.assertEqual(props["takes"]["items"]["properties"]["neighborhood"]["enum"], ["Notch Hill", "East Flat", "Harbor Center"])
         self.assertEqual((props["takes"]["minItems"], props["takes"]["maxItems"]), (3, 3))
-        self.assertEqual(props["best_fit"]["properties"]["neighborhood"]["enum"], ["Notch Hill", "East Flat"])
+        self.assertEqual(props["best_fit"]["properties"]["neighborhood"]["enum"], ["Notch Hill"])       # Python's pick: the only value allowed
         self.assertIn("Never type a digit", seen["system"])
 
 
@@ -256,7 +291,7 @@ class ViewTest(Base):
 
     def test_the_view_has_what_the_page_needs(self):
         self.assertEqual(set(self.data), {"concept", "question", "as_of", "note", "neighborhoods", "ranked", "not_ranked", "weights_default",
-                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "best_fit", "limit",
+                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "best_fit", "no_best_fit", "limit",
                                           "method_notes", "sources", "cost"})
         notch = self.hood("Notch Hill")
         for key in ("name", "geometry", "measures", "scores", "rank_default", "stability", "take", "full_report_slug"):
@@ -393,6 +428,9 @@ class SampleTest(unittest.TestCase):
                 self.assertTrue(n["not_enough_data"])
                 self.assertRegex(n["take"], where.THIN_WORDS)
         self.assertIn(self.data["best_fit"]["name"], again)
+        fair = [n for n in self.data["neighborhoods"] if n["enough_data"] and n["how_sure"] != "Thin"]
+        self.assertEqual(self.data["best_fit"]["name"], min(fair, key=lambda n: n["rank_default"])["name"])    # the highest-ranked Fair one
+        self.assertIsNone(self.data["no_best_fit"])
         self.assertEqual(sorted(self.data["not_ranked"]), sorted(n["name"] for n in self.data["neighborhoods"] if not n["enough_data"]))
 
     def test_names_are_the_layers_own_and_reporting_areas_come_first(self):

@@ -20,7 +20,14 @@ export interface WhereView {
   share_shrink: ShareShrink;
   thin_under_shops: number;
   stability_note: string;
-  best_fit: BestFit;
+  /**
+   * Null when no ranked neighborhood is rated Fair or better.
+   */
+  best_fit: BestFit | null;
+  /**
+   * What the page says instead when there is no best fit.
+   */
+  no_best_fit: string | null;
   limit: string;
   method_notes: string[];
   sources: DataSource[];
@@ -222,9 +229,22 @@ export interface OverallShare {
   of: number;
   share: number | null;
 }
+/**
+ * Picked in code: the highest-ranked neighborhood rated Fair or better. Claude words why.
+ */
 export interface BestFit {
   name: string;
   why: string;
+  picked_by: string;
+  ranks_above_but_thin: ThinAbove[];
+}
+/**
+ * A neighborhood that ranks above the best fit but rests on a handful of shops.
+ */
+export interface ThinAbove {
+  name: string;
+  rank: number;
+  shop_count: number | null;
 }
 /**
  * Where a section's data came from, and when it was fetched.

@@ -22,7 +22,7 @@ import facts  # noqa: E402
 import plays  # noqa: E402
 from test_analyze import TODAY, fixture  # noqa: E402
 
-FIELDS = {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"}
+FIELDS = {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range", "mentions"}
 
 
 def scored() -> dict:
@@ -257,7 +257,29 @@ class FactsTableTest(unittest.TestCase):
         self.assertEqual(by["drink_margin"]["about"], "money")
         self.assertEqual(set(facts.MONEY_FACTS) - set(by), set())
         run["stages"]["strategy"] = {"source": "Claude", "data": {"recommended_price": {"price": 5.5}}}
-        self.assertEqual(facts.by_id(facts.build(run, planned_price=6.0))["our_price"]["text"], "$5.50")    # the strategy's price wins once set
+        self.assertEqual(facts.by_id(facts.build(run))["our_price"]["text"], "$5.50")                        # the plan's price, once there is a plan
+        # what the strategy is shown is the price the rule fixes, before and after the plan is written: a re-score compares like with like
+        self.assertEqual(facts.by_id(facts.build(run, planned_price=6.0))["our_price"]["text"], "$6.00")
+
+    def test_a_price_is_rounded_to_the_nearest_quarter(self):
+        self.assertEqual([facts.to_step(p) for p in (6.56, 6.63, 6.62, 6.125, 6.0, 5.87, 0.1)], [6.5, 6.75, 6.5, 6.25, 6.0, 5.75, 0.0])
+        self.assertIsNone(facts.to_step(None))
+
+    def test_the_demand_bar_is_fair_or_strong_and_ten_mentions_for_a_count_of_reviews(self):
+        fact = lambda **kw: {"id": "x", "value": 0.1, "unit": "share", "n": 150, "how_sure": "Fair", "label": "reviews that name x",  # noqa: E731
+                             "mentions": None, **kw}
+        self.assertEqual(facts.mentions(fact(mentions=5)), 5)                           # the count the fact carries
+        self.assertEqual(facts.mentions(fact(value=23, unit="reviews")), 23)            # a fact in reviews is its own count
+        self.assertEqual(facts.mentions(fact(value=0.0326)), 5)                         # a share of reviews: share x reviews counted
+        self.assertIsNone(facts.mentions(fact(value=64, unit="percent of own peak", label="how busy late shops are")))   # not a count of reviews
+        self.assertFalse(facts.meets_bar(fact(mentions=9)))                             # Fair, yet under ten mentions
+        self.assertTrue(facts.meets_bar(fact(mentions=10)))
+        self.assertFalse(facts.meets_bar(fact(mentions=40, how_sure="Thin")))           # many mentions, thin evidence
+        self.assertTrue(facts.meets_bar(fact(value=64, unit="percent of own peak", label="how busy late shops are")))    # busy hours: Fair is enough
+        by = facts.by_id(facts.build(self.saved))
+        for fid, x in by.items():
+            if fid.startswith("who_") or fid.startswith("wish_") or fid.startswith("late_mentions"):
+                self.assertIsInstance(x["mentions"], int, fid)
 
     def test_a_tiny_negative_never_reads_as_minus_zero(self):
         self.assertEqual([facts.one_place(x) for x in (-0.04, 0.04, -0.06, 1.25, 0)], ["0.0", "0.0", "-0.1", "1.2", "0.0"])

@@ -16,6 +16,9 @@ sells bubble tea comes back as a "Bubble tea store". With --verify-types, a plac
 alone (neighborhoods.type_unverified) is looked up by its place id too: the lookup gives Google's types with
 the main type first, and a place whose main type is not this kind of shop is left out.
 
+A shop the place lookup cannot rate can be searched once by its name and address (--rate-by-name "<shop>"):
+the rating is taken only from a result with the same place id, never from a look-alike.
+
 Searches are cached 7 days, and only the fields a shop needs are stored: no photos, no review text. Then one
 free Seattle open data query for drink-shop licenses in the ZIP codes the shops sit in (E3's privacy rules).
 
@@ -231,6 +234,54 @@ def look_up(hoods: list[dict], concept: str | None = None, refresh: bool = False
             "types_not_checked": [flat(d, "type") for d in done if "type" in d and not d["type"]["checked"]] + not_asked}
 
 
+SRC_NAME_SEARCH = "Google Maps search by name (SerpApi)"
+PLACE_KEYS = ("title", "place_id", "data_id", "rating", "reviews", "type", "address", "gps_coordinates")
+
+
+def trim_named(raw: dict) -> dict:
+    """What may be stored of a search for one shop by name: the listing fields of the results, and of the single
+    place Google answers with when the name is exact. Never photos, review text or a phone number."""
+    place = raw.get("place_results") if isinstance(raw.get("place_results"), dict) else None
+    return {**trim_search(raw), "place_results": None if not place else {k: place.get(k) for k in PLACE_KEYS}}
+
+
+def name_params(shop: dict) -> dict:
+    return {"engine": "google_maps", "type": "search", "q": " ".join(x for x in (shop.get("name"), shop.get("address")) if x),
+            "hl": "en", "ll": f"@{shop['lat']:.6f},{shop['lng']:.6f},17z"}
+
+
+def rate_by_name(hoods: list[dict], names: list[str] | None, refresh: bool = False) -> list[dict]:
+    """One map search by name and address (7-day cache) for each named shop that is still unrated after the place
+    lookup. The rating counts only when a result carries the shop's own place id (or data id): a shop with a
+    similar name is never taken for it. Returns [{"name", "neighborhood", "filled", ...}], one per search."""
+    wanted = {area._norm(n) for n in names or []}
+    out = []
+    for h in hoods:
+        for s in h.get("shops") or []:
+            if area._norm(s.get("name")) not in wanted or s.get("rating") is not None or s.get("lat") is None:
+                continue
+            row = {"name": s["name"], "neighborhood": h["name"], "filled": False}
+            try:
+                got = serp.search(name_params(s), refresh=refresh, ttl=WEEK, keep=trim_named)
+            except offline.OfflineError:
+                raise
+            except RuntimeError as e:
+                out.append({**row, "why": serp.scrub(str(e))})
+                continue
+            found = [r for r in [got.get("place_results")] + list(got.get("local_results") or []) if isinstance(r, dict)]
+            same = [r for r in found if (s.get("place_id") and r.get("place_id") == s["place_id"])
+                    or (s.get("data_id") and r.get("data_id") == s["data_id"])]
+            rated = next((r for r in same if isinstance(r.get("rating"), (int, float))), None)
+            if rated is None:
+                out.append({**row, "why": "the search by name lists it without a rating too" if same
+                            else "the search by name did not return this place"})
+                continue
+            count = rated.get("reviews") if isinstance(rated.get("reviews"), int) else None
+            s.update(rating=float(rated["rating"]), review_count=count, rating_source=SRC_NAME_SEARCH)
+            out.append({**row, "filled": True, "rating": float(rated["rating"]), "review_count": count})
+    return out
+
+
 def fill_ratings(hoods: list[dict], refresh: bool = False) -> tuple[list[dict], list[dict]]:
     """Look up every shop Google listed without a rating by its place id. Returns (filled, not filled)."""
     done = look_up(hoods, None, refresh)
@@ -276,10 +327,11 @@ def known_shops(run_paths: list[str] | None) -> dict[str, list[dict]]:
 
 def collect(concept: str, entries: list[dict] | None = None, refresh: bool = False, today: date | None = None,
             max_searches: int | None = None, known: dict[str, list[dict]] | None = None,
-            lookups_in: list[str] | None = None, verify_types: bool = False) -> dict:
+            lookups_in: list[str] | None = None, verify_types: bool = False, by_name: list[str] | None = None) -> dict:
     """Scan every neighborhood on the list (a few at a time), fill in missing ratings (and, with verify_types,
     check main types), and fetch the licenses for their ZIP codes. At most max_searches live searches
-    (MAX_SEARCHES when not given). known: see known_shops. lookups_in: see look_up's only."""
+    (MAX_SEARCHES when not given). known: see known_shops. lookups_in: see look_up's only. by_name: shops to
+    search once by name when the place lookup left them unrated (rate_by_name)."""
     today = today or date.today()
     entries = neighborhoods.scan_list() if entries is None else entries
     budget = MAX_SEARCHES if max_searches is None else max_searches
@@ -294,6 +346,7 @@ def collect(concept: str, entries: list[dict] | None = None, refresh: bool = Fal
             h["shops"] = kept.get(h["name"])
         looked = look_up(hoods, concept, refresh, lookups_in, verify_types)
         left = drop_other_kinds(hoods, concept)
+        named = rate_by_name(hoods, by_name, refresh)
     finally:
         serp.MAX_CALLS_PER_RUN = cap
     everyone = [{"name": s["name"], "address": s.get("address"), "in_area": True} for h in hoods for s in h["shops"] or []]
@@ -309,7 +362,9 @@ def collect(concept: str, entries: list[dict] | None = None, refresh: bool = Fal
             "source": SRC, "neighborhoods": hoods,
             "not_matched": [e["name"] for e, h in zip(entries, scanned) if h is None],
             "in_two_neighborhoods": twice, "ratings_filled": looked["ratings_filled"],
-            "ratings_not_filled": [d for d in looked["ratings_not_filled"] if d["name"] not in {x["name"] for x in left}],
+            "ratings_not_filled": [d for d in looked["ratings_not_filled"] if d["name"] not in {x["name"] for x in left}
+                                   and (d["name"], d["neighborhood"]) not in {(x["name"], x["neighborhood"]) for x in named if x["filled"]}],
+            "ratings_by_name": named,
             "types_checked": looked["types_checked"], "types_not_checked": looked["types_not_checked"],
             "left_after_type_check": left, "licenses": licenses,
             "serpapi": {"live": counts["live"], "cached": counts["cached"], "cap": budget}}
@@ -362,6 +417,10 @@ def print_coverage(out: dict) -> None:
         print(f"  {d['neighborhood'][:37]:38} {d['name']}: {d['rating']} from {d['review_count']:,} ratings")
     for d in missed:
         print(f"  {d['neighborhood'][:37]:38} {d['name']}: still unrated ({d['why']})")
+    for d in out.get("ratings_by_name") or []:
+        print(f"  searched by name: {d['neighborhood'][:37]} / {d['name']}: "
+              + (f"{d['rating']} from {d['review_count']:,} ratings" if d["filled"] and d.get("review_count") is not None
+                 else f"{d['rating']}" if d["filled"] else f"still unrated ({d['why']})"))
     checked, unchecked = out.get("types_checked") or [], out.get("types_not_checked") or []
     if checked or unchecked:
         print(f"\nMAIN TYPES CHECKED BY PLACE LOOKUP: {len(checked)} of {len(checked) + len(unchecked)} "
@@ -421,6 +480,8 @@ def main() -> int:
                     help="look places up live only in this neighborhood (repeatable); the others use what the cache holds")
     ap.add_argument("--verify-types", action="store_true",
                     help="look up places kept on a listed type that may not be their main type (one search each)")
+    ap.add_argument("--rate-by-name", action="append", metavar="SHOP",
+                    help="search this shop once by name when the place lookup left it unrated (repeatable; one search each)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     if args.show:
@@ -443,7 +504,7 @@ def main() -> int:
         return 2
     print(f"\nSerpApi account: {_n(left)} searches left this month before the scan.")
     raw = collect(args.concept, entries, args.refresh, max_searches=args.max_searches, known=known_shops(args.with_run),
-                  lookups_in=args.lookups_in, verify_types=args.verify_types)
+                  lookups_in=args.lookups_in, verify_types=args.verify_types, by_name=args.rate_by_name)
     path = save(raw)
     out = neighborhoods.measures(raw)
     print_coverage(out)

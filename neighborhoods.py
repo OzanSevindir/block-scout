@@ -442,4 +442,5 @@ def measures(raw: dict, today: date | None = None) -> dict:
         "not_matched": raw.get("not_matched") or [],
         "ratings_filled": raw.get("ratings_filled") or [], "ratings_not_filled": raw.get("ratings_not_filled") or [],
         "types_checked": raw.get("types_checked") or [], "types_not_checked": raw.get("types_not_checked") or [],
+        "ratings_by_name": raw.get("ratings_by_name") or [],
     }

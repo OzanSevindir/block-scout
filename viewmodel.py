@@ -771,7 +771,10 @@ def sure(claim: dict | None) -> HowSure | None:
                        caveat=claim.get("caveat"),      # a shop Google does not rate cannot be counted as well rated: say so
                        sentence=f"Strong evidence: a count of all {n} shops"
                        + (" that have a rating." if ((claim.get("raw") or {}).get("shops_in_area") or n) > n else "."))
-    if unit in ("reviews", "comments"):
+    if claim.get("kind") == "stars at stake":     # an effect, not a rate: name what it was estimated from, not who "agrees"
+        short = SHORT.get(claim.get("label"), claim.get("label"))
+        sentence = f"{label} evidence: {n} {'complaint' if n == 1 else 'complaints'} about {short} at {total} shops."
+    elif unit in ("reviews", "comments"):
         sentence = f"{label} evidence: {n} {unit}, and {k} of {total} shops agree."
     elif unit == "shops":
         sentence = f"{label} evidence: a count of {n} shops, and {k} fit the claim."
@@ -1259,16 +1262,19 @@ def test_only_facts(f: Facts, table: list[dict] | None = None) -> dict[str, str]
 
 
 def gap_demand(table: list[dict], gap: dict, limits: dict[str, str] | None = None) -> list[str]:
-    """The demand facts a commit clause could put beside a gap: Strong or Fair, and not test-only."""
-    return [x["id"] for x in table if fact_book.demand_for(gap, x) and x.get("how_sure") in ("Strong", "Fair")
-            and x["id"] not in (limits or {})]
+    """The demand facts a commit clause could put beside a gap: they meet the bar for a verdict fact (Strong or
+    Fair, and at least ten mentions when the fact counts reviews) and are not test-only."""
+    return [x["id"] for x in table if fact_book.demand_for(gap, x) and fact_book.meets_bar(x) and x["id"] not in (limits or {})]
 
 
 def local_gaps(table: list[dict], limits: dict[str, str] | None = None) -> list[dict]:
-    """Every local gap in the table with the demand facts that can back it, as the writer is shown them."""
+    """Every local gap in the table with the demand facts that can back it, as the writer is shown them.
+    demand_below_bar: demand about the same thing that is too small to commit on; it belongs in the recipe."""
     return [{"supply_fact": g["id"], "about": g.get("about"), "caveat": fact_book.caveat(g),
              "demand_facts": gap_demand(table, g, limits),
-             "test_only_demand": [x["id"] for x in table if fact_book.demand_for(g, x) and x["id"] in (limits or {})]}
+             "test_only_demand": [x["id"] for x in table if fact_book.demand_for(g, x) and fact_book.meets_bar(x) and x["id"] in (limits or {})],
+             "demand_below_bar": [x["id"] for x in table if fact_book.demand_for(g, x) and not fact_book.meets_bar(x)
+                                  and x.get("how_sure") in ("Strong", "Fair")]}
             for g in table if fact_book.is_gap(g)]
 
 
@@ -1392,13 +1398,18 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
         # a local gap needs both sides: what shops here lack (supply) and a sign customers want it (demand).
         # With supply evidence only, nobody knows the gap is worth filling: the clause is a test.
         for i, facts_ in enumerate(cited_facts):
-            open_gaps = [g for g in facts_ if fact_book.is_gap(g) and not any(fact_book.demand_for(g, x) for x in facts_)]
+            open_gaps = [g for g in facts_ if fact_book.is_gap(g)
+                         and not any(fact_book.demand_for(g, x) and fact_book.meets_bar(x) for x in facts_)]
             if open_gaps and clauses[i].get("stance") != "test":
                 can_back = gap_demand(table, open_gaps[0], limits)
-                out.append(f"plain.verdict_clauses[{i}]: a local gap needs a supply fact and a demand fact; "
-                           f"{sorted(g['id'] for g in open_gaps)} is supply only. Add a demand fact (review mentions, wishes or busy hours"
-                           + (f", such as {can_back[:6]}" if can_back else "; none here is Strong or Fair and free of doubt")
-                           + "), or make the clause a test")
+                small = sorted(x["id"] for g in open_gaps for x in facts_ if fact_book.demand_for(g, x))
+                out.append(f"plain.verdict_clauses[{i}]: a local gap needs a supply fact and a demand fact that meets the bar "
+                           f"(Strong or Fair, and at least {fact_book.settings.DEMAND_MIN_MENTIONS} mentions when it counts reviews); "
+                           f"{sorted(g['id'] for g in open_gaps)} "
+                           + (f"has only {small}, which is too small to commit on" if small else "is supply only")
+                           + ". Add a demand fact (review mentions, wishes or busy hours"
+                           + (f", such as {can_back[:6]}" if can_back else "; none here meets the bar and is free of doubt")
+                           + "), make the clause a test, or move it to the recipe")
         # replying to reviews is a habit: when the plan has it, it is the first step of the recipe
         replies, steps = reply_play(f), plain.get("recipe") or []
         if replies and steps and str(steps[0].get("play")) != replies:
@@ -1407,8 +1418,9 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
     # the price tip follows the price rule
     ours, typical = by_id.get("our_price"), by_id.get("typical_price")
     tip = plain.get("price_tip")
-    if tip and ours and typical and ours["value"] >= typical["value"] and PRICED_BELOW.search(tip):
-        out.append("plain.price_tip: the price is at the typical level, not under it; say so")
+    if tip and ours and typical and ours["value"] >= typical["value"] - fact_book.settings.PRICE_STEP / 2 and PRICED_BELOW.search(tip):
+        out.append("plain.price_tip: the price is at the typical level (rounded to the nearest 25 cents), not under it; say "
+                   "\"about the typical\"")
     if tip and ours and "{our_price}" not in tip:
         out.append("plain.price_tip: must state {our_price}")
 
@@ -1506,6 +1518,7 @@ class Words:
         if unknown:
             raise ValueError(f"plain block: unknown keys {sorted(unknown)}")
         self.slots = numbers or {}
+        self.raw = plain or {}             # the block as written, slots unfilled: which facts a line leans on
 
         def filled(x, path: tuple):
             if isinstance(x, dict):
@@ -1631,17 +1644,32 @@ def reasons(f: Facts, w: Words) -> list[Reason]:
     ranked = [a for a in ([*gaps] + [o["id"] for o in f.priorities if o["id"] not in gaps]) if f.valid_about(a)]
     ranked.sort(key=lambda a: (f.claims.get(a) or {}).get("level") == "Thin")        # a reason rests on Strong or Fair proof when it can
     picks = written or [{"about": a} for a in (["who"] if f.who() else []) + ranked][:3]
+    as_written = (getattr(w, "raw", {}).get("reasons") or []) if written else []
     out = []
-    for item in picks:
+    for i, item in enumerate(picks):
         about = item["about"]
         if not f.valid_about(about):
             raise ValueError(f"plain block: reason about {about!r} is not something this run can prove")
         cited = next((gaps[a]["excerpt"] for a in (about if isinstance(about, list) else [about])
                       if (gaps.get(a) or {}).get("excerpt")), None)
-        proof = f.evidence(about, f.excerpt(cited))
+        proof = stake_proof(f, about, as_written[i] if i < len(as_written) else item, f.evidence(about, f.excerpt(cited)))
         words = {**reason_words(f, about, proof), **{k: v for k, v in item.items() if k != "about" and v}}
         out.append(Reason(proof=proof, **words))
     return out
+
+
+def stake_proof(f: Facts, about, item: dict, proof: Proof) -> Proof:
+    """When the words rest on a stars-at-stake fact (what a complaint costs), the proof's how-sure line is that
+    fact's own: the complaints it was estimated from and the shops compared, not how many shops share the
+    complaint. A complaint or praise rate keeps "shops agree"."""
+    if not isinstance(about, str) or not about.startswith("theme:"):
+        return proof
+    key = about.partition(":")[2]
+    used = {m for v in item.values() if isinstance(v, str) for m in SLOT.findall(v)}
+    if not any(m.startswith(f"{slug(SHORT.get(key, key))}_stars_lost") for m in used):
+        return proof
+    own = sure(f.claims.get(f"stake:{key}"))
+    return proof.model_copy(update={"how_sure": own}) if own else proof
 
 
 def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
@@ -1651,7 +1679,8 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
     written = w.get("recipe")
     if written:
         picks = []
-        for item in written:
+        for item, raw in zip(written, getattr(w, "raw", {}).get("recipe") or written):
+            item = {**item, "_as_written": raw}
             ref = item.get("play")
             play = next((p for p in plays if (is_idea(p) if ref == "idea" else p.get("play_id") == ref)), None)
             if play is None:
@@ -1671,7 +1700,7 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
             f"theme:{top_complaint}" if pid == 4 and top_complaint else f.top_about())
         if item.get("about") and not f.valid_about(about):
             raise ValueError(f"plain block: recipe about {about!r} is not something this run can prove")
-        proof = f.evidence(about, f.excerpt(play.get("excerpt")))
+        proof = stake_proof(f, about, item.get("_as_written") or item, f.evidence(about, f.excerpt(play.get("excerpt"))))
         out.append(RecipeStep(
             title=item.get("title") or plain_words(play.get("play")),
             why=item.get("why") or proof.counts[0].text + ".",
@@ -1725,7 +1754,8 @@ def price_tip(f: Facts, w: Words | dict) -> PriceTip | None:
     if ours is None or typical is None or not entries:
         return None
     item = re.sub(r"^regular\s+", "", rec.get("item") or ladder.get("benchmark_item") or "drink")
-    where = "just under" if ours < typical else "at" if ours == typical else "above"
+    near = abs(ours - typical) <= fact_book.settings.PRICE_STEP / 2          # the typical price, rounded to the nearest 25 cents
+    where = "at" if ours == typical else "about" if near else "just under" if ours < typical else "above"
     apps, left_out = sum(bool(e.get("likely_marked_up")) for e in entries), len(listed) - len(entries)
     sentence = f"Charge {money(ours)} for a {item}, {where} the typical {money(typical)} here."
     notes = {"small size": "A small size, so it is not compared.", "large size": "A large size, so it is not compared.",
@@ -2323,6 +2353,8 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
     rule = engine
     notes = [
         f"We listed {f.shops_listed} {f.concept} shops from Google Maps and Yelp.",
+        *(["Shops count by their main Google listing.",
+           f"Cafes, restaurants and donut shops that sell {f.concept} on the side are not counted."] if f.doc.get("area_list") else []),
         *([f"{f.shops_total} sit within {radius:g} mile of the middle. Market numbers count only those.",
            f"The other {len(f.nearby)} {'is' if len(f.nearby) == 1 else 'are'} listed as nearby, with no part in the numbers."]
           if f.nearby and radius else []),

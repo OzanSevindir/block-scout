@@ -3,7 +3,7 @@
 build(run) reads a run's saved stages (signals first; the strategy's price and the money check when they are
 there) and returns a list of facts:
 
-    {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"}
+    {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range", "mentions"}
 
   id        the name copy uses for the number: a {slot} in the plain block is a fact id.
   value     the number itself (or an ISO date, or a clock time).
@@ -139,14 +139,21 @@ def compared_prices(ladder: dict) -> list[dict]:
     return [e for e in ladder.get("entries") or [] if e.get("price") is not None and e.get("url") and e.get("compared", True)]
 
 
+def to_step(price: float | None, step: float = settings.PRICE_STEP) -> float | None:
+    """A price rounded to the nearest step (25 cents), halves up: 6.56 becomes 6.50, 6.63 becomes 6.75."""
+    if price is None:
+        return None
+    return round(math.floor(price / step + 0.5) * step, 2)
+
+
 def our_price(run: dict, planned: float | None = None) -> tuple[float | None, float | None, int]:
     """(recommended price, typical price, prices behind it). The first two are None until both are known.
-    planned stands in for the strategy's price before the strategy is written (the price rule: at the typical
-    level unless a hunch about price holds)."""
+    planned is the price the price rule fixes (the typical level, rounded to the nearest 25 cents, unless a
+    hunch about price holds): it is what the strategy is shown, before and after the strategy is written."""
     rec = (stage(run, "strategy") or {}).get("recommended_price") or {}
     ladder = (stage(run, "signals") or {}).get("price_ladder") or {}
     entries = compared_prices(ladder)
-    price = rec.get("price") if rec.get("price") is not None else planned
+    price = planned if planned is not None else rec.get("price")
     if price is None or ladder.get("median") is None or not entries:
         return None, ladder.get("median") if entries else None, len(entries)
     return price, ladder["median"], len(entries)
@@ -182,21 +189,22 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     topic = ["crowd"]          # the topic of the facts being added: set before each block below
 
     def put(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=None, source=None, about=None,
-            role: str = "evidence", rng: dict | None = None) -> None:
+            role: str = "evidence", rng: dict | None = None, mentions: int | None = None) -> None:
         if value is None or fid in seen:
             return
         seen.add(fid)
         out.append({"id": fid, "value": value, "unit": unit, "n": n, "how_sure": how_sure, "source": source,
                     "as_of": as_of, "text": str(value) if text is None else str(text), "label": label,
-                    "about": about or topic[0], "role": role, "range": effect_range(rng)})
+                    "about": about or topic[0], "role": role, "range": effect_range(rng),
+                    "mentions": mentions})         # the count of reviews behind a fact that counts reviews: what the demand bar is measured on
 
     def frame(fid: str, value, unit: str, label: str, **kw) -> None:
         """A total or a denominator: context, not evidence."""
         put(fid, value, unit, label, role="context", **kw)
 
-    def share(fid: str, value, label: str, n=None, how_sure=None, source=SRC_REVIEWS, about=None) -> None:
+    def share(fid: str, value, label: str, n=None, how_sure=None, source=SRC_REVIEWS, about=None, mentions: int | None = None) -> None:
         if value is not None:
-            put(fid, value, "share", label, f"{per_100(value)} of every 100", n, how_sure, source, about)
+            put(fid, value, "share", label, f"{per_100(value)} of every 100", n, how_sure, source, about, mentions=mentions)
 
     # the area and what we read: counts of everything, nothing sampled
     crowd = level("crowd", "Strong")
@@ -238,8 +246,8 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     topic[0] = "price"
     ours, typical_price, prices = our_price(run, planned_price)
     price_level = level("price", "Fair" if prices >= 3 else "Thin")
-    put("our_price", ours, "dollars", "the price we suggest for the benchmark drink", dollars(ours) if ours is not None else None,
-        prices, price_level, SRC_MENUS)
+    put("our_price", ours, "dollars", "the price we suggest for the benchmark drink, rounded to the nearest 25 cents",
+        dollars(ours) if ours is not None else None, prices, price_level, SRC_MENUS)
     put("typical_price", typical_price, "dollars", "the typical price of the benchmark drink here, same drink at a regular size",
         dollars(typical_price) if typical_price is not None else None, prices, price_level, SRC_MENUS)
     topic[0] = "money"
@@ -294,7 +302,7 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     for x in who(sig, reviews_read):
         claim = claims.get(f"who:{x['segment']}") or {}
         share(f"who_{slug(x['segment'])}_share", x["share"], f"reviews that name {x['segment']}", x.get("n") or claim.get("n"),
-              x.get("level") or claim.get("level"))
+              x.get("level") or claim.get("level"), mentions=x.get("mentions"))
 
     # what reviews ask for: a wish for a shop somewhere else says nothing about what to offer here
     topic[0] = "wishes"
@@ -302,17 +310,17 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
         text, count = (w.get("wish") or "").strip(), w.get("count")
         if text and count and not ASKS_FOR_A_LOCATION.search(text):
             put(f"wish_{slug(text)[:40]}", count, "reviews", f"reviews that ask for: {text[0].lower() + text[1:]}", n=reviews_read,
-                how_sure="Fair" if count >= 30 else "Thin", source=SRC_WISHES)
+                how_sure="Fair" if count >= 30 else "Thin", source=SRC_WISHES, mentions=count)
 
     # late demand, busy hours, new arrivals
     topic[0] = "hours:late_night"
     gap = next((g for g in sig.get("supply_gaps") or [] if g.get("id") == "hours:late_night"), {})
     mentions_level = "Fair" if (gap.get("mentions") or 0) >= 30 else "Thin"
     put("late_mentions", gap.get("mentions"), "reviews", "reviews that mention opening hours or studying", n=basis.get("text_reviews"),
-        how_sure=mentions_level, source=SRC_REVIEWS)
+        how_sure=mentions_level, source=SRC_REVIEWS, mentions=gap.get("mentions"))
     if gap.get("mentions_per_100_reviews") is not None:
         share("late_mentions_share", gap["mentions_per_100_reviews"] / 100, "reviews that mention opening hours or studying",
-              basis.get("text_reviews"), mentions_level)
+              basis.get("text_reviews"), mentions_level, mentions=gap.get("mentions"))
     busy = sig.get("busy_hours") or {}
     check = busy.get("late_check") or {}
     busy_src = f"{busy.get('source') or 'Google popular times'}: {extras.BUSY_LABEL}"
@@ -442,6 +450,26 @@ def demand_for(gap: dict, fact: dict) -> bool:
         return False
     about, label = fact.get("about") or "", (fact.get("label") or "").lower()
     return about == gap.get("about") or (about in DEMAND_ANYWHERE and any(w in label for w in GAP_DEMAND_WORDS.get(gap.get("about"), ())))
+
+
+def mentions(fact: dict) -> int | None:
+    """How many reviews stand behind a fact that counts reviews: the count it carries, the value of a fact in
+    reviews, or a share of reviews times the reviews counted. None for a fact that is not a count of reviews
+    (busy hours, a count of shops)."""
+    if fact.get("mentions") is not None:
+        return fact["mentions"]
+    if fact.get("unit") == "reviews":
+        return fact.get("value")
+    if fact.get("unit") == "share" and (fact.get("label") or "").startswith("reviews that") and fact.get("n"):
+        return half_up(fact["value"] * fact["n"])
+    return None
+
+
+def meets_bar(fact: dict) -> bool:
+    """The bar for a fact the verdict commits on: Strong or Fair, and, when it counts reviews, at least
+    DEMAND_MIN_MENTIONS of them. Three reviews in a hundred is a sign, not a market."""
+    count = mentions(fact)
+    return fact.get("how_sure") in ("Strong", "Fair") and (count is None or count >= settings.DEMAND_MIN_MENTIONS)
 
 
 def caveat(fact: dict) -> str | None:

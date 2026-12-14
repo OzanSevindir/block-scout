@@ -475,7 +475,7 @@
     "share_not_open_late": 0.85,
     "share_not_open_late_shrunk": 0.8531,
     "share_well_known_below_typical": 0.0,
-    "share_well_known_below_typical_shrunk": 0.0556,
+    "share_well_known_below_typical_shrunk": 0.0533,
     "residents": 23956,
     "median_age": 23.2,
     "shops_per_10k_residents": 8.3,
@@ -500,22 +500,22 @@
     "shops_per_10k_residents": 8.3,
     "strong_leaders": 5.0,
     "share_not_open_late": 0.8531,
-    "share_well_known_below_typical": 0.0556
+    "share_well_known_below_typical": 0.0533
    },
    "scores": {
-    "total": -0.1132,
-    "people": 0.9932,
-    "competition": -0.8242,
-    "room": -0.5086
+    "total": -0.1449,
+    "people": 1.1979,
+    "competition": -1.0435,
+    "room": -0.5891
    },
-   "rank_default": 3,
+   "rank_default": 4,
    "stability": {
-    "share": 0.13,
-    "times": 130,
+    "share": 0.136,
+    "times": 136,
     "draws": 1000,
     "text": "Top 2 in 1 of 10 weightings"
    },
-   "take": "University District's median age is 23.2, the youngest, yet 5 of its 20 shops are highly rated leaders.",
+   "take": "University District has young residents, median age 23.2, but already 20 shops for 23,956 residents.",
    "full_report_slug": "bubble-tea-university-district",
    "coverage": {
     "zoom": 15,
@@ -783,7 +783,7 @@
     "share_not_open_late": 0.9091,
     "share_not_open_late_shrunk": 0.8954,
     "share_well_known_below_typical": 0.2,
-    "share_well_known_below_typical_shrunk": 0.1833,
+    "share_well_known_below_typical_shrunk": 0.18,
     "residents": 27922,
     "median_age": 32.3,
     "shops_per_10k_residents": 3.9,
@@ -810,22 +810,22 @@
     "shops_per_10k_residents": 3.9,
     "strong_leaders": 2.0,
     "share_not_open_late": 0.8954,
-    "share_well_known_below_typical": 0.1833
+    "share_well_known_below_typical": 0.18
    },
    "scores": {
-    "total": 0.4823,
-    "people": 0.5176,
-    "competition": 0.6763,
-    "room": 0.2529
+    "total": 0.4474,
+    "people": 0.6587,
+    "competition": 0.4457,
+    "room": 0.2379
    },
    "rank_default": 2,
    "stability": {
-    "share": 1.0,
-    "times": 1000,
+    "share": 0.733,
+    "times": 733,
     "draws": 1000,
-    "text": "Top 2 in 10 of 10 weightings"
+    "text": "Top 2 in 7 of 10 weightings"
    },
-   "take": "Capitol Hill has 11 shops for 27,922 residents, and only 1 stays open late on weeknights.",
+   "take": "Capitol Hill has 11 shops for 27,922 residents, and only 1 of them stays open late on weeknights.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 16,
@@ -1069,7 +1069,7 @@
     "share_not_open_late": 0.7,
     "share_not_open_late_shrunk": 0.7551,
     "share_well_known_below_typical": 0.0,
-    "share_well_known_below_typical_shrunk": 0.0926,
+    "share_well_known_below_typical_shrunk": 0.0889,
     "residents": 6710,
     "median_age": 40.9,
     "shops_per_10k_residents": 14.9,
@@ -1093,22 +1093,22 @@
     "shops_per_10k_residents": 14.9,
     "strong_leaders": 3.0,
     "share_not_open_late": 0.7551,
-    "share_well_known_below_typical": 0.0926
+    "share_well_known_below_typical": 0.0889
    },
    "scores": {
-    "total": -1.1357,
-    "people": -1.4101,
-    "competition": -0.8776,
-    "room": -1.1194
+    "total": -1.2533,
+    "people": -1.4108,
+    "competition": -1.1058,
+    "room": -1.2435
    },
-   "rank_default": 4,
+   "rank_default": 5,
    "stability": {
     "share": 0.0,
     "times": 0,
     "draws": 1000,
     "text": "Top 2 in 0 of 10 weightings"
    },
-   "take": "Pioneer Square/International District has 10 shops for only 6,710 residents, the most per resident scanned.",
+   "take": "Pioneer Square/International District has 10 shops for only 6,710 residents, so competition is tight for its size.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 16,
@@ -1412,25 +1412,25 @@
     "lat": 47.666311,
     "lng": -122.375289
    },
-   "enough_data": false,
-   "not_enough_data": [
-    "Only 2 of its shops have a rating (it needs 3)."
-   ],
+   "enough_data": true,
+   "not_enough_data": [],
    "how_sure": "Thin",
    "measures": {
     "shop_count": 3,
-    "rated_shops": 2,
-    "median_rating": 4.55,
-    "strong_leaders": 0,
-    "strong_leader_names": [],
-    "well_known_shops": 0,
+    "rated_shops": 3,
+    "median_rating": 4.7,
+    "strong_leaders": 1,
+    "strong_leader_names": [
+     "Miro Tea"
+    ],
+    "well_known_shops": 1,
     "well_known_below_typical": 0,
     "open_past_10pm_weeknights": 0,
     "shops_with_hours": 2,
     "share_not_open_late": 1.0,
     "share_not_open_late_shrunk": 0.9039,
-    "share_well_known_below_typical": null,
-    "share_well_known_below_typical_shrunk": 0.1667,
+    "share_well_known_below_typical": 0.0,
+    "share_well_known_below_typical_shrunk": 0.1333,
     "residents": 11316,
     "median_age": 33.3,
     "shops_per_10k_residents": 2.7,
@@ -1452,14 +1452,24 @@
     "residents": 11316.0,
     "median_age": 33.3,
     "shops_per_10k_residents": 2.7,
-    "strong_leaders": 0.0,
+    "strong_leaders": 1.0,
     "share_not_open_late": 0.9039,
-    "share_well_known_below_typical": 0.1667
+    "share_well_known_below_typical": 0.1333
    },
-   "scores": null,
-   "rank_default": null,
-   "stability": null,
-   "take": "Too little data to rank Ballard, since only 2 of its 3 shops have a Google rating.",
+   "scores": {
+    "total": 0.1915,
+    "people": -0.4656,
+    "competition": 0.9126,
+    "room": 0.1275
+   },
+   "rank_default": 3,
+   "stability": {
+    "share": 0.262,
+    "times": 262,
+    "draws": 1000,
+    "text": "Top 2 in 3 of 10 weightings"
+   },
+   "take": "Ballard has light competition, 3 shops for 11,316 residents, but so few shops make the picture shaky.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 16,
@@ -1481,8 +1491,8 @@
     },
     {
      "name": "Miro Tea",
-     "rating": null,
-     "review_count": null,
+     "rating": 4.7,
+     "review_count": 1003,
      "lat": 47.667532,
      "lng": -122.38503,
      "on_boundary_street": false
@@ -1856,7 +1866,7 @@
     "share_not_open_late": 1.0,
     "share_not_open_late_shrunk": 0.8878,
     "share_well_known_below_typical": null,
-    "share_well_known_below_typical_shrunk": 0.1667,
+    "share_well_known_below_typical_shrunk": 0.16,
     "residents": 18742,
     "median_age": 33.8,
     "shops_per_10k_residents": 0.5,
@@ -1880,12 +1890,12 @@
     "shops_per_10k_residents": 0.5,
     "strong_leaders": 0.0,
     "share_not_open_late": 0.8878,
-    "share_well_known_below_typical": 0.1667
+    "share_well_known_below_typical": 0.16
    },
    "scores": null,
    "rank_default": null,
    "stability": null,
-   "take": "Too little data to rank Fremont, with only 1 rated shop for 18,742 residents.",
+   "take": "Fremont has too little data to rank: just 1 rated shop, fewer than the ranking needs.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 15,
@@ -2122,7 +2132,7 @@
     "share_not_open_late": 1.0,
     "share_not_open_late_shrunk": 0.9327,
     "share_well_known_below_typical": 0.75,
-    "share_well_known_below_typical_shrunk": 0.4259,
+    "share_well_known_below_typical_shrunk": 0.4222,
     "residents": 13131,
     "median_age": 29.0,
     "shops_per_10k_residents": 3.8,
@@ -2147,22 +2157,22 @@
     "shops_per_10k_residents": 3.8,
     "strong_leaders": 1.0,
     "share_not_open_late": 0.9327,
-    "share_well_known_below_typical": 0.4259
+    "share_well_known_below_typical": 0.4222
    },
    "scores": {
-    "total": 0.7666,
-    "people": -0.1007,
-    "competition": 1.0255,
-    "room": 1.3751
+    "total": 0.7593,
+    "people": 0.0198,
+    "competition": 0.7909,
+    "room": 1.4672
    },
    "rank_default": 1,
    "stability": {
-    "share": 0.87,
-    "times": 870,
+    "share": 0.869,
+    "times": 869,
     "draws": 1000,
     "text": "Top 2 in 9 of 10 weightings"
    },
-   "take": "South Lake Union has only 5 shops, with 3 of 4 well-known ones rated below typical.",
+   "take": "South Lake Union has 3 of 4 well-known shops rated below typical, but just 5 shops overall.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 16,
@@ -2400,7 +2410,7 @@
     "share_not_open_late": 1.0,
     "share_not_open_late_shrunk": 0.8878,
     "share_well_known_below_typical": 0.0,
-    "share_well_known_below_typical_shrunk": 0.1389,
+    "share_well_known_below_typical_shrunk": 0.1333,
     "residents": 11500,
     "median_age": 37.2,
     "shops_per_10k_residents": 0.9,
@@ -2424,12 +2434,12 @@
     "shops_per_10k_residents": 0.9,
     "strong_leaders": 0.0,
     "share_not_open_late": 0.8878,
-    "share_well_known_below_typical": 0.1389
+    "share_well_known_below_typical": 0.1333
    },
    "scores": null,
    "rank_default": null,
    "stability": null,
-   "take": "Too little data to rank Belltown, with only 1 rated shop for 11,500 residents.",
+   "take": "Belltown has too little data to rank: just 1 rated shop, fewer than the ranking needs.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 16,
@@ -2614,7 +2624,7 @@
     "share_not_open_late": 1.0,
     "share_not_open_late_shrunk": 0.9039,
     "share_well_known_below_typical": null,
-    "share_well_known_below_typical_shrunk": 0.1667,
+    "share_well_known_below_typical_shrunk": 0.16,
     "residents": 17544,
     "median_age": 36.8,
     "shops_per_10k_residents": 1.1,
@@ -2638,12 +2648,12 @@
     "shops_per_10k_residents": 1.1,
     "strong_leaders": 0.0,
     "share_not_open_late": 0.9039,
-    "share_well_known_below_typical": 0.1667
+    "share_well_known_below_typical": 0.16
    },
    "scores": null,
    "rank_default": null,
    "stability": null,
-   "take": "Too little data to rank Northgate/Maple Leaf, with only 2 rated shops for 17,544 residents.",
+   "take": "Northgate/Maple Leaf has too little data to rank: just 2 rated shops, fewer than the ranking needs.",
    "full_report_slug": null,
    "coverage": {
     "zoom": 15,
@@ -2674,9 +2684,8 @@
    ]
   }
  ],
- "ranked": 4,
+ "ranked": 5,
  "not_ranked": [
-  "Ballard",
   "Fremont",
   "Belltown",
   "Northgate/Maple Leaf"
@@ -2757,8 +2766,8 @@
    {
     "id": "share_well_known_below_typical",
     "count": 4,
-    "of": 24,
-    "share": 0.1667
+    "of": 25,
+    "share": 0.16
    }
   ],
   "note": "A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."
@@ -2767,15 +2776,26 @@
  "stability_note": "Stability: across 1,000 random weightings of the three groups, how often a neighborhood lands in the top 2.",
  "best_fit": {
   "name": "Capitol Hill",
-  "why": "The choice rests on steadiness: Capitol Hill stays near the top in 10 of 10 random weightings. It has the most residents, 27,922, and only 1 of its 11 shops stays open late."
+  "why": "Capitol Hill has 11 shops for 27,922 residents, and only 1 stays open late, a possible gap. The pick rests on residents, shops and ratings; South Lake Union scores higher but rests on 5 shops.",
+  "picked_by": "The highest-ranked neighborhood with Fair or better evidence.",
+  "ranks_above_but_thin": [
+   {
+    "name": "South Lake Union",
+    "rank": 1,
+    "shop_count": 5
+   }
+  ]
  },
- "limit": "The ranking counts residents and listed shops, not workers, visitors, foot traffic or rent.",
+ "no_best_fit": null,
+ "limit": "It counts people who live in each area, not workers or visitors who pass through.",
  "method_notes": [
   "Each measure is compared across the ranked neighborhoods, then averaged within its group. Equal weights by default.",
-  "A shop counts when its main type on Google, or its name, says it is this kind of shop.",
+  "Shops count by their main Google listing, or by a name that says what they sell.",
+  "Cafes, restaurants and donut shops that sell bubble tea on the side are not counted.",
   "It must sit inside the neighborhood or on a boundary street.",
   "Shares are pulled toward the share across all scanned shops, so a handful of shops cannot swing the ranking.",
-  "A neighborhood with fewer than eight shops is marked Thin.",
+  "A neighborhood with fewer than eight shops is marked Thin. It can rank, but it is never the best fit.",
+  "The best fit is the highest-ranked neighborhood with Fair or better evidence.",
   "A neighborhood needs a complete count and three rated shops to be ranked. The others are shown, not ranked.",
   "The youth measure is median age. The City layer has no college enrollment or age band for young adults.",
   "Income and new business licenses are context. They are not in the score.",
@@ -2807,13 +2827,13 @@
     "step": "Writing the neighborhood takes",
     "model": "claude-opus-5-5",
     "calls": 1,
-    "input_tokens": 8397,
-    "output_tokens": 503,
-    "cost_usd": 0.0436
+    "input_tokens": 8769,
+    "output_tokens": 506,
+    "cost_usd": 0.0452
    }
   ],
-  "input_tokens": 8397,
-  "output_tokens": 503,
-  "total_usd": 0.0436
+  "input_tokens": 8769,
+  "output_tokens": 506,
+  "total_usd": 0.0452
  }
 }
