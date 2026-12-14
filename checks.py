@@ -34,7 +34,7 @@ MENU = [
      "returns": "how many reviews in the review window raise it, at how many shops; for terms, sentiment is read from the stars (neg: 2 or fewer, pos: 4 or more)"},
     {"check": "stars_at_stake", "args": "theme", "returns": "how many fewer stars go with a complaint about the theme, its likely range, the complaints behind it, and whether its group hinges on a threshold"},
     {"check": "price_position", "args": "price (dollars)", "returns": "how many posted prices here are lower, and the gap to the typical price"},
-    {"check": "new_arrivals", "args": "months (1 to 18)", "returns": "new drink-shop licenses nearby in that many months, and how many our map search listed"},
+    {"check": "new_arrivals", "args": "months (1 to 18)", "returns": "new drink-shop licenses in the area's ZIP codes in that many months (coffee and juice bars included, so thin evidence about rivals), how many are for tea, and how many our map search listed"},
     {"check": "calendar", "args": "days_ahead (1 to 30)", "returns": "dated events in that many days, with their dates"},
 ]
 CHECKS = [m["check"] for m in MENU]
@@ -43,10 +43,11 @@ CHECKS = [m["check"] for m in MENU]
 TOPICS = (("busy_", "hours:late_night"), ("said_", "words"), ("price", "price"), ("new_licenses", "arrivals"), ("events_", "calendar"))
 
 
-def _fact(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=None, source=None, as_of=None) -> dict:
+def _fact(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=None, source=None, as_of=None,
+          role: str = "evidence") -> dict:
     about = next((topic for start, topic in TOPICS if fid.startswith(start)), "check")
     return {"id": fid, "value": value, "unit": unit, "n": n, "how_sure": how_sure, "source": source, "as_of": as_of,
-            "text": str(value) if text is None else str(text), "label": label, "about": about}
+            "text": str(value) if text is None else str(text), "label": label, "about": about, "role": role, "range": None}
 
 
 def _pick(table: list[dict], ids: list[str]) -> list[dict]:
@@ -94,7 +95,8 @@ def busy_share(run: dict, days=None, from_hour=None, to_hour=None) -> list[dict]
     sure = "Fair" if least >= 3 else "Thin"
     return [
         _fact(tag, avg, "percent of own peak", f"average busyness {span}, against each shop's own peak", f"{avg}%", most, sure, src, as_of),
-        _fact(f"{tag}_shops", least, "shops", f"fewest shops open with data in any of those hours ({span})", n=most, how_sure=sure, source=src, as_of=as_of),
+        _fact(f"{tag}_shops", least, "shops", f"fewest shops open with data in any of those hours ({span})", n=most, how_sure=sure, source=src, as_of=as_of,
+              role="context"),
         _fact("busy_week_average", all_week, "percent of own peak", "average busyness across every open hour of the week, against each shop's own peak",
               f"{all_week}%", busy.get("shops_with_data"), "Fair" if (busy.get("shops_with_data") or 0) >= 3 else "Thin", src, as_of),
     ]
@@ -156,7 +158,7 @@ def mentions(run: dict, theme=None, terms=None, sentiment="any") -> list[dict]:
     as_of = run.get("as_of") or run.get("snapshot_date")
     return [
         _fact(tag, len(hits), "reviews", f"reviews that say {what}", n=total, how_sure=sure, source=src, as_of=as_of),
-        _fact(f"{tag}_of", total, "reviews", "reviews searched", n=total, how_sure="Strong", source=src, as_of=as_of),
+        _fact(f"{tag}_of", total, "reviews", "reviews searched", n=total, how_sure="Strong", source=src, as_of=as_of, role="context"),
         _fact(f"{tag}_shops", shops, "shops", f"read shops with a review that says {what}", n=read, how_sure=sure, source=src, as_of=as_of),
     ]
 
@@ -197,8 +199,10 @@ def price_position(run: dict, price=None) -> list[dict]:
     side = "under" if gap < 0 else "over"
     return [
         _fact(f"{tag}_below", below, "prices", f"like-for-like posted prices here that are lower than {facts_table.dollars(price)}", n=len(entries), how_sure=sure, source=facts_table.SRC_MENUS, as_of=as_of),
-        _fact("prices_found", len(entries), "prices", "shops with a like-for-like posted price: the same drink at a regular size", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of),
-        _fact("prices_own_menu", own, "prices", "of those, prices from a shop's own menu rather than a delivery app", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of),
+        _fact("prices_found", len(entries), "prices", "shops with a like-for-like posted price: the same drink at a regular size", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of,
+              role="context"),
+        _fact("prices_own_menu", own, "prices", "of those, prices from a shop's own menu rather than a delivery app", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of,
+              role="context"),
         _fact(f"{tag}_gap", abs(gap), "dollars", f"how far {facts_table.dollars(price)} is {side} the typical price here", facts_table.dollars(abs(gap)), len(entries), sure, facts_table.SRC_MENUS, as_of),
         *_pick(facts_table.build(run), ["typical_price"]),
     ]
@@ -213,12 +217,9 @@ def new_arrivals(run: dict, months=None) -> list[dict]:
     today = facts_table.as_date(run.get("as_of") or run.get("snapshot_date")) or date.today()
     since = (today - timedelta(days=round(365 * months / 12))).isoformat()
     rows = [r for r in arrivals.get("arrivals") or [] if (r.get("license_start_date") or "") >= since]
-    src = f"{arrivals.get('source') or 'Seattle business licenses'} (a chain's new location may not get a new license)"
-    tag, as_of = f"new_licenses_{months}m", arrivals.get("fetched_at")
-    return [
-        _fact(tag, len(rows), "licenses", f"new drink-shop licenses nearby in the last {months} months", n=len(rows), how_sure="Fair", source=src, as_of=as_of),
-        _fact(f"{tag}_on_map", sum(1 for r in rows if r.get("on_maps")), "licenses", "of those, shops our map search listed", n=len(rows), how_sure="Fair", source=src, as_of=as_of),
-    ]
+    return [_fact(x["id"], x["value"], x["unit"], x["label"], n=x["n"], how_sure=x["how_sure"], source=x["source"],
+                  as_of=arrivals.get("fetched_at"))
+            for x in facts_table.license_facts(rows, f"new_licenses_{months}m", f"in the last {months} months", arrivals.get("source"))]
 
 
 def calendar(run: dict, days_ahead=None) -> list[dict]:

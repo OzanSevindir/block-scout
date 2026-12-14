@@ -3,7 +3,7 @@
 build(run) reads a run's saved stages (signals first; the strategy's price and the money check when they are
 there) and returns a list of facts:
 
-    {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about"}
+    {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"}
 
   id        the name copy uses for the number: a {slot} in the plain block is a fact id.
   value     the number itself (or an ISO date, or a clock time).
@@ -15,6 +15,10 @@ there) and returns a list of facts:
   as_of     the date the data was collected.
   about     the topic the fact belongs to ("hours:late_night", "theme:taste", "price", "money" ...). A reason
             makes one claim: its number and its proof have the same topic.
+  role      evidence or context. Context is a total or a denominator ("of {hours_shops} shops", reviews read):
+            it frames a number and proves nothing by itself, so doubt about a hunch does not spread through it.
+  range     for an effect (stars that go with a complaint, or with praise): its likely range, {"low", "high"}.
+            An effect is clear of zero when the low end is above zero. None for every other fact.
 
 Copy never types a number: it names a fact, and Python fills it in. The verdict and the reasons may rest
 only on Strong or Fair facts (weak_ids lists the Thin ones). Works on a raw run and on a public sample alike.
@@ -41,6 +45,11 @@ SRC_ALL_REVIEWS = "every Google and Yelp review we read"
 SRC_MENUS = "menu pages"
 SRC_MONEY = "money check, default inputs"
 SRC_CALENDAR = "public calendar"
+ROLES = ("evidence", "context")
+LICENSE_CAVEAT = "by ZIP code, coffee and juice bars included; a chain's new location may not get a new license"
+# A license count is a stand-in for new rivals, not a count of them (see LICENSE_CAVEAT): thin evidence.
+# A license matched to a shop our map search listed is a rival that did open.
+LICENSE_LEVEL, MATCHED_LICENSE_LEVEL = "Thin", "Fair"
 
 
 # ---------- small formatters (the same rules the report uses) ----------
@@ -161,13 +170,18 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
 
     topic = ["crowd"]          # the topic of the facts being added: set before each block below
 
-    def put(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=None, source=None, about=None) -> None:
+    def put(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=None, source=None, about=None,
+            role: str = "evidence", rng: dict | None = None) -> None:
         if value is None or fid in seen:
             return
         seen.add(fid)
         out.append({"id": fid, "value": value, "unit": unit, "n": n, "how_sure": how_sure, "source": source,
                     "as_of": as_of, "text": str(value) if text is None else str(text), "label": label,
-                    "about": about or topic[0]})
+                    "about": about or topic[0], "role": role, "range": effect_range(rng)})
+
+    def frame(fid: str, value, unit: str, label: str, **kw) -> None:
+        """A total or a denominator: context, not evidence."""
+        put(fid, value, unit, label, role="context", **kw)
 
     def share(fid: str, value, label: str, n=None, how_sure=None, source=SRC_REVIEWS, about=None) -> None:
         if value is not None:
@@ -175,27 +189,27 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
 
     # the area and what we read: counts of everything, nothing sampled
     crowd = level("crowd", "Strong")
-    put("shops_in_area", len(universe), "shops", "shops of this kind inside the area", n=len(universe), how_sure=crowd, source=SRC_MAPS)
-    put("shops_listed", len(listed), "shops", "shops the map search listed, nearby ones included", n=len(listed), how_sure="Strong", source=SRC_MAPS)
-    put("shops_nearby", len(listed) - len(universe), "shops", "listed shops outside the area's edge", n=len(listed), how_sure="Strong", source=SRC_MAPS)
+    frame("shops_in_area", len(universe), "shops", "shops of this kind inside the area", n=len(universe), how_sure=crowd, source=SRC_MAPS)
+    frame("shops_listed", len(listed), "shops", "shops the map search listed, nearby ones included", n=len(listed), how_sure="Strong", source=SRC_MAPS)
+    frame("shops_nearby", len(listed) - len(universe), "shops", "listed shops outside the area's edge", n=len(listed), how_sure="Strong", source=SRC_MAPS)
     topic[0] = "reading"
-    put("shops_read", len(profs), "shops", "shops whose reviews we read", n=len(profs), how_sure="Strong", source=SRC_ALL_REVIEWS)
-    put("reviews_read", reviews_read, "reviews", "reviews we read in all", n=reviews_read, how_sure="Strong", source=SRC_ALL_REVIEWS)
-    put("reviews_counted", basis.get("text_reviews") or reviews_read, "reviews",
-        "reviews inside the shops' review windows, which market numbers count", n=basis.get("text_reviews") or reviews_read,
-        how_sure="Strong", source=SRC_REVIEWS)
-    put("visit_reviews", basis.get("visit_reviews"), "reviews",
-        "reviews of 20 words or more inside the windows: what a rate per 100 reviews counts", n=basis.get("visit_reviews"),
-        how_sure="Strong", source=SRC_REVIEWS)
+    frame("shops_read", len(profs), "shops", "shops whose reviews we read", n=len(profs), how_sure="Strong", source=SRC_ALL_REVIEWS)
+    frame("reviews_read", reviews_read, "reviews", "reviews we read in all", n=reviews_read, how_sure="Strong", source=SRC_ALL_REVIEWS)
+    frame("reviews_counted", basis.get("text_reviews") or reviews_read, "reviews",
+          "reviews inside the shops' review windows, which market numbers count", n=basis.get("text_reviews") or reviews_read,
+          how_sure="Strong", source=SRC_REVIEWS)
+    frame("visit_reviews", basis.get("visit_reviews"), "reviews",
+          "reviews of 20 words or more inside the windows: what a rate per 100 reviews counts", n=basis.get("visit_reviews"),
+          how_sure="Strong", source=SRC_REVIEWS)
 
     # hours
     topic[0] = "hours:late_night"
     late, reporting, _ = weeknights_late(sig)
     hours = level("hours:late_night", "Strong")
-    put("late_hour", LATE_HOUR, "time", "the hour after which a shop counts as open late", how_sure="Strong", source=SRC_HOURS)
+    frame("late_hour", LATE_HOUR, "time", "the hour after which a shop counts as open late", how_sure="Strong", source=SRC_HOURS)
     put("late_weeknight", late, "shops", f"shops open past {LATE_HOUR} on a typical weeknight", n=reporting, how_sure=hours, source=SRC_HOURS)
     put("late_weekend", weekend_late(sig), "shops", f"shops open past {LATE_HOUR} on a Friday or Saturday", n=reporting, how_sure=hours, source=SRC_HOURS)
-    put("hours_shops", reporting, "shops", "shops with posted hours", n=reporting, how_sure=hours, source=SRC_HOURS)
+    frame("hours_shops", reporting, "shops", "shops with posted hours", n=reporting, how_sure=hours, source=SRC_HOURS)
 
     # ratings
     topic[0] = "crowd"
@@ -230,7 +244,7 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     topic[0] = "menu"
     diet = (claims.get("menu:diet") or {}).get("raw")
     if diet:
-        put("menus_checked", diet["menus"], "menus", "menus we checked", n=diet["menus"], how_sure=level("menu:diet"), source=SRC_MENUS)
+        frame("menus_checked", diet["menus"], "menus", "menus we checked", n=diet["menus"], how_sure=level("menu:diet"), source=SRC_MENUS)
         put("menus_with_dairy_free", diet["menus"] - diet["menus_without"], "menus", "menus that offer a dairy-free milk",
             n=diet["menus"], how_sure=level("menu:diet"), source=SRC_MENUS)
 
@@ -240,7 +254,7 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
         t, short = slug(SHORT.get(theme, theme)), SHORT.get(theme, theme)
         bad, good, n = level(f"theme:{theme}"), level(f"love:{theme}"), tt.get("mentions")
         topic[0], love = f"theme:{theme}", f"love:{theme}"
-        put(f"{t}_shops", tt.get("shops_with_data"), "shops", f"read shops with enough comments on {short} to judge", n=n, how_sure=bad, source=SRC_REVIEWS)
+        frame(f"{t}_shops", tt.get("shops_with_data"), "shops", f"read shops with enough comments on {short} to judge", n=n, how_sure=bad, source=SRC_REVIEWS)
         put(f"{t}_complaint_shops", tt.get("shops_complaining"), "shops", f"read shops where {short} is a frequent complaint", n=n, how_sure=bad, source=SRC_REVIEWS)
         put(f"{t}_praise_shops", tt.get("shops_praising"), "shops", f"read shops where {short} is praised often", n=n, how_sure=good, source=SRC_REVIEWS,
             about=love)
@@ -252,15 +266,17 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
         if cost.get("stars_lost") is not None:
             sure, rng = cost.get("level") or level(f"stake:{theme}"), cost.get("stars_lost_range_90") or {}
             put(f"{t}_stars_lost", cost["stars_lost"], "stars", f"fewer stars that go with a complaint about {short}",
-                one_place(cost["stars_lost"]), cost.get("complaints"), sure, SRC_ALL_REVIEWS)
+                one_place(cost["stars_lost"]), cost.get("complaints"), sure, SRC_ALL_REVIEWS, rng=rng)
             if rng:
-                put(f"{t}_stars_lost_low", rng["low"], "stars", f"low end of the likely range for {short}", one_place(rng["low"]), cost.get("complaints"), sure, SRC_ALL_REVIEWS)
-                put(f"{t}_stars_lost_high", rng["high"], "stars", f"high end of the likely range for {short}", one_place(rng["high"]), cost.get("complaints"), sure, SRC_ALL_REVIEWS)
-            put(f"{t}_complaints", cost.get("complaints"), "reviews", f"reviews we read that complain about {short}", n=cost.get("complaints"),
-                how_sure=sure, source=SRC_ALL_REVIEWS)
+                put(f"{t}_stars_lost_low", rng["low"], "stars", f"low end of the likely range for {short}", one_place(rng["low"]),
+                    cost.get("complaints"), sure, SRC_ALL_REVIEWS, rng=rng)
+                put(f"{t}_stars_lost_high", rng["high"], "stars", f"high end of the likely range for {short}", one_place(rng["high"]),
+                    cost.get("complaints"), sure, SRC_ALL_REVIEWS, rng=rng)
+            frame(f"{t}_complaints", cost.get("complaints"), "reviews", f"reviews we read that complain about {short}", n=cost.get("complaints"),
+                  how_sure=sure, source=SRC_ALL_REVIEWS)
         if cost.get("praise_lift") is not None:
             put(f"{t}_praise_lift", cost["praise_lift"], "stars", f"more stars that go with praise for {short}", one_place(cost["praise_lift"]),
-                cost.get("praise_mentions"), cost.get("praise_level"), SRC_ALL_REVIEWS, about=love)
+                cost.get("praise_mentions"), cost.get("praise_level"), SRC_ALL_REVIEWS, about=love, rng=cost.get("praise_lift_range_90"))
 
     # who comes
     topic[0] = "who"
@@ -282,20 +298,17 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     check = busy.get("late_check") or {}
     busy_src = f"{busy.get('source') or 'Google popular times'}: {extras.BUSY_LABEL}"
     busy_level = "Fair" if (busy.get("shops_with_data") or 0) >= 3 else "Thin"
-    put("busy_shops", busy.get("shops_with_data"), "shops", "shops with busy-hours data", n=busy.get("shops_in_area"), how_sure="Strong", source=busy_src)
+    frame("busy_shops", busy.get("shops_with_data"), "shops", "shops with busy-hours data", n=busy.get("shops_in_area"), how_sure="Strong", source=busy_src)
     late_shops = len(check.get("shops") or [])
     if check.get("average") is not None and late_shops:
         put("late_busy_share", check["average"], "percent of own peak", "how busy late shops are from 9 PM to close, against their own peak",
             f"{check['average']}%", late_shops, "Fair" if late_shops >= 3 else "Thin", busy_src)
-        put("late_busy_shops", late_shops, "shops", "late shops with busy-hours data", n=late_shops, how_sure=busy_level, source=busy_src)
+        frame("late_busy_shops", late_shops, "shops", "late shops with busy-hours data", n=late_shops, how_sure=busy_level, source=busy_src)
     arrivals = sig.get("new_arrivals") or {}
     topic[0] = "arrivals"
     if arrivals:
-        src = f"{arrivals.get('source') or 'Seattle business licenses'} (a chain's new location may not get a new license)"
-        rows = arrivals.get("arrivals") or []
-        put("new_licenses", len(rows), "licenses", "new drink-shop licenses nearby in the last 18 months", n=len(rows), how_sure="Fair", source=src)
-        put("new_licenses_on_map", sum(1 for r in rows if r.get("on_maps")), "licenses", "of those, shops our map search listed",
-            n=len(rows), how_sure="Fair", source=src)
+        for x in license_facts(arrivals.get("arrivals") or [], "new_licenses", "in the last 18 months", arrivals.get("source")):
+            put(x["id"], x["value"], x["unit"], x["label"], n=x["n"], how_sure=x["how_sure"], source=x["source"])
 
     # the calendar and the report's week
     for ev in sig.get("calendar_next_30d") or []:
@@ -315,13 +328,44 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     topic[0] = "week"
     for i in range(7):
         day = today + timedelta(days=i)
-        put(f"day_{i + 1}", day.isoformat(), "date", f"day {i + 1} of the report's week", md(day), how_sure="Strong", source="the snapshot date")
+        frame(f"day_{i + 1}", day.isoformat(), "date", f"day {i + 1} of the report's week", text=md(day), how_sure="Strong", source="the snapshot date")
 
     for x in extra or []:
         if x.get("id") and x["id"] not in seen:
             seen.add(x["id"])
             out.append(x)
     return out
+
+
+def effect_range(rng: dict | None) -> dict | None:
+    """An effect's likely range as {"low", "high"}, or None."""
+    if not rng or rng.get("low") is None or rng.get("high") is None:
+        return None
+    return {"low": rng["low"], "high": rng["high"]}
+
+
+def clear_of_zero(fact: dict) -> bool | None:
+    """For an effect: True when its whole likely range is above zero. None for a fact that is not an effect."""
+    rng = fact.get("range")
+    return None if not rng else rng["low"] > 0
+
+
+def is_evidence(fact: dict) -> bool:
+    """Context (a total or a denominator) frames a number; everything else is evidence."""
+    return fact.get("role", "evidence") != "context"
+
+
+def license_facts(rows: list[dict], tag: str, span: str, source: str | None) -> list[dict]:
+    """Facts about a list of new drink-shop licenses: all of them, the tea ones, and those matched to a listed shop.
+    The counts are a stand-in for new rivals, so they are thin evidence; a matched license is a shop that opened."""
+    src = f"{source or 'Seattle business licenses'} ({LICENSE_CAVEAT})"
+    count = extras.license_counts(rows)
+
+    def one(fid, value, label, sure):
+        return {"id": fid, "value": value, "unit": "licenses", "label": label, "n": len(rows), "how_sure": sure, "source": src}
+    return [one(tag, count["total"], f"new drink-shop licenses nearby {span}, coffee and juice bars included", LICENSE_LEVEL),
+            one(f"{tag}_tea", count["tea"], f"of those, licenses for tea or boba (by trade name, or matched to a listed shop) {span}", LICENSE_LEVEL),
+            one(f"{tag}_on_map", count["on_map"], f"of those, shops our map search listed {span}", MATCHED_LICENSE_LEVEL)]
 
 
 def by_id(table: list[dict]) -> dict[str, dict]:
@@ -339,9 +383,16 @@ def weak_ids(table: list[dict]) -> set[str]:
 
 
 def brief(table: list[dict]) -> list[dict]:
-    """The table as Claude is shown it: what each fact is, its value as it will be printed, its topic and how sure we are."""
-    return [{"id": x["id"], "is": x["label"], "reads": x["text"], "n": x["n"], "how_sure": x["how_sure"], "about": x.get("about")}
-            for x in table]
+    """The table as Claude is shown it: what each fact is, its value as it will be printed, its topic, how sure we
+    are, whether it is evidence or context, and, for an effect, its likely range."""
+    out = []
+    for x in table:
+        row = {"id": x["id"], "is": x["label"], "reads": x["text"], "n": x["n"], "how_sure": x["how_sure"],
+               "about": x.get("about"), "role": x.get("role", "evidence")}
+        if x.get("range"):
+            row["range"] = {**x["range"], "clear_of_zero": clear_of_zero(x)}
+        out.append(row)
+    return out
 
 
 MONEY_FACTS = ("drink_margin", "late_hour_drinks", "staff_only_drinks")      # what a keep-or-stop rule can be measured against

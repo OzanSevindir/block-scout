@@ -1195,6 +1195,8 @@ TRIAL_WORDS = re.compile(r"\b(try|trial|test|tests|testing|pilot)\b", re.I)
 DOUBT_WORDS = re.compile(r"\b(test|trial|try|unproven|thin|thinly|small sample|before you commit|uncertain|unclear|not settled)\b", re.I)
 PRICED_BELOW = re.compile(r"\b(under|below|beneath|less than|lower than|cheaper|undercuts?)\b", re.I)
 VERDICT_LEAD = {"go": "Yes: ", "go_with_twist": "Yes, if you ", "no_go": "Not yet: "}
+MAX_VERDICT_CLAUSES = 3               # the verdict stays punchy: what does not make the cut goes to the recipe
+REPLY_ABOUT = "reply:owner_replies"
 STANCE_LABEL = {"commit": "Do this", "test": "Test this first"}
 
 
@@ -1211,16 +1213,26 @@ def verdict_from_clauses(code: str | None, clauses: list[dict]) -> str:
     return (lead + body if lead else cap(body)) + "."
 
 
+def reply_play(f: Facts) -> str | None:
+    """The plan's play about replying to reviews, as the recipe names it ("9"), or None when the plan has none."""
+    for p in f.strat.get("win_plays") or []:
+        if p.get("play_id") is not None and PLAY_ABOUT.get(p["play_id"]) == REPLY_ABOUT:
+            return str(p["play_id"])
+    return None
+
+
 def test_only_facts(f: Facts, table: list[dict] | None = None) -> dict[str, str]:
-    """{fact id: why} for facts a verdict may lean on only as a trial: facts a hunch that did not hold leaned on,
-    stars at stake whose range reaches zero, and the count behind a group that hinges on its threshold."""
+    """{fact id: why} for facts a verdict may lean on only as a trial: evidence a hunch that did not hold leaned
+    on, stars at stake whose range reaches zero, and the count behind a group that hinges on its threshold.
+    Context facts (totals and denominators such as hours_shops) do not spread a hunch's doubt: only evidence does."""
     table = fact_table(f) if table is None else table
-    known, out = {x["id"] for x in table}, {}
+    by_id = fact_book.by_id(table)
+    known, out = set(by_id), {}
     for h in (fact_book.stage(f.doc, "hunches") or {}).get("hunches") or []:
         if h.get("verdict") != "holds":
             ruling = "mixed" if h.get("verdict") == "mixed" else "did not hold"
-            for fid in set(h.get("fact_ids") or []) | set(SLOT.findall(h.get("hunch") or "")):
-                if fid in known:
+            for fid in sorted(set(h.get("fact_ids") or []) | set(SLOT.findall(h.get("hunch") or ""))):
+                if fid in known and fact_book.is_evidence(by_id[fid]):
                     out.setdefault(fid, f"hunch {h['id']} leans on it and was ruled {ruling}")
     for theme, row in f.stake.items():
         t, rng = slug(SHORT.get(theme, theme)), row.get("stars_lost_range_90") or {}
@@ -1300,8 +1312,9 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
     clauses = plain.get("verdict_clauses")
     if clauses is not None:
         limits = test_only_facts(f, table)
-        if not 1 <= len(clauses) <= 4:
-            out.append(f"plain.verdict_clauses: needs 1 to 4 clauses, has {len(clauses)}")
+        if not 1 <= len(clauses) <= MAX_VERDICT_CLAUSES:
+            out.append(f"plain.verdict_clauses: needs 1 to {MAX_VERDICT_CLAUSES} clauses, has {len(clauses)}; keep the ones "
+                       "the plan turns on and move the rest to the recipe")
         for i, c in enumerate(clauses):
             ids, where = list(c.get("fact_ids") or []), f"plain.verdict_clauses[{i}]"
             missing = [x for x in ids if x not in by_id]
@@ -1337,6 +1350,12 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
                 if same and DOUBT_WORDS.search(text):
                     out.append(f"plain.watch_outs[{i}]: doubts what the verdict commits to (\"{c.get('text')}\"); "
                                "make that clause a test, or drop the doubt")
+
+        # replying to reviews: in the verdict, or the first step of the recipe
+        replies, steps = reply_play(f), plain.get("recipe") or []
+        in_verdict = any(by_id[x].get("about") == REPLY_ABOUT for c in clauses for x in c.get("fact_ids") or [] if x in by_id)
+        if replies and steps and not in_verdict and str(steps[0].get("play")) != replies:
+            out.append(f"plain.recipe: replying to reviews is not in the verdict, so play {replies} must be the first step")
 
     # the price tip follows the price rule
     ours, typical = by_id.get("our_price"), by_id.get("typical_price")
@@ -2349,10 +2368,9 @@ def how_it_works(f: Facts) -> HowItWorks:
     lines = [CostLine(step=COST_STEPS.get(r["stage"], cap(r["stage"].replace("_", " "))), model=r["model"], calls=r["calls"],
                       input_tokens=r["input_tokens"], output_tokens=r["output_tokens"], cost_usd=r.get("cost_usd"))
              for r in receipt.get("stages") or []]
-    note = ("What Claude's steps would cost at list prices. Tokens are estimated from the length of the text. "
-            "Thinking is billed as output and is not counted, so a real run costs more."
-            if receipt.get("tokens_estimated") else
-            "What Claude's steps would cost at list prices. Thinking is billed as output and is not counted, so a real run costs more.")
+    note = ("What Claude's steps would cost at list prices for one clean run, each step asked once. "
+            + ("Tokens are estimated from the length of the text. " if receipt.get("tokens_estimated") else "")
+            + "Thinking is billed as output and is not counted, so a real run costs more.")
     return HowItWorks(steps=HOW_STEPS, cost=CostReceipt(
         available=bool(lines), label=COST_LABEL, note=note if lines else "Not recorded for this run.", lines=lines,
         input_tokens=receipt.get("input_tokens") or 0, output_tokens=receipt.get("output_tokens") or 0,

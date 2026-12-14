@@ -8,8 +8,30 @@
  "acs_vintage": "5Y24",
  "acs_vintage_means": "5Y24 is the American Community Survey 5-year estimates ending in 2024",
  "downloaded": "2026-12-13",
- "features": 95,
  "crs": "EPSG:4326 (WGS84)",
+ "note": "The City makes no representation or warranty as to its accuracy.",
+ "features": 85,
  "file": "seattle_neighborhoods_top50_acs.geojson",
- "note": "The City makes no representation or warranty as to its accuracy."
+ "trimmed": {
+  "from_features": 95,
+  "from_points": 130881,
+  "to_points": 4318,
+  "fields_kept": [
+   "NEIGH_NO",
+   "NEIGH_NAME",
+   "NEIGH_TYPE",
+   "NEIGH_SUB_TYPE",
+   "AREA_SQMI",
+   "ACS_VINTAGE",
+   "TOTAL_POPULATION",
+   "TOTAL_HOUSEHOLDS",
+   "Working_Age_Adults_18_64",
+   "Median_Age",
+   "PER_CAPITA_INCOME",
+   "HH_INCOME_100K_MORE_PERC"
+  ],
+  "features_kept": "Community Reporting Areas, urban centers and regional centers",
+  "geometry": "each ring simplified to about 10 m (Douglas-Peucker), coordinates to 6 decimals",
+  "full_layer": "python tools/fetch_neighborhoods.py downloads it again"
+ }
 }

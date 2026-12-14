@@ -22,7 +22,7 @@ import facts  # noqa: E402
 import plays  # noqa: E402
 from test_analyze import TODAY, fixture  # noqa: E402
 
-FIELDS = {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about"}
+FIELDS = {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"}
 
 
 def scored() -> dict:
@@ -108,7 +108,48 @@ class FactsTableTest(unittest.TestCase):
 
     def test_brief_is_what_claude_is_shown(self):
         row = facts.brief(self.table)[0]
-        self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure", "about"})
+        self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure", "about", "role"})
+        effects = [r for r in facts.brief(self.table) if "range" in r]
+        self.assertTrue(effects)
+        for r in effects:                                                    # an effect is shown with its range and whether it clears zero
+            self.assertEqual(set(r["range"]), {"low", "high", "clear_of_zero"})
+            self.assertEqual(r["range"]["clear_of_zero"], r["range"]["low"] > 0)
+
+    def test_every_fact_is_evidence_or_context(self):
+        for x in self.table:
+            self.assertIn(x["role"], facts.ROLES, x["id"])
+        context = {x["id"] for x in self.table if not facts.is_evidence(x)}
+        # totals and denominators frame a number; they prove nothing by themselves
+        for fid in ("shops_in_area", "shops_listed", "shops_read", "reviews_read", "reviews_counted", "hours_shops", "late_hour", "day_1"):
+            self.assertIn(fid, context)
+        for fid in ("late_weeknight", "late_weekend", "popular_shops", "typical_stars", "reply_share"):
+            self.assertNotIn(fid, context)
+        for x in self.table:
+            if x["id"].endswith(("_stars_lost", "_praise_lift", "_complaint_shops", "_share_of_reviews")):
+                self.assertTrue(facts.is_evidence(x), x["id"])
+            if x["id"].endswith("_complaints") or (x["id"].endswith("_shops") and x["about"].startswith("theme:") and "_complaint_" not in x["id"] and "_praise_" not in x["id"]):
+                self.assertFalse(facts.is_evidence(x), x["id"])              # the n behind an estimate, the shops with data
+        self.assertTrue(facts.is_evidence({"id": "an_older_fact_with_no_role"}))          # a fact saved before roles: evidence
+
+    def test_only_an_effect_has_a_range(self):
+        for x in self.table:
+            is_effect = x["id"].endswith(("_stars_lost", "_stars_lost_low", "_stars_lost_high", "_praise_lift"))
+            self.assertEqual(x["range"] is not None, is_effect, x["id"])
+            self.assertEqual(facts.clear_of_zero(x), None if not is_effect else x["range"]["low"] > 0, x["id"])
+        self.assertIsNone(facts.effect_range({"low": None, "high": 1.0}))
+        self.assertTrue(facts.clear_of_zero({"range": {"low": 0.1, "high": 0.9}}))
+        self.assertFalse(facts.clear_of_zero({"range": {"low": 0.0, "high": 0.9}}))       # reaching zero is not clear of it
+        self.assertFalse(facts.clear_of_zero({"range": {"low": -0.4, "high": 1.6}}))
+
+    def test_a_license_count_is_thin_evidence_about_rivals(self):
+        rows = [{"trade_name": "THE ALLEY UW", "on_maps": True}, {"trade_name": "MINA'S MATCHA", "on_maps": False},
+                {"trade_name": "MOKA & CO", "on_maps": False}, {"trade_name": "MUDDY WATERS", "on_maps": False}]
+        got = {x["id"]: x for x in facts.license_facts(rows, "new_licenses", "in the last 18 months", "Seattle open data")}
+        self.assertEqual({k: (v["value"], v["how_sure"]) for k, v in got.items()},
+                         {"new_licenses": (4, "Thin"), "new_licenses_tea": (2, "Thin"), "new_licenses_on_map": (1, "Fair")})
+        for x in got.values():                                               # the caveat travels with every one of them
+            self.assertIn("coffee and juice bars included", x["source"])
+            self.assertIn("a chain's new location may not get a new license", x["source"])
 
     def test_every_fact_has_a_topic(self):
         self.assertEqual(self.by["late_weeknight"]["about"], "hours:late_night")

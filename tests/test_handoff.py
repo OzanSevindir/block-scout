@@ -185,6 +185,48 @@ class ReceiptTest(HandoffCase):
         unknown = llm.receipt([{**log[0], "model": "some-other-model"}])
         self.assertIsNone(unknown["stages"][0]["cost_usd"])                 # no price list, no invented price
 
+    def test_the_receipt_covers_one_clean_run(self):
+        call = lambda stage, tokens, subject=None, model="claude-sonnet-5-5": {  # noqa: E731
+            "stage": stage, "model": model, "effort": "low", "input_tokens": tokens, "output_tokens": 0, "estimated": True,
+            "cached": False, "subject": subject}
+        log = [call("tagging", 100, "Shop A"), call("tagging", 200, "Shop B"), call("tagging", 400, "Shop Gone"),
+               call("menu", 10, "Shop A"), call("menu", 20, "Shop Gone"),
+               call("tagging", 150, "Shop A"),                               # asked again at higher effort: the last ask counts
+               call("judge", 1000, model="claude-opus-5-5"), call("judge", 1100, model="claude-opus-5-5"),      # a ruling sent back once
+               call("write_plain", 5000, model="claude-opus-5-5"), call("write_plain", 5200, model="claude-opus-5-5"),
+               call("write_plain", 5300, model="claude-opus-5-5")]
+        clean = llm.clean_run(log, {"Shop A", "Shop B"})
+        self.assertEqual(sorted((e["stage"], e["subject"], e["input_tokens"]) for e in clean),
+                         [("judge", None, 1100), ("menu", "Shop A", 10), ("tagging", "Shop A", 150), ("tagging", "Shop B", 200),
+                          ("write_plain", None, 5300)])
+        r = llm.receipt(log, {"Shop A", "Shop B"})
+        self.assertEqual({x["stage"]: x["calls"] for x in r["stages"]}, {"tagging": 2, "menu": 1, "judge": 1, "write_plain": 1})
+        self.assertEqual((r["calls"], r["calls_left_out"], r["input_tokens"]), (5, 6, 6760))
+        self.assertIn("one clean run", r["covers"])
+        self.assertEqual(len(llm.clean_run(log)), 7)                         # with no read set given, every shop's last ask stays
+        old = [{k: v for k, v in e.items() if k != "subject"} for e in log[:3]]            # a log from before shops were named
+        self.assertEqual(len(llm.clean_run(old, {"Shop A"})), 3)             # an unnamed per-shop call is kept, never guessed away
+
+    def test_an_older_logs_per_shop_calls_are_named_from_their_requests(self):
+        system, schema = "Tag these reviews.", {"type": "object"}
+        prompts = {"Shop A": "Business: Shop A\nReviews: one", "Shop Gone": "Business: Shop Gone\nReviews: one two three four five"}
+        for shop, prompt in prompts.items():
+            with self.assertRaises(llm.HandoffPending) as waiting:
+                llm.json_call(system, prompt, schema, model="claude-sonnet-5-5", effort="low", stage="tagging")
+            with open(waiting.exception.request_path.replace(".request.json", ".answer.json"), "w", encoding="utf-8") as f:
+                json.dump({"shop": shop}, f)
+        mark = len(llm.usage_log)
+        for prompt in prompts.values():
+            llm.json_call(system, prompt, schema, model="claude-sonnet-5-5", effort="low", stage="tagging")
+        log = [{k: v for k, v in e.items() if k != "subject"} for e in llm.usage_log[mark:]]
+        log.append({"stage": "tagging", "model": "claude-sonnet-5-5", "effort": "low", "input_tokens": 7, "output_tokens": 7,
+                    "estimated": True, "cached": False})                    # no request of that size: stays unnamed
+        saved = {"usage_log": log, "stages": {"profiles": {"data": [{"place": {"name": "Shop A"}}]}}}
+        self.assertEqual(block_scout.name_shop_calls(saved), 2)
+        self.assertEqual([e.get("subject") for e in log], ["Shop A", "Shop Gone", None])
+        r = block_scout._receipt(saved)
+        self.assertEqual((r["calls"], r["calls_left_out"]), (2, 1))          # Shop Gone is not read any more
+
 
 class FixedDate(date):
     """The engine's clock, held at the fixture's day."""
@@ -260,7 +302,7 @@ class FakeClaude:
         self.answers = {k: list(v) for k, v in answers.items()}
         self.prompts: dict[str, list[str]] = {}
 
-    def __call__(self, tag, system, prompt, schema, model, effort, max_tokens, refresh=False):
+    def __call__(self, tag, system, prompt, schema, model, effort, max_tokens, refresh=False, subject=None):
         self.prompts.setdefault(tag, []).append(prompt)
         answer = self.answers[tag].pop(0)
         errors = llm.schema_errors(answer, schema)
@@ -274,8 +316,8 @@ def check(name, **args):
     return {**base, **args}
 
 
-def hunch(text, checks, if_fails="If this fails, the plan changes by closing at the usual hour."):
-    return {"hunch": text, "why_it_matters": "The plan leans on it.", "checks": checks, "if_fails": if_fails}
+def hunch(text, checks, if_fails="If this fails, the plan changes by closing at the usual hour.", claim="other"):
+    return {"hunch": text, "why_it_matters": "The plan leans on it.", "claim": claim, "checks": checks, "if_fails": if_fails}
 
 
 @unittest.skipUnless(ENGINE, "engine dependencies not installed")
@@ -358,6 +400,58 @@ class HunchTest(unittest.TestCase):
         self.assertNotIn("{", first["sentence_filled"] + first["hunch_filled"])
         with self.assertRaises(RuntimeError):
             self.judged([invented, invented])
+
+    def test_a_hunch_about_an_effect_needs_a_stars_check(self):
+        bad = self.good()
+        bad["hunches"][1]["claim"] = "an effect"                             # tested with mentions only
+        with mock.patch.object(block_scout, "_claude", FakeClaude(hunches=[bad, self.good()])) as fake:
+            out = block_scout.hunches("bubble tea", "Test District", self.saved, self.table)
+        self.assertIn('hunch 2: its claim is "an effect", so it needs a stars_at_stake check', fake.prompts["hunches"][1])
+        self.assertEqual([h["claim"] for h in out], ["other", "other", "other"])
+
+    def test_what_can_and_cannot_hold(self):
+        fact = lambda fid, sure, role="evidence", rng=None: {"id": fid, "how_sure": sure, "role": role, "range": rng}  # noqa: E731
+        by_id = {x["id"]: x for x in (
+            fact("late_weeknight", "Strong"), fact("hours_shops", "Strong", "context"), fact("late_mentions", "Thin"),
+            fact("thin_total", "Thin", "context"), fact("new_licenses_6m", "Thin"),
+            fact("service_stars_lost", "Fair", rng={"low": 0.9, "high": 1.8}), fact("waiting_stars_lost", "Fair", rng={"low": -0.4, "high": 1.6}),
+            fact("price_stars_lost", "Fair", rng={"low": -0.1, "high": 0.6}))}
+        why = lambda claim, ids, text="A hunch.", verdict="holds": block_scout.hold_problems(  # noqa: E731
+            {"id": "h1", "hunch": text, "claim": claim}, {"verdict": verdict, "fact_ids": ids}, by_id)
+        self.assertEqual(why("other", ["late_weeknight", "hours_shops"]), [])               # strong evidence, framed by a total
+        self.assertEqual(why("other", ["late_weeknight", "thin_total"]), [])                # a thin total is context: it does not count
+        thin = why("other", ["late_weeknight", "late_mentions"])
+        self.assertEqual(len(thin), 1)
+        self.assertIn("['late_mentions'] are thin evidence", thin[0])
+        self.assertIn("rule it mixed or doesn't hold", thin[0])
+        self.assertTrue(why("other", ["new_licenses_6m"]))                                   # the steady-rival-field ruling of E5b
+        self.assertTrue(any("thin evidence" in p for p in why("other", ["late_weeknight"], "Reviews ask for it: {late_mentions}.")))   # the hunch's own facts count too
+        self.assertTrue(any("cites no evidence" in p for p in why("other", ["hours_shops"])))
+        self.assertEqual(why("an effect", ["service_stars_lost"]), [])                       # the range stays clear of zero
+        zero = why("an effect", ["waiting_stars_lost", "late_weeknight"])
+        self.assertEqual(len(zero), 1)
+        self.assertIn("the likely range of ['waiting_stars_lost'] reaches zero", zero[0])
+        self.assertTrue(any("must cite it" in p for p in why("an effect", ["late_weeknight"])))   # an effect claimed, none cited
+        self.assertEqual(why("no effect", ["price_stars_lost"]), [])                         # "no clear effect" may rest on a range that reaches zero
+        for verdict in ("mixed", "doesn't hold"):                                            # the rule is about holding only
+            self.assertEqual(why("an effect", ["waiting_stars_lost", "late_mentions"], verdict=verdict), [])
+
+    def test_a_ruling_that_holds_on_thin_evidence_goes_back_with_the_reason(self):
+        thin = next(x["id"] for x in block_scout.facts.build(self.saved) if x["how_sure"] == "Thin" and x["role"] == "evidence")
+        held = {"rulings": [{"id": "h1", "verdict": "holds", "sentence": "Few shops stay open late, as {%s} shows." % thin,
+                             "fact_ids": [thin]},
+                            {"id": "h2", "verdict": "mixed", "sentence": "The reviews point both ways.", "fact_ids": ["shops_read"]},
+                            {"id": "h3", "verdict": "doesn't hold", "sentence": "Few reviews say so.", "fact_ids": ["reviews_counted"]}]}
+        fixed = copy.deepcopy(held)
+        fixed["rulings"][0]["verdict"] = "mixed"
+        out, fake = self.judged([held, fixed])
+        retry = fake.prompts["judge"][1]
+        self.assertIn(f"h1: cannot hold: ['{thin}'] are thin evidence", retry)
+        self.assertEqual(out["hunches"][0]["verdict"], "mixed")
+        self.assertIn('"role": "evidence"', fake.prompts["judge"][0])                        # the judge is shown each fact's role
+        self.assertIn('"claim": "other"', fake.prompts["judge"][0])
+        with self.assertRaises(RuntimeError):                                               # never accepted on the quiet
+            self.judged([held, held])
 
     def test_a_ruling_must_list_the_facts_it_uses_and_cover_every_hunch(self):
         short = {"rulings": [{"id": "h1", "verdict": "holds", "sentence": "Only {late_weeknight} shops stay open late. That is few.",
@@ -481,7 +575,7 @@ class SavedRunTest(unittest.TestCase):
                                 hunch("A price near {typical_price} is fine.", [check("price_position", price=6.0)])]}
         rulings = {"rulings": [{"id": "h1", "verdict": "mixed", "sentence": "Only {late_weeknight} of {hours_shops} shops stay open late.",
                                 "fact_ids": ["late_weeknight", "hours_shops"]},
-                               {"id": "h2", "verdict": "holds", "sentence": "Reviews raise it often.", "fact_ids": ["shops_read"]},
+                               {"id": "h2", "verdict": "holds", "sentence": "Reviews raise it often.", "fact_ids": ["typical_stars", "shops_read"]},
                                {"id": "h3", "verdict": "mixed", "sentence": "The typical price is {typical_price}.", "fact_ids": ["typical_price"]}]}
         plan = {"verdict": "go with a twist", "confidence": "medium", "positioning": "x",
                 "target_segment": {"segment": "s", "why": "w", "evidence": "e"},

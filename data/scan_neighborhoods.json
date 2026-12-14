@@ -1,0 +1,13 @@
+{
+ "note": "The neighborhoods the scan compares (python scan.py \"bubble tea\"). Edit freely. Each entry is matched to the City of Seattle neighborhood layer in data/: the same name first (a Community Reporting Area before an urban or regional center), else a reporting area that has the name as one of its parts. To settle a match by hand, add \"layer_name\" (the layer's own name) and, if needed, \"layer_type\" (\"CRA\" or \"CNTR\").",
+ "neighborhoods": [
+  {"name": "University District"},
+  {"name": "Capitol Hill"},
+  {"name": "Chinatown-International District"},
+  {"name": "Ballard"},
+  {"name": "Fremont"},
+  {"name": "South Lake Union"},
+  {"name": "Belltown"},
+  {"name": "Northgate"}
+ ]
+}

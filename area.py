@@ -114,13 +114,14 @@ def centroid(polys) -> tuple[float, float] | None:
     return (origin[0] + cy / MILES_PER_DEGREE, origin[1] + cx / (MILES_PER_DEGREE * math.cos(math.radians(origin[0]))))
 
 
-def shape(name: str | None, buffer_miles: float | None = None) -> dict | None:
+def shape(name: str | None, buffer_miles: float | None = None, kind: str | None = None) -> dict | None:
     """The neighborhood called name: its polygons, centroid, buffer, and which features of the layer were used.
+    kind ("CRA" or "CNTR") picks that type only; without it a reporting area comes before a center.
     None when the layer has no neighborhood of that name."""
     wanted = _norm(name)
     named = [f for f in features() if wanted and _norm((f.get("properties") or {}).get("NEIGH_NAME")) == wanted]
-    used = next(([f for f in named if (f.get("properties") or {}).get("NEIGH_TYPE") == kind] for kind in NEIGHBORHOOD_TYPES
-                 if any((f.get("properties") or {}).get("NEIGH_TYPE") == kind for f in named)), [])
+    used = next(([f for f in named if (f.get("properties") or {}).get("NEIGH_TYPE") == k] for k in ([kind] if kind else NEIGHBORHOOD_TYPES)
+                 if any((f.get("properties") or {}).get("NEIGH_TYPE") == k for f in named)), [])
     polys = [p for f in used for p in polygons(f)]
     middle = centroid(polys)
     if not polys or middle is None:

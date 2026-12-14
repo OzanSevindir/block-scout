@@ -268,8 +268,12 @@ class NewArrivalsTest(unittest.TestCase):
         self.assertEqual((out["on_maps"], out["not_on_maps"]), (1, 2))
         self.assertEqual(out["arrivals"][0]["matched_shop"], "Fixture Boba")              # same street number, a shared name word
         self.assertEqual(out["arrivals"][0]["zip"], "98105")
-        self.assertEqual(set(out["arrivals"][0]), {"trade_name", "license_start_date", "street_address", "zip", "on_maps",
+        self.assertEqual(set(out["arrivals"][0]), {"trade_name", "license_start_date", "street_address", "zip", "kind", "on_maps",
                                                    "matched_shop", "status", "starts_after_snapshot"})
+        self.assertEqual([r["kind"] for r in out["arrivals"]], ["tea", "tea", "coffee or juice"])          # by trade name alone
+        self.assertEqual(out["by_kind"], {"tea": 2, "coffee or juice": 1, "unclear": 0})
+        self.assertEqual(extras.license_counts(out["arrivals"]),
+                         {"total": 3, "tea": 2, "coffee_or_juice": 1, "unclear": 0, "on_map": 1})
         blob = json.dumps(out)
         for gone in NEVER + ("555-01", "0009990", "6009990", "HOLDINGS", "PERSON"):       # even from rows nobody trimmed
             self.assertNotIn(gone, blob)

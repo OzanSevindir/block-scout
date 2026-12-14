@@ -622,11 +622,12 @@ def analyze_reviews(name: str, reviews, topics: list[dict], themes: list[str] | 
               f"Reviews, newest first (JSON, one per line; {len(payload)} reviews, ids r1-r{len(payload)}):\n"
               + "\n".join(json.dumps(p, ensure_ascii=False) for p in payload))
     if raw is not None:      # a cached answer costs nothing now, and is still counted in the estimated cost per run
-        llm.log_estimate("tagging", llm.EXTRACT_MODEL, "low", ANALYZE_SYSTEM, prompt, _analyze_schema(themes), raw, cached=True)
+        llm.log_estimate("tagging", llm.EXTRACT_MODEL, "low", ANALYZE_SYSTEM, prompt, _analyze_schema(themes), raw, cached=True,
+                         subject=name)
     if raw is None:
         for effort in ("low", "medium"):  # one retry at higher effort if Claude skips reviews
             out = llm.json_call(ANALYZE_SYSTEM, prompt, _analyze_schema(themes),
-                                model=llm.EXTRACT_MODEL, effort=effort, max_tokens=16000, stage="tagging")
+                                model=llm.EXTRACT_MODEL, effort=effort, max_tokens=16000, stage="tagging", subject=name)
             if raw is None or len(_tagged_ids(out, by_id)) > len(_tagged_ids(raw, by_id)):
                 raw = out
             if len(_tagged_ids(raw, by_id)) >= need:

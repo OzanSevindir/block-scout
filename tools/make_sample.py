@@ -525,7 +525,7 @@ def analysis(d: dict, final: bool):
 
 MOVE_KEYS = ["play_id", "lane", "move", "why_now", "when", "promo_copy", "in_store_sign", "kpi", "label"]
 WIN_PLAY_KEYS = ["play_id", "play", "lane", "why_now", "what_to_do", "kpi", "wildcard", "label", "original", "hunch_id", "test"]
-FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about"]
+FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about", "role", "range"]
 RECEIPT_KEYS = ["stage", "model", "calls", "input_tokens", "output_tokens", "estimated", "cost_usd"]
 
 
@@ -559,7 +559,7 @@ def hunches(d: dict) -> dict:
     out = []
     for h in d.get("hunches") or []:
         row = {k: scrub(h[k])[0] if isinstance(h.get(k), str) else h.get(k)
-               for k in ("id", "hunch", "why_it_matters", "if_fails", "verdict", "sentence")}
+               for k in ("id", "hunch", "why_it_matters", "claim", "if_fails", "verdict", "sentence")}
         row["fact_ids"] = list(h.get("fact_ids") or [])
         row["checks"] = [{"check": c.get("check"), "args": plain(c.get("args") or {}, "hunches.args"), "note": c.get("note"),
                           "error": c.get("error"), "facts": [fact(x) for x in c.get("facts") or []]} for c in h.get("checks") or []]
@@ -571,7 +571,8 @@ def cost_receipt(d: dict | None) -> dict | None:
     """Estimated cost per run at API prices: tokens and dollars per stage. Never which backend made the calls."""
     if not d:
         return None
-    return {"label": d.get("label"), "tokens_estimated": bool(d.get("tokens_estimated")), "token_rule": d.get("token_rule"),
+    return {"label": d.get("label"), "covers": d.get("covers"), "tokens_estimated": bool(d.get("tokens_estimated")),
+            "token_rule": d.get("token_rule"),
             "stages": [{k: r.get(k) for k in RECEIPT_KEYS} for r in d.get("stages") or []],
             "input_tokens": d.get("input_tokens"), "output_tokens": d.get("output_tokens"), "total_usd": d.get("total_usd")}
 

@@ -245,11 +245,19 @@ class ClauseRulesTest(Base):
 
     def test_what_makes_a_fact_test_only(self):
         hunches = self.sample["stages"]["hunches"]["data"]["hunches"]
-        for h in hunches:
+        known = fact_book.by_id(self.table)
+        unsettled = [h for h in hunches if h["verdict"] != "holds"]
+        self.assertTrue(unsettled)
+        for h in unsettled:
             for fid in h["fact_ids"]:
-                self.assertEqual(fid in self.limits, h["verdict"] != "holds" or fid in self.limits, fid)
-                if h["verdict"] != "holds":
-                    self.assertIn(fid, self.limits)                          # a hunch that did not hold: only as a trial
+                if fact_book.is_evidence(known[fid]):
+                    self.assertIn(fid, self.limits)                          # evidence of a hunch that did not hold: only as a trial
+        for fid in self.limits:                                              # context never spreads a hunch's doubt
+            self.assertTrue(fact_book.is_evidence(known[fid]), fid)
+        cited = {fid for h in unsettled for fid in h["fact_ids"]}
+        self.assertIn("hours_shops", cited)                                  # the mixed late-hours hunch cites the denominator
+        self.assertNotIn("hours_shops", self.limits)
+        self.assertIn("late_weeknight", self.limits)
         for row in self.sample["stages"]["signals"]["data"]["stars_at_stake"]["themes"]:
             t = vm.slug(vm.SHORT[row["theme"]])
             rng = row.get("stars_lost_range_90")
@@ -261,7 +269,7 @@ class ClauseRulesTest(Base):
         self.assertIn("waiting_stars_lost", self.limits)                     # the waiting effect's range reaches zero
 
     def test_the_shipped_clauses_follow_the_rules(self):
-        self.assertTrue(2 <= len(self.clauses) <= 4)
+        self.assertTrue(2 <= len(self.clauses) <= vm.MAX_VERDICT_CLAUSES)
         known = fact_book.by_id(self.table)
         for c in self.clauses:
             self.assertTrue(c["fact_ids"] and all(x in known for x in c["fact_ids"]), c)
@@ -284,6 +292,38 @@ class ClauseRulesTest(Base):
         self.assertTrue(any("a test clause must read as a trial" in p for p in hits), hits)       # the stance alone is not enough
         clauses[0] = {"text": "try later weeknight hours first", "fact_ids": ["late_weeknight"], "stance": "test"}
         self.assertFalse([p for p in self.problems(self.with_clauses(clauses)) if "plain.verdict_clauses[0]" in p])
+
+    def test_a_clause_that_cites_only_the_denominator_of_a_mixed_hunch_may_commit(self):
+        clauses = copy.deepcopy(self.clauses)
+        clauses[0] = {"text": "open where the shops are", "fact_ids": ["hours_shops"], "stance": "commit"}
+        hits = [p for p in self.problems(self.with_clauses(clauses)) if "plain.verdict_clauses[0]" in p and "stance test" in p]
+        self.assertEqual(hits, [])
+
+    def test_the_verdict_has_at_most_three_clauses(self):
+        self.assertEqual(vm.MAX_VERDICT_CLAUSES, 3)
+        four = copy.deepcopy(self.clauses)[:3] + [{"text": "know your prices", "fact_ids": ["typical_price"], "stance": "commit"}]
+        hits = self.problems(self.with_clauses(four[:4]))
+        self.assertEqual(len(four), 4)
+        self.assertTrue(any("needs 1 to 3 clauses, has 4" in p and "move the rest to the recipe" in p for p in hits), hits)
+
+    def test_replying_to_reviews_is_in_the_verdict_or_the_first_recipe_step(self):
+        self.assertEqual(vm.reply_play(self.f), "9")
+        in_verdict = any(known_about == vm.REPLY_ABOUT for c in self.clauses
+                         for known_about in (fact_book.by_id(self.table)[x]["about"] for x in c["fact_ids"]))
+        if not in_verdict:
+            self.assertEqual(str(self.plain["recipe"][0]["play"]), "9")
+        cut = [c for c in copy.deepcopy(self.clauses) if "reply_share" not in c["fact_ids"]]
+        reasons = [r for r in copy.deepcopy(self.plain["reasons"]) if r["about"] != vm.REPLY_ABOUT]
+        recipe = copy.deepcopy(self.plain["recipe"])
+        replies = next(s for s in recipe if str(s["play"]) == "9")
+        first = [replies] + [s for s in recipe if s is not replies]
+        last = [s for s in recipe if s is not replies] + [replies]
+        said = "replying to reviews is not in the verdict, so play 9 must be the first step"
+        plain = self.with_clauses(cut)
+        self.assertFalse(any(said in p for p in vm.plain_rule_problems({**plain, "recipe": first}, self.f, self.table)))
+        self.assertTrue(any(said in p for p in vm.plain_rule_problems({**plain, "recipe": last}, self.f, self.table)))
+        self.assertFalse(any(said in p for p in vm.plain_rule_problems({**self.plain, "recipe": last}, self.f, self.table)))   # it made the verdict
+        self.assertLess(len(reasons), 4)
 
     def test_a_commit_clause_cannot_read_as_a_trial_or_cite_nothing(self):
         clauses = copy.deepcopy(self.clauses)
@@ -313,8 +353,8 @@ class ClauseRulesTest(Base):
             own = self.f.evidence(written["about"])
             self.assertEqual((shown.proof.counts, shown.proof.how_sure, shown.proof.sources, shown.proof.summary),
                              (own.counts, own.how_sure, own.sources, own.summary))
-        late = next(x for w, x in zip(self.plain["reasons"], self.view.reasons) if w["about"] == "hours:late_night")
-        self.assertEqual(late.proof.how_sure.sentence, f"Strong evidence: a count of all {len(self.view.rivals)} shops.")   # a count of every shop
+        late = self.f.evidence("hours:late_night")
+        self.assertEqual(late.how_sure.sentence, f"Strong evidence: a count of all {len(self.view.rivals)} shops.")   # a count of every shop
         reasons = copy.deepcopy(self.plain["reasons"])
         reasons[0] = {"about": "hours:late_night", "headline": "Room on hours and price",
                       "number_phrase": "only {late_weeknight} of {hours_shops} shops stay open past {late_hour} on weeknights",
@@ -405,7 +445,7 @@ class WritePlainTest(Base):
     def fake(self, *answers):
         prompts, queue = [], list(answers)
 
-        def call(tag, system, prompt, schema, model, effort, max_tokens, refresh=False):
+        def call(tag, system, prompt, schema, model, effort, max_tokens, refresh=False, subject=None):
             self.assertEqual((tag, model), ("write_plain", "claude-opus-5-5"))
             answer = queue.pop(0)
             self.assertEqual(llm.schema_errors(answer, schema), [])
@@ -509,6 +549,11 @@ class HunchesAndCostTest(Base):
         self.assertEqual(cost.label, "Estimated cost per run at API prices, before thinking tokens")
         self.assertIn("estimated", cost.note.lower())
         self.assertIn("Thinking is billed as output and is not counted", cost.note)
+        self.assertIn("for one clean run, each step asked once", cost.note)
+        calls = {x.step: x.calls for x in cost.lines}
+        read = len(self.sample["stages"]["profiles"]["data"])
+        self.assertEqual((calls["Sorting reviews by topic"], calls["Reading menu pages"]), (read, read))     # only the shops we read
+        self.assertEqual({v for k, v in calls.items() if k not in ("Sorting reviews by topic", "Reading menu pages")}, {1})   # one ask per step
         self.assertAlmostEqual(sum(x.cost_usd for x in cost.lines), cost.total_usd, places=3)
         self.assertEqual(sum(x.input_tokens for x in cost.lines), cost.input_tokens)
         prices = {"claude-opus-5-5": (4, 20), "claude-sonnet-5-5": (2, 10)}

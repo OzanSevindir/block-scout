@@ -244,7 +244,7 @@ def _shop_evidence(profile: dict, themes: list[str], today: date) -> dict:
         out = {th: {"pos": 0, "neg": 0} for th in themes}
         for t in rows:
             for key in ("pos", "neg"):
-                for th in set(t.get(key) or []):
+                for th in sorted(set(t.get(key) or [])):
                     if th in out:
                         out[th][key] += 1
         return out
@@ -266,7 +266,7 @@ def _shop_evidence(profile: dict, themes: list[str], today: date) -> dict:
     if has_segments:
         seg = {}
         for t in inside:
-            for s in set(t.get("segments") or []):
+            for s in sorted(set(t.get("segments") or [])):
                 seg[s] = seg.get(s, 0) + 1
         seg_n, seg_basis = len(inside), "window"
     else:   # an older run that kept customer groups per shop only: every fetched review, said so in the basis
@@ -284,7 +284,7 @@ def _shop_evidence(profile: dict, themes: list[str], today: date) -> dict:
     def seg_counts(rows: list[dict]) -> dict:
         out: dict[str, int] = {}
         for t in rows:
-            for g in set(t.get("segments") or []):
+            for g in sorted(set(t.get("segments") or [])):
                 out[g] = out.get(g, 0) + 1
         return out
 
@@ -422,6 +422,18 @@ def shop_fluke(profile: dict, today: date, place: dict | None = None) -> dict | 
 
 # ---------- hours ----------
 
+def hours_per_day(shops: list[dict]) -> dict:
+    """Per weekday: how many shops post hours, and how many (and which) close after 10 PM and after 11 PM."""
+    per_day = {}
+    for d in _DAYS:
+        closes = [(p["name"], _close_hour((p.get("hours_week") or {}).get(d))) for p in shops if p.get("hours_week")]
+        per_day[d] = {"shops_reporting": len(closes),
+                      "past_10pm": sum(1 for _, h in closes if h is not None and h > 22),
+                      "past_11pm": sum(1 for _, h in closes if h is not None and h > 23),
+                      "past_10pm_names": [n for n, h in closes if h is not None and h > 22]}
+    return per_day
+
+
 def _close_hour(s: str | None) -> float | None:
     """Closing time in hours from the opening day's midnight (1 AM -> 25). None if closed or unparseable."""
     if not s:
@@ -502,13 +514,7 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
               "shrunk_rating": shrunk.get(p["name"]), "quadrant": group.get(p["name"])} for p in universe]
 
     # hours gap
-    per_day = {}
-    for d in _DAYS:
-        closes = [(p["name"], _close_hour((p.get("hours_week") or {}).get(d))) for p in inside if p.get("hours_week")]
-        per_day[d] = {"shops_reporting": len(closes),
-                      "past_10pm": sum(1 for _, h in closes if h is not None and h > 22),
-                      "past_11pm": sum(1 for _, h in closes if h is not None and h > 23),
-                      "past_10pm_names": [n for n, h in closes if h is not None and h > 22]}
+    per_day = hours_per_day(inside)
     hours_gap = {"per_day": per_day,
                  "days_with_at_most_2_open_past_10pm": sum(1 for v in per_day.values() if v["past_10pm"] <= 2)}
 

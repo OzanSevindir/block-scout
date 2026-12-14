@@ -206,9 +206,9 @@ def area_zips(universe: list[dict]) -> list[str]:
     for p in universe:
         if not p.get("in_area", True):
             continue
-        m = re.search(r"\b(\d{5})(?:-\d{4})?\s*(?:,\s*(?:USA|United States))?\s*$", p.get("address") or "")
-        if m:
-            found.add(m.group(1))
+        code = extras.zip_of(p.get("address"))
+        if code:
+            found.add(code)
     return sorted(found)
 
 

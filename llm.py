@@ -53,6 +53,8 @@ HOW_TO_ANSWER = ('You are answering as the model named in "model". Follow "syste
 # API list prices, dollars per million tokens (input, output). Used only to estimate what a run would cost.
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0)}
 RECEIPT_LABEL = "estimated at API prices, before thinking tokens"      # thinking bills as output and is not counted
+RECEIPT_COVERS = "one clean run: each stage asked once, and the per-shop stages only for the shops read"
+PER_SUBJECT_STAGES = {"tagging", "menu"}     # stages asked once per shop: the usage log names the shop as the subject
 usage_log: list[dict] = []     # one entry per call: {stage, model, effort, input_tokens, output_tokens, estimated, cached}
 _pending: list[dict] = []      # handoff requests waiting for an answer
 
@@ -91,23 +93,41 @@ def estimate_tokens(*texts: str) -> int:
 
 
 def log_usage(stage: str, model: str, effort: str | None, input_tokens: int, output_tokens: int,
-              estimated: bool, cached: bool = False) -> None:
+              estimated: bool, cached: bool = False, subject: str | None = None) -> None:
     with _lock:
         usage_log.append({"stage": stage, "model": model, "effort": effort, "input_tokens": int(input_tokens),
-                          "output_tokens": int(output_tokens), "estimated": estimated, "cached": cached})
+                          "output_tokens": int(output_tokens), "estimated": estimated, "cached": cached,
+                          "subject": subject})
 
 
 def log_estimate(stage: str, model: str, effort: str | None, system: str, prompt: str, schema: dict, answer,
-                 cached: bool = False) -> None:
+                 cached: bool = False, subject: str | None = None) -> None:
     """Log a call whose tokens the API did not report (a handoff answer or a cached answer)."""
     log_usage(stage, model, effort, estimate_tokens(system, prompt, json.dumps(schema)),
-              estimate_tokens(json.dumps(answer, ensure_ascii=False)), estimated=True, cached=cached)
+              estimate_tokens(json.dumps(answer, ensure_ascii=False)), estimated=True, cached=cached, subject=subject)
 
 
-def receipt(log: list[dict]) -> dict:
+def clean_run(log: list[dict], subjects: set[str] | None = None) -> list[dict]:
+    """The calls one clean run makes, out of everything a run's log holds: one ask per stage (per shop for a
+    per-shop stage), where the last ask counts, so a retry or an earlier draft is left out; and, when subjects
+    is given, per-shop calls only for those shops. A per-shop call the log does not name a shop for is kept."""
+    last: dict[tuple, dict] = {}
+    for i, e in enumerate(log):
+        subject = e.get("subject")
+        if subject is None and e["stage"] in PER_SUBJECT_STAGES:
+            last[(e["stage"], i)] = e
+        elif subject is None or subjects is None or subject in subjects:
+            last[(e["stage"], subject)] = e
+    return list(last.values())
+
+
+def receipt(log: list[dict], subjects: set[str] | None = None) -> dict:
     """Tokens per stage and what each stage would cost at API list prices. An estimate of cost per run,
-    never money spent: a cached or handed-off call costs nothing and is still priced here."""
+    never money spent: a cached or handed-off call costs nothing and is still priced here. It covers one
+    clean run (clean_run): retries, earlier drafts and shops that left the read set are not in it."""
     rows: dict[tuple, dict] = {}
+    asked = len(log)
+    log = clean_run(log, subjects)
     for e in log:
         r = rows.setdefault((e["stage"], e["model"]), {"stage": e["stage"], "model": e["model"], "calls": 0,
                                                        "input_tokens": 0, "output_tokens": 0, "estimated": False})
@@ -122,7 +142,8 @@ def receipt(log: list[dict]) -> dict:
         out.append({**r, "price_per_million": None if price is None else {"input": price[0], "output": price[1]},
                     "cost_usd": cost})
     known = [r["cost_usd"] for r in out if r["cost_usd"] is not None]
-    return {"label": RECEIPT_LABEL, "tokens_estimated": any(r["estimated"] for r in out),
+    return {"label": RECEIPT_LABEL, "covers": RECEIPT_COVERS, "calls": len(log), "calls_left_out": asked - len(log),
+            "tokens_estimated": any(r["estimated"] for r in out),
             "token_rule": "characters / 4 where the API did not report tokens",
             "stages": out, "input_tokens": sum(r["input_tokens"] for r in out),
             "output_tokens": sum(r["output_tokens"] for r in out), "total_usd": round(sum(known), 4)}
@@ -204,7 +225,8 @@ def _write_json(path: str, obj) -> None:
     os.replace(tmp, path)
 
 
-def _handoff(stage: str, system: str, prompt: str, schema: dict, model: str, effort: str, max_tokens: int) -> dict:
+def _handoff(stage: str, system: str, prompt: str, schema: dict, model: str, effort: str, max_tokens: int,
+             subject: str | None = None) -> dict:
     req_path, ans_path = handoff_paths(stage, model, effort, system, prompt, schema)
     rejected: list[dict] = []
     if os.path.exists(req_path):
@@ -221,7 +243,7 @@ def _handoff(stage: str, system: str, prompt: str, schema: dict, model: str, eff
         except ValueError as e:
             answer, errors = None, [f"the answer file is not valid JSON: {e}"]
         if not errors:
-            log_estimate(stage, model, effort, f"Today's date is {today()}.\n\n{system}", prompt, schema, answer)
+            log_estimate(stage, model, effort, f"Today's date is {today()}.\n\n{system}", prompt, schema, answer, subject=subject)
             return answer
         os.replace(ans_path, ans_path[:-len(".answer.json")] + f".rejected-{len(rejected) + 1}.json")
         rejected.append({"errors": errors[:30]})
@@ -279,10 +301,10 @@ def create(**kw):
     return client().messages.create(**kw)
 
 
-def _track(resp, stage: str = "call", effort: str | None = None) -> None:
+def _track(resp, stage: str = "call", effort: str | None = None, subject: str | None = None) -> None:
     u = getattr(resp, "usage", None)
     log_usage(stage, getattr(resp, "model", None) or "unknown", effort, getattr(u, "input_tokens", 0) or 0,
-              getattr(u, "output_tokens", 0) or 0, estimated=False)
+              getattr(u, "output_tokens", 0) or 0, estimated=False, subject=subject)
     with _lock:
         m = stats_by_model.setdefault(getattr(resp, "model", None) or "unknown",
                                       {"calls": 0, "input_tokens": 0, "output_tokens": 0})
@@ -322,17 +344,19 @@ def json_call(
     effort: str | None = None,
     max_tokens: int = 12000,
     stage: str = "call",
+    subject: str | None = None,
 ) -> dict:
     """One Claude call that returns a dict matching `schema` (structured outputs).
 
     Falls back to prompt-only JSON if the API rejects the schema. With BLOCKSCOUT_LLM=handoff nothing is
     called: the request is answered through a file (see the module docstring) and HandoffPending is raised
-    until a valid answer is there. stage names the call in the usage log and in the handoff file name.
+    until a valid answer is there. stage names the call in the usage log and in the handoff file name;
+    subject names the shop a per-shop call is about, for the cost receipt (it is not part of the request).
     """
     model = model or MODEL
     effort = effort or EFFORT
     if backend() == "handoff":
-        return _handoff(stage, system, prompt, schema, model, effort, max_tokens)
+        return _handoff(stage, system, prompt, schema, model, effort, max_tokens, subject)
     sys_full = f"Today's date is {today()}.\n\n{system}"
     msgs = [{"role": "user", "content": prompt}]
     try:
@@ -356,7 +380,7 @@ def json_call(
             messages=msgs,
             output_config={"effort": effort},
         )
-    _track(resp, stage, effort)
+    _track(resp, stage, effort, subject)
     if resp.stop_reason == "refusal":
         raise RuntimeError(f"Claude refused: {getattr(resp, 'stop_details', None)}")
     if resp.stop_reason == "max_tokens":

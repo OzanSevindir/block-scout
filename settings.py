@@ -10,6 +10,14 @@ from __future__ import annotations
 AREA_BUFFER_MI = 0.1          # a shop this close to the neighborhood's edge is on a boundary street: still in the area
 AREA_RADIUS_MI = 1.0          # the fallback for a place with no polygon; the AREA_RADIUS_MI environment variable overrides it
 
+# --- where to open: the neighborhood scan
+SCAN_ZOOM = 15                # the map search is centred on the neighborhood's centroid at this zoom
+SCAN_PAGE_SIZE = 20           # shops per page of map results
+SCAN_SECOND_PAGE_MIN_INSIDE = 15   # the next page is fetched only when this many of the first 20 fall inside the polygon
+SCAN_MIN_SHOPS = 3            # a neighborhood with fewer shops than this is flagged: too few to compare
+LEADER_MIN_RATING = 4.5       # a strong leader: rated this or better, with more reviews than the median scanned shop
+BELOW_TYPICAL_RATING = 4.2    # well known but rated below this: more reviews than the median scanned shop, fewer stars
+
 # --- collecting reviews
 UNRATED_RETRY_SHARE_DEN = 4    # the map search is asked once more when 1 in 4 or more of its shops has no rating
 GOOGLE_REVIEW_PAGES = 3       # pages of newest Google reviews per read shop (10 on the first page, up to 20 on each later one)

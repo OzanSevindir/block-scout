@@ -30,6 +30,11 @@ FEATURES = [   # id, label, (attribute group, words to find) per way Google may 
 ]
 DRINK_NAICS, MAYBE_NAICS = "722515", "722513"       # snack and nonalcoholic beverage bars; limited-service restaurants
 DRINK_NAME = re.compile(r"\b(teas?|tea\s?house|teahouse|boba|drinks?)\b", re.I)
+# sorting a drink-shop license by its trade name: tea drinks apart from coffee or juice
+TEA_NAME = re.compile(r"\b(teas?|tea\s?house|teahouse|boba|bubble|matcha|chai|tapioca)\b", re.I)
+COFFEE_OR_JUICE_NAME = re.compile(r"\b(coffees?|caf[eé]s?|espresso|roast(?:ers?|ery|ing)?|moka|mocha|java|beans?|juices?|juicery|"
+                                  r"smoothies?)\b", re.I)
+DRINK_KINDS = ("tea", "coffee or juice", "unclear")
 _STOP = {"the", "and", "a", "of", "cafe", "shop", "store", "house", "bar", "co", "company", "llc", "inc", "seattle",
          "uw", "u", "district", "tea", "teas", "boba", "bubble", "milk", "university"}
 
@@ -285,6 +290,30 @@ def is_drink_business(row: dict) -> bool:
     return code == DRINK_NAICS or (code == MAYBE_NAICS and bool(DRINK_NAME.search(name)))
 
 
+def drink_kind(trade_name: str | None) -> str:
+    """Which kind of drink shop a trade name says it is: "tea", "coffee or juice", or "unclear" when the name
+    says neither. A name is all we have, so this sorts licenses; it does not prove what a shop sells."""
+    name = trade_name or ""
+    if TEA_NAME.search(name):
+        return "tea"
+    return "coffee or juice" if COFFEE_OR_JUICE_NAME.search(name) else "unclear"
+
+
+def zip_of(address: str | None) -> str | None:
+    """The five-digit ZIP code an address ends with."""
+    m = re.search(r"\b(\d{5})(?:-\d{4})?\s*(?:,\s*(?:USA|United States))?\s*$", address or "")
+    return m.group(1) if m else None
+
+
+def license_counts(rows: list[dict]) -> dict:
+    """New drink-shop licenses counted by kind. A license matched to a shop on our map counts as tea-or-boba
+    whatever its trade name says: the map search listed that shop for the concept."""
+    kind = lambda r: "tea" if r.get("on_maps") else (r.get("kind") or drink_kind(r.get("trade_name")))  # noqa: E731
+    return {"total": len(rows), "tea": sum(1 for r in rows if kind(r) == "tea"),
+            "coffee_or_juice": sum(1 for r in rows if kind(r) == "coffee or juice"),
+            "unclear": sum(1 for r in rows if kind(r) == "unclear"), "on_map": sum(1 for r in rows if r.get("on_maps"))}
+
+
 def _tokens(name: str | None) -> set[str]:
     s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower().replace("'", "")
     toks = re.findall(r"[a-z0-9]+", s)
@@ -322,11 +351,13 @@ def new_arrivals(licenses: dict | None, universe: list[dict], today: date) -> di
             continue
         shop = match_shop(name, row.get("street_address"), universe)
         rows.append({"trade_name": name, "license_start_date": start, "street_address": row.get("street_address"),
-                     "zip": (row.get("zip") or "")[:5] or None, "on_maps": shop is not None, "matched_shop": shop,
+                     "zip": (row.get("zip") or "")[:5] or None, "kind": drink_kind(name), "on_maps": shop is not None, "matched_shop": shop,
                      "status": "on Google Maps" if shop else "not on Maps yet",
                      "starts_after_snapshot": start > today.isoformat()})
     rows.sort(key=lambda r: (r["license_start_date"], r["trade_name"]), reverse=True)
     return {"fetched_at": (licenses or {}).get("fetched_at"), "source": (licenses or {}).get("source"),
             "dataset": (licenses or {}).get("dataset"), "since": (licenses or {}).get("since"),
             "zips": (licenses or {}).get("zips") or [], "note": CHAIN_NOTE,
-            "arrivals": rows, "on_maps": sum(r["on_maps"] for r in rows), "not_on_maps": sum(not r["on_maps"] for r in rows)}
+            "arrivals": rows, "on_maps": sum(r["on_maps"] for r in rows), "not_on_maps": sum(not r["on_maps"] for r in rows),
+            "by_kind": {k: sum(1 for r in rows if r["kind"] == k) for k in DRINK_KINDS},
+            "kind_rule": "sorted by trade name: tea, coffee or juice, or unclear when the name says neither"}

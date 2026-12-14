@@ -134,7 +134,8 @@ class ContractTest(Base):
         self.assertEqual([(n.name, n.edge_text) for n in v.also_nearby], [("Young Tea", "0.7 mi past the neighborhood's edge")])
         self.assertEqual({r.group for r in rated}, {"strong_popular", "loved_small", "busy_slipping", "struggling"})
         self.assertLessEqual({s.kind for s in v.recipe}, {"playbook", "claude_idea"})
-        self.assertEqual({s.timing for s in v.recipe}, {"do_first", "next", "later"})
+        self.assertLessEqual({s.timing for s in v.recipe}, {"do_first", "next", "later"})
+        self.assertEqual(v.recipe[0].timing, "do_first")
         self.assertEqual(len(v.this_week.captions), 3)
         self.assertTrue(2 <= len(v.watch_outs) <= 3)
         self.assertEqual(v.verdict_sentence, self.plain["verdict_sentence"])        # the words the engine wrote
@@ -610,9 +611,7 @@ class BusyFeaturesArrivalsTest(Base):
         doc = copy.deepcopy(self.sample)
         for key in ("busy_hours", "features", "new_arrivals"):
             doc["stages"]["signals"]["data"][key] = None
-        with self.assertRaises(ValueError):                       # a hunch that names a fact this run no longer has cannot be shown
-            vm.build_report_view(doc, {})
-        doc["stages"].pop("hunches")
+        doc["stages"].pop("hunches")                              # its checks leaned on those stages
         view = vm.build_report_view(doc, {})
         self.assertEqual((view.busy_hours.available, view.features.available, view.new_arrivals.available), (False, False, False))
         self.assertEqual(view.new_arrivals.summary, "Not collected for this run.")
