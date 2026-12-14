@@ -152,6 +152,20 @@ class ValidatorTest(Base):
         bare = self.problems(self.changed(take_0="Notch Hill is a busy part of town."))
         self.assertTrue(any("take for Notch Hill: needs at least one fact" in p for p in bare), bare)
 
+    def test_a_thin_best_fit_must_say_it_rests_on_few_shops(self):
+        self.assertEqual({r["name"]: r["how_sure"] for r in self.out["rows"]},
+                         {"Notch Hill": "Fair", "East Flat": "Thin", "Harbor Center": "Thin"})
+        best = copy.deepcopy(GOOD)
+        best["best_fit"] = {"neighborhood": "East Flat", "why": "East Flat has {east_flat_shops} shops for {east_flat_residents} residents."}
+        hits = self.problems(best)
+        self.assertTrue(any("best_fit why: East Flat is Thin" in p and "rests on few shops" in p for p in hits), hits)
+        best["best_fit"]["why"] = "East Flat has only {east_flat_shops} shops for {east_flat_residents} residents, so this rests on a handful."
+        self.assertEqual(self.problems(best), [])
+        self.assertEqual(self.problems(GOOD), [])                                  # Notch Hill is Fair: nothing to hedge
+        shown = where.takes_inputs("tea", self.out, self.ranked, self.stab, self.table)
+        self.assertEqual({n["name"]: n["how_sure"] for n in shown["neighborhoods"]}["East Flat"], "Thin")
+        self.assertIn("pulled toward the share across all scanned shops", shown["how_it_is_ranked"]["shares"])
+
     def test_an_unranked_neighborhood_must_say_its_data_is_thin(self):
         rosy = self.problems(self.changed(take_2="Harbor Center has just {harbor_center_shops} shops, so the field is open."))
         self.assertTrue(any("take for Harbor Center: it is not ranked" in p and "too little data to rank it" in p for p in rosy), rosy)
@@ -242,7 +256,8 @@ class ViewTest(Base):
 
     def test_the_view_has_what_the_page_needs(self):
         self.assertEqual(set(self.data), {"concept", "question", "as_of", "note", "neighborhoods", "ranked", "not_ranked", "weights_default",
-                                          "groups", "stability_note", "best_fit", "limit", "method_notes", "sources", "cost"})
+                                          "groups", "share_shrink", "thin_under_shops", "stability_note", "best_fit", "limit",
+                                          "method_notes", "sources", "cost"})
         notch = self.hood("Notch Hill")
         for key in ("name", "geometry", "measures", "scores", "rank_default", "stability", "take", "full_report_slug"):
             self.assertIn(key, notch)
@@ -254,6 +269,34 @@ class ViewTest(Base):
         self.assertEqual((self.data["ranked"], self.data["not_ranked"]), (2, ["Harbor Center"]))
         self.assertEqual(self.data["weights_default"], {"people": 1.0, "competition": 1.0, "room": 1.0})
         self.assertEqual([g["id"] for g in self.data["groups"]], ["people", "competition", "room"])
+
+    def test_the_table_shows_the_raw_share_and_the_score_uses_the_shrunk_one(self):
+        notch, flat = self.hood("Notch Hill"), self.hood("East Flat")
+        m = notch["measures"]
+        self.assertEqual(m["share_not_open_late"], 0.8696)                         # raw: 20 of 23
+        overall = {o["id"]: o for o in self.data["share_shrink"]["overall"]}
+        self.assertEqual(set(overall), set(rank.SHARE_IDS))
+        self.assertEqual(self.data["share_shrink"]["weight_shops"], 5)
+        want = rank.shrink(20, 23, overall["share_not_open_late"]["share"], 5)
+        self.assertAlmostEqual(m["share_not_open_late_shrunk"], want, places=4)
+        for n in (notch, flat):
+            for share in rank.SHARE_IDS:
+                self.assertEqual(n["rank_values"][share], n["measures"][share + "_shrunk"])
+        self.assertEqual({g["id"]: [x["shrunk"] for x in g["measures"]] for g in self.data["groups"]},
+                         {"people": [False, False], "competition": [False, False], "room": [True, True]})
+        self.assertEqual((notch["how_sure"], flat["how_sure"], self.hood("Harbor Center")["how_sure"]), ("Fair", "Thin", "Thin"))
+        self.assertEqual(self.data["thin_under_shops"], 8)
+        self.assertEqual(wv.where_problems(self.data, self.saved), [])
+        # a raw share ranked as if it were the shrunk one, a shrunk share that is not the formula's, a missing chip: all caught
+        raw_ranked = copy.deepcopy(self.data)
+        raw_ranked["neighborhoods"][0]["rank_values"]["share_not_open_late"] = m["share_not_open_late"]
+        self.assertTrue(any("is ranked on a value that is not its shrunk share" in p for p in wv.where_problems(raw_ranked, self.saved)))
+        off = copy.deepcopy(self.data)
+        off["neighborhoods"][0]["measures"]["share_not_open_late_shrunk"] = off["neighborhoods"][0]["rank_values"]["share_not_open_late"] = 0.5
+        self.assertTrue(any("is not (count + weight x overall) / (shops + weight)" in p for p in wv.where_problems(off, self.saved)))
+        chip = copy.deepcopy(self.data)
+        next(n for n in chip["neighborhoods"] if n["name"] == "East Flat")["how_sure"] = "Fair"
+        self.assertTrue(any("East Flat: 3 shops, yet how_sure is Fair" in p for p in wv.where_problems(chip, self.saved)))
 
     def test_a_neighborhood_without_enough_data_is_shown_and_not_ranked(self):
         harbor = self.hood("Harbor Center")

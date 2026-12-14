@@ -283,6 +283,43 @@
    "title": "Licenses",
    "type": "object"
   },
+  "OverallShare": {
+   "additionalProperties": false,
+   "description": "A share across all scanned shops: what a neighborhood's own share is pulled toward.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "count": {
+     "title": "Count",
+     "type": "integer"
+    },
+    "of": {
+     "title": "Of",
+     "type": "integer"
+    },
+    "share": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Share"
+    }
+   },
+   "required": [
+    "id",
+    "count",
+    "of",
+    "share"
+   ],
+   "title": "OverallShare",
+   "type": "object"
+  },
   "Point": {
    "additionalProperties": false,
    "properties": {
@@ -320,14 +357,48 @@
      ],
      "title": "Better",
      "type": "string"
+    },
+    "shrunk": {
+     "description": "True for a share: the score uses the shrunk share, the table shows the raw one.",
+     "title": "Shrunk",
+     "type": "boolean"
     }
    },
    "required": [
     "id",
     "label",
-    "better"
+    "better",
+    "shrunk"
    ],
    "title": "ScoredMeasure",
+   "type": "object"
+  },
+  "ShareShrink": {
+   "additionalProperties": false,
+   "properties": {
+    "weight_shops": {
+     "description": "The overall share counts as this many shops: (count + weight x overall) / (shops + weight).",
+     "title": "Weight Shops",
+     "type": "integer"
+    },
+    "overall": {
+     "items": {
+      "$ref": "#/$defs/OverallShare"
+     },
+     "title": "Overall",
+     "type": "array"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "weight_shops",
+    "overall",
+    "note"
+   ],
+   "title": "ShareShrink",
    "type": "object"
   },
   "Stability": {
@@ -491,6 +562,54 @@
      ],
      "title": "Shops With Hours"
     },
+    "share_not_open_late": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Raw share of shops with posted hours that are not open past 10 PM on a weeknight.",
+     "title": "Share Not Open Late"
+    },
+    "share_not_open_late_shrunk": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The same share pulled toward the share across all scanned shops: what the score uses.",
+     "title": "Share Not Open Late Shrunk"
+    },
+    "share_well_known_below_typical": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Raw share of well-known shops rated below typical. Null with no well-known shop.",
+     "title": "Share Well Known Below Typical"
+    },
+    "share_well_known_below_typical_shrunk": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The same share, shrunk: what the score uses.",
+     "title": "Share Well Known Below Typical Shrunk"
+    },
     "residents": {
      "anyOf": [
       {
@@ -570,6 +689,10 @@
     "well_known_below_typical",
     "open_past_10pm_weeknights",
     "shops_with_hours",
+    "share_not_open_late",
+    "share_not_open_late_shrunk",
+    "share_well_known_below_typical",
+    "share_well_known_below_typical_shrunk",
     "residents",
     "median_age",
     "shops_per_10k_residents",
@@ -629,6 +752,22 @@
      },
      "title": "Not Enough Data",
      "type": "array"
+    },
+    "how_sure": {
+     "anyOf": [
+      {
+       "enum": [
+        "Fair",
+        "Thin"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Thin with fewer than eight shops: its shares rest on a handful.",
+     "title": "How Sure"
     },
     "measures": {
      "$ref": "#/$defs/WhereMeasures"
@@ -716,6 +855,7 @@
     "centroid",
     "enough_data",
     "not_enough_data",
+    "how_sure",
     "measures",
     "rank_values",
     "scores",
@@ -868,6 +1008,13 @@
    "title": "Groups",
    "type": "array"
   },
+  "share_shrink": {
+   "$ref": "#/$defs/ShareShrink"
+  },
+  "thin_under_shops": {
+   "title": "Thin Under Shops",
+   "type": "integer"
+  },
   "stability_note": {
    "title": "Stability Note",
    "type": "string"
@@ -907,6 +1054,8 @@
   "not_ranked",
   "weights_default",
   "groups",
+  "share_shrink",
+  "thin_under_shops",
   "stability_note",
   "best_fit",
   "limit",

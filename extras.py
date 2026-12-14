@@ -18,6 +18,8 @@ from datetime import date
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 BUSY_LABEL = "relative to each shop's own peak, not visitor counts"
 LATE_FROM, LATE_AFTER = 21, 22            # the late check runs from 9 PM to close, for shops open past 10 PM
+# menu pages often leave out milk swaps: an absence on a page is not an absence in the shop
+MENU_CAVEAT = "Menus checked online; ask in store."
 CHAIN_NOTE = "A chain's new location may not get a new license, so some openings will be missing here."
 EXTENSION_GROUPS = ("service_options", "amenities", "crowd", "highlights", "offerings")
 FEATURES = [   # id, label, (attribute group, words to find) per way Google may list it

@@ -339,6 +339,45 @@ class ClauseRulesTest(Base):
         hits = vm.plain_rule_problems(self.with_clauses(framed), self.f, self.table)
         self.assertTrue(any("specific to this area" in p for p in hits))                        # a total is context, not a local gap
 
+    def test_a_local_gap_needs_a_supply_fact_and_a_demand_fact(self):
+        known = fact_book.by_id(self.table)
+        limits = vm.test_only_facts(self.f, self.table)
+        said = "a local gap needs a supply fact and a demand fact"
+        keep = [c for c in self.clauses if not any(fact_book.is_gap(known[x]) for x in c["fact_ids"])][:2]
+
+        def hits(clause):
+            return [p for p in vm.plain_rule_problems(self.with_clauses(keep + [clause]), self.f, self.table) if said in p]
+        for gap in ("menus_with_dairy_free", "late_weeknight"):
+            self.assertTrue(fact_book.is_gap(known[gap]), gap)
+            alone = hits({"text": "fill the gap", "fact_ids": [gap], "stance": "commit"})
+            self.assertEqual(len(alone), 1, alone)                           # supply evidence only: it cannot commit
+            self.assertIn(f"['{gap}'] is supply only", alone[0])
+            self.assertIn("or make the clause a test", alone[0])
+            self.assertEqual(hits({"text": "try filling the gap for a term", "fact_ids": [gap], "stance": "test"}), [])   # as a test it may stand
+            other = hits({"text": "fill the gap", "fact_ids": [gap, "taste_praise_share_of_comments"], "stance": "commit"})
+            self.assertEqual(len(other), 1, other)                           # demand for something else is not demand for this
+            for demand in vm.gap_demand(self.table, known[gap], limits)[:3]:
+                self.assertEqual(hits({"text": "fill the gap", "fact_ids": [gap, demand], "stance": "commit"}), [], demand)
+        # a clause about something that is not a gap needs no demand fact
+        self.assertEqual(hits({"text": "match the typical rating", "fact_ids": ["typical_stars"], "stance": "commit"}), [])
+        # the writer is shown each gap with the demand facts that can back a commitment, and the menu caveat
+        shown = {g["supply_fact"]: g for g in vm.local_gaps(self.table, limits)}
+        self.assertEqual(shown["menus_with_dairy_free"]["caveat"], "menus checked online; ask in store")
+        self.assertIsNone(shown["late_weeknight"]["caveat"])
+        for g in shown.values():
+            for fid in g["demand_facts"]:
+                self.assertIn(known[fid]["how_sure"], ("Strong", "Fair"))
+                self.assertNotIn(fid, limits)
+                self.assertEqual(fact_book.side(known[fid]), "demand")
+            self.assertTrue(set(g["test_only_demand"]) <= set(limits))
+        self.assertFalse([p for p in self.problems(self.plain) if said in p])                   # the shipped verdict follows the rule
+
+    def test_a_menu_claim_says_the_menus_were_checked_online(self):
+        claim = {"id": "menu:diet", "kind": "menu", "level": "Fair", "n": 6, "n_unit": "menus", "shops_agreeing": 4, "shops_total": 6}
+        self.assertEqual(vm.sure(claim).caveat, "Menus checked online; ask in store.")           # also for a run saved before the caveat
+        self.assertEqual(vm.sure({**claim, "caveat": "Menus checked online; ask in store."}).caveat, "Menus checked online; ask in store.")
+        self.assertIsNone(vm.sure({**claim, "id": "theme:taste", "kind": "theme", "n_unit": "reviews"}).caveat)
+
     def test_claudes_idea_names_a_fact_from_the_hunch_it_rests_on(self):
         idea = next(p for p in self.sample["stages"]["strategy"]["data"]["win_plays"] if p.get("original"))
         rests_on = vm.hunch_facts(self.f, idea["hunch_id"])
@@ -497,6 +536,7 @@ class WritePlainTest(Base):
                 self.assertEqual(t["group_is_firm"], t["theme"] not in vm.hinge_themes(self.f))
         self.assertEqual({x["id"] for x in shown["test_only_facts"]}, set(vm.test_only_facts(self.f, self.table)))   # what may only be a trial
         self.assertEqual(shown["price_rule"], self.sample["stages"]["strategy"]["data"]["price_rule"])
+        self.assertEqual(shown["local_gaps"], vm.local_gaps(self.table, vm.test_only_facts(self.f, self.table)))   # each gap, with its demand
 
     def test_a_rejected_answer_goes_back_with_the_problems(self):
         bad = as_answer(self.plain)
@@ -598,8 +638,12 @@ class HunchesAndCostTest(Base):
         for path in (SAMPLE, REPORT, os.path.join(ROOT, "README.md")):
             with open(path, encoding="utf-8") as f:
                 text = f.read().lower()
-            for word in ("handoff", "llm_backend", "subagent"):
+            for word in ("llm_backend", "blockscout_llm", "subagent", "runs/handoff", "handoff backend", ".request.json", ".answer.json"):
                 self.assertNotIn(word, text, path)
+            # the bare word may only be a shop's own counter routine ("order-check and handoff routine"), never the backend
+            for hit in re.finditer(r"hand-?off", text):
+                self.assertNotEqual(path, os.path.join(ROOT, "README.md"), "the README never uses the word")
+                self.assertRegex(text[max(hit.start() - 60, 0):hit.end() + 30], r"(greeting|order|counter|drink|cup)")
         self.assertNotIn("meta", self.sample)
         self.assertNotIn("usage_log", self.sample)
 

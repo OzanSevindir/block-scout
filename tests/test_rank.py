@@ -128,15 +128,43 @@ class RankTest(unittest.TestCase):
     def test_inputs_flatten_the_scans_rows(self):
         got = rank.inputs([{"name": "A", "enough_data": True, "residents": 10, "median_age": 30.0, "shops_per_10k_residents": 2.0,
                             "strong_leaders": {"count": 3, "names": ["x", "y", "z"]}, "share_not_open_late": 0.5,
-                            "share_well_known_below_typical": None, "per_capita_income": 99999},
+                            "share_not_open_late_shrunk": 0.6, "share_well_known_below_typical": 0.75,
+                            "share_well_known_below_typical_shrunk": None, "per_capita_income": 99999},
                            {"name": "B", "enough_data": False, "strong_leaders": None}])
         self.assertEqual(got[0], {"name": "A", "enough_data": True, "values": {
-            "residents": 10, "median_age": 30.0, "shops_per_10k_residents": 2.0, "strong_leaders": 3, "share_not_open_late": 0.5,
-            "share_well_known_below_typical": None}})                              # income is context: not a scored value
+            "residents": 10, "median_age": 30.0, "shops_per_10k_residents": 2.0, "strong_leaders": 3, "share_not_open_late": 0.6,
+            "share_well_known_below_typical": None}})        # a share goes in shrunk, never raw; income is context: not a scored value
         self.assertEqual((got[1]["enough_data"], set(got[1]["values"].values())), (False, {None}))
 
     def test_rounding_is_halves_up_to_four_places(self):
         self.assertEqual((rank.r4(0.12345), rank.r4(0.12344), rank.r4(-0.5), rank.r4(2.0)), (0.1235, 0.1234, -0.5, 2.0))
+
+
+class ShrinkTest(unittest.TestCase):
+    """A share from a handful of shops is pulled toward the share across all scanned shops."""
+
+    def test_the_formula(self):
+        self.assertAlmostEqual(rank.shrink(3, 4, 0.15), (3 + 5 * 0.15) / (4 + 5))          # three of four is 0.42 now, not 0.75
+        self.assertAlmostEqual(rank.shrink(3, 4, 0.15), 0.41667, places=5)
+        self.assertAlmostEqual(rank.shrink(30, 40, 0.15), 0.68333, places=5)                 # thirty of forty barely moves
+        self.assertEqual(rank.shrink(0, 0, 0.15), 0.15)                                      # no shops to take it over: the overall share
+        self.assertEqual(rank.shrink(None, None, 0.15), 0.15)
+        self.assertEqual(rank.shrink(2, 4, 0.5), 0.5)                                        # at the overall share nothing moves
+        self.assertIsNone(rank.shrink(3, 4, None))                                           # no overall share, no shrunk share
+        self.assertEqual(rank.shrink(3, 4, 0.15, weight=0), 0.75)                            # no weight, no pull
+        self.assertAlmostEqual(rank.shrink(3, 4, 0.15, weight=20), (3 + 20 * 0.15) / 24)
+        self.assertEqual(rank.SHRINK_SHOPS, 5)
+
+    def test_it_always_lands_between_the_raw_share_and_the_overall_one(self):
+        for k, n, overall in ((0, 5, 0.9), (5, 5, 0.1), (1, 13, 0.15), (11, 12, 0.88), (3, 4, 0.15)):
+            got, raw = rank.shrink(k, n, overall), k / n
+            self.assertTrue(min(raw, overall) <= got <= max(raw, overall), (k, n, overall))
+        self.assertLess(abs(rank.shrink(30, 40, 0.15) - 0.75), abs(rank.shrink(3, 4, 0.15) - 0.75))   # more shops, less pull
+
+    def test_every_share_in_the_scores_is_marked_shrunk(self):
+        self.assertEqual(rank.SHARE_IDS, ["share_not_open_late", "share_well_known_below_typical"])
+        marked = {m["id"]: m["shrunk"] for g in rank.GROUPS for m in g["measures"]}
+        self.assertEqual({m for m, s in marked.items() if s}, {m for m in marked if m.startswith("share_")})
 
 
 class StabilityTest(unittest.TestCase):

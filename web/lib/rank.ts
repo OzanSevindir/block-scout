@@ -2,6 +2,8 @@
 // Same order of operations and the same rounding (r4), so both give the same scores:
 // tests/test_rank.py and `npm run test:rank` run both on tests/fixtures/rank_cases.json.
 // The browser calls rank() again when a person moves the weight sliders.
+// A share reaches rank() already shrunk toward the share across all scanned shops (rank.py's shrink):
+// the page shows the raw share and ranks on the shrunk one, which the view carries in rank_values.
 // Keep this file free of imports: the test loads it with plain Node.
 
 export const GROUPS = [
@@ -9,24 +11,29 @@ export const GROUPS = [
     id: "people",
     label: "People",
     measures: [
-      { id: "residents", label: "Residents", better: "higher" },
-      { id: "median_age", label: "Median age", better: "lower" },
+      { id: "residents", label: "Residents", better: "higher", shrunk: false },
+      { id: "median_age", label: "Median age", better: "lower", shrunk: false },
     ],
   },
   {
     id: "competition",
     label: "Competition",
     measures: [
-      { id: "shops_per_10k_residents", label: "Shops per 10,000 residents", better: "lower" },
-      { id: "strong_leaders", label: "Strong leaders", better: "lower" },
+      { id: "shops_per_10k_residents", label: "Shops per 10,000 residents", better: "lower", shrunk: false },
+      { id: "strong_leaders", label: "Strong leaders", better: "lower", shrunk: false },
     ],
   },
   {
     id: "room",
     label: "Room to stand out",
     measures: [
-      { id: "share_not_open_late", label: "Share of shops not open past 10 PM on weeknights", better: "higher" },
-      { id: "share_well_known_below_typical", label: "Share of well-known shops rated below typical", better: "higher" },
+      { id: "share_not_open_late", label: "Share of shops not open past 10 PM on weeknights", better: "higher", shrunk: true },
+      {
+        id: "share_well_known_below_typical",
+        label: "Share of well-known shops rated below typical",
+        better: "higher",
+        shrunk: true,
+      },
     ],
   },
 ] as const;

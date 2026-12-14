@@ -11,6 +11,12 @@ Three groups of measures, each pointing the same way once signed: a higher score
   Room to stand out  share of shops not open past 10 PM on weeknights, share of well-known shops rated below
                      typical (higher is better)
 
+A share from a handful of shops swings a ranking ("3 of 4 well-known shops rate below typical"), so every share
+is shrunk before it is scored: pulled toward the share across all scanned shops, with the weight of
+SCAN_SHARE_PRIOR_SHOPS (5) shops. shrink(k, n, overall) = (k + 5 x overall) / (n + 5). With many shops the
+share barely moves; with none it is the overall share. The table shows the raw share; the score uses the
+shrunk one (neighborhoods.measures computes both, inputs() hands rank() the shrunk one).
+
 A measure becomes a z-score across the neighborhoods being ranked: how far a neighborhood sits from their
 average, in standard deviations. When every neighborhood has the same value, or there is one neighborhood,
 the z-score is 0: the measure tells them apart by nothing. A neighborhood missing a measure is left out of
@@ -27,17 +33,21 @@ import random
 
 GROUPS = [
     {"id": "people", "label": "People", "measures": [
-        {"id": "residents", "label": "Residents", "better": "higher"},
-        {"id": "median_age", "label": "Median age", "better": "lower"}]},
+        {"id": "residents", "label": "Residents", "better": "higher", "shrunk": False},
+        {"id": "median_age", "label": "Median age", "better": "lower", "shrunk": False}]},
     {"id": "competition", "label": "Competition", "measures": [
-        {"id": "shops_per_10k_residents", "label": "Shops per 10,000 residents", "better": "lower"},
-        {"id": "strong_leaders", "label": "Strong leaders", "better": "lower"}]},
+        {"id": "shops_per_10k_residents", "label": "Shops per 10,000 residents", "better": "lower", "shrunk": False},
+        {"id": "strong_leaders", "label": "Strong leaders", "better": "lower", "shrunk": False}]},
     {"id": "room", "label": "Room to stand out", "measures": [
-        {"id": "share_not_open_late", "label": "Share of shops not open past 10 PM on weeknights", "better": "higher"},
-        {"id": "share_well_known_below_typical", "label": "Share of well-known shops rated below typical", "better": "higher"}]},
+        {"id": "share_not_open_late", "label": "Share of shops not open past 10 PM on weeknights", "better": "higher", "shrunk": True},
+        {"id": "share_well_known_below_typical", "label": "Share of well-known shops rated below typical", "better": "higher",
+         "shrunk": True}]},
 ]
 GROUP_IDS = [g["id"] for g in GROUPS]
 MEASURE_IDS = [m["id"] for g in GROUPS for m in g["measures"]]
+SHARE_IDS = [m["id"] for g in GROUPS for m in g["measures"] if m["shrunk"]]      # every share in the scores is shrunk
+SHRUNK = "_shrunk"                     # a row holds the raw share under the measure's id and the shrunk one under id + SHRUNK
+SHRINK_SHOPS = 5                       # the default weight; neighborhoods.measures passes settings.SCAN_SHARE_PRIOR_SHOPS
 DEFAULT_WEIGHTS = {g: 1.0 for g in GROUP_IDS}
 TOP_N = 2
 STABILITY_DRAWS = 1_000
@@ -49,13 +59,25 @@ def r4(x: float) -> float:
     return math.floor(x * 10_000 + 0.5) / 10_000
 
 
+def shrink(k: float | None, n: float | None, overall: float | None, weight: float = SHRINK_SHOPS) -> float | None:
+    """A share of k in n shops, pulled toward the share across all scanned shops with the weight of `weight`
+    shops: (k + weight x overall) / (n + weight). Three of four becomes much less than three quarters; thirty of
+    forty hardly moves; none of none is the overall share. None when the overall share is unknown."""
+    if overall is None:
+        return None
+    k, n = k or 0, n or 0
+    if n + weight <= 0:
+        return None
+    return (k + weight * overall) / (n + weight)
+
+
 def inputs(rows: list[dict]) -> list[dict]:
     """neighborhoods.measures() rows as rank() takes them: a name, whether the data is enough, and one number
-    (or None) per measure."""
+    (or None) per measure. A share goes in shrunk (the row's id + "_shrunk"); the raw share stays in the table."""
     out = []
     for r in rows:
         leaders = r.get("strong_leaders")
-        values = {m: r.get(m) for m in MEASURE_IDS}
+        values = {m: r.get(m + SHRUNK) if m in SHARE_IDS else r.get(m) for m in MEASURE_IDS}
         values["strong_leaders"] = leaders.get("count") if isinstance(leaders, dict) else leaders
         out.append({"name": r["name"], "enough_data": bool(r.get("enough_data")), "values": values})
     return out

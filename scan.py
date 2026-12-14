@@ -11,6 +11,11 @@ its edge. The next page is fetched while 5 or more of the last 20 results count,
 complete when the last page had fewer than 5, or the results ran out. A shop Google lists without a rating is
 looked up by its place id, as the report does; a shop the lookup cannot rate stays unrated.
 
+The map search lists the type that matches the search first, so a grocery or a hot pot restaurant that also
+sells bubble tea comes back as a "Bubble tea store". With --verify-types, a place kept on such a listed type
+alone (neighborhoods.type_unverified) is looked up by its place id too: the lookup gives Google's types with
+the main type first, and a place whose main type is not this kind of shop is left out.
+
 Searches are cached 7 days, and only the fields a shop needs are stored: no photos, no review text. Then one
 free Seattle open data query for drink-shop licenses in the ZIP codes the shops sit in (E3's privacy rules).
 
@@ -136,27 +141,53 @@ def scan_one(concept: str, entry: dict, refresh: bool = False, known: list[dict]
              if neighborhoods.of_kind(s, concept) and neighborhoods.shop_key(s) not in seen]
     search["from_full_report"] = [s["name"] for s in added]
     return {**base, "search": search, "shops": shops + added,
-            "other_kinds": [{"name": s["name"], "type": s.get("type")} for s in others]}
+            "other_kinds": [{"name": s["name"], "type": s.get("type"), "place_id": s.get("place_id")} for s in others]}
 
 
-def fill_ratings(hoods: list[dict], refresh: bool = False) -> tuple[list[dict], list[dict]]:
-    """Look up every shop Google listed without a rating by its place id (one search each, 7-day cache): the
-    rating and the number of ratings come from Google's own figures or its rating summary, never a guess.
-    Neighborhoods with the fewest rated shops go first, so a short budget is spent where it decides most.
-    Returns (filled, not filled) as [{"name", "neighborhood", ...}]."""
-    todo = sorted(((sum(1 for s in h["shops"] if s.get("rating") is not None), i, h["name"], s)
-                   for i, h in enumerate(hoods) for s in h.get("shops") or [] if s.get("rating") is None and s.get("place_id")),
-                  key=lambda t: t[:2])
+NOT_THIS_TIME = "not looked up in this scan"
+
+
+def look_up(hoods: list[dict], concept: str | None = None, refresh: bool = False, only: list[str] | None = None,
+            types: bool = False) -> dict:
+    """One place lookup by place id (7-day cache) for every shop that needs one:
+    - a shop Google listed without a rating: the rating and the number of ratings come from Google's own
+      figures or its rating summary, never a guess;
+    - with types, a shop kept on a listed type that may not be its main type (neighborhoods.type_unverified):
+      the lookup gives Google's types, main type first, saved on the shop as main_type.
+    A lookup that fails, or comes back without what was asked of it, is asked once more, fresh; never a third
+    time. What the 7-day cache already holds is the answer, a missing rating included: it is not asked again
+    within the week (unless refresh), except for a copy saved before types were kept. only: the neighborhoods (as the scan names them or as the list asks for them) that may be looked up
+    live; the others take what the cache already holds and nothing else. Neighborhoods with the fewest rated
+    shops go first, so a short budget is spent where it decides most.
+    Returns {"ratings_filled", "ratings_not_filled", "types_checked", "types_not_checked"}."""
+    wanted = None if only is None else {area._norm(n) for n in only}
+
+    def live(h: dict) -> bool:
+        return wanted is None or bool({area._norm(h["name"]), area._norm((h.get("layer") or {}).get("asked"))} & wanted)
+
+    todo = []
+    for i, h in enumerate(hoods):
+        rated = sum(1 for s in h.get("shops") or [] if s.get("rating") is not None)
+        for s in h.get("shops") or []:
+            need_rating = s.get("rating") is None
+            need_type = bool(concept) and neighborhoods.type_unverified(s, concept)
+            if s.get("place_id") and (need_rating or (need_type and types)):
+                todo.append((rated, i, h["name"], s, need_rating, need_type and types, live(h)))
+    todo.sort(key=lambda t: t[:2])
 
     def one(item) -> dict:
-        _, _, hood, shop = item
+        _, _, hood, shop, need_rating, need_type, may_call = item
         params, keep = enrich.place_params(shop), enrich._stamped(enrich.trim_place)
-        rating = count = None
-        why = "the place lookup has no rating either"
-        for attempt in (1, 2):          # as the report does: a lookup that fails or comes back without a rating is asked once more, fresh
+        found, why = None, NOT_THIS_TIME
+        held = None if refresh and may_call else cache.read(serp.NAMESPACE, cache.key_of(params), ttl=WEEK)
+        settled = held is not None and (not need_type or bool(held.get("types")))
+        if settled or not may_call:
+            found = held
+        for attempt in () if settled or not may_call else (1, 2):
+            fresh = attempt == 2
             try:
-                found = serp.search(params if attempt == 1 else {**params, "no_cache": "true"}, refresh=refresh or attempt == 2,
-                                    ttl=WEEK, keep=keep)
+                got = serp.search({**params, "no_cache": "true"} if fresh else params, refresh=refresh or fresh or held is not None,
+                                  ttl=WEEK, keep=keep)
             except offline.OfflineError:
                 raise
             except RuntimeError as e:
@@ -164,20 +195,63 @@ def fill_ratings(hoods: list[dict], refresh: bool = False) -> tuple[list[dict], 
                 if isinstance(e, serp.SerpApiUnavailable):
                     break
                 continue
-            if attempt == 2:
-                cache.write(serp.NAMESPACE, cache.key_of(params), found)
-            rating, count = enrich.listed_rating(found)
-            if rating is not None:
+            if fresh:
+                cache.write(serp.NAMESPACE, cache.key_of(params), got)
+            found = got
+            if (not need_rating or enrich.listed_rating(got)[0] is not None) and (not need_type or got.get("types")):
                 break
-            why = "the place lookup has no rating either"
-        if rating is None:
-            return {"name": shop["name"], "neighborhood": hood, "filled": False, "why": why}
-        shop.update(rating=rating, review_count=count, rating_source=enrich.SRC_RATING)
-        return {"name": shop["name"], "neighborhood": hood, "filled": True, "rating": rating, "review_count": count}
+        out = {"name": shop["name"], "neighborhood": hood}
+        if need_rating:
+            rating, count = enrich.listed_rating(found) if found else (None, None)
+            if rating is None:
+                out["rating"] = {"filled": False, "why": "the place lookup has no rating either" if found else why}
+            else:
+                shop.update(rating=rating, review_count=count, rating_source=enrich.SRC_RATING)
+                out["rating"] = {"filled": True, "rating": rating, "review_count": count}
+        if need_type:
+            kinds = (found or {}).get("types") or []
+            if kinds:
+                shop.update(main_type=kinds[0], main_types=kinds, main_type_source=enrich.SRC_PLACE_TYPE)
+                out["type"] = {"checked": True, "listed_as": shop.get("type"), "main_type": kinds[0],
+                               "this_kind": neighborhoods.of_kind(shop, concept)}
+            else:
+                out["type"] = {"checked": False, "listed_as": shop.get("type"),
+                               "why": "the place lookup lists no type" if found else why}
+        return out
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         done = list(pool.map(one, todo))
-    return [d for d in done if d["filled"]], [d for d in done if not d["filled"]]
+    flat = lambda d, key: {"name": d["name"], "neighborhood": d["neighborhood"], **d[key]}  # noqa: E731
+    not_asked = [{"name": s["name"], "neighborhood": h["name"], "checked": False, "listed_as": s.get("type"),
+                  "why": "main types are checked only with --verify-types"}
+                 for h in hoods for s in h.get("shops") or [] if concept and not types and neighborhoods.type_unverified(s, concept)]
+    return {"ratings_filled": [flat(d, "rating") for d in done if (d.get("rating") or {}).get("filled")],
+            "ratings_not_filled": [flat(d, "rating") for d in done if "rating" in d and not d["rating"]["filled"]],
+            "types_checked": [flat(d, "type") for d in done if (d.get("type") or {}).get("checked")],
+            "types_not_checked": [flat(d, "type") for d in done if "type" in d and not d["type"]["checked"]] + not_asked}
+
+
+def fill_ratings(hoods: list[dict], refresh: bool = False) -> tuple[list[dict], list[dict]]:
+    """Look up every shop Google listed without a rating by its place id. Returns (filled, not filled)."""
+    done = look_up(hoods, None, refresh)
+    return done["ratings_filled"], done["ratings_not_filled"]
+
+
+def drop_other_kinds(hoods: list[dict], concept: str) -> list[dict]:
+    """After the place lookups: a shop whose main type turned out not to be this kind leaves its neighborhood's
+    list for other_kinds. Returns [{"name", "neighborhood", "listed_as", "main_type"}] for the shops that left."""
+    left = []
+    for h in hoods:
+        if h.get("shops") is None:
+            continue
+        stay = [s for s in h["shops"] if neighborhoods.of_kind(s, concept)]
+        for s in h["shops"]:
+            if s not in stay:
+                left.append({"name": s["name"], "neighborhood": h["name"], "listed_as": s.get("type"), "main_type": s.get("main_type")})
+                h["other_kinds"] = (h.get("other_kinds") or []) + [{"name": s["name"], "type": s.get("main_type"), "listed_as": s.get("type"),
+                                                                    "place_id": s.get("place_id")}]
+        h["shops"] = stay
+    return left
 
 
 def check_account() -> int | None:
@@ -201,9 +275,11 @@ def known_shops(run_paths: list[str] | None) -> dict[str, list[dict]]:
 
 
 def collect(concept: str, entries: list[dict] | None = None, refresh: bool = False, today: date | None = None,
-            max_searches: int | None = None, known: dict[str, list[dict]] | None = None) -> dict:
-    """Scan every neighborhood on the list (a few at a time), fill in missing ratings, and fetch the licenses for
-    their ZIP codes. At most max_searches live searches (MAX_SEARCHES when not given). known: see known_shops."""
+            max_searches: int | None = None, known: dict[str, list[dict]] | None = None,
+            lookups_in: list[str] | None = None, verify_types: bool = False) -> dict:
+    """Scan every neighborhood on the list (a few at a time), fill in missing ratings (and, with verify_types,
+    check main types), and fetch the licenses for their ZIP codes. At most max_searches live searches
+    (MAX_SEARCHES when not given). known: see known_shops. lookups_in: see look_up's only."""
     today = today or date.today()
     entries = neighborhoods.scan_list() if entries is None else entries
     budget = MAX_SEARCHES if max_searches is None else max_searches
@@ -216,7 +292,8 @@ def collect(concept: str, entries: list[dict] | None = None, refresh: bool = Fal
         kept, twice = neighborhoods.dedupe([(h["name"], h["shops"]) for h in hoods if h["shops"] is not None])
         for h in hoods:
             h["shops"] = kept.get(h["name"])
-        filled, not_filled = fill_ratings(hoods, refresh)
+        looked = look_up(hoods, concept, refresh, lookups_in, verify_types)
+        left = drop_other_kinds(hoods, concept)
     finally:
         serp.MAX_CALLS_PER_RUN = cap
     everyone = [{"name": s["name"], "address": s.get("address"), "in_area": True} for h in hoods for s in h["shops"] or []]
@@ -231,7 +308,10 @@ def collect(concept: str, entries: list[dict] | None = None, refresh: bool = Fal
     return {"concept": concept, "as_of": today.isoformat(), "collected_at": datetime.now().isoformat(timespec="seconds"),
             "source": SRC, "neighborhoods": hoods,
             "not_matched": [e["name"] for e, h in zip(entries, scanned) if h is None],
-            "in_two_neighborhoods": twice, "ratings_filled": filled, "ratings_not_filled": not_filled, "licenses": licenses,
+            "in_two_neighborhoods": twice, "ratings_filled": looked["ratings_filled"],
+            "ratings_not_filled": [d for d in looked["ratings_not_filled"] if d["name"] not in {x["name"] for x in left}],
+            "types_checked": looked["types_checked"], "types_not_checked": looked["types_not_checked"],
+            "left_after_type_check": left, "licenses": licenses,
             "serpapi": {"live": counts["live"], "cached": counts["cached"], "cap": budget}}
 
 
@@ -282,6 +362,15 @@ def print_coverage(out: dict) -> None:
         print(f"  {d['neighborhood'][:37]:38} {d['name']}: {d['rating']} from {d['review_count']:,} ratings")
     for d in missed:
         print(f"  {d['neighborhood'][:37]:38} {d['name']}: still unrated ({d['why']})")
+    checked, unchecked = out.get("types_checked") or [], out.get("types_not_checked") or []
+    if checked or unchecked:
+        print(f"\nMAIN TYPES CHECKED BY PLACE LOOKUP: {len(checked)} of {len(checked) + len(unchecked)} "
+              "(places kept on a listed type that may not be their main type)")
+        for d in checked:
+            print(f"  {d['neighborhood'][:37]:38} {d['name']}: listed as {d['listed_as']}, main type {d['main_type']}"
+                  f" -> {'stays' if d['this_kind'] else 'OUT'}")
+        for d in unchecked:
+            print(f"  {d['neighborhood'][:37]:38} {d['name']}: listed as {d['listed_as']}, main type not checked ({d['why']})")
 
 
 def print_rows(out: dict) -> None:
@@ -302,6 +391,13 @@ def print_rows(out: dict) -> None:
               + ("yes" if r["enough_data"] else "NO: " + "; ".join(r["not_enough_data"])))
     print("\nColumns: lead = strong leaders; below = well-known shops rated below typical, of well-known shops; late = open past "
           "10 PM on a typical weeknight, of shops with posted hours; per 10k = shops per 10,000 residents.")
+    print("        raw / shrunk shares: " + "; ".join(
+        f"{r['name'][:14]} late {_n(r['share_not_open_late'], '{:.2f}')}/{_n(r['share_not_open_late_shrunk'], '{:.2f}')} "
+        f"below {_n(r['share_well_known_below_typical'], '{:.2f}')}/{_n(r['share_well_known_below_typical_shrunk'], '{:.2f}')}"
+        for r in rows if not r.get("error")))
+    thin = [r["name"] for r in rows if r.get("how_sure") == "Thin"]
+    if thin:
+        print(f"Thin (fewer than {settings.SCAN_THIN_SHOPS} shops): " + ", ".join(thin))
     for r in rows:
         if r.get("other_kinds"):
             print(f"  not this kind of shop, left out in {r['name']}: " + ", ".join(f"{o['name']} ({o['type']})" for o in r["other_kinds"]))
@@ -321,6 +417,10 @@ def main() -> int:
     ap.add_argument("--max-searches", type=int, default=None, help=f"live searches this scan may make (default {MAX_SEARCHES})")
     ap.add_argument("--with-run", action="append", metavar="RUN.json",
                     help="a saved full report for one of the neighborhoods: shops its own search listed are added to the scan's list")
+    ap.add_argument("--lookups-in", action="append", metavar="NEIGHBORHOOD",
+                    help="look places up live only in this neighborhood (repeatable); the others use what the cache holds")
+    ap.add_argument("--verify-types", action="store_true",
+                    help="look up places kept on a listed type that may not be their main type (one search each)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     if args.show:
@@ -342,7 +442,8 @@ def main() -> int:
         print(f"STOPPED: {e}")
         return 2
     print(f"\nSerpApi account: {_n(left)} searches left this month before the scan.")
-    raw = collect(args.concept, entries, args.refresh, max_searches=args.max_searches, known=known_shops(args.with_run))
+    raw = collect(args.concept, entries, args.refresh, max_searches=args.max_searches, known=known_shops(args.with_run),
+                  lookups_in=args.lookups_in, verify_types=args.verify_types)
     path = save(raw)
     out = neighborhoods.measures(raw)
     print_coverage(out)

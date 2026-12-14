@@ -20,6 +20,12 @@ there) and returns a list of facts:
   range     for an effect (stars that go with a complaint, or with praise): its likely range, {"low", "high"}.
             An effect is clear of zero when the low end is above zero. None for every other fact.
 
+Two more things are read off a fact, not stored on it. side(fact): supply (what shops here offer, lack or
+charge: listings, posted hours, menus, licenses) or demand (what customers say or do: review mentions, wishes,
+busy hours). A local gap is a supply fact about hours or menus (is_gap); it carries a plan only with a demand
+fact beside it (demand_for). caveat(fact): what the fact can still get wrong; a menu-absence fact says
+"menus checked online; ask in store", because menu pages often leave out milk swaps.
+
 Copy never types a number: it names a fact, and Python fills it in. The verdict and the reasons may rest
 only on Strong or Fair facts (weak_ids lists the Thin ones). Works on a raw run and on a public sample alike.
 """
@@ -44,6 +50,10 @@ SRC_HOURS = "posted hours on Google Maps"
 SRC_REVIEWS = "Google and Yelp reviews, each shop's review window, shops weighted equally"
 SRC_ALL_REVIEWS = "every Google and Yelp review we read"
 SRC_MENUS = "menu pages"
+SRC_WISHES = "wishes grouped from the reviews we read"
+MENU_CAVEAT_SENTENCE = extras.MENU_CAVEAT                    # "Menus checked online; ask in store."
+MENU_CAVEAT = MENU_CAVEAT_SENTENCE[0].lower() + MENU_CAVEAT_SENTENCE[1:].rstrip(".")     # as it reads inside a source line
+ASKS_FOR_A_LOCATION = re.compile(r"\b(locations?|branch(?:es)?|franchises?|another (?:shop|store|one)|closer to)\b", re.I)
 SRC_MONEY = "money check, default inputs"
 SRC_CALENDAR = "public calendar"
 ROLES = ("evidence", "context")
@@ -247,7 +257,7 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
     if diet:
         frame("menus_checked", diet["menus"], "menus", "menus we checked", n=diet["menus"], how_sure=level("menu:diet"), source=SRC_MENUS)
         put("menus_with_dairy_free", diet["menus"] - diet["menus_without"], "menus", "menus that offer a dairy-free milk",
-            n=diet["menus"], how_sure=level("menu:diet"), source=SRC_MENUS)
+            n=diet["menus"], how_sure=level("menu:diet"), source=f"{SRC_MENUS} ({MENU_CAVEAT})")
 
     # topics: what reviews complain about and praise, and what a complaint goes with
     stake = {t["theme"]: t for t in (sig.get("stars_at_stake") or {}).get("themes") or []}
@@ -285,6 +295,14 @@ def build(run: dict, extra: list[dict] | None = None, planned_price: float | Non
         claim = claims.get(f"who:{x['segment']}") or {}
         share(f"who_{slug(x['segment'])}_share", x["share"], f"reviews that name {x['segment']}", x.get("n") or claim.get("n"),
               x.get("level") or claim.get("level"))
+
+    # what reviews ask for: a wish for a shop somewhere else says nothing about what to offer here
+    topic[0] = "wishes"
+    for w in (stage(run, "analysis") or {}).get("wishes") or []:
+        text, count = (w.get("wish") or "").strip(), w.get("count")
+        if text and count and not ASKS_FOR_A_LOCATION.search(text):
+            put(f"wish_{slug(text)[:40]}", count, "reviews", f"reviews that ask for: {text[0].lower() + text[1:]}", n=reviews_read,
+                how_sure="Fair" if count >= 30 else "Thin", source=SRC_WISHES)
 
     # late demand, busy hours, new arrivals
     topic[0] = "hours:late_night"
@@ -388,6 +406,50 @@ def is_local(fact: dict) -> bool:
     return (fact.get("about") or "") not in GENERAL_TOPICS
 
 
+SUPPLY_SOURCES = (SRC_MAPS, SRC_HOURS, SRC_MENUS)
+GAP_TOPICS = ("hours:late_night", "menu")          # where a supply gap can be: what shops here do not offer
+DEMAND_ANYWHERE = ("who", "words", "wishes")       # demand kept under its own topic: who comes, what reviews say, what they ask for
+# such a fact backs a gap only when it is about the same thing: its label holds one of the gap's words
+GAP_DEMAND_WORDS = {"hours:late_night": ("late", "night", "midnight", "evening", "hours", "study", "studie"),
+                    "menu": ("dairy", "vegan", "oat", "almond", "soy", "lactose", "plant")}
+
+
+def side(fact: dict) -> str | None:
+    """Which side of the market a fact is about. supply: what shops here offer, lack or charge (map listings,
+    posted hours, menu pages, licenses). demand: what customers say or do (review mentions, wishes, busy hours).
+    None for context, an effect, a habit, money and dates: they are neither."""
+    about = fact.get("about") or ""
+    if not is_evidence(fact) or fact.get("range") or about in GENERAL_TOPICS or about.startswith("calendar"):
+        return None
+    source = (fact.get("source") or "").lower()
+    if "review" in source or "popular times" in source:
+        return "demand"
+    if source.startswith(tuple(s.lower() for s in SUPPLY_SOURCES)) or "license" in source:
+        return "supply"
+    return None
+
+
+def is_gap(fact: dict) -> bool:
+    """A local gap: a supply fact about what shops here do not offer (late hours, a menu option)."""
+    return side(fact) == "supply" and (fact.get("about") or "") in GAP_TOPICS
+
+
+def demand_for(gap: dict, fact: dict) -> bool:
+    """Is this fact a sign that customers want what the gap leaves open? A demand fact on the gap's own topic
+    (late mentions and busy hours for late hours), or one about who comes, what reviews say or what they ask for
+    whose label is about the same thing (dairy-free customers for a dairy-free gap, not regulars)."""
+    if side(fact) != "demand":
+        return False
+    about, label = fact.get("about") or "", (fact.get("label") or "").lower()
+    return about == gap.get("about") or (about in DEMAND_ANYWHERE and any(w in label for w in GAP_DEMAND_WORDS.get(gap.get("about"), ())))
+
+
+def caveat(fact: dict) -> str | None:
+    """What a fact can still get wrong, when it has a standing caveat. A menu-absence fact: menu pages often
+    leave out milk swaps, so "not on the menus we checked" is not "not offered"."""
+    return MENU_CAVEAT if MENU_CAVEAT in (fact.get("source") or "") else None
+
+
 def by_id(table: list[dict]) -> dict[str, dict]:
     return {x["id"]: x for x in table}
 
@@ -411,6 +473,10 @@ def brief(table: list[dict]) -> list[dict]:
                "about": x.get("about"), "role": x.get("role", "evidence"), "local": is_local(x)}
         if x.get("range"):
             row["range"] = {**x["range"], "clear_of_zero": clear_of_zero(x), "upper_end_under_must_match": under_must_match(x)}
+        if side(x):
+            row["side"] = side(x)
+        if caveat(x):
+            row["caveat"] = caveat(x)
         out.append(row)
     return out
 

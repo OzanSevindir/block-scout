@@ -780,7 +780,7 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
                                                      for w in DIET_WORDS))
         claims.append(_claim("menu:diet", "menu", "menus with no dairy-free option", len(with_menu), "menus",
                              lacking, len(with_menu), lacking / len(with_menu), len(with_menu),
-                             {"menus": len(with_menu), "menus_without": lacking}))
+                             {"menus": len(with_menu), "menus_without": lacking}, caveat=extras.MENU_CAVEAT))
     if prices:
         claims.append(_claim("price", "price", "typical posted price", len(prices), "menus", len(prices),
                              len(area_profs), None, None, {"median": price_ladder["median"]}))

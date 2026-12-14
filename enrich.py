@@ -39,6 +39,7 @@ SRC_FEATURES = "Google Maps place details (SerpApi)"
 SRC_LICENSES = "Seattle open data: Active Business License Tax Certificate"
 WEEK = 7 * cache.DAY
 SRC_RATING = "Google Maps place details (SerpApi)"
+SRC_PLACE_TYPE = "Google Maps place details (SerpApi): the place's types, main type first"
 MAX_RATING_LOOKUPS = 12           # shops the map search listed without a rating, looked up by place id
 MAX_PLACE_LOOKUPS = 22            # live place lookups per run, on top of serp.MAX_CALLS_PER_RUN for the run as a whole
 PANEL_LOCATION = "Seattle, Washington, United States"
@@ -84,7 +85,9 @@ def trim_place(raw: dict) -> dict:
            for g, vals in block.items() if g in extras.EXTENSION_GROUPS and isinstance(vals, list)]
     summary = [{"stars": r.get("stars"), "amount": r.get("amount")} for r in pr.get("rating_summary") or []
                if isinstance(r, dict) and isinstance(r.get("stars"), int) and isinstance(r.get("amount"), int)]
-    return {"title": pr.get("title"), "place_id": pr.get("place_id"), "price": pr.get("price"),
+    kinds = pr.get("type")           # Google's types for the place, its main type first: public categories, nothing personal
+    kinds = [kinds] if isinstance(kinds, str) else [str(t) for t in kinds or [] if isinstance(t, str)]
+    return {"title": pr.get("title"), "place_id": pr.get("place_id"), "price": pr.get("price"), "types": kinds,
             "rating": pr.get("rating") if isinstance(pr.get("rating"), (int, float)) else None,
             "reviews": pr.get("reviews") if isinstance(pr.get("reviews"), int) else None,
             "rating_summary": summary, "hours": _clean(pr.get("hours")), "extensions": ext,

@@ -17,6 +17,8 @@ export interface WhereView {
     [k: string]: number;
   };
   groups: WeightGroup[];
+  share_shrink: ShareShrink;
+  thin_under_shops: number;
   stability_note: string;
   best_fit: BestFit;
   limit: string;
@@ -44,6 +46,10 @@ export interface WhereNeighborhood {
    * Why the neighborhood is not ranked. Empty when it is.
    */
   not_enough_data: string[];
+  /**
+   * Thin with fewer than eight shops: its shares rest on a handful.
+   */
+  how_sure: ("Fair" | "Thin") | null;
   measures: WhereMeasures;
   /**
    * One number per scored measure, for rank() in the browser.
@@ -89,6 +95,22 @@ export interface WhereMeasures {
   well_known_below_typical: number | null;
   open_past_10pm_weeknights: number | null;
   shops_with_hours: number | null;
+  /**
+   * Raw share of shops with posted hours that are not open past 10 PM on a weeknight.
+   */
+  share_not_open_late: number | null;
+  /**
+   * The same share pulled toward the share across all scanned shops: what the score uses.
+   */
+  share_not_open_late_shrunk: number | null;
+  /**
+   * Raw share of well-known shops rated below typical. Null with no well-known shop.
+   */
+  share_well_known_below_typical: number | null;
+  /**
+   * The same share, shrunk: what the score uses.
+   */
+  share_well_known_below_typical_shrunk: number | null;
   residents: number | null;
   /**
    * The youth measure: lower is younger.
@@ -178,6 +200,27 @@ export interface ScoredMeasure {
   id: string;
   label: string;
   better: "higher" | "lower";
+  /**
+   * True for a share: the score uses the shrunk share, the table shows the raw one.
+   */
+  shrunk: boolean;
+}
+export interface ShareShrink {
+  /**
+   * The overall share counts as this many shops: (count + weight x overall) / (shops + weight).
+   */
+  weight_shops: number;
+  overall: OverallShare[];
+  note: string;
+}
+/**
+ * A share across all scanned shops: what a neighborhood's own share is pulled toward.
+ */
+export interface OverallShare {
+  id: string;
+  count: number;
+  of: number;
+  share: number | null;
 }
 export interface BestFit {
   name: string;

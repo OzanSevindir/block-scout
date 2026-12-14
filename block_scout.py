@@ -936,7 +936,8 @@ Copy rules. Python checks every one and sends the copy back if any is broken.
 16. The price tip states {our_price}. When it equals the typical price, say "at the typical", never "under" or "below".
 17. The verdict has two or three clauses, never more: keep the ones the plan turns on, so the sentence stays punchy.
 18. At least one verdict clause is specific to this area: it rests on a fact marked local (what shops here offer, lack or charge, who comes, the calendar), such as how few shops open late on weeknights. Make it a test when its evidence is unsettled (rule 14). A habit that would work anywhere, such as answering every review, is never a verdict clause: no clause may rest only on facts about replying to reviews. When reply_play names a play, that play is the first recipe step.
-19. When the "idea" play rests on a hunch (rests_on_hunch), its recipe step names at least one fact from hunch_facts, so the step is backed by the hunch it rests on."""
+19. When the "idea" play rests on a hunch (rests_on_hunch), its recipe step names at least one fact from hunch_facts, so the step is backed by the hunch it rests on.
+20. A local gap needs both sides. A clause that cites a supply fact from local_gaps (what shops here lack) commits only when it also cites one of that gap's demand_facts (review mentions, wishes or busy hours). With supply evidence only, its stance is test and it reads as a trial. A fact with a caveat (menus checked online; ask in store) is about the menus we checked, never about what a shop does not offer."""
 
 
 def plain_inputs(run: dict) -> tuple[dict, dict]:
@@ -1000,6 +1001,7 @@ def plain_inputs(run: dict) -> tuple[dict, dict]:
         "price_item": (f.strat.get("recommended_price") or {}).get("item"),
         "price_rule": f.strat.get("price_rule"),
         "test_only_facts": [{"id": k, "why": v} for k, v in sorted(limits.items())],
+        "local_gaps": vm.local_gaps(table, limits),
         "facts": facts.brief(table), "themes": themes, "about_keys": abouts,
         "hunches": [{"id": h["id"], "hunch": _filled(h["hunch"], numbers), "verdict": h.get("verdict"),
                      "ruling": _filled(h.get("sentence") or "", numbers)}
@@ -1450,7 +1452,9 @@ def rescore(path: str, fetch_extras: bool = False) -> str:
 def use_scan(path: str, scan_path: str) -> str:
     """One list per neighborhood: make a saved run's area list the neighborhood scan's list for the same area.
     A shop the scan lists and the run does not is added to the run's universe (map fields only: it has no Yelp
-    match and no press); a shop the run could not rate takes the rating the scan looked up. The area is marked
+    match and no press); a shop the run could not rate takes the rating the scan looked up; a shop the scan
+    ruled out as another kind of place (its main type on Google is a restaurant, say) leaves the universe,
+    unless its reviews were read: then nothing is written (use --reread). The area is marked
     again and the read set checked: it stays the top reviews.DEEP_SET_SIZE shops by review count, and when that
     would change, nothing is written (use --reread, which reads the new shop). Then the run is re-scored. No calls."""
     run, scan_doc = load_run(path), load_run(scan_path)
@@ -1479,6 +1483,13 @@ def use_scan(path: str, scan_path: str) -> str:
             old.update(rating=s["rating"], review_count=s.get("review_count"), rating_source=s.get("rating_source") or scan_doc.get("source"))
             rated.append(s["name"])
     was_read = [p["place"]["name"] for p in st["profiles"]["data"]]
+    other = {o["place_id"]: o for o in hood.get("other_kinds") or [] if o.get("place_id")}
+    gone = [p for p in universe if p.get("place_id") in other]
+    read_and_gone = sorted(p["name"] for p in gone if p["name"] in was_read)
+    if read_and_gone:
+        raise RuntimeError(f"the scan rules out {read_and_gone} as another kind of place, and their reviews were read: "
+                           "use --reread to pick the read set again")
+    universe[:] = [p for p in universe if p.get("place_id") not in other]
     keep_deep_set_in_area(universe, area_name)
     deep = sorted((p for p in universe if p.get("deep")), key=lambda p: -(p.get("review_count") or 0))
     if sorted(p["name"] for p in deep) != sorted(was_read):
@@ -1488,6 +1499,7 @@ def use_scan(path: str, scan_path: str) -> str:
     scan_names = {s["name"] for s in hood["shops"]}
     run["area_list"] = {"from": os.path.basename(scan_path), "scan_as_of": scan_doc.get("as_of"), "neighborhood": hood.get("name"),
                         "scan_shops": len(hood["shops"]), "shops_in_area": len(in_area), "added": added, "rated_by_scan": rated,
+                        "removed_other_kind": [{"name": p["name"], "main_type": other[p["place_id"]].get("type")} for p in gone],
                         "in_area_not_on_scan": sorted(set(in_area) - scan_names)}
     middle = _new_run_path(path, run)[:-len(".json")] + "-scan.json"
     _save(middle, run)

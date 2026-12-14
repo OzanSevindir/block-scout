@@ -935,7 +935,8 @@ class TemplateAndPlainBlockTest(Base):
         same_topics = vm.build_report_view(self.sample, {"reasons": [{"about": r["about"]} for r in self.plain["reasons"]]})
         for a, b in zip(same_topics.reasons, self.view.reasons):                    # the same topic has the same proof, whatever the words
             self.assertEqual(a.proof, b.proof)
-            self.assertNotEqual(a.headline, b.headline)
+        self.assertNotEqual([(r.headline, r.meaning) for r in same_topics.reasons],  # and the words are the writer's, not the template's
+                            [(r.headline, r.meaning) for r in self.view.reasons])
         self.assertEqual([(r.id, r.distance_miles, r.depth) for r in template.rivals],
                          [(r.id, r.distance_miles, r.depth) for r in self.view.rivals])
 

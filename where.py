@@ -38,6 +38,7 @@ SRC_MAP = "Google Maps listings found by the neighborhood scan"
 SRC_PEOPLE = "City of Seattle neighborhood layer: American Community Survey 5-year estimates"
 SRC_RANK = "Python's ranking of the scanned neighborhoods, equal weights"
 SRC_LICENSES = "Seattle business licenses, by ZIP code: coffee and juice bars included; a chain's new location may not get a new license"
+FEW_WORDS = re.compile(r"\b(few|fewer|handful|small|thin|only|just)\b", re.I)
 THIN_WORDS = re.compile(r"\b(not enough|too few|too little|too thin|too small|thin|cannot rank|can't rank|not ranked|unranked|"
                         r"no ranking|left out of the ranking)\b", re.I)
 
@@ -52,7 +53,8 @@ Copy rules. Python checks every one and sends the copy back if any is broken.
 6. Real businesses get neutral, evidence-based wording. Never disparage. Say nothing about people, staff or hygiene.
 7. Hedge what the data does not measure. No absolutes such as everyone, nobody, guarantee, will sell.
 8. A neighborhood marked enough_data false is not ranked. Its take says plainly that there is too little data to rank it, and why, and promises nothing.
-9. The ranking counts residents, shops and ratings. It does not measure foot traffic, rent or sales: never claim it does."""
+9. The ranking counts residents, shops and ratings. It does not measure foot traffic, rent or sales: never claim it does.
+10. A neighborhood marked how_sure Thin has only a handful of shops, so its shares can swing on one shop. When the best fit is Thin, its why says the choice rests on few shops (few, a handful, only)."""
 
 
 def slug(name: str) -> str:
@@ -184,8 +186,11 @@ def take_problems(answer: dict, table: list[dict], out: dict, ranked: list[dict]
     best = answer.get("best_fit") or {}
     if best.get("neighborhood") not in ranked_names:
         probs.append(f"best_fit: {best.get('neighborhood')!r} is not a ranked neighborhood (one of {sorted(ranked_names)})")
-    elif not check(best.get("why") or "", "best_fit why", best["neighborhood"], 2):
-        probs.append("best_fit why: needs at least one fact about that neighborhood")
+    else:
+        if not check(best.get("why") or "", "best_fit why", best["neighborhood"], 2):
+            probs.append("best_fit why: needs at least one fact about that neighborhood")
+        if rows[best["neighborhood"]].get("how_sure") == "Thin" and not FEW_WORDS.search(best.get("why") or ""):
+            probs.append(f"best_fit why: {best['neighborhood']} is Thin (a handful of shops); say the choice rests on few shops")
     check(answer.get("limit") or "", "limit", None, 1)
     return probs
 
@@ -198,10 +203,13 @@ def takes_inputs(concept: str, out: dict, ranked: list[dict], stab: dict, table:
         "how_it_is_ranked": {"groups": [{"group": g["label"], "measures": [f"{m['label']} ({m['better']} is better)" for m in g["measures"]]}
                                         for g in rank.GROUPS],
                              "weights": "equal by default; the reader can move them",
+                             "shares": "a share is pulled toward the share across all scanned shops before it is scored, so a "
+                                       "share from a handful of shops counts for less; the facts show the raw counts",
                              "stability": f"across {stab['draws']:,} random weightings, how often a neighborhood lands in the top {stab['top']}",
                              "not_scored": ["income", "new business licenses (ZIP-level)"],
                              "not_measured": ["foot traffic", "workers and visitors", "rent", "sales"]},
         "neighborhoods": [{"name": r["name"], "facts_start_with": f"{slug(r['name'])}_", "enough_data": r["enough_data"],
+                           "how_sure": r.get("how_sure"),
                            "why_not_ranked": r["not_enough_data"] or None, "polygon": r.get("layer_label") or "reporting area",
                            "rank": (place.get(r["name"]) or {}).get("rank")} for r in out["rows"]],
     }
@@ -294,6 +302,21 @@ def print_run(run: dict) -> None:
     for r in out["rows"]:
         if not r["enough_data"]:
             print(f"-  {r['name'][:37]:38} not enough data: {'; '.join(r['not_enough_data'])}")
+    overall = out.get("overall_shares") or {}
+    if overall:
+        show = lambda x: "-" if x is None else f"{x:.2f}"  # noqa: E731
+        print("\nSHARES: raw in the table, shrunk in the score ("
+              + "; ".join(f"{k.replace('share_', '').replace('_', ' ')}: {v['count']} of {v['of']} across all scanned shops"
+                          for k, v in overall.items()) + f"; weight {next(iter(overall.values()))['weight_shops']} shops)")
+        print(f"{'':3}{'neighborhood':38}{'shops':>6}{'not late raw':>14}{'shrunk':>8}{'below raw':>11}{'shrunk':>8}  how sure")
+        for r in out["rows"]:
+            if r.get("error"):
+                continue
+            late, known = r["open_past_10pm_weeknights"], r["well_known_shops"]
+            raw_late = f"{late['shops_with_hours'] - late['shops']} of {late['shops_with_hours']}"
+            raw_below = f"{r['well_known_below_typical']['count']} of {known}"
+            print(f"{'':3}{r['name'][:37]:38}{r['shop_count']:>6}{raw_late:>14}{show(r.get('share_not_open_late_shrunk')):>8}"
+                  f"{raw_below:>11}{show(r.get('share_well_known_below_typical_shrunk')):>8}  {r.get('how_sure')}")
     words = run["takes"]["filled"]
     print("\nTAKES")
     for r in out["rows"]:

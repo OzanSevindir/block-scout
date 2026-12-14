@@ -76,8 +76,9 @@ class TrimTest(unittest.TestCase):
 
     def test_a_place_with_no_popular_times_parses_to_none(self):
         kept = enrich.trim_place(load("serp_maps_place_no_popular_times.json"))
-        self.assertEqual(set(kept), {"title", "place_id", "price", "rating", "reviews", "rating_summary", "hours", "extensions",
+        self.assertEqual(set(kept), {"title", "place_id", "price", "types", "rating", "reviews", "rating_summary", "hours", "extensions",
                                      "popular_times"})
+        self.assertIsInstance(kept["types"], list)                                       # Google's types, main type first: public categories
         self.assertIsNone(kept["popular_times"])
         self.assertIsNone(kept["price"])
         self.assertEqual(kept["extensions"], [])                                         # accessibility is not a group we keep
@@ -87,7 +88,7 @@ class TrimTest(unittest.TestCase):
         for gone in ("Made-up", "user_reviews", "most_relevant", "555-0101", "example.com", "images", "photos", " "):
             self.assertNotIn(gone, blob)
         self.assertIsNone(extras.shop_curve(kept))
-        self.assertEqual(enrich.trim_place({}), {"title": None, "place_id": None, "price": None, "rating": None, "reviews": None,
+        self.assertEqual(enrich.trim_place({}), {"title": None, "place_id": None, "price": None, "types": [], "rating": None, "reviews": None,
                                                  "rating_summary": [], "hours": None,
                                                  "extensions": [], "popular_times": None})
 

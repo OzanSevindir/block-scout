@@ -763,6 +763,9 @@ def sure(claim: dict | None) -> HowSure | None:
         return None
     label, n, unit = claim["level"], int(claim["n"]), claim["n_unit"]
     k, total = claim.get("shops_agreeing"), claim.get("shops_total")
+    # a menu page often leaves out milk swaps: an absence on a menu is not an absence in the shop (runs saved
+    # before the claim carried this caveat get it here)
+    note = claim.get("caveat") or (fact_book.MENU_CAVEAT_SENTENCE if claim.get("kind") == "menu" else None)
     if claim.get("census"):          # every shop in the area was counted: nothing sampled, so Strong and no range
         return HowSure(level="strong", label="Strong", n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=True,
                        caveat=claim.get("caveat"),      # a shop Google does not rate cannot be counted as well rated: say so
@@ -775,7 +778,7 @@ def sure(claim: dict | None) -> HowSure | None:
     else:
         sentence = f"{label} evidence: {n} menus checked, and {k} fit the claim."
     return HowSure(level=label.lower(), label=label, n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=False,
-                   caveat=claim.get("caveat"), sentence=sentence)
+                   caveat=note, sentence=sentence)
 
 
 def sure_of_count(n: int) -> HowSure:
@@ -1177,7 +1180,7 @@ def plain_copy(plain: dict | None):
     yield from walk(plain or {}, "plain")
 
 
-ASKS_FOR_A_LOCATION = re.compile(r"\b(locations?|branch(?:es)?|franchises?|another (?:shop|store|one)|closer to)\b", re.I)
+ASKS_FOR_A_LOCATION = fact_book.ASKS_FOR_A_LOCATION
 HEDGES = re.compile(r"\b(may|might|could|can|some|many|often|likely|about|early|suggests?|hints?|appears?|seems?|"
                     r"small sample|so far|tends? to|roughly)\b", re.I)
 ABSOLUTES = re.compile(r"\b(empties|everyone|everybody|nobody|no one|guarantee\w*|all students|will sell|will flock|certain to)\b", re.I)
@@ -1255,6 +1258,20 @@ def test_only_facts(f: Facts, table: list[dict] | None = None) -> dict[str, str]
     return out
 
 
+def gap_demand(table: list[dict], gap: dict, limits: dict[str, str] | None = None) -> list[str]:
+    """The demand facts a commit clause could put beside a gap: Strong or Fair, and not test-only."""
+    return [x["id"] for x in table if fact_book.demand_for(gap, x) and x.get("how_sure") in ("Strong", "Fair")
+            and x["id"] not in (limits or {})]
+
+
+def local_gaps(table: list[dict], limits: dict[str, str] | None = None) -> list[dict]:
+    """Every local gap in the table with the demand facts that can back it, as the writer is shown them."""
+    return [{"supply_fact": g["id"], "about": g.get("about"), "caveat": fact_book.caveat(g),
+             "demand_facts": gap_demand(table, g, limits),
+             "test_only_demand": [x["id"] for x in table if fact_book.demand_for(g, x) and x["id"] in (limits or {})]}
+            for g in table if fact_book.is_gap(g)]
+
+
 def idea_test(f: Facts) -> dict | None:
     """The trial behind Claude's own play, when that play is a time-boxed test of a hunch that did not hold."""
     play = next((p for p in f.strat.get("win_plays") or [] if p.get("original") or p.get("play_id") is None), None)
@@ -1269,7 +1286,9 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
     on a threshold.
     Logic: one reason, one claim (its numbers share its proof's topic); verdict clauses commit only to what the
     evidence carries and read as a trial otherwise; every reason supports a clause; no watch-out doubts a
-    commitment; the price tip follows the price rule; Claude's test play states its keep-or-stop number.
+    commitment; a local gap (what shops here lack) commits only with a demand fact beside its supply fact, and is
+    a test with supply evidence alone; the price tip follows the price rule; Claude's test play states its
+    keep-or-stop number.
     Typed digits are plain_digit_problems; jargon and sentence length are copy_problems."""
     plain = plain or {}
     table = fact_table(f) if table is None else table
@@ -1370,6 +1389,16 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
             if facts_ and all(x.get("about") in HABIT_ABOUTS for x in facts_):
                 out.append(f"plain.verdict_clauses[{i}]: a habit that would work anywhere belongs in the recipe, not the verdict "
                            f"(\"{clauses[i].get('text')}\")")
+        # a local gap needs both sides: what shops here lack (supply) and a sign customers want it (demand).
+        # With supply evidence only, nobody knows the gap is worth filling: the clause is a test.
+        for i, facts_ in enumerate(cited_facts):
+            open_gaps = [g for g in facts_ if fact_book.is_gap(g) and not any(fact_book.demand_for(g, x) for x in facts_)]
+            if open_gaps and clauses[i].get("stance") != "test":
+                can_back = gap_demand(table, open_gaps[0], limits)
+                out.append(f"plain.verdict_clauses[{i}]: a local gap needs a supply fact and a demand fact; "
+                           f"{sorted(g['id'] for g in open_gaps)} is supply only. Add a demand fact (review mentions, wishes or busy hours"
+                           + (f", such as {can_back[:6]}" if can_back else "; none here is Strong or Fair and free of doubt")
+                           + "), or make the clause a test")
         # replying to reviews is a habit: when the plan has it, it is the first step of the recipe
         replies, steps = reply_play(f), plain.get("recipe") or []
         if replies and steps and str(steps[0].get("play")) != replies:

@@ -21,6 +21,8 @@ SCAN_MIN_SHOPS = 3            # a neighborhood with fewer shops than this is fla
 SCAN_MIN_RATED = 3            # with fewer rated shops than this a neighborhood is "not enough data": shown, not ranked
 LEADER_MIN_RATING = 4.5       # a strong leader: rated this or better, with more reviews than the median scanned shop
 BELOW_TYPICAL_RATING = 4.2    # well known but rated below this: more reviews than the median scanned shop, fewer stars
+SCAN_SHARE_PRIOR_SHOPS = 5    # a share in the scores is pulled toward the share across all scanned shops, with the weight of this many shops
+SCAN_THIN_SHOPS = 8           # a neighborhood with fewer shops than this is Thin: its shares rest on a handful
 
 # --- collecting reviews
 UNRATED_RETRY_SHARE_DEN = 4    # the map search is asked once more when 1 in 4 or more of its shops has no rating

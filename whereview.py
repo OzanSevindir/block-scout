@@ -23,6 +23,7 @@ from pydantic import Field
 import area
 import facts as fact_book
 import rank
+import settings
 import viewmodel as vm
 import where as engine
 
@@ -74,6 +75,10 @@ class WhereMeasures(Model):
     well_known_below_typical: Optional[int]
     open_past_10pm_weeknights: Optional[int]
     shops_with_hours: Optional[int]
+    share_not_open_late: Optional[float] = Field(description="Raw share of shops with posted hours that are not open past 10 PM on a weeknight.")
+    share_not_open_late_shrunk: Optional[float] = Field(description="The same share pulled toward the share across all scanned shops: what the score uses.")
+    share_well_known_below_typical: Optional[float] = Field(description="Raw share of well-known shops rated below typical. Null with no well-known shop.")
+    share_well_known_below_typical_shrunk: Optional[float] = Field(description="The same share, shrunk: what the score uses.")
     residents: Optional[int]
     median_age: Optional[float] = Field(description="The youth measure: lower is younger.")
     shops_per_10k_residents: Optional[float]
@@ -116,6 +121,7 @@ class WhereNeighborhood(Model):
     centroid: Point
     enough_data: bool
     not_enough_data: list[str] = Field(description="Why the neighborhood is not ranked. Empty when it is.")
+    how_sure: Optional[Literal["Fair", "Thin"]] = Field(description="Thin with fewer than eight shops: its shares rest on a handful.")
     measures: WhereMeasures
     rank_values: dict[str, Optional[float]] = Field(description="One number per scored measure, for rank() in the browser.")
     scores: Optional[WhereScores] = Field(description="Null when the neighborhood is not ranked.")
@@ -131,6 +137,21 @@ class ScoredMeasure(Model):
     id: str
     label: str
     better: Literal["higher", "lower"]
+    shrunk: bool = Field(description="True for a share: the score uses the shrunk share, the table shows the raw one.")
+
+
+class OverallShare(Model):
+    """A share across all scanned shops: what a neighborhood's own share is pulled toward."""
+    id: str
+    count: int
+    of: int
+    share: Optional[float]
+
+
+class ShareShrink(Model):
+    weight_shops: int = Field(description="The overall share counts as this many shops: (count + weight x overall) / (shops + weight).")
+    overall: list[OverallShare]
+    note: str
 
 
 class WeightGroup(Model):
@@ -156,6 +177,8 @@ class WhereView(Model):
     not_ranked: list[str]
     weights_default: dict[str, float]
     groups: list[WeightGroup]
+    share_shrink: ShareShrink
+    thin_under_shops: int
     stability_note: str
     best_fit: BestFit
     limit: str
@@ -190,13 +213,16 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
         hoods.append(WhereNeighborhood(
             name=name, asked_as=r.get("asked") if r.get("asked") and r.get("asked") != name else None,
             polygon_label=r.get("layer_label"), geometry=geometry(layer), centroid=Point(**layer["centroid"]),
-            enough_data=bool(r["enough_data"]),
+            enough_data=bool(r["enough_data"]), how_sure=r.get("how_sure"),
             not_enough_data=[vm.cap(re.sub(r"\bonly 1 of its shops have\b", "only 1 of its shops has", w)) + "." for w in r["not_enough_data"]],
             measures=WhereMeasures(
                 shop_count=r["shop_count"], rated_shops=r["rated_shops"], median_rating=r["median_rating"],
                 strong_leaders=(r.get("strong_leaders") or {}).get("count"), strong_leader_names=(r.get("strong_leaders") or {}).get("names") or [],
                 well_known_shops=r.get("well_known_shops"), well_known_below_typical=(r.get("well_known_below_typical") or {}).get("count"),
                 open_past_10pm_weeknights=late.get("shops"), shops_with_hours=late.get("shops_with_hours"),
+                share_not_open_late=r.get("share_not_open_late"), share_not_open_late_shrunk=r.get("share_not_open_late_shrunk"),
+                share_well_known_below_typical=r.get("share_well_known_below_typical"),
+                share_well_known_below_typical_shrunk=r.get("share_well_known_below_typical_shrunk"),
                 residents=r["residents"], median_age=r["median_age"], shops_per_10k_residents=r["shops_per_10k_residents"],
                 per_capita_income=r["per_capita_income"], households_100k_share=r["households_100k_share"],
                 new_licenses=None if not lic else Licenses(level="ZIP", zips=lic["zips"], total=lic["total"], tea=lic["tea"],
@@ -222,15 +248,24 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
     cost_note = ("What Claude's step would cost at list prices, asked once. "
                  + ("Tokens are estimated from the length of the text. " if receipt.get("tokens_estimated") else "")
                  + "Thinking is billed as output and is not counted, so a real run costs more.")
+    overall = out.get("overall_shares") or {}
+    weight = next((v["weight_shops"] for v in overall.values()), settings.SCAN_SHARE_PRIOR_SHOPS)
     return WhereView(
         concept=run["concept"], question=f"Where in Seattle should I open a {run['concept']} shop?", as_of=run["as_of"], note=NOTE,
         neighborhoods=hoods, ranked=len(ranked), not_ranked=[r["name"] for r in out["rows"] if not r["enough_data"]],
         weights_default=run["weights_default"], groups=groups,
+        share_shrink=ShareShrink(
+            weight_shops=weight, overall=[OverallShare(id=k, count=v["count"], of=v["of"], share=v["share"]) for k, v in overall.items()],
+            note="A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."),
+        thin_under_shops=settings.SCAN_THIN_SHOPS,
         stability_note=(f"Stability: across {stab['draws']:,} random weightings of the three groups, how often a neighborhood lands in the top {stab['top']}."),
         best_fit=BestFit(name=words["best_fit"]["neighborhood"], why=words["best_fit"]["why"]), limit=words["limit"],
         method_notes=[
             "Each measure is compared across the ranked neighborhoods, then averaged within its group. Equal weights by default.",
-            "A shop counts when Google lists it as this kind, inside the neighborhood or on a boundary street.",
+            "A shop counts when its main type on Google, or its name, says it is this kind of shop.",
+            "It must sit inside the neighborhood or on a boundary street.",
+            "Shares are pulled toward the share across all scanned shops, so a handful of shops cannot swing the ranking.",
+            "A neighborhood with fewer than eight shops is marked Thin.",
             "A neighborhood needs a complete count and three rated shops to be ranked. The others are shown, not ranked.",
             "The youth measure is median age. The City layer has no college enrollment or age band for young adults.",
             "Income and new business licenses are context. They are not in the score.",
@@ -255,6 +290,7 @@ def copy_lines(data: dict):
     yield "$.best_fit.why", data["best_fit"]["why"]
     yield "$.limit", data["limit"]
     yield "$.stability_note", data["stability_note"]
+    yield "$.share_shrink.note", data["share_shrink"]["note"]
     for i, text in enumerate(data["method_notes"]):
         yield f"$.method_notes[{i}]", text
 
@@ -294,6 +330,23 @@ def where_problems(view: WhereView | dict, run: dict) -> list[str]:
                 out.append(f"{n['name']}: ranked without a stability count")
         elif n["rank_default"] is not None or n["scores"] is not None or n["stability"] is not None:
             out.append(f"{n['name']}: not enough data, yet it carries a rank, a score or a stability count")
+        for m in rank.SHARE_IDS:            # the score uses the shrunk share, and the shrunk share is the formula's
+            if n["rank_values"].get(m) != n["measures"].get(m + rank.SHRUNK):
+                out.append(f"{n['name']}: {m} is ranked on a value that is not its shrunk share")
+        count = n["measures"].get("shop_count")
+        if count is not None and (n.get("how_sure") == "Thin") != (count < data["thin_under_shops"]):
+            out.append(f"{n['name']}: {count} shops, yet how_sure is {n.get('how_sure')}")
+    for m, (k_id, n_id) in {"share_not_open_late": (None, "shops_with_hours"),
+                            "share_well_known_below_typical": ("well_known_below_typical", "well_known_shops")}.items():
+        total = next((o for o in data["share_shrink"]["overall"] if o["id"] == m), None)
+        for n in data["neighborhoods"]:
+            ms = n["measures"]
+            if total is None or ms.get(n_id) is None:
+                continue
+            k = ms[k_id] if k_id else ms[n_id] - (ms.get("open_past_10pm_weeknights") or 0)
+            want = rank.shrink(k, ms[n_id], total["share"], data["share_shrink"]["weight_shops"])
+            if want is not None and abs((ms.get(m + rank.SHRUNK) or 0) - want) > 0.0001:
+                out.append(f"{n['name']}: {m}{rank.SHRUNK} is not (count + weight x overall) / (shops + weight)")
     if data["best_fit"]["name"] not in again:
         out.append(f"best_fit: {data['best_fit']['name']} is not a ranked neighborhood")
     size = len(json.dumps([n["geometry"] for n in data["neighborhoods"]], separators=(",", ":")))

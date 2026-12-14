@@ -5,8 +5,8 @@ scan.py collects map searches per neighborhood; this module does everything that
   scan_list()        the neighborhoods to compare, from data/scan_neighborhoods.json (editable)
   resolve(entry)     which feature of the City layer an entry means, and how it was matched
   zoom_for(polys)    the map zoom whose view roughly fits the polygon's bounding box
-  of_kind(shop)      whether a map result is this kind of shop at all (a search for bubble tea also lists
-                     noodle restaurants and a game store on its later pages)
+  of_kind(shop)      whether a map result is this kind of shop at all: Google's main type says so, or its name
+                     does (a search for bubble tea also lists noodle restaurants and a game store)
   in_area_only()     the shops inside the polygon or on its boundary streets: the report's own area rule
   another_page()     whether the next page of results is worth a search
   dedupe()           each shop in one neighborhood only, by place_id
@@ -39,6 +39,7 @@ import analyze
 import area
 import extras
 import facts
+import rank
 import settings
 
 SCAN_LIST = os.path.join(area.ROOT, "data", "scan_neighborhoods.json")
@@ -52,8 +53,16 @@ PEOPLE_FIELDS = {
 LICENSE_LEVEL = "ZIP codes the neighborhood's shops sit in, not the neighborhood itself"
 TYPE_LABEL = {"CRA": "Community Reporting Area"}        # the layer misspells this one; centers keep the layer's own sub type
 SHOP_KEYS = ("name", "rating", "review_count", "hours", "place_id", "lat", "lng")
-# words that say "this kind of shop", beyond the concept's own words
-KIND_WORDS = {"tea": ("tea", "teas", "teahouse", "teashop", "milktea", "bubbletea", "boba", "bubble", "matcha", "chai")}
+# What makes a place this kind of shop, by a word of the concept: the words that make Google's main type one of
+# this kind (a tea, bubble tea, juice or dessert shop), and the words its name can hold (tea covers milk tea).
+# A concept with no entry uses its own words for both.
+KINDS = {"tea": {"main_type": ("tea", "teahouse", "juice", "dessert"), "name": ("tea", "boba", "matcha")}}
+OTHER_MAIN_TYPE = ("restaurant",)        # a main type that says restaurant is a restaurant, whatever else it says
+NAME_ENDINGS = ("s", "house", "shop", "room", "bar")     # "TeaHouse" holds tea; "Team" does not
+SHARES = {          # the shares in the scores: (the row's count, the row's denominator), as measures() names them
+    "share_not_open_late": "of shops with posted hours, those not open past 10 PM on a typical weeknight",
+    "share_well_known_below_typical": "of well-known shops, those rated below typical",
+}
 
 
 # ---------- the list and the layer ----------
@@ -163,21 +172,65 @@ def _words(text: str | None) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", (text or "").lower().replace("'", "")))
 
 
-def kind_words(concept: str) -> set[str]:
-    """The words that mark a shop as this kind: the concept's own words, and their close relatives."""
+def kind_rule(concept: str) -> dict[str, set[str]]:
+    """{"main_type": words, "name": words} for a concept: see KINDS."""
     words = {w for w in _words(concept) if len(w) >= 3}
-    for key, more in KIND_WORDS.items():
+    for key, rule in KINDS.items():
         if key in words:
-            words |= set(more)
-    return words | {w + "s" for w in words} | {w[:-1] for w in words if w.endswith("s") and len(w) > 3}
+            return {"main_type": set(rule["main_type"]), "name": set(rule["name"])}
+    return {"main_type": set(words), "name": set(words)}
+
+
+def main_type(shop: dict) -> str | None:
+    """Google's main type for a place: the one a place lookup gave (main_type), else the one the map search listed."""
+    return shop.get("main_type") or shop.get("type")
+
+
+def type_is_kind(type_text: str | None, concept: str) -> bool:
+    """Is this Google type one of this kind of shop? "Bubble tea store", "Tea house", "Juice shop" and "Dessert
+    shop" are, for bubble tea; "Cafe" is not, and neither is anything that says restaurant ("Dessert restaurant")."""
+    said = _words(type_text)
+    return bool(said & kind_rule(concept)["main_type"]) and not said & set(OTHER_MAIN_TYPE)
+
+
+def name_is_kind(name: str | None, concept: str) -> bool:
+    """Does the name hold one of the concept's words: as a word ("MACU TEA", "Boba Up"), at the end of one
+    ("heytea", "ComeBuyTEA") or at the start of a compound ("TeaHouse")? "Team" and "Steakhouse" do not count."""
+    words = kind_rule(concept)["name"]
+    for token in _words(name):
+        for w in words:
+            if token == w or (token.endswith(w) and len(token) > len(w)) or (token.startswith(w) and token[len(w):] in NAME_ENDINGS):
+                return True
+    return False
+
+
+def why_kind(shop: dict, concept: str) -> str | None:
+    """Why a place counts as this kind of shop: "main type", "name", or None when it does not."""
+    if type_is_kind(main_type(shop), concept):
+        return "main type"
+    return "name" if name_is_kind(shop.get("name"), concept) else None
 
 
 def of_kind(shop: dict, concept: str) -> bool:
-    """Is this map result the kind of shop the concept means? True when Google's type for it, or its name, has
-    one of the concept's words: "Bubble tea store", "Tea house", "MACU TEA". A map search for bubble tea also
-    returns noodle restaurants and a game store on its later pages; those are not competition."""
-    said = _words(shop.get("name")) | _words(shop.get("type")) | {w for t in shop.get("types") or [] for w in _words(t)}
-    return bool(said & kind_words(concept))
+    """Is this map result the kind of shop the concept means? Only when Google's main type is one of this kind
+    (a tea, bubble tea, juice or dessert shop), or its name holds one of the concept's words (tea, boba, matcha).
+    A secondary type does not count: a restaurant whose main type is a restaurant is out even when another of
+    its types mentions tea, and so is a cafe that is not named for tea."""
+    return why_kind(shop, concept) is not None
+
+
+def type_unverified(shop: dict, concept: str) -> bool:
+    """True when a place is kept on its listed type alone, and that type may not be its main type. The map search
+    lists the type that matches the search first: every scanned place with "Bubble tea store" among its types
+    has it first, a grocery and a hot pot restaurant included. So when the listed type holds the concept's own
+    words, the place has other types that are not this kind, its name does not settle it and no place lookup
+    has given its main type, the main type is not known from the search."""
+    if shop.get("main_type") or name_is_kind(shop.get("name"), concept) or not type_is_kind(shop.get("type"), concept):
+        return False
+    asked = {w for w in _words(concept) if len(w) >= 3}
+    if not asked <= _words(shop.get("type")):
+        return False
+    return any(not type_is_kind(t, concept) for t in (shop.get("types") or [])[1:])
 
 
 def in_area_only(shops: list[dict], shape: dict) -> list[dict]:
@@ -278,9 +331,36 @@ def coverage(search: dict | None) -> tuple[bool, str]:
     return False, f"page {len(pages)} still had {last['of_kind_in_area']} shops of this kind in the area: there may be more"
 
 
+def shrink_shares(rows: list[dict]) -> dict:
+    """Pull every share in the scores toward the share across all scanned shops (rank.shrink, with the weight of
+    SCAN_SHARE_PRIOR_SHOPS shops), so three of four shops does not swing a ranking. Each row keeps its raw share
+    under the measure's id and gets the shrunk one under id + "_shrunk"; a row with no shops to take the share
+    over sits at the overall share. Returns the overall shares: {measure: {"count", "of", "share", "weight_shops"}}."""
+    weight = settings.SCAN_SHARE_PRIOR_SHOPS
+
+    def counts(r: dict) -> dict[str, tuple[int, int]]:
+        late = r.get("open_past_10pm_weeknights") or {}
+        with_hours = late.get("shops_with_hours") or 0
+        return {"share_not_open_late": (with_hours - (late.get("shops") or 0), with_hours),
+                "share_well_known_below_typical": ((r.get("well_known_below_typical") or {}).get("count") or 0, r.get("well_known_shops") or 0)}
+
+    scanned = [r for r in rows if r.get("shops") is not None]
+    overall = {}
+    for m in SHARES:
+        k, n = sum(counts(r)[m][0] for r in scanned), sum(counts(r)[m][1] for r in scanned)
+        overall[m] = {"count": k, "of": n, "share": round(k / n, 4) if n else None, "weight_shops": weight, "what": SHARES[m]}
+    for r in rows:
+        for m in SHARES:
+            k, n = counts(r)[m] if r.get("shops") is not None else (0, 0)
+            shrunk = rank.shrink(k, n, overall[m]["share"], weight) if r.get("shops") is not None else None
+            r[m + rank.SHRUNK] = None if shrunk is None else round(shrunk, 4)
+    return overall
+
+
 def measures(raw: dict, today: date | None = None) -> dict:
     """One row per neighborhood from a collected scan (scan.collect). Pure: the same scan gives the same rows.
-    A row has enough data to rank when its count is complete and at least SCAN_MIN_RATED of its shops have a rating."""
+    A row has enough data to rank when its count is complete and at least SCAN_MIN_RATED of its shops have a rating.
+    A row with fewer than SCAN_THIN_SHOPS shops is Thin (how_sure): what it shows rests on a handful of shops."""
     today = today or facts.as_date(raw.get("as_of")) or date.today()
     hoods = raw.get("neighborhoods") or []
     everyone = [s for h in hoods for s in h.get("shops") or []]
@@ -300,7 +380,7 @@ def measures(raw: dict, today: date | None = None) -> dict:
                          "shop_count": None, "enough_shops": None, "rated_shops": None, "median_rating": None,
                          "strong_leaders": None, "well_known_shops": None, "well_known_below_typical": None,
                          "open_past_10pm_weeknights": None, "share_not_open_late": None, "share_well_known_below_typical": None,
-                         "shops_per_10k_residents": None, "new_licenses": None, "other_kinds": None,
+                         "shops_per_10k_residents": None, "new_licenses": None, "other_kinds": None, "how_sure": None,
                          "enough_data": False, "not_enough_data": [why], "shops": None})
             continue
         shops = h.get("shops") or []
@@ -328,16 +408,25 @@ def measures(raw: dict, today: date | None = None) -> dict:
             "share_well_known_below_typical": round(len(below) / len(known), 4) if known else None,
             "shops_per_10k_residents": round(len(shops) / residents * 10_000, 1) if residents else None,
             "new_licenses": license_block(raw.get("licenses"), shops, today),
-            "other_kinds": h.get("other_kinds") or [],
+            "other_kinds": [{k: v for k, v in o.items() if k != "place_id"} for o in h.get("other_kinds") or []],
+            "how_sure": "Thin" if len(shops) < settings.SCAN_THIN_SHOPS else "Fair",
             "enough_data": not short, "not_enough_data": short,
-            "shops": [{**{k: s.get(k) for k in SHOP_KEYS}, "type": s.get("type"), "zip": s.get("zip"), "where": s.get("where"),
+            "shops": [{**{k: s.get(k) for k in SHOP_KEYS}, "type": s.get("type"), "main_type": s.get("main_type"),
+                       "kind_by": why_kind(s, raw.get("concept") or ""), "zip": s.get("zip"), "where": s.get("where"),
                        "rating_source": s.get("rating_source"), "distance_miles": s.get("distance_miles")} for s in shops],
         })
+    overall = shrink_shares(rows)
     return {
         "concept": raw.get("concept"), "as_of": raw.get("as_of"), "shops_scanned": len(everyone),
-        "median_review_count_all_shops": typical_reviews,
+        "median_review_count_all_shops": typical_reviews, "overall_shares": overall,
         "rules": {"area": f"inside the neighborhood's polygon or within {settings.AREA_BUFFER_MI:g} mile of its edge: the report's own area rule",
-                  "kind": "a map result counts when Google's type for it, or its name, says it is this kind of shop",
+                  "kind": "a place counts when Google's main type is this kind of shop (for bubble tea: a tea, bubble tea, juice or "
+                          "dessert shop) or its name holds one of the concept's words; a secondary type does not count, and a main "
+                          "type that says restaurant never does",
+                  "shares": f"a share in the scores is pulled toward the share across all scanned shops, with the weight of "
+                            f"{settings.SCAN_SHARE_PRIOR_SHOPS} shops: (count + {settings.SCAN_SHARE_PRIOR_SHOPS} x overall share) / "
+                            f"(shops + {settings.SCAN_SHARE_PRIOR_SHOPS}); the table shows the raw share",
+                  "how_sure": f"a neighborhood with fewer than {settings.SCAN_THIN_SHOPS} shops is Thin, the others Fair",
                   "complete": f"a count is complete when the last page had fewer than {settings.SCAN_NEXT_PAGE_MIN_INSIDE} shops of this kind in the area, or the results ran out",
                   "enough_data": f"a complete count and at least {settings.SCAN_MIN_RATED} rated shops; otherwise the neighborhood is shown and not ranked",
                   "strong_leader": f"rating {settings.LEADER_MIN_RATING} or higher and more reviews than the median of all scanned shops",
@@ -352,4 +441,5 @@ def measures(raw: dict, today: date | None = None) -> dict:
         "in_two_neighborhoods": raw.get("in_two_neighborhoods") or [],
         "not_matched": raw.get("not_matched") or [],
         "ratings_filled": raw.get("ratings_filled") or [], "ratings_not_filled": raw.get("ratings_not_filled") or [],
+        "types_checked": raw.get("types_checked") or [], "types_not_checked": raw.get("types_not_checked") or [],
     }

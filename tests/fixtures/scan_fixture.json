@@ -1101,9 +1101,9 @@
     },
     {
      "position": 27,
-     "title": "Corner Cafe",
-     "place_id": "fixture-corner-cafe",
-     "data_id": "0x0:cornercafe",
+     "title": "Corner Tea Cafe",
+     "place_id": "fixture-corner-tea-cafe",
+     "data_id": "0x0:cornerteacafe",
      "rating": 4.3,
      "reviews": 150,
      "type": "Cafe",

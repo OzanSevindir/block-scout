@@ -619,6 +619,30 @@ class SavedRunTest(unittest.TestCase):
                              [p["place"]["name"] for p in run["stages"]["profiles"]["data"]])                       # the read set stays
             self.assertEqual(out["stages"]["signals"]["data"]["universe_size"], len(inside) + 1)                    # re-scored on the new list
             self.assertTrue(out["rescored"])
+            # a shop the scan ruled out as another kind of place (a restaurant, by its main type) leaves the report's list
+            ruled_out = next(p for p in reversed(inside) if not p.get("deep") and p is not unrated)
+            doc["neighborhoods"][1]["shops"] = [s for s in doc["neighborhoods"][1]["shops"] if s["place_id"] != ruled_out["place_id"]]
+            doc["neighborhoods"][1]["other_kinds"] = [{"name": ruled_out["name"], "type": "Hot pot restaurant", "listed_as": "Bubble tea store",
+                                                       "place_id": ruled_out["place_id"]},
+                                                      {"name": "Never Listed Noodles", "type": "Restaurant", "place_id": "place-none"}]
+            with open(scan_path, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            out = block_scout.load_run(block_scout.use_scan(path, scan_path))
+            self.assertEqual(out["area_list"]["removed_other_kind"], [{"name": ruled_out["name"], "main_type": "Hot pot restaurant"}])
+            self.assertNotIn(ruled_out["name"], [p["name"] for p in out["stages"]["competitors"]["data"]["universe"]])
+            self.assertEqual(out["area_list"]["shops_in_area"], out["area_list"]["scan_shops"])
+            self.assertEqual(out["stages"]["signals"]["data"]["universe_size"], len(inside))                        # one added, one removed
+            # a shop whose reviews were read cannot be dropped quietly: nothing is written
+            deep = next(p for p in inside if p.get("deep"))
+            doc["neighborhoods"][1]["other_kinds"].append({"name": deep["name"], "type": "Restaurant", "place_id": deep["place_id"]})
+            with open(scan_path, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            before = sorted(os.listdir(tmp))
+            with self.assertRaises(RuntimeError) as stop:
+                block_scout.use_scan(path, scan_path)
+            self.assertIn("their reviews were read", str(stop.exception))
+            self.assertEqual(sorted(os.listdir(tmp)), before)
+            doc["neighborhoods"][1]["other_kinds"].pop()
             # a new shop that would enter the read set: nothing is written, and the message says what to do
             doc["neighborhoods"][1]["shops"][-1].update(review_count=999_999)
             with open(scan_path, "w", encoding="utf-8") as f:

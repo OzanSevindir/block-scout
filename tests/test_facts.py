@@ -109,6 +109,9 @@ class FactsTableTest(unittest.TestCase):
     def test_brief_is_what_claude_is_shown(self):
         row = facts.brief(self.table)[0]
         self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure", "about", "role", "local"})
+        for r in facts.brief(self.table):                                    # a fact with a side or a caveat shows it; the others stay bare
+            self.assertEqual(set(r) - {"range"}, {"id", "is", "reads", "n", "how_sure", "about", "role", "local"}
+                             | ({"side"} if facts.side(self.by[r["id"]]) else set()) | ({"caveat"} if facts.caveat(self.by[r["id"]]) else set()))
         effects = [r for r in facts.brief(self.table) if "range" in r]
         self.assertTrue(effects)
         for r in effects:                                                    # an effect is shown with its range and what the range allows
@@ -131,6 +134,70 @@ class FactsTableTest(unittest.TestCase):
         self.assertTrue(facts.under_must_match({"range": {"low": -0.1, "high": 0.3}}))
         self.assertFalse(facts.under_must_match({"range": {"low": -0.1, "high": 0.5}}))    # half a star is the Must match line
         self.assertIsNone(facts.under_must_match({"range": None}))
+
+    def test_a_fact_is_about_supply_or_demand_or_neither(self):
+        side = {x["id"]: facts.side(x) for x in self.table}
+        for fid in ("late_weeknight", "late_weekend", "popular_shops", "typical_stars"):
+            self.assertEqual(side[fid], "supply", fid)                       # what shops here offer: listings and posted hours
+        demand = [x for x in self.table if facts.side(x) == "demand"]
+        self.assertTrue(demand)
+        for x in demand:                                                     # what customers say or do: reviews and busy hours
+            self.assertTrue("review" in x["source"].lower() or "popular times" in x["source"].lower(), x["id"])
+        for x in self.table:
+            if x["range"] or x["role"] == "context" or x["about"] in facts.GENERAL_TOPICS or x["about"].startswith("calendar"):
+                self.assertIsNone(facts.side(x), x["id"])                    # an effect, a total, a habit, money and dates are neither
+        self.assertEqual(facts.side({"about": "menu", "source": f"{facts.SRC_MENUS} ({facts.MENU_CAVEAT})"}), "supply")
+        self.assertEqual(facts.side({"about": "wishes", "source": facts.SRC_WISHES}), "demand")
+        self.assertEqual(facts.side({"about": "arrivals", "source": "Seattle open data: Active Business License Tax Certificate"}), "supply")
+
+    def test_a_local_gap_is_a_supply_fact_and_demand_must_be_about_the_same_thing(self):
+        late = self.by["late_weeknight"]
+        self.assertTrue(facts.is_gap(late))
+        self.assertFalse(facts.is_gap(self.by["popular_shops"]))             # supply, but not something shops here lack
+        self.assertFalse(facts.is_gap(self.by["hours_shops"]))               # a denominator
+        menu = {"id": "menus_with_dairy_free", "about": "menu", "source": f"{facts.SRC_MENUS} ({facts.MENU_CAVEAT})", "role": "evidence"}
+        self.assertTrue(facts.is_gap(menu))
+        fact = lambda about, label, source=facts.SRC_REVIEWS: {"about": about, "label": label, "source": source, "role": "evidence"}  # noqa: E731
+        self.assertTrue(facts.demand_for(late, fact("hours:late_night", "reviews that mention opening hours or studying")))
+        self.assertTrue(facts.demand_for(late, fact("hours:late_night", "how busy late shops are", "Google popular times: relative")))
+        self.assertTrue(facts.demand_for(late, fact("words", "reviews that say open late, late night")))
+        self.assertTrue(facts.demand_for(menu, fact("who", "reviews that name dairy-free/vegan")))
+        self.assertTrue(facts.demand_for(menu, fact("wishes", "reviews that ask for: oat milk", facts.SRC_WISHES)))
+        self.assertFalse(facts.demand_for(menu, fact("who", "reviews that name regulars")))             # demand, but for something else
+        self.assertFalse(facts.demand_for(menu, fact("hours:late_night", "reviews that mention opening hours")))
+        self.assertFalse(facts.demand_for(late, fact("theme:taste", "reviews that praise taste")))
+        self.assertFalse(facts.demand_for(late, self.by["late_weekend"]))    # more supply is not demand
+
+    def test_a_menu_absence_fact_carries_its_caveat(self):
+        self.assertEqual(facts.MENU_CAVEAT, "menus checked online; ask in store")
+        self.assertEqual(facts.MENU_CAVEAT_SENTENCE, "Menus checked online; ask in store.")
+        saved = copy.deepcopy(self.saved)
+        claims = saved["stages"]["signals"]["data"]["claims"]
+        claims[:] = [c for c in claims if c["id"] != "menu:diet"] + [
+            {"id": "menu:diet", "kind": "menu", "level": "Fair", "n": 6, "raw": {"menus": 6, "menus_without": 4}}]
+        by = facts.by_id(facts.build(saved))
+        self.assertEqual(facts.caveat(by["menus_with_dairy_free"]), facts.MENU_CAVEAT)
+        self.assertIn("ask in store", by["menus_with_dairy_free"]["source"])
+        self.assertIsNone(facts.caveat(by["menus_checked"]))                 # the count of menus checked is not an absence
+        self.assertIsNone(facts.caveat(by["late_weeknight"]))
+        self.assertEqual(next(r for r in facts.brief(list(by.values())) if r["id"] == "menus_with_dairy_free")["caveat"], facts.MENU_CAVEAT)
+        menu = next((c for c in self.sig["claims"] if c["id"] == "menu:diet"), None)
+        if menu:                                                             # the claim says it too, so the proof drawer shows it
+            self.assertEqual(menu["caveat"], "Menus checked online; ask in store.")
+
+    def test_wishes_become_thin_demand_facts(self):
+        saved = copy.deepcopy(self.saved)
+        saved["stages"]["analysis"] = {"data": {"wishes": [{"wish": "Later opening hours", "count": 2}, {"wish": "Oat milk", "count": 40},
+                                                            {"wish": "A second location downtown", "count": 9}, {"wish": "", "count": 3}]}}
+        by = facts.by_id(facts.build(saved))
+        wishes = {k: v for k, v in by.items() if v["about"] == "wishes"}
+        self.assertEqual(set(wishes), {"wish_later_opening_hours", "wish_oat_milk"})          # a wish for a shop elsewhere is not listed
+        late = wishes["wish_later_opening_hours"]
+        self.assertEqual((late["value"], late["how_sure"], late["label"], facts.side(late)),
+                         (2, "Thin", "reviews that ask for: later opening hours", "demand"))
+        self.assertEqual(wishes["wish_oat_milk"]["how_sure"], "Fair")
+        self.assertTrue(facts.demand_for(self.by["late_weeknight"], late))
+        self.assertEqual([x for x in self.table if x["about"] == "wishes"], [])              # no analysis stage, no wish facts
 
     def test_every_fact_is_evidence_or_context(self):
         for x in self.table:
