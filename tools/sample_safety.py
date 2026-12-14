@@ -45,6 +45,12 @@ RECEIPT_PATH = re.compile(r"\.(cost_receipt|cost)(\.|\[|$)")
 RECEIPT_FIELDS = {"input_tokens", "output_tokens"}
 SENSITIVE_PARAMS = re.compile(r"key|token|secret|passw|auth|signature|session|credential|^sig$", re.I)
 
+# Public dataset pages whose address holds a long hex item id. Listed one by one, whole URL: nothing else with a
+# 32-character hex run may pass.
+PUBLIC_DATASET_PAGES = {
+    "https://data-seattlecitygis.opendata.arcgis.com/datasets/67cfe2dd8f0b475891b8feba89037303",   # Seattle neighborhoods layer
+}
+HEX_TOKEN = "hex token (32+)"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 SECRET_PATTERNS = [(name, re.compile(rx)) for name, rx in [
     ("Anthropic-style key", r"sk-ant-[A-Za-z0-9_-]{8,}"),
@@ -111,6 +117,8 @@ def _check_string(s: str, where: str, out: list[str]) -> None:
     if EMAIL.search(s):
         out.append(f"{where}: email address")
     for name, rx in SECRET_PATTERNS:
+        if name == HEX_TOKEN and s in PUBLIC_DATASET_PAGES:
+            continue             # a named public dataset page: its id is an address, not a secret
         if rx.search(s):
             out.append(f"{where}: looks like a key or token ({name})")
     is_url = s.startswith(("http://", "https://"))

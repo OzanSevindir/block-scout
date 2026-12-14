@@ -7,13 +7,15 @@ computed with, and how each theme's group would change if a threshold moved by S
 from __future__ import annotations
 
 # --- area edge
-AREA_RADIUS_MI = 1.0          # default; the AREA_RADIUS_MI environment variable overrides it
+AREA_BUFFER_MI = 0.1          # a shop this close to the neighborhood's edge is on a boundary street: still in the area
+AREA_RADIUS_MI = 1.0          # the fallback for a place with no polygon; the AREA_RADIUS_MI environment variable overrides it
 
 # --- collecting reviews
 UNRATED_RETRY_SHARE_DEN = 4    # the map search is asked once more when 1 in 4 or more of its shops has no rating
 GOOGLE_REVIEW_PAGES = 3       # pages of newest Google reviews per read shop (10 on the first page, up to 20 on each later one)
 
 # --- balanced reviews
+MIN_VISIT_WORDS = 20          # a rate per 100 reviews counts reviews this long or longer: the ones that describe a visit
 WINDOW_MONTHS = 12
 WINDOW_FALLBACK_MONTHS = 24
 MIN_WINDOW_TEXT = 15          # under this many text reviews in 12 months, a shop's window is 24 months

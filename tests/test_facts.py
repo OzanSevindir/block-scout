@@ -22,7 +22,7 @@ import facts  # noqa: E402
 import plays  # noqa: E402
 from test_analyze import TODAY, fixture  # noqa: E402
 
-FIELDS = {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label"}
+FIELDS = {"id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about"}
 
 
 def scored() -> dict:
@@ -108,7 +108,31 @@ class FactsTableTest(unittest.TestCase):
 
     def test_brief_is_what_claude_is_shown(self):
         row = facts.brief(self.table)[0]
-        self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure"})
+        self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure", "about"})
+
+    def test_every_fact_has_a_topic(self):
+        self.assertEqual(self.by["late_weeknight"]["about"], "hours:late_night")
+        self.assertEqual(self.by["shops_in_area"]["about"], "crowd")
+        self.assertEqual(self.by["reviews_read"]["about"], "reading")
+        for theme in self.sig["theme_totals"]:
+            t = facts.slug(facts.SHORT.get(theme, theme))
+            self.assertEqual(self.by[f"{t}_complaint_shops"]["about"], f"theme:{theme}")
+            if f"{t}_praise_shops" in self.by:
+                self.assertEqual(self.by[f"{t}_praise_shops"]["about"], f"love:{theme}")
+        self.assertTrue(all(x["about"] for x in self.table))
+
+    def test_a_planned_price_stands_in_until_the_strategy_sets_one(self):
+        run = copy.deepcopy(self.saved)
+        run["stages"]["signals"]["data"]["price_ladder"] = {
+            "median": 6.0, "entries": [{"name": n, "price": p, "url": "https://example.com/menu", "compared": c}
+                                       for n, p, c in (("A", 4.5, False), ("B", 6.0, True), ("C", 6.0, True))]}
+        self.assertNotIn("our_price", facts.by_id(facts.build(run)))
+        by = facts.by_id(facts.build(run, planned_price=6.0))
+        self.assertEqual((by["our_price"]["text"], by["our_price"]["n"], by["our_price"]["about"]), ("$6.00", 2, "price"))   # only prices compared
+        self.assertEqual(by["drink_margin"]["about"], "money")
+        self.assertEqual(set(facts.MONEY_FACTS) - set(by), set())
+        run["stages"]["strategy"] = {"source": "Claude", "data": {"recommended_price": {"price": 5.5}}}
+        self.assertEqual(facts.by_id(facts.build(run, planned_price=6.0))["our_price"]["text"], "$5.50")    # the strategy's price wins once set
 
     def test_a_tiny_negative_never_reads_as_minus_zero(self):
         self.assertEqual([facts.one_place(x) for x in (-0.04, 0.04, -0.06, 1.25, 0)], ["0.0", "0.0", "-0.1", "1.2", "0.0"])
@@ -196,6 +220,7 @@ class PureTest(unittest.TestCase):
     def test_facts_and_checks_import_nothing_that_calls_out(self):
         allowed = {"facts.py": {"__future__", "math", "re", "datetime", "extras", "money"},
                    "checks.py": {"__future__", "re", "datetime", "analyze", "extras", "facts"}}
+        self.assertTrue(all(x["about"] for name in checks.CHECKS for x in checks.run_check(scored(), {"check": name})["facts"]))
         for name, ok in allowed.items():                                      # the local modules are pure too (see their tests)
             with open(os.path.join(ROOT, name), encoding="utf-8") as f:
                 tree = ast.parse(f.read())

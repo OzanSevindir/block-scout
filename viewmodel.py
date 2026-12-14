@@ -159,6 +159,7 @@ class RivalPrice(Model):
     price: float
     item: str
     from_delivery_app: bool
+    compared: bool = Field(default=True, description="False for another size or another drink: shown, but left out of the typical price.")
     note: Optional[str] = None
     source: SourceLink
 
@@ -212,6 +213,8 @@ class NearbyShop(Model):
     lon: Optional[float]
     distance_miles: Optional[float]
     distance_text: Optional[str]
+    edge_miles: Optional[float] = Field(default=None, description="How far past the neighborhood's edge it sits.")
+    edge_text: Optional[str] = None
     links: list[SourceLink]
 
 
@@ -572,6 +575,26 @@ class HowItWorks(Model):
     cost: CostReceipt
 
 
+class VerdictClause(Model):
+    """One part of the verdict. commit: the evidence carries it. test: try it first, the evidence is not settled."""
+    text: str
+    stance: Literal["commit", "test"]
+    stance_label: str
+    facts: list[FactRef]
+
+
+class AreaView(Model):
+    """How the area was drawn: the neighborhood's polygon with a small buffer, or a radius when there is no polygon."""
+    kind: Literal["polygon", "radius"]
+    name: str
+    sentence: str
+    buffer_miles: Optional[float]
+    radius_miles: Optional[float]
+    on_boundary_streets: list[str]
+    source: Optional[SourceLink]
+    source_date: Optional[str]
+
+
 class PageProof(Model):
     sources_by_section: dict[str, list[SourceLink]]
     single_review_wishes: list[Wish] = Field(description="Wishes only 1 review asks for: for the proof drawer, not the Customers list.")
@@ -618,6 +641,7 @@ class ReportView(Model):
     question: str
     verdict: Verdict
     verdict_sentence: str
+    verdict_clauses: list[VerdictClause] = Field(description="The verdict in parts, each with its facts and whether to commit or test.")
     confidence_words: str
     confidence_reason: str
     reasons: list[Reason] = Field(min_length=3, max_length=3)
@@ -625,7 +649,8 @@ class ReportView(Model):
     watch_outs: list[WatchOut] = Field(min_length=2, max_length=3)
     price_tip: Optional[PriceTip]
     area_center: Optional[LatLon] = Field(description="Middle of all listed shops; distances are measured from here.")
-    area_radius_miles: Optional[float] = Field(description="Shops farther than this from the center are in also_nearby.")
+    area_radius_miles: Optional[float] = Field(description="Only when the area is a radius: the fallback for a place with no polygon.")
+    area_drawn: AreaView
     rival_groups: list[RivalGroup]
     rivals: list[Rival] = Field(description="Shops inside the area's edge. Market numbers count these.")
     also_nearby: list[NearbyShop]
@@ -740,8 +765,9 @@ def sure(claim: dict | None) -> HowSure | None:
     k, total = claim.get("shops_agreeing"), claim.get("shops_total")
     if claim.get("census"):          # every shop in the area was counted: nothing sampled, so Strong and no range
         return HowSure(level="strong", label="Strong", n=n, unit=unit, shops_agreeing=k, shops_total=total, counted_all=True,
-                       caveat=claim.get("caveat"),      # ratings exist only for shops Google rates, and the count says so
-                       sentence=f"Strong evidence: a count of all {n} shops" + (" that have a rating." if claim.get("kind") == "crowd" else "."))
+                       caveat=claim.get("caveat"),      # a shop Google does not rate cannot be counted as well rated: say so
+                       sentence=f"Strong evidence: a count of all {n} shops"
+                       + (" that have a rating." if ((claim.get("raw") or {}).get("shops_in_area") or n) > n else "."))
     if unit in ("reviews", "comments"):
         sentence = f"{label} evidence: {n} {unit}, and {k} of {total} shops agree."
     elif unit == "shops":
@@ -1117,13 +1143,13 @@ class Facts:
         return Proof(summary=summary, how_sure=sure(claim), counts=counts, excerpts=[chosen] if chosen else [], sources=sources)
 
 
-PLAIN_KEYS = {"about", "question", "verdict_sentence", "confidence_words", "confidence_reason", "reasons", "recipe",
+PLAIN_KEYS = {"about", "question", "verdict_sentence", "verdict_clauses", "confidence_words", "confidence_reason", "reasons", "recipe",
               "watch_outs", "price_tip", "rivals", "customers", "this_week", "method_notes"}
 
 
 SLOT = re.compile(r"\{([a-z0-9_]+)\}")
 # Keys of a plain block that point at something in the run. Their values are references, not copy.
-REFERENCE_KEYS = {"about", "play", "index", "theme", "group", "shops", "timing"}
+REFERENCE_KEYS = {"about", "play", "index", "theme", "group", "shops", "timing", "fact_ids", "stance"}
 LATER = ("this_week", "alerts")       # filled per rival, with that rival's own numbers
 
 
@@ -1164,22 +1190,77 @@ def hinge_themes(f: Facts) -> set[str]:
     return {t for t, row in f.stake.items() if ((row.get("sensitivity") or {}).get("changes"))}
 
 
+TRIAL_WORDS = re.compile(r"\b(try|trial|test|tests|testing|pilot)\b", re.I)
+# words that put a commitment itself in doubt ("test it first"), not ordinary caution ("an average drink may not stand out")
+DOUBT_WORDS = re.compile(r"\b(test|trial|try|unproven|thin|thinly|small sample|before you commit|uncertain|unclear|not settled)\b", re.I)
+PRICED_BELOW = re.compile(r"\b(under|below|beneath|less than|lower than|cheaper|undercuts?)\b", re.I)
+VERDICT_LEAD = {"go": "Yes: ", "go_with_twist": "Yes, if you ", "no_go": "Not yet: "}
+STANCE_LABEL = {"commit": "Do this", "test": "Test this first"}
+
+
+def verdict_code(f: Facts) -> str | None:
+    raw = re.sub(r"[^a-z]+", " ", (f.strat.get("verdict") or "").lower()).strip()
+    return {"go": "go", "go with a twist": "go_with_twist", "no go": "no_go"}.get(raw)
+
+
+def verdict_from_clauses(code: str | None, clauses: list[dict]) -> str:
+    """The verdict sentence, put together from its clauses: "Yes, if you a, b and c." """
+    parts = [c["text"].strip().rstrip(".") for c in clauses if (c.get("text") or "").strip()]
+    body = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1]
+    lead = VERDICT_LEAD.get(code, "")
+    return (lead + body if lead else cap(body)) + "."
+
+
+def test_only_facts(f: Facts, table: list[dict] | None = None) -> dict[str, str]:
+    """{fact id: why} for facts a verdict may lean on only as a trial: facts a hunch that did not hold leaned on,
+    stars at stake whose range reaches zero, and the count behind a group that hinges on its threshold."""
+    table = fact_table(f) if table is None else table
+    known, out = {x["id"] for x in table}, {}
+    for h in (fact_book.stage(f.doc, "hunches") or {}).get("hunches") or []:
+        if h.get("verdict") != "holds":
+            ruling = "mixed" if h.get("verdict") == "mixed" else "did not hold"
+            for fid in set(h.get("fact_ids") or []) | set(SLOT.findall(h.get("hunch") or "")):
+                if fid in known:
+                    out.setdefault(fid, f"hunch {h['id']} leans on it and was ruled {ruling}")
+    for theme, row in f.stake.items():
+        t, rng = slug(SHORT.get(theme, theme)), row.get("stars_lost_range_90") or {}
+        if rng and rng.get("low") is not None and rng["low"] <= 0:
+            for fid in (f"{t}_stars_lost", f"{t}_stars_lost_low", f"{t}_stars_lost_high"):
+                if fid in known:
+                    out[fid] = "its likely range reaches zero"
+        if (row.get("sensitivity") or {}).get("changes") and f"{t}_complaint_shops" in known:
+            out[f"{t}_complaint_shops"] = "its group hinges on this count: a small change of threshold moves it"
+    return out
+
+
+def idea_test(f: Facts) -> dict | None:
+    """The trial behind Claude's own play, when that play is a time-boxed test of a hunch that did not hold."""
+    play = next((p for p in f.strat.get("win_plays") or [] if p.get("original") or p.get("play_id") is None), None)
+    return (play or {}).get("test") or None
+
+
 def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None = None) -> list[str]:
-    """Rules for an engine-written plain block that the view alone cannot check: nothing about people, staff or
-    hygiene; service never in a shop's lines; no rival named in customer-facing copy; thin facts only in a hedged
+    """Rules for an engine-written plain block that the view alone cannot check.
+    Wording: nothing about people, staff or hygiene in a rival's lines (advice about the new shop's own staffing
+    is fine); service never in a shop's lines; no rival named in customer-facing copy; thin facts only in a hedged
     watch-out; no absolutes about what the data does not measure; no group label for a theme whose group hinges
-    on a threshold. Typed digits are plain_digit_problems; jargon and sentence length are copy_problems."""
+    on a threshold.
+    Logic: one reason, one claim (its numbers share its proof's topic); verdict clauses commit only to what the
+    evidence carries and read as a trial otherwise; every reason supports a clause; no watch-out doubts a
+    commitment; the price tip follows the price rule; Claude's test play states its keep-or-stop number.
+    Typed digits are plain_digit_problems; jargon and sentence length are copy_problems."""
     plain = plain or {}
     table = fact_table(f) if table is None else table
+    by_id = fact_book.by_id(table)
     weak, out = fact_book.weak_ids(table), []
     names = [p["name"] for p in f.listed if p.get("name")]
     hinge = hinge_themes(f)
     hinge_words = {w.lower() for t in hinge for w in (t, SHORT.get(t, t))}
     for path, text in plain_copy(plain):
         inside = path.split(".")[1].split("[")[0] if "." in path else ""
-        word = PEOPLE_STAFF_HYGIENE.search(text)
+        word = PEOPLE_STAFF_HYGIENE.search(text) if inside == "rivals" else None      # rivals only: never the new shop's own plans
         if word:
-            out.append(f"{path}: mentions people, staff or hygiene ('{word.group()}')")
+            out.append(f"{path}: a rival's lines never mention people, staff or hygiene ('{word.group()}')")
         if inside == "rivals" and SERVICE_WORD.search(text):
             out.append(f"{path}: service is never tied to a shop; it appears only as a market-level line")
         absolute = ABSOLUTES.search(text)
@@ -1198,6 +1279,85 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
             for name in names:
                 if re.search(rf"\b{re.escape(name)}\b", (item or {}).get(field) or "", re.I):
                     out.append(f"plain.this_week.captions.{key}.{field}: customer-facing copy names a rival ({name})")
+
+    def slots_of(item: dict, fields: tuple[str, ...]) -> set[str]:
+        return {m for k in fields for m in SLOT.findall(item.get(k) or "")}
+
+    # one reason, one claim: the headline, the number and the proof are about the same fact
+    reasons = plain.get("reasons") or []
+    for i, r in enumerate(reasons):
+        about = r.get("about")
+        if not isinstance(about, str):
+            out.append(f"plain.reasons[{i}]: one reason makes one claim; about must be a single key, not {about!r}")
+            continue
+        other = sorted(m for m in slots_of(r, ("headline", "number_phrase", "meaning"))
+                       if m in by_id and by_id[m].get("about") not in (about, "reading"))
+        if other:
+            out.append(f"plain.reasons[{i}]: about is {about!r} but {other} belong to another topic "
+                       f"({', '.join(sorted({str(by_id[m].get('about')) for m in other}))}); one reason, one claim")
+
+    # the verdict, clause by clause
+    clauses = plain.get("verdict_clauses")
+    if clauses is not None:
+        limits = test_only_facts(f, table)
+        if not 1 <= len(clauses) <= 4:
+            out.append(f"plain.verdict_clauses: needs 1 to 4 clauses, has {len(clauses)}")
+        for i, c in enumerate(clauses):
+            ids, where = list(c.get("fact_ids") or []), f"plain.verdict_clauses[{i}]"
+            missing = [x for x in ids if x not in by_id]
+            if missing or not ids:
+                out.append(f"{where}: fact_ids must name facts that exist ({missing or 'none given'})")
+            thin = sorted(set(ids) & weak)
+            if thin:
+                out.append(f"{where}: {thin} are thin facts; the verdict rests only on Strong or Fair facts")
+            forced = {x: limits[x] for x in ids if x in limits}
+            trial = bool(TRIAL_WORDS.search(c.get("text") or ""))
+            if forced and c.get("stance") != "test":
+                why = "; ".join(f"{k}: {v}" for k, v in sorted(forced.items()))
+                out.append(f"{where}: must have stance test and read as a trial ({why})")
+            if c.get("stance") == "test" and not trial:
+                out.append(f"{where}: a test clause must read as a trial (try, test)")
+            if c.get("stance") == "commit" and trial:
+                out.append(f"{where}: a commit clause must not read as a trial; make it stance test or reword it")
+        if plain.get("verdict_sentence") != verdict_from_clauses(verdict_code(f), clauses):
+            out.append("plain.verdict_sentence: must be the clauses put together")
+        cited = [set(c.get("fact_ids") or []) for c in clauses]
+        for i, r in enumerate(reasons):                      # every reason supports a clause: they share a fact
+            used = slots_of(r, ("headline", "number_phrase", "meaning"))
+            if not any(used & ids for ids in cited):
+                out.append(f"plain.reasons[{i}]: supports no verdict clause; it must share a fact id with one "
+                           f"(it uses {sorted(used)})")
+        commits = [(c, set(c.get("fact_ids") or [])) for c in clauses if c.get("stance") == "commit"]
+        for i, w_out in enumerate(plain.get("watch_outs") or []):      # no watch-out doubts what the verdict commits to
+            used = slots_of(w_out, ("headline", "sentence"))
+            topics = {w_out.get("about")} | {by_id[m].get("about") for m in used if m in by_id}
+            text = f"{w_out.get('headline') or ''} {w_out.get('sentence') or ''}"
+            for c, ids in commits:
+                same = used & ids or (topics & {by_id[x].get("about") for x in ids if x in by_id}) - {"reading", "crowd", None}
+                if same and DOUBT_WORDS.search(text):
+                    out.append(f"plain.watch_outs[{i}]: doubts what the verdict commits to (\"{c.get('text')}\"); "
+                               "make that clause a test, or drop the doubt")
+
+    # the price tip follows the price rule
+    ours, typical = by_id.get("our_price"), by_id.get("typical_price")
+    tip = plain.get("price_tip")
+    if tip and ours and typical and ours["value"] >= typical["value"] and PRICED_BELOW.search(tip):
+        out.append("plain.price_tip: the price is at the typical level, not under it; say so")
+    if tip and ours and "{our_price}" not in tip:
+        out.append("plain.price_tip: must state {our_price}")
+
+    # Claude's own play, when it is a trial: the recipe step reads as one and states its keep-or-stop number
+    trial_play = idea_test(f)
+    if trial_play:
+        step = next((x for x in plain.get("recipe") or [] if x.get("play") == "idea"), None)
+        if step is None:
+            out.append("plain.recipe: Claude's own play (\"idea\") is a trial and must be one of the steps")
+        else:
+            if not TRIAL_WORDS.search(f"{step.get('title') or ''} {step.get('why') or ''} {step.get('how_to_measure') or ''}"):
+                out.append("plain.recipe: the \"idea\" step is a time-boxed trial and must read as one (try, test)")
+            if not slots_of(step, ("how_to_measure",)) & set(trial_play.get("fact_ids") or []):
+                out.append(f"plain.recipe: the \"idea\" step's how_to_measure must state its keep-or-stop number "
+                           f"(one of {sorted(trial_play.get('fact_ids') or [])})")
     return out
 
 
@@ -1324,11 +1484,43 @@ def verdict_block(f: Facts, w: Words) -> dict:
         "question": w.get("question", default=f"Should I open a {f.concept} shop in {f.area}?"),
         "verdict": verdict,
         "verdict_sentence": w.get("verdict_sentence", default=sentence),
+        "verdict_clauses": verdict_clauses(f, w),
         "confidence_words": w.get("confidence_words", default={"high": "Confident", "medium": "Fairly confident",
                                                                "low": "Not very confident"}.get(conf, "Fairly confident")),
         "confidence_reason": w.get("confidence_reason", default=f"We read {f.reviews_read} reviews, from {f.shops_read} "
                                                                 f"of the {f.shops_total} shops here."),
     }
+
+
+def verdict_clauses(f: Facts, w: Words) -> list[VerdictClause]:
+    """The verdict's clauses with their facts. Empty when the words are Python's templates."""
+    known = fact_book.by_id(fact_table(f))
+    out = []
+    for c in w.get("verdict_clauses", default=[]):
+        stance = c.get("stance")
+        if stance not in STANCE_LABEL:
+            raise ValueError(f"plain block: a verdict clause's stance must be commit or test, not {stance!r}")
+        missing = [x for x in c.get("fact_ids") or [] if x not in known]
+        if missing:
+            raise ValueError(f"plain block: verdict clause cites facts this run does not have: {missing}")
+        out.append(VerdictClause(text=c.get("text") or "", stance=stance, stance_label=STANCE_LABEL[stance],
+                                 facts=[fact_ref(known[x]) for x in c.get("fact_ids") or []]))
+    return out
+
+
+def area_drawn(f: Facts) -> AreaView:
+    a = f.sig.get("area") or {}
+    src = a.get("source") or {}
+    if a.get("kind") == "polygon":
+        sentence = (f"The area is the City of Seattle's {a.get('name')} neighborhood, plus {a.get('buffer_miles'):g} mile "
+                    "for shops on its boundary streets.")
+    else:
+        sentence = f"The area is every listed shop within {a.get('radius_miles') or engine.area_radius():g} mile of the middle of the shops."
+    return AreaView(kind="polygon" if a.get("kind") == "polygon" else "radius", name=a.get("name") or f.area, sentence=sentence,
+                    buffer_miles=a.get("buffer_miles"), radius_miles=a.get("radius_miles"),
+                    on_boundary_streets=a.get("on_boundary_streets") or [],
+                    source=SourceLink(title=src["title"], url=src["url"]) if src.get("url") else None,
+                    source_date=src.get("downloaded"))
 
 
 def reason_words(f: Facts, about: str | list[str], proof: Proof) -> dict:
@@ -1362,6 +1554,7 @@ def reasons(f: Facts, w: Words) -> list[Reason]:
     written = w.get("reasons")
     # the yes (people here come back) and the twist (the two biggest gaps)
     ranked = [a for a in ([*gaps] + [o["id"] for o in f.priorities if o["id"] not in gaps]) if f.valid_about(a)]
+    ranked.sort(key=lambda a: (f.claims.get(a) or {}).get("level") == "Thin")        # a reason rests on Strong or Fair proof when it can
     picks = written or [{"about": a} for a in (["who"] if f.who() else []) + ranked][:3]
     out = []
     for item in picks:
@@ -1452,23 +1645,30 @@ def watch_outs(f: Facts, w: Words) -> list[WatchOut]:
 def price_tip(f: Facts, w: Words | dict) -> PriceTip | None:
     rec, ladder = f.strat.get("recommended_price") or {}, f.sig.get("price_ladder") or {}
     ours, typical = rec.get("price"), ladder.get("median")
-    entries = [e for e in ladder.get("entries") or [] if e.get("price") is not None and e.get("url")]
+    listed = [e for e in ladder.get("entries") or [] if e.get("price") is not None and e.get("url")]
+    entries = [e for e in listed if e.get("compared", True)]         # like for like: the same drink at a regular size
     if ours is None or typical is None or not entries:
         return None
     item = re.sub(r"^regular\s+", "", rec.get("item") or ladder.get("benchmark_item") or "drink")
     where = "just under" if ours < typical else "at" if ours == typical else "above"
-    apps = sum(bool(e.get("likely_marked_up")) for e in entries)
+    apps, left_out = sum(bool(e.get("likely_marked_up")) for e in entries), len(listed) - len(entries)
     sentence = f"Charge {money(ours)} for a {item}, {where} the typical {money(typical)} here."
+    notes = {"small size": "A small size, so it is not compared.", "large size": "A large size, so it is not compared.",
+             "a different drink": "A different drink, so it is not compared."}
+    caveats = ([f"{apps} of the {len(entries)} prices compared {'comes' if apps == 1 else 'come'} from delivery apps, which often charge more."]
+               if apps else []) + (
+        [f"{left_out} more {'price is' if left_out == 1 else 'prices are'} for another size or drink and left out."] if left_out else [])
     return PriceTip(
         sentence=(w.get("price_tip") if isinstance(w, Words) else None) or sentence,
         item=item, our_price=ours, typical_price=typical, how_sure=sure(f.claims.get("price")),
-        caveat=f"{apps} of the {len(entries)} prices come from delivery apps, which often charge more." if apps else None,
+        caveat=" ".join(caveats) or None,
         to_do=PRICE_TO_DO,
         rival_prices=[RivalPrice(name=e["name"], price=e["price"], item=e.get("item") or item,
-                                 from_delivery_app=bool(e.get("likely_marked_up")),
-                                 note="Delivery-app price, often higher than in the shop." if e.get("likely_marked_up") else None,
+                                 from_delivery_app=bool(e.get("likely_marked_up")), compared=e.get("compared", True),
+                                 note=notes.get(e.get("not_compared")) or (
+                                     "Delivery-app price, often higher than in the shop." if e.get("likely_marked_up") else None),
                                  source=SourceLink(title=f"{e['name']} menu ({e.get('price_source') or 'menu page'})", url=e["url"]))
-                      for e in entries])
+                      for e in listed])
 
 
 def rival_groups(f: Facts) -> list[RivalGroup]:
@@ -1608,12 +1808,15 @@ def rivals(f: Facts, w: Words) -> list[Rival]:
 def also_nearby(f: Facts) -> list[NearbyShop]:
     """Shops the search listed that sit outside the area's edge, nearest first."""
     out = []
+    past = {x["name"]: x.get("edge_miles") for x in (f.sig.get("area") or {}).get("also_nearby") or []}
     for p in f.nearby:
         here = (p["lat"], p["lng"]) if p.get("lat") is not None and p.get("lng") is not None else None
-        miles = f.miles(p)
+        miles, edge = f.miles(p), past.get(p["name"])
         out.append(NearbyShop(id=p.get("id") or p["name"], name=p["name"], stars=p.get("rating"), reviews=p.get("review_count"),
                               lat=round(here[0], 6) if here else None, lon=round(here[1], 6) if here else None,
-                              distance_miles=miles, distance_text=distance_text(miles), links=f.review_links(p["name"])))
+                              distance_miles=miles, distance_text=distance_text(miles), edge_miles=edge,
+                              edge_text=None if edge is None else f"{edge:.1f} mi past the neighborhood's edge",
+                              links=f.review_links(p["name"])))
     return sorted(out, key=lambda r: r.distance_miles if r.distance_miles is not None else 1e9)
 
 
@@ -2077,7 +2280,11 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         "Excerpts are short quotes from public reviews, at most 3 per shop.",
         "We never show excerpts or alerts about staff, named people or hygiene.",
         f"Recent ratings cover the 30 days before {md(f.today)}, {f.today.year}.",
-        f"Distance is a straight line from the middle of the {f.shops_listed} listed shops.",
+        ("Distance is a straight line from the middle of the neighborhood." if (f.sig.get("area") or {}).get("kind") == "polygon"
+         else f"Distance is a straight line from the middle of the {f.shops_listed} listed shops."),
+        *(["A rate per 100 reviews counts reviews of 20 words or more, the ones that describe a visit."]
+          if (f.sig.get("review_basis") or {}).get("min_visit_words") else []),
+        "Prices are compared for the same drink at a regular size.",
         *([TREND_NOTE] if f.comp.get("trends") else []),
     ]
     return PageProof(
@@ -2102,7 +2309,7 @@ COST_STEPS = {"coming_soon": "Finding new openings in the news", "menu": "Readin
               "tagging": "Sorting reviews by topic", "analysis": "Reading the market", "hunches": "Proposing hunches",
               "judge": "Ruling on the hunches", "strategy": "Writing the plan", "moves": "Planning this week",
               "write_plain": "Writing the report in plain words"}
-COST_LABEL = "Estimated cost per run at API prices"
+COST_LABEL = "Estimated cost per run at API prices, before thinking tokens"
 HOW_STEPS = [
     "Python lists the shops, reads their reviews and counts everything.",
     "Claude sorts each review by topic and proposes hunches about this market.",
@@ -2142,8 +2349,10 @@ def how_it_works(f: Facts) -> HowItWorks:
     lines = [CostLine(step=COST_STEPS.get(r["stage"], cap(r["stage"].replace("_", " "))), model=r["model"], calls=r["calls"],
                       input_tokens=r["input_tokens"], output_tokens=r["output_tokens"], cost_usd=r.get("cost_usd"))
              for r in receipt.get("stages") or []]
-    note = ("What Claude's steps would cost at list prices. Tokens are estimated from the length of the text."
-            if receipt.get("tokens_estimated") else "What Claude's steps would cost at list prices.")
+    note = ("What Claude's steps would cost at list prices. Tokens are estimated from the length of the text. "
+            "Thinking is billed as output and is not counted, so a real run costs more."
+            if receipt.get("tokens_estimated") else
+            "What Claude's steps would cost at list prices. Thinking is billed as output and is not counted, so a real run costs more.")
     return HowItWorks(steps=HOW_STEPS, cost=CostReceipt(
         available=bool(lines), label=COST_LABEL, note=note if lines else "Not recorded for this run.", lines=lines,
         input_tokens=receipt.get("input_tokens") or 0, output_tokens=receipt.get("output_tokens") or 0,
@@ -2195,7 +2404,7 @@ def build_report_view(run: dict, plain: dict | None = None) -> ReportView:
         concept=f.concept, area=f.area, **verdict_block(f, w),
         reasons=reasons(f, w), recipe=steps, watch_outs=watch_outs(f, w), price_tip=tip,
         area_center=LatLon(lat=round(center[0], 6), lon=round(center[1], 6)) if center else None,
-        area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"),
+        area_radius_miles=(f.sig.get("area") or {}).get("radius_miles"), area_drawn=area_drawn(f),
         rival_groups=rival_groups(f), rivals=rivals(f, w), also_nearby=also_nearby(f),
         customers=said, stars_at_stake=stars_at_stake(f), busy_hours=busy, features=features(f),
         new_arrivals=new_arrivals(f), money_check=cash, hunches=hunches(f), how_it_works=how_it_works(f),
@@ -2392,6 +2601,9 @@ def render_text(view: ReportView) -> str:
 
     add(view.question.upper())
     add(f"Verdict: {view.verdict}  |  {view.verdict_sentence}")
+    for c in view.verdict_clauses:
+        add(f"    [{c.stance}] {c.text}  ({', '.join(f'{x.id} = {x.text}' for x in c.facts)})")
+    add(f"Area: {view.area_drawn.sentence}")
     add(f"Confidence: {view.confidence_words}. {view.confidence_reason}")
     add("\nWHY (3 reasons)")
     for i, r in enumerate(view.reasons, 1):
@@ -2440,7 +2652,7 @@ def render_text(view: ReportView) -> str:
             for e in r.excerpts:
                 add(f'      "{e.text}" ({e.source}, {e.month})')
     if view.also_nearby:
-        add(f"  Also nearby, outside the {view.area_radius_miles:g} mile edge (not in the market numbers)")
+        add("  Just outside the area (not in the market numbers)")
         for r in view.also_nearby:
             add(f"    {r.name}: {r.stars} stars, {r.reviews} reviews, {r.distance_text}")
     c = view.customers

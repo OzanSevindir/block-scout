@@ -1,0 +1,15 @@
+{
+ "title": "Seattle Neighborhoods - Top 50 American Community Survey Data",
+ "item": "67cfe2dd8f0b475891b8feba89037303",
+ "source_url": "https://data-seattlecitygis.opendata.arcgis.com/datasets/67cfe2dd8f0b475891b8feba89037303",
+ "service_url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/neighborhood_map_layers/FeatureServer/0",
+ "publisher": "U.S. Census Bureau's American Community Survey (ACS) 5-year estimates; City of Seattle, Office of Planning and Community Development",
+ "item_modified": "2026-03-02",
+ "acs_vintage": "5Y24",
+ "acs_vintage_means": "5Y24 is the American Community Survey 5-year estimates ending in 2024",
+ "downloaded": "2026-12-13",
+ "features": 95,
+ "crs": "EPSG:4326 (WGS84)",
+ "file": "seattle_neighborhoods_top50_acs.geojson",
+ "note": "The City makes no representation or warranty as to its accuracy."
+}

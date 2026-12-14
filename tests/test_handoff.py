@@ -173,7 +173,7 @@ class ReceiptTest(HandoffCase):
                {"stage": "tagging", "model": "claude-sonnet-5-5", "effort": "low", "input_tokens": 100_000, "output_tokens": 0, "estimated": True, "cached": False},
                {"stage": "strategy", "model": "claude-opus-5-5", "effort": "medium", "input_tokens": 250_000, "output_tokens": 50_000, "estimated": False, "cached": False}]
         r = llm.receipt(log)
-        self.assertEqual(r["label"], "estimated at API prices")
+        self.assertEqual(r["label"], "estimated at API prices, before thinking tokens")       # thinking bills as output: not counted
         rows = {x["stage"]: x for x in r["stages"]}
         # Sonnet 5.5: $2 and $10 per million. 500,000 in = $1.00, 100,000 out = $1.00
         self.assertEqual((rows["tagging"]["calls"], rows["tagging"]["cost_usd"], rows["tagging"]["estimated"]), (2, 2.0, True))
@@ -342,6 +342,10 @@ class HunchTest(unittest.TestCase):
         invented["rulings"][1]["fact_ids"] = ["not_a_fact"]
         out, fake = self.judged([invented, ok])
         retry = fake.prompts["judge"][1]
+        self.assertTrue(retry.startswith(fake.prompts["judge"][0]))
+        self.assertIn("fix them and keep everything else exactly as it was", retry)
+        previous = json.loads(retry.split("PREVIOUS ANSWER:\n", 1)[1])
+        self.assertEqual(previous, invented)                                 # the answer travels with its problems, so only they change
         for said in ("h1: fact_ids names facts that do not exist: ['made_up_fact']", "no fact has the id {made_up_fact}",
                      "number typed by hand (9)", "h2: fact_ids names facts that do not exist: ['not_a_fact']"):
             self.assertIn(said, retry)
@@ -382,9 +386,10 @@ class HunchTest(unittest.TestCase):
         tested = {"hunches": [{"id": "h1", "hunch": "a", "verdict": "holds", "sentence": "s", "if_fails": "f"},
                               {"id": "h2", "hunch": "b", "verdict": "mixed", "sentence": "s", "if_fails": "f"},
                               {"id": "h3", "hunch": "c", "verdict": "doesn't hold", "sentence": "s", "if_fails": "f"}]}
-        idea = {"play_id": None, "play": "A new idea", "lane": "Product", "why_now": "x", "what_to_do": "x", "kpi": "x", "wildcard": False}
+        idea = {"play_id": None, "play": "A new idea", "lane": "Product", "why_now": "x", "what_to_do": "x", "kpi": "x",
+                "wildcard": False, "test": None}
         out, fake = self.strategy([{**idea, "hunch_id": "h1"}], tested)
-        self.assertEqual([(p["label"], p["hunch_id"]) for p in out["win_plays"]], [("Claude's idea", "h1")])
+        self.assertEqual([(p["label"], p["hunch_id"], p["test"]) for p in out["win_plays"]], [("Claude's idea", "h1", None)])
         self.assertEqual(len(fake.prompts["strategy"]), 1)
         shown = json.loads(fake.prompts["strategy"][0].split("DATA:\n", 1)[1])
         self.assertEqual([h["id"] for h in shown["hunches"]], ["h1", "h2"])                   # the hunch that failed is not passed on
@@ -392,8 +397,143 @@ class HunchTest(unittest.TestCase):
         for leaning_on in ("h2", "h3", None, "h9"):                                           # mixed, failed, none, made up
             out, fake = self.strategy([{**idea, "hunch_id": leaning_on}], tested)
             self.assertEqual(out["win_plays"], [], leaning_on)
-            self.assertEqual(out["notes"], ["No original play: none cited a hunch that holds"])
+            self.assertEqual(out["notes"], ["No original play: none rested on a hunch that holds or tested a mixed one"])
             self.assertIn("must cite a hunch that holds", fake.prompts["strategy"][1])
+
+    def test_when_no_hunch_holds_claudes_idea_is_a_time_boxed_test_with_a_money_rule(self):
+        tested = {"hunches": [{"id": "h1", "hunch": "a", "verdict": "mixed", "sentence": "s", "if_fails": "f"},
+                              {"id": "h2", "hunch": "b", "verdict": "doesn't hold", "sentence": "s", "if_fails": "f"}]}
+        money = {"id": "late_hour_drinks", "value": 11, "unit": "drinks", "n": None, "how_sure": "Fair", "source": "money check",
+                 "as_of": TODAY.isoformat(), "text": "11", "label": "drinks that pay the staff for one more late hour", "about": "money"}
+        table, self.table = self.table, self.table + [money]
+        self.addCleanup(setattr, self, "table", table)
+        trial = {"weeks": 6, "keep_if": "each late hour sells at least the break-even", "stop_if": "it does not", "fact_ids": ["late_hour_drinks"]}
+        idea = {"play_id": None, "play": "Try late hours for six weeks", "lane": "Place", "why_now": "x", "what_to_do": "x", "kpi": "x",
+                "wildcard": False, "hunch_id": "h1", "test": trial}
+        out, fake = self.strategy([idea], tested)
+        self.assertEqual(len(fake.prompts["strategy"]), 1)
+        kept = out["win_plays"][0]
+        self.assertEqual((kept["label"], kept["play_id"], kept["hunch_id"], kept["test"]), ("Claude's idea: a test", None, "h1", trial))
+        for why, bad in (("must test a mixed hunch", {**idea, "hunch_id": "h2"}),                         # the failed hunch is not worth a trial
+                         ("must be a time-boxed test", {**idea, "test": None}),
+                         ("must run 1 to 13 weeks", {**idea, "test": {**trial, "weeks": 40}}),
+                         ("must be measured against the money check", {**idea, "test": {**trial, "fact_ids": ["late_weeknight"]}}),
+                         ("cites facts that do not exist", {**idea, "test": {**trial, "fact_ids": ["late_hour_drinks", "made_up"]}}),
+                         ("needs both keep_if and stop_if", {**idea, "test": {**trial, "stop_if": " "}})):
+            out, fake = self.strategy([bad], tested)
+            self.assertEqual(out["win_plays"], [], why)
+            self.assertIn(why, fake.prompts["strategy"][1])
+        catalog = {**idea, "play_id": 1, "hunch_id": None}                                                # a catalog play is never the trial
+        out, fake = self.strategy([catalog], tested)
+        self.assertIn("add exactly one original play", fake.prompts["strategy"][1])
+        self.assertTrue(all(p["test"] is None for p in out["win_plays"]))
+
+    def test_the_price_follows_the_price_hunch(self):
+        sig = copy.deepcopy(self.saved["stages"]["signals"]["data"])
+        sig["price_ladder"] = {**sig["price_ladder"], "median": 6.56}
+        priced = {"id": "h1", "hunch": "a", "sentence": "s", "if_fails": "f", "checks": [{"check": "price_position", "args": {"price": 5.5}}]}
+        other = {"id": "h2", "hunch": "b", "sentence": "s", "if_fails": "f", "verdict": "holds", "checks": [{"check": "late_check", "args": {}}]}
+        for verdict, planned in (("mixed", 6.56), ("doesn't hold", 6.56), ("holds", None)):
+            rule = block_scout.price_rule(sig, {"hunches": [{**priced, "verdict": verdict}, other]})
+            self.assertEqual(rule["planned_price"], planned, verdict)
+            self.assertEqual(rule["price_hunches"], [{"id": "h1", "verdict": verdict}])
+        self.assertEqual(block_scout.price_rule(sig, {"hunches": [other]})["planned_price"], 6.56)        # no price hunch at all: typical
+        self.assertEqual(block_scout.price_rule(sig, None)["price_is"], "the typical price: no hunch about price holds")
+        # the strategy may suggest a lower price; Python sets the typical one and keeps the suggestion on record
+        with mock.patch.dict(self.saved["stages"]["signals"]["data"], {"price_ladder": sig["price_ladder"]}):
+            out, _ = self.strategy([], {"hunches": [{**priced, "verdict": "mixed"}]})
+            self.assertEqual({k: out["recommended_price"][k] for k in ("price", "suggested_price")}, {"price": 6.56, "suggested_price": 6.0})
+            held, _ = self.strategy([], {"hunches": [{**priced, "verdict": "holds"}]})
+            self.assertEqual(held["recommended_price"]["price"], 6.0)                                     # the hunch holds: Claude's price stands
+            self.assertNotIn("suggested_price", held["recommended_price"])
+
+
+@unittest.skipUnless(ENGINE, "engine dependencies not installed")
+class SavedRunTest(unittest.TestCase):
+    """Re-reading and re-planning a saved run: only what should change changes, and nothing stale leaks forward."""
+
+    def saved(self, tmp: str) -> str:
+        run = fixture()
+        sig = block_scout.analyze.analyze(run, TODAY)
+        block_scout.analyze.annotate(run, sig)
+        st = run["stages"]
+        for p in st["profiles"]["data"]:
+            p["menu"]["benchmark_url"] = "https://a.example/menu"            # so the price ladder has posted prices to compare
+        sig = block_scout.analyze.analyze(run, TODAY)
+        st["signals"] = {"source": "Python", "data": sig}
+        st["analysis"] = {"source": "Claude", "data": {"gaps": [], "menu_gaps": []}}
+        st["plays"] = {"source": "Python", "data": block_scout.plays.evaluate(sig, [])}
+        st["moves"] = {"source": "Claude", "data": {"moves": [{"play_id": 4, "promo_copy": "kept word for word"}]}}
+        st["strategy"] = {"source": "Claude", "stale": True,
+                          "data": {"verdict": "go", "win_plays": [], "recommended_price": {"item": "milk tea", "price": 5.95}}}
+        st["plain"] = {"source": "Claude", "data": {"block": {"verdict_sentence": "old words"}}}
+        for p in st["competitors"]["data"]["universe"]:
+            p["deep"] = p["name"] in ("Big", "Small")
+        path = os.path.join(tmp, "bubble-tea-testville-20261212-000000.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(run, f)
+        return path
+
+    def test_replan_redoes_hunches_and_strategy_and_the_old_price_does_not_leak(self):
+        theme = "taste"
+        proposed = {"hunches": [hunch("Few shops stay open past {late_hour}.", [check("late_check")]),
+                                hunch("Taste comes up often.", [check("mentions", theme=theme, sentiment="any")]),
+                                hunch("A price near {typical_price} is fine.", [check("price_position", price=6.0)])]}
+        rulings = {"rulings": [{"id": "h1", "verdict": "mixed", "sentence": "Only {late_weeknight} of {hours_shops} shops stay open late.",
+                                "fact_ids": ["late_weeknight", "hours_shops"]},
+                               {"id": "h2", "verdict": "holds", "sentence": "Reviews raise it often.", "fact_ids": ["shops_read"]},
+                               {"id": "h3", "verdict": "mixed", "sentence": "The typical price is {typical_price}.", "fact_ids": ["typical_price"]}]}
+        plan = {"verdict": "go with a twist", "confidence": "medium", "positioning": "x",
+                "target_segment": {"segment": "s", "why": "w", "evidence": "e"},
+                "marketing_mix": {"product": "x", "price": "x", "place": "x", "promotion": "x"},
+                "recommended_price": {"item": "milk tea", "price": 5.5, "rationale": "x"},
+                "win_plays": [{"play_id": None, "play": "An idea", "lane": "Product", "why_now": "x", "what_to_do": "x", "kpi": "x",
+                               "wildcard": False, "hunch_id": "h2", "test": None}], "reasons": ["a", "b", "c"], "risks": []}
+        fake = FakeClaude(hunches=[proposed], judge=[rulings], strategy=[plan])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.saved(tmp)
+            with mock.patch.object(block_scout, "_claude", fake):
+                new = block_scout.load_run(block_scout.replan(path))
+            old = block_scout.load_run(path)
+        self.assertEqual(new["replanned"]["stages"], ["hunches", "strategy"])                 # analysis and moves were not stale: kept
+        self.assertEqual(new["stages"]["analysis"], old["stages"]["analysis"])
+        self.assertEqual(new["stages"]["moves"], old["stages"]["moves"])
+        self.assertNotIn("plain", new["stages"])                                              # the old words are gone: rewrite-plain is next
+        shown = json.loads(fake.prompts["hunches"][0].split("DATA:\n", 1)[1])
+        ids = {x["id"] for x in shown["facts"]}
+        self.assertIn("typical_price", ids)
+        self.assertFalse(ids & {"our_price", "drink_margin", "late_hour_drinks"})             # nothing from the stale strategy
+        self.assertNotIn("5.95", fake.prompts["hunches"][0])
+        seen = {x["id"]: x["reads"] for x in json.loads(fake.prompts["strategy"][0].split("DATA:\n", 1)[1])["facts"]}
+        self.assertEqual((seen["our_price"], seen["typical_price"]), ("$6.00", "$6.00"))      # the price rule's price, so the money check is known
+        self.assertIn("late_hour_drinks", seen)
+        price = new["stages"]["strategy"]["data"]["recommended_price"]
+        self.assertEqual((price["price"], price["suggested_price"]), (6.0, 5.5))              # no price hunch holds: typical, not Claude's 5.50
+        facts_now = {x["id"]: x["text"] for x in new["stages"]["facts"]["data"]}
+        self.assertEqual(facts_now["our_price"], "$6.00")
+        self.assertEqual(new["stages"]["strategy"]["data"]["win_plays"][0]["label"], "Claude's idea")   # it rests on h2, which holds
+
+    def test_reread_swaps_the_read_set_and_rescores(self):
+        third = {"place": {"name": "Third"}, "reviews": [], "analysis": {"review_tags": [], "reviews_analyzed": 0, "segments": []},
+                 "stats": {}, "menu": {}}
+
+        def repick(universe, area=None):
+            block_scout.analyze.mark_area(universe, area_name=area)
+            for p in universe:
+                p["deep"] = p["name"] in ("Big", "Third")
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"BLOCKSCOUT_OFFLINE": "1"}), \
+                mock.patch.object(block_scout, "keep_deep_set_in_area", repick), \
+                mock.patch.object(block_scout, "_profile", lambda p, concept, themes, refresh: {**third, "place": p}), \
+                mock.patch.object(block_scout, "collect_extras", lambda *a, **k: iter(())):
+            path = self.saved(tmp)
+            new = block_scout.load_run(block_scout.reread(path))
+            self.assertEqual(len(os.listdir(tmp)), 2)                                         # the old run and the re-scored one: no leftovers
+        self.assertEqual([p["place"]["name"] for p in new["stages"]["profiles"]["data"]], ["Big", "Third"])
+        self.assertEqual((new["reread"]["read_set_added"], new["reread"]["read_set_dropped"]), (["Third"], ["Small"]))
+        self.assertEqual(new["stages"]["competitors"]["data"]["deep_set"], ["Big", "Third"])
+        self.assertIn("rescored", new)                                                        # signals recomputed, Claude's stages flagged
+        self.assertEqual(new["stages"]["signals"]["data"]["review_basis"]["shops_read"], 2)
 
 
 if __name__ == "__main__":

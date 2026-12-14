@@ -8,6 +8,10 @@ export interface ReportView {
   question: string;
   verdict: "go" | "go_with_twist" | "no_go";
   verdict_sentence: string;
+  /**
+   * The verdict in parts, each with its facts and whether to commit or test.
+   */
+  verdict_clauses: VerdictClause[];
   confidence_words: string;
   confidence_reason: string;
   /**
@@ -34,9 +38,10 @@ export interface ReportView {
    */
   area_center: LatLon | null;
   /**
-   * Shops farther than this from the center are in also_nearby.
+   * Only when the area is a radius: the fallback for a place with no polygon.
    */
   area_radius_miles: number | null;
+  area_drawn: AreaView;
   rival_groups: RivalGroup[];
   /**
    * Shops inside the area's edge. Market numbers count these.
@@ -57,6 +62,27 @@ export interface ReportView {
   this_week: ThisWeek;
   proof: PageProof;
   for_marketers: ForMarketers;
+}
+/**
+ * One part of the verdict. commit: the evidence carries it. test: try it first, the evidence is not settled.
+ */
+export interface VerdictClause {
+  text: string;
+  stance: "commit" | "test";
+  stance_label: string;
+  facts: FactRef[];
+}
+/**
+ * A number the report states, by name, with how sure we are.
+ */
+export interface FactRef {
+  id: string;
+  /**
+   * As it reads in a sentence, e.g. "18 of every 100".
+   */
+  text: string;
+  meaning: string;
+  how_sure: ("strong" | "fair" | "thin") | null;
 }
 export interface Reason {
   headline: string;
@@ -193,12 +219,29 @@ export interface RivalPrice {
   price: number;
   item: string;
   from_delivery_app: boolean;
+  /**
+   * False for another size or another drink: shown, but left out of the typical price.
+   */
+  compared: boolean;
   note: string | null;
   source: SourceLink;
 }
 export interface LatLon {
   lat: number;
   lon: number;
+}
+/**
+ * How the area was drawn: the neighborhood's polygon with a small buffer, or a radius when there is no polygon.
+ */
+export interface AreaView {
+  kind: "polygon" | "radius";
+  name: string;
+  sentence: string;
+  buffer_miles: number | null;
+  radius_miles: number | null;
+  on_boundary_streets: string[];
+  source: SourceLink | null;
+  source_date: string | null;
 }
 export interface RivalGroup {
   group: "strong_popular" | "loved_small" | "busy_slipping" | "struggling";
@@ -320,6 +363,11 @@ export interface NearbyShop {
   lon: number | null;
   distance_miles: number | null;
   distance_text: string | null;
+  /**
+   * How far past the neighborhood's edge it sits.
+   */
+  edge_miles: number | null;
+  edge_text: string | null;
   links: SourceLink[];
 }
 export interface Customers {
@@ -716,18 +764,6 @@ export interface Hunch {
   ruling: string;
   cited: FactRef[];
   checks: HunchCheck[];
-}
-/**
- * A number the report states, by name, with how sure we are.
- */
-export interface FactRef {
-  id: string;
-  /**
-   * As it reads in a sentence, e.g. "18 of every 100".
-   */
-  text: string;
-  meaning: string;
-  how_sure: ("strong" | "fair" | "thin") | null;
 }
 export interface HunchCheck {
   /**

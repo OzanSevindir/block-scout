@@ -378,7 +378,7 @@ def insight(obj: dict, keys: list[str], where: str, quotes: list[tuple[str, str 
 
 # ---------- sections ----------
 
-PLACE_KEYS = ["name", "rating", "review_count", "rating_source", "type", "address", "lat", "lng", "hours_week", "website",
+PLACE_KEYS = ["name", "rating", "review_count", "rating_source", "area_where", "type", "address", "lat", "lng", "hours_week", "website",
               "google_position", "source", "deep", "yelp_rating", "yelp_review_count", "yelp_price", "yelp_link",
               "presence", "quadrant", "distance_miles", "in_area", "shrunk_rating"]
 
@@ -460,7 +460,7 @@ def coming_soon(items) -> list[dict]:
 
 SIGNAL_KEYS = ["universe_size", "universe_listed", "area", "shops", "median_rating", "median_review_count",
                "area_average_rating", "median_shrunk_rating", "shrink_weight_reviews", "quadrants", "hours_gap",
-               "price_ladder", "review_basis", "complaint_share", "theme_totals", "segments", "segment_totals",
+               "price_ladder", "rates_by_source", "review_basis", "complaint_share", "theme_totals", "segments", "segment_totals",
                "labeling_complaints", "median_owner_reply_rate", "median_owner_reply_rate_raw", "claims",
                "stars_at_stake", "supply_gaps", "dip_test", "busy_hours", "features", "new_arrivals",
                "vulnerable", "today", "calendar_next_30d"]
@@ -481,6 +481,10 @@ def signals(d: dict) -> dict:
         watch.append(row)
     out["rival_watch"] = watch
     out["coming_soon"] = coming_soon(d.get("coming_soon"))
+    rates = d.get("rates_by_source")
+    if rates:           # counts of reviews per source, by name: "reviews" alone is a key the sample keeps for raw material
+        out["rates_by_source"] = {**out.get("rates_by_source", {}), "review_counts": rates.get("review_counts") or rates.get("reviews")}
+        dropped_fields.pop("signals.rates_by_source.reviews", None)
     return out
 
 
@@ -520,8 +524,8 @@ def analysis(d: dict, final: bool):
 
 
 MOVE_KEYS = ["play_id", "lane", "move", "why_now", "when", "promo_copy", "in_store_sign", "kpi", "label"]
-WIN_PLAY_KEYS = ["play_id", "play", "lane", "why_now", "what_to_do", "kpi", "wildcard", "label", "original", "hunch_id"]
-FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label"]
+WIN_PLAY_KEYS = ["play_id", "play", "lane", "why_now", "what_to_do", "kpi", "wildcard", "label", "original", "hunch_id", "test"]
+FACT_KEYS = ["id", "value", "unit", "n", "how_sure", "source", "as_of", "text", "label", "about"]
 RECEIPT_KEYS = ["stage", "model", "calls", "input_tokens", "output_tokens", "estimated", "cost_usd"]
 
 
@@ -540,7 +544,7 @@ def strategy(d: dict, final: bool):
     if not final:
         return None
     out = pick(d, ["verdict", "confidence", "positioning", "target_segment", "marketing_mix", "recommended_price",
-                   "reasons", "risks", "notes"], "strategy")
+                   "reasons", "risks", "notes", "price_rule"], "strategy")
     dropped_fields.pop("strategy.win_plays", None)
     out["win_plays"] = plays
     return out

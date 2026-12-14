@@ -65,6 +65,90 @@
    "title": "Alert",
    "type": "object"
   },
+  "AreaView": {
+   "additionalProperties": false,
+   "description": "How the area was drawn: the neighborhood's polygon with a small buffer, or a radius when there is no polygon.",
+   "properties": {
+    "kind": {
+     "enum": [
+      "polygon",
+      "radius"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    },
+    "buffer_miles": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Buffer Miles"
+    },
+    "radius_miles": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Radius Miles"
+    },
+    "on_boundary_streets": {
+     "items": {
+      "type": "string"
+     },
+     "title": "On Boundary Streets",
+     "type": "array"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SourceLink"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "source_date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Source Date"
+    }
+   },
+   "required": [
+    "kind",
+    "name",
+    "sentence",
+    "buffer_miles",
+    "radius_miles",
+    "on_boundary_streets",
+    "source",
+    "source_date"
+   ],
+   "title": "AreaView",
+   "type": "object"
+  },
   "BusyDay": {
    "additionalProperties": false,
    "properties": {
@@ -1692,6 +1776,31 @@
      ],
      "title": "Distance Text"
     },
+    "edge_miles": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "How far past the neighborhood's edge it sits.",
+     "title": "Edge Miles"
+    },
+    "edge_text": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Edge Text"
+    },
     "links": {
      "items": {
       "$ref": "#/$defs/SourceLink"
@@ -1709,6 +1818,8 @@
     "lon",
     "distance_miles",
     "distance_text",
+    "edge_miles",
+    "edge_text",
     "links"
    ],
    "title": "NearbyShop",
@@ -2624,6 +2735,12 @@
      "title": "From Delivery App",
      "type": "boolean"
     },
+    "compared": {
+     "default": true,
+     "description": "False for another size or another drink: shown, but left out of the typical price.",
+     "title": "Compared",
+     "type": "boolean"
+    },
     "note": {
      "anyOf": [
       {
@@ -2645,6 +2762,7 @@
     "price",
     "item",
     "from_delivery_app",
+    "compared",
     "note",
     "source"
    ],
@@ -3002,6 +3120,43 @@
    "title": "TopicLine",
    "type": "object"
   },
+  "VerdictClause": {
+   "additionalProperties": false,
+   "description": "One part of the verdict. commit: the evidence carries it. test: try it first, the evidence is not settled.",
+   "properties": {
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "stance": {
+     "enum": [
+      "commit",
+      "test"
+     ],
+     "title": "Stance",
+     "type": "string"
+    },
+    "stance_label": {
+     "title": "Stance Label",
+     "type": "string"
+    },
+    "facts": {
+     "items": {
+      "$ref": "#/$defs/FactRef"
+     },
+     "title": "Facts",
+     "type": "array"
+    }
+   },
+   "required": [
+    "text",
+    "stance",
+    "stance_label",
+    "facts"
+   ],
+   "title": "VerdictClause",
+   "type": "object"
+  },
   "WatchOut": {
    "additionalProperties": false,
    "properties": {
@@ -3158,6 +3313,14 @@
    "title": "Verdict Sentence",
    "type": "string"
   },
+  "verdict_clauses": {
+   "description": "The verdict in parts, each with its facts and whether to commit or test.",
+   "items": {
+    "$ref": "#/$defs/VerdictClause"
+   },
+   "title": "Verdict Clauses",
+   "type": "array"
+  },
   "confidence_words": {
    "title": "Confidence Words",
    "type": "string"
@@ -3223,8 +3386,11 @@
      "type": "null"
     }
    ],
-   "description": "Shops farther than this from the center are in also_nearby.",
+   "description": "Only when the area is a radius: the fallback for a place with no polygon.",
    "title": "Area Radius Miles"
+  },
+  "area_drawn": {
+   "$ref": "#/$defs/AreaView"
   },
   "rival_groups": {
    "items": {
@@ -3293,6 +3459,7 @@
   "question",
   "verdict",
   "verdict_sentence",
+  "verdict_clauses",
   "confidence_words",
   "confidence_reason",
   "reasons",
@@ -3301,6 +3468,7 @@
   "price_tip",
   "area_center",
   "area_radius_miles",
+  "area_drawn",
   "rival_groups",
   "rivals",
   "also_nearby",

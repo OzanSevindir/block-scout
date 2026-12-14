@@ -41,14 +41,16 @@ def shop(name, lat, lng, rating, count, **kw):
 
 
 def profile(place, rows):
-    """rows: (days_ago, rating, pos themes, neg themes, groups[, source])."""
+    """rows: (days_ago, rating, pos themes, neg themes, groups[, source[, words]]). A review is 25 words long unless
+    the row says otherwise: long enough to describe a visit, so it counts in the rates per 100 reviews."""
     reviews, tags = [], []
     for i, row in enumerate(rows):
         days, rating, pos, neg, groups = row[:5]
         source = row[5] if len(row) > 5 else "google"
+        words = row[6] if len(row) > 6 else 25
         rid = f"{place['name']}-{i}"
         reviews.append({"review_id": rid, "source": source, "rating": rating, "iso_date": iso(days),
-                        "snippet": f"review {i}", "has_owner_response": i % 2 == 0})
+                        "snippet": " ".join(["word"] * words), "has_owner_response": i % 2 == 0})
         tags.append({"review_id": rid, "source": source, "rating": rating, "iso_date": iso(days), "pos": pos, "neg": neg,
                      "segments": groups, "quotes": {**{f"pos:{t}": f"good {t} {i}" for t in pos},
                                                     **{f"neg:{t}": f"bad {t} {i}" for t in neg}}})
@@ -123,6 +125,171 @@ class AreaEdgeTest(unittest.TestCase):
         self.assertLess(rows["Fourth"]["shrunk_rating"], 4.55)
         self.assertEqual(rows["Big"]["shrunk_rating"], 4.5)                       # 900 reviews barely move
         self.assertEqual(analyze.shrunk_rating(4.4, 575, 4.4), 4.4)               # no float noise at the median
+
+
+class VisitReviewsTest(unittest.TestCase):
+    """Rates per 100 reviews count reviews that describe the visit: 20 words or more."""
+
+    def run_with(self, rows_a, rows_b=None):
+        a, b = shop("A", 47.6600, -122.3130, 4.5, 900), shop("B", 47.6605, -122.3135, 4.0, 60)
+        profs = [profile(a, rows_a)] + ([profile(b, rows_b)] if rows_b else [])
+        return {"concept": "bubble tea", "area": "Testville", "as_of": TODAY.isoformat(), "themes": THEMES,
+                "stages": {"competitors": {"source": "test", "data": {"universe": [a, b], "coming_soon": [], "trends": []}},
+                           "profiles": {"source": "test", "data": profs}}}
+
+    def test_short_reviews_are_not_in_the_denominator(self):
+        long = [(10 + i, 5, ["taste"], [], ["regulars"] if i < 5 else []) for i in range(10)]            # 10 long, 5 name regulars
+        short = [(40 + i, 5, [], [], [], "google", 6) for i in range(30)]                                 # 30 of six words, nothing to tag
+        sig = analyze.analyze(self.run_with(long + short))
+        regulars = next(s for s in sig["segments"] if s["segment"] == "regulars")
+        self.assertEqual((regulars["share"], regulars["n"], regulars["mentions"]), (0.5, 10, 5))          # 5 of the 10 that describe a visit
+        self.assertEqual(regulars["share_all_reviews"], 0.125)                                            # 5 of 40: what it was before
+        taste = sig["theme_totals"]["taste"]
+        self.assertEqual((taste["praise_rate"], taste["praise_rate_all_reviews"]), (1.0, 0.25))
+        basis = sig["review_basis"]
+        self.assertEqual((basis["min_visit_words"], basis["visit_reviews"], basis["text_reviews"]), (20, 10, 40))
+        self.assertEqual(basis["shops"][0]["visit_reviews"], 10)
+        self.assertEqual(taste["positive_share"], 1.0)                                                    # a share of comments is unchanged
+
+    def test_twenty_words_count_and_nineteen_do_not(self):
+        rows = [(10, 5, ["taste"], [], ["regulars"], "google", 20), (11, 5, ["taste"], [], ["regulars"], "google", 19),
+                (12, 5, [], [], [], "google", 40)]
+        sig = analyze.analyze(self.run_with(rows))
+        self.assertEqual(sig["review_basis"]["visit_reviews"], 2)
+        self.assertEqual(next(s for s in sig["segments"] if s["segment"] == "regulars")["share"], 0.5)   # 1 of 2
+
+    def test_the_rate_no_longer_depends_on_the_source_mix(self):
+        # The same customers, twice: once mostly through long Yelp reviews, once with a flood of short Google ones added.
+        yelp = [(10 + i, 5, [], [], ["regulars"] if i < 6 else [], "yelp", 60) for i in range(20)]        # 6 of 20 long reviews
+        flood = [(40 + i, 5, [], [], [], "google", 5) for i in range(60)]                                 # 60 short ones
+        before = analyze.analyze(self.run_with(yelp))
+        after = analyze.analyze(self.run_with(yelp + flood))
+        share = lambda sig: next(s for s in sig["segments"] if s["segment"] == "regulars")                # noqa: E731
+        self.assertEqual(share(before)["share"], share(after)["share"])                                   # 30 of every 100, both times
+        self.assertEqual((share(before)["share_all_reviews"], share(after)["share_all_reviews"]), (0.3, 0.075))   # the old rate fell fourfold
+        row = next(r for r in after["rates_by_source"]["rates"] if r["id"] == "who:regulars")
+        self.assertEqual(after["rates_by_source"]["review_counts"], {"google": {"all": 60, "of_20_words_or_more": 0},
+                                                               "yelp": {"all": 20, "of_20_words_or_more": 20}})
+        self.assertEqual(row["before"], {"google": 0.0, "yelp": 0.3, "overall": 0.075})
+        self.assertEqual(row["after"], {"google": None, "yelp": 0.3, "overall": 0.3})                      # no long Google review: no rate, not zero
+
+    def test_a_shop_with_only_short_reviews_is_left_out_of_the_rates(self):
+        long = [(10 + i, 5, [], ["taste"], []) for i in range(10)]
+        short = [(10 + i, 5, [], [], [], "google", 4) for i in range(20)]
+        sig = analyze.analyze(self.run_with(long, short))
+        self.assertEqual(sig["theme_totals"]["taste"]["complaint_rate"], 1.0)                             # one shop has a rate; the other has none to average
+
+
+class PriceLadderTest(unittest.TestCase):
+    """Like for like: the same drink at a regular size."""
+
+    def test_size_is_read_from_the_menu_line(self):
+        for item, size in (("MILK TEA (S)", "small"), ("Milk Tea - Small", "small"), ("Milk Tea 12oz", "small"),
+                           ("MILK TEA (L)", "large"), ("Large Black Milk Tea", "large"), ("Milk Tea 24 oz", "large"),
+                           ("Milk Tea (M)", "regular"), ("Regular Milk Tea", "regular"), ("Milk Tea 16oz", "regular"),
+                           ("Black Milk Tea", None), ("M01. Black Milk Tea (iced)", None), (None, None)):
+            self.assertEqual(analyze.drink_size(item), size, item)
+
+    def test_a_classic_milk_tea_has_no_flavor_words(self):
+        for item in ("Black Milk Tea", "Milk Black Tea", "M01. Black Milk Tea (iced)", "Classic Milk Tea", "House Milk Tea (M)",
+                     "Boba Milk Tea", "regular classic milk tea"):
+            self.assertTrue(analyze.is_classic_milk_tea(item), item)
+        for item in ("Osmanthus Jasmine Milk Tea", "Taro Milk Tea", "Brown Sugar Boba Milk", "Matcha Latte", "Thai Milk Tea", ""):
+            self.assertFalse(analyze.is_classic_milk_tea(item), item)
+        self.assertEqual(analyze.like_for_like("MILK TEA (S)", True), "small size")
+        self.assertEqual(analyze.like_for_like("Taro Milk Tea (L)", True), "large size")                  # the size is said first
+        self.assertEqual(analyze.like_for_like("Taro Milk Tea", True), "a different drink")
+        self.assertIsNone(analyze.like_for_like("Taro Milk Tea", False))                                  # another concept: no classic to hold it to
+        self.assertIsNone(analyze.like_for_like("Black Milk Tea", True))
+
+    def test_the_typical_price_leaves_out_other_sizes_and_other_drinks(self):
+        run = fixture()
+        names = ["Big", "Small", "Third", "Fourth"]
+        menus = [("MILK TEA (S)", 4.5), ("Black Milk Tea", 6.0), ("Milk Black Tea", 6.6), ("Osmanthus Jasmine Milk Tea", 7.5)]
+        places = {p["name"]: p for p in run["stages"]["competitors"]["data"]["universe"]}
+        run["stages"]["profiles"]["data"] = [
+            {**profile(places[n], [(10, 5, [], [], [])]), "menu": {"benchmark_price": price, "benchmark_item": item,
+                                                                  "benchmark_url": "https://a.example/menu"}}
+            for n, (item, price) in zip(names, menus)]
+        ladder = analyze.analyze(run)["price_ladder"]
+        self.assertEqual([(e["price"], e["compared"], e["not_compared"]) for e in ladder["entries"]],
+                         [(4.5, False, "small size"), (6.0, True, None), (6.6, True, None), (7.5, False, "a different drink")])
+        self.assertEqual((ladder["median"], ladder["prices_compared"], ladder["prices_found"]), (6.3, 2, 4))    # (6.00 + 6.60) / 2
+        self.assertEqual(ladder["median_all_prices"], 6.3)                                                # (6.00 + 6.60) / 2 here too, by chance
+        self.assertEqual(ladder["entries"][0]["size"], "small")
+        price = next(c for c in analyze.analyze(run)["claims"] if c["id"] == "price")
+        self.assertEqual(price["n"], 2)                                                                   # only the prices compared stand behind it
+
+
+class NeighborhoodTest(unittest.TestCase):
+    """The area is the neighborhood's polygon plus a small buffer; a radius is only the fallback."""
+
+    SQUARE = [[(47.650, -122.320), (47.650, -122.300), (47.670, -122.300), (47.670, -122.320)]]          # about 1.4 by 0.9 miles
+
+    def shape(self, buffer=0.1):
+        import area
+        return {"name": "Squareville", "polygons": [self.SQUARE], "centroid": dict(zip(("lat", "lng"), area.centroid([self.SQUARE]))),
+                "buffer_miles": buffer, "features": [{"name": "Squareville", "type": "CRA"}], "not_used": [], "source": {"url": "x"}}
+
+    def test_inside_on_a_boundary_street_and_outside(self):
+        import area
+        shape = self.shape()
+        mile_lng = 1 / (area.MILES_PER_DEGREE * 0.6736)                                                   # one mile east, in degrees, at this latitude
+        for lat, lng, where, ok in ((47.660, -122.310, "inside", True),
+                                    (47.660, -122.300 + 0.05 * mile_lng, "boundary street", True),       # 0.05 mi past the east edge
+                                    (47.660, -122.300 + 0.30 * mile_lng, "outside", False),              # 0.3 mi past it
+                                    (47.660, -122.320 - 0.72 * mile_lng, "outside", False)):             # west of the west edge
+            spot = area.locate(shape, lat, lng)
+            self.assertEqual((spot["where"], spot["in_area"]), (where, ok), (lat, lng))
+        self.assertAlmostEqual(area.locate(shape, 47.660, -122.300 + 0.30 * mile_lng)["edge_miles"], 0.30, places=2)
+        self.assertEqual(area.locate(shape, 47.660, -122.310)["edge_miles"], 0.0)
+        self.assertEqual(area.locate(shape, None, None), {"where": "unknown", "edge_miles": None, "in_area": True})
+        tight = self.shape(buffer=0.01)                                                                   # the buffer is what lets a boundary street in
+        self.assertFalse(area.locate(tight, 47.660, -122.300 + 0.05 * mile_lng)["in_area"])
+
+    def test_the_centroid_is_the_middle_and_holes_are_outside(self):
+        import area
+        lat, lng = area.centroid([self.SQUARE])
+        self.assertAlmostEqual(lat, 47.660, places=4)
+        self.assertAlmostEqual(lng, -122.310, places=4)
+        hole = [(47.658, -122.312), (47.658, -122.308), (47.662, -122.308), (47.662, -122.312)]
+        self.assertFalse(area.inside([[self.SQUARE[0], hole]], 47.660, -122.310))
+        self.assertTrue(area.inside([[self.SQUARE[0], hole]], 47.652, -122.318))
+
+    def test_the_analysis_uses_the_polygon_when_the_place_has_one(self):
+        import area
+        run = fixture()
+        run["area"] = "Squareville"
+        with mock.patch.object(area, "shape", lambda name, buffer_miles=None: self.shape() if name == "Squareville" else None):
+            sig = analyze.analyze(run)
+            marked = analyze.mark_area(run["stages"]["competitors"]["data"]["universe"], area_name="Squareville")
+        a = sig["area"]
+        self.assertEqual((a["kind"], a["name"], a["radius_miles"], a["buffer_miles"]), ("polygon", "Squareville", None, 0.1))
+        self.assertEqual((a["shops_in_area"], [n["name"] for n in a["also_nearby"]]), (4, ["Far"]))       # Far is 2 miles north of the edge
+        self.assertGreater(a["also_nearby"][0]["edge_miles"], 2.0)
+        self.assertAlmostEqual(a["center"]["lat"], 47.660, places=4)                                      # distances start at the centroid
+        self.assertEqual(marked["kind"], "polygon")
+        far = next(p for p in run["stages"]["competitors"]["data"]["universe"] if p["name"] == "Far")
+        self.assertEqual((far["in_area"], far["area_where"]), (False, "outside"))
+
+    def test_a_place_with_no_polygon_falls_back_to_the_radius(self):
+        sig = analyze.analyze(fixture())                                                                  # "Testville" is in no city layer
+        self.assertEqual((sig["area"]["kind"], sig["area"]["radius_miles"], sig["area"]["buffer_miles"]), ("radius", 1.0, None))
+        self.assertEqual(sig["area"]["features"], [])
+
+    def test_the_university_district_is_the_citys_reporting_area(self):
+        import area
+        shape = area.shape("University District")
+        self.assertIsNotNone(shape, "data/seattle_neighborhoods_top50_acs.geojson is missing: run tools/fetch_neighborhoods.py")
+        self.assertEqual([(f["name"], f["type"]) for f in shape["features"]], [("University District", "CRA")])
+        self.assertEqual([(f["name"], f["type"]) for f in shape["not_used"]], [("University District", "CNTR")])
+        self.assertEqual((shape["buffer_miles"], shape["source"]["acs_vintage"]), (0.1, "5Y24"))
+        self.assertIn("67cfe2dd8f0b475891b8feba89037303", shape["source"]["url"])
+        on_the_ave = area.locate(shape, 47.6614, -122.3131)                                               # University Way NE near NE 45th St
+        wallingford = area.locate(shape, 47.6613, -122.3341)                                              # N 45th St, west of I-5
+        self.assertEqual((on_the_ave["where"], wallingford["where"]), ("inside", "outside"))
+        self.assertGreater(wallingford["edge_miles"], 0.5)
+        self.assertIsNone(area.shape("Atlantis"))
 
 
 class BalancedReviewsTest(unittest.TestCase):
@@ -308,7 +475,11 @@ class PureTest(unittest.TestCase):
             elif isinstance(node, ast.ImportFrom):
                 imported.add((node.module or "").split(".")[0])
         self.assertEqual(imported - {"__future__", "math", "os", "random", "re", "statistics", "zlib", "datetime", "plays",
-                                     "settings", "stakes", "extras"}, set())   # the last four are pure too (see their tests)
+                                     "settings", "stakes", "extras", "area"}, set())   # the last five are pure too (see their tests)
+        with open(os.path.join(ROOT, "area.py"), encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+        local = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+        self.assertEqual(local - {"json", "math", "os", "re", "settings"}, set())       # area.py reads a saved file, never the network
 
     def test_analyze_leaves_the_run_untouched(self):
         run = fixture()

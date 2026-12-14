@@ -26,7 +26,7 @@ SEARCH_URL = "https://serpapi.com/search.json"
 ACCOUNT_URL = "https://serpapi.com/account.json"
 NAMESPACE = "serpapi"
 MAX_CALLS_PER_RUN = 60
-MAX_HOUR_SEARCHES = 60
+MAX_HOUR_SEARCHES = 50      # the free plan's hourly limit
 MIN_PLAN_LEFT = 20
 
 log = logging.getLogger("serpapi")

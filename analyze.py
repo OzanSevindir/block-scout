@@ -34,6 +34,7 @@ import statistics
 import zlib
 from datetime import date, datetime, timedelta
 
+import area
 import extras
 import plays
 import settings
@@ -42,6 +43,7 @@ from settings import (FLUKE_DRAWS, FLUKE_SEED, MIN_OLDER_RATINGS, MIN_WINDOW_TEX
                       WINDOW_FALLBACK_MONTHS, WINDOW_MONTHS)
 
 DEFAULT_RADIUS_MI = settings.AREA_RADIUS_MI
+MIN_VISIT_WORDS = settings.MIN_VISIT_WORDS
 Z90 = 1.6448536269514722      # two-sided 90%
 HOURS_CAVEAT = "Hours are as listed on Google Maps."
 RATINGS_CAVEAT = "Ratings and review counts are as listed on Google Maps."
@@ -130,9 +132,22 @@ def effective_n(sizes: list[float]) -> float:
 
 # ---------- area edge ----------
 
-def area_edge(universe: list[dict], radius: float | None = None) -> dict:
-    """Center (median latitude and longitude of every listed shop), each shop's distance, who is inside.
-    A shop with no coordinates stays inside with a distance of None: we cannot show it is far."""
+def area_edge(universe: list[dict], radius: float | None = None, area_name: str | None = None) -> dict:
+    """Who is inside the area. The area is the neighborhood's polygon (area.py) plus a small buffer for
+    boundary streets, with distances from the polygon's centroid. A place with no polygon falls back to a
+    radius around the median of the listed shops. A shop with no coordinates stays inside with a distance of
+    None: we cannot show it is outside."""
+    hood = area.shape(area_name) if area_name and radius is None else None
+    if hood:
+        center, shops = (hood["centroid"]["lat"], hood["centroid"]["lng"]), []
+        for p in universe:
+            here = (p["lat"], p["lng"]) if p.get("lat") is not None and p.get("lng") is not None else None
+            spot = area.locate(hood, *(here or (None, None)))
+            shops.append({"name": p.get("name"), "distance_miles": round(miles_between(center, here), 2) if here else None,
+                          "in_area": spot["in_area"], "where": spot["where"], "edge_miles": spot["edge_miles"]})
+        return {"kind": "polygon", "name": hood["name"], "center": hood["centroid"], "radius_miles": None,
+                "buffer_miles": hood["buffer_miles"], "features": hood["features"], "not_used": hood["not_used"],
+                "source": hood["source"], "shops": shops}
     r = area_radius() if radius is None else radius
     pts = [(p["lat"], p["lng"]) for p in universe if p.get("lat") is not None and p.get("lng") is not None]
     center = (statistics.median(a for a, _ in pts), statistics.median(b for _, b in pts)) if pts else None
@@ -141,16 +156,52 @@ def area_edge(universe: list[dict], radius: float | None = None) -> dict:
         here = (p["lat"], p["lng"]) if p.get("lat") is not None and p.get("lng") is not None else None
         miles = miles_between(center, here) if center and here else None
         shops.append({"name": p.get("name"), "distance_miles": None if miles is None else round(miles, 2),
-                      "in_area": miles is None or miles <= r})
-    return {"center": {"lat": center[0], "lng": center[1]} if center else None, "radius_miles": r, "shops": shops}
+                      "in_area": miles is None or miles <= r, "where": None, "edge_miles": None})
+    return {"kind": "radius", "name": area_name, "center": {"lat": center[0], "lng": center[1]} if center else None,
+            "radius_miles": r, "buffer_miles": None, "features": [], "not_used": [], "source": None, "shops": shops}
 
 
-def mark_area(universe: list[dict], radius: float | None = None) -> dict:
-    """Write distance_miles and in_area onto each shop (used by collect, before the deep set is picked)."""
-    edge = area_edge(universe, radius)
+def mark_area(universe: list[dict], radius: float | None = None, area_name: str | None = None) -> dict:
+    """Write distance_miles and in_area onto each shop (used by collect, before the read set is picked)."""
+    edge = area_edge(universe, radius, area_name)
     for p, row in zip(universe, edge["shops"]):
         p["distance_miles"], p["in_area"] = row["distance_miles"], row["in_area"]
+        if row["where"]:
+            p["area_where"], p["area_edge_miles"] = row["where"], row["edge_miles"]
     return edge
+
+
+# ---------- like-for-like prices ----------
+
+SMALL = re.compile(r"\((?:s|sm|small)\)|\bsmall\b|\b(?:8|10|12)\s?oz\b|\bkids?\b", re.I)
+LARGE = re.compile(r"\((?:l|lg|large)\)|\blarge\b|\b(?:20|22|24|30|32)\s?oz\b|\bjumbo\b", re.I)
+REGULAR = re.compile(r"\((?:m|r|reg|med|medium|regular)\)|\bmedium\b|\bregular\b|\b16\s?oz\b", re.I)
+CLASSIC_WORDS = {"milk", "tea", "classic", "black", "original", "house", "traditional", "regular", "iced", "hot", "cold",
+                 "boba", "bubble", "pearl", "pearls", "tapioca", "with", "w", "the", "and"}
+
+
+def drink_size(item: str | None) -> str | None:
+    """small, regular or large when the menu line says so; None when it gives no size."""
+    text = item or ""
+    return "small" if SMALL.search(text) else "large" if LARGE.search(text) else "regular" if REGULAR.search(text) else None
+
+
+def is_classic_milk_tea(item: str | None) -> bool:
+    """A plain milk tea, not a flavored one: no word beyond the classic ones once sizes and menu codes are set aside."""
+    text = REGULAR.sub(" ", LARGE.sub(" ", SMALL.sub(" ", (item or "").lower())))
+    words = [w for w in re.findall(r"[a-z]+", re.sub(r"\b[a-z]{0,2}\d+\w*\b", " ", text))]
+    return "tea" in words and not set(words) - CLASSIC_WORDS
+
+
+def like_for_like(item: str | None, classic: bool) -> str | None:
+    """Why a posted price is not compared with the others (None: it is compared). Prices are compared for the
+    same drink at a regular size; a line that gives no size is taken as the regular one."""
+    size = drink_size(item)
+    if size in ("small", "large"):
+        return f"{size} size"
+    if classic and item and not is_classic_milk_tea(item):
+        return "a different drink"
+    return None
 
 
 # ---------- balanced reviews ----------
@@ -223,8 +274,31 @@ def _shop_evidence(profile: dict, themes: list[str], today: date) -> dict:
 
     rated = [r for r in profile.get("reviews") or []
              if r.get("rating") is not None and (d := _date(r.get("iso_date"))) and d > start]
+    # Rates per 100 reviews count only reviews that describe the visit (MIN_VISIT_WORDS or more). Google reviews
+    # are often a few words long, so the share of Google in a run would otherwise move every rate.
+    words = {r.get("review_id"): len((r.get("snippet") or "").split()) for r in profile.get("reviews") or []}
+    known = bool(words) and all(t.get("review_id") in words or "words" in t for t in inside)
+    long = lambda t: (t.get("words") if "words" in t else words.get(t.get("review_id"), 0)) >= MIN_VISIT_WORDS  # noqa: E731
+    visit = [t for t in inside if long(t)] if known else list(inside)       # a run with no review text: every review counts
+
+    def seg_counts(rows: list[dict]) -> dict:
+        out: dict[str, int] = {}
+        for t in rows:
+            for g in set(t.get("segments") or []):
+                out[g] = out.get(g, 0) + 1
+        return out
+
+    by_source = {}
+    for src in sorted({t.get("source") or "google" for t in inside}):
+        rows = [t for t in inside if (t.get("source") or "google") == src]
+        longer = [t for t in rows if t in visit]
+        by_source[src] = {"reviews": len(rows), "visit_reviews": len(longer),
+                          "themes": theme_counts(rows), "themes_visit": theme_counts(longer),
+                          "segments": seg_counts(rows), "segments_visit": seg_counts(longer)}
     return {
         "name": profile["place"]["name"], "window": win, "text_reviews": len(inside),
+        "visit_reviews": len(visit), "visit_words_known": known, "themes_visit": theme_counts(visit),
+        "segments_visit": seg_counts(visit) if has_segments else dict(seg), "by_source": by_source,
         "themes": theme_counts(inside), "themes_raw": theme_counts(tags), "newest": newest,
         "segments": seg, "segments_n": seg_n, "segments_basis": seg_basis, "segments_raw": seg_raw,
         "segments_raw_n": len(tags),
@@ -398,13 +472,13 @@ def _claim(cid: str, kind: str, label: str, n: float, unit: str, agreeing: int, 
 
 def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_soon: list[dict],
             today: date | None = None, concept: str = "", radius: float | None = None,
-            places: dict | None = None, licenses: dict | None = None) -> dict:
+            places: dict | None = None, licenses: dict | None = None, area_name: str | None = None) -> dict:
     """All numbers in plain Python: area edge, groups, hours gap, price ladder, balanced complaint and
     praise shares, customer groups, reply rates, opportunity scores, pain matrix, rival watch with fluke
     odds, and the claims list (n, shops agreeing, level, 90% range). Reads its inputs, changes nothing."""
     today = today or date.today()
     listing = {s.get("name"): s for s in (places or {}).get("shops") or []}
-    edge = area_edge(universe, radius)
+    edge = area_edge(universe, radius, area_name)
     where = {row["name"]: row for row in edge["shops"]}
     inside = [p for p in universe if where[p["name"]]["in_area"]]
     outside = [p for p in universe if not where[p["name"]]["in_area"]]
@@ -423,7 +497,8 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
     quadrants = {q: [p["name"] for p in inside if group.get(p["name"]) == q] for q in QUADRANTS}
     shops_marked = [{**p, "in_area": where[p["name"]]["in_area"]} for p in universe]
     shops = [{"name": p["name"], "distance_miles": where[p["name"]]["distance_miles"],
-              "in_area": where[p["name"]]["in_area"], "rating": p.get("rating"), "review_count": p.get("review_count"),
+              "in_area": where[p["name"]]["in_area"], "area_where": where[p["name"]]["where"],
+              "rating": p.get("rating"), "review_count": p.get("review_count"),
               "shrunk_rating": shrunk.get(p["name"]), "quadrant": group.get(p["name"])} for p in universe]
 
     # hours gap
@@ -444,7 +519,12 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
                       for p in area_profs if (p.get("menu") or {}).get("benchmark_price")), key=lambda e: e["price"])
     no_price = [{"name": p["place"]["name"], "note": (p.get("menu") or {}).get("price_note")}
                 for p in area_profs if not (p.get("menu") or {}).get("benchmark_price")]
-    prices = [e["price"] for e in entries]
+    for e in entries:           # like for like: the same drink at a regular size
+        e["size"] = drink_size(e["item"])
+        e["not_compared"] = like_for_like(e["item"], _is_boba(concept))
+        e["compared"] = e["not_compared"] is None
+    all_prices = [e["price"] for e in entries]
+    prices = [e["price"] for e in entries if e["compared"]]
     empty = []
     if len(prices) >= 2:
         lo, hi = int(min(prices)), int(max(prices))
@@ -454,11 +534,16 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
     bench = "regular classic milk tea" if _is_boba(concept) else (entries[0]["item"] if entries else None)
     price_ladder = {"benchmark_item": bench, "entries": entries,
                     "median": round(statistics.median(prices), 2) if prices else None,
+                    "rule": "the same drink at a regular size; a menu line that gives no size counts as regular",
+                    "prices_compared": len(prices), "prices_found": len(all_prices),
+                    "median_all_prices": round(statistics.median(all_prices), 2) if all_prices else None,
                     "empty_bands": empty, "no_price": no_price}
 
     # balanced reviews: each read shop's window, then per-shop shares averaged with equal weight
     ev = [_shop_evidence(p, themes, today) for p in ok]
     counted = [e for e in ev if e["text_reviews"] > 0]
+    visited = [e for e in ev if e["visit_reviews"] > 0]          # rates per 100 reviews count reviews of 20 words or more
+    n_visit = sum(e["visit_reviews"] for e in ev)
     n_reviews, n_raw = sum(e["text_reviews"] for e in ev), sum(e["window"]["text_reviews_fetched"] for e in ev)
     n_eff_reviews = effective_n([e["text_reviews"] for e in counted])
     review_basis = {
@@ -466,7 +551,9 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
                 f"{MIN_WINDOW_TEXT} text reviews in {WINDOW_MONTHS}",
         "weighting": "each read shop counts equally (average of per-shop shares)",
         "shops": [{"name": e["name"], **e["window"], "customer_groups_from": e["segments_basis"],
-                   "reply_rate": e["reply_rate"]} for e in ev],
+                   "reply_rate": e["reply_rate"], "visit_reviews": e["visit_reviews"]} for e in ev],
+        "rate_rule": f"rates per 100 reviews count reviews of {MIN_VISIT_WORDS} words or more, the ones that describe a visit",
+        "min_visit_words": MIN_VISIT_WORDS, "visit_reviews": n_visit,
         "shops_read": len(ev), "text_reviews": n_reviews, "text_reviews_raw": n_raw,
         "text_reviews_effective": round(n_eff_reviews, 1),
     }
@@ -499,10 +586,11 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
             cells.append({**base, "value": value, "count": n, "pos": c["pos"], "neg": c["neg"],
                           "quote": e["newest"](first, th) or e["newest"](second, th)})
         pain_matrix.append({"theme": th, "cells": cells})
-        rate = lambda key: equal_weight([e["themes"][th][key] / e["text_reviews"] for e in counted])  # noqa: E731
+        rate = lambda key: equal_weight([e["themes_visit"][th][key] / e["visit_reviews"] for e in visited])  # noqa: E731
+        rate_all = lambda key: equal_weight([e["themes"][th][key] / e["text_reviews"] for e in counted])  # noqa: E731
         complaint_rate, praise_rate = rate("neg") or 0.0, rate("pos") or 0.0
-        mention_rate = equal_weight([(e["themes"][th]["pos"] + e["themes"][th]["neg"]) / e["text_reviews"]
-                                     for e in counted]) or 0.0
+        mention_rate = equal_weight([(e["themes_visit"][th]["pos"] + e["themes_visit"][th]["neg"]) / e["visit_reviews"]
+                                     for e in visited]) or 0.0
         negative_share, positive_share = equal_weight(neg_shares), equal_weight(pos_shares)
         mentions, raw = pos_t + neg_t, {"mentions": raw_pos + raw_neg, "pos": raw_pos, "neg": raw_neg,
                                         "text_reviews": n_raw}
@@ -516,6 +604,9 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
             "mentions": mentions, "pos": pos_t, "neg": neg_t,
             "mention_rate": round(mention_rate, 4), "complaint_rate": round(complaint_rate, 4),
             "praise_rate": round(praise_rate, 4),
+            "rates_per_100_of": "reviews of 20 words or more",
+            "complaint_rate_all_reviews": round(rate_all("neg") or 0.0, 4),
+            "praise_rate_all_reviews": round(rate_all("pos") or 0.0, 4),
             "negative_share": None if negative_share is None else round(negative_share, 4),
             "positive_share": None if positive_share is None else round(positive_share, 4),
             "shops_with_data": with_data, "shops_complaining": complaining, "shops_praising": praising,
@@ -539,23 +630,60 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
             if s not in seg_names:
                 seg_names.append(s)
     seg_counted = [e for e in ev if e["segments_n"] > 0]
-    seg_n = sum(e["segments_n"] for e in ev)
-    seg_eff = effective_n([e["segments_n"] for e in seg_counted])
+    by_window = all(e["segments_basis"] == "window" for e in ev)          # per-review groups: the visit-review rule applies
+    seg_of = (lambda e: e["segments_visit"]) if by_window else (lambda e: e["segments"])       # noqa: E731
+    size_of = (lambda e: e["visit_reviews"]) if by_window else (lambda e: e["segments_n"])     # noqa: E731
+    seg_rated = [e for e in ev if size_of(e) > 0]
+    seg_n = sum(size_of(e) for e in ev)
+    seg_eff = effective_n([size_of(e) for e in seg_rated])
     segments = []
     for s in seg_names:
-        total = sum(e["segments"].get(s, 0) for e in ev)
-        share = equal_weight([e["segments"].get(s, 0) / e["segments_n"] for e in seg_counted]) or 0.0
+        total = sum(seg_of(e).get(s, 0) for e in ev)
+        share = equal_weight([seg_of(e).get(s, 0) / size_of(e) for e in seg_rated]) or 0.0
+        share_all = equal_weight([e["segments"].get(s, 0) / e["segments_n"] for e in seg_counted]) or 0.0
         raw_total = sum(e["segments_raw"].get(s, 0) for e in ev)
         claim = _claim(f"who:{s}", "customer group", s, seg_n, "reviews",
-                       sum(1 for e in ev if e["segments"].get(s, 0) >= 2), len(ev), share, seg_eff,
+                       sum(1 for e in ev if seg_of(e).get(s, 0) >= 2), len(ev), share, seg_eff,
                        {"mentions": raw_total, "text_reviews": n_raw})
         claims.append(claim)
         segments.append({"segment": s, "mentions": total, "share": round(share, 4), "n": seg_n,
+                         "share_all_reviews": round(share_all, 4),
                          "shops_agreeing": claim["shops_agreeing"], "level": claim["level"],
                          "raw": claim["raw"]})
     segments.sort(key=lambda x: (-x["share"], -x["mentions"]))
     segment_totals = {x["segment"]: x["mentions"] for x in segments if x["mentions"]}
     seg_rate = {x["segment"]: x["share"] for x in segments}
+
+    def pooled(pick_count, pick_size, src: str | None) -> float | None:
+        """A rate pooled over the read shops for one source (or all), as a share. None when nothing was read."""
+        rows = [e["by_source"][src] for e in ev if src in e["by_source"]] if src else None
+        count = sum(pick_count(r) for r in rows) if src else None
+        size = sum(pick_size(r) for r in rows) if src else None
+        return round(count / size, 4) if size else None
+
+    sources = sorted({src for e in ev for src in e["by_source"]})
+    rates_by_source = {"rule": review_basis["rate_rule"], "min_words": MIN_VISIT_WORDS,
+                       "review_counts": {src: {"all": sum(e["by_source"][src]["reviews"] for e in ev if src in e["by_source"]),
+                                         "of_20_words_or_more": sum(e["by_source"][src]["visit_reviews"] for e in ev if src in e["by_source"])}
+                                   for src in sources},
+                       "rates": []}
+    for x in segments:
+        g = x["segment"]
+        rates_by_source["rates"].append({
+            "id": f"who:{g}", "what": f"reviews that name {g}",
+            "before": {**{src: pooled(lambda r: r["segments"].get(g, 0), lambda r: r["reviews"], src) for src in sources},
+                       "overall": x["share_all_reviews"]},
+            "after": {**{src: pooled(lambda r: r["segments_visit"].get(g, 0), lambda r: r["visit_reviews"], src) for src in sources},
+                      "overall": x["share"]}})
+    for th in themes:
+        for key, word in (("neg", "complain about"), ("pos", "praise")):
+            tt = theme_totals[th]
+            rates_by_source["rates"].append({
+                "id": f"{'theme' if key == 'neg' else 'love'}:{th}", "what": f"reviews that {word} {th}",
+                "before": {**{src: pooled(lambda r: r["themes"][th][key], lambda r: r["reviews"], src) for src in sources},
+                           "overall": tt["complaint_rate_all_reviews" if key == "neg" else "praise_rate_all_reviews"]},
+                "after": {**{src: pooled(lambda r: r["themes_visit"][th][key], lambda r: r["visit_reviews"], src) for src in sources},
+                          "overall": tt["complaint_rate" if key == "neg" else "praise_rate"]}})
 
     labeling = sum(e["labeling"] for e in ev)
     reply_rates = [e["reply_rate"] for e in ev if e["reply_rate"] is not None]
@@ -653,21 +781,25 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
     if rated:
         leaders = len(quadrants["Leaders"])
         claims.append(_claim("crowd", "crowd", "popular and well rated shops", len(rated), "shops", leaders,
-                             len(rated), leaders / len(rated), None, {"shops_listed": len(universe)},
+                             len(rated), leaders / len(rated), None,
+                             {"shops_listed": len(universe), "shops_in_area": len(inside)},
                              census=True, caveat=RATINGS_CAVEAT))
     tested = sum(1 for r in rival_watch if r["fluke_p"] is not None)
 
     return {
         "universe_size": len(inside), "universe_listed": len(universe),
-        "area": {"center": edge["center"], "radius_miles": edge["radius_miles"], "shops_listed": len(universe),
-                 "shops_in_area": len(inside),
+        "area": {"kind": edge["kind"], "name": edge["name"], "center": edge["center"], "radius_miles": edge["radius_miles"],
+                 "buffer_miles": edge["buffer_miles"], "features": edge["features"], "features_not_used": edge["not_used"],
+                 "source": edge["source"], "shops_listed": len(universe), "shops_in_area": len(inside),
+                 "on_boundary_streets": [p["name"] for p in inside if where[p["name"]]["where"] == "boundary street"],
                  "also_nearby": [{"name": p["name"], "distance_miles": where[p["name"]]["distance_miles"],
+                                  "edge_miles": where[p["name"]]["edge_miles"],
                                   "rating": p.get("rating"), "review_count": p.get("review_count")} for p in outside]},
         "shops": shops,
         "median_rating": med_r, "median_review_count": med_c,
         "area_average_rating": None if area_avg is None else round(area_avg, 2),
         "median_shrunk_rating": med_s, "shrink_weight_reviews": SHRINK_REVIEWS,
-        "quadrants": quadrants, "hours_gap": hours_gap, "price_ladder": price_ladder,
+        "quadrants": quadrants, "hours_gap": hours_gap, "price_ladder": price_ladder, "rates_by_source": rates_by_source,
         "review_basis": review_basis,
         "pain_matrix": pain_matrix, "complaint_share": complaint_share, "theme_totals": theme_totals,
         "segments": segments, "segment_totals": segment_totals,
@@ -741,7 +873,8 @@ def analyze(run: dict, today: date | None = None, radius: float | None = None) -
     when = today or _date(run.get("as_of")) or date.today()
     num = compute(comp.get("universe") or [], profs, themes_of(run), comp.get("coming_soon") or [], when,
                   run.get("concept") or "", radius,
-                  places=(st.get("places") or {}).get("data"), licenses=(st.get("licenses") or {}).get("data"))
+                  places=(st.get("places") or {}).get("data"), licenses=(st.get("licenses") or {}).get("data"),
+                  area_name=run.get("area"))
     return plays.signals(num, when)
 
 
@@ -757,3 +890,5 @@ def annotate(run: dict, signals: dict) -> None:
         if row:
             pl.update(distance_miles=row["distance_miles"], in_area=row["in_area"],
                       shrunk_rating=row["shrunk_rating"], quadrant=row["quadrant"])
+            if row.get("area_where"):
+                pl["area_where"] = row["area_where"]

@@ -40,9 +40,13 @@ MENU = [
 CHECKS = [m["check"] for m in MENU]
 
 
+TOPICS = (("busy_", "hours:late_night"), ("said_", "words"), ("price", "price"), ("new_licenses", "arrivals"), ("events_", "calendar"))
+
+
 def _fact(fid: str, value, unit: str, label: str, text=None, n=None, how_sure=None, source=None, as_of=None) -> dict:
+    about = next((topic for start, topic in TOPICS if fid.startswith(start)), "check")
     return {"id": fid, "value": value, "unit": unit, "n": n, "how_sure": how_sure, "source": source, "as_of": as_of,
-            "text": str(value) if text is None else str(text), "label": label}
+            "text": str(value) if text is None else str(text), "label": label, "about": about}
 
 
 def _pick(table: list[dict], ids: list[str]) -> list[dict]:
@@ -182,9 +186,9 @@ def price_position(run: dict, price=None) -> list[dict]:
     if not isinstance(price, (int, float)) or isinstance(price, bool) or price <= 0:
         raise ValueError("price must be a positive number of dollars")
     ladder = (facts_table.stage(run, "signals") or {}).get("price_ladder") or {}
-    entries = [e for e in ladder.get("entries") or [] if e.get("price") is not None]
+    entries = [e for e in ladder.get("entries") or [] if e.get("price") is not None and e.get("compared", True)]
     if not entries or ladder.get("median") is None:
-        raise ValueError("this run found no posted prices")
+        raise ValueError("this run found no posted prices for the same drink at a regular size")
     below = sum(1 for e in entries if e["price"] < price)
     own = sum(1 for e in entries if not e.get("likely_marked_up"))
     gap = round(price - ladder["median"], 2)
@@ -192,8 +196,8 @@ def price_position(run: dict, price=None) -> list[dict]:
     tag, as_of = f"price_{round(price * 100)}", run.get("as_of") or run.get("snapshot_date")
     side = "under" if gap < 0 else "over"
     return [
-        _fact(f"{tag}_below", below, "prices", f"posted prices here that are lower than {facts_table.dollars(price)}", n=len(entries), how_sure=sure, source=facts_table.SRC_MENUS, as_of=as_of),
-        _fact("prices_found", len(entries), "prices", "shops with a posted price for the benchmark drink", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of),
+        _fact(f"{tag}_below", below, "prices", f"like-for-like posted prices here that are lower than {facts_table.dollars(price)}", n=len(entries), how_sure=sure, source=facts_table.SRC_MENUS, as_of=as_of),
+        _fact("prices_found", len(entries), "prices", "shops with a like-for-like posted price: the same drink at a regular size", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of),
         _fact("prices_own_menu", own, "prices", "of those, prices from a shop's own menu rather than a delivery app", n=len(entries), how_sure="Strong", source=facts_table.SRC_MENUS, as_of=as_of),
         _fact(f"{tag}_gap", abs(gap), "dollars", f"how far {facts_table.dollars(price)} is {side} the typical price here", facts_table.dollars(abs(gap)), len(entries), sure, facts_table.SRC_MENUS, as_of),
         *_pick(facts_table.build(run), ["typical_price"]),
