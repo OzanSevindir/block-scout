@@ -173,7 +173,7 @@ class ReceiptTest(HandoffCase):
                {"stage": "tagging", "model": "claude-sonnet-5-5", "effort": "low", "input_tokens": 100_000, "output_tokens": 0, "estimated": True, "cached": False},
                {"stage": "strategy", "model": "claude-opus-5-5", "effort": "medium", "input_tokens": 250_000, "output_tokens": 50_000, "estimated": False, "cached": False}]
         r = llm.receipt(log)
-        self.assertEqual(r["label"], "estimated at API prices, before thinking tokens")       # thinking bills as output: not counted
+        self.assertEqual(r["label"], "estimated at API prices, not counting thinking")        # thinking bills as output: not counted
         rows = {x["stage"]: x for x in r["stages"]}
         # Sonnet 5.5: $2 and $10 per million. 500,000 in = $1.00, 100,000 out = $1.00
         self.assertEqual((rows["tagging"]["calls"], rows["tagging"]["cost_usd"], rows["tagging"]["estimated"]), (2, 2.0, True))

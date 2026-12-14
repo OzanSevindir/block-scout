@@ -23,7 +23,7 @@ const COLS: Col[] = [
   { id: "residents", label: "Residents", value: (n) => n.measures.residents },
   { id: "age", label: "Median age", value: (n) => n.measures.median_age },
   { id: "per10k", label: "Shops per 10,000 residents", value: (n) => n.measures.shops_per_10k_residents },
-  { id: "steady", label: "Top 2, of 10 weightings", value: (n) => n.stability?.share ?? null },
+  { id: "steady", label: "Top 2, of 10 slider mixes", value: (n) => n.stability?.share ?? null },
 ];
 
 
@@ -51,7 +51,7 @@ function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
     case "per10k":
       return m.shops_per_10k_residents === null ? none : <>{oneDecimal(m.shops_per_10k_residents)}</>;
     case "steady":
-      return n.stability ? <>{Math.floor(n.stability.share * 10 + 0.5)}<span className="font-sans"> of </span>10</> : <span className="font-sans text-ink-muted">Not ranked</span>;
+      return n.stability ? <>{n.stability.tenths}<span className="font-sans"> of </span>10</> : <span className="font-sans text-ink-muted">Not ranked</span>;
     default: {
       const v = col.value(n, r);
       return v === null ? none : <>{v}</>;
@@ -107,9 +107,10 @@ export function CompareTable({
       {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
       <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Neighborhood comparison, scrolls sideways">
         <table className="w-full min-w-[62rem] border-collapse text-left">
+          <caption className="sr-only">One row per neighborhood, one column per measure. A column head sorts the table.</caption>
           <thead>
             <tr>
-              <th scope="col" className="sticky left-0 z-10 w-36 min-w-36 bg-sheet py-2 pr-3 align-bottom text-small font-medium text-ink-muted sm:w-56 sm:min-w-56 sm:pr-4">Neighborhood</th>
+              <th scope="col" className="sticky left-0 z-10 w-28 min-w-28 bg-sheet py-2 pr-3 pl-1 align-bottom text-small font-medium text-ink-muted sm:w-56 sm:min-w-56 sm:pr-4">Neighborhood</th>
               {COLS.map((c) => {
                 const on = sort.id === c.id;
                 const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
@@ -134,9 +135,9 @@ export function CompareTable({
               const on = selected === n.name;
               return (
                 <tr key={n.name} className={cx("ruled", on && "bg-cobalt-wash")}>
-                  <th scope="row" className={cx("sticky left-0 z-10 w-36 min-w-36 py-3 pr-3 text-left align-top font-normal sm:w-56 sm:min-w-56 sm:pr-4", on ? "bg-cobalt-wash" : "bg-sheet")}>
+                  <th scope="row" className={cx("sticky left-0 z-10 w-28 min-w-28 py-1 pr-3 pl-1 text-left align-top font-normal sm:w-56 sm:min-w-56 sm:pr-4", on ? "bg-cobalt-wash" : "bg-sheet")}>
                     {onSelect ? (
-                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link cursor-pointer text-left font-medium [overflow-wrap:anywhere]">
+                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link inline-flex min-h-11 cursor-pointer items-center text-left font-medium [overflow-wrap:anywhere]">
                         {n.name}
                       </button>
                     ) : (
@@ -158,13 +159,13 @@ export function CompareTable({
                       </span>
                     ) : null}
                     {n.full_report_slug && reportHref ? (
-                      <Link href={reportHref(n.full_report_slug)} className="link mt-1 block w-fit text-small">
+                      <Link href={reportHref(n.full_report_slug)} aria-label={`Read the full report for ${n.name}`} className="link inline-flex min-h-11 w-fit items-center text-small">
                         Read the full report
                       </Link>
                     ) : null}
                   </th>
                   {COLS.map((c) => (
-                    <td key={c.id} className="figure py-3 pl-4 text-right align-top whitespace-nowrap">
+                    <td key={c.id} className="figure py-3.5 pl-4 text-right align-top whitespace-nowrap">
                       <Cell col={c} n={n} r={r} />
                     </td>
                   ))}

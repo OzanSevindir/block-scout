@@ -162,8 +162,9 @@ export function TokenGallery() {
             <p className="label mt-5">Borders</p>
             <ul className="mt-2">
               <li className="ruled py-2.5">A hairline rule between rows and round every sheet</li>
-              <li className="border-t border-rule-strong py-2.5">A strong rule for controls</li>
-              <li className="border-t border-dashed border-rule-strong py-2.5">A dashed rule for what is missing or thin</li>
+              <li className="border-t border-rule-strong py-2.5">A strong rule for resting buttons and chips</li>
+              <li className="border-t border-rule-control py-2.5">A control rule for a field or an empty mark</li>
+              <li className="border-t border-dashed border-rule-control py-2.5">A dashed rule for what is missing or thin</li>
             </ul>
             <p className="label mt-5">Depth</p>
             <div className="mt-2 grid grid-cols-2 gap-3">

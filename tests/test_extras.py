@@ -410,6 +410,25 @@ class RatingLookupTest(unittest.TestCase):
         self.assertEqual(calls, [3, 3])                                              # with or without a Yelp match
 
 
+class ShownNameTest(unittest.TestCase):
+    """R3b: a license name held in capitals is shown in title case, without a company suffix."""
+
+    def test_capitals_become_title_case_and_the_suffix_goes(self):
+        for written, shown in (("BREW CULTURE LLC", "Brew Culture"), ("THE ALLEY UW", "The Alley UW"),
+                               ("MINA'S MATCHA", "Mina's Matcha"), ("JOE & THE JUICE", "Joe & The Juice"),
+                               ("MOKA & CO", "Moka & Co"), ("TEA-TIME, INC.", "Tea-Time"), ("SIP BBQ CORP", "Sip BBQ")):
+            self.assertEqual(extras.shown_name(written), shown)
+
+    def test_a_name_with_its_own_casing_is_kept(self):
+        self.assertEqual(extras.shown_name("DIY Tea Lab LLC"), "DIY Tea Lab")
+        self.assertEqual(extras.shown_name("LLC"), "LLC")                         # a name is never emptied
+        self.assertIsNone(extras.shown_name(None))
+
+    def test_an_address_keeps_its_compass_points_and_loses_nothing(self):
+        self.assertEqual(extras.shown_name("1116 NE 47TH ST", drop_suffix=False), "1116 NE 47th St")
+        self.assertEqual(extras.shown_name("5200 ROOSEVELT WAY NE # A", drop_suffix=False), "5200 Roosevelt Way NE # A")
+
+
 class PureTest(unittest.TestCase):
     def test_extras_imports_nothing_that_calls_out(self):
         with open(os.path.join(ROOT, "extras.py"), encoding="utf-8") as f:

@@ -2,6 +2,7 @@
 // and the ruling. The ruling has a word and an icon; colour only repeats it.
 import { Check, Scale, X, type LucideIcon } from "lucide-react";
 import type { Hunch } from "@/lib/report";
+import { Disclosure } from "@/components/core/proof-drawer";
 import { FactChip } from "@/components/core/verdict-card";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
@@ -44,13 +45,8 @@ export function HunchCard({ hunch, status = "ready", onRetry }: { hunch: Hunch |
           <dd>{hunch.if_fails}</dd>
         </div>
       </dl>
-      <details className="group ruled">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center py-2 font-medium [&::-webkit-details-marker]:hidden">
-          <span className="link">
-            The {hunch.checks.length === 1 ? "check" : `${hunch.checks.length} checks`} we ran
-          </span>
-        </summary>
-        <ul className="drawer-body pb-2">
+      <Disclosure label={`The ${hunch.checks.length === 1 ? "check" : `${hunch.checks.length} checks`} we ran`}>
+        <ul>
           {hunch.checks.map((c) => (
             <li key={`${c.check}-${c.args.map((a) => a.values.join()).join()}`} className="ruled py-3">
               <p className="font-medium">{c.asked}</p>
@@ -69,7 +65,7 @@ export function HunchCard({ hunch, status = "ready", onRetry }: { hunch: Hunch |
             </li>
           ))}
         </ul>
-      </details>
+      </Disclosure>
     </Sheet>
   );
 }

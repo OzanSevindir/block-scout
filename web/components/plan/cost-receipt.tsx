@@ -13,16 +13,27 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
     emptyBody: receipt?.note ?? "This run did not record how much text each step read and wrote.",
   });
   if (state || !receipt) return state;
-  const usd = (n: number | null) => (n === null ? "Not known" : n < 0.01 ? "under $0.01" : `$${n.toFixed(2)}`);
+  // words stay in the text face; only the figure is set in mono
+  const usd = (n: number | null) =>
+    n === null ? (
+      <span className="font-sans text-ink-muted">Not known</span>
+    ) : n < 0.01 ? (
+      <>
+        <span className="font-sans">under </span>$0.01
+      </>
+    ) : (
+      `$${n.toFixed(2)}`
+    );
   return (
     <Sheet>
       <h3 className="text-h3">{receipt.label}</h3>
       <p className="mt-1 max-w-[65ch] text-ink-muted">{receipt.note}</p>
-      <div className="relative mt-4 overflow-x-auto">
+      <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Cost by step, scrolls sideways">
         <table className="w-full min-w-[34rem] text-left">
+          <caption className="sr-only">{receipt.label}, by step</caption>
           <thead>
             <tr className="text-small text-ink-muted">
-              <th scope="col" className="py-2 pr-4 font-medium">Step</th>
+              <th scope="col" className="sticky left-0 z-10 bg-sheet py-2 pr-4 font-medium">Step</th>
               <th scope="col" className="py-2 pr-4 font-medium">Model</th>
               <th scope="col" className="py-2 pr-4 text-right font-medium">Calls</th>
               <th scope="col" className="py-2 pr-4 text-right font-medium">Words in</th>
@@ -33,7 +44,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
           <tbody>
             {receipt.lines.map((l) => (
               <tr key={`${l.step}-${l.model}`} className="ruled">
-                <th scope="row" className="py-2.5 pr-4 font-normal">{l.step}</th>
+                <th scope="row" className="sticky left-0 z-10 max-w-40 bg-sheet py-2.5 pr-4 font-normal sm:max-w-none">{l.step}</th>
                 <td className="py-2.5 pr-4 text-small text-ink-muted">{l.model}</td>
                 <td className="figure py-2.5 pr-4 text-right">{count(l.calls)}</td>
                 <td className="figure py-2.5 pr-4 text-right">{count(l.input_tokens)}</td>

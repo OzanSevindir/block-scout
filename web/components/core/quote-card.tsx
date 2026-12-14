@@ -31,6 +31,7 @@ export function QuoteCard({
     emptyTitle: "No excerpt for this",
     emptyBody: "The counts and the source links carry this claim.",
     framed: variant === "sheet",
+    bare: true,
   });
   if (state || !excerpt) return <div className={className}>{state}</div>;
   const kind = excerpt.sentiment ? KIND[excerpt.sentiment] : null;

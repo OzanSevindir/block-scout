@@ -9,7 +9,7 @@ import { RotateCcw } from "lucide-react";
 import type { MoneyCheck as Check, MoneyInput } from "@/lib/report";
 import { moneyCheck, type MoneyOutputs } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
-import { SourceList } from "@/components/core/proof-drawer";
+import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { buttonSecondary, EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
 
 const UNIT: Record<string, { before?: string; after?: string; step: number }> = {
@@ -20,6 +20,16 @@ const UNIT: Record<string, { before?: string; after?: string; step: number }> = 
   people: { after: "people", step: 1 },
   hours: { after: "hours", step: 1 },
   days: { after: "days", step: 1 },
+};
+
+const UNIT_WORDS: Record<string, string> = {
+  dollars: "dollars",
+  dollars_per_hour: "dollars an hour",
+  dollars_per_month: "dollars a month",
+  percent: "percent",
+  people: "people",
+  hours: "hours",
+  days: "days",
 };
 
 type OutKey = Exclude<keyof MoneyOutputs, "status" | "missing" | "assumed_zero" | "what_if" | "costs_per_month" | "late_hour_cost">;
@@ -97,9 +107,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                   <div className="grid grid-cols-1 items-center gap-x-4 gap-y-1.5 sm:grid-cols-[minmax(9rem,1fr)_auto]">
                     <label htmlFor={`money-${i.id}`} className="min-w-0 font-medium [overflow-wrap:anywhere]">
                       {i.label}
-                      <span className="sr-only">
-                        , in {i.unit.replace(/_/g, " ").replace("per", "a")}
-                      </span>
+                      <span className="sr-only">, in {UNIT_WORDS[i.unit] ?? i.unit.replace(/_/g, " ")}</span>
                     </label>
                     <div className="flex items-center gap-1.5">
                       {u.before ? <span aria-hidden="true" className="figure text-ink-muted">{u.before}</span> : null}
@@ -111,13 +119,13 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         step={u.step}
                         value={text[i.id] ?? ""}
                         placeholder={yours ? "Yours" : undefined}
-                        disabled={!i.editable}
+                        readOnly={!i.editable}
                         aria-invalid={bad || undefined}
                         aria-describedby={`money-${i.id}-note`}
                         onChange={(e) => setText((t) => ({ ...t, [i.id]: e.target.value }))}
                         className={cx(
-                          "figure h-11 w-28 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt disabled:opacity-60",
-                          bad ? "border-complaint" : yours && empty ? "border-dashed border-cobalt" : "border-rule-strong",
+                          "figure h-11 w-28 scroll-mb-24 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint read-only:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
+                          bad ? "border-complaint" : yours && empty ? "border-dashed border-cobalt" : "border-rule-control",
                         )}
                       />
                       {u.after ? <span aria-hidden="true" className="w-16 text-small text-ink-muted">{u.after}</span> : <span className="w-16" />}
@@ -131,19 +139,16 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                     {yours ? i.hint : i.note} {i.range ? i.range.text : ""}
                   </p>
                   {i.sources.length > 0 ? (
-                    <details className="group mt-1">
-                      <summary className="link flex min-h-11 w-fit cursor-pointer list-none items-center text-small [&::-webkit-details-marker]:hidden">
-                        The {i.sources.length === 1 ? "source" : `${i.sources.length} sources`}
-                      </summary>
-                      <SourceList sources={i.sources.map((s) => ({ name: s.title, url: s.url, fetched_at: i.fetched_at }))} className="drawer-body text-small" />
-                    </details>
+                    <Disclosure label={`The ${i.sources.length === 1 ? "source" : `${i.sources.length} sources`}`} className="mt-2 text-small">
+                      <SourceList sources={i.sources.map((s) => ({ name: s.title, url: s.url, fetched_at: i.fetched_at }))} />
+                    </Disclosure>
                   ) : null}
                 </li>
               );
             })}
           </ul>
           {/* on a phone the results sit far below the fields: this line keeps the answer in sight while typing */}
-          <p aria-hidden="true" className="sticky bottom-3 mt-3 rounded-panel border border-rule-strong bg-sheet px-4 py-2.5 text-small shadow-overlay lg:hidden">
+          <p role="status" className="sticky bottom-3 mt-3 rounded-panel border border-rule-strong bg-sheet px-4 py-2.5 text-small shadow-overlay lg:static lg:sr-only">
             {out.margin_per_drink === null ? (
               "Fill in the numbers to see what a drink leaves."
             ) : (
@@ -164,7 +169,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
         </form>
 
         {/* results: they stay in view on a wide screen while the fields scroll */}
-        <div className="min-w-0 lg:sticky lg:top-20 lg:self-start" aria-live="polite">
+        <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
           <p className="label">What it comes to</p>
           {out.status === "missing_inputs" ? (
             <EmptyState bare title="Fill in the numbers on the left" className="ruled mt-2 pt-4">
@@ -206,8 +211,9 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
           {out.what_if.length > 0 ? (
             <>
               <p className="label mt-6">If you moved the price</p>
-              <div className="relative mt-2 overflow-x-auto">
-                <table className="w-full min-w-[22rem] text-left">
+              <div className="relative mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="If you moved the price, scrolls sideways">
+                <table className="w-full min-w-[18rem] text-left">
+                  <caption className="sr-only">The same check at a lower price, your price and a higher price</caption>
                   <thead>
                     <tr className="text-small text-ink-muted">
                       <th scope="col" className="py-2 pr-4 font-medium">Price</th>
@@ -226,7 +232,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                             {now ? <span className="text-small text-ink-muted"> your price</span> : null}
                           </th>
                           <td className="figure py-2.5 pr-4 text-right">{money(w.margin_per_drink)}</td>
-                          <td className="figure py-2.5 text-right">{drinks === null ? "Not known" : count(drinks)}</td>
+                          <td className="py-2.5 text-right">{drinks === null ? <span className="text-ink-muted">Not known</span> : <span className="figure">{count(drinks)}</span>}</td>
                         </tr>
                       );
                     })}

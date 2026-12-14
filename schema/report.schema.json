@@ -134,6 +134,17 @@
       }
      ],
      "title": "Source Date"
+    },
+    "outline": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Geometry"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The polygon the area was drawn from (before the buffer), for the map. Null when the area is a radius."
     }
    },
    "required": [
@@ -144,7 +155,8 @@
     "radius_miles",
     "on_boundary_streets",
     "source",
-    "source_date"
+    "source_date",
+    "outline"
    ],
    "title": "AreaView",
    "type": "object"
@@ -248,6 +260,16 @@
      "title": "Days",
      "type": "array"
     },
+    "thin_under_shops": {
+     "description": "An hour that rests on fewer shops than this is marked thin on the strip.",
+     "title": "Thin Under Shops",
+     "type": "integer"
+    },
+    "late_label": {
+     "description": "The late check's row label, e.g. \"After 9 PM\".",
+     "title": "Late Label",
+     "type": "string"
+    },
     "late_sentence": {
      "anyOf": [
       {
@@ -281,6 +303,8 @@
     "shops_with_data",
     "shops_total",
     "days",
+    "thin_under_shops",
+    "late_label",
     "late_sentence",
     "late_shops",
     "sources"
@@ -381,6 +405,7 @@
      "type": "string"
     },
     "model": {
+     "description": "The model in words, e.g. \"Claude Opus 5.5\".",
      "title": "Model",
      "type": "string"
     },
@@ -428,7 +453,7 @@
      "type": "boolean"
     },
     "label": {
-     "description": "Always \"Estimated cost per run at API prices\".",
+     "description": "Always \"Estimated cost per run at API prices, not counting thinking\".",
      "title": "Label",
      "type": "string"
     },
@@ -1034,6 +1059,39 @@
     "promotion"
    ],
    "title": "FourP",
+   "type": "object"
+  },
+  "Geometry": {
+   "additionalProperties": false,
+   "description": "A neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].",
+   "properties": {
+    "type": {
+     "const": "MultiPolygon",
+     "title": "Type",
+     "type": "string"
+    },
+    "coordinates": {
+     "items": {
+      "items": {
+       "items": {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     },
+     "title": "Coordinates",
+     "type": "array"
+    }
+   },
+   "required": [
+    "type",
+    "coordinates"
+   ],
+   "title": "Geometry",
    "type": "object"
   },
   "HowItWorks": {
@@ -1829,8 +1887,13 @@
    "additionalProperties": false,
    "properties": {
     "name": {
-     "description": "Trade name, as written on the license.",
+     "description": "Trade name as shown: title case when the license holds it in capitals, no company suffix.",
      "title": "Name",
+     "type": "string"
+    },
+    "name_on_license": {
+     "description": "Trade name, as written on the license.",
+     "title": "Name On License",
      "type": "string"
     },
     "license_start": {
@@ -1888,6 +1951,7 @@
    },
    "required": [
     "name",
+    "name_on_license",
     "license_start",
     "started",
     "address",
@@ -2467,7 +2531,7 @@
        "type": "null"
       }
      ],
-     "description": "Stars pulled toward the area average with the weight of 20 reviews. Groups use this.",
+     "description": "The Google rating adjusted for how many reviews it has: pulled toward the area average with the weight of 20 reviews. Groups use this; it is shown in the proof drawer, never in place of the Google rating.",
      "title": "Adjusted Stars"
     },
     "reviews": {
@@ -2505,6 +2569,18 @@
      ],
      "description": "Open past 10 PM at least one night a week.",
      "title": "Open Late"
+    },
+    "hours_text": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Ready to show: \"Open past 10 PM\" or \"Closes by 10 PM\". Null when hours are not posted.",
+     "title": "Hours Text"
     },
     "lat": {
      "anyOf": [
@@ -2662,6 +2738,7 @@
     "reviews",
     "price",
     "open_late",
+    "hours_text",
     "lat",
     "lon",
     "distance_miles",
@@ -2834,10 +2911,12 @@
      "type": "string"
     },
     "group": {
+     "description": "no_clear_link: the likely range of the loss reaches zero, so the topic is in no group.",
      "enum": [
       "fix_first",
       "must_match",
-      "low_stakes"
+      "low_stakes",
+      "no_clear_link"
      ],
      "title": "Group",
      "type": "string"
@@ -2978,6 +3057,11 @@
      "title": "Caution",
      "type": "string"
     },
+    "range_note": {
+     "description": "How to read a bar and its bracket, with how often the range holds.",
+     "title": "Range Note",
+     "type": "string"
+    },
     "groups": {
      "description": "Always three, in order: fix_first, must_match, low_stakes.",
      "items": {
@@ -2985,6 +3069,26 @@
      },
      "title": "Groups",
      "type": "array"
+    },
+    "no_clear_link": {
+     "description": "Topics that would be Fix first or Must match by their estimate, but whose likely range reaches zero. Shown on one muted line, in no group.",
+     "items": {
+      "$ref": "#/$defs/StakeLine"
+     },
+     "title": "No Clear Link",
+     "type": "array"
+    },
+    "no_clear_link_sentence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "e.g. \"No clear link to stars: waiting.\"",
+     "title": "No Clear Link Sentence"
     },
     "not_enough_data": {
      "description": "Topics with fewer than 10 complaints: no estimate.",
@@ -3016,7 +3120,10 @@
    "required": [
     "summary",
     "caution",
+    "range_note",
     "groups",
+    "no_clear_link",
+    "no_clear_link_sentence",
     "not_enough_data",
     "not_enough_sentence",
     "supply_gaps"
@@ -3060,6 +3167,18 @@
      "title": "Date Range",
      "type": "string"
     },
+    "calendar_range": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The true span of the calendar's events, first start to last end, e.g. \"Dec 12, 2026 to Jan 4, 2027\". Null with no events.",
+     "title": "Calendar Range"
+    },
     "calendar": {
      "items": {
       "$ref": "#/$defs/CalendarItem"
@@ -3085,6 +3204,7 @@
    "required": [
     "label",
     "date_range",
+    "calendar_range",
     "calendar",
     "alerts",
     "captions"
@@ -3321,8 +3441,19 @@
    "title": "Verdict Clauses",
    "type": "array"
   },
-  "confidence_words": {
-   "title": "Confidence Words",
+  "confidence_level": {
+   "description": "How sure the verdict is, in the report's one vocabulary: the weakest evidence its clauses rest on, never above the plan's own confidence.",
+   "enum": [
+    "strong",
+    "fair",
+    "thin"
+   ],
+   "title": "Confidence Level",
+   "type": "string"
+  },
+  "confidence_label": {
+   "description": "\"Strong\", \"Fair\" or \"Thin\".",
+   "title": "Confidence Label",
    "type": "string"
   },
   "confidence_reason": {
@@ -3460,7 +3591,8 @@
   "verdict",
   "verdict_sentence",
   "verdict_clauses",
-  "confidence_words",
+  "confidence_level",
+  "confidence_label",
   "confidence_reason",
   "reasons",
   "recipe",

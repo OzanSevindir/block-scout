@@ -513,7 +513,9 @@
     "share": 0.136,
     "times": 136,
     "draws": 1000,
-    "text": "Top 2 in 1 of 10 weightings"
+    "text": "Top 2 in 1 of 10 slider mixes",
+    "tenths": 1,
+    "detail": "We tried 1,000 random mixes of the three sliders. It landed in the top 2 in 136 of them."
    },
    "take": "University District has young residents, median age 23.2, but already 20 shops for 23,956 residents.",
    "full_report_slug": "bubble-tea-university-district",
@@ -823,7 +825,9 @@
     "share": 0.733,
     "times": 733,
     "draws": 1000,
-    "text": "Top 2 in 7 of 10 weightings"
+    "text": "Top 2 in 7 of 10 slider mixes",
+    "tenths": 7,
+    "detail": "We tried 1,000 random mixes of the three sliders. It landed in the top 2 in 733 of them."
    },
    "take": "Capitol Hill has 11 shops for 27,922 residents, and only 1 of them stays open late on weeknights.",
    "full_report_slug": null,
@@ -1106,7 +1110,9 @@
     "share": 0.0,
     "times": 0,
     "draws": 1000,
-    "text": "Top 2 in 0 of 10 weightings"
+    "text": "Top 2 in 0 of 10 slider mixes",
+    "tenths": 0,
+    "detail": "We tried 1,000 random mixes of the three sliders. It landed in the top 2 in 0 of them."
    },
    "take": "Pioneer Square/International District has 10 shops for only 6,710 residents, so competition is tight for its size.",
    "full_report_slug": null,
@@ -1467,7 +1473,9 @@
     "share": 0.262,
     "times": 262,
     "draws": 1000,
-    "text": "Top 2 in 3 of 10 weightings"
+    "text": "Top 2 in 3 of 10 slider mixes",
+    "tenths": 3,
+    "detail": "We tried 1,000 random mixes of the three sliders. It landed in the top 2 in 262 of them."
    },
    "take": "Ballard has light competition, 3 shops for 11,316 residents, but so few shops make the picture shaky.",
    "full_report_slug": null,
@@ -2170,7 +2178,9 @@
     "share": 0.869,
     "times": 869,
     "draws": 1000,
-    "text": "Top 2 in 9 of 10 weightings"
+    "text": "Top 2 in 9 of 10 slider mixes",
+    "tenths": 9,
+    "detail": "We tried 1,000 random mixes of the three sliders. It landed in the top 2 in 869 of them."
    },
    "take": "South Lake Union has 3 of 4 well-known shops rated below typical, but just 5 shops overall.",
    "full_report_slug": null,
@@ -2773,14 +2783,14 @@
   "note": "A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."
  },
  "thin_under_shops": 8,
- "stability_note": "Stability: across 1,000 random weightings of the three groups, how often a neighborhood lands in the top 2.",
+ "stability_note": "We tried 1,000 random mixes of the three sliders. A steady neighborhood lands in the top 2 in most of them.",
  "measure_notes": [
   "Typical rating: the middle shop's Google rating.",
   "Well known: more Google reviews than the typical scanned shop.",
   "Strong leaders: well-known shops rated 4.5 or higher.",
   "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
   "Rated below typical: of the well-known shops, those rated under 4.2.",
-  "Top 2, of 10 weightings: how often it lands in the top 2 when the weights change."
+  "Top 2, of 10 slider mixes: how often it lands in the top 2 when the sliders move."
  ],
  "best_fit": {
   "name": "Capitol Hill",
@@ -2828,12 +2838,12 @@
  ],
  "cost": {
   "available": true,
-  "label": "Estimated cost per run at API prices, before thinking tokens",
+  "label": "Estimated cost per run at API prices, not counting thinking",
   "note": "What Claude's step would cost at list prices, asked once. Tokens are estimated from the length of the text. Thinking is billed as output and is not counted, so a real run costs more.",
   "lines": [
    {
     "step": "Writing the neighborhood takes",
-    "model": "claude-opus-5-5",
+    "model": "Claude Opus 5.5",
     "calls": 1,
     "input_tokens": 8769,
     "output_tokens": 506,

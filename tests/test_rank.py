@@ -203,13 +203,13 @@ class StabilityTest(unittest.TestCase):
         self.assertEqual(got["neighborhoods"], rank.stability(FOUR, draws=100)["neighborhoods"])
 
     def test_the_copy(self):
-        self.assertEqual(rank.stability_copy(0.7), "Top 2 in 7 of 10 weightings")
-        self.assertEqual(rank.stability_copy(0.137), "Top 2 in 1 of 10 weightings")
-        self.assertEqual(rank.stability_copy(0.984), "Top 2 in 10 of 10 weightings")
-        self.assertEqual(rank.stability_copy(0.0), "Top 2 in 0 of 10 weightings")
-        self.assertEqual(rank.stability(FOUR, draws=100)["neighborhoods"]["Cedar"]["copy"], "Top 2 in 0 of 10 weightings")
+        self.assertEqual(rank.stability_copy(0.7), "Top 2 in 7 of 10 slider mixes")
+        self.assertEqual(rank.stability_copy(0.137), "Top 2 in 1 of 10 slider mixes")
+        self.assertEqual(rank.stability_copy(0.984), "Top 2 in 10 of 10 slider mixes")
+        self.assertEqual(rank.stability_copy(0.0), "Top 2 in 0 of 10 slider mixes")
+        self.assertEqual(rank.stability(FOUR, draws=100)["neighborhoods"]["Cedar"]["copy"], "Top 2 in 0 of 10 slider mixes")
         two = rank.stability(FOUR[:2], draws=20)                                   # with two ranked, both are always in the top two
-        self.assertEqual({v["copy"] for v in two["neighborhoods"].values()}, {"Top 2 in 10 of 10 weightings"})
+        self.assertEqual({v["copy"] for v in two["neighborhoods"].values()}, {"Top 2 in 10 of 10 slider mixes"})
 
 
 if __name__ == "__main__":

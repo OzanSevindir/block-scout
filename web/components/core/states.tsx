@@ -38,7 +38,8 @@ export function Skeleton({ className }: { className?: string }) {
 /** A loading block: a heading well and a few line wells. Says "Loading" to a screen reader once. */
 export function SkeletonBlock({ lines = 3, label, className }: { lines?: number; label: string; className?: string }) {
   return (
-    <div role="status" aria-label={`Loading ${label}`} className={cx("grid gap-3", className)}>
+    <div role="status" className={cx("grid gap-3", className)}>
+      <span className="sr-only">Loading {label}</span>
       <Skeleton className="h-6 w-2/5" />
       {Array.from({ length: lines }, (_, i) => (
         <Skeleton key={i} className={cx("h-4", i === lines - 1 ? "w-3/5" : "w-full")} />
@@ -62,7 +63,7 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-panel border border-dashed border-rule-strong p-5", className)}>
+    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-panel border border-dashed border-rule-control p-5", className)}>
       <CircleDashed aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ink-faint" strokeWidth={1.75} />
       <div className="min-w-0">
         <p className="font-medium">{title}</p>

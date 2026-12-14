@@ -193,7 +193,9 @@ Warm neutrals with a single saturated accent. Text contrast is at least 4.5 to 1
 - **Ink** (#1b1814): everything people read. 15.5:1 on paper.
 - **Ink, muted** (#57514a): reading labels and secondary lines. 6.9:1 on paper.
 - **Ink, faint** (#6b645b): dates and units only, never a sentence. 5.1:1 on paper.
-- **Rule** (ink at 13%) and **Rule, strong** (ink at 30%): hairlines between rows; control borders.
+- **Rule** (ink at 13%), **Rule, strong** (ink at 30%) and **Rule, control** (ink at 50%): hairlines between rows;
+  the frame of a resting button or chip; an edge that carries meaning (a field, an empty mark, an hour with no
+  data), which needs 3:1 against the sheet.
 
 ### Semantic
 
@@ -218,7 +220,8 @@ They map onto three families of labels:
 
 - **Categories**: a colour-blind-safe set after Okabe and Ito: vermilion #c2410c, bluish green #00735c, ochre
   #a16207, sky #2f7fb5, warm grey #57514a. Cobalt is never a category: it is you.
-- **Rest** (ink at 26%): every bar that is not the point of the chart.
+- **Rest** (ink at 50%): every bar that is not the point of the chart (3.3:1 on the sheet). Hatching on it is
+  drawn in the sheet's colour.
 - **Sequential** (six steps, #ebe7dc to #2e2923): quiet to busy in the busy-hours strip, low to high score on
   the neighborhood map. It is ink, lightness only, so it survives greyscale and leaves cobalt free.
 
@@ -265,8 +268,11 @@ own peak") go back to the text face.
 
 ## Layout
 
-One column, 1120 pixels wide at most, with 16 pixels of margin on a phone and 24 from 640 up. Sheets stack with
-20 pixels between them; sections are 80 to 96 apart. Inside a sheet the unit is the ruled row: a label column of
+A page column 1280 pixels wide at most (`max-w-page`), with 16 pixels of margin on a phone and 24 from 640 up.
+A phone is one column. A desktop is a full layout, not a stretched phone column: from 1024 up a screen pairs what
+belongs together (the verdict beside the money headline, the map beside the list or the table) and runs short
+cards in a row of three. Running text keeps a measure of 60 to 75 characters whatever the column. Sheets sit
+20 pixels apart; sections are 64 to 96 apart. Inside a sheet the unit is the ruled row: a label column of
 160 pixels beside the value from 640 up, label over value below it.
 
 - **Spacing scale** (4-pixel base): 4, 8, 12, 16, 24, 32, 48, 64, 96. Tight inside a group (4 to 12), a clear
@@ -297,7 +303,8 @@ state is bare, and groups are separated by rules.
 ## Shapes
 
 Soft corners in three sizes: controls 8 pixels, panels 12 (a map, a well, a popover), sheets 20. Borders are one
-pixel: a hairline for structure, a strong rule for controls, a dashed rule for what is missing or thin. The one
+pixel: a hairline for structure, a strong rule for resting buttons and chips, a control rule for fields and
+empty marks, a dashed rule for what is missing or thin. The one
 two-pixel border is the frame of the counter sign and the cobalt outline of the picked shape. Patterns carry
 doubt: hatching for an estimate that reaches zero or a delivery-app price, a dot for an hour that rests on one
 or two shops.
@@ -369,7 +376,7 @@ what went wrong, that nothing was lost, and offers "Try again".
 - **Primary**: cobalt fill, white label, 44 high, 8 radius. One per view. Steps up 1 pixel on hover, down on press.
 - **Secondary**: sheet fill, strong rule, same size. Every other action shares it.
 - **Link**: ink, underlined in the strong rule; the underline darkens on hover.
-- **Number field**: paper fill, strong rule, figures right-aligned, 44 high. Invalid: complaint border and a line
+- **Number field**: paper fill, control rule, figures right-aligned, 44 high. Invalid: complaint border and a line
   that says what to enter.
 - **Focus**: a 2-pixel cobalt ring, 2 pixels off, on everything that takes focus.
 

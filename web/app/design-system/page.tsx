@@ -25,7 +25,7 @@ export default function DesignSystem() {
         Skip to the tokens
       </a>
       <header className="sticky top-0 z-40 border-b border-rule bg-paper">
-        <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center gap-x-8 px-4 sm:px-6">
+        <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-8 px-4 sm:px-6">
           <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em]">
             Block Scout
           </Link>
@@ -45,7 +45,7 @@ export default function DesignSystem() {
           </nav>
         </div>
       </header>
-      <main id="main" className="wrap mx-auto w-full max-w-[1120px] flex-1 px-4 py-10 sm:px-6 sm:py-14">
+      <main id="main" className="wrap mx-auto w-full max-w-page flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <h1 className="max-w-[18ch] text-h1 sm:text-display">The Block Scout design system</h1>
         <p className="mt-4 max-w-[65ch] text-lead text-ink-muted">
           A survey sheet: warm paper, ink, flat white sheets ruled into rows, and one accent. Every token and every component is
@@ -61,7 +61,7 @@ export default function DesignSystem() {
         </div>
       </main>
       <footer className="border-t border-rule">
-        <p className="mx-auto w-full max-w-[1120px] px-4 py-6 text-small text-ink-muted sm:px-6">
+        <p className="mx-auto w-full max-w-page px-4 py-6 text-small text-ink-muted sm:px-6">
           Shop names, figures and excerpts on this page come from the sample report. Based on public reviews. A snapshot, not an endorsement or criticism.
         </p>
       </footer>

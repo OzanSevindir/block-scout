@@ -57,8 +57,9 @@
    ]
   }
  ],
- "confidence_words": "Fairly confident",
- "confidence_reason": "We read 424 reviews, from 6 of the 20 shops here.",
+ "confidence_level": "fair",
+ "confidence_label": "Fair",
+ "confidence_reason": "We read 424 reviews from 6 of the 20 shops.",
  "reasons": [
   {
    "headline": "Taste moves the rating",
@@ -922,31 +923,472 @@
    "title": "Seattle Neighborhoods - Top 50 American Community Survey Data",
    "url": "https://data-seattlecitygis.opendata.arcgis.com/datasets/67cfe2dd8f0b475891b8feba89037303"
   },
-  "source_date": "2026-12-13"
+  "source_date": "2026-12-13",
+  "outline": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       -122.31086,
+       47.67578
+      ],
+      [
+       -122.30652,
+       47.67578
+      ],
+      [
+       -122.30653,
+       47.66126
+      ],
+      [
+       -122.29285,
+       47.66122
+      ],
+      [
+       -122.29053,
+       47.65853
+      ],
+      [
+       -122.28671,
+       47.65847
+      ],
+      [
+       -122.28645,
+       47.65689
+      ],
+      [
+       -122.28658,
+       47.65519
+      ],
+      [
+       -122.28695,
+       47.65584
+      ],
+      [
+       -122.28686,
+       47.65616
+      ],
+      [
+       -122.28732,
+       47.65606
+      ],
+      [
+       -122.28757,
+       47.65644
+      ],
+      [
+       -122.28751,
+       47.65674
+      ],
+      [
+       -122.28824,
+       47.65705
+      ],
+      [
+       -122.28889,
+       47.65608
+      ],
+      [
+       -122.28828,
+       47.65612
+      ],
+      [
+       -122.28794,
+       47.65648
+      ],
+      [
+       -122.28777,
+       47.65614
+      ],
+      [
+       -122.28794,
+       47.65567
+      ],
+      [
+       -122.28848,
+       47.65541
+      ],
+      [
+       -122.28937,
+       47.65539
+      ],
+      [
+       -122.29025,
+       47.65498
+      ],
+      [
+       -122.29019,
+       47.65598
+      ],
+      [
+       -122.28955,
+       47.65621
+      ],
+      [
+       -122.28986,
+       47.65636
+      ],
+      [
+       -122.29099,
+       47.65628
+      ],
+      [
+       -122.2904,
+       47.65588
+      ],
+      [
+       -122.2905,
+       47.65445
+      ],
+      [
+       -122.29097,
+       47.65395
+      ],
+      [
+       -122.29119,
+       47.65425
+      ],
+      [
+       -122.29139,
+       47.6541
+      ],
+      [
+       -122.29236,
+       47.65403
+      ],
+      [
+       -122.29258,
+       47.65419
+      ],
+      [
+       -122.29298,
+       47.65389
+      ],
+      [
+       -122.2961,
+       47.65368
+      ],
+      [
+       -122.29658,
+       47.65385
+      ],
+      [
+       -122.29698,
+       47.65381
+      ],
+      [
+       -122.29697,
+       47.65399
+      ],
+      [
+       -122.29655,
+       47.65397
+      ],
+      [
+       -122.29629,
+       47.65421
+      ],
+      [
+       -122.29698,
+       47.65446
+      ],
+      [
+       -122.29705,
+       47.65491
+      ],
+      [
+       -122.29683,
+       47.65613
+      ],
+      [
+       -122.29652,
+       47.65674
+      ],
+      [
+       -122.29674,
+       47.65731
+      ],
+      [
+       -122.2963,
+       47.65849
+      ],
+      [
+       -122.29576,
+       47.65884
+      ],
+      [
+       -122.29657,
+       47.65845
+      ],
+      [
+       -122.29685,
+       47.65705
+      ],
+      [
+       -122.29665,
+       47.65669
+      ],
+      [
+       -122.29696,
+       47.65615
+      ],
+      [
+       -122.29725,
+       47.65472
+      ],
+      [
+       -122.29771,
+       47.65383
+      ],
+      [
+       -122.29862,
+       47.65361
+      ],
+      [
+       -122.29834,
+       47.65344
+      ],
+      [
+       -122.29774,
+       47.65345
+      ],
+      [
+       -122.29799,
+       47.65328
+      ],
+      [
+       -122.29935,
+       47.65315
+      ],
+      [
+       -122.29953,
+       47.65259
+      ],
+      [
+       -122.29929,
+       47.65239
+      ],
+      [
+       -122.29811,
+       47.65202
+      ],
+      [
+       -122.29779,
+       47.65177
+      ],
+      [
+       -122.29778,
+       47.65135
+      ],
+      [
+       -122.29797,
+       47.6507
+      ],
+      [
+       -122.29844,
+       47.6507
+      ],
+      [
+       -122.29873,
+       47.65049
+      ],
+      [
+       -122.29851,
+       47.65048
+      ],
+      [
+       -122.29868,
+       47.64996
+      ],
+      [
+       -122.29939,
+       47.64836
+      ],
+      [
+       -122.29967,
+       47.64825
+      ],
+      [
+       -122.29955,
+       47.64771
+      ],
+      [
+       -122.29975,
+       47.64758
+      ],
+      [
+       -122.30681,
+       47.6475
+      ],
+      [
+       -122.30882,
+       47.64776
+      ],
+      [
+       -122.30985,
+       47.64804
+      ],
+      [
+       -122.31023,
+       47.64826
+      ],
+      [
+       -122.31006,
+       47.64849
+      ],
+      [
+       -122.3109,
+       47.64868
+      ],
+      [
+       -122.3119,
+       47.64944
+      ],
+      [
+       -122.31225,
+       47.6496
+      ],
+      [
+       -122.31268,
+       47.64939
+      ],
+      [
+       -122.31352,
+       47.64988
+      ],
+      [
+       -122.313,
+       47.65015
+      ],
+      [
+       -122.31405,
+       47.65134
+      ],
+      [
+       -122.31552,
+       47.65175
+      ],
+      [
+       -122.31619,
+       47.65174
+      ],
+      [
+       -122.31623,
+       47.65156
+      ],
+      [
+       -122.31639,
+       47.65161
+      ],
+      [
+       -122.31628,
+       47.65188
+      ],
+      [
+       -122.31688,
+       47.6523
+      ],
+      [
+       -122.31717,
+       47.65214
+      ],
+      [
+       -122.31737,
+       47.65226
+      ],
+      [
+       -122.31725,
+       47.65259
+      ],
+      [
+       -122.31754,
+       47.65242
+      ],
+      [
+       -122.3174,
+       47.65266
+      ],
+      [
+       -122.31758,
+       47.65267
+      ],
+      [
+       -122.31776,
+       47.65306
+      ],
+      [
+       -122.31855,
+       47.65373
+      ],
+      [
+       -122.31873,
+       47.6536
+      ],
+      [
+       -122.31877,
+       47.65384
+      ],
+      [
+       -122.31949,
+       47.65389
+      ],
+      [
+       -122.31822,
+       47.65553
+      ],
+      [
+       -122.31783,
+       47.6563
+      ],
+      [
+       -122.31771,
+       47.66117
+      ],
+      [
+       -122.31747,
+       47.66168
+      ],
+      [
+       -122.31742,
+       47.66312
+      ],
+      [
+       -122.31736,
+       47.67583
+      ],
+      [
+       -122.31086,
+       47.67578
+      ]
+     ]
+    ]
+   ]
+  }
  },
  "rival_groups": [
   {
    "group": "strong_popular",
    "label": "Popular and well rated",
-   "meaning": "An adjusted rating of 4.4 or more, and at least the typical 231 reviews.",
+   "meaning": "Rated 4.4 or higher, with at least the typical 231 reviews.",
    "count": 6
   },
   {
    "group": "loved_small",
    "label": "Well rated, less known",
-   "meaning": "An adjusted rating of 4.4 or more, with fewer reviews than the typical 231.",
+   "meaning": "Rated 4.4 or higher, with fewer reviews than the typical 231.",
    "count": 5
   },
   {
    "group": "busy_slipping",
    "label": "Well known, rated below typical",
-   "meaning": "At least the typical 231 reviews, with an adjusted rating under 4.4.",
+   "meaning": "At least the typical 231 reviews, and rated under 4.4.",
    "count": 4
   },
   {
    "group": "struggling",
    "label": "Less known, rated below typical",
-   "meaning": "Fewer reviews than the typical 231, and an adjusted rating under 4.4.",
+   "meaning": "Fewer reviews than the typical 231, and rated under 4.4.",
    "count": 5
   }
  ],
@@ -960,6 +1402,7 @@
    "reviews": 1201,
    "price": "$6.77 (own menu)",
    "open_late": true,
+   "hours_text": "Open past 10 PM",
    "lat": 47.658094,
    "lon": -122.313437,
    "distance_miles": 0.3,
@@ -1043,6 +1486,7 @@
    "reviews": 581,
    "price": "$$ on Yelp",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.662103,
    "lon": -122.313258,
    "distance_miles": 0.3,
@@ -1126,6 +1570,7 @@
    "reviews": 575,
    "price": "$7.55 (delivery app)",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.661684,
    "lon": -122.31329,
    "distance_miles": 0.3,
@@ -1205,6 +1650,7 @@
    "reviews": 429,
    "price": "$6.04 (delivery app)",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.66146,
    "lon": -122.316293,
    "distance_miles": 0.4,
@@ -1288,6 +1734,7 @@
    "reviews": 426,
    "price": "$6.56 (own menu)",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.663535,
    "lon": -122.316186,
    "distance_miles": 0.5,
@@ -1357,6 +1804,7 @@
    "reviews": 368,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.662456,
    "lon": -122.317614,
    "distance_miles": 0.5,
@@ -1395,6 +1843,7 @@
    "reviews": 157,
    "price": "$$ on Yelp",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.661377,
    "lon": -122.313671,
    "distance_miles": 0.3,
@@ -1429,6 +1878,7 @@
    "reviews": 131,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.662064,
    "lon": -122.313005,
    "distance_miles": 0.3,
@@ -1463,6 +1913,7 @@
    "reviews": 131,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.67598,
    "lon": -122.312615,
    "distance_miles": 1.1,
@@ -1493,6 +1944,7 @@
    "reviews": 79,
    "price": null,
    "open_late": true,
+   "hours_text": "Open past 10 PM",
    "lat": 47.662026,
    "lon": -122.314604,
    "distance_miles": 0.4,
@@ -1527,6 +1979,7 @@
    "reviews": 17,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.663216,
    "lon": -122.313799,
    "distance_miles": 0.4,
@@ -1561,6 +2014,7 @@
    "reviews": 600,
    "price": "$4.50 (own menu)",
    "open_late": true,
+   "hours_text": "Open past 10 PM",
    "lat": 47.66532,
    "lon": -122.317201,
    "distance_miles": 0.6,
@@ -1639,6 +2093,7 @@
    "reviews": 357,
    "price": "$ on Yelp",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.663849,
    "lon": -122.313282,
    "distance_miles": 0.4,
@@ -1677,6 +2132,7 @@
    "reviews": 275,
    "price": "$ on Yelp",
    "open_late": true,
+   "hours_text": "Open past 10 PM",
    "lat": 47.664419,
    "lon": -122.312965,
    "distance_miles": 0.4,
@@ -1715,6 +2171,7 @@
    "reviews": 234,
    "price": "$$ on Yelp",
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.665363,
    "lon": -122.312886,
    "distance_miles": 0.5,
@@ -1753,6 +2210,7 @@
    "reviews": 227,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.662366,
    "lon": -122.298797,
    "distance_miles": 0.4,
@@ -1787,6 +2245,7 @@
    "reviews": 189,
    "price": null,
    "open_late": true,
+   "hours_text": "Open past 10 PM",
    "lat": 47.655463,
    "lon": -122.313035,
    "distance_miles": 0.4,
@@ -1821,6 +2280,7 @@
    "reviews": 119,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.661389,
    "lon": -122.313333,
    "distance_miles": 0.3,
@@ -1855,6 +2315,7 @@
    "reviews": 112,
    "price": null,
    "open_late": false,
+   "hours_text": "Closes by 10 PM",
    "lat": 47.656988,
    "lon": -122.313992,
    "distance_miles": 0.4,
@@ -1893,6 +2354,7 @@
    "reviews": 84,
    "price": null,
    "open_late": true,
+   "hours_text": "Open past 10 PM",
    "lat": 47.662838,
    "lon": -122.31338,
    "distance_miles": 0.3,
@@ -2838,6 +3300,7 @@
  "stars_at_stake": {
   "summary": "From all 424 reviews we read at 6 shops, comparing each shop with itself.",
   "caution": "This shows what goes together in reviews. It does not prove that a fix adds stars.",
+  "range_note": "The bar is the estimate. The bracket is its likely range, 9 times in 10.",
   "groups": [
    {
     "group": "fix_first",
@@ -2918,40 +3381,6 @@
       },
       "praise_sentence": "Praise for taste goes with about 0.5 more stars.",
       "close_call": null
-     },
-     {
-      "topic": "waiting",
-      "group": "must_match",
-      "sentence": "A waiting complaint shows no clear link to stars.",
-      "stars_lost": 0.59,
-      "range": {
-       "low": -0.38,
-       "high": 1.55,
-       "text": "Likely between -0.4 and 1.6 stars."
-      },
-      "complaints": 11,
-      "how_sure": {
-       "level": "fair",
-       "label": "Fair",
-       "n": 11,
-       "unit": "reviews",
-       "shops_agreeing": 3,
-       "shops_total": 4,
-       "counted_all": false,
-       "caveat": null,
-       "sentence": "Fair evidence: 11 complaints about waiting at 4 shops."
-      },
-      "shops_with_gap": 1,
-      "shops_read": 6,
-      "gap_sentence": "1 of the 6 shops we read draws repeat complaints about waiting.",
-      "praise_lift": 0.17,
-      "praise_range": {
-       "low": -0.0,
-       "high": 0.33,
-       "text": "Likely between -0.0 and 0.3 stars."
-      },
-      "praise_sentence": "Praise for waiting shows no clear link to stars.",
-      "close_call": "A close call: a slightly different cut-off would make this Low stakes."
      }
     ]
    },
@@ -3133,6 +3562,43 @@
     ]
    }
   ],
+  "no_clear_link": [
+   {
+    "topic": "waiting",
+    "group": "no_clear_link",
+    "sentence": "A waiting complaint shows no clear link to stars.",
+    "stars_lost": 0.59,
+    "range": {
+     "low": -0.38,
+     "high": 1.55,
+     "text": "Likely between -0.4 and 1.6 stars."
+    },
+    "complaints": 11,
+    "how_sure": {
+     "level": "fair",
+     "label": "Fair",
+     "n": 11,
+     "unit": "reviews",
+     "shops_agreeing": 3,
+     "shops_total": 4,
+     "counted_all": false,
+     "caveat": null,
+     "sentence": "Fair evidence: 11 complaints about waiting at 4 shops."
+    },
+    "shops_with_gap": 1,
+    "shops_read": 6,
+    "gap_sentence": "1 of the 6 shops we read draws repeat complaints about waiting.",
+    "praise_lift": 0.17,
+    "praise_range": {
+     "low": -0.0,
+     "high": 0.33,
+     "text": "Likely between -0.0 and 0.3 stars."
+    },
+    "praise_sentence": "Praise for waiting shows no clear link to stars.",
+    "close_call": null
+   }
+  ],
+  "no_clear_link_sentence": "No clear link to stars: waiting.",
   "not_enough_data": [
    "ordering",
    "cleanliness",
@@ -3807,6 +4273,8 @@
     ]
    }
   ],
+  "thin_under_shops": 3,
+  "late_label": "After 9 PM",
   "late_sentence": "From 9 PM to close, the 5 late shops with data run at about 64% of their own peak.",
   "late_shops": [
    {
@@ -3922,60 +4390,66 @@
   ],
   "arrivals": [
    {
-    "name": "BREW CULTURE LLC",
+    "name": "Brew Culture",
+    "name_on_license": "BREW CULTURE LLC",
     "license_start": "2026-07-01",
     "started": "Jul 2026",
-    "address": "4100 NE SURBER DR",
+    "address": "4100 NE Surber Dr",
     "zip": "98105",
     "on_maps": false,
     "status_text": "Not on Maps yet",
     "matched_shop": null
    },
    {
-    "name": "THE ALLEY UW",
+    "name": "The Alley UW",
+    "name_on_license": "THE ALLEY UW",
     "license_start": "2026-05-25",
     "started": "May 2026",
-    "address": "4515 BROOKLYN AVE NE",
+    "address": "4515 Brooklyn Ave NE",
     "zip": "98105",
     "on_maps": true,
     "status_text": "On Google Maps",
     "matched_shop": "The Alley UW"
    },
    {
-    "name": "MOKA & CO",
+    "name": "Moka & Co",
+    "name_on_license": "MOKA & CO",
     "license_start": "2026-01-25",
     "started": "Jan 2026",
-    "address": "4316 BROOKLYN AVE NE",
+    "address": "4316 Brooklyn Ave NE",
     "zip": "98105",
     "on_maps": false,
     "status_text": "Not on Maps yet",
     "matched_shop": null
    },
    {
-    "name": "MUDDY WATERS UNIVERSITY",
+    "name": "Muddy Waters University",
+    "name_on_license": "MUDDY WATERS UNIVERSITY",
     "license_start": "2025-10-20",
     "started": "Oct 2025",
-    "address": "1116 NE 47TH ST",
+    "address": "1116 NE 47th St",
     "zip": "98105",
     "on_maps": false,
     "status_text": "Not on Maps yet",
     "matched_shop": null
    },
    {
-    "name": "MINA'S MATCHA",
+    "name": "Mina's Matcha",
+    "name_on_license": "MINA'S MATCHA",
     "license_start": "2025-09-04",
     "started": "Sep 2025",
-    "address": "5200 ROOSEVELT WAY NE # A",
+    "address": "5200 Roosevelt Way NE # A",
     "zip": "98105",
     "on_maps": false,
     "status_text": "Not on Maps yet",
     "matched_shop": null
    },
    {
-    "name": "JOE & THE JUICE",
+    "name": "Joe & The Juice",
+    "name_on_license": "JOE & THE JUICE",
     "license_start": "2025-07-28",
     "started": "Jul 2025",
-    "address": "2642 NE UNIVERSITY VILLAGE ST",
+    "address": "2642 NE University Village St",
     "zip": "98105",
     "on_maps": false,
     "status_text": "Not on Maps yet",
@@ -4901,12 +5375,12 @@
   ],
   "cost": {
    "available": true,
-   "label": "Estimated cost per run at API prices, before thinking tokens",
+   "label": "Estimated cost per run at API prices, not counting thinking",
    "note": "What Claude's steps would cost at list prices for one clean run, each step asked once. Tokens are estimated from the length of the text. Thinking is billed as output and is not counted, so a real run costs more.",
    "lines": [
     {
      "step": "Finding new openings in the news",
-     "model": "claude-sonnet-5-5",
+     "model": "Claude Sonnet 5.5",
      "calls": 1,
      "input_tokens": 1289,
      "output_tokens": 53,
@@ -4914,7 +5388,7 @@
     },
     {
      "step": "Reading menu pages",
-     "model": "claude-sonnet-5-5",
+     "model": "Claude Sonnet 5.5",
      "calls": 6,
      "input_tokens": 18342,
      "output_tokens": 1101,
@@ -4922,7 +5396,7 @@
     },
     {
      "step": "Sorting reviews by topic",
-     "model": "claude-sonnet-5-5",
+     "model": "Claude Sonnet 5.5",
      "calls": 6,
      "input_tokens": 43215,
      "output_tokens": 31928,
@@ -4930,7 +5404,7 @@
     },
     {
      "step": "Reading the market",
-     "model": "claude-sonnet-5-5",
+     "model": "Claude Sonnet 5.5",
      "calls": 1,
      "input_tokens": 8303,
      "output_tokens": 2515,
@@ -4938,7 +5412,7 @@
     },
     {
      "step": "Proposing hunches",
-     "model": "claude-opus-5-5",
+     "model": "Claude Opus 5.5",
      "calls": 1,
      "input_tokens": 12644,
      "output_tokens": 724,
@@ -4946,7 +5420,7 @@
     },
     {
      "step": "Ruling on the hunches",
-     "model": "claude-opus-5-5",
+     "model": "Claude Opus 5.5",
      "calls": 1,
      "input_tokens": 3561,
      "output_tokens": 294,
@@ -4954,7 +5428,7 @@
     },
     {
      "step": "Planning this week",
-     "model": "claude-opus-5-5",
+     "model": "Claude Opus 5.5",
      "calls": 1,
      "input_tokens": 3230,
      "output_tokens": 778,
@@ -4962,7 +5436,7 @@
     },
     {
      "step": "Writing the plan",
-     "model": "claude-opus-5-5",
+     "model": "Claude Opus 5.5",
      "calls": 1,
      "input_tokens": 17136,
      "output_tokens": 1929,
@@ -4970,7 +5444,7 @@
     },
     {
      "step": "Writing the report in plain words",
-     "model": "claude-opus-5-5",
+     "model": "Claude Opus 5.5",
      "calls": 1,
      "input_tokens": 22730,
      "output_tokens": 1451,
@@ -4985,6 +5459,7 @@
  "this_week": {
   "label": "Week of Dec 13, 2026, from the sample",
   "date_range": "Dec 13 to Dec 19, 2026",
+  "calendar_range": "Dec 12, 2026 to Jan 4, 2027",
   "calendar": [
    {
     "date": "Dec 12 to 18",
@@ -5346,9 +5821,11 @@
    "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
    "Fix first: a complaint goes with 0.5 fewer stars or more, at 2 or more shops.",
    "Must match: the same loss of stars, with repeat complaints at fewer shops.",
+   "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
    "A topic needs 10 complaints before we estimate what it costs.",
    "Star ranges come from 1,000 resamples of the reviews.",
-   "Groups use an adjusted rating: stars pulled toward the area average, with the weight of 20 reviews.",
+   "Each shop shows its Google rating. Groups use that rating adjusted for how many reviews it has.",
+   "The adjustment pulls a rating toward the area average, with the weight of 20 reviews.",
    "Claude sorted each review by topic. Python did all the counting.",
    "A frequent complaint means at least 3 in 10 comments on that topic are negative.",
    "Typical means the middle value: half the shops are above it and half below.",

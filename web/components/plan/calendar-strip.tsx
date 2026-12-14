@@ -36,8 +36,8 @@ export function CalendarStrip({
                 <Icon aria-hidden="true" className="size-4" strokeWidth={2} />
                 {up ? "Likely helps sales" : "Likely hurts sales or margins"}
               </p>
-              <p className="mt-1">
-                <a href={item.source.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-9 items-center gap-1.5 text-small text-ink-muted">
+              <p>
+                <a href={item.source.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-1.5 text-small text-ink-muted">
                   {item.source.title}
                   <ExternalLink aria-hidden="true" className="size-3.5" />
                   <span className="sr-only">(opens in a new tab)</span>

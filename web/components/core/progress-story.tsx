@@ -44,12 +44,14 @@ export function ProgressStory({
           Start a report with a business idea and a neighborhood.
         </EmptyState>
       ) : (
-        <p className="mt-1 text-ink-muted">
-          {allDone ? `All ${steps.length} steps are done.` : `Step ${Math.min(current + 1, steps.length)} of ${steps.length}.`}
+        <p className="mt-1 text-ink-muted" role="status">
+          {allDone ? `All ${steps.length} steps are done.` : `Step ${Math.min(current + 1, steps.length)} of ${steps.length}`}
+          {allDone ? null : <span className="sr-only">: {steps[Math.min(current, steps.length - 1)]}</span>}
+          {allDone ? null : "."}
         </p>
       )}
       {status === "ready" && steps.length > 0 ? (
-        <ol className="mt-4" aria-live="polite">
+        <ol className="mt-4">
           {steps.map((step, i) => {
             const done = i < current;
             const now = i === current;

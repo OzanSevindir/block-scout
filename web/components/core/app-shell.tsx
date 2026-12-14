@@ -28,7 +28,7 @@ export function TopNav({
 } & StateProps) {
   return (
     <header className="border-b border-rule bg-paper">
-      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center gap-x-8 px-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-8 px-4 sm:px-6">
         <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em]">
           Block Scout
         </Link>
@@ -57,7 +57,7 @@ export function TopNav({
                       href={s.href}
                       aria-current={here ? "page" : undefined}
                       className={cx(
-                        "flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors duration-150 sm:min-h-14",
+                        "flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2 sm:min-h-14",
                         here ? "border-ink font-medium text-ink" : "border-transparent text-ink-muted hover:text-ink",
                       )}
                     >
@@ -91,14 +91,14 @@ export function SampleBanner({
   if (status === "loading")
     return (
       <div className="border-b border-rule bg-sunk">
-        <div className="mx-auto w-full max-w-[1120px] px-4 py-3 sm:px-6" role="status" aria-label="Loading the sample note">
+        <div className="mx-auto w-full max-w-page px-4 py-3 sm:px-6" role="status" aria-label="Loading the sample note">
           <Skeleton className="h-4 w-3/5 bg-paper" />
         </div>
       </div>
     );
   return (
     <aside aria-label="About this report" className="border-b border-rule bg-sunk">
-      <p className="mx-auto w-full max-w-[1120px] px-4 py-3 text-small sm:px-6">
+      <p className="mx-auto w-full max-w-page px-4 py-3 text-small sm:px-6">
         {status === "error" ? (
           <span>We could not tell which report this is. Reload the page before you rely on it.</span>
         ) : status === "empty" ? (
@@ -134,11 +134,11 @@ export function AppShell({
       </a>
       <TopNav current={current} />
       {banner}
-      <main id="main" className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <main id="main" className="mx-auto w-full max-w-page flex-1 px-4 py-8 sm:px-6 sm:py-12">
         {children}
       </main>
       <footer className="border-t border-rule">
-        <p className="mx-auto w-full max-w-[1120px] px-4 py-6 text-small text-ink-muted sm:px-6">
+        <p className="mx-auto w-full max-w-page px-4 py-6 text-small text-ink-muted sm:px-6">
           Block Scout reads public listings and reviews. A snapshot, not an endorsement or criticism.
         </p>
       </footer>

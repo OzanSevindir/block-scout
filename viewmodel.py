@@ -46,6 +46,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 import analyze as engine  # noqa: E402  (pure Python: the same rules the signals were computed with)
+import area as area_layer  # noqa: E402  (the City's neighborhood layer in data/: the outline the area was drawn from)
 import facts as fact_book  # noqa: E402  (pure Python: every number the report can state, by name)
 import money as ledger  # noqa: E402  (pure Python: the money check; "money" here is the dollar formatter)
 DISCLAIMER = "Based on public reviews. A snapshot, not an endorsement or criticism."
@@ -64,6 +65,7 @@ Direction = Literal["up", "down"]
 Level = Literal["strong", "fair", "thin"]
 Status = Literal["unusual_dip", "possible_dip", "steady", "quiet"]
 StakeCode = Literal["fix_first", "must_match", "low_stakes"]
+StakeShown = Literal["fix_first", "must_match", "low_stakes", "no_clear_link"]
 MoneyState = Literal["ok", "add_rent", "no_margin", "missing_inputs"]
 MoneyOrigin = Literal["run", "law", "sources", "assumption", "yours"]
 
@@ -223,10 +225,13 @@ class Rival(Model):
     group: Optional[Group]
     name: str
     stars: Optional[float]
-    adjusted_stars: Optional[float] = Field(description="Stars pulled toward the area average with the weight of 20 reviews. Groups use this.")
+    adjusted_stars: Optional[float] = Field(description="The Google rating adjusted for how many reviews it has: pulled toward the area "
+                                                        "average with the weight of 20 reviews. Groups use this; it is shown in "
+                                                        "the proof drawer, never in place of the Google rating.")
     reviews: Optional[int] = Field(description="Number of Google reviews.")
     price: Optional[str] = Field(description="Null when no price was found.")
     open_late: Optional[bool] = Field(description="Open past 10 PM at least one night a week.")
+    hours_text: Optional[str] = Field(description='Ready to show: "Open past 10 PM" or "Closes by 10 PM". Null when hours are not posted.')
     lat: Optional[float]
     lon: Optional[float]
     distance_miles: Optional[float] = Field(description="Straight-line miles from the area's center.")
@@ -309,6 +314,8 @@ class Caption(Model):
 class ThisWeek(Model):
     label: str = Field(description='Names the week the data is from, e.g. "Week of Dec 12, 2026, from the sample".')
     date_range: str
+    calendar_range: Optional[str] = Field(description='The true span of the calendar\'s events, first start to last end, '
+                                                      'e.g. "Dec 12, 2026 to Jan 4, 2027". Null with no events.')
     calendar: list[CalendarItem]
     alerts: list[Alert]
     captions: list[Caption]
@@ -324,7 +331,7 @@ class StarRange(Model):
 class StakeLine(Model):
     """One topic: what a complaint about it goes with in stars, and how many shops here draw repeat complaints."""
     topic: str
-    group: StakeCode
+    group: StakeShown = Field(description="no_clear_link: the likely range of the loss reaches zero, so the topic is in no group.")
     sentence: str = Field(description='e.g. "A taste complaint goes with about 1.1 fewer stars."')
     stars_lost: float = Field(description="Stars a review with this complaint falls short by, next to the same shop's other reviews.")
     range: StarRange
@@ -357,7 +364,11 @@ class StarsAtStake(Model):
     """What costs stars: the three groups, the topics with too little data, and gaps in what shops offer."""
     summary: str
     caution: str
+    range_note: str = Field(description="How to read a bar and its bracket, with how often the range holds.")
     groups: list[StakeGroup] = Field(description="Always three, in order: fix_first, must_match, low_stakes.")
+    no_clear_link: list[StakeLine] = Field(description="Topics that would be Fix first or Must match by their estimate, but whose "
+                                                       "likely range reaches zero. Shown on one muted line, in no group.")
+    no_clear_link_sentence: Optional[str] = Field(description='e.g. "No clear link to stars: waiting."')
     not_enough_data: list[str] = Field(description="Topics with fewer than 10 complaints: no estimate.")
     not_enough_sentence: Optional[str]
     supply_gaps: list[SupplyGap]
@@ -398,6 +409,8 @@ class BusyHours(Model):
     shops_with_data: int
     shops_total: int
     days: list[BusyDay] = Field(description="Monday to Sunday: the market strip.")
+    thin_under_shops: int = Field(description="An hour that rests on fewer shops than this is marked thin on the strip.")
+    late_label: str = Field(description='The late check\'s row label, e.g. "After 9 PM".')
     late_sentence: Optional[str]
     late_shops: list[LateShop]
     sources: list[DataSource]
@@ -423,7 +436,8 @@ class Features(Model):
 
 
 class NewArrival(Model):
-    name: str = Field(description="Trade name, as written on the license.")
+    name: str = Field(description="Trade name as shown: title case when the license holds it in capitals, no company suffix.")
+    name_on_license: str = Field(description="Trade name, as written on the license.")
     license_start: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     started: str = Field(description='Ready to show, e.g. "Jul 2026".')
     address: Optional[str]
@@ -552,7 +566,7 @@ class Hunch(Model):
 
 class CostLine(Model):
     step: str
-    model: str
+    model: str = Field(description='The model in words, e.g. "Claude Opus 5.5".')
     calls: int
     input_tokens: int
     output_tokens: int
@@ -562,7 +576,7 @@ class CostLine(Model):
 class CostReceipt(Model):
     """What a run like this would cost at API list prices. An estimate of cost per run, never money spent."""
     available: bool
-    label: str = Field(description='Always "Estimated cost per run at API prices".')
+    label: str = Field(description='Always "Estimated cost per run at API prices, not counting thinking".')
     note: str
     lines: list[CostLine]
     input_tokens: int
@@ -583,6 +597,12 @@ class VerdictClause(Model):
     facts: list[FactRef]
 
 
+class Geometry(Model):
+    """A neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude]."""
+    type: Literal["MultiPolygon"]
+    coordinates: list[list[list[list[float]]]]
+
+
 class AreaView(Model):
     """How the area was drawn: the neighborhood's polygon with a small buffer, or a radius when there is no polygon."""
     kind: Literal["polygon", "radius"]
@@ -593,6 +613,8 @@ class AreaView(Model):
     on_boundary_streets: list[str]
     source: Optional[SourceLink]
     source_date: Optional[str]
+    outline: Optional[Geometry] = Field(description="The polygon the area was drawn from (before the buffer), for the map. "
+                                                    "Null when the area is a radius.")
 
 
 class PageProof(Model):
@@ -642,7 +664,9 @@ class ReportView(Model):
     verdict: Verdict
     verdict_sentence: str
     verdict_clauses: list[VerdictClause] = Field(description="The verdict in parts, each with its facts and whether to commit or test.")
-    confidence_words: str
+    confidence_level: Level = Field(description="How sure the verdict is, in the report's one vocabulary: the weakest "
+                                                "evidence its clauses rest on, never above the plan's own confidence.")
+    confidence_label: str = Field(description='"Strong", "Fair" or "Thin".')
     confidence_reason: str
     reasons: list[Reason] = Field(min_length=3, max_length=3)
     recipe: list[RecipeStep] = Field(min_length=3, max_length=5)
@@ -1567,17 +1591,32 @@ def verdict_block(f: Facts, w: Words) -> dict:
                 "go_with_twist": "Yes, if you compete on " + " and ".join(t for t in twists if t) + "."
                                  if any(twists) else "Yes, with a clear specialty.",
                 "no_go": "Not yet. The shops here already cover what customers ask for."}[verdict]
-    conf = (f.strat.get("confidence") or "").lower()
+    clauses = verdict_clauses(f, w)
+    level = verdict_level(f, clauses)
     return {
         "question": w.get("question", default=f"Should I open a {f.concept} shop in {f.area}?"),
         "verdict": verdict,
         "verdict_sentence": w.get("verdict_sentence", default=sentence),
-        "verdict_clauses": verdict_clauses(f, w),
-        "confidence_words": w.get("confidence_words", default={"high": "Confident", "medium": "Fairly confident",
-                                                               "low": "Not very confident"}.get(conf, "Fairly confident")),
-        "confidence_reason": w.get("confidence_reason", default=f"We read {f.reviews_read} reviews, from {f.shops_read} "
-                                                                f"of the {f.shops_total} shops here."),
+        "verdict_clauses": clauses,
+        "confidence_level": level, "confidence_label": level.capitalize(),
+        "confidence_reason": w.get("confidence_reason", default=f"We read {f.reviews_read} reviews from {f.shops_read} "
+                                                                f"of the {f.shops_total} shops."),
     }
+
+
+LEVEL_ORDER = ("thin", "fair", "strong")
+PLAN_CONFIDENCE = {"high": "strong", "medium": "fair", "low": "thin"}
+
+
+def verdict_level(f: Facts, clauses: list[VerdictClause]) -> str:
+    """How sure the verdict is, in the same words as every other claim: the weakest evidence fact its clauses cite,
+    and never above the plan's own confidence. Context facts (totals, denominators) do not count."""
+    known = fact_book.by_id(fact_table(f))
+    cited = [c.how_sure for clause in clauses for c in clause.facts
+             if c.how_sure and (known.get(c.id) or {}).get("role") != "context"]
+    plan = PLAN_CONFIDENCE.get((f.strat.get("confidence") or "").lower())
+    levels = cited + ([plan] if plan else [])
+    return min(levels, key=LEVEL_ORDER.index) if levels else "fair"
 
 
 def verdict_clauses(f: Facts, w: Words) -> list[VerdictClause]:
@@ -1604,11 +1643,26 @@ def area_drawn(f: Facts) -> AreaView:
                     "for shops on its boundary streets.")
     else:
         sentence = f"The area is every listed shop within {a.get('radius_miles') or engine.area_radius():g} mile of the middle of the shops."
+    used = (a.get("features") or [{}])[0]
     return AreaView(kind="polygon" if a.get("kind") == "polygon" else "radius", name=a.get("name") or f.area, sentence=sentence,
                     buffer_miles=a.get("buffer_miles"), radius_miles=a.get("radius_miles"),
                     on_boundary_streets=a.get("on_boundary_streets") or [],
                     source=SourceLink(title=src["title"], url=src["url"]) if src.get("url") else None,
-                    source_date=src.get("downloaded"))
+                    source_date=src.get("downloaded"),
+                    outline=outline(used.get("name") or a.get("name"), used.get("type")) if a.get("kind") == "polygon" else None)
+
+
+COORD_DECIMALS = 5      # about one metre: the layer in data/ is already simplified to about ten
+
+
+def outline(name: str | None, kind: str | None = None) -> Optional[Geometry]:
+    """The polygon of the neighborhood called name, from the trimmed City layer in data/ (the one analyze drew the
+    area from). kind ("CRA" or "CNTR") picks that feature type. None when the layer has no such neighborhood."""
+    shape = area_layer.shape(name, kind=kind)
+    if not shape:
+        return None
+    return Geometry(type="MultiPolygon", coordinates=[[[[round(lng, COORD_DECIMALS), round(lat, COORD_DECIMALS)] for lat, lng in ring]
+                                                       for ring in poly] for poly in shape["polygons"]])
 
 
 def reason_words(f: Facts, about: str | list[str], proof: Proof) -> dict:
@@ -1782,10 +1836,10 @@ def rival_groups(f: Facts) -> list[RivalGroup]:
         return []
     n = half_up(n)
     text = {
-        "strong_popular": ("Popular and well rated", f"An adjusted rating of {stars} or more, and at least the typical {n} reviews."),
-        "loved_small": ("Well rated, less known", f"An adjusted rating of {stars} or more, with fewer reviews than the typical {n}."),
-        "busy_slipping": ("Well known, rated below typical", f"At least the typical {n} reviews, with an adjusted rating under {stars}."),
-        "struggling": ("Less known, rated below typical", f"Fewer reviews than the typical {n}, and an adjusted rating under {stars}."),
+        "strong_popular": ("Popular and well rated", f"Rated {stars} or higher, with at least the typical {n} reviews."),
+        "loved_small": ("Well rated, less known", f"Rated {stars} or higher, with fewer reviews than the typical {n}."),
+        "busy_slipping": ("Well known, rated below typical", f"At least the typical {n} reviews, and rated under {stars}."),
+        "struggling": ("Less known, rated below typical", f"Fewer reviews than the typical {n}, and rated under {stars}."),
     }
     counts = {g: sum(1 for p in f.universe if GROUPS.get(p.get("quadrant")) == g) for g in GROUP_ORDER}
     return [RivalGroup(group=g, label=text[g][0], meaning=text[g][1], count=counts[g]) for g in GROUP_ORDER]
@@ -1897,6 +1951,7 @@ def rivals(f: Facts, w: Words) -> list[Rival]:
             adjusted_stars=p.get("shrunk_rating"),
             reviews=p.get("review_count"), price=price,
             open_late=(name in late) if p.get("hours_week") else None,
+            hours_text=(f"Open past {LATE_HOUR}" if name in late else f"Closes by {LATE_HOUR}") if p.get("hours_week") else None,
             lat=round(here[0], 6) if here else None, lon=round(here[1], 6) if here else None,
             distance_miles=miles, distance_text=distance_text(miles),
             depth="read" if prof else "map_only", reviews_read=an.get("reviews_analyzed") or 0,
@@ -1996,6 +2051,7 @@ def customers(f: Facts, w: Words) -> Customers:
 
 
 STAKE_GROUPS = {"Fix first": "fix_first", "Must match": "must_match", "Low stakes": "low_stakes"}
+NO_CLEAR_LINK = "No clear link to stars"
 STAKE_TEXT = {
     "fix_first": ("Fix first", "A complaint here goes with a real loss of stars, and shops here draw repeat complaints."),
     "must_match": ("Must match", "A complaint here goes with a real loss of stars, but shops here mostly get it right."),
@@ -2035,7 +2091,10 @@ def stars_at_stake(f: Facts) -> StarsAtStake:
             praise = (f"Praise for {short} goes with about {lift:.1f} more stars." if lift_range["low"] > 0
                       else f"Praise for {short} shows no clear link to stars.")
         moves_to = sorted({STAKE_TEXT[STAKE_GROUPS[g]][0] for g in changes.values() if g in STAKE_GROUPS})
-        groups[code].append(StakeLine(
+        # "a real loss of stars" cannot be said of a loss whose likely range reaches zero: such a topic is in no group
+        if code != "low_stakes" and row["stars_lost_range_90"]["low"] <= 0:
+            code, moves_to = "no_clear_link", []            # in no group, so no cut-off can move it to another
+        groups.setdefault(code, []).append(StakeLine(
             topic=short, group=code, sentence=stake_sentence(short, row),
             stars_lost=row["stars_lost"], range=star_range(row["stars_lost_range_90"]), complaints=row["complaints"],
             how_sure=sure(f.claims.get(f"stake:{row['theme']}")) or sure_of_count(row["complaints"]),
@@ -2045,6 +2104,7 @@ def stars_at_stake(f: Facts) -> StarsAtStake:
             praise_lift=lift, praise_range=star_range(lift_range) if lift_range else None, praise_sentence=praise,
             close_call=f"A close call: a slightly different cut-off would make this {' or '.join(moves_to)}." if moves_to else None))
     need = (f.at_stake.get("settings") or {}).get("min_mentions")
+    unclear = groups.pop("no_clear_link", [])
     gaps = []
     if "hours:late_night" in f.supply:
         g = f.supply["hours:late_night"]
@@ -2055,12 +2115,19 @@ def stars_at_stake(f: Facts) -> StarsAtStake:
         summary=(f"From all {f.at_stake.get('tagged_reviews', f.reviews_read)} reviews we read at {f.at_stake.get('shops', f.shops_read)} "
                  "shops, comparing each shop with itself."),
         caution="This shows what goes together in reviews. It does not prove that a fix adds stars.",
+        range_note="The bar is the estimate. The bracket is its likely range, 9 times in 10.",
         groups=[StakeGroup(group=code, label=STAKE_TEXT[code][0], meaning=STAKE_TEXT[code][1], topics=groups[code])
                 for code in STAKE_TEXT],
+        no_clear_link=unclear,
+        no_clear_link_sentence=f"{NO_CLEAR_LINK}: {', '.join(x.topic for x in unclear)}." if unclear else None,
         not_enough_data=not_enough,
         not_enough_sentence=(f"Fewer than {need} complaints each, too few to estimate: {', '.join(not_enough)}."
                              if not_enough and need else None),
         supply_gaps=gaps)
+
+
+FAIR_SHOPS = 3                                             # the how-sure rule: 3 shops agreeing is Fair, fewer is Thin
+LATE_LABEL = f"After {engine.extras.LATE_FROM - 12} PM"     # the late check runs from 9 PM to close
 
 
 DAY_NAMES = {"monday": "Monday", "tuesday": "Tuesday", "wednesday": "Wednesday", "thursday": "Thursday",
@@ -2084,6 +2151,7 @@ def busy_hours(f: Facts) -> BusyHours:
     with_data, total = b.get("shops_with_data") or 0, b.get("shops_in_area") or f.shops_total
     if not with_data:
         return BusyHours(available=False, note=note, shops_with_data=0, shops_total=total, days=[], late_sentence=None, late_shops=[],
+                         thin_under_shops=FAIR_SHOPS, late_label=LATE_LABEL,
                          summary=NOT_COLLECTED if not b else f"Google showed busy hours for none of the {total} shops.",
                          sources=sources if b else [])
     days = []
@@ -2099,6 +2167,7 @@ def busy_hours(f: Facts) -> BusyHours:
                   for x in late.get("shops") or []]
     return BusyHours(
         available=True, note=note, shops_with_data=with_data, shops_total=total, days=days,
+        thin_under_shops=FAIR_SHOPS, late_label=LATE_LABEL,
         summary=f"Google shows busy hours for {with_data} of the {total} shops.",
         late_sentence=(f"From 9 PM to close, the {len(late_shops)} late shops with data run at about {late['average']}% of their own peak."
                        if late_shops and late.get("average") is not None else None),
@@ -2140,8 +2209,10 @@ def new_arrivals(f: Facts) -> NewArrivals:
     if not x:
         return NewArrivals(available=False, summary=NOT_COLLECTED, note=note, match_note=match_note, since=None, zips=[],
                            arrivals=[], sources=[])
-    rows = [NewArrival(name=r["trade_name"], license_start=r["license_start_date"],
-                       started=f"{as_date(r['license_start_date']):%b %Y}", address=r.get("street_address"), zip=r.get("zip"),
+    shown = engine.extras.shown_name
+    rows = [NewArrival(name=shown(r["trade_name"]) or r["trade_name"], name_on_license=r["trade_name"],
+                       license_start=r["license_start_date"], started=f"{as_date(r['license_start_date']):%b %Y}",
+                       address=shown(r.get("street_address"), drop_suffix=False), zip=r.get("zip"),
                        on_maps=r["on_maps"], status_text="On Google Maps" if r["on_maps"] else "Not on Maps yet",
                        matched_shop=r.get("matched_shop")) for r in x.get("arrivals") or []]
     since, on = as_date(x.get("since")), sum(r.on_maps for r in rows)
@@ -2282,9 +2353,10 @@ def money_check(f: Facts, tip: PriceTip | None, busy: BusyHours) -> MoneyCheck:
 
 
 def this_week(f: Facts, w: Words) -> ThisWeek:
-    calendar = []
+    calendar, span = [], []
     for ev in sorted((e for e in f.sig.get("calendar_next_30d") or [] if e.get("source_url") and as_date(e.get("start"))),
                      key=lambda e: e["start"]):
+        span += [as_date(ev["start"]), as_date(ev.get("end")) or as_date(ev["start"])]
         default = f"{ev['name']}. {cap(shorten(plain_words((ev.get('demand_effect') or '').replace(':', ',', 1))))}."
         calendar.append(CalendarItem(
             date=date_span(as_date(ev["start"]), as_date(ev.get("end"))),
@@ -2316,7 +2388,9 @@ def this_week(f: Facts, w: Words) -> ThisWeek:
             caption=m["promo_copy"], sign=m.get("in_store_sign") or "",
             when=w.get("this_week", "captions", key, "when", default=shorten(pretty_dates(m.get("when") or "This week")).rstrip("."))))
     label = f"Week of {md(f.today)}, {f.today.year}" + (", from the sample" if f.from_sample else "")
+    first, last = (min(span), max(span)) if span else (None, None)
     return ThisWeek(label=label, date_range=f"{md(f.today)} to {md(f.today + timedelta(days=6))}, {(f.today + timedelta(days=6)).year}",
+                    calendar_range=(f"{md(first)}, {first.year}" + ("" if first == last else f" to {md(last)}, {last.year}")) if span else None,
                     calendar=calendar, alerts=alerts, captions=captions)
 
 
@@ -2339,6 +2413,7 @@ def stake_notes(f: Facts) -> list[str]:
         "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
         f"Fix first: a complaint goes with {cfg['stake_min_stars']} fewer stars or more, at {shops} or more shops.",
         "Must match: the same loss of stars, with repeat complaints at fewer shops.",
+        "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
         f"A topic needs {cfg['min_mentions']} complaints before we estimate what it costs.",
         f"Star ranges come from {cfg['bootstrap_resamples']:,} resamples of the reviews.",
     ]
@@ -2374,7 +2449,8 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
            *([f"We check {f.shops_read} shops for dips, so a possible dip somewhere is expected by chance.",
               "Only an unusual dip raises an alert."] if f.watch else []),
            *stake_notes(f),
-           f"Groups use an adjusted rating: stars pulled toward the area average, with the weight of {rule.SHRINK_REVIEWS} reviews."]
+           "Each shop shows its Google rating. Groups use that rating adjusted for how many reviews it has.",
+           f"The adjustment pulls a rating toward the area average, with the weight of {rule.SHRINK_REVIEWS} reviews."]
           if months else []),
         *([STALE_NOTE] if f.stale else []),
         "Claude sorted each review by topic. Python did all the counting.",
@@ -2416,7 +2492,15 @@ COST_STEPS = {"coming_soon": "Finding new openings in the news", "menu": "Readin
               "tagging": "Sorting reviews by topic", "analysis": "Reading the market", "hunches": "Proposing hunches",
               "judge": "Ruling on the hunches", "strategy": "Writing the plan", "moves": "Planning this week",
               "write_plain": "Writing the report in plain words"}
-COST_LABEL = "Estimated cost per run at API prices, before thinking tokens"
+COST_LABEL = "Estimated cost per run at API prices, not counting thinking"
+MODEL_ID = re.compile(r"^claude-([a-z]+)-(\d+)-(\d+)")
+
+
+def model_name(model_id: str | None) -> str:
+    """ "claude-opus-5-5" -> "Claude Opus 5.5". An id in another shape is shown as it is."""
+    m = MODEL_ID.match(model_id or "")
+    return f"Claude {m.group(1).capitalize()} {m.group(2)}.{m.group(3)}" if m else (model_id or "Not recorded")
+
 HOW_STEPS = [
     "Python lists the shops, reads their reviews and counts everything.",
     "Claude sorts each review by topic and proposes hunches about this market.",
@@ -2453,7 +2537,7 @@ def hunches(f: Facts) -> list[Hunch]:
 
 def how_it_works(f: Facts) -> HowItWorks:
     receipt = f.doc.get("cost_receipt") or {}
-    lines = [CostLine(step=COST_STEPS.get(r["stage"], cap(r["stage"].replace("_", " "))), model=r["model"], calls=r["calls"],
+    lines = [CostLine(step=COST_STEPS.get(r["stage"], cap(r["stage"].replace("_", " "))), model=model_name(r["model"]), calls=r["calls"],
                       input_tokens=r["input_tokens"], output_tokens=r["output_tokens"], cost_usd=r.get("cost_usd"))
              for r in receipt.get("stages") or []]
     note = ("What Claude's steps would cost at list prices for one clean run, each step asked once. "
@@ -2710,7 +2794,7 @@ def render_text(view: ReportView) -> str:
     for c in view.verdict_clauses:
         add(f"    [{c.stance}] {c.text}  ({', '.join(f'{x.id} = {x.text}' for x in c.facts)})")
     add(f"Area: {view.area_drawn.sentence}")
-    add(f"Confidence: {view.confidence_words}. {view.confidence_reason}")
+    add(f"How sure: {view.confidence_label}. {view.confidence_reason}")
     add("\nWHY (3 reasons)")
     for i, r in enumerate(view.reasons, 1):
         add(f"  {i}. {r.headline}")

@@ -9,7 +9,8 @@ import { report, where } from "@/lib/sample";
 import type { Excerpt, HowSure, Rival } from "@/lib/report";
 import { DEFAULT_WEIGHTS, rank, type MeasureRow, type Weights } from "@/lib/rank";
 import { SampleBanner, TopNav } from "@/components/core/app-shell";
-import { HowSureChip, StatChip, StatusBadge } from "@/components/core/chips";
+import { StatChip, StatusBadge } from "@/components/core/chips";
+import { HowSureChip } from "@/components/core/how-sure-chip";
 import { PriceTip } from "@/components/core/price-tip";
 import { BUILD_STEPS, ProgressStory } from "@/components/core/progress-story";
 import { ProofDrawer, SourceList } from "@/components/core/proof-drawer";
@@ -112,7 +113,6 @@ export function ComponentGallery() {
   const fair = r.reasons[0].proof.how_sure as HowSure;
   const thin = (r.customers.wishes[0]?.how_sure ?? r.customers.complaints.map((c) => c.proof.how_sure).find((h) => h?.level === "thin")) as HowSure;
   const who = r.customers.who_comes[0];
-  const hood = where.neighborhoods.find((n) => n.name === r.area_drawn.name) ?? null;
   const points: MapPoint[] = [
     ...r.rivals.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: x.depth === "read" ? ("read" as const) : ("listed" as const) })),
     ...r.also_nearby.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: "nearby" as const })),
@@ -330,9 +330,9 @@ export function ComponentGallery() {
 
       {/* ------------------------------------------------------------ Market */}
       <Family id="market" title="Market" lead="Where the shops are, what they charge, when they are busy and who is new." index={["MapPanel", "PriceBars", "BusyHoursStrip", "NewArrivals"]}>
-        <Specimen name="MapPanel" what="MapLibre GL on free OpenStreetMap-based tiles, no token. It draws the neighborhood outline the report uses as its area and every listed shop. If the street map cannot load, the same outline and points are drawn plainly." states={three((s) => <MapPanel label={mapLabel} points={s === "empty" ? [] : points} outline={s === "empty" ? null : hood?.geometry} status={s} onRetry={retry} heightClass="h-56" />)}>
+        <Specimen name="MapPanel" what="MapLibre GL on free OpenStreetMap-based tiles, no token. It draws the neighborhood outline the report uses as its area and every listed shop. If the street map cannot load, the same outline and points are drawn plainly." states={three((s) => <MapPanel label={mapLabel} points={s === "empty" ? [] : points} outline={s === "empty" ? null : r.area_drawn.outline} status={s} onRetry={retry} heightClass="h-56" />)}>
           <Sheet as="div">
-            <MapPanel label={mapLabel} points={points} outline={hood?.geometry} />
+            <MapPanel label={mapLabel} points={points} outline={r.area_drawn.outline} />
             <MapLegend items={["read", "listed", "nearby", "outline"]} />
             <p className="mt-2 text-small text-ink-muted">{r.area_drawn.sentence}</p>
           </Sheet>
@@ -378,7 +378,7 @@ export function ComponentGallery() {
         </Specimen>
 
         <Specimen name="CalendarStrip" what="Dated events near the shop from public calendars, each saying whether it likely helps or hurts sales, in words and with an arrow." states={three((s) => <CalendarStrip items={s === "empty" ? [] : r.this_week.calendar} status={s} onRetry={retry} />, <CalendarStrip rangeLabel={LONG_LINE} items={[{ ...r.this_week.calendar[0], date: LONG_WORD, what: LONG_LINE, source: { ...r.this_week.calendar[0].source, title: LONG_NAME } }]} />)}>
-          <CalendarStrip items={r.this_week.calendar} />
+          <CalendarStrip items={r.this_week.calendar} rangeLabel={r.this_week.calendar_range ?? undefined} />
         </Specimen>
 
         <Specimen name="CaptionCard and InStoreSign" what="Copy the owner can post as it is, and the sign for the counter, each with a copy button that says when it worked. Neither ever names a rival.">

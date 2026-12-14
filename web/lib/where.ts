@@ -86,7 +86,7 @@ export interface WhereNeighborhood {
   shops: WhereShop[];
 }
 /**
- * The neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].
+ * A neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].
  */
 export interface Geometry {
   type: "MultiPolygon";
@@ -161,15 +161,23 @@ export interface WhereScores {
 }
 export interface Stability {
   /**
-   * Share of random weightings in which the neighborhood lands in the top 2.
+   * Share of random slider mixes in which the neighborhood lands in the top 2.
    */
   share: number;
   times: number;
   draws: number;
   /**
-   * Ready to show, e.g. "Top 2 in 7 of 10 weightings".
+   * Ready to show, e.g. "Top 2 in 7 of 10 slider mixes".
    */
   text: string;
+  /**
+   * The share in tenths, halves up: the 7 in the text. For the ten marks.
+   */
+  tenths: number;
+  /**
+   * For the tooltip: how many random mixes of the three sliders were tried, and how many it led.
+   */
+  detail: string;
 }
 /**
  * How the neighborhood was searched, and whether its count is complete.
@@ -267,7 +275,7 @@ export interface DataSource {
 export interface CostReceipt {
   available: boolean;
   /**
-   * Always "Estimated cost per run at API prices".
+   * Always "Estimated cost per run at API prices, not counting thinking".
    */
   label: string;
   note: string;
@@ -278,6 +286,9 @@ export interface CostReceipt {
 }
 export interface CostLine {
   step: string;
+  /**
+   * The model in words, e.g. "Claude Opus 5.5".
+   */
   model: string;
   calls: number;
   input_tokens: number;

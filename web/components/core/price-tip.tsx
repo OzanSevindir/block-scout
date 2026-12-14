@@ -1,7 +1,7 @@
 // What to charge: the tip in one sentence, the prices it rests on, what could be off, and what to do.
 import type { PriceTip as Tip } from "@/lib/report";
-import { HowSureChip } from "@/components/core/chips";
-import { SourceList } from "@/components/core/proof-drawer";
+import { HowSureChip } from "@/components/core/how-sure-chip";
+import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 import { PriceBars } from "@/components/market/price-bars";
 
@@ -31,12 +31,9 @@ export function PriceTip({ tip, status = "ready", onRetry }: { tip: Tip | null }
         <p className="label">To do</p>
         <p>{tip.to_do}</p>
       </div>
-      <details className="group ruled">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center py-2 font-medium [&::-webkit-details-marker]:hidden">
-          <span className="link">Where these prices come from</span>
-        </summary>
-        <SourceList sources={tip.rival_prices.map((p) => p.source)} className="drawer-body" />
-      </details>
+      <Disclosure label="Where these prices come from">
+        <SourceList sources={tip.rival_prices.map((p) => p.source)} />
+      </Disclosure>
     </Sheet>
   );
 }

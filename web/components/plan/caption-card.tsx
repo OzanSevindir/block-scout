@@ -9,6 +9,7 @@ import { buttonSecondary, Sheet, stateView, type StateProps } from "@/components
 function CopyButton({ text, what }: { text: string; what: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   return (
+    <>
     <button
       type="button"
       className={buttonSecondary}
@@ -23,8 +24,14 @@ function CopyButton({ text, what }: { text: string; what: string }) {
       }}
     >
       {state === "copied" ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
-      <span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Could not copy. Select the text instead" : `Copy the ${what}`}</span>
+      {/* the button keeps one name; what happened is said beside it */}
+      <span>{state === "copied" ? "Copied" : `Copy the ${what}`}</span>
     </button>
+    {state === "failed" ? <span className="ml-3 text-small text-complaint">Could not copy. Select the text instead.</span> : null}
+    <span className="sr-only" role="status">
+      {state === "copied" ? `The ${what} is copied.` : state === "failed" ? "Could not copy. Select the text instead." : ""}
+    </span>
+    </>
   );
 }
 

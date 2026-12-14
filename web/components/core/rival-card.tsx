@@ -5,6 +5,7 @@ import { Clock, ExternalLink, Heart, MapPin, MessageCircle, Star, Tag } from "lu
 import type { NearbyShop, Rival, RivalGroup as Group } from "@/lib/report";
 import { count, oneDecimal, sentenceCase } from "@/lib/format";
 import { StatChip, StatusBadge } from "@/components/core/chips";
+import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { QuoteCard } from "@/components/core/quote-card";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
 
@@ -26,7 +27,6 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
   const read = rival.depth === "read";
   // "$6.77 (own menu)" -> the figure and the note beside it; a price in another shape is shown whole
   const price = rival.price ? (rival.price.match(/^(\$[\d.,]+)\s*(.*)$/) ?? ["", rival.price, ""]) : null;
-  const map = mapLink(rival.links);
   return (
     <Sheet as="article">
       <h3 className="text-h3 [overflow-wrap:anywhere]">{rival.name}</h3>
@@ -50,7 +50,7 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
         </li>
         <li className="inline-flex items-center gap-1.5">
           <Clock aria-hidden="true" className="size-4 text-ink-muted" strokeWidth={1.75} />
-          {rival.open_late === null ? <span className="text-ink-muted">Hours not known</span> : rival.open_late ? "Open past 10 PM" : "Closes by 10 PM"}
+          {rival.hours_text ?? <span className="text-ink-muted">Hours not known</span>}
         </li>
         {rival.distance_text ? (
           <li className="inline-flex items-center gap-1.5">
@@ -110,20 +110,42 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
               ))}
             </ul>
           ) : null}
-          {rival.window ? <p className="ruled py-3 text-small text-ink-muted">We counted {rival.window.text.charAt(0).toLowerCase() + rival.window.text.slice(1)}</p> : null}
         </>
       ) : (
         <p className="ruled mt-5 py-4 text-ink-muted">{rival.status_plain}</p>
       )}
-      {map ? (
-        <p className="ruled pt-3">
-          <a href={map.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-1.5">
-            {map.title}
-            <ExternalLink aria-hidden="true" className="size-3.5 text-ink-muted" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </p>
-      ) : null}
+      {/* the proof: which reviews were counted, the rating the groups use, and where to read the reviews */}
+      <Disclosure label="Why we say this">
+        <dl>
+          {rival.window ? (
+            <div className="ruled py-2.5">
+              <dt className="label">Reviews we counted</dt>
+              <dd className="text-ink-muted">{rival.window.text}</dd>
+            </div>
+          ) : null}
+          {rival.stars !== null ? (
+            <div className="ruled flex flex-wrap items-baseline justify-between gap-x-4 py-2.5">
+              <dt>Google rating</dt>
+              <dd className="figure">{oneDecimal(rival.stars)}</dd>
+            </div>
+          ) : null}
+          {rival.adjusted_stars !== null ? (
+            <div className="ruled py-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <dt>Rating, adjusted for how many reviews it has</dt>
+                <dd className="figure">{rival.adjusted_stars.toFixed(2)}</dd>
+              </div>
+              <p className="mt-1 text-small text-ink-muted">Its group uses this figure, so a handful of reviews cannot carry a high rating.</p>
+            </div>
+          ) : null}
+        </dl>
+        {rival.links.length > 0 ? (
+          <>
+            <p className="label mt-3">Sources</p>
+            <SourceList sources={rival.links} className="mt-1" />
+          </>
+        ) : null}
+      </Disclosure>
     </Sheet>
   );
 }
@@ -142,7 +164,7 @@ export function RivalGroup({ group, children, status = "ready", onRetry }: { gro
   return (
     <section className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-h2">{group.label}</h3>
+        <h2 className="text-h2">{group.label}</h2>
         <p className="text-ink-muted">
           <span className="figure font-medium text-ink">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
         </p>

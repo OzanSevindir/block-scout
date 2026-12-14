@@ -3,7 +3,7 @@
 import { ArrowRight, Check, FlaskConical } from "lucide-react";
 import type { FactRef, ReportView } from "@/lib/report";
 import { sentenceCase } from "@/lib/format";
-import { SureWord } from "@/components/core/chips";
+import { SureMeter, SureWord } from "@/components/core/chips";
 import { Figures } from "@/components/core/figures";
 import { buttonPrimary, Sheet, stateView, type StateProps } from "@/components/core/states";
 
@@ -26,7 +26,7 @@ export function VerdictCard({
   status = "ready",
   onRetry,
 }: {
-  view: Pick<ReportView, "question" | "verdict_sentence" | "verdict_clauses" | "confidence_words" | "confidence_reason"> | null;
+  view: Pick<ReportView, "question" | "verdict_sentence" | "verdict_clauses" | "confidence_level" | "confidence_label" | "confidence_reason"> | null;
   /** Where "See the three reasons" goes. */
   reasonsHref?: string;
 } & StateProps) {
@@ -68,9 +68,12 @@ export function VerdictCard({
           );
         })}
         <li className="ruled grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[10rem_1fr]">
-          <p className="label">How sure we are</p>
+          <p className="label">How sure</p>
           <p>
-            <span className="font-medium">{view.confidence_words}. </span>
+            <span className="mr-2 inline-flex items-center gap-2 font-medium">
+              <SureMeter level={view.confidence_level} />
+              {view.confidence_label}.
+            </span>
             {view.confidence_reason}
           </p>
         </li>

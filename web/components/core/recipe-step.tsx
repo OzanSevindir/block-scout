@@ -24,7 +24,10 @@ export function RecipeStep({
   return (
     <Sheet as="article">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted">
-        <span className="figure flex size-7 items-center justify-center rounded-full border border-rule-strong font-medium text-ink">{number}</span>
+        <span className="figure flex size-7 items-center justify-center rounded-full border border-rule-control font-medium text-ink">
+          <span className="sr-only">Step </span>
+          {number}
+        </span>
         <span className="font-medium">{TIMING[step.timing]}</span>
         {step.kind === "claude_idea" ? (
           <span className="inline-flex items-center gap-1">

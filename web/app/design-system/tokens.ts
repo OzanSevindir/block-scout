@@ -11,7 +11,8 @@ export const COLOR_ROLES: Swatch[] = [
   { token: "--ink-muted", name: "Ink, muted", value: "#57514a", use: "Reading labels and secondary lines.", contrast: "6.9:1 on paper" },
   { token: "--ink-faint", name: "Ink, faint", value: "#6b645b", use: "Dates and units only. Never a sentence.", contrast: "5.1:1 on paper" },
   { token: "--rule", name: "Rule", value: "ink at 13%", use: "The hairline between rows and round a sheet." },
-  { token: "--rule-strong", name: "Rule, strong", value: "ink at 30%", use: "Control borders and the typical-price marker." },
+  { token: "--rule-strong", name: "Rule, strong", value: "ink at 30%", use: "Frames of resting buttons and chips, and the underline of a link." },
+  { token: "--rule-control", name: "Rule, control", value: "ink at 50%", use: "An edge that carries meaning: a field, an empty mark, a missing hour (3.3:1 on the sheet)." },
   { token: "--cobalt", name: "Cobalt", value: "#1f2de6", use: "The only accent: your shop, the main action, links in focus.", contrast: "7.2:1 on paper; white on it 8.2:1" },
   { token: "--cobalt-deep", name: "Cobalt, deep", value: "#1722b8", use: "The accent under the pointer or pressed." },
   { token: "--cobalt-wash", name: "Cobalt wash", value: "#e9eafb", use: "The row or shape you picked." },
@@ -31,7 +32,7 @@ export const CHART: Swatch[] = [
   { token: "--chart-3", name: "Ochre", value: "#a16207", use: "Third category." },
   { token: "--chart-4", name: "Sky", value: "#2f7fb5", use: "Fourth category." },
   { token: "--chart-5", name: "Warm grey", value: "#57514a", use: "Fifth category, or “other”." },
-  { token: "--chart-rest", name: "Rest", value: "ink at 26%", use: "Every bar that is not the point of the chart." },
+  { token: "--chart-rest", name: "Rest", value: "ink at 50%", use: "Every bar that is not the point of the chart (3.3:1 on the sheet)." },
 ];
 
 export const SEQUENTIAL = ["#ebe7dc", "#d5cebf", "#b4ab99", "#8b8272", "#5d554a", "#2e2923"];
@@ -60,7 +61,7 @@ export const BREAKPOINTS = [
   { name: "sm", value: "640", use: "Label and value sit side by side." },
   { name: "md", value: "768", use: "Two-column lists." },
   { name: "lg", value: "1024", use: "Cards pair up; the money check splits in two." },
-  { name: "xl", value: "1280", use: "Content stops growing at 1120." },
+  { name: "xl", value: "1280", use: "The page column stops growing." },
 ];
 
 export const MOTION = [

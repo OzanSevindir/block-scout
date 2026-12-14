@@ -344,6 +344,39 @@ def _iso(yyyymmdd: str | None) -> str | None:
     return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
 
 
+# License names on screen: a trade name the City holds in capitals is shown in title case, without a company
+# suffix. These short words stay in capitals (a university, compass points on street names, a few initialisms).
+COMPANY_SUFFIXES = ("LLC", "L.L.C.", "L.L.C", "INC", "INC.", "CORP", "CORP.", "CORPORATION", "LTD", "LTD.", "PLLC", "LLP")
+KEEP_CAPITALS = ("UW", "USA", "US", "NE", "NW", "SE", "SW", "N", "S", "E", "W", "BBQ", "NYC", "II", "III", "IV")
+
+
+def _shown_word(word: str) -> str:
+    """One word of a name held in capitals: a known short word stays as it is, the rest get one capital."""
+    bare = word.strip(".,")
+    if bare in KEEP_CAPITALS or bare in COMPANY_SUFFIXES or not any(c.isalpha() for c in word):
+        return word
+    lowered, done = [], False
+    for c in word.lower():                       # "MINA'S" -> "Mina's", "(THE" -> "(The", "47TH" -> "47th"
+        lowered.append(c.upper() if c.isalpha() and not done else c)
+        done = done or c.isalnum()
+    return "".join(lowered)
+
+
+def shown_name(name: str | None, drop_suffix: bool = True) -> str | None:
+    """A license's trade name or street address as the report shows it: without a company suffix (LLC, Inc), and in
+    title case when the City holds it in capitals. Short words in KEEP_CAPITALS (UW, NE) stay in capitals,
+    and a name that is not all capitals keeps its own casing. Display only: matching uses the name as written."""
+    words = (name or "").split()
+    while drop_suffix and len(words) > 1 and words[-1].upper().strip(",") in COMPANY_SUFFIXES:
+        words.pop()
+        words[-1] = words[-1].rstrip(",")
+    if not words:
+        return None
+    if any(c.islower() for w in words for c in w):
+        return " ".join(words)
+    return " ".join("-".join(_shown_word(part) for part in w.split("-")) for w in words)
+
+
 def new_arrivals(licenses: dict | None, universe: list[dict], today: date) -> dict:
     """New business licenses for drink shops in the area's ZIP codes, newest first, each matched to the map."""
     rows = []

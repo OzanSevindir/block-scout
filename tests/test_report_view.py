@@ -76,6 +76,9 @@ MAY_BE_EMPTY = [
     (r"\.supply_gaps\[\d+\]\.proof\.excerpts$", "a count from posted hours has no review to quote"),
     (r"\.topics\[\d+\]\.(praise_lift|praise_range|praise_sentence)$", "fewer than 10 reviews praise this topic"),
     (r"\.topics\[\d+\]\.close_call$", "no threshold within 0.1 would change this topic's group"),
+    (r"\.no_clear_link\[\d+\]\.(close_call|praise_lift|praise_range|praise_sentence)$",
+     "a topic in no group has no cut-off to hinge on; praise needs 10 mentions"),
+    (r"\.stars_at_stake\.no_clear_link(_sentence)?$", "every Fix first and Must match topic has a range clear of zero"),
     (r"\.stars_at_stake\.not_enough_(data|sentence)$", "every topic has 10 or more complaints"),
     (r"\.stars_at_stake\.groups\[\d+\]\.topics$", "no topic falls in this group"),
     (r"\.(busy_hours|features)\.sources\[\d+\]\.url$", "a SerpApi lookup has no public page to link to"),
@@ -513,7 +516,9 @@ class FairEvidenceTest(Base):
                 self.assertEqual((r.adjusted_stars, r.group, r.reviews), (None, None, None), r.name)
             else:
                 self.assertLessEqual(abs(r.adjusted_stars - r.stars), 0.3, r.name)
-        self.assertIn("adjusted rating", self.view.rival_groups[0].meaning)
+        # the Google rating is what a card shows; the adjustment is explained in the notes and the proof drawer
+        self.assertNotIn("adjusted", " ".join(g.meaning for g in self.view.rival_groups))
+        self.assertTrue(any("adjusted for how many reviews it has" in n for n in self.view.proof.method_notes))
 
     def test_stale_claude_stages_are_declared(self):
         stale = [k for k in ("analysis", "strategy", "moves") if self.sample["stages"][k].get("stale")]
@@ -572,10 +577,12 @@ class BusyFeaturesArrivalsTest(Base):
         saved = self.sample["stages"]["signals"]["data"]["new_arrivals"]
         self.assertEqual((na.since, na.zips, len(na.arrivals)), (saved["since"], saved["zips"], len(saved["arrivals"])))
         self.assertEqual((na.since, na.zips), ("2025-06-13", ["98105"]))                 # 18 months back, the ZIP codes of the area's shops
-        self.assertEqual(set(vm.NewArrival.model_fields), {"name", "license_start", "started", "address", "zip", "on_maps",
-                                                           "status_text", "matched_shop"})
+        self.assertEqual(set(vm.NewArrival.model_fields), {"name", "name_on_license", "license_start", "started", "address", "zip",
+                                                           "on_maps", "status_text", "matched_shop"})
         on = [x for x in na.arrivals if x.on_maps]
-        self.assertEqual([(x.name, x.matched_shop, x.status_text) for x in on], [("THE ALLEY UW", "The Alley UW", "On Google Maps")])
+        self.assertEqual([(x.name, x.name_on_license, x.matched_shop, x.status_text) for x in on],
+                         [("The Alley UW", "THE ALLEY UW", "The Alley UW", "On Google Maps")])
+        self.assertEqual([x.name_on_license for x in na.arrivals], [x["trade_name"] for x in saved["arrivals"]])
         self.assertEqual(len(on), saved["on_maps"])
         self.assertEqual({x.status_text for x in na.arrivals if not x.on_maps}, {"Not on Maps yet"})
         self.assertEqual([x.license_start for x in na.arrivals], sorted((x.license_start for x in na.arrivals), reverse=True))
@@ -736,12 +743,63 @@ class StarsAtStakeTest(Base):
         self.assertEqual([(g.group, g.label) for g in self.k.groups],
                          [("fix_first", "Fix first"), ("must_match", "Must match"), ("low_stakes", "Low stakes")])
         saved = self.sample["stages"]["signals"]["data"]["stars_at_stake"]["groups"]
+        unclear = {x.topic for x in self.k.no_clear_link}
         self.assertEqual({g.label: sorted(x.topic for x in g.topics) for g in self.k.groups},
-                         {label: sorted(vm.SHORT[t] for t in saved[label]) for label in ("Fix first", "Must match", "Low stakes")})
+                         {label: sorted(set(vm.SHORT[t] for t in saved[label]) - unclear) for label in ("Fix first", "Must match", "Low stakes")})
         self.assertIn("taste", [x.topic for x in self.k.groups[1].topics])                    # shops here mostly get taste right
         for g in self.k.groups:
             for x in g.topics:
                 self.assertEqual(x.group, g.group)
+
+    def test_the_calendar_names_the_true_span_of_its_events(self):
+        events = [e for e in self.sample["stages"]["signals"]["data"]["calendar_next_30d"] if e.get("source_url")]
+        first, last = min(e["start"] for e in events), max(e.get("end") or e["start"] for e in events)
+        week = self.view.this_week
+        self.assertEqual(week.calendar_range, f"{vm.md(vm.as_date(first))}, {first[:4]} to {vm.md(vm.as_date(last))}, {last[:4]}")
+        self.assertNotEqual(week.calendar_range, week.date_range)                # the events run past the week itself
+
+    def test_the_verdict_uses_the_how_sure_words(self):
+        """R3b: one certainty vocabulary. The verdict is as sure as the weakest evidence its clauses rest on."""
+        self.assertEqual((self.view.confidence_level, self.view.confidence_label), ("fair", "Fair"))
+        self.assertNotIn("confidence_words", self.data)
+        self.assertNotIn("onfident", json.dumps(self.data))
+        cited = [f.how_sure for c in self.view.verdict_clauses for f in c.facts if f.how_sure]
+        self.assertIn(self.view.confidence_level, cited)
+        facts = vm.Facts(self.sample, from_sample=True)
+        thin = [vm.VerdictClause(text="x", stance="test", stance_label="Test first",
+                                 facts=[vm.FactRef(id="taste_stars_lost", text="1", meaning="m", how_sure="thin")])]
+        self.assertEqual(vm.verdict_level(facts, thin), "thin")
+        strong = [vm.VerdictClause(text="x", stance="commit", stance_label="Do it",
+                                   facts=[vm.FactRef(id="late_weeknight", text="3", meaning="m", how_sure="strong")])]
+        self.assertEqual(vm.verdict_level(facts, strong), "fair")              # never above the plan's own "medium"
+
+    def test_the_area_outline_is_the_neighborhood_polygon(self):
+        """R3b: the report carries the outline its area was drawn from, so the map needs nothing else."""
+        import area
+        o = self.view.area_drawn.outline
+        self.assertEqual(o.type, "MultiPolygon")
+        ring = o.coordinates[0][0]
+        self.assertGreater(len(ring), 20)
+        self.assertEqual(ring[0], ring[-1])                                    # closed
+        self.assertTrue(all(-123 < lng < -122 and 47 < lat < 48 for lng, lat in ring))     # GeoJSON order: lng, lat
+        shape = area.shape("University District", kind="CRA")
+        c = self.view.area_center
+        self.assertTrue(area.inside(shape["polygons"], c.lat, c.lon))
+        self.assertLess(len(json.dumps(self.data["area_drawn"]["outline"])), 10_000)
+        self.assertIsNone(vm.outline("No Such Place"))
+
+    def test_a_range_that_reaches_zero_is_in_no_group(self):
+        """R3b: "a real loss of stars" cannot be said of waiting, whose likely range reaches zero."""
+        self.assertEqual([x.topic for x in self.k.no_clear_link], ["waiting"])
+        waiting = self.k.no_clear_link[0]
+        self.assertEqual((waiting.group, waiting.close_call), ("no_clear_link", None))
+        self.assertLessEqual(waiting.range.low, 0)
+        self.assertIn("no clear link", waiting.sentence)
+        self.assertEqual(self.k.no_clear_link_sentence, "No clear link to stars: waiting.")
+        for g in self.k.groups[:2]:                               # Fix first and Must match hold only clear losses
+            for x in g.topics:
+                self.assertGreater(x.range.low, 0, x.topic)
+        self.assertNotIn("waiting", self.lines)
 
     def test_the_groups_follow_the_rule(self):
         cfg = self.sample["stages"]["signals"]["data"]["stars_at_stake"]["settings"]
@@ -772,7 +830,7 @@ class StarsAtStakeTest(Base):
                 self.assertRegex(x.sentence, r"goes with about \d\.\d fewer stars\.$")
         self.assertIsNone(taste.close_call)                       # no nearby threshold changes its group
         self.assertIsNotNone(self.lines["service"].close_call)    # with a gap threshold 0.1 higher it would be Must match
-        self.assertIn("no clear link", self.lines["waiting"].sentence)
+        self.assertIn("no clear link", self.k.no_clear_link[0].sentence)
 
     def test_topics_with_too_few_complaints_get_no_estimate(self):
         saved = self.sample["stages"]["signals"]["data"]["stars_at_stake"]["groups"]["Not enough data"]
@@ -829,7 +887,7 @@ class PlainCopySlotsTest(Base):
         self.assertEqual(numbers["who_regulars_share"], f"{round(regulars['share'] * 100)} of every 100")
         self.assertEqual(numbers["uw_winter_break_days"], "16")
         self.assertEqual(self.view.confidence_reason,
-                         f"We read {numbers['reviews_read']} reviews, from {numbers['shops_read']} of the {numbers['shops_in_area']} shops here.")
+                         f"We read {numbers['reviews_read']} reviews from {numbers['shops_read']} of the {numbers['shops_in_area']} shops.")
         self.assertNotIn("{", json.dumps([t for _, t in vm.copy_strings(self.data)]))      # no slot left unfilled
 
     def test_a_typed_digit_fails_the_export_check(self):

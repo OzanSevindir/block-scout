@@ -42,6 +42,7 @@
      "type": "string"
     },
     "model": {
+     "description": "The model in words, e.g. \"Claude Opus 5.5\".",
      "title": "Model",
      "type": "string"
     },
@@ -89,7 +90,7 @@
      "type": "boolean"
     },
     "label": {
-     "description": "Always \"Estimated cost per run at API prices\".",
+     "description": "Always \"Estimated cost per run at API prices, not counting thinking\".",
      "title": "Label",
      "type": "string"
     },
@@ -217,7 +218,7 @@
   },
   "Geometry": {
    "additionalProperties": false,
-   "description": "The neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].",
+   "description": "A neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].",
    "properties": {
     "type": {
      "const": "MultiPolygon",
@@ -419,7 +420,7 @@
    "additionalProperties": false,
    "properties": {
     "share": {
-     "description": "Share of random weightings in which the neighborhood lands in the top 2.",
+     "description": "Share of random slider mixes in which the neighborhood lands in the top 2.",
      "title": "Share",
      "type": "number"
     },
@@ -432,8 +433,20 @@
      "type": "integer"
     },
     "text": {
-     "description": "Ready to show, e.g. \"Top 2 in 7 of 10 weightings\".",
+     "description": "Ready to show, e.g. \"Top 2 in 7 of 10 slider mixes\".",
      "title": "Text",
+     "type": "string"
+    },
+    "tenths": {
+     "description": "The share in tenths, halves up: the 7 in the text. For the ten marks.",
+     "maximum": 10,
+     "minimum": 0,
+     "title": "Tenths",
+     "type": "integer"
+    },
+    "detail": {
+     "description": "For the tooltip: how many random mixes of the three sliders were tried, and how many it led.",
+     "title": "Detail",
      "type": "string"
     }
    },
@@ -441,7 +454,9 @@
     "share",
     "times",
     "draws",
-    "text"
+    "text",
+    "tenths",
+    "detail"
    ],
    "title": "Stability",
    "type": "object"

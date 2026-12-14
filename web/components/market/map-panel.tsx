@@ -5,7 +5,7 @@
 // neighborhood shapes shaded by score. If the map cannot start (no WebGL, tiles unreachable), the same
 // outline and points are drawn as a plain diagram, so the panel never sits empty.
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Geometry } from "@/lib/where";
+import type { Geometry } from "@/lib/report";
 import { cx } from "@/lib/format";
 import { EmptyState, ErrorState, Skeleton, type StateProps } from "@/components/core/states";
 
@@ -45,8 +45,19 @@ function bounds(points: MapPoint[], shapes: MapShape[], outline?: Geometry | nul
   return w > e ? null : ([w, s, e, n] as [number, number, number, number]);
 }
 
+/** Width over height of a box of longitudes and latitudes as it looks on the ground. */
+export function boxAspect([w, s, e, n]: [number, number, number, number]): number {
+  const k = Math.cos((((s + n) / 2) * Math.PI) / 180);
+  return ((e - w) * k || 0.01) / (n - s || 0.01);
+}
+
+/** The box that holds every shape, or null with none: what a map of them opens fitted to. */
+export function shapesBox(shapes: { geometry: Geometry }[]): [number, number, number, number] | null {
+  return bounds([], shapes as MapShape[], null);
+}
+
 /** The same picture without tiles: outline, shapes and points on the sheet. */
-function StaticMap({ points, shapes, outline, box }: { points: MapPoint[]; shapes: MapShape[]; outline?: Geometry | null; box: [number, number, number, number] }) {
+function StaticMap({ points, shapes, outline, box, label }: { points: MapPoint[]; shapes: MapShape[]; outline?: Geometry | null; box: [number, number, number, number]; label: string }) {
   const [w, s, e, n] = box;
   const k = Math.cos((((s + n) / 2) * Math.PI) / 180); // one degree of longitude is shorter than one of latitude
   const pad = 0.06;
@@ -57,14 +68,21 @@ function StaticMap({ points, shapes, outline, box }: { points: MapPoint[]; shape
   const path = (g: Geometry) =>
     g.coordinates.map((poly) => poly.map((ring) => "M" + ring.map(([lon, lat]) => `${x(lon).toFixed(1)},${y(lat).toFixed(1)}`).join("L") + "Z").join("")).join("");
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
       <defs>
         <pattern id="map-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="8" stroke={INK} strokeOpacity="0.3" strokeWidth="2" />
+          <line x1="0" y1="0" x2="0" y2="8" stroke={INK} strokeOpacity="0.5" strokeWidth="2" />
         </pattern>
       </defs>
       {shapes.map((sh) => (
-        <path key={sh.name} d={path(sh.geometry)} fill={sh.step ? SEQ[sh.step - 1] : "url(#map-hatch)"} stroke={sh.selected ? COBALT : INK} strokeWidth={sh.selected ? 5 : 1.5} strokeOpacity={sh.selected ? 1 : 0.55} fillRule="evenodd" />
+        <path key={sh.name} d={path(sh.geometry)} fill={sh.step ? SEQ[sh.step - 1] : "url(#map-hatch)"} stroke={INK} strokeWidth={1.5} strokeOpacity={0.55} fillRule="evenodd" />
+      ))}
+      {/* the picked shape: cobalt on a light casing, so the line shows on the darkest fill too */}
+      {shapes.filter((sh) => sh.selected).map((sh) => (
+        <g key={sh.name} fill="none" fillRule="evenodd">
+          <path d={path(sh.geometry)} stroke={SHEET} strokeWidth={9} />
+          <path d={path(sh.geometry)} stroke={COBALT} strokeWidth={5} />
+        </g>
       ))}
       {outline ? <path d={path(outline)} fill="none" stroke={INK} strokeWidth="2.5" strokeDasharray="10 7" fillRule="evenodd" /> : null}
       {points.map((p) => (
@@ -81,6 +99,9 @@ export function MapPanel({
   label,
   onSelectShape,
   heightClass = "h-[340px] sm:h-[420px]",
+  aspect,
+  maxHeight = 620,
+  bare = false,
   status = "ready",
   onRetry,
 }: {
@@ -92,9 +113,17 @@ export function MapPanel({
   label: string;
   onSelectShape?: (name: string) => void;
   heightClass?: string;
+  /** Width over height. When set, the panel takes this shape (no taller than maxHeight) in place of heightClass,
+   *  so a tall area is not shown as a wide strip with the region around it. */
+  aspect?: number;
+  maxHeight?: number;
+  /** Inside a sheet: the empty and error states get no frame of their own. */
+  bare?: boolean;
 } & StateProps) {
   const holder = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"starting" | "live" | "plain">("starting");
+  const [near, setNear] = useState(false);
   const box = useMemo(() => bounds(points, shapes, outline), [points, shapes, outline]);
   const shapesKey = JSON.stringify(shapes.map((s) => [s.name, s.step, !!s.selected]));
   const select = useRef(onSelectShape);
@@ -104,8 +133,21 @@ export function MapPanel({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapRef = useRef<any>(null);
 
+  // the map library is fetched when the panel nears the screen, not with the page
   useEffect(() => {
-    if (status !== "ready" || !box || !holder.current) return;
+    const el = frame.current;
+    if (!el || near) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const t = window.setTimeout(() => setNear(true), 0);
+      return () => window.clearTimeout(t);
+    }
+    const seen = new IntersectionObserver((entries) => entries.some((x) => x.isIntersecting) && setNear(true), { rootMargin: "600px" });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [near, status]);
+
+  useEffect(() => {
+    if (status !== "ready" || !box || !holder.current || !near) return;
     let gone = false;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let map: any = null;
@@ -121,7 +163,7 @@ export function MapPanel({
           container: holder.current,
           style: STYLE_URL,
           bounds: [[box[0], box[1]], [box[2], box[3]]],
-          fitBoundsOptions: { padding: 28 },
+          fitBoundsOptions: { padding: 36 },
           attributionControl: { compact: true },
           cooperativeGestures: true, // a page scroll never gets trapped in the map
         });
@@ -166,7 +208,10 @@ export function MapPanel({
             map.addImage("hatch", hatch);
             map.addLayer({ id: "shapes-hatch", type: "fill", source: "shapes", filter: ["==", ["get", "step"], 0], paint: { "fill-pattern": "hatch" } });
           }
-          map.addLayer({ id: "shapes-line", type: "line", source: "shapes", paint: { "line-color": ["case", ["get", "selected"], COBALT, INK], "line-width": ["case", ["get", "selected"], 3.5, 1], "line-opacity": ["case", ["get", "selected"], 1, 0.6] } });
+          map.addLayer({ id: "shapes-line", type: "line", source: "shapes", filter: ["!", ["get", "selected"]], paint: { "line-color": INK, "line-width": 1, "line-opacity": 0.6 } });
+          // the picked shape: cobalt on a light casing, so the line shows on the darkest fill too
+          map.addLayer({ id: "shapes-picked-casing", type: "line", source: "shapes", filter: ["get", "selected"], paint: { "line-color": SHEET, "line-width": 6.5 } });
+          map.addLayer({ id: "shapes-picked", type: "line", source: "shapes", filter: ["get", "selected"], paint: { "line-color": COBALT, "line-width": 3.5 } });
           if (outline) {
             map.addSource("outline", { type: "geojson", data: feature(outline, {}) });
             map.addLayer({ id: "outline-line", type: "line", source: "outline", paint: { "line-color": INK, "line-width": 2, "line-dasharray": [3, 2] } });
@@ -181,7 +226,9 @@ export function MapPanel({
             const name = ev.features?.[0]?.properties?.name;
             if (name) select.current?.(name);
           });
-          map.on("click", "points-dot", (ev: { features?: { properties?: { name?: string }; geometry: { coordinates: [number, number] } }[] }) => {
+          // a finger-sized target round each dot: the dot stays small, the tap area does not
+          map.addLayer({ id: "points-hit", type: "circle", source: "points", paint: { "circle-radius": 22, "circle-opacity": 0 } });
+          map.on("click", "points-hit", (ev: { features?: { properties?: { name?: string }; geometry: { coordinates: [number, number] } }[] }) => {
             const f = ev.features?.[0];
             if (!f?.properties?.name) return;
             const node = document.createElement("p");
@@ -204,7 +251,7 @@ export function MapPanel({
     };
     // the map is built once per data set; a change of selection only repaints (below)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status, box?.join(","), points.length, shapes.length, !!outline]);
+  }, [status, near, box?.join(","), points.length, shapes.length, !!outline]);
 
   useEffect(() => {
     const src = mapRef.current?.getSource?.("shapes");
@@ -215,29 +262,33 @@ export function MapPanel({
 
   if (status === "loading")
     return (
-      <div role="status" aria-label={`Loading the map. ${label}`} className={cx("overflow-hidden rounded-panel border border-rule", heightClass)}>
+      <div role="status" className={cx("overflow-hidden rounded-panel border border-rule", heightClass)}>
+        <span className="sr-only">Loading the map. {label}</span>
         <Skeleton className="h-full w-full rounded-none" />
       </div>
     );
   if (status === "error")
     return (
-      <ErrorState title="We could not load the map." onRetry={onRetry}>
+      <ErrorState bare={bare} title="We could not load the map." onRetry={onRetry}>
         The shops are still listed below. Try again to see them on the map.
       </ErrorState>
     );
   if (status === "empty" || !box)
     return (
-      <EmptyState title="Nothing to put on the map yet">The map fills in once the search has listed shops with a location.</EmptyState>
+      <EmptyState bare={bare} title="Nothing to put on the map yet">The map fills in once the search has listed shops with a location.</EmptyState>
     );
+  // with an aspect the panel is as wide as it can be without growing taller than maxHeight
+  const shaped = aspect ? { aspectRatio: String(aspect), width: `min(100%, ${Math.round(maxHeight * aspect)}px)` } : undefined;
   return (
     <figure className="min-w-0">
-      <div role="img" aria-label={label} className={cx("relative overflow-hidden rounded-panel border border-rule bg-sunk", heightClass)}>
+      {/* a group, not an image: the live map keeps its own zoom buttons and links, each with its own name */}
+      <div ref={frame} role="group" aria-label={label} style={shaped} className={cx("relative overflow-hidden rounded-panel border border-rule bg-sunk", aspect ? "" : heightClass)}>
         {mode !== "live" ? (
           <div className="absolute inset-0 p-2">
-            <StaticMap points={points} shapes={shapes} outline={outline} box={box} />
+            <StaticMap points={points} shapes={shapes} outline={outline} box={box} label={label} />
           </div>
         ) : null}
-        <div className={cx("absolute inset-0", mode !== "live" && "pointer-events-none opacity-0")}>
+        <div className={cx("absolute inset-0", mode !== "live" && "pointer-events-none opacity-0")} inert={mode !== "live"}>
           <div ref={holder} className="h-full w-full" />
         </div>
       </div>
@@ -253,7 +304,7 @@ export function MapLegend({ items }: { items: ("read" | "listed" | "nearby" | "o
   const mark = {
     read: <span className="size-3 rounded-full bg-ink" />,
     listed: <span className="size-3 rounded-full border-2 border-ink bg-sheet" />,
-    nearby: <span className="size-3 rounded-full border-2 border-dashed border-ink-faint bg-sheet" />,
+    nearby: <span className="size-3 rounded-full border-2 border-dashed border-ink-muted bg-sheet" />,
     outline: <span className="h-0 w-5 border-t-2 border-dashed border-ink" />,
   };
   const word = { read: "We read its reviews", listed: "On the map only", nearby: "Just outside the area", outline: "The area's edge" };

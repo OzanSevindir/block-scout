@@ -1,9 +1,10 @@
 // "Why we say this": the proof behind a claim, one tap away and opened in place.
 // A native <details>, so it works without script, with the keyboard, and when printed.
+import type { ReactNode } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import type { DataSource, Proof, SourceLink } from "@/lib/report";
 import { cx, dayLabel } from "@/lib/format";
-import { HowSureChip } from "@/components/core/chips";
+import { HowSureChip } from "@/components/core/how-sure-chip";
 import { QuoteCard } from "@/components/core/quote-card";
 import { EmptyState, ErrorState, SkeletonBlock, type StateProps } from "@/components/core/states";
 
@@ -35,21 +36,44 @@ export function SourceList({
         const title = "title" in s ? s.title : s.name;
         const fetched = "fetched_at" in s ? dayLabel(s.fetched_at) : null;
         return (
-          <li key={`${title}-${i}`} className="ruled flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
+          <li key={`${title}-${i}`} className="ruled flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
             {s.url ? (
-              <a href={s.url} target="_blank" rel="noreferrer" className="link inline-flex min-w-0 items-baseline gap-1.5 [overflow-wrap:anywhere]">
+              <a href={s.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 min-w-0 items-center gap-1.5 py-1.5 [overflow-wrap:anywhere]">
                 {title}
-                <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 translate-y-0.5 text-ink-muted" />
+                <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 text-ink-muted" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             ) : (
-              <span className="min-w-0 [overflow-wrap:anywhere]">{title}</span>
+              <span className="min-w-0 py-2.5 [overflow-wrap:anywhere]">{title}</span>
             )}
             {fetched ? <span className="text-small text-ink-faint">Fetched {fetched}</span> : null}
           </li>
         );
       })}
     </ul>
+  );
+}
+
+/** A line that opens in place to show more. One look for every disclosure: an underlined label and a chevron. */
+export function Disclosure({
+  label,
+  children,
+  defaultOpen = false,
+  className,
+}: {
+  label: ReactNode;
+  children: ReactNode;
+  defaultOpen?: boolean;
+  className?: string;
+}) {
+  return (
+    <details open={defaultOpen} className={cx("group ruled min-w-0", className)}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 font-medium [&::-webkit-details-marker]:hidden">
+        <span className="link">{label}</span>
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-ink-muted transition-transform duration-(--duration-base) ease-expo group-open:rotate-180" />
+      </summary>
+      <div className="drawer-body pb-2">{children}</div>
+    </details>
   );
 }
 
@@ -68,12 +92,7 @@ export function ProofDrawer({
 } & StateProps) {
   const firstRange = proof?.counts.find((c) => c.range)?.range?.text ?? null;
   return (
-    <details open={defaultOpen} className={cx("group ruled min-w-0", className)}>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 font-medium [&::-webkit-details-marker]:hidden">
-        <span className="link">{label}</span>
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-ink-muted transition-transform duration-200 ease-expo group-open:rotate-180" />
-      </summary>
-      <div className="drawer-body pb-2">
+    <Disclosure label={label} defaultOpen={defaultOpen} className={className}>
         {status === "loading" ? (
           <SkeletonBlock lines={3} label="the proof" />
         ) : status === "error" ? (
@@ -109,7 +128,6 @@ export function ProofDrawer({
             ) : null}
           </>
         )}
-      </div>
-    </details>
+    </Disclosure>
   );
 }

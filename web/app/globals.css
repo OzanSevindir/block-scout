@@ -15,8 +15,9 @@
   --ink-muted: #57514a; /* reading labels (6.9:1 on paper) */
   --ink-faint: #6b645b; /* dates and units only (5.1:1 on paper) */
   --rule: color-mix(in oklab, var(--ink) 13%, transparent); /* hairlines between rows */
-  --rule-strong: color-mix(in oklab, var(--ink) 30%, transparent); /* control borders, the "typical" marker */
-  --cobalt: #1f2de6; /* the only accent: your shop, the main action, links, focus (7.2:1 on paper) */
+  --rule-strong: color-mix(in oklab, var(--ink) 30%, transparent); /* frames of resting chips and buttons, underlines */
+  --rule-control: color-mix(in oklab, var(--ink) 50%, transparent); /* edges that carry meaning: a field, an empty mark (3.3:1 on the sheet) */
+  --cobalt: #1f2de6; /* the only accent: your shop, the main action, focus (7.2:1 on paper). Links are ink, underlined */
   --cobalt-deep: #1722b8; /* the accent pressed or hovered */
   --cobalt-wash: #e9eafb; /* a selected row or cell */
   --on-cobalt: #ffffff;
@@ -60,7 +61,7 @@
   --chart-3: #a16207; /* ochre */
   --chart-4: #2f7fb5; /* sky */
   --chart-5: #57514a; /* warm grey */
-  --chart-rest: color-mix(in oklab, var(--ink) 26%, transparent); /* every other bar */
+  --chart-rest: color-mix(in oklab, var(--ink) 50%, transparent); /* every other bar (3.3:1 on the sheet) */
   --seq-1: #ebe7dc; /* quietest hour, lowest score */
   --seq-2: #d5cebf;
   --seq-3: #b4ab99;
@@ -101,7 +102,7 @@
   --accent-foreground: var(--ink);
   --destructive: var(--complaint);
   --border: var(--rule);
-  --input: var(--rule-strong);
+  --input: var(--rule-control);
   --ring: var(--cobalt);
 }
 
@@ -133,6 +134,7 @@
   --color-ink-faint: var(--ink-faint);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
+  --color-rule-control: var(--rule-control);
   --color-cobalt: var(--cobalt);
   --color-cobalt-deep: var(--cobalt-deep);
   --color-cobalt-wash: var(--cobalt-wash);
@@ -201,7 +203,9 @@
   --breakpoint-sm: 40rem; /* 640: a large phone turned, two columns start */
   --breakpoint-md: 48rem; /* 768: tablet */
   --breakpoint-lg: 64rem; /* 1024: laptop, the side column appears */
-  --breakpoint-xl: 80rem; /* 1280: the content stops growing at 1120 */
+  --breakpoint-xl: 80rem; /* 1280: the content stops growing */
+  --container-page: 80rem; /* the page column: max-w-page */
+  --container-prose: 45rem; /* a reading column: max-w-prose-page */
 }
 
 @layer base {
@@ -287,7 +291,7 @@
     background-image: repeating-linear-gradient(
       135deg,
       transparent 0 5px,
-      color-mix(in oklab, var(--sheet) 72%, transparent) 5px 8px
+      var(--sheet) 5px 8px
     );
   }
   /* loading: a quiet well where the content will be */
@@ -303,8 +307,10 @@
       background-color var(--duration-quick) var(--ease-standard),
       border-color var(--duration-quick) var(--ease-standard);
   }
-  .press:hover {
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    .press:hover {
+      transform: translateY(-1px);
+    }
   }
   .press:active {
     transform: translateY(1px);
@@ -357,13 +363,36 @@ details[open] > .drawer-body {
   }
 }
 
-/* MapLibre's own controls, in the sheet's ink */
+/* MapLibre's own controls and popup, in the sheet's ink and at a size a finger can hit */
 .maplibregl-ctrl-attrib {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
 }
 .maplibregl-ctrl-group {
   border-radius: var(--radius-control) !important;
   box-shadow: none !important;
+  border: 1px solid var(--rule-control);
+}
+.maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+}
+.maplibregl-ctrl-group button:focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--cobalt);
+  outline-offset: -2px;
+}
+.maplibregl-canvas:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -3px;
+}
+.maplibregl-popup-content {
+  background: var(--sheet);
   border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-overlay);
+  padding: 8px 12px;
+}
+.maplibregl-popup-tip {
+  display: none;
 }

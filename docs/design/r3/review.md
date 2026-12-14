@@ -129,7 +129,7 @@ a long scroll away (F3, fixed). A first-time owner met "Python" (F4, fixed), "Re
 
 ## Not checked
 
-- **The audit's code-level scan.** Its five scores (accessibility, performance, theming, responsive design,
+- **The audit's code-level scan** (not run in R3; run in R3b, see the section below). In R3 its five scores (accessibility, performance, theming, responsive design,
   implementation integrity) were never produced. Not audited: ARIA on the popover chip, the drawers, the
   sortable table, the sliders and the map; a full Tab walk; touch-target sizes across the page; re-renders and
   bundle size; hard-coded colours outside the tokens.
@@ -144,6 +144,50 @@ a long scroll away (F3, fixed). A first-time owner met "Python" (F4, fixed), "Re
 What was measured by hand in R3: contrast for every text token on paper, sheet and sunk (5.1:1 or better; cobalt
 7.2:1 on paper, white on cobalt 8.2:1; semantic text on its tint 6.3:1 or better), and no sideways page scroll at
 1440 or 390.
+
+## R3b: the code-level audit (run on Dec 14, 2026)
+
+The audit's code-level scan that never ran in R3 was run on `web/components` in R3b, from source only (no
+browser). Scores out of 4: accessibility 3, performance 3, theming 3, responsive 3, anti-patterns 3.
+It found 33 things: 2 P1, 16 P2, 15 P3. No text pairing was under 4.5:1.
+
+| # | P | Where | Finding | Outcome |
+|---|---|---|---|---|
+| 1 | P1 | MapPanel | `role="img"` wrapped the live map, hiding its zoom buttons and links from a screen reader. | Fixed: the frame is a named group; only the plain fallback drawing is an image. |
+| 2 | P1 | MoneyCheck | The number field's edge was 1.9:1 against the sheet. | Fixed: new token `--rule-control` (ink at 50%, 3.3:1), used on every field. |
+| 3 | P2 | Dots, RankStability, PriceBars, BusyHoursStrip, NeighborhoodMap | Empty marks drawn at 1.9:1 or less. | Fixed with the same token. |
+| 4 | P2 | PriceBars, StarsAtStake | Resting bars were 1.8:1 and the hatching on them close to invisible. | Fixed: `--chart-rest` is ink at 50%; hatching is drawn in the sheet's colour. |
+| 5 | P2 | BusyHoursStrip | A quiet hour read as a gap. | Fixed: every cell has an inner edge. |
+| 6 | P2 | MapPanel | The cobalt outline of the picked shape vanished on dark fills. | Fixed: a light casing under it, live and in the fallback. |
+| 7 | P2 | TopNav, MapPanel, CompareTable | Focus rings clipped by a scroller. | Fixed (inner offset on nav links and the map canvas, padding on the pinned column). |
+| 8 | P2 | MapPanel | Invisible tab stops while the map was starting. | Fixed: the hidden layer is inert. |
+| 9 | P2 | MoneyCheck | A live region on the whole results column. | Fixed: one status line says the result. |
+| 10 | P2 | ProgressStory | A live region on the whole list. | Fixed: the "Step 3 of 6" line is the status and names the step. |
+| 11 | P2 | BusyHoursStrip | `aria-pressed` on cells that are not toggles; a live readout on every hover. | Fixed: a grid with selected cells, Home and End, no live readout. |
+| 12 | P2 | CaptionCard | A live region inside the button changed its name. | Fixed: the name is fixed; a status beside it says "copied". |
+| 13 | P2 | CostReceipt, MoneyCheck | Sideways scrollers the keyboard could not scroll. | Fixed: focusable, named regions. |
+| 14 | P2 | SourceList, CalendarStrip, CompareTable | Standalone links under 44 px. | Fixed. |
+| 15 | P2 | MapPanel | Zoom buttons 29 px; shop dots 14 px. | Fixed: 44 px buttons, a 44 px tap area round each dot. Left: MapLibre's 24 px attribution toggle, whose compact layout breaks when resized. |
+| 16 | P2 | BusyHoursStrip | Cells under 24 px wide on a phone. | Fixed: the strip keeps 26 px a cell and scrolls under a pinned day column. |
+| 17 | P2 | CompareTable, CostReceipt, MoneyCheck | Tables on a phone without a pinned first column. | Fixed for the receipt and the what-if table. CompareTable gets ranked cards under 640 px in R4. |
+| 18 | P2 | several | Numbers typed in the UI ("10 PM", "After 9 PM", "9 times in 10", the three-shop cut, tenths). | Fixed: `Rival.hours_text`, `BusyHours.late_label` and `thin_under_shops`, `StarsAtStake.range_note`, `Stability.tenths` carry them. Left: "Thin: only N shops" is built from the view's own count and unit. |
+| 19 | P3 | several | Words set in mono. | Fixed. |
+| 20 | P3 | RivalGroup, StakesGroups, HowSureChip | Heading levels and unnamed sections. | Fixed. |
+| 21 | P3 | chips | Static chips shipped as client code. | Fixed: HowSureChip and the shared popover have their own files. Left for R4: BestFit sits in a client file. |
+| 22 | P3 | MapPanel | The map library loaded with the page. | Fixed: it loads when the panel nears the screen; shapes are memoized. Left: a pick resends the eight shapes. |
+| 23 | P3 | MapPanel | MapLibre's default popup, focus glow and 12 px attribution. | Fixed in the stylesheet. |
+| 24 | P3 | MapPanel | The fallback hatch was fainter than the live one. | Fixed. |
+| 25 | P3 | several | Literal durations and a literal page width. | Fixed: duration tokens, `max-w-page`. |
+| 26 | P3 | `components/ui` | The shadcn scaffolding and three packages are unused. | Left: removing packages is the owner's call, and R6's keys dialog may use them. |
+| 27 | P3 | stylesheet | A tapped button stayed lifted on touch. | Fixed. Left: the build spinner stops under reduced motion (the step line still says the state). |
+| 28 | P3 | QuoteCard, MapPanel | A framed state inside a sheet. | Fixed. |
+| 29 | P3 | PriceTip, HunchCard, MoneyCheck | Three hand-copied disclosures with no open mark. | Fixed: one `Disclosure`. Left: the ruled label row is still written out in each file. |
+| 30 | P3 | three tables | No caption. | Fixed. |
+| 31 | P3 | several | Small naming items (a bare step number, "dollars a hour", a disabled field, the same link text in every row). | Fixed. |
+| 32 | P3 | PriceBars | A delivery-app price that is also not compared showed no mark. | Fixed: it says so in words. |
+| 33 | P3 | MoneyCheck | The pinned phone summary could cover the focused field. | Fixed with a scroll margin. |
+
+Still not checked: a screen reader, a physical phone, and the browser half of the audit.
 
 ## The 78 edge findings
 

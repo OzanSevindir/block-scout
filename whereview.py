@@ -98,16 +98,15 @@ class WhereScores(Model):
 
 
 class Stability(Model):
-    share: float = Field(description="Share of random weightings in which the neighborhood lands in the top 2.")
+    share: float = Field(description="Share of random slider mixes in which the neighborhood lands in the top 2.")
     times: int
     draws: int
-    text: str = Field(description='Ready to show, e.g. "Top 2 in 7 of 10 weightings".')
+    text: str = Field(description='Ready to show, e.g. "Top 2 in 7 of 10 slider mixes".')
+    tenths: int = Field(ge=0, le=10, description="The share in tenths, halves up: the 7 in the text. For the ten marks.")
+    detail: str = Field(description="For the tooltip: how many random mixes of the three sliders were tried, and how many it led.")
 
 
-class Geometry(Model):
-    """The neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude]."""
-    type: Literal["MultiPolygon"]
-    coordinates: list[list[list[list[float]]]]
+Geometry = vm.Geometry      # one shape for both contracts: the report's area outline and a neighborhood's polygon
 
 
 class Point(Model):
@@ -209,9 +208,7 @@ def report_slug(concept: str, name: str, samples_dir: str | None = None) -> str 
 
 def geometry(layer: dict) -> Geometry:
     """The polygon the scan used, from the trimmed City layer in data/, coordinates to COORD_DECIMALS places."""
-    shape = area.shape(layer["layer_name"], kind=layer["layer_type"])
-    polys = [[[[round(lng, COORD_DECIMALS), round(lat, COORD_DECIMALS)] for lat, lng in ring] for ring in poly] for poly in shape["polygons"]]
-    return Geometry(type="MultiPolygon", coordinates=polys)
+    return vm.outline(layer["layer_name"], kind=layer["layer_type"])
 
 
 def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
@@ -245,7 +242,11 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             rank_values=values[name],
             scores=None if not x else WhereScores(total=x["total"], **x["scores"]),
             rank_default=None if not x else x["rank"],
-            stability=None if not top else Stability(share=top["share"], times=top["times"], draws=stab["draws"], text=top["copy"]),
+            stability=None if not top else Stability(
+                share=top["share"], times=top["times"], draws=stab["draws"], text=rank.stability_copy(top["share"], stab["top"]),
+                tenths=rank.tenths(top["share"]),
+                detail=(f"We tried {stab['draws']:,} random mixes of the three sliders. "
+                        f"It landed in the top {stab['top']} in {top['times']:,} of them.")),
             take=words["takes"][name], full_report_slug=report_slug(run["concept"], r.get("asked") or name, samples_dir),
             coverage=Coverage(zoom=search.get("zoom") or 0, pages=len(search.get("pages") or []),
                               shops_per_page=[p["of_kind_in_area"] for p in search.get("pages") or []], complete=bool(r["complete"]),
@@ -256,7 +257,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
     groups = [WeightGroup(id=g["id"], label=g["label"], weight_default=run["weights_default"][g["id"]],
                           measures=[ScoredMeasure(**m) for m in g["measures"]]) for g in rank.GROUPS]
     receipt = run.get("cost_receipt") or {}
-    lines = [vm.CostLine(step=vm.COST_STEPS.get(x["stage"], vm.cap(x["stage"].replace("_", " "))), model=x["model"], calls=x["calls"],
+    lines = [vm.CostLine(step=vm.COST_STEPS.get(x["stage"], vm.cap(x["stage"].replace("_", " "))), model=vm.model_name(x["model"]), calls=x["calls"],
                          input_tokens=x["input_tokens"], output_tokens=x["output_tokens"], cost_usd=x.get("cost_usd"))
              for x in receipt.get("stages") or []]
     cost_note = ("What Claude's step would cost at list prices, asked once. "
@@ -278,14 +279,15 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
             weight_shops=weight, overall=[OverallShare(id=k, count=v["count"], of=v["of"], share=v["share"]) for k, v in overall.items()],
             note="A share from few shops is pulled toward the share across all scanned shops. The table shows the raw share."),
         thin_under_shops=settings.SCAN_THIN_SHOPS,
-        stability_note=(f"Stability: across {stab['draws']:,} random weightings of the three groups, how often a neighborhood lands in the top {stab['top']}."),
+        stability_note=(f"We tried {stab['draws']:,} random mixes of the three sliders. "
+                        f"A steady neighborhood lands in the top {stab['top']} in most of them."),
         measure_notes=[
             "Typical rating: the middle shop's Google rating.",
             "Well known: more Google reviews than the typical scanned shop.",
             f"Strong leaders: well-known shops rated {settings.LEADER_MIN_RATING:g} or higher.",
             "Open late: open past 10 PM on a weeknight, of shops with posted hours.",
             f"Rated below typical: of the well-known shops, those rated under {settings.BELOW_TYPICAL_RATING:g}.",
-            f"Top {stab['top']}, of 10 weightings: how often it lands in the top {stab['top']} when the weights change.",
+            f"Top {stab['top']}, of 10 slider mixes: how often it lands in the top {stab['top']} when the sliders move.",
         ],
         best_fit=best, no_best_fit=None if best else engine.NO_BEST_FIT, limit=words["limit"],
         method_notes=[

@@ -12,7 +12,7 @@ export function Dots({ filled, total, label }: { filled: number; total: number; 
         <span
           key={i}
           aria-hidden="true"
-          className={i < filled ? "size-3.5 rounded-[3px] bg-ink" : "size-3.5 rounded-[3px] border border-rule-strong"}
+          className={i < filled ? "size-3.5 rounded-[3px] bg-ink" : "size-3.5 rounded-[3px] border border-rule-control"}
         />
       ))}
     </div>

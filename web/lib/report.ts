@@ -12,7 +12,14 @@ export interface ReportView {
    * The verdict in parts, each with its facts and whether to commit or test.
    */
   verdict_clauses: VerdictClause[];
-  confidence_words: string;
+  /**
+   * How sure the verdict is, in the report's one vocabulary: the weakest evidence its clauses rest on, never above the plan's own confidence.
+   */
+  confidence_level: "strong" | "fair" | "thin";
+  /**
+   * "Strong", "Fair" or "Thin".
+   */
+  confidence_label: string;
   confidence_reason: string;
   /**
    * @minItems 3
@@ -242,6 +249,17 @@ export interface AreaView {
   on_boundary_streets: string[];
   source: SourceLink | null;
   source_date: string | null;
+  /**
+   * The polygon the area was drawn from (before the buffer), for the map. Null when the area is a radius.
+   */
+  outline: Geometry | null;
+}
+/**
+ * A neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].
+ */
+export interface Geometry {
+  type: "MultiPolygon";
+  coordinates: number[][][][];
 }
 export interface RivalGroup {
   group: "strong_popular" | "loved_small" | "busy_slipping" | "struggling";
@@ -255,7 +273,7 @@ export interface Rival {
   name: string;
   stars: number | null;
   /**
-   * Stars pulled toward the area average with the weight of 20 reviews. Groups use this.
+   * The Google rating adjusted for how many reviews it has: pulled toward the area average with the weight of 20 reviews. Groups use this; it is shown in the proof drawer, never in place of the Google rating.
    */
   adjusted_stars: number | null;
   /**
@@ -270,6 +288,10 @@ export interface Rival {
    * Open past 10 PM at least one night a week.
    */
   open_late: boolean | null;
+  /**
+   * Ready to show: "Open past 10 PM" or "Closes by 10 PM". Null when hours are not posted.
+   */
+  hours_text: string | null;
   lat: number | null;
   lon: number | null;
   /**
@@ -431,9 +453,21 @@ export interface StarsAtStake {
   summary: string;
   caution: string;
   /**
+   * How to read a bar and its bracket, with how often the range holds.
+   */
+  range_note: string;
+  /**
    * Always three, in order: fix_first, must_match, low_stakes.
    */
   groups: StakeGroup[];
+  /**
+   * Topics that would be Fix first or Must match by their estimate, but whose likely range reaches zero. Shown on one muted line, in no group.
+   */
+  no_clear_link: StakeLine[];
+  /**
+   * e.g. "No clear link to stars: waiting."
+   */
+  no_clear_link_sentence: string | null;
   /**
    * Topics with fewer than 10 complaints: no estimate.
    */
@@ -452,7 +486,10 @@ export interface StakeGroup {
  */
 export interface StakeLine {
   topic: string;
-  group: "fix_first" | "must_match" | "low_stakes";
+  /**
+   * no_clear_link: the likely range of the loss reaches zero, so the topic is in no group.
+   */
+  group: "fix_first" | "must_match" | "low_stakes" | "no_clear_link";
   /**
    * e.g. "A taste complaint goes with about 1.1 fewer stars."
    */
@@ -513,6 +550,14 @@ export interface BusyHours {
    * Monday to Sunday: the market strip.
    */
   days: BusyDay[];
+  /**
+   * An hour that rests on fewer shops than this is marked thin on the strip.
+   */
+  thin_under_shops: number;
+  /**
+   * The late check's row label, e.g. "After 9 PM".
+   */
+  late_label: string;
   late_sentence: string | null;
   late_shops: LateShop[];
   sources: DataSource[];
@@ -618,9 +663,13 @@ export interface NewArrivals {
 }
 export interface NewArrival {
   /**
-   * Trade name, as written on the license.
+   * Trade name as shown: title case when the license holds it in capitals, no company suffix.
    */
   name: string;
+  /**
+   * Trade name, as written on the license.
+   */
+  name_on_license: string;
   license_start: string;
   /**
    * Ready to show, e.g. "Jul 2026".
@@ -794,7 +843,7 @@ export interface HowItWorks {
 export interface CostReceipt {
   available: boolean;
   /**
-   * Always "Estimated cost per run at API prices".
+   * Always "Estimated cost per run at API prices, not counting thinking".
    */
   label: string;
   note: string;
@@ -805,6 +854,9 @@ export interface CostReceipt {
 }
 export interface CostLine {
   step: string;
+  /**
+   * The model in words, e.g. "Claude Opus 5.5".
+   */
   model: string;
   calls: number;
   input_tokens: number;
@@ -817,6 +869,10 @@ export interface ThisWeek {
    */
   label: string;
   date_range: string;
+  /**
+   * The true span of the calendar's events, first start to last end, e.g. "Dec 12, 2026 to Jan 4, 2027". Null with no events.
+   */
+  calendar_range: string | null;
   calendar: CalendarItem[];
   alerts: Alert[];
   captions: Caption[];

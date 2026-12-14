@@ -5,7 +5,8 @@ import type { NewArrivals as Arrivals } from "@/lib/report";
 import { SourceList } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
-/** Names and addresses stay exactly as the license writes them: "THE ALLEY UW" is not re-cased by guesswork. */
+/** Names and addresses arrive ready to show: the engine sets a name the City holds in capitals in title case
+ *  and drops a company suffix ("BREW CULTURE LLC" reads "Brew Culture"; "UW" stays). Nothing is re-cased here. */
 export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals: Arrivals | null } & StateProps) {
   const state = stateView({
     status: arrivals && arrivals.available && arrivals.arrivals.length > 0 ? status : status === "ready" ? "empty" : status,

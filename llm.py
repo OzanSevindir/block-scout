@@ -52,7 +52,7 @@ HOW_TO_ANSWER = ('You are answering as the model named in "model". Follow "syste
                  "your earlier answer broke the schema in the ways listed: fix them.")
 # API list prices, dollars per million tokens (input, output). Used only to estimate what a run would cost.
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0)}
-RECEIPT_LABEL = "estimated at API prices, before thinking tokens"      # thinking bills as output and is not counted
+RECEIPT_LABEL = "estimated at API prices, not counting thinking"      # thinking bills as output and is not counted
 RECEIPT_COVERS = "one clean run: each stage asked once, and the per-shop stages only for the shops read"
 PER_SUBJECT_STAGES = {"tagging", "menu"}     # stages asked once per shop: the usage log names the shop as the subject
 usage_log: list[dict] = []     # one entry per call: {stage, model, effort, input_tokens, output_tokens, estimated, cached}

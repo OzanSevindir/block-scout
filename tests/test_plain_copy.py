@@ -608,7 +608,7 @@ class WritePlainTest(Base):
         for name in ("signals", "strategy", "moves", "hunches"):
             self.assertEqual(new["stages"][name], self.sample["stages"][name], name)
         self.assertEqual([e["stage"] for e in new["usage_log"]], ["strategy"])           # the fake logged no call of its own
-        self.assertEqual(new["cost_receipt"]["label"], "estimated at API prices, before thinking tokens")
+        self.assertEqual(new["cost_receipt"]["label"], "estimated at API prices, not counting thinking")
         self.assertEqual(new["plain_rewritten"]["from"], "run.json")
 
 
@@ -645,7 +645,7 @@ class HunchesAndCostTest(Base):
     def test_cost_is_an_estimate_per_run_at_api_prices(self):
         cost = self.view.how_it_works.cost
         self.assertTrue(cost.available)
-        self.assertEqual(cost.label, "Estimated cost per run at API prices, before thinking tokens")
+        self.assertEqual(cost.label, "Estimated cost per run at API prices, not counting thinking")
         self.assertIn("estimated", cost.note.lower())
         self.assertIn("Thinking is billed as output and is not counted", cost.note)
         self.assertIn("for one clean run, each step asked once", cost.note)
@@ -655,7 +655,9 @@ class HunchesAndCostTest(Base):
         self.assertEqual({v for k, v in calls.items() if k not in ("Sorting reviews by topic", "Reading menu pages")}, {1})   # one ask per step
         self.assertAlmostEqual(sum(x.cost_usd for x in cost.lines), cost.total_usd, places=3)
         self.assertEqual(sum(x.input_tokens for x in cost.lines), cost.input_tokens)
-        prices = {"claude-opus-5-5": (4, 20), "claude-sonnet-5-5": (2, 10)}
+        prices = {"Claude Opus 5.5": (4, 20), "Claude Sonnet 5.5": (2, 10)}       # models are named in words
+        self.assertEqual((vm.model_name("claude-opus-5-5"), vm.model_name("claude-haiku-5-5-20261001"), vm.model_name("other")),
+                         ("Claude Opus 5.5", "Claude Haiku 5.5", "other"))
         for x in cost.lines:
             i, o = prices[x.model]
             self.assertAlmostEqual(x.cost_usd, (x.input_tokens * i + x.output_tokens * o) / 1e6, delta=0.0001)

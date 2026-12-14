@@ -1,32 +1,49 @@
 // What costs stars: for each topic, how many fewer stars a complaint goes with, drawn as a bar with
 // its likely range. The words say "goes with", never "causes".
-import type { StakeGroup, StarsAtStake as Stakes } from "@/lib/report";
+import { CircleAlert, CircleDashed, Equal, Minus, type LucideIcon } from "lucide-react";
+import type { StakeLine, StarsAtStake as Stakes } from "@/lib/report";
 import { cx, oneDecimal, sentenceCase } from "@/lib/format";
-import { HowSureChip } from "@/components/core/chips";
+import { HowSureChip } from "@/components/core/how-sure-chip";
 import { ProofDrawer } from "@/components/core/proof-drawer";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
-import { CircleAlert, Equal, Minus, type LucideIcon } from "lucide-react";
 
-const GROUP: Record<StakeGroup["group"], { icon: LucideIcon; color: string; bg: string }> = {
-  fix_first: { icon: CircleAlert, color: "var(--stake-fix)", bg: "var(--stake-fix-bg)" },
-  must_match: { icon: Equal, color: "var(--stake-match)", bg: "var(--stake-match-bg)" },
-  low_stakes: { icon: Minus, color: "var(--stake-low)", bg: "var(--stake-low-bg)" },
+type Code = StakeLine["group"];
+
+const GROUP: Record<Code, { icon: LucideIcon; color: string; bg: string; border: string }> = {
+  fix_first: { icon: CircleAlert, color: "var(--stake-fix)", bg: "var(--stake-fix-bg)", border: "transparent" },
+  must_match: { icon: Equal, color: "var(--stake-match)", bg: "var(--stake-match-bg)", border: "transparent" },
+  low_stakes: { icon: Minus, color: "var(--stake-low)", bg: "var(--stake-low-bg)", border: "transparent" },
+  // in no group: the likely range of the loss reaches zero
+  no_clear_link: { icon: CircleDashed, color: "var(--ink-muted)", bg: "transparent", border: "var(--rule-control)" },
 };
 
-export function StakeTag({ group, label }: { group: StakeGroup["group"]; label: string }) {
+export function StakeTag({ group, label }: { group: Code; label: string }) {
   const g = GROUP[group];
   const Icon = g.icon;
   return (
-    <span className="inline-flex min-h-7 py-1 w-fit items-center gap-1.5 rounded-control px-2 text-small font-medium" style={{ color: g.color, background: g.bg }}>
+    <span
+      className={cx("inline-flex min-h-7 w-fit items-center gap-1.5 rounded-control border px-2 py-1 text-small font-medium", group === "no_clear_link" && "border-dashed")}
+      style={{ color: g.color, background: g.bg, borderColor: g.border }}
+    >
       <Icon aria-hidden="true" className="size-3.5" strokeWidth={2} />
       {label}
     </span>
   );
 }
 
+/** "No clear link to stars: waiting." -> the label before the colon */
+function unclearLabel(sentence: string | null): string {
+  return (sentence ?? "No clear link").split(":")[0];
+}
+
 /** One bar per topic: the bar ends at the estimate, the bracket spans the likely range. */
 export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: Stakes | null } & StateProps) {
-  const lines = stakes ? stakes.groups.flatMap((g) => g.topics.map((t) => ({ ...t, label: g.label }))) : [];
+  const lines = stakes
+    ? [
+        ...stakes.groups.flatMap((g) => g.topics.map((t) => ({ ...t, label: g.label }))),
+        ...stakes.no_clear_link.map((t) => ({ ...t, label: unclearLabel(stakes.no_clear_link_sentence) })),
+      ]
+    : [];
   const state = stateView({
     status: lines.length > 0 ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -34,7 +51,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
     errorBody: "What people love and complain about is still listed. Try again to see what each complaint goes with.",
     lines: 5,
     emptyTitle: "Not enough reviews to estimate this",
-    emptyBody: stakes?.not_enough_sentence ?? "A topic needs at least ten complaints before we estimate what it goes with.",
+    emptyBody: stakes?.not_enough_sentence ?? "A topic needs enough complaints before we estimate what it goes with.",
   });
   if (state || !stakes) return state;
   const top = Math.max(...lines.map((l) => Math.max(l.range.high, l.stars_lost)));
@@ -59,9 +76,10 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
                   <HowSureChip sure={l.how_sure} range={l.range.text} />
                 </div>
               </div>
+              {/* the sentence below says what the bar draws, so the bar itself is not read out */}
               <div className="mt-3 grid grid-cols-[1fr_auto] items-center gap-x-4">
-                <div className="relative h-6" role="img" aria-label={`${l.sentence} ${l.range.text}`}>
-                  <span className="absolute inset-y-0 left-0 w-px bg-rule-strong" />
+                <div className="relative h-6" aria-hidden="true">
+                  <span className="absolute inset-y-0 left-0 w-px bg-rule-control" />
                   <span className={cx("settle absolute top-1.5 left-0 h-3 rounded-[2px]", unclear ? "hatch bg-chart-rest" : "bg-ink")} style={{ width: at(l.stars_lost) }} />
                   {/* the likely range: a bracket from low to high */}
                   <span className="absolute top-1/2 h-px bg-ink" style={{ left: at(l.range.low), width: `calc(${at(l.range.high)} - ${at(l.range.low)})` }} />
@@ -89,7 +107,9 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
         </div>
         <span className="w-24" />
       </div>
-      <p className="mt-2 text-small text-ink-muted">Fewer stars that go with a complaint. The bar is the estimate, the bracket its likely range, 9 times in 10. A hatched bar has a range that reaches zero, and a bracket with no left end runs below it.</p>
+      <p className="mt-2 max-w-[75ch] text-small text-ink-muted">
+        Fewer stars that go with a complaint. {stakes.range_note} A hatched bar has a range that reaches zero, and a bracket with no left end runs below it.
+      </p>
     </Sheet>
   );
 }
@@ -110,7 +130,7 @@ export function StakesGroups({ stakes, status = "ready", onRetry }: { stakes: St
       <h3 className="text-h3">Where to spend your effort</h3>
       <div className="mt-4 grid gap-x-8 lg:grid-cols-3">
         {stakes.groups.map((g) => (
-          <section key={g.group} className="ruled min-w-0 py-4">
+          <section key={g.group} aria-label={g.label} className="ruled min-w-0 py-4">
             <StakeTag group={g.group} label={g.label} />
             <p className="mt-2 text-ink-muted">{g.meaning}</p>
             {g.topics.length === 0 ? (
@@ -132,6 +152,8 @@ export function StakesGroups({ stakes, status = "ready", onRetry }: { stakes: St
           </section>
         ))}
       </div>
+      {/* in no group: one muted line each, never a card */}
+      {stakes.no_clear_link_sentence ? <p className="ruled py-3 text-ink-muted">{stakes.no_clear_link_sentence}</p> : null}
       {stakes.not_enough_sentence ? <p className="ruled py-3 text-ink-muted">{stakes.not_enough_sentence}</p> : null}
       {stakes.supply_gaps.map((gap) => (
         <div key={gap.headline} className="ruled py-4">

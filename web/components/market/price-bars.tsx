@@ -35,12 +35,18 @@ export function PriceBars({ tip, status = "ready", onRetry }: { tip: PriceTip | 
             </div>
             <div className="relative mt-2 h-2">
               <div
-                className={cx("settle h-full rounded-[2px]", r.ours ? "bg-cobalt" : r.compared ? "bg-chart-rest" : "border border-dashed border-rule-strong", r.app && "hatch")}
+                className={cx("settle h-full rounded-[2px]", r.ours ? "bg-cobalt" : r.compared ? "bg-chart-rest" : "border border-dashed border-rule-control", r.app && r.compared && "hatch")}
                 style={{ width: `${(r.price / max) * 100}%` }}
               />
               <span aria-hidden="true" className="absolute -top-1.5 -bottom-1.5 w-px bg-ink" style={{ left: typicalAt }} />
             </div>
-            {r.note ? <p className="mt-1.5 text-small text-ink-muted">{r.note}</p> : null}
+            {/* the pattern never works alone: a delivery-app price says so in words, compared or not */}
+            {r.note || r.app ? (
+              <p className="mt-1.5 text-small text-ink-muted">
+                {r.app && !/delivery/i.test(r.note ?? "") ? "A delivery-app price. " : ""}
+                {r.note}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
