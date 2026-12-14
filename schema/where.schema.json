@@ -1,0 +1,919 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$defs": {
+  "BestFit": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "why": {
+     "title": "Why",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "why"
+   ],
+   "title": "BestFit",
+   "type": "object"
+  },
+  "CostLine": {
+   "additionalProperties": false,
+   "properties": {
+    "step": {
+     "title": "Step",
+     "type": "string"
+    },
+    "model": {
+     "title": "Model",
+     "type": "string"
+    },
+    "calls": {
+     "title": "Calls",
+     "type": "integer"
+    },
+    "input_tokens": {
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "cost_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Cost Usd"
+    }
+   },
+   "required": [
+    "step",
+    "model",
+    "calls",
+    "input_tokens",
+    "output_tokens",
+    "cost_usd"
+   ],
+   "title": "CostLine",
+   "type": "object"
+  },
+  "CostReceipt": {
+   "additionalProperties": false,
+   "description": "What a run like this would cost at API list prices. An estimate of cost per run, never money spent.",
+   "properties": {
+    "available": {
+     "title": "Available",
+     "type": "boolean"
+    },
+    "label": {
+     "description": "Always \"Estimated cost per run at API prices\".",
+     "title": "Label",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    },
+    "lines": {
+     "items": {
+      "$ref": "#/$defs/CostLine"
+     },
+     "title": "Lines",
+     "type": "array"
+    },
+    "input_tokens": {
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "total_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Total Usd"
+    }
+   },
+   "required": [
+    "available",
+    "label",
+    "note",
+    "lines",
+    "input_tokens",
+    "output_tokens",
+    "total_usd"
+   ],
+   "title": "CostReceipt",
+   "type": "object"
+  },
+  "Coverage": {
+   "additionalProperties": false,
+   "description": "How the neighborhood was searched, and whether its count is complete.",
+   "properties": {
+    "zoom": {
+     "title": "Zoom",
+     "type": "integer"
+    },
+    "pages": {
+     "title": "Pages",
+     "type": "integer"
+    },
+    "shops_per_page": {
+     "description": "Per page of results: shops of this kind in the area.",
+     "items": {
+      "type": "integer"
+     },
+     "title": "Shops Per Page",
+     "type": "array"
+    },
+    "complete": {
+     "title": "Complete",
+     "type": "boolean"
+    },
+    "sentence": {
+     "title": "Sentence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "zoom",
+    "pages",
+    "shops_per_page",
+    "complete",
+    "sentence"
+   ],
+   "title": "Coverage",
+   "type": "object"
+  },
+  "DataSource": {
+   "additionalProperties": false,
+   "description": "Where a section's data came from, and when it was fetched.",
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Url"
+    },
+    "fetched_at": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "YYYY-MM-DD. Null when the run did not collect it.",
+     "title": "Fetched At"
+    }
+   },
+   "required": [
+    "name",
+    "url",
+    "fetched_at"
+   ],
+   "title": "DataSource",
+   "type": "object"
+  },
+  "Geometry": {
+   "additionalProperties": false,
+   "description": "The neighborhood's polygon, simplified. GeoJSON order: [longitude, latitude].",
+   "properties": {
+    "type": {
+     "const": "MultiPolygon",
+     "title": "Type",
+     "type": "string"
+    },
+    "coordinates": {
+     "items": {
+      "items": {
+       "items": {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       "type": "array"
+      },
+      "type": "array"
+     },
+     "title": "Coordinates",
+     "type": "array"
+    }
+   },
+   "required": [
+    "type",
+    "coordinates"
+   ],
+   "title": "Geometry",
+   "type": "object"
+  },
+  "Licenses": {
+   "additionalProperties": false,
+   "description": "New drink-shop licenses in the ZIP codes the neighborhood's shops sit in. ZIP-level: context, never scored.",
+   "properties": {
+    "level": {
+     "const": "ZIP",
+     "title": "Level",
+     "type": "string"
+    },
+    "zips": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Zips",
+     "type": "array"
+    },
+    "total": {
+     "title": "Total",
+     "type": "integer"
+    },
+    "tea": {
+     "title": "Tea",
+     "type": "integer"
+    },
+    "coffee_or_juice": {
+     "title": "Coffee Or Juice",
+     "type": "integer"
+    },
+    "unclear": {
+     "title": "Unclear",
+     "type": "integer"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "level",
+    "zips",
+    "total",
+    "tea",
+    "coffee_or_juice",
+    "unclear",
+    "note"
+   ],
+   "title": "Licenses",
+   "type": "object"
+  },
+  "Point": {
+   "additionalProperties": false,
+   "properties": {
+    "lat": {
+     "title": "Lat",
+     "type": "number"
+    },
+    "lng": {
+     "title": "Lng",
+     "type": "number"
+    }
+   },
+   "required": [
+    "lat",
+    "lng"
+   ],
+   "title": "Point",
+   "type": "object"
+  },
+  "ScoredMeasure": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "better": {
+     "enum": [
+      "higher",
+      "lower"
+     ],
+     "title": "Better",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "better"
+   ],
+   "title": "ScoredMeasure",
+   "type": "object"
+  },
+  "Stability": {
+   "additionalProperties": false,
+   "properties": {
+    "share": {
+     "description": "Share of random weightings in which the neighborhood lands in the top 2.",
+     "title": "Share",
+     "type": "number"
+    },
+    "times": {
+     "title": "Times",
+     "type": "integer"
+    },
+    "draws": {
+     "title": "Draws",
+     "type": "integer"
+    },
+    "text": {
+     "description": "Ready to show, e.g. \"Top 2 in 7 of 10 weightings\".",
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "share",
+    "times",
+    "draws",
+    "text"
+   ],
+   "title": "Stability",
+   "type": "object"
+  },
+  "WeightGroup": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "weight_default": {
+     "title": "Weight Default",
+     "type": "number"
+    },
+    "measures": {
+     "items": {
+      "$ref": "#/$defs/ScoredMeasure"
+     },
+     "title": "Measures",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "weight_default",
+    "measures"
+   ],
+   "title": "WeightGroup",
+   "type": "object"
+  },
+  "WhereMeasures": {
+   "additionalProperties": false,
+   "properties": {
+    "shop_count": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Shop Count"
+    },
+    "rated_shops": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Rated Shops"
+    },
+    "median_rating": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Median Rating"
+    },
+    "strong_leaders": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Strong Leaders"
+    },
+    "strong_leader_names": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Strong Leader Names",
+     "type": "array"
+    },
+    "well_known_shops": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Well Known Shops"
+    },
+    "well_known_below_typical": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Well Known Below Typical"
+    },
+    "open_past_10pm_weeknights": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Open Past 10Pm Weeknights"
+    },
+    "shops_with_hours": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Shops With Hours"
+    },
+    "residents": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Residents"
+    },
+    "median_age": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The youth measure: lower is younger.",
+     "title": "Median Age"
+    },
+    "shops_per_10k_residents": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Shops Per 10K Residents"
+    },
+    "per_capita_income": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Context: not in the score.",
+     "title": "Per Capita Income"
+    },
+    "households_100k_share": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Context: not in the score.",
+     "title": "Households 100K Share"
+    },
+    "new_licenses": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Licenses"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "shop_count",
+    "rated_shops",
+    "median_rating",
+    "strong_leaders",
+    "strong_leader_names",
+    "well_known_shops",
+    "well_known_below_typical",
+    "open_past_10pm_weeknights",
+    "shops_with_hours",
+    "residents",
+    "median_age",
+    "shops_per_10k_residents",
+    "per_capita_income",
+    "households_100k_share",
+    "new_licenses"
+   ],
+   "title": "WhereMeasures",
+   "type": "object"
+  },
+  "WhereNeighborhood": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "description": "As the City's layer names it.",
+     "title": "Name",
+     "type": "string"
+    },
+    "asked_as": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The name on the scan list, when it differs.",
+     "title": "Asked As"
+    },
+    "polygon_label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Set when the polygon is a center, not a reporting area.",
+     "title": "Polygon Label"
+    },
+    "geometry": {
+     "$ref": "#/$defs/Geometry"
+    },
+    "centroid": {
+     "$ref": "#/$defs/Point"
+    },
+    "enough_data": {
+     "title": "Enough Data",
+     "type": "boolean"
+    },
+    "not_enough_data": {
+     "description": "Why the neighborhood is not ranked. Empty when it is.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Not Enough Data",
+     "type": "array"
+    },
+    "measures": {
+     "$ref": "#/$defs/WhereMeasures"
+    },
+    "rank_values": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "description": "One number per scored measure, for rank() in the browser.",
+     "title": "Rank Values",
+     "type": "object"
+    },
+    "scores": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/WhereScores"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null when the neighborhood is not ranked."
+    },
+    "rank_default": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Place in the ranking with equal weights. Null when not ranked.",
+     "title": "Rank Default"
+    },
+    "stability": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Stability"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "take": {
+     "title": "Take",
+     "type": "string"
+    },
+    "full_report_slug": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The sample report for this neighborhood, when there is one.",
+     "title": "Full Report Slug"
+    },
+    "coverage": {
+     "$ref": "#/$defs/Coverage"
+    },
+    "shops": {
+     "items": {
+      "$ref": "#/$defs/WhereShop"
+     },
+     "title": "Shops",
+     "type": "array"
+    }
+   },
+   "required": [
+    "name",
+    "asked_as",
+    "polygon_label",
+    "geometry",
+    "centroid",
+    "enough_data",
+    "not_enough_data",
+    "measures",
+    "rank_values",
+    "scores",
+    "rank_default",
+    "stability",
+    "take",
+    "full_report_slug",
+    "coverage",
+    "shops"
+   ],
+   "title": "WhereNeighborhood",
+   "type": "object"
+  },
+  "WhereScores": {
+   "additionalProperties": false,
+   "description": "Signed z-scores averaged within each group: higher is a better place to open. Equal weights.",
+   "properties": {
+    "total": {
+     "title": "Total",
+     "type": "number"
+    },
+    "people": {
+     "title": "People",
+     "type": "number"
+    },
+    "competition": {
+     "title": "Competition",
+     "type": "number"
+    },
+    "room": {
+     "title": "Room",
+     "type": "number"
+    }
+   },
+   "required": [
+    "total",
+    "people",
+    "competition",
+    "room"
+   ],
+   "title": "WhereScores",
+   "type": "object"
+  },
+  "WhereShop": {
+   "additionalProperties": false,
+   "description": "A shop the scan lists in the neighborhood. Public listing fields only.",
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "rating": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Google's rating. Null when Google lists the shop without one.",
+     "title": "Rating"
+    },
+    "review_count": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Review Count"
+    },
+    "lat": {
+     "title": "Lat",
+     "type": "number"
+    },
+    "lng": {
+     "title": "Lng",
+     "type": "number"
+    },
+    "on_boundary_street": {
+     "description": "True when the shop is within the buffer of the polygon's edge, not inside it.",
+     "title": "On Boundary Street",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "name",
+    "rating",
+    "review_count",
+    "lat",
+    "lng",
+    "on_boundary_street"
+   ],
+   "title": "WhereShop",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "Which neighborhood to open in: measures, scores, a default ranking, and one take per neighborhood.",
+ "properties": {
+  "concept": {
+   "title": "Concept",
+   "type": "string"
+  },
+  "question": {
+   "title": "Question",
+   "type": "string"
+  },
+  "as_of": {
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+   "title": "As Of",
+   "type": "string"
+  },
+  "note": {
+   "title": "Note",
+   "type": "string"
+  },
+  "neighborhoods": {
+   "items": {
+    "$ref": "#/$defs/WhereNeighborhood"
+   },
+   "title": "Neighborhoods",
+   "type": "array"
+  },
+  "ranked": {
+   "title": "Ranked",
+   "type": "integer"
+  },
+  "not_ranked": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Not Ranked",
+   "type": "array"
+  },
+  "weights_default": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Weights Default",
+   "type": "object"
+  },
+  "groups": {
+   "items": {
+    "$ref": "#/$defs/WeightGroup"
+   },
+   "title": "Groups",
+   "type": "array"
+  },
+  "stability_note": {
+   "title": "Stability Note",
+   "type": "string"
+  },
+  "best_fit": {
+   "$ref": "#/$defs/BestFit"
+  },
+  "limit": {
+   "title": "Limit",
+   "type": "string"
+  },
+  "method_notes": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Method Notes",
+   "type": "array"
+  },
+  "sources": {
+   "items": {
+    "$ref": "#/$defs/DataSource"
+   },
+   "title": "Sources",
+   "type": "array"
+  },
+  "cost": {
+   "$ref": "#/$defs/CostReceipt"
+  }
+ },
+ "required": [
+  "concept",
+  "question",
+  "as_of",
+  "note",
+  "neighborhoods",
+  "ranked",
+  "not_ranked",
+  "weights_default",
+  "groups",
+  "stability_note",
+  "best_fit",
+  "limit",
+  "method_notes",
+  "sources",
+  "cost"
+ ],
+ "title": "WhereView",
+ "type": "object"
+}

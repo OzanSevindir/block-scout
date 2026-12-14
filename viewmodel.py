@@ -1197,6 +1197,7 @@ PRICED_BELOW = re.compile(r"\b(under|below|beneath|less than|lower than|cheaper|
 VERDICT_LEAD = {"go": "Yes: ", "go_with_twist": "Yes, if you ", "no_go": "Not yet: "}
 MAX_VERDICT_CLAUSES = 3               # the verdict stays punchy: what does not make the cut goes to the recipe
 REPLY_ABOUT = "reply:owner_replies"
+HABIT_ABOUTS = {REPLY_ABOUT}          # habits that would work anywhere: the recipe's business, never a verdict clause
 STANCE_LABEL = {"commit": "Do this", "test": "Test this first"}
 
 
@@ -1219,6 +1220,15 @@ def reply_play(f: Facts) -> str | None:
         if p.get("play_id") is not None and PLAY_ABOUT.get(p["play_id"]) == REPLY_ABOUT:
             return str(p["play_id"])
     return None
+
+
+def hunch_facts(f: Facts, hunch_id: str | None) -> set[str]:
+    """Every fact a hunch rests on: the ones its ruling cites, the ones it names itself, and what its checks returned."""
+    h = next((x for x in (fact_book.stage(f.doc, "hunches") or {}).get("hunches") or [] if x.get("id") == hunch_id), None)
+    if h is None:
+        return set()
+    return (set(h.get("fact_ids") or []) | set(SLOT.findall(h.get("hunch") or ""))
+            | {x["id"] for c in h.get("checks") or [] for x in c.get("facts") or [] if x.get("id")})
 
 
 def test_only_facts(f: Facts, table: list[dict] | None = None) -> dict[str, str]:
@@ -1351,11 +1361,19 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
                     out.append(f"plain.watch_outs[{i}]: doubts what the verdict commits to (\"{c.get('text')}\"); "
                                "make that clause a test, or drop the doubt")
 
-        # replying to reviews: in the verdict, or the first step of the recipe
+        # the verdict is about this area: one clause at least rests on a local fact, and no clause is only a habit
+        cited_facts = [[by_id[x] for x in c.get("fact_ids") or [] if x in by_id] for c in clauses]
+        if clauses and not any(fact_book.is_local(x) for facts_ in cited_facts for x in facts_):
+            out.append("plain.verdict_clauses: no clause is specific to this area; at least one must rest on a local fact "
+                       "(what shops here offer, lack or charge, who comes, the calendar), as a test if its evidence is mixed")
+        for i, facts_ in enumerate(cited_facts):
+            if facts_ and all(x.get("about") in HABIT_ABOUTS for x in facts_):
+                out.append(f"plain.verdict_clauses[{i}]: a habit that would work anywhere belongs in the recipe, not the verdict "
+                           f"(\"{clauses[i].get('text')}\")")
+        # replying to reviews is a habit: when the plan has it, it is the first step of the recipe
         replies, steps = reply_play(f), plain.get("recipe") or []
-        in_verdict = any(by_id[x].get("about") == REPLY_ABOUT for c in clauses for x in c.get("fact_ids") or [] if x in by_id)
-        if replies and steps and not in_verdict and str(steps[0].get("play")) != replies:
-            out.append(f"plain.recipe: replying to reviews is not in the verdict, so play {replies} must be the first step")
+        if replies and steps and str(steps[0].get("play")) != replies:
+            out.append(f"plain.recipe: replying to reviews is a habit, not a verdict clause, so play {replies} must be the first step")
 
     # the price tip follows the price rule
     ours, typical = by_id.get("our_price"), by_id.get("typical_price")
@@ -1364,6 +1382,15 @@ def plain_rule_problems(plain: dict | None, f: Facts, table: list[dict] | None =
         out.append("plain.price_tip: the price is at the typical level, not under it; say so")
     if tip and ours and "{our_price}" not in tip:
         out.append("plain.price_tip: must state {our_price}")
+
+    # Claude's own play is backed by the hunch it rests on: its step names a fact from that hunch
+    idea = next((p for p in f.strat.get("win_plays") or [] if p.get("original") or p.get("play_id") is None), None)
+    idea_step = next((x for x in plain.get("recipe") or [] if x.get("play") == "idea"), None)
+    if idea and idea.get("hunch_id") and idea_step is not None:
+        rests_on = hunch_facts(f, idea["hunch_id"])
+        if rests_on and not slots_of(idea_step, ("title", "why", "how_to_measure")) & rests_on:
+            out.append(f"plain.recipe: the \"idea\" step rests on hunch {idea['hunch_id']} and must name at least one of its facts "
+                       f"({sorted(rests_on)[:8]})")
 
     # Claude's own play, when it is a trial: the recipe step reads as one and states its keep-or-stop number
     trial_play = idea_test(f)

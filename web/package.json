@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "sync:report": "node scripts/sync-report.mjs",
-    "test:money": "node --experimental-strip-types --no-warnings scripts/check-money.mjs"
+    "test:money": "node --experimental-strip-types --no-warnings scripts/check-money.mjs",
+    "test:rank": "node --experimental-strip-types --no-warnings scripts/check-rank.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

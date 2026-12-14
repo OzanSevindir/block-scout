@@ -11,10 +11,14 @@ AREA_BUFFER_MI = 0.1          # a shop this close to the neighborhood's edge is 
 AREA_RADIUS_MI = 1.0          # the fallback for a place with no polygon; the AREA_RADIUS_MI environment variable overrides it
 
 # --- where to open: the neighborhood scan
-SCAN_ZOOM = 15                # the map search is centred on the neighborhood's centroid at this zoom
+SCAN_ZOOM_SMALL = 16          # the map search is centred on the polygon's centroid; a 16z view is about a mile wide
+SCAN_ZOOM_LARGE = 15          # and a 15z view about two
+SCAN_SMALL_MAX_SIDE_MI = 1.25  # a polygon whose bounding box is at most this long on its longer side is searched at 16z
 SCAN_PAGE_SIZE = 20           # shops per page of map results
-SCAN_SECOND_PAGE_MIN_INSIDE = 15   # the next page is fetched only when this many of the first 20 fall inside the polygon
-SCAN_MIN_SHOPS = 3            # a neighborhood with fewer shops than this is flagged: too few to compare
+SCAN_MAX_PAGES = 3
+SCAN_NEXT_PAGE_MIN_INSIDE = 5  # the next page is fetched while this many of the last 20 are this kind of shop, in the area
+SCAN_MIN_SHOPS = 3            # a neighborhood with fewer shops than this is flagged
+SCAN_MIN_RATED = 3            # with fewer rated shops than this a neighborhood is "not enough data": shown, not ranked
 LEADER_MIN_RATING = 4.5       # a strong leader: rated this or better, with more reviews than the median scanned shop
 BELOW_TYPICAL_RATING = 4.2    # well known but rated below this: more reviews than the median scanned shop, fewer stars
 

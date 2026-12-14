@@ -1,0 +1,783 @@
+{
+ "_about": "Made-up neighborhoods for the ranking's parity test. expected is what rank.py gives; tests/test_rank.py checks rank.py still gives it, and web/scripts/check-rank.mjs checks web/lib/rank.ts gives the same.",
+ "cases": [
+  {
+   "name": "four_neighborhoods_equal_weights",
+   "measures": [
+    {
+     "name": "Alder",
+     "enough_data": true,
+     "values": {
+      "residents": 24000,
+      "median_age": 23.2,
+      "shops_per_10k_residents": 9.6,
+      "strong_leaders": 5,
+      "share_not_open_late": 0.87,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Birch",
+     "enough_data": true,
+     "values": {
+      "residents": 28000,
+      "median_age": 32.3,
+      "shops_per_10k_residents": 4.3,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.9167,
+      "share_well_known_below_typical": 0.2
+     }
+    },
+    {
+     "name": "Cedar",
+     "enough_data": true,
+     "values": {
+      "residents": 6700,
+      "median_age": 40.9,
+      "shops_per_10k_residents": 19.4,
+      "strong_leaders": 4,
+      "share_not_open_late": 0.7692,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Dogwood",
+     "enough_data": true,
+     "values": {
+      "residents": 13100,
+      "median_age": 29.0,
+      "shops_per_10k_residents": 3.8,
+      "strong_leaders": 1,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": 0.75
+     }
+    }
+   ],
+   "weights": null,
+   "expected": [
+    {
+     "name": "Dogwood",
+     "total": 0.8224,
+     "scores": {
+      "people": -0.1025,
+      "competition": 1.0689,
+      "room": 1.5007
+     },
+     "z": {
+      "residents": -0.5719,
+      "median_age": 0.367,
+      "shops_per_10k_residents": 0.8729,
+      "strong_leaders": 1.2649,
+      "share_not_open_late": 1.3317,
+      "share_well_known_below_typical": 1.6696
+     },
+     "rank": 1
+    },
+    {
+     "name": "Birch",
+     "total": 0.4455,
+     "scores": {
+      "people": 0.5183,
+      "competition": 0.7128,
+      "room": 0.1052
+     },
+     "z": {
+      "residents": 1.185,
+      "median_age": -0.1483,
+      "shops_per_10k_residents": 0.7932,
+      "strong_leaders": 0.6325,
+      "share_not_open_late": 0.3326,
+      "share_well_known_below_typical": -0.1222
+     },
+     "rank": 2
+    },
+    {
+     "name": "Alder",
+     "total": -0.0553,
+     "scores": {
+      "people": 0.993,
+      "competition": -0.6584,
+      "room": -0.5007
+     },
+     "z": {
+      "residents": 0.7134,
+      "median_age": 1.2726,
+      "shops_per_10k_residents": -0.0518,
+      "strong_leaders": -1.2649,
+      "share_not_open_late": -0.2276,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 3
+    },
+    {
+     "name": "Cedar",
+     "total": -1.2125,
+     "scores": {
+      "people": -1.4089,
+      "competition": -1.1234,
+      "room": -1.1052
+     },
+     "z": {
+      "residents": -1.3265,
+      "median_age": -1.4912,
+      "shops_per_10k_residents": -1.6143,
+      "strong_leaders": -0.6325,
+      "share_not_open_late": -1.4367,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "name": "people_weighted_three_times",
+   "measures": [
+    {
+     "name": "Alder",
+     "enough_data": true,
+     "values": {
+      "residents": 24000,
+      "median_age": 23.2,
+      "shops_per_10k_residents": 9.6,
+      "strong_leaders": 5,
+      "share_not_open_late": 0.87,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Birch",
+     "enough_data": true,
+     "values": {
+      "residents": 28000,
+      "median_age": 32.3,
+      "shops_per_10k_residents": 4.3,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.9167,
+      "share_well_known_below_typical": 0.2
+     }
+    },
+    {
+     "name": "Cedar",
+     "enough_data": true,
+     "values": {
+      "residents": 6700,
+      "median_age": 40.9,
+      "shops_per_10k_residents": 19.4,
+      "strong_leaders": 4,
+      "share_not_open_late": 0.7692,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Dogwood",
+     "enough_data": true,
+     "values": {
+      "residents": 13100,
+      "median_age": 29.0,
+      "shops_per_10k_residents": 3.8,
+      "strong_leaders": 1,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": 0.75
+     }
+    }
+   ],
+   "weights": {
+    "people": 3,
+    "competition": 1,
+    "room": 1
+   },
+   "expected": [
+    {
+     "name": "Birch",
+     "total": 0.4746,
+     "scores": {
+      "people": 0.5183,
+      "competition": 0.7128,
+      "room": 0.1052
+     },
+     "z": {
+      "residents": 1.185,
+      "median_age": -0.1483,
+      "shops_per_10k_residents": 0.7932,
+      "strong_leaders": 0.6325,
+      "share_not_open_late": 0.3326,
+      "share_well_known_below_typical": -0.1222
+     },
+     "rank": 1
+    },
+    {
+     "name": "Dogwood",
+     "total": 0.4524,
+     "scores": {
+      "people": -0.1025,
+      "competition": 1.0689,
+      "room": 1.5007
+     },
+     "z": {
+      "residents": -0.5719,
+      "median_age": 0.367,
+      "shops_per_10k_residents": 0.8729,
+      "strong_leaders": 1.2649,
+      "share_not_open_late": 1.3317,
+      "share_well_known_below_typical": 1.6696
+     },
+     "rank": 2
+    },
+    {
+     "name": "Alder",
+     "total": 0.364,
+     "scores": {
+      "people": 0.993,
+      "competition": -0.6584,
+      "room": -0.5007
+     },
+     "z": {
+      "residents": 0.7134,
+      "median_age": 1.2726,
+      "shops_per_10k_residents": -0.0518,
+      "strong_leaders": -1.2649,
+      "share_not_open_late": -0.2276,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 3
+    },
+    {
+     "name": "Cedar",
+     "total": -1.2911,
+     "scores": {
+      "people": -1.4089,
+      "competition": -1.1234,
+      "room": -1.1052
+     },
+     "z": {
+      "residents": -1.3265,
+      "median_age": -1.4912,
+      "shops_per_10k_residents": -1.6143,
+      "strong_leaders": -0.6325,
+      "share_not_open_late": -1.4367,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "name": "one_group_switched_off",
+   "measures": [
+    {
+     "name": "Alder",
+     "enough_data": true,
+     "values": {
+      "residents": 24000,
+      "median_age": 23.2,
+      "shops_per_10k_residents": 9.6,
+      "strong_leaders": 5,
+      "share_not_open_late": 0.87,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Birch",
+     "enough_data": true,
+     "values": {
+      "residents": 28000,
+      "median_age": 32.3,
+      "shops_per_10k_residents": 4.3,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.9167,
+      "share_well_known_below_typical": 0.2
+     }
+    },
+    {
+     "name": "Cedar",
+     "enough_data": true,
+     "values": {
+      "residents": 6700,
+      "median_age": 40.9,
+      "shops_per_10k_residents": 19.4,
+      "strong_leaders": 4,
+      "share_not_open_late": 0.7692,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Dogwood",
+     "enough_data": true,
+     "values": {
+      "residents": 13100,
+      "median_age": 29.0,
+      "shops_per_10k_residents": 3.8,
+      "strong_leaders": 1,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": 0.75
+     }
+    }
+   ],
+   "weights": {
+    "people": 0,
+    "competition": 0.5,
+    "room": 0.25
+   },
+   "expected": [
+    {
+     "name": "Dogwood",
+     "total": 1.2128,
+     "scores": {
+      "people": -0.1025,
+      "competition": 1.0689,
+      "room": 1.5007
+     },
+     "z": {
+      "residents": -0.5719,
+      "median_age": 0.367,
+      "shops_per_10k_residents": 0.8729,
+      "strong_leaders": 1.2649,
+      "share_not_open_late": 1.3317,
+      "share_well_known_below_typical": 1.6696
+     },
+     "rank": 1
+    },
+    {
+     "name": "Birch",
+     "total": 0.5103,
+     "scores": {
+      "people": 0.5183,
+      "competition": 0.7128,
+      "room": 0.1052
+     },
+     "z": {
+      "residents": 1.185,
+      "median_age": -0.1483,
+      "shops_per_10k_residents": 0.7932,
+      "strong_leaders": 0.6325,
+      "share_not_open_late": 0.3326,
+      "share_well_known_below_typical": -0.1222
+     },
+     "rank": 2
+    },
+    {
+     "name": "Alder",
+     "total": -0.6058,
+     "scores": {
+      "people": 0.993,
+      "competition": -0.6584,
+      "room": -0.5007
+     },
+     "z": {
+      "residents": 0.7134,
+      "median_age": 1.2726,
+      "shops_per_10k_residents": -0.0518,
+      "strong_leaders": -1.2649,
+      "share_not_open_late": -0.2276,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 3
+    },
+    {
+     "name": "Cedar",
+     "total": -1.1173,
+     "scores": {
+      "people": -1.4089,
+      "competition": -1.1234,
+      "room": -1.1052
+     },
+     "z": {
+      "residents": -1.3265,
+      "median_age": -1.4912,
+      "shops_per_10k_residents": -1.6143,
+      "strong_leaders": -0.6325,
+      "share_not_open_late": -1.4367,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "name": "all_weights_zero_means_equal",
+   "measures": [
+    {
+     "name": "Alder",
+     "enough_data": true,
+     "values": {
+      "residents": 24000,
+      "median_age": 23.2,
+      "shops_per_10k_residents": 9.6,
+      "strong_leaders": 5,
+      "share_not_open_late": 0.87,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Birch",
+     "enough_data": true,
+     "values": {
+      "residents": 28000,
+      "median_age": 32.3,
+      "shops_per_10k_residents": 4.3,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.9167,
+      "share_well_known_below_typical": 0.2
+     }
+    },
+    {
+     "name": "Cedar",
+     "enough_data": true,
+     "values": {
+      "residents": 6700,
+      "median_age": 40.9,
+      "shops_per_10k_residents": 19.4,
+      "strong_leaders": 4,
+      "share_not_open_late": 0.7692,
+      "share_well_known_below_typical": 0.0
+     }
+    },
+    {
+     "name": "Dogwood",
+     "enough_data": true,
+     "values": {
+      "residents": 13100,
+      "median_age": 29.0,
+      "shops_per_10k_residents": 3.8,
+      "strong_leaders": 1,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": 0.75
+     }
+    }
+   ],
+   "weights": {
+    "people": 0,
+    "competition": 0,
+    "room": 0
+   },
+   "expected": [
+    {
+     "name": "Dogwood",
+     "total": 0.8224,
+     "scores": {
+      "people": -0.1025,
+      "competition": 1.0689,
+      "room": 1.5007
+     },
+     "z": {
+      "residents": -0.5719,
+      "median_age": 0.367,
+      "shops_per_10k_residents": 0.8729,
+      "strong_leaders": 1.2649,
+      "share_not_open_late": 1.3317,
+      "share_well_known_below_typical": 1.6696
+     },
+     "rank": 1
+    },
+    {
+     "name": "Birch",
+     "total": 0.4455,
+     "scores": {
+      "people": 0.5183,
+      "competition": 0.7128,
+      "room": 0.1052
+     },
+     "z": {
+      "residents": 1.185,
+      "median_age": -0.1483,
+      "shops_per_10k_residents": 0.7932,
+      "strong_leaders": 0.6325,
+      "share_not_open_late": 0.3326,
+      "share_well_known_below_typical": -0.1222
+     },
+     "rank": 2
+    },
+    {
+     "name": "Alder",
+     "total": -0.0553,
+     "scores": {
+      "people": 0.993,
+      "competition": -0.6584,
+      "room": -0.5007
+     },
+     "z": {
+      "residents": 0.7134,
+      "median_age": 1.2726,
+      "shops_per_10k_residents": -0.0518,
+      "strong_leaders": -1.2649,
+      "share_not_open_late": -0.2276,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 3
+    },
+    {
+     "name": "Cedar",
+     "total": -1.2125,
+     "scores": {
+      "people": -1.4089,
+      "competition": -1.1234,
+      "room": -1.1052
+     },
+     "z": {
+      "residents": -1.3265,
+      "median_age": -1.4912,
+      "shops_per_10k_residents": -1.6143,
+      "strong_leaders": -0.6325,
+      "share_not_open_late": -1.4367,
+      "share_well_known_below_typical": -0.7737
+     },
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "name": "ties_share_a_rank_and_a_flat_measure_scores_zero",
+   "measures": [
+    {
+     "name": "Twin B",
+     "enough_data": true,
+     "values": {
+      "residents": 10000,
+      "median_age": 30.0,
+      "shops_per_10k_residents": 5.0,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.5,
+      "share_well_known_below_typical": 0.5
+     }
+    },
+    {
+     "name": "Twin A",
+     "enough_data": true,
+     "values": {
+      "residents": 10000,
+      "median_age": 30.0,
+      "shops_per_10k_residents": 5.0,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.5,
+      "share_well_known_below_typical": 0.5
+     }
+    },
+    {
+     "name": "Other",
+     "enough_data": true,
+     "values": {
+      "residents": 20000,
+      "median_age": 30.0,
+      "shops_per_10k_residents": 2.0,
+      "strong_leaders": 0,
+      "share_not_open_late": 0.9,
+      "share_well_known_below_typical": 0.5
+     }
+    }
+   ],
+   "weights": null,
+   "expected": [
+    {
+     "name": "Other",
+     "total": 0.9428,
+     "scores": {
+      "people": 0.7071,
+      "competition": 1.4142,
+      "room": 0.7071
+     },
+     "z": {
+      "residents": 1.4142,
+      "median_age": 0.0,
+      "shops_per_10k_residents": 1.4142,
+      "strong_leaders": 1.4142,
+      "share_not_open_late": 1.4142,
+      "share_well_known_below_typical": 0.0
+     },
+     "rank": 1
+    },
+    {
+     "name": "Twin A",
+     "total": -0.4714,
+     "scores": {
+      "people": -0.3536,
+      "competition": -0.7071,
+      "room": -0.3536
+     },
+     "z": {
+      "residents": -0.7071,
+      "median_age": 0.0,
+      "shops_per_10k_residents": -0.7071,
+      "strong_leaders": -0.7071,
+      "share_not_open_late": -0.7071,
+      "share_well_known_below_typical": 0.0
+     },
+     "rank": 2
+    },
+    {
+     "name": "Twin B",
+     "total": -0.4714,
+     "scores": {
+      "people": -0.3536,
+      "competition": -0.7071,
+      "room": -0.3536
+     },
+     "z": {
+      "residents": -0.7071,
+      "median_age": 0.0,
+      "shops_per_10k_residents": -0.7071,
+      "strong_leaders": -0.7071,
+      "share_not_open_late": -0.7071,
+      "share_well_known_below_typical": 0.0
+     },
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "name": "a_single_neighborhood",
+   "measures": [
+    {
+     "name": "Only",
+     "enough_data": true,
+     "values": {
+      "residents": 12345,
+      "median_age": 31.0,
+      "shops_per_10k_residents": 4.0,
+      "strong_leaders": 1,
+      "share_not_open_late": 0.8,
+      "share_well_known_below_typical": 0.1
+     }
+    }
+   ],
+   "weights": {
+    "people": 2,
+    "competition": 1,
+    "room": 1
+   },
+   "expected": [
+    {
+     "name": "Only",
+     "total": 0.0,
+     "scores": {
+      "people": 0.0,
+      "competition": 0.0,
+      "room": 0.0
+     },
+     "z": {
+      "residents": 0.0,
+      "median_age": 0.0,
+      "shops_per_10k_residents": 0.0,
+      "strong_leaders": 0.0,
+      "share_not_open_late": 0.0,
+      "share_well_known_below_typical": 0.0
+     },
+     "rank": 1
+    }
+   ]
+  },
+  {
+   "name": "a_missing_measure_and_a_neighborhood_without_enough_data",
+   "measures": [
+    {
+     "name": "Has all",
+     "enough_data": true,
+     "values": {
+      "residents": 15000,
+      "median_age": 28.0,
+      "shops_per_10k_residents": 6.0,
+      "strong_leaders": 2,
+      "share_not_open_late": 0.8,
+      "share_well_known_below_typical": 0.25
+     }
+    },
+    {
+     "name": "No well-known shops",
+     "enough_data": true,
+     "values": {
+      "residents": 9000,
+      "median_age": 35.0,
+      "shops_per_10k_residents": 2.0,
+      "strong_leaders": 0,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": null
+     }
+    },
+    {
+     "name": "No hours",
+     "enough_data": true,
+     "values": {
+      "residents": 30000,
+      "median_age": 26.0,
+      "shops_per_10k_residents": 8.0,
+      "strong_leaders": 3,
+      "share_not_open_late": null,
+      "share_well_known_below_typical": null
+     }
+    },
+    {
+     "name": "Too thin",
+     "enough_data": false,
+     "values": {
+      "residents": 50000,
+      "median_age": 20.0,
+      "shops_per_10k_residents": 0.5,
+      "strong_leaders": 0,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": 1.0
+     }
+    }
+   ],
+   "weights": {
+    "people": 1,
+    "competition": 2,
+    "room": 1
+   },
+   "expected": [
+    {
+     "name": "No well-known shops",
+     "total": 0.618,
+     "scores": {
+      "people": -1.2006,
+      "competition": 1.3363,
+      "room": 1.0
+     },
+     "z": {
+      "residents": -1.019,
+      "median_age": -1.3822,
+      "shops_per_10k_residents": 1.3363,
+      "strong_leaders": 1.3363,
+      "share_not_open_late": 1.0,
+      "share_well_known_below_typical": null
+     },
+     "rank": 1
+    },
+    {
+     "name": "No hours",
+     "total": -0.2459,
+     "scores": {
+      "people": 1.1545,
+      "competition": -1.069,
+      "room": 0.0
+     },
+     "z": {
+      "residents": 1.3587,
+      "median_age": 0.9503,
+      "shops_per_10k_residents": -1.069,
+      "strong_leaders": -1.069,
+      "share_not_open_late": null,
+      "share_well_known_below_typical": null
+     },
+     "rank": 2
+    },
+    {
+     "name": "Has all",
+     "total": -0.2471,
+     "scores": {
+      "people": 0.0461,
+      "competition": -0.2673,
+      "room": -0.5
+     },
+     "z": {
+      "residents": -0.3397,
+      "median_age": 0.4319,
+      "shops_per_10k_residents": -0.2673,
+      "strong_leaders": -0.2673,
+      "share_not_open_late": -1.0,
+      "share_well_known_below_typical": 0.0
+     },
+     "rank": 3
+    }
+   ]
+  }
+ ]
+}

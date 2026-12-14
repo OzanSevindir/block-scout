@@ -108,12 +108,29 @@ class FactsTableTest(unittest.TestCase):
 
     def test_brief_is_what_claude_is_shown(self):
         row = facts.brief(self.table)[0]
-        self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure", "about", "role"})
+        self.assertEqual(set(row), {"id", "is", "reads", "n", "how_sure", "about", "role", "local"})
         effects = [r for r in facts.brief(self.table) if "range" in r]
         self.assertTrue(effects)
-        for r in effects:                                                    # an effect is shown with its range and whether it clears zero
-            self.assertEqual(set(r["range"]), {"low", "high", "clear_of_zero"})
+        for r in effects:                                                    # an effect is shown with its range and what the range allows
+            self.assertEqual(set(r["range"]), {"low", "high", "clear_of_zero", "upper_end_under_must_match"})
             self.assertEqual(r["range"]["clear_of_zero"], r["range"]["low"] > 0)
+            self.assertEqual(r["range"]["upper_end_under_must_match"], r["range"]["high"] < 0.5)
+            self.assertFalse(r["local"])                                     # an effect is how reviews work, not a local fact
+
+    def test_which_facts_are_about_this_area_in_particular(self):
+        local = {x["id"] for x in self.table if facts.is_local(x)}
+        for fid in ("late_weeknight", "late_weekend", "popular_shops", "typical_stars"):
+            self.assertIn(fid, local)                                        # what shops here offer, lack or charge
+        for fid in ("reply_share", "hours_shops", "shops_in_area", "reviews_read", "day_1"):
+            self.assertNotIn(fid, local)                                     # a habit that works anywhere; totals; the week
+        for x in self.table:
+            if x["range"] or x["about"] in facts.GENERAL_TOPICS or x["role"] == "context":
+                self.assertFalse(facts.is_local(x), x["id"])
+            if x["id"].endswith(("_complaint_shops", "_complaint_share_of_reviews")):
+                self.assertTrue(facts.is_local(x), x["id"])                  # how shops here do on a topic
+        self.assertTrue(facts.under_must_match({"range": {"low": -0.1, "high": 0.3}}))
+        self.assertFalse(facts.under_must_match({"range": {"low": -0.1, "high": 0.5}}))    # half a star is the Must match line
+        self.assertIsNone(facts.under_must_match({"range": None}))
 
     def test_every_fact_is_evidence_or_context(self):
         for x in self.table:
@@ -259,7 +276,7 @@ class PureTest(unittest.TestCase):
         self.assertTrue(table)
 
     def test_facts_and_checks_import_nothing_that_calls_out(self):
-        allowed = {"facts.py": {"__future__", "math", "re", "datetime", "extras", "money"},
+        allowed = {"facts.py": {"__future__", "math", "re", "datetime", "extras", "money", "settings"},
                    "checks.py": {"__future__", "re", "datetime", "analyze", "extras", "facts"}}
         self.assertTrue(all(x["about"] for name in checks.CHECKS for x in checks.run_check(scored(), {"check": name})["facts"]))
         for name, ok in allowed.items():                                      # the local modules are pure too (see their tests)

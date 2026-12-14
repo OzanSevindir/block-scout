@@ -1,18 +1,25 @@
 """Where to open: neighborhoods side by side. Plain Python, standard library only: no network, no Claude.
 
-scan.py collects one map search per neighborhood; this module does everything that is arithmetic:
+scan.py collects map searches per neighborhood; this module does everything that is arithmetic:
 
-  scan_list()      the neighborhoods to compare, from data/scan_neighborhoods.json (editable)
-  resolve(entry)   which feature of the City layer an entry means, and how it was matched
-  people(props)    residents, the age band and income, from the layer's ACS fields
-  inside_only()    the shops of one search that fall inside the neighborhood's polygon
-  dedupe()         each shop in one neighborhood only, by place_id
-  measures(raw)    one row per neighborhood, with every measure
+  scan_list()        the neighborhoods to compare, from data/scan_neighborhoods.json (editable)
+  resolve(entry)     which feature of the City layer an entry means, and how it was matched
+  zoom_for(polys)    the map zoom whose view roughly fits the polygon's bounding box
+  of_kind(shop)      whether a map result is this kind of shop at all (a search for bubble tea also lists
+                     noodle restaurants and a game store on its later pages)
+  in_area_only()     the shops inside the polygon or on its boundary streets: the report's own area rule
+  another_page()     whether the next page of results is worth a search
+  dedupe()           each shop in one neighborhood only, by place_id
+  measures(raw)      one row per neighborhood, with every measure and whether its data is enough to rank
 
-The layer ("Seattle Neighborhoods - Top 50 American Community Survey Data", see area.py) has no 18-to-34 age
-band and no median household income. The closest fields it does have are used and named as what they are:
-adults aged 18 to 64 with the median age beside it, and per-capita income with the share of households at
-$100,000 or more beside it. Nothing is estimated from them.
+Polygons: a Community Reporting Area wherever the layer has one (by name, or as a part of a joined name such
+as "Northgate/Maple Leaf"); a regional or urban center only where there is no reporting area, and labeled so.
+A row is named as the layer names it.
+
+The layer ("Seattle Neighborhoods - Top 50 American Community Survey Data", see area.py) has no college
+enrollment and no 18-to-24 field, and its only adult band (18 to 64) is 72 to 93 percent everywhere. The
+youth measure is therefore the median age (lower is younger). It has no median household income either:
+per-capita income and the share of households at $100,000 or more are shown as context and never scored.
 
 License counts are ZIP-level: every drink-shop license started in the last 18 months in the ZIP codes a
 neighborhood's shops sit in. A ZIP reaches past a neighborhood and two neighborhoods can share one, so the
@@ -22,6 +29,7 @@ address and ZIP only.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import statistics
@@ -36,14 +44,16 @@ import settings
 SCAN_LIST = os.path.join(area.ROOT, "data", "scan_neighborhoods.json")
 PEOPLE_FIELDS = {
     "residents": ("TOTAL_POPULATION", "total population"),
-    "adults_18_64": ("Working_Age_Adults_18_64", "adults aged 18 to 64: the layer's closest band to 18-34"),
-    "median_age": ("Median_Age", "median age, shown beside the age band because the band is wide"),
-    "per_capita_income": ("PER_CAPITA_INCOME", "income per person: the layer has no median household income"),
-    "households_100k_share": ("HH_INCOME_100K_MORE_PERC", "share of households with income of $100,000 or more"),
+    "median_age": ("Median_Age", "median age: the youth measure, because the layer has no college-enrollment or 18-to-24 field"),
+    "adults_18_64": ("Working_Age_Adults_18_64", "adults aged 18 to 64: context only, it is 72 to 93 percent everywhere"),
+    "per_capita_income": ("PER_CAPITA_INCOME", "income per person: context only; the layer has no median household income"),
+    "households_100k_share": ("HH_INCOME_100K_MORE_PERC", "share of households with income of $100,000 or more: context only"),
 }
 LICENSE_LEVEL = "ZIP codes the neighborhood's shops sit in, not the neighborhood itself"
 TYPE_LABEL = {"CRA": "Community Reporting Area"}        # the layer misspells this one; centers keep the layer's own sub type
 SHOP_KEYS = ("name", "rating", "review_count", "hours", "place_id", "lat", "lng")
+# words that say "this kind of shop", beyond the concept's own words
+KIND_WORDS = {"tea": ("tea", "teas", "teahouse", "teashop", "milktea", "bubbletea", "boba", "bubble", "matcha", "chai")}
 
 
 # ---------- the list and the layer ----------
@@ -64,36 +74,46 @@ def kind_label(props: dict) -> str | None:
 
 
 def resolve(entry: dict, layer: list[dict] | None = None) -> dict | None:
-    """Which feature of the layer a scan-list entry means: the same name (a reporting area before a center);
-    else a reporting area whose name has the entry as one of its parts ("Pioneer Square/International District"
-    for "Chinatown-International District"). layer_name and layer_type in the entry settle it by hand.
+    """Which feature of the layer a scan-list entry means. A reporting area wherever one exists: the same name,
+    else one whose joined name has the entry as a part ("Northgate/Maple Leaf" for "Northgate", "Pioneer
+    Square/International District" for "Chinatown-International District"). A center of the same name only
+    when there is no reporting area, and labeled so. layer_name and layer_type in the entry settle it by hand.
     None when nothing matches."""
     layer = area.features() if layer is None else layer
     by_hand = bool(entry.get("layer_name"))
     wanted = area._norm(entry.get("layer_name") or entry.get("name"))
-    kinds = [entry["layer_type"]] if entry.get("layer_type") else list(area.NEIGHBORHOOD_TYPES)
+    first, *rest = area.NEIGHBORHOOD_TYPES
 
     def found(feature: dict, how: str) -> dict:
         p = _props(feature)
-        same_name = [_props(f) for f in layer if f is not feature and area._norm(_props(f).get("NEIGH_NAME")) == area._norm(p.get("NEIGH_NAME"))]
-        return {"name": entry.get("name"), "layer_name": p.get("NEIGH_NAME"), "layer_type": p.get("NEIGH_TYPE"),
-                "layer_sub_type": kind_label(p), "neigh_no": p.get("NEIGH_NO"), "matched_by": how,
-                "also_in_layer": [f"{o.get('NEIGH_NAME')} ({kind_label(o)})" for o in same_name]}
+        others = [_props(f) for f in layer if f is not feature and area._norm(_props(f).get("NEIGH_NAME")) == wanted]
+        is_area = p.get("NEIGH_TYPE") == first
+        return {"name": p.get("NEIGH_NAME"), "asked": entry.get("name"), "layer_name": p.get("NEIGH_NAME"),
+                "layer_type": p.get("NEIGH_TYPE"), "layer_sub_type": kind_label(p), "neigh_no": p.get("NEIGH_NO"), "matched_by": how,
+                "label": None if is_area else f"{kind_label(p)}: the layer has no reporting area of this name",
+                "also_in_layer": [f"{o.get('NEIGH_NAME')} ({kind_label(o)})" for o in others]}
+
+    def same(kind: str):
+        return next((f for f in layer if _props(f).get("NEIGH_TYPE") == kind and area._norm(_props(f).get("NEIGH_NAME")) == wanted), None)
 
     if not wanted:
         return None
-    for kind in kinds:
-        for f in layer:
-            if _props(f).get("NEIGH_TYPE") == kind and area._norm(_props(f).get("NEIGH_NAME")) == wanted:
-                return found(f, "set in the scan list" if by_hand else "same name")
     if by_hand:
-        return None
-    for kind in kinds:
-        for f in layer:
-            parts = [area._norm(x) for x in re.split(r"/", _props(f).get("NEIGH_NAME") or "")]
-            if _props(f).get("NEIGH_TYPE") == kind and len(parts) > 1 and any(p and f" {p} " in f" {wanted} " for p in parts):
-                return found(f, "part of the layer's name")
-    return None
+        kinds = [entry["layer_type"]] if entry.get("layer_type") else list(area.NEIGHBORHOOD_TYPES)
+        hit = next((f for f in (same(k) for k in kinds) if f), None)
+        return found(hit, "set in the scan list") if hit else None
+    if entry.get("layer_type"):
+        hit = same(entry["layer_type"])
+        return found(hit, "same name") if hit else None
+    hit = same(first)
+    if hit:
+        return found(hit, "same name")
+    for f in layer:                                    # a reporting area whose joined name has this one as a part
+        parts = [area._norm(x) for x in re.split(r"/", _props(f).get("NEIGH_NAME") or "")]
+        if _props(f).get("NEIGH_TYPE") == first and len(parts) > 1 and any(p and f" {p} " in f" {wanted} " for p in parts):
+            return found(f, "part of the layer's name")
+    hit = next((f for f in (same(k) for k in rest) if f), None)
+    return found(hit, "same name, no reporting area") if hit else None
 
 
 def feature_of(match: dict, layer: list[dict] | None = None) -> dict | None:
@@ -103,38 +123,83 @@ def feature_of(match: dict, layer: list[dict] | None = None) -> dict | None:
 
 
 def people(props: dict) -> dict:
-    """Residents, the age band and income for one feature of the layer. A field the layer leaves empty is None."""
+    """Residents, age and income for one feature of the layer. A field the layer leaves empty is None."""
     pop, adults, rich = props.get("TOTAL_POPULATION"), props.get("Working_Age_Adults_18_64"), props.get("HH_INCOME_100K_MORE_PERC")
-    return {"residents": pop, "adults_18_64": adults,
+    return {"residents": pop, "median_age": props.get("Median_Age"), "adults_18_64": adults,
             "adults_18_64_share": round(adults / pop, 3) if pop and adults is not None else None,
-            "median_age": props.get("Median_Age"), "per_capita_income": props.get("PER_CAPITA_INCOME"),
+            "per_capita_income": props.get("PER_CAPITA_INCOME"),
             "households_100k_share": None if rich is None else round(rich / 100, 3),
             "area_sq_mi": None if props.get("AREA_SQMI") is None else round(props["AREA_SQMI"], 2),
             "acs_vintage": props.get("ACS_VINTAGE")}
 
 
+def box_miles(polys) -> tuple[float, float]:
+    """(width, height) of the polygons' bounding box, in miles."""
+    pts = [p for poly in polys for p in poly[0]]
+    lats, lngs = [p[0] for p in pts], [p[1] for p in pts]
+    middle = math.radians((max(lats) + min(lats)) / 2)
+    return ((max(lngs) - min(lngs)) * area.MILES_PER_DEGREE * math.cos(middle), (max(lats) - min(lats)) * area.MILES_PER_DEGREE)
+
+
+def zoom_for(polys) -> int:
+    """The map zoom whose view roughly fits the polygon's bounding box: 16z for a small neighborhood (its longer
+    side at most SCAN_SMALL_MAX_SIDE_MI; a 16z view is about a mile wide), 15z for a large one."""
+    return settings.SCAN_ZOOM_SMALL if max(box_miles(polys)) <= settings.SCAN_SMALL_MAX_SIDE_MI else settings.SCAN_ZOOM_LARGE
+
+
 # ---------- shops ----------
 
 def place(result: dict) -> dict:
-    """One map result as a shop. Unknown stays None: a rating is never filled in from anywhere else."""
+    """One map result as a shop. Unknown stays None: a rating is never filled in by guessing."""
     gps = result.get("gps_coordinates") or {}
     return {"name": result.get("title"), "rating": result.get("rating"), "review_count": result.get("reviews"),
-            "hours": result.get("operating_hours"), "place_id": result.get("place_id"),
+            "hours": result.get("operating_hours"), "place_id": result.get("place_id"), "data_id": result.get("data_id"),
             "lat": gps.get("latitude"), "lng": gps.get("longitude"), "address": result.get("address"),
-            "zip": extras.zip_of(result.get("address")), "type": result.get("type"), "position": result.get("position")}
+            "zip": extras.zip_of(result.get("address")), "type": result.get("type"), "types": result.get("types"),
+            "position": result.get("position")}
 
 
-def inside_only(shops: list[dict], polys) -> list[dict]:
-    """The shops whose coordinates fall inside the polygon. No buffer here: a scan compares neighborhoods, and a
-    shop on a boundary street must not count for both sides."""
-    return [s for s in shops if s.get("lat") is not None and s.get("lng") is not None and area.inside(polys, s["lat"], s["lng"])]
+def _words(text: str | None) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", (text or "").lower().replace("'", "")))
 
 
-def needs_second_page(first_page: list[dict], polys) -> bool:
-    """The next 20 results are worth a search only when the first 20 are mostly this neighborhood's own:
-    SCAN_SECOND_PAGE_MIN_INSIDE or more of them inside the polygon."""
-    first = first_page[:settings.SCAN_PAGE_SIZE]
-    return len(inside_only(first, polys)) >= settings.SCAN_SECOND_PAGE_MIN_INSIDE
+def kind_words(concept: str) -> set[str]:
+    """The words that mark a shop as this kind: the concept's own words, and their close relatives."""
+    words = {w for w in _words(concept) if len(w) >= 3}
+    for key, more in KIND_WORDS.items():
+        if key in words:
+            words |= set(more)
+    return words | {w + "s" for w in words} | {w[:-1] for w in words if w.endswith("s") and len(w) > 3}
+
+
+def of_kind(shop: dict, concept: str) -> bool:
+    """Is this map result the kind of shop the concept means? True when Google's type for it, or its name, has
+    one of the concept's words: "Bubble tea store", "Tea house", "MACU TEA". A map search for bubble tea also
+    returns noodle restaurants and a game store on its later pages; those are not competition."""
+    said = _words(shop.get("name")) | _words(shop.get("type")) | {w for t in shop.get("types") or [] for w in _words(t)}
+    return bool(said & kind_words(concept))
+
+
+def in_area_only(shops: list[dict], shape: dict) -> list[dict]:
+    """The shops in the area by the report's own rule: inside the polygon, or on a boundary street (within the
+    buffer). Each comes back with where it sits and its distance to the edge. A shop with no coordinates is
+    left out: a scan cannot say which neighborhood it is in."""
+    out = []
+    for s in shops:
+        if s.get("lat") is None or s.get("lng") is None:
+            continue
+        at = area.locate(shape, s["lat"], s["lng"])
+        if at["in_area"]:
+            out.append({**s, "where": at["where"], "edge_miles": at["edge_miles"]})
+    return out
+
+
+def another_page(page: list[dict], shape: dict, concept: str) -> bool:
+    """The next page is worth a search while the last one was full and still mostly local: SCAN_NEXT_PAGE_MIN_INSIDE
+    or more of its shops are this kind and in the area. Fewer means the search has run past the neighborhood."""
+    if len(page) < settings.SCAN_PAGE_SIZE:
+        return False
+    return len([s for s in in_area_only(page, shape) if of_kind(s, concept)]) >= settings.SCAN_NEXT_PAGE_MIN_INSIDE
 
 
 def shop_key(shop: dict) -> str:
@@ -143,21 +208,36 @@ def shop_key(shop: dict) -> str:
 
 
 def dedupe(found: list[tuple[str, list[dict]]]) -> tuple[dict[str, list[dict]], list[dict]]:
-    """Each shop belongs to one neighborhood: the first on the list that holds it. Returns
+    """Each shop belongs to one neighborhood. A shop inside one polygon and on the boundary street of another
+    belongs to the one it is inside; otherwise to the first on the list that holds it. Returns
     ({neighborhood: shops}, [{"name", "place_id", "kept_in", "also_in"}] for shops two neighborhoods held)."""
-    owner: dict[str, str] = {}
-    out: dict[str, list[dict]] = {}
-    twice: dict[str, dict] = {}
+    order = {hood: i for i, (hood, _) in enumerate(found)}
+    claims: dict[str, list[tuple[tuple, str, dict]]] = {}
     for hood, shops in found:
-        out[hood] = []
+        seen = set()
         for s in shops:
             key = shop_key(s)
-            if key not in owner:
-                owner[key] = hood
-                out[hood].append(s)
-            elif owner[key] != hood:
-                twice.setdefault(key, {"name": s.get("name"), "place_id": s.get("place_id"), "kept_in": owner[key], "also_in": []})["also_in"].append(hood)
-    return out, list(twice.values())
+            if key in seen:
+                continue
+            seen.add(key)
+            claims.setdefault(key, []).append(((0 if s.get("where", "inside") == "inside" else 1, order[hood]), hood, s))
+    owner = {key: min((rank, hood) for rank, hood, _ in c)[1] for key, c in claims.items()}
+    out: dict[str, list[dict]] = {hood: [] for hood, _ in found}
+    twice = []
+    for hood, shops in found:
+        seen = set()
+        for s in shops:
+            key = shop_key(s)
+            if key in seen or owner[key] != hood:
+                continue
+            seen.add(key)
+            out[hood].append(s)
+    for key, c in claims.items():
+        if len(c) > 1:
+            kept = owner[key]
+            twice.append({"name": c[0][2].get("name"), "place_id": c[0][2].get("place_id"), "kept_in": kept,
+                          "also_in": [hood for _, hood, _ in c if hood != kept]})
+    return out, twice
 
 
 # ---------- measures ----------
@@ -181,26 +261,47 @@ def license_block(licenses: dict | None, shops: list[dict], today: date) -> dict
             "licenses": [{k: r.get(k) for k in ("trade_name", "license_start_date", "street_address", "zip", "kind", "on_maps")} for r in found]}
 
 
+def coverage(search: dict | None) -> tuple[bool, str]:
+    """(is the neighborhood's count complete, why). Complete when the last page fetched had fewer than
+    SCAN_NEXT_PAGE_MIN_INSIDE shops of this kind in the area, or the results ran out."""
+    search = search or {}
+    pages = search.get("pages") or []
+    if search.get("error") or not pages:
+        return False, f"the map search failed: {search.get('error') or 'no page came back'}"
+    if search.get("page_error"):
+        return False, f"a later page failed: {search['page_error']}"
+    last = pages[-1]
+    if last["results"] < settings.SCAN_PAGE_SIZE:
+        return True, "the results ran out"
+    if last["of_kind_in_area"] < settings.SCAN_NEXT_PAGE_MIN_INSIDE:
+        return True, f"the last page had fewer than {settings.SCAN_NEXT_PAGE_MIN_INSIDE} shops of this kind in the area"
+    return False, f"page {len(pages)} still had {last['of_kind_in_area']} shops of this kind in the area: there may be more"
+
+
 def measures(raw: dict, today: date | None = None) -> dict:
-    """One row per neighborhood from a collected scan (scan.collect). Pure: the same scan gives the same rows."""
+    """One row per neighborhood from a collected scan (scan.collect). Pure: the same scan gives the same rows.
+    A row has enough data to rank when its count is complete and at least SCAN_MIN_RATED of its shops have a rating."""
     today = today or facts.as_date(raw.get("as_of")) or date.today()
     hoods = raw.get("neighborhoods") or []
     everyone = [s for h in hoods for s in h.get("shops") or []]
-    failed = [h for h in hoods if h.get("shops") is None]
     typical_reviews = _median([s["review_count"] for s in everyone if s.get("review_count") is not None])
     rows = []
     for h in hoods:
+        folk, layer = h.get("people") or {}, h.get("layer") or {}
+        complete, why = coverage(h.get("search"))
+        base = {"name": h.get("name"), "asked": layer.get("asked"), "layer_name": layer.get("layer_name"),
+                "layer_type": layer.get("layer_type"), "layer_label": layer.get("label"),
+                "residents": folk.get("residents"), "median_age": folk.get("median_age"),
+                "adults_18_64_share": folk.get("adults_18_64_share"), "per_capita_income": folk.get("per_capita_income"),
+                "households_100k_share": folk.get("households_100k_share"), "area_sq_mi": folk.get("area_sq_mi"),
+                "search": h.get("search"), "complete": complete, "coverage": why}
         if h.get("shops") is None:        # the search failed: every shop measure is unknown, none is zero
-            folk = h.get("people") or {}
-            rows.append({"name": h.get("name"), "layer_name": (h.get("layer") or {}).get("layer_name"),
-                         "layer_type": (h.get("layer") or {}).get("layer_type"), "error": (h.get("search") or {}).get("error") or "search failed",
+            rows.append({**base, "error": (h.get("search") or {}).get("error") or "search failed",
                          "shop_count": None, "enough_shops": None, "rated_shops": None, "median_rating": None,
-                         "strong_leaders": None, "well_known_below_typical": None, "open_past_10pm_weeknights": None,
-                         "residents": folk.get("residents"), "adults_18_64": folk.get("adults_18_64"),
-                         "adults_18_64_share": folk.get("adults_18_64_share"), "median_age": folk.get("median_age"),
-                         "per_capita_income": folk.get("per_capita_income"), "households_100k_share": folk.get("households_100k_share"),
-                         "area_sq_mi": folk.get("area_sq_mi"), "shops_per_10k_residents": None, "new_licenses": None,
-                         "search": h.get("search"), "shops": None})
+                         "strong_leaders": None, "well_known_shops": None, "well_known_below_typical": None,
+                         "open_past_10pm_weeknights": None, "share_not_open_late": None, "share_well_known_below_typical": None,
+                         "shops_per_10k_residents": None, "new_licenses": None, "other_kinds": None,
+                         "enough_data": False, "not_enough_data": [why], "shops": None})
             continue
         shops = h.get("shops") or []
         rated = [s for s in shops if s.get("rating") is not None]
@@ -209,39 +310,46 @@ def measures(raw: dict, today: date | None = None) -> dict:
         below = [s["name"] for s in known if s["rating"] < settings.BELOW_TYPICAL_RATING]
         per_day = analyze.hours_per_day([{"name": s["name"], "hours_week": s.get("hours")} for s in shops])
         late, with_hours, late_names = facts.weeknights_late({"hours_gap": {"per_day": per_day}})
-        folk = h.get("people") or {}
         residents = folk.get("residents")
-        centroid = (h.get("layer") or {}).get("centroid") or {}
+        centroid = layer.get("centroid") or {}
         for s in shops:
             if centroid and s.get("lat") is not None and s.get("lng") is not None:
                 s["distance_miles"] = round(analyze.miles_between((centroid["lat"], centroid["lng"]), (s["lat"], s["lng"])), 2)
+        short = ([] if complete else [f"its count is not complete ({why})"]) + (
+            [] if len(rated) >= settings.SCAN_MIN_RATED else [f"only {len(rated)} of its shops have a rating (it needs {settings.SCAN_MIN_RATED})"])
         rows.append({
-            "name": h.get("name"), "layer_name": (h.get("layer") or {}).get("layer_name"), "layer_type": (h.get("layer") or {}).get("layer_type"),
-            "error": None, "shop_count": len(shops), "enough_shops": len(shops) >= settings.SCAN_MIN_SHOPS,
+            **base, "error": None, "shop_count": len(shops), "enough_shops": len(shops) >= settings.SCAN_MIN_SHOPS,
             "rated_shops": len(rated), "median_rating": _median([s["rating"] for s in rated]),
             "strong_leaders": {"count": len(leaders), "names": leaders},
+            "well_known_shops": len(known),
             "well_known_below_typical": {"count": len(below), "names": below},
             "open_past_10pm_weeknights": {"shops": late, "shops_with_hours": with_hours, "names": late_names},
-            "residents": residents, "adults_18_64": folk.get("adults_18_64"), "adults_18_64_share": folk.get("adults_18_64_share"),
-            "median_age": folk.get("median_age"), "per_capita_income": folk.get("per_capita_income"),
-            "households_100k_share": folk.get("households_100k_share"), "area_sq_mi": folk.get("area_sq_mi"),
+            "share_not_open_late": round(1 - late / with_hours, 4) if with_hours else None,
+            "share_well_known_below_typical": round(len(below) / len(known), 4) if known else None,
             "shops_per_10k_residents": round(len(shops) / residents * 10_000, 1) if residents else None,
             "new_licenses": license_block(raw.get("licenses"), shops, today),
-            "search": h.get("search"),
-            "shops": [{**{k: s.get(k) for k in SHOP_KEYS}, "zip": s.get("zip"), "distance_miles": s.get("distance_miles")} for s in shops],
+            "other_kinds": h.get("other_kinds") or [],
+            "enough_data": not short, "not_enough_data": short,
+            "shops": [{**{k: s.get(k) for k in SHOP_KEYS}, "type": s.get("type"), "zip": s.get("zip"), "where": s.get("where"),
+                       "rating_source": s.get("rating_source"), "distance_miles": s.get("distance_miles")} for s in shops],
         })
     return {
         "concept": raw.get("concept"), "as_of": raw.get("as_of"), "shops_scanned": len(everyone),
         "median_review_count_all_shops": typical_reviews,
-        "rules": {"strong_leader": f"rating {settings.LEADER_MIN_RATING} or higher and more reviews than the median of all scanned shops",
+        "rules": {"area": f"inside the neighborhood's polygon or within {settings.AREA_BUFFER_MI:g} mile of its edge: the report's own area rule",
+                  "kind": "a map result counts when Google's type for it, or its name, says it is this kind of shop",
+                  "complete": f"a count is complete when the last page had fewer than {settings.SCAN_NEXT_PAGE_MIN_INSIDE} shops of this kind in the area, or the results ran out",
+                  "enough_data": f"a complete count and at least {settings.SCAN_MIN_RATED} rated shops; otherwise the neighborhood is shown and not ranked",
+                  "strong_leader": f"rating {settings.LEADER_MIN_RATING} or higher and more reviews than the median of all scanned shops",
                   "well_known_below_typical": f"more reviews than that median and a rating below {settings.BELOW_TYPICAL_RATING}",
                   "open_late": "open past 10 PM on a typical weeknight (Monday to Thursday), from posted hours",
-                  "inside": "coordinates inside the neighborhood's polygon; no buffer",
-                  "age_band": PEOPLE_FIELDS["adults_18_64"][1], "income": PEOPLE_FIELDS["per_capita_income"][1],
+                  "youth": PEOPLE_FIELDS["median_age"][1], "income": PEOPLE_FIELDS["per_capita_income"][1],
                   "licenses": f"ZIP-level: {LICENSE_LEVEL}"},
         "rows": rows,
+        "not_enough_data": [r["name"] for r in rows if not r["enough_data"]],
         "fewer_than_min_shops": [r["name"] for r in rows if r["enough_shops"] is False],
-        "search_failed": [h.get("name") for h in failed],
+        "search_failed": [r["name"] for r in rows if r.get("error")],
         "in_two_neighborhoods": raw.get("in_two_neighborhoods") or [],
         "not_matched": raw.get("not_matched") or [],
+        "ratings_filled": raw.get("ratings_filled") or [], "ratings_not_filled": raw.get("ratings_not_filled") or [],
     }

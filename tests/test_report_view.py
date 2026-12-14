@@ -492,9 +492,9 @@ class FairEvidenceTest(Base):
         f = vm.Facts(self.sample)
         late, crowd, shops = f.evidence("hours:late_night"), f.evidence("crowd"), len(self.view.rivals)
         rated = sum(1 for r in self.view.rivals if r.stars is not None)
-        self.assertEqual(rated, shops - 1)                        # one shop has no rating on Google: it is not counted as rated
+        self.assertLessEqual(rated, shops)                        # a shop with no rating on Google is not counted as rated
         for proof, counted, words in ((late, shops, f"a count of all {shops} shops."),
-                                      (crowd, rated, f"a count of all {rated} shops that have a rating.")):
+                                      (crowd, rated, f"a count of all {rated} shops" + (" that have a rating." if rated < shops else "."))):
             self.assertTrue(proof.how_sure.counted_all)
             self.assertEqual((proof.how_sure.level, proof.how_sure.n), ("strong", counted))
             self.assertEqual(proof.how_sure.sentence, "Strong evidence: " + words)

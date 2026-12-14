@@ -1,0 +1,2809 @@
+{
+ "concept": "bubble tea",
+ "question": "Where in Seattle should I open a bubble tea shop?",
+ "as_of": "2026-12-13",
+ "note": "Based on public listings and ratings. A snapshot, not an endorsement or criticism.",
+ "neighborhoods": [
+  {
+   "name": "University District",
+   "asked_as": null,
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.31086,
+        47.67578
+       ],
+       [
+        -122.30652,
+        47.67578
+       ],
+       [
+        -122.30653,
+        47.66126
+       ],
+       [
+        -122.29285,
+        47.66122
+       ],
+       [
+        -122.29053,
+        47.65853
+       ],
+       [
+        -122.28671,
+        47.65847
+       ],
+       [
+        -122.28645,
+        47.65689
+       ],
+       [
+        -122.28658,
+        47.65519
+       ],
+       [
+        -122.28695,
+        47.65584
+       ],
+       [
+        -122.28686,
+        47.65616
+       ],
+       [
+        -122.28732,
+        47.65606
+       ],
+       [
+        -122.28757,
+        47.65644
+       ],
+       [
+        -122.28751,
+        47.65674
+       ],
+       [
+        -122.28824,
+        47.65705
+       ],
+       [
+        -122.28889,
+        47.65608
+       ],
+       [
+        -122.28828,
+        47.65612
+       ],
+       [
+        -122.28794,
+        47.65648
+       ],
+       [
+        -122.28777,
+        47.65614
+       ],
+       [
+        -122.28794,
+        47.65567
+       ],
+       [
+        -122.28848,
+        47.65541
+       ],
+       [
+        -122.28937,
+        47.65539
+       ],
+       [
+        -122.29025,
+        47.65498
+       ],
+       [
+        -122.29019,
+        47.65598
+       ],
+       [
+        -122.28955,
+        47.65621
+       ],
+       [
+        -122.28986,
+        47.65636
+       ],
+       [
+        -122.29099,
+        47.65628
+       ],
+       [
+        -122.2904,
+        47.65588
+       ],
+       [
+        -122.2905,
+        47.65445
+       ],
+       [
+        -122.29097,
+        47.65395
+       ],
+       [
+        -122.29119,
+        47.65425
+       ],
+       [
+        -122.29139,
+        47.6541
+       ],
+       [
+        -122.29236,
+        47.65403
+       ],
+       [
+        -122.29258,
+        47.65419
+       ],
+       [
+        -122.29298,
+        47.65389
+       ],
+       [
+        -122.2961,
+        47.65368
+       ],
+       [
+        -122.29658,
+        47.65385
+       ],
+       [
+        -122.29698,
+        47.65381
+       ],
+       [
+        -122.29697,
+        47.65399
+       ],
+       [
+        -122.29655,
+        47.65397
+       ],
+       [
+        -122.29629,
+        47.65421
+       ],
+       [
+        -122.29698,
+        47.65446
+       ],
+       [
+        -122.29705,
+        47.65491
+       ],
+       [
+        -122.29683,
+        47.65613
+       ],
+       [
+        -122.29652,
+        47.65674
+       ],
+       [
+        -122.29674,
+        47.65731
+       ],
+       [
+        -122.2963,
+        47.65849
+       ],
+       [
+        -122.29576,
+        47.65884
+       ],
+       [
+        -122.29657,
+        47.65845
+       ],
+       [
+        -122.29685,
+        47.65705
+       ],
+       [
+        -122.29665,
+        47.65669
+       ],
+       [
+        -122.29696,
+        47.65615
+       ],
+       [
+        -122.29725,
+        47.65472
+       ],
+       [
+        -122.29771,
+        47.65383
+       ],
+       [
+        -122.29862,
+        47.65361
+       ],
+       [
+        -122.29834,
+        47.65344
+       ],
+       [
+        -122.29774,
+        47.65345
+       ],
+       [
+        -122.29799,
+        47.65328
+       ],
+       [
+        -122.29935,
+        47.65315
+       ],
+       [
+        -122.29953,
+        47.65259
+       ],
+       [
+        -122.29929,
+        47.65239
+       ],
+       [
+        -122.29811,
+        47.65202
+       ],
+       [
+        -122.29779,
+        47.65177
+       ],
+       [
+        -122.29778,
+        47.65135
+       ],
+       [
+        -122.29797,
+        47.6507
+       ],
+       [
+        -122.29844,
+        47.6507
+       ],
+       [
+        -122.29873,
+        47.65049
+       ],
+       [
+        -122.29851,
+        47.65048
+       ],
+       [
+        -122.29868,
+        47.64996
+       ],
+       [
+        -122.29939,
+        47.64836
+       ],
+       [
+        -122.29967,
+        47.64825
+       ],
+       [
+        -122.29955,
+        47.64771
+       ],
+       [
+        -122.29975,
+        47.64758
+       ],
+       [
+        -122.30681,
+        47.6475
+       ],
+       [
+        -122.30882,
+        47.64776
+       ],
+       [
+        -122.30985,
+        47.64804
+       ],
+       [
+        -122.31023,
+        47.64826
+       ],
+       [
+        -122.31006,
+        47.64849
+       ],
+       [
+        -122.3109,
+        47.64868
+       ],
+       [
+        -122.3119,
+        47.64944
+       ],
+       [
+        -122.31225,
+        47.6496
+       ],
+       [
+        -122.31268,
+        47.64939
+       ],
+       [
+        -122.31352,
+        47.64988
+       ],
+       [
+        -122.313,
+        47.65015
+       ],
+       [
+        -122.31405,
+        47.65134
+       ],
+       [
+        -122.31552,
+        47.65175
+       ],
+       [
+        -122.31619,
+        47.65174
+       ],
+       [
+        -122.31623,
+        47.65156
+       ],
+       [
+        -122.31639,
+        47.65161
+       ],
+       [
+        -122.31628,
+        47.65188
+       ],
+       [
+        -122.31688,
+        47.6523
+       ],
+       [
+        -122.31717,
+        47.65214
+       ],
+       [
+        -122.31737,
+        47.65226
+       ],
+       [
+        -122.31725,
+        47.65259
+       ],
+       [
+        -122.31754,
+        47.65242
+       ],
+       [
+        -122.3174,
+        47.65266
+       ],
+       [
+        -122.31758,
+        47.65267
+       ],
+       [
+        -122.31776,
+        47.65306
+       ],
+       [
+        -122.31855,
+        47.65373
+       ],
+       [
+        -122.31873,
+        47.6536
+       ],
+       [
+        -122.31877,
+        47.65384
+       ],
+       [
+        -122.31949,
+        47.65389
+       ],
+       [
+        -122.31822,
+        47.65553
+       ],
+       [
+        -122.31783,
+        47.6563
+       ],
+       [
+        -122.31771,
+        47.66117
+       ],
+       [
+        -122.31747,
+        47.66168
+       ],
+       [
+        -122.31742,
+        47.66312
+       ],
+       [
+        -122.31736,
+        47.67583
+       ],
+       [
+        -122.31086,
+        47.67578
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.659922,
+    "lng": -122.307165
+   },
+   "enough_data": true,
+   "not_enough_data": [],
+   "measures": {
+    "shop_count": 23,
+    "rated_shops": 23,
+    "median_rating": 4.4,
+    "strong_leaders": 5,
+    "strong_leader_names": [
+     "Boba Up",
+     "Sunright Tea Studio",
+     "MACU TEA",
+     "OH! Bear Cafe & TeaHouse",
+     "Tea Republik"
+    ],
+    "well_known_shops": 11,
+    "well_known_below_typical": 0,
+    "open_past_10pm_weeknights": 3,
+    "shops_with_hours": 23,
+    "residents": 23956,
+    "median_age": 23.2,
+    "shops_per_10k_residents": 9.6,
+    "per_capita_income": 29767.0,
+    "households_100k_share": 0.255,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98105",
+      "98115"
+     ],
+     "total": 8,
+     "tea": 2,
+     "coffee_or_juice": 4,
+     "unclear": 2,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 23956.0,
+    "median_age": 23.2,
+    "shops_per_10k_residents": 9.6,
+    "strong_leaders": 5.0,
+    "share_not_open_late": 0.8696,
+    "share_well_known_below_typical": 0.0
+   },
+   "scores": {
+    "total": -0.0559,
+    "people": 0.9932,
+    "competition": -0.6584,
+    "room": -0.5024
+   },
+   "rank_default": 3,
+   "stability": {
+    "share": 0.137,
+    "times": 137,
+    "draws": 1000,
+    "text": "Top 2 in 1 of 10 weightings"
+   },
+   "take": "University District has the youngest residents, median age 23.2, but it already has 23 shops for 23,956 residents.",
+   "full_report_slug": "bubble-tea-university-district",
+   "coverage": {
+    "zoom": 15,
+    "pages": 3,
+    "shops_per_page": [
+     18,
+     5,
+     0
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "The Alley UW",
+     "rating": 4.6,
+     "review_count": 79,
+     "lat": 47.6620263,
+     "lng": -122.31460399999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "CoCo Bubble Tea",
+     "rating": 4.9,
+     "review_count": 17,
+     "lat": 47.6632161,
+     "lng": -122.3137991,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Timeless Tea Dessert Cafe 茶千岁(UW)",
+     "rating": 4.3,
+     "review_count": 600,
+     "lat": 47.6653198,
+     "lng": -122.31720109999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Dont Yell At Me",
+     "rating": 4.4,
+     "review_count": 575,
+     "lat": 47.661684199999996,
+     "lng": -122.3132905,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Ding Tea Seattle",
+     "rating": 4.3,
+     "review_count": 357,
+     "lat": 47.663849,
+     "lng": -122.3132821,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Boba Up",
+     "rating": 4.5,
+     "review_count": 1202,
+     "lat": 47.658094,
+     "lng": -122.31343679999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Sunright Tea Studio",
+     "rating": 4.7,
+     "review_count": 368,
+     "lat": 47.662455699999995,
+     "lng": -122.31761379999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "MACU TEA",
+     "rating": 4.7,
+     "review_count": 429,
+     "lat": 47.6614602,
+     "lng": -122.3162933,
+     "on_boundary_street": false
+    },
+    {
+     "name": "UW Seattle Best Tea",
+     "rating": 4.2,
+     "review_count": 119,
+     "lat": 47.6613889,
+     "lng": -122.3133333,
+     "on_boundary_street": false
+    },
+    {
+     "name": "YAN tea",
+     "rating": 4.3,
+     "review_count": 275,
+     "lat": 47.664419099999996,
+     "lng": -122.3129649,
+     "on_boundary_street": false
+    },
+    {
+     "name": "BobaLust",
+     "rating": 4.3,
+     "review_count": 84,
+     "lat": 47.662838,
+     "lng": -122.31337979999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "OH! Bear Cafe & TeaHouse",
+     "rating": 4.6,
+     "review_count": 426,
+     "lat": 47.6635347,
+     "lng": -122.31618569999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Tea Republik",
+     "rating": 4.7,
+     "review_count": 581,
+     "lat": 47.6621033,
+     "lng": -122.31325779999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "CHAYAN 茶宴 UW",
+     "rating": 4.2,
+     "review_count": 112,
+     "lat": 47.656988,
+     "lng": -122.3139916,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Yifang Taiwan Fruit Tea UW",
+     "rating": 4.2,
+     "review_count": 234,
+     "lat": 47.665362699999996,
+     "lng": -122.31288599999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "TP TEA",
+     "rating": 4.4,
+     "review_count": 157,
+     "lat": 47.6613767,
+     "lng": -122.3136715,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Cafe Happy",
+     "rating": 3.9,
+     "review_count": 189,
+     "lat": 47.655462799999995,
+     "lng": -122.31303519999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Happy Lemon U Village",
+     "rating": 4.0,
+     "review_count": 227,
+     "lat": 47.662366399999996,
+     "lng": -122.29879729999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Tea Addicts",
+     "rating": 4.4,
+     "review_count": 131,
+     "lat": 47.6759804,
+     "lng": -122.31261509999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "One Bite Cafe - Seattle",
+     "rating": 4.4,
+     "review_count": 249,
+     "lat": 47.6760583,
+     "lng": -122.31640879999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Cold Plate",
+     "rating": 4.4,
+     "review_count": 372,
+     "lat": 47.6676925,
+     "lng": -122.3127875,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Mochinut - University Village",
+     "rating": 4.2,
+     "review_count": 142,
+     "lat": 47.661955299999995,
+     "lng": -122.29931739999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Grean Matcha",
+     "rating": 4.6,
+     "review_count": 131,
+     "lat": 47.662063599999996,
+     "lng": -122.3130046,
+     "on_boundary_street": false
+    }
+   ]
+  },
+  {
+   "name": "Capitol Hill",
+   "asked_as": null,
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.31277,
+        47.61411
+       ],
+       [
+        -122.31278,
+        47.61291
+       ],
+       [
+        -122.31678,
+        47.61289
+       ],
+       [
+        -122.32076,
+        47.61117
+       ],
+       [
+        -122.32076,
+        47.6081
+       ],
+       [
+        -122.32207,
+        47.60766
+       ],
+       [
+        -122.3294,
+        47.61567
+       ],
+       [
+        -122.3289,
+        47.61731
+       ],
+       [
+        -122.32864,
+        47.61907
+       ],
+       [
+        -122.32867,
+        47.62512
+       ],
+       [
+        -122.32103,
+        47.62511
+       ],
+       [
+        -122.32094,
+        47.62427
+       ],
+       [
+        -122.31261,
+        47.62425
+       ],
+       [
+        -122.31277,
+        47.61411
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.618004,
+    "lng": -122.320979
+   },
+   "enough_data": true,
+   "not_enough_data": [],
+   "measures": {
+    "shop_count": 12,
+    "rated_shops": 10,
+    "median_rating": 4.45,
+    "strong_leaders": 2,
+    "strong_leader_names": [
+     "Atulea",
+     "Hi Tea Cafe"
+    ],
+    "well_known_shops": 5,
+    "well_known_below_typical": 1,
+    "open_past_10pm_weeknights": 1,
+    "shops_with_hours": 12,
+    "residents": 27922,
+    "median_age": 32.3,
+    "shops_per_10k_residents": 4.3,
+    "per_capita_income": 92627.0,
+    "households_100k_share": 0.472,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98101",
+      "98102",
+      "98112",
+      "98122"
+     ],
+     "total": 20,
+     "tea": 4,
+     "coffee_or_juice": 8,
+     "unclear": 8,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 27922.0,
+    "median_age": 32.3,
+    "shops_per_10k_residents": 4.3,
+    "strong_leaders": 2.0,
+    "share_not_open_late": 0.9167,
+    "share_well_known_below_typical": 0.2
+   },
+   "scores": {
+    "total": 0.4454,
+    "people": 0.5176,
+    "competition": 0.7128,
+    "room": 0.1057
+   },
+   "rank_default": 2,
+   "stability": {
+    "share": 0.984,
+    "times": 984,
+    "draws": 1000,
+    "text": "Top 2 in 10 of 10 weightings"
+   },
+   "take": "Capitol Hill ranks near the top in 10 of 10 random weightings, with 12 shops for 27,922 residents.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 16,
+    "pages": 2,
+    "shops_per_page": [
+     12,
+     1
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "Sunright Tea Studio - Capitol Hill",
+     "rating": 4.7,
+     "review_count": 144,
+     "lat": 47.6147979,
+     "lng": -122.321027,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Drip Tea Seattle",
+     "rating": 4.3,
+     "review_count": 459,
+     "lat": 47.6133145,
+     "lng": -122.31927599999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Ha Ha Coffee and Tea",
+     "rating": 4.9,
+     "review_count": 34,
+     "lat": 47.621333899999996,
+     "lng": -122.3124296,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Atulea",
+     "rating": 4.5,
+     "review_count": 404,
+     "lat": 47.616911099999996,
+     "lng": -122.31720229999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Social Tea Capitol Hill",
+     "rating": 4.5,
+     "review_count": 78,
+     "lat": 47.6152442,
+     "lng": -122.32833769999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Hi Tea Cafe",
+     "rating": 4.6,
+     "review_count": 252,
+     "lat": 47.620104,
+     "lng": -122.3206737,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Tea Addicts",
+     "rating": 4.4,
+     "review_count": 260,
+     "lat": 47.614861,
+     "lng": -122.32234629999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Gong cha",
+     "rating": 3.4,
+     "review_count": 120,
+     "lat": 47.614221799999996,
+     "lng": -122.31705699999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Junbi Matcha & Tea - Seattle",
+     "rating": null,
+     "review_count": null,
+     "lat": 47.6142726,
+     "lng": -122.32238749999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Cha Chak - Thai Tea & Dessert Cafe",
+     "rating": null,
+     "review_count": null,
+     "lat": 47.6189137,
+     "lng": -122.3204299,
+     "on_boundary_street": false
+    },
+    {
+     "name": "ComeBuyTEA Seattle",
+     "rating": 4.1,
+     "review_count": 260,
+     "lat": 47.614219899999995,
+     "lng": -122.3211135,
+     "on_boundary_street": false
+    },
+    {
+     "name": "hearth & coffee",
+     "rating": 4.1,
+     "review_count": 31,
+     "lat": 47.623512299999994,
+     "lng": -122.32112769999999,
+     "on_boundary_street": false
+    }
+   ]
+  },
+  {
+   "name": "Pioneer Square/International District",
+   "asked_as": "Chinatown-International District",
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.33746,
+        47.60182
+       ],
+       [
+        -122.33658,
+        47.60172
+       ],
+       [
+        -122.31678,
+        47.60169
+       ],
+       [
+        -122.31719,
+        47.60027
+       ],
+       [
+        -122.31726,
+        47.59582
+       ],
+       [
+        -122.32772,
+        47.59581
+       ],
+       [
+        -122.32767,
+        47.5992
+       ],
+       [
+        -122.33736,
+        47.59922
+       ],
+       [
+        -122.33733,
+        47.59937
+       ],
+       [
+        -122.33685,
+        47.59937
+       ],
+       [
+        -122.33686,
+        47.59952
+       ],
+       [
+        -122.33731,
+        47.5997
+       ],
+       [
+        -122.33961,
+        47.59972
+       ],
+       [
+        -122.33963,
+        47.60041
+       ],
+       [
+        -122.33686,
+        47.60043
+       ],
+       [
+        -122.33742,
+        47.60057
+       ],
+       [
+        -122.33686,
+        47.60058
+       ],
+       [
+        -122.33685,
+        47.6008
+       ],
+       [
+        -122.33627,
+        47.6008
+       ],
+       [
+        -122.33666,
+        47.60157
+       ],
+       [
+        -122.33795,
+        47.60156
+       ],
+       [
+        -122.3379,
+        47.60176
+       ],
+       [
+        -122.33926,
+        47.60176
+       ],
+       [
+        -122.33941,
+        47.60213
+       ],
+       [
+        -122.33805,
+        47.60214
+       ],
+       [
+        -122.33746,
+        47.60182
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.599268,
+    "lng": -122.325494
+   },
+   "enough_data": true,
+   "not_enough_data": [],
+   "measures": {
+    "shop_count": 13,
+    "rated_shops": 12,
+    "median_rating": 4.6,
+    "strong_leaders": 4,
+    "strong_leader_names": [
+     "GAGA TEA 嘎嘎",
+     "Panda Yogurt 盘它酸奶",
+     "Seattle Best Tea",
+     "Four Diamonds"
+    ],
+    "well_known_shops": 6,
+    "well_known_below_typical": 0,
+    "open_past_10pm_weeknights": 3,
+    "shops_with_hours": 13,
+    "residents": 6710,
+    "median_age": 40.9,
+    "shops_per_10k_residents": 19.4,
+    "per_capita_income": 42518.0,
+    "households_100k_share": 0.193,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98104",
+      "98122"
+     ],
+     "total": 16,
+     "tea": 3,
+     "coffee_or_juice": 4,
+     "unclear": 9,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 6710.0,
+    "median_age": 40.9,
+    "shops_per_10k_residents": 19.4,
+    "strong_leaders": 4.0,
+    "share_not_open_late": 0.7692,
+    "share_well_known_below_typical": 0.0
+   },
+   "scores": {
+    "total": -1.2126,
+    "people": -1.4101,
+    "competition": -1.1234,
+    "room": -1.1044
+   },
+   "rank_default": 4,
+   "stability": {
+    "share": 0.0,
+    "times": 0,
+    "draws": 1000,
+    "text": "Top 2 in 0 of 10 weightings"
+   },
+   "take": "Pioneer Square/International District has 13 shops for just 6,710 residents, the most crowded field ranked here.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 16,
+    "pages": 2,
+    "shops_per_page": [
+     13,
+     0
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "GAGA TEA 嘎嘎",
+     "rating": 4.7,
+     "review_count": 411,
+     "lat": 47.5977354,
+     "lng": -122.325245,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Oasis Tea Zone (CID)",
+     "rating": 4.3,
+     "review_count": 1942,
+     "lat": 47.5976545,
+     "lng": -122.326544,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Panda Yogurt 盘它酸奶",
+     "rating": 4.6,
+     "review_count": 311,
+     "lat": 47.598462399999995,
+     "lng": -122.32682469999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "LE GREY TEA CO.",
+     "rating": 4.6,
+     "review_count": 142,
+     "lat": 47.598247199999996,
+     "lng": -122.3255528,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Seattle Best Tea",
+     "rating": 4.7,
+     "review_count": 856,
+     "lat": 47.5984516,
+     "lng": -122.3272823,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Cocoa Banana",
+     "rating": 4.9,
+     "review_count": 142,
+     "lat": 47.602613899999994,
+     "lng": -122.33380819999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "TP TEA",
+     "rating": null,
+     "review_count": null,
+     "lat": 47.5982349,
+     "lng": -122.3239509,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Four Diamonds",
+     "rating": 4.9,
+     "review_count": 343,
+     "lat": 47.6010541,
+     "lng": -122.3320933,
+     "on_boundary_street": false
+    },
+    {
+     "name": "The Alley Seattle",
+     "rating": 4.2,
+     "review_count": 155,
+     "lat": 47.599001799999996,
+     "lng": -122.31991719999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Vital T Leaf",
+     "rating": 5.0,
+     "review_count": 91,
+     "lat": 47.5984591,
+     "lng": -122.32710399999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Sharetea Seattle Chinatown-International District",
+     "rating": 3.8,
+     "review_count": 140,
+     "lat": 47.598250199999995,
+     "lng": -122.3249352,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Yellow Bee Market & Cafe",
+     "rating": 4.3,
+     "review_count": 106,
+     "lat": 47.6018331,
+     "lng": -122.3198302,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Boiling Point",
+     "rating": 4.2,
+     "review_count": 1406,
+     "lat": 47.5967449,
+     "lng": -122.3274596,
+     "on_boundary_street": false
+    }
+   ]
+  },
+  {
+   "name": "Ballard",
+   "asked_as": null,
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.36619,
+        47.66569
+       ],
+       [
+        -122.36616,
+        47.6608
+       ],
+       [
+        -122.36632,
+        47.66059
+       ],
+       [
+        -122.36277,
+        47.65694
+       ],
+       [
+        -122.36598,
+        47.65686
+       ],
+       [
+        -122.3661,
+        47.65615
+       ],
+       [
+        -122.36698,
+        47.65663
+       ],
+       [
+        -122.36692,
+        47.65684
+       ],
+       [
+        -122.36742,
+        47.65719
+       ],
+       [
+        -122.36709,
+        47.65727
+       ],
+       [
+        -122.36775,
+        47.65732
+       ],
+       [
+        -122.36773,
+        47.65748
+       ],
+       [
+        -122.36826,
+        47.65756
+       ],
+       [
+        -122.36904,
+        47.65813
+       ],
+       [
+        -122.36906,
+        47.65831
+       ],
+       [
+        -122.37011,
+        47.65889
+       ],
+       [
+        -122.37097,
+        47.65984
+       ],
+       [
+        -122.37135,
+        47.65976
+       ],
+       [
+        -122.3721,
+        47.66029
+       ],
+       [
+        -122.37225,
+        47.66063
+       ],
+       [
+        -122.37359,
+        47.66078
+       ],
+       [
+        -122.37381,
+        47.66061
+       ],
+       [
+        -122.37542,
+        47.66061
+       ],
+       [
+        -122.37532,
+        47.66091
+       ],
+       [
+        -122.37593,
+        47.66116
+       ],
+       [
+        -122.37611,
+        47.66085
+       ],
+       [
+        -122.37631,
+        47.66101
+       ],
+       [
+        -122.3764,
+        47.66089
+       ],
+       [
+        -122.37723,
+        47.66088
+       ],
+       [
+        -122.37724,
+        47.6611
+       ],
+       [
+        -122.37753,
+        47.66118
+       ],
+       [
+        -122.37789,
+        47.6607
+       ],
+       [
+        -122.38012,
+        47.66133
+       ],
+       [
+        -122.38236,
+        47.66306
+       ],
+       [
+        -122.38207,
+        47.66354
+       ],
+       [
+        -122.38239,
+        47.66396
+       ],
+       [
+        -122.38295,
+        47.66374
+       ],
+       [
+        -122.38393,
+        47.66445
+       ],
+       [
+        -122.38397,
+        47.66468
+       ],
+       [
+        -122.38474,
+        47.66427
+       ],
+       [
+        -122.3852,
+        47.66482
+       ],
+       [
+        -122.38549,
+        47.66489
+       ],
+       [
+        -122.38565,
+        47.66479
+       ],
+       [
+        -122.38744,
+        47.66612
+       ],
+       [
+        -122.38763,
+        47.66714
+       ],
+       [
+        -122.38759,
+        47.67237
+       ],
+       [
+        -122.36617,
+        47.67235
+       ],
+       [
+        -122.36619,
+        47.66569
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.666311,
+    "lng": -122.375289
+   },
+   "enough_data": false,
+   "not_enough_data": [
+    "Only 1 of its shops has a rating (it needs 3)."
+   ],
+   "measures": {
+    "shop_count": 3,
+    "rated_shops": 1,
+    "median_rating": 5.0,
+    "strong_leaders": 0,
+    "strong_leader_names": [],
+    "well_known_shops": 0,
+    "well_known_below_typical": 0,
+    "open_past_10pm_weeknights": 0,
+    "shops_with_hours": 2,
+    "residents": 11316,
+    "median_age": 33.3,
+    "shops_per_10k_residents": 2.7,
+    "per_capita_income": 94511.0,
+    "households_100k_share": 0.573,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98107"
+     ],
+     "total": 2,
+     "tea": 0,
+     "coffee_or_juice": 2,
+     "unclear": 0,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 11316.0,
+    "median_age": 33.3,
+    "shops_per_10k_residents": 2.7,
+    "strong_leaders": 0.0,
+    "share_not_open_late": 1.0,
+    "share_well_known_below_typical": null
+   },
+   "scores": null,
+   "rank_default": null,
+   "stability": null,
+   "take": "Ballard has too little data to rank: only 1 of its 3 shops has a Google rating.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 16,
+    "pages": 1,
+    "shops_per_page": [
+     3
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "DIY Tea Lab - Ballard",
+     "rating": null,
+     "review_count": null,
+     "lat": 47.6684992,
+     "lng": -122.38556419999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Miro Tea",
+     "rating": null,
+     "review_count": null,
+     "lat": 47.667532,
+     "lng": -122.38503,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Floating Leaves Tea",
+     "rating": 5.0,
+     "review_count": 135,
+     "lat": 47.6689456,
+     "lng": -122.3792694,
+     "on_boundary_street": false
+    }
+   ]
+  },
+  {
+   "name": "Fremont",
+   "asked_as": null,
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.36401,
+        47.66867
+       ],
+       [
+        -122.35736,
+        47.66868
+       ],
+       [
+        -122.35738,
+        47.66636
+       ],
+       [
+        -122.35712,
+        47.66619
+       ],
+       [
+        -122.35714,
+        47.66503
+       ],
+       [
+        -122.35455,
+        47.665
+       ],
+       [
+        -122.35423,
+        47.66516
+       ],
+       [
+        -122.35396,
+        47.66504
+       ],
+       [
+        -122.34723,
+        47.66499
+       ],
+       [
+        -122.34725,
+        47.65666
+       ],
+       [
+        -122.34238,
+        47.65664
+       ],
+       [
+        -122.34237,
+        47.65685
+       ],
+       [
+        -122.33624,
+        47.65682
+       ],
+       [
+        -122.33631,
+        47.65198
+       ],
+       [
+        -122.32973,
+        47.65194
+       ],
+       [
+        -122.32749,
+        47.65402
+       ],
+       [
+        -122.32683,
+        47.65444
+       ],
+       [
+        -122.32685,
+        47.65315
+       ],
+       [
+        -122.3275,
+        47.65234
+       ],
+       [
+        -122.32854,
+        47.65133
+       ],
+       [
+        -122.32883,
+        47.65153
+       ],
+       [
+        -122.32945,
+        47.65132
+       ],
+       [
+        -122.32951,
+        47.65102
+       ],
+       [
+        -122.32994,
+        47.65091
+       ],
+       [
+        -122.33074,
+        47.65019
+       ],
+       [
+        -122.33059,
+        47.64952
+       ],
+       [
+        -122.33145,
+        47.64933
+       ],
+       [
+        -122.3316,
+        47.64896
+       ],
+       [
+        -122.3311,
+        47.64815
+       ],
+       [
+        -122.33259,
+        47.64695
+       ],
+       [
+        -122.33291,
+        47.64693
+       ],
+       [
+        -122.33272,
+        47.64612
+       ],
+       [
+        -122.33295,
+        47.64527
+       ],
+       [
+        -122.3333,
+        47.64479
+       ],
+       [
+        -122.33387,
+        47.64466
+       ],
+       [
+        -122.33408,
+        47.64446
+       ],
+       [
+        -122.33581,
+        47.64446
+       ],
+       [
+        -122.33733,
+        47.64517
+       ],
+       [
+        -122.33807,
+        47.64609
+       ],
+       [
+        -122.33885,
+        47.64648
+       ],
+       [
+        -122.33915,
+        47.64639
+       ],
+       [
+        -122.33895,
+        47.64655
+       ],
+       [
+        -122.33919,
+        47.64673
+       ],
+       [
+        -122.33944,
+        47.64655
+       ],
+       [
+        -122.33972,
+        47.64685
+       ],
+       [
+        -122.34023,
+        47.64647
+       ],
+       [
+        -122.34034,
+        47.64653
+       ],
+       [
+        -122.33959,
+        47.64713
+       ],
+       [
+        -122.33984,
+        47.64738
+       ],
+       [
+        -122.34014,
+        47.64736
+       ],
+       [
+        -122.34054,
+        47.64702
+       ],
+       [
+        -122.34063,
+        47.64721
+       ],
+       [
+        -122.34074,
+        47.64703
+       ],
+       [
+        -122.34114,
+        47.64707
+       ],
+       [
+        -122.341,
+        47.64742
+       ],
+       [
+        -122.34145,
+        47.6474
+       ],
+       [
+        -122.34169,
+        47.6478
+       ],
+       [
+        -122.34228,
+        47.64782
+       ],
+       [
+        -122.34249,
+        47.648
+       ],
+       [
+        -122.34301,
+        47.64808
+       ],
+       [
+        -122.34319,
+        47.6475
+       ],
+       [
+        -122.34349,
+        47.64751
+       ],
+       [
+        -122.34365,
+        47.64753
+       ],
+       [
+        -122.34377,
+        47.64809
+       ],
+       [
+        -122.34418,
+        47.64827
+       ],
+       [
+        -122.34476,
+        47.64833
+       ],
+       [
+        -122.34523,
+        47.64822
+       ],
+       [
+        -122.34674,
+        47.64863
+       ],
+       [
+        -122.347,
+        47.6485
+       ],
+       [
+        -122.34709,
+        47.64775
+       ],
+       [
+        -122.34767,
+        47.64751
+       ],
+       [
+        -122.3484,
+        47.6475
+       ],
+       [
+        -122.34974,
+        47.64795
+       ],
+       [
+        -122.35858,
+        47.65209
+       ],
+       [
+        -122.3661,
+        47.65615
+       ],
+       [
+        -122.36598,
+        47.65686
+       ],
+       [
+        -122.36277,
+        47.65694
+       ],
+       [
+        -122.36632,
+        47.66059
+       ],
+       [
+        -122.36616,
+        47.6608
+       ],
+       [
+        -122.36618,
+        47.66865
+       ],
+       [
+        -122.36401,
+        47.66867
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.656345,
+    "lng": -122.35045
+   },
+   "enough_data": false,
+   "not_enough_data": [
+    "Only 1 of its shops has a rating (it needs 3)."
+   ],
+   "measures": {
+    "shop_count": 1,
+    "rated_shops": 1,
+    "median_rating": 4.1,
+    "strong_leaders": 0,
+    "strong_leader_names": [],
+    "well_known_shops": 0,
+    "well_known_below_typical": 0,
+    "open_past_10pm_weeknights": 0,
+    "shops_with_hours": 1,
+    "residents": 18742,
+    "median_age": 33.8,
+    "shops_per_10k_residents": 0.5,
+    "per_capita_income": 107272.0,
+    "households_100k_share": 0.628,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98103"
+     ],
+     "total": 7,
+     "tea": 2,
+     "coffee_or_juice": 1,
+     "unclear": 4,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 18742.0,
+    "median_age": 33.8,
+    "shops_per_10k_residents": 0.5,
+    "strong_leaders": 0.0,
+    "share_not_open_late": 1.0,
+    "share_well_known_below_typical": null
+   },
+   "scores": null,
+   "rank_default": null,
+   "stability": null,
+   "take": "Fremont has too little data to rank: the scan found only 1 rated shop for 18,742 residents.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 15,
+    "pages": 1,
+    "shops_per_page": [
+     1
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "DIY Tea Lab - Fremont",
+     "rating": 4.1,
+     "review_count": 196,
+     "lat": 47.6495112,
+     "lng": -122.34827089999999,
+     "on_boundary_street": false
+    }
+   ]
+  },
+  {
+   "name": "South Lake Union",
+   "asked_as": null,
+   "polygon_label": "Regional Center: the layer has no reporting area of this name",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.34045,
+        47.63229
+       ],
+       [
+        -122.34052,
+        47.63092
+       ],
+       [
+        -122.34024,
+        47.63088
+       ],
+       [
+        -122.34026,
+        47.63011
+       ],
+       [
+        -122.33931,
+        47.63004
+       ],
+       [
+        -122.33962,
+        47.62964
+       ],
+       [
+        -122.33935,
+        47.6292
+       ],
+       [
+        -122.33939,
+        47.6288
+       ],
+       [
+        -122.33976,
+        47.62867
+       ],
+       [
+        -122.33977,
+        47.62847
+       ],
+       [
+        -122.33904,
+        47.62751
+       ],
+       [
+        -122.33878,
+        47.62741
+       ],
+       [
+        -122.33892,
+        47.62684
+       ],
+       [
+        -122.33825,
+        47.62618
+       ],
+       [
+        -122.33805,
+        47.62635
+       ],
+       [
+        -122.33808,
+        47.6279
+       ],
+       [
+        -122.33615,
+        47.62805
+       ],
+       [
+        -122.3363,
+        47.62687
+       ],
+       [
+        -122.33613,
+        47.62652
+       ],
+       [
+        -122.33443,
+        47.62698
+       ],
+       [
+        -122.33418,
+        47.62727
+       ],
+       [
+        -122.33419,
+        47.62833
+       ],
+       [
+        -122.33365,
+        47.62854
+       ],
+       [
+        -122.33339,
+        47.6281
+       ],
+       [
+        -122.33293,
+        47.6281
+       ],
+       [
+        -122.33292,
+        47.62785
+       ],
+       [
+        -122.33246,
+        47.62794
+       ],
+       [
+        -122.33208,
+        47.6283
+       ],
+       [
+        -122.33194,
+        47.62937
+       ],
+       [
+        -122.33124,
+        47.62954
+       ],
+       [
+        -122.33119,
+        47.62972
+       ],
+       [
+        -122.3305,
+        47.63003
+       ],
+       [
+        -122.32941,
+        47.63109
+       ],
+       [
+        -122.32914,
+        47.63112
+       ],
+       [
+        -122.32837,
+        47.63065
+       ],
+       [
+        -122.32821,
+        47.63072
+       ],
+       [
+        -122.32774,
+        47.6305
+       ],
+       [
+        -122.32765,
+        47.6306
+       ],
+       [
+        -122.32655,
+        47.63009
+       ],
+       [
+        -122.32799,
+        47.62868
+       ],
+       [
+        -122.32863,
+        47.62723
+       ],
+       [
+        -122.3287,
+        47.6185
+       ],
+       [
+        -122.3437,
+        47.61856
+       ],
+       [
+        -122.34351,
+        47.63229
+       ],
+       [
+        -122.34045,
+        47.63229
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.624201,
+    "lng": -122.336207
+   },
+   "enough_data": true,
+   "not_enough_data": [],
+   "measures": {
+    "shop_count": 5,
+    "rated_shops": 5,
+    "median_rating": 4.1,
+    "strong_leaders": 1,
+    "strong_leader_names": [
+     "Matcha Magic SLU"
+    ],
+    "well_known_shops": 4,
+    "well_known_below_typical": 3,
+    "open_past_10pm_weeknights": 0,
+    "shops_with_hours": 5,
+    "residents": 13131,
+    "median_age": 29.0,
+    "shops_per_10k_residents": 3.8,
+    "per_capita_income": 122709.0,
+    "households_100k_share": 0.719,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98109",
+      "98121"
+     ],
+     "total": 7,
+     "tea": 2,
+     "coffee_or_juice": 3,
+     "unclear": 2,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 13131.0,
+    "median_age": 29.0,
+    "shops_per_10k_residents": 3.8,
+    "strong_leaders": 1.0,
+    "share_not_open_late": 1.0,
+    "share_well_known_below_typical": 0.75
+   },
+   "scores": {
+    "total": 0.8231,
+    "people": -0.1007,
+    "competition": 1.0689,
+    "room": 1.5011
+   },
+   "rank_default": 1,
+   "stability": {
+    "share": 0.879,
+    "times": 879,
+    "draws": 1000,
+    "text": "Top 2 in 9 of 10 weightings"
+   },
+   "take": "South Lake Union leads the default ranking, with 3 of its 4 well-known shops rated below typical.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 16,
+    "pages": 2,
+    "shops_per_page": [
+     5,
+     0
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "Matcha Magic SLU",
+     "rating": 4.9,
+     "review_count": 408,
+     "lat": 47.6233103,
+     "lng": -122.33409359999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "The Moo Bar",
+     "rating": 4.1,
+     "review_count": 1031,
+     "lat": 47.6174241,
+     "lng": -122.3380057,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Happy Lemon South Lake Union",
+     "rating": 4.0,
+     "review_count": 492,
+     "lat": 47.6175407,
+     "lng": -122.3403001,
+     "on_boundary_street": true
+    },
+    {
+     "name": "Tea King",
+     "rating": 4.7,
+     "review_count": 218,
+     "lat": 47.6332921,
+     "lng": -122.34200059999999,
+     "on_boundary_street": true
+    },
+    {
+     "name": "heytea (South Lake Union)",
+     "rating": 3.9,
+     "review_count": 717,
+     "lat": 47.6198256,
+     "lng": -122.33957149999999,
+     "on_boundary_street": false
+    }
+   ]
+  },
+  {
+   "name": "Belltown",
+   "asked_as": null,
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.35848,
+        47.61862
+       ],
+       [
+        -122.35136,
+        47.61859
+       ],
+       [
+        -122.33959,
+        47.61163
+       ],
+       [
+        -122.34217,
+        47.60963
+       ],
+       [
+        -122.34347,
+        47.6104
+       ],
+       [
+        -122.34366,
+        47.61035
+       ],
+       [
+        -122.34477,
+        47.61117
+       ],
+       [
+        -122.3463,
+        47.60999
+       ],
+       [
+        -122.34483,
+        47.60914
+       ],
+       [
+        -122.3451,
+        47.60912
+       ],
+       [
+        -122.34731,
+        47.61044
+       ],
+       [
+        -122.34796,
+        47.61065
+       ],
+       [
+        -122.34878,
+        47.61067
+       ],
+       [
+        -122.34918,
+        47.61091
+       ],
+       [
+        -122.35018,
+        47.6115
+       ],
+       [
+        -122.34973,
+        47.61186
+       ],
+       [
+        -122.35042,
+        47.61227
+       ],
+       [
+        -122.35253,
+        47.61226
+       ],
+       [
+        -122.35316,
+        47.61259
+       ],
+       [
+        -122.35315,
+        47.61278
+       ],
+       [
+        -122.35232,
+        47.61279
+       ],
+       [
+        -122.35265,
+        47.61305
+       ],
+       [
+        -122.35197,
+        47.61306
+       ],
+       [
+        -122.35286,
+        47.61357
+       ],
+       [
+        -122.35502,
+        47.61356
+       ],
+       [
+        -122.35573,
+        47.61391
+       ],
+       [
+        -122.35574,
+        47.61413
+       ],
+       [
+        -122.35406,
+        47.61427
+       ],
+       [
+        -122.35443,
+        47.61449
+       ],
+       [
+        -122.3567,
+        47.61452
+       ],
+       [
+        -122.35735,
+        47.6149
+       ],
+       [
+        -122.35522,
+        47.61497
+       ],
+       [
+        -122.35784,
+        47.61677
+       ],
+       [
+        -122.35896,
+        47.61717
+       ],
+       [
+        -122.36047,
+        47.61814
+       ],
+       [
+        -122.36048,
+        47.61858
+       ],
+       [
+        -122.35848,
+        47.61862
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.614472,
+    "lng": -122.349762
+   },
+   "enough_data": false,
+   "not_enough_data": [
+    "Only 1 of its shops has a rating (it needs 3)."
+   ],
+   "measures": {
+    "shop_count": 1,
+    "rated_shops": 1,
+    "median_rating": 4.2,
+    "strong_leaders": 0,
+    "strong_leader_names": [],
+    "well_known_shops": 1,
+    "well_known_below_typical": 0,
+    "open_past_10pm_weeknights": 0,
+    "shops_with_hours": 1,
+    "residents": 11500,
+    "median_age": 37.2,
+    "shops_per_10k_residents": 0.9,
+    "per_capita_income": 122153.0,
+    "households_100k_share": 0.626,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98101"
+     ],
+     "total": 4,
+     "tea": 0,
+     "coffee_or_juice": 2,
+     "unclear": 2,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 11500.0,
+    "median_age": 37.2,
+    "shops_per_10k_residents": 0.9,
+    "strong_leaders": 0.0,
+    "share_not_open_late": 1.0,
+    "share_well_known_below_typical": 0.0
+   },
+   "scores": null,
+   "rank_default": null,
+   "stability": null,
+   "take": "Belltown has too little data to rank: the scan found only 1 rated shop for 11,500 residents.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 16,
+    "pages": 1,
+    "shops_per_page": [
+     1
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "Xing Fu Tang",
+     "rating": 4.2,
+     "review_count": 597,
+     "lat": 47.6122544,
+     "lng": -122.3391254,
+     "on_boundary_street": true
+    }
+   ]
+  },
+  {
+   "name": "Northgate/Maple Leaf",
+   "asked_as": "Northgate",
+   "polygon_label": null,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.33005,
+        47.71227
+       ],
+       [
+        -122.31243,
+        47.71217
+       ],
+       [
+        -122.31225,
+        47.70125
+       ],
+       [
+        -122.30959,
+        47.70123
+       ],
+       [
+        -122.30955,
+        47.70032
+       ],
+       [
+        -122.30332,
+        47.70027
+       ],
+       [
+        -122.30521,
+        47.69802
+       ],
+       [
+        -122.3056,
+        47.69724
+       ],
+       [
+        -122.30575,
+        47.69639
+       ],
+       [
+        -122.30546,
+        47.69331
+       ],
+       [
+        -122.30571,
+        47.69234
+       ],
+       [
+        -122.30625,
+        47.69168
+       ],
+       [
+        -122.30817,
+        47.69031
+       ],
+       [
+        -122.31348,
+        47.69034
+       ],
+       [
+        -122.31344,
+        47.68852
+       ],
+       [
+        -122.31758,
+        47.68855
+       ],
+       [
+        -122.31762,
+        47.69037
+       ],
+       [
+        -122.32862,
+        47.69047
+       ],
+       [
+        -122.32895,
+        47.69045
+       ],
+       [
+        -122.32889,
+        47.69025
+       ],
+       [
+        -122.32971,
+        47.69051
+       ],
+       [
+        -122.33322,
+        47.69052
+       ],
+       [
+        -122.33361,
+        47.6909
+       ],
+       [
+        -122.33375,
+        47.69114
+       ],
+       [
+        -122.3338,
+        47.69595
+       ],
+       [
+        -122.33497,
+        47.69595
+       ],
+       [
+        -122.33504,
+        47.70152
+       ],
+       [
+        -122.33477,
+        47.70202
+       ],
+       [
+        -122.33408,
+        47.70261
+       ],
+       [
+        -122.33385,
+        47.70311
+       ],
+       [
+        -122.33406,
+        47.71229
+       ],
+       [
+        -122.33005,
+        47.71227
+       ]
+      ]
+     ]
+    ]
+   },
+   "centroid": {
+    "lat": 47.700456,
+    "lng": -122.321349
+   },
+   "enough_data": false,
+   "not_enough_data": [
+    "Only 2 of its shops have a rating (it needs 3)."
+   ],
+   "measures": {
+    "shop_count": 2,
+    "rated_shops": 2,
+    "median_rating": 4.75,
+    "strong_leaders": 0,
+    "strong_leader_names": [],
+    "well_known_shops": 0,
+    "well_known_below_typical": 0,
+    "open_past_10pm_weeknights": 0,
+    "shops_with_hours": 2,
+    "residents": 17544,
+    "median_age": 36.8,
+    "shops_per_10k_residents": 1.1,
+    "per_capita_income": 69187.0,
+    "households_100k_share": 0.523,
+    "new_licenses": {
+     "level": "ZIP",
+     "zips": [
+      "98125"
+     ],
+     "total": 5,
+     "tea": 1,
+     "coffee_or_juice": 1,
+     "unclear": 3,
+     "note": "Counted in the ZIP codes the shops sit in, not the neighborhood itself."
+    }
+   },
+   "rank_values": {
+    "residents": 17544.0,
+    "median_age": 36.8,
+    "shops_per_10k_residents": 1.1,
+    "strong_leaders": 0.0,
+    "share_not_open_late": 1.0,
+    "share_well_known_below_typical": null
+   },
+   "scores": null,
+   "rank_default": null,
+   "stability": null,
+   "take": "Northgate/Maple Leaf has too little data to rank, with only 2 rated shops for 17,544 residents.",
+   "full_report_slug": null,
+   "coverage": {
+    "zoom": 15,
+    "pages": 1,
+    "shops_per_page": [
+     2
+    ],
+    "complete": true,
+    "sentence": "The count is complete: the last page had fewer than 5 shops of this kind in the area."
+   },
+   "shops": [
+    {
+     "name": "DIY Tea Lab - Northgate",
+     "rating": 4.8,
+     "review_count": 140,
+     "lat": 47.708745699999994,
+     "lng": -122.32448839999999,
+     "on_boundary_street": false
+    },
+    {
+     "name": "Trezo (Tea & Coffee)",
+     "rating": 4.7,
+     "review_count": 67,
+     "lat": 47.708754899999995,
+     "lng": -122.3215041,
+     "on_boundary_street": false
+    }
+   ]
+  }
+ ],
+ "ranked": 4,
+ "not_ranked": [
+  "Ballard",
+  "Fremont",
+  "Belltown",
+  "Northgate/Maple Leaf"
+ ],
+ "weights_default": {
+  "people": 1.0,
+  "competition": 1.0,
+  "room": 1.0
+ },
+ "groups": [
+  {
+   "id": "people",
+   "label": "People",
+   "weight_default": 1.0,
+   "measures": [
+    {
+     "id": "residents",
+     "label": "Residents",
+     "better": "higher"
+    },
+    {
+     "id": "median_age",
+     "label": "Median age",
+     "better": "lower"
+    }
+   ]
+  },
+  {
+   "id": "competition",
+   "label": "Competition",
+   "weight_default": 1.0,
+   "measures": [
+    {
+     "id": "shops_per_10k_residents",
+     "label": "Shops per 10,000 residents",
+     "better": "lower"
+    },
+    {
+     "id": "strong_leaders",
+     "label": "Strong leaders",
+     "better": "lower"
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "label": "Room to stand out",
+   "weight_default": 1.0,
+   "measures": [
+    {
+     "id": "share_not_open_late",
+     "label": "Share of shops not open past 10 PM on weeknights",
+     "better": "higher"
+    },
+    {
+     "id": "share_well_known_below_typical",
+     "label": "Share of well-known shops rated below typical",
+     "better": "higher"
+    }
+   ]
+  }
+ ],
+ "stability_note": "Stability: across 1,000 random weightings of the three groups, how often a neighborhood lands in the top 2.",
+ "best_fit": {
+  "name": "South Lake Union",
+  "why": "South Lake Union leaves the most room: 3 of its 4 well-known shops rate below typical. The choice rests on rival ratings and hours, since 0 of its 5 shops open late on weeknights."
+ },
+ "limit": "The ranking counts residents, shops and ratings, so it misses workers, visitors, foot traffic and rent.",
+ "method_notes": [
+  "Each measure is compared across the ranked neighborhoods, then averaged within its group. Equal weights by default.",
+  "A shop counts when Google lists it as this kind, inside the neighborhood or on a boundary street.",
+  "A neighborhood needs a complete count and three rated shops to be ranked. The others are shown, not ranked.",
+  "The youth measure is median age. The City layer has no college enrollment or age band for young adults.",
+  "Income and new business licenses are context. They are not in the score.",
+  "Residents are counted, not workers or visitors."
+ ],
+ "sources": [
+  {
+   "name": "Google Maps (SerpApi), searched at each neighborhood's centroid",
+   "url": null,
+   "fetched_at": "2026-12-13"
+  },
+  {
+   "name": "Seattle Neighborhoods - Top 50 American Community Survey Data (ACS 5Y24)",
+   "url": "https://data-seattlecitygis.opendata.arcgis.com/datasets/67cfe2dd8f0b475891b8feba89037303",
+   "fetched_at": "2026-12-13"
+  },
+  {
+   "name": "Seattle open data: Active Business License Tax Certificate",
+   "url": "https://data.seattle.gov/d/wnbq-64tb",
+   "fetched_at": "2026-12-13"
+  }
+ ],
+ "cost": {
+  "available": true,
+  "label": "Estimated cost per run at API prices, before thinking tokens",
+  "note": "What Claude's step would cost at list prices, asked once. Tokens are estimated from the length of the text. Thinking is billed as output and is not counted, so a real run costs more.",
+  "lines": [
+   {
+    "step": "Writing the neighborhood takes",
+    "model": "claude-opus-5-5",
+    "calls": 1,
+    "input_tokens": 8013,
+    "output_tokens": 525,
+    "cost_usd": 0.0426
+   }
+  ],
+  "input_tokens": 8013,
+  "output_tokens": 525,
+  "total_usd": 0.0426
+ }
+}

@@ -19,6 +19,7 @@ import unicodedata
 from urllib.parse import parse_qsl, urlsplit
 
 NOTE = "Based on public reviews. A snapshot, not an endorsement or criticism."
+WHERE_NOTE = "Based on public listings and ratings. A snapshot, not an endorsement or criticism."      # a "where to open" view
 MAX_EXCERPT_WORDS = 25
 MAX_EXCERPTS_PER_RIVAL = 3
 MAX_STRING_CHARS = 800
@@ -169,7 +170,11 @@ def problems(doc) -> list[str]:
         return ["top level is not an object"]
     # three kinds of file live in samples/: the sample (has stages), the report built from it (has proof),
     # and hand-written plain copy (neither: words only, so no header and no excerpts)
-    if "stages" in doc or "proof" not in doc and "about" not in doc:
+    note = NOTE
+    if "neighborhoods" in doc and "weights_default" in doc:          # a "where to open" view: listings and ratings, no reviews
+        header, note = doc, WHERE_NOTE
+        date_key, note_key = "as_of", "note"
+    elif "stages" in doc or "proof" not in doc and "about" not in doc:
         header = doc
         date_key, note_key = "snapshot_date", "note"
     elif "proof" in doc:
@@ -179,8 +184,8 @@ def problems(doc) -> list[str]:
         header = None
     if header is not None:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(header.get(date_key) or "")):
-            out.append("snapshot_date missing or not YYYY-MM-DD")
-        if header.get(note_key) != NOTE:
+            out.append(f"{date_key} missing or not YYYY-MM-DD")
+        if header.get(note_key) != note:
             out.append("note missing or changed")
 
     per_rival: dict[str, set[str]] = {}

@@ -206,7 +206,7 @@
       "quadrant": "Hidden gems",
       "distance_miles": 0.38,
       "in_area": true,
-      "shrunk_rating": 4.64,
+      "shrunk_rating": 4.63,
       "press": []
      },
      {
@@ -456,7 +456,7 @@
       "quadrant": "Leaders",
       "distance_miles": 0.52,
       "in_area": true,
-      "shrunk_rating": 4.69,
+      "shrunk_rating": 4.68,
       "press": []
      },
      {
@@ -537,8 +537,9 @@
      {
       "id": "bobalust",
       "name": "BobaLust",
-      "rating": null,
-      "review_count": null,
+      "rating": 4.3,
+      "review_count": 84,
+      "rating_source": "Google Maps (SerpApi), searched at each neighborhood's centroid",
       "area_where": "inside",
       "type": "Bubble tea store",
       "address": "4553 University Wy NE, Seattle, WA 98105",
@@ -562,10 +563,10 @@
       "yelp_price": null,
       "yelp_link": null,
       "presence": "Google only",
-      "quadrant": null,
+      "quadrant": "Strugglers",
       "distance_miles": 0.35,
       "in_area": true,
-      "shrunk_rating": null,
+      "shrunk_rating": 4.32,
       "press": [
        {
         "title": "Boba Fest Menu | U District Seattle",
@@ -757,7 +758,7 @@
       "yelp_price": "$$",
       "yelp_link": "https://www.yelp.com/biz/yifang-taiwan-fruit-tea-seattle-2",
       "presence": "Google + Yelp",
-      "quadrant": "Strugglers",
+      "quadrant": "Vulnerable incumbents",
       "distance_miles": 0.46,
       "in_area": true,
       "shrunk_rating": 4.22,
@@ -836,7 +837,143 @@
       "quadrant": "Hidden gems",
       "distance_miles": 0.31,
       "in_area": true,
-      "shrunk_rating": 4.58,
+      "shrunk_rating": 4.57,
+      "press": []
+     },
+     {
+      "id": "tea-addicts",
+      "name": "Tea Addicts",
+      "rating": 4.4,
+      "review_count": 131,
+      "area_where": "boundary street",
+      "type": "Bubble tea store",
+      "address": "1410 NE 65th St, Seattle, WA 98115",
+      "lat": 47.6759804,
+      "lng": -122.31261509999999,
+      "hours_week": {
+       "sunday": "11:30 AM–8 PM",
+       "monday": "11:30 AM–8 PM",
+       "tuesday": "11:30 AM–8 PM",
+       "wednesday": "11:30 AM–8 PM",
+       "thursday": "11:30 AM–8 PM",
+       "friday": "11:30 AM–8 PM",
+       "saturday": "11:30 AM–8 PM"
+      },
+      "website": null,
+      "google_position": null,
+      "source": "Google Maps (SerpApi), searched at each neighborhood's centroid",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Hidden gems",
+      "distance_miles": 1.14,
+      "in_area": true,
+      "shrunk_rating": 4.4,
+      "press": []
+     },
+     {
+      "id": "one-bite-cafe-seattle",
+      "name": "One Bite Cafe - Seattle",
+      "rating": 4.4,
+      "review_count": 249,
+      "area_where": "boundary street",
+      "type": "Bubble tea store",
+      "address": "1026 NE 65th St, Seattle, WA 98115",
+      "lat": 47.6760583,
+      "lng": -122.31640879999999,
+      "hours_week": {
+       "sunday": "10 AM–6:30 PM",
+       "monday": "10 AM–6:30 PM",
+       "tuesday": "10 AM–5 PM",
+       "wednesday": "10 AM–6:30 PM",
+       "thursday": "10 AM–6:30 PM",
+       "friday": "10 AM–6:30 PM",
+       "saturday": "10 AM–7 PM"
+      },
+      "website": null,
+      "google_position": null,
+      "source": "Google Maps (SerpApi), searched at each neighborhood's centroid",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Leaders",
+      "distance_miles": 1.19,
+      "in_area": true,
+      "shrunk_rating": 4.4,
+      "press": []
+     },
+     {
+      "id": "cold-plate",
+      "name": "Cold Plate",
+      "rating": 4.4,
+      "review_count": 372,
+      "area_where": "inside",
+      "type": "Bubble tea store",
+      "address": "5240 University Wy NE Ste B, Seattle, WA 98105",
+      "lat": 47.6676925,
+      "lng": -122.3127875,
+      "hours_week": {
+       "sunday": "3–10 PM",
+       "monday": "5–10 PM",
+       "tuesday": "5–10 PM",
+       "wednesday": "5–10 PM",
+       "thursday": "5–10 PM",
+       "friday": "3–10 PM",
+       "saturday": "3–10 PM"
+      },
+      "website": null,
+      "google_position": null,
+      "source": "Google Maps (SerpApi), searched at each neighborhood's centroid",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Leaders",
+      "distance_miles": 0.6,
+      "in_area": true,
+      "shrunk_rating": 4.4,
+      "press": []
+     },
+     {
+      "id": "mochinut-university-village",
+      "name": "Mochinut - University Village",
+      "rating": 4.2,
+      "review_count": 142,
+      "area_where": "boundary street",
+      "type": "Bubble tea store",
+      "address": "4609 Village Ct NE, Seattle, WA 98105",
+      "lat": 47.661955299999995,
+      "lng": -122.29931739999999,
+      "hours_week": {
+       "sunday": "11 AM–7:30 PM",
+       "monday": "11 AM–9 PM",
+       "tuesday": "11 AM–9 PM",
+       "wednesday": "11 AM–9 PM",
+       "thursday": "11 AM–9 PM",
+       "friday": "11 AM–9 PM",
+       "saturday": "11 AM–9 PM"
+      },
+      "website": null,
+      "google_position": null,
+      "source": "Google Maps (SerpApi), searched at each neighborhood's centroid",
+      "deep": false,
+      "yelp_rating": null,
+      "yelp_review_count": null,
+      "yelp_price": null,
+      "yelp_link": null,
+      "presence": "Google only",
+      "quadrant": "Strugglers",
+      "distance_miles": 0.39,
+      "in_area": true,
+      "shrunk_rating": 4.22,
       "press": []
      }
     ],
@@ -1396,18 +1533,18 @@
      },
      "excerpts": [
       {
+       "text": "allowing everyone to self-sweeten with a simple syrup dispenser",
+       "sentiment": "wish",
+       "theme": null,
+       "source": "Yelp",
+       "month": "2026-06"
+      },
+      {
        "text": "The lychee jelly is a bit too sweet",
        "sentiment": "con",
        "theme": "sweetness control",
        "source": "Google",
        "month": "2026-11"
-      },
-      {
-       "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
-       "sentiment": "con",
-       "theme": "toppings/texture",
-       "source": "Yelp",
-       "month": "2026-07"
       },
       {
        "text": "Honeydew Slushie!!",
@@ -2082,11 +2219,11 @@
        "month": "2026-04"
       },
       {
-       "text": "they don't have plugs so come fully charged",
-       "sentiment": "con",
-       "theme": "seating/space",
-       "source": "Yelp",
-       "month": "2026-03"
+       "text": "Dimly lighted and relaxing",
+       "sentiment": "pro",
+       "theme": "music/vibe",
+       "source": "Google",
+       "month": "2026-10"
       },
       {
        "text": "a really nice place to sit for awhile and study",
@@ -2459,6 +2596,13 @@
      },
      "excerpts": [
       {
+       "text": "the drinks were just okay",
+       "sentiment": "con",
+       "theme": "taste",
+       "source": "Google",
+       "month": "2026-11"
+      },
+      {
        "text": "just wish they had more variety in the menu",
        "sentiment": "wish",
        "theme": null,
@@ -2471,13 +2615,6 @@
        "theme": "taste",
        "source": "Google",
        "month": "2026-10"
-      },
-      {
-       "text": "the hot option for any of their drinks",
-       "sentiment": "wish",
-       "theme": null,
-       "source": "Google",
-       "month": "2026-07"
       }
      ],
      "menu": {
@@ -3278,8 +3415,8 @@
   "signals": {
    "source": "Python",
    "data": {
-    "universe_size": 19,
-    "universe_listed": 20,
+    "universe_size": 23,
+    "universe_listed": 24,
     "area": {
      "kind": "polygon",
      "name": "University District",
@@ -3312,11 +3449,14 @@
       "downloaded": "2026-12-13",
       "acs_vintage": "5Y24"
      },
-     "shops_listed": 20,
-     "shops_in_area": 19,
+     "shops_listed": 24,
+     "shops_in_area": 23,
      "on_boundary_streets": [
       "Sunright Tea Studio",
-      "Happy Lemon U Village"
+      "Happy Lemon U Village",
+      "Tea Addicts",
+      "One Bite Cafe - Seattle",
+      "Mochinut - University Village"
      ],
      "also_nearby": [
       {
@@ -3366,7 +3506,7 @@
       "area_where": "inside",
       "rating": 4.9,
       "review_count": 17,
-      "shrunk_rating": 4.64,
+      "shrunk_rating": 4.63,
       "quadrant": "Hidden gems"
      },
      {
@@ -3426,7 +3566,7 @@
       "area_where": "boundary street",
       "rating": 4.7,
       "review_count": 368,
-      "shrunk_rating": 4.69,
+      "shrunk_rating": 4.68,
       "quadrant": "Leaders"
      },
      {
@@ -3454,10 +3594,10 @@
       "distance_miles": 0.35,
       "in_area": true,
       "area_where": "inside",
-      "rating": null,
-      "review_count": null,
-      "shrunk_rating": null,
-      "quadrant": null
+      "rating": 4.3,
+      "review_count": 84,
+      "shrunk_rating": 4.32,
+      "quadrant": "Strugglers"
      },
      {
       "name": "OH! Bear Cafe & TeaHouse",
@@ -3507,7 +3647,7 @@
       "rating": 4.2,
       "review_count": 234,
       "shrunk_rating": 4.22,
-      "quadrant": "Strugglers"
+      "quadrant": "Vulnerable incumbents"
      },
      {
       "name": "CHAYAN 茶宴 UW",
@@ -3526,13 +3666,53 @@
       "area_where": "inside",
       "rating": 4.6,
       "review_count": 131,
-      "shrunk_rating": 4.58,
+      "shrunk_rating": 4.57,
       "quadrant": "Hidden gems"
+     },
+     {
+      "name": "Tea Addicts",
+      "distance_miles": 1.14,
+      "in_area": true,
+      "area_where": "boundary street",
+      "rating": 4.4,
+      "review_count": 131,
+      "shrunk_rating": 4.4,
+      "quadrant": "Hidden gems"
+     },
+     {
+      "name": "One Bite Cafe - Seattle",
+      "distance_miles": 1.19,
+      "in_area": true,
+      "area_where": "boundary street",
+      "rating": 4.4,
+      "review_count": 249,
+      "shrunk_rating": 4.4,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Cold Plate",
+      "distance_miles": 0.6,
+      "in_area": true,
+      "area_where": "inside",
+      "rating": 4.4,
+      "review_count": 372,
+      "shrunk_rating": 4.4,
+      "quadrant": "Leaders"
+     },
+     {
+      "name": "Mochinut - University Village",
+      "distance_miles": 0.39,
+      "in_area": true,
+      "area_where": "boundary street",
+      "rating": 4.2,
+      "review_count": 142,
+      "shrunk_rating": 4.22,
+      "quadrant": "Strugglers"
      }
     ],
     "median_rating": 4.4,
-    "median_review_count": 254.5,
-    "area_average_rating": 4.42,
+    "median_review_count": 234,
+    "area_average_rating": 4.4,
     "median_shrunk_rating": 4.4,
     "shrink_weight_reviews": 20,
     "quadrants": {
@@ -3542,31 +3722,36 @@
       "Dont Yell At Me",
       "Sunright Tea Studio",
       "OH! Bear Cafe & TeaHouse",
-      "Tea Republik"
+      "Tea Republik",
+      "One Bite Cafe - Seattle",
+      "Cold Plate"
      ],
      "Hidden gems": [
       "CoCo Bubble Tea",
       "The Alley UW",
       "TP TEA",
-      "Grean Matcha"
+      "Grean Matcha",
+      "Tea Addicts"
      ],
      "Vulnerable incumbents": [
       "Timeless Tea Dessert Cafe 茶千岁(UW)",
       "Ding Tea Seattle",
-      "YAN tea"
+      "YAN tea",
+      "Yifang Taiwan Fruit Tea UW"
      ],
      "Strugglers": [
       "UW Seattle Best Tea",
       "Happy Lemon U Village",
+      "BobaLust",
       "Cafe Happy",
-      "Yifang Taiwan Fruit Tea UW",
-      "CHAYAN 茶宴 UW"
+      "CHAYAN 茶宴 UW",
+      "Mochinut - University Village"
      ]
     },
     "hours_gap": {
      "per_day": {
       "monday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3576,7 +3761,7 @@
        ]
       },
       "tuesday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3586,7 +3771,7 @@
        ]
       },
       "wednesday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3596,7 +3781,7 @@
        ]
       },
       "thursday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 3,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3606,7 +3791,7 @@
        ]
       },
       "friday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 6,
        "past_11pm": 2,
        "past_10pm_names": [
@@ -3619,7 +3804,7 @@
        ]
       },
       "saturday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 6,
        "past_11pm": 1,
        "past_10pm_names": [
@@ -3632,7 +3817,7 @@
        ]
       },
       "sunday": {
-       "shops_reporting": 19,
+       "shops_reporting": 23,
        "past_10pm": 3,
        "past_11pm": 0,
        "past_10pm_names": [
@@ -5500,24 +5685,24 @@
       }
      },
      {
-      "id": "who:regulars",
+      "id": "who:families",
       "kind": "customer group",
-      "label": "regulars",
+      "label": "families",
       "n": 150,
       "n_unit": "reviews",
-      "shops_agreeing": 5,
+      "shops_agreeing": 2,
       "shops_total": 6,
-      "level": "Strong",
+      "level": "Fair",
       "census": false,
       "caveat": null,
-      "share": 0.1316,
+      "share": 0.0399,
       "range_90": {
-       "low": 0.0919,
-       "high": 0.1849,
+       "low": 0.0205,
+       "high": 0.0764,
        "n_effective": 143.4
       },
       "raw": {
-       "mentions": 47,
+       "mentions": 12,
        "text_reviews": 424
       }
      },
@@ -5544,24 +5729,24 @@
       }
      },
      {
-      "id": "who:families",
+      "id": "who:regulars",
       "kind": "customer group",
-      "label": "families",
+      "label": "regulars",
       "n": 150,
       "n_unit": "reviews",
-      "shops_agreeing": 2,
+      "shops_agreeing": 5,
       "shops_total": 6,
-      "level": "Fair",
+      "level": "Strong",
       "census": false,
       "caveat": null,
-      "share": 0.0399,
+      "share": 0.1316,
       "range_90": {
-       "low": 0.0205,
-       "high": 0.0764,
+       "low": 0.0919,
+       "high": 0.1849,
        "n_effective": 143.4
       },
       "raw": {
-       "mentions": 12,
+       "mentions": 47,
        "text_reviews": 424
       }
      },
@@ -5891,18 +6076,18 @@
       "id": "hours:late_night",
       "kind": "hours",
       "label": "open past 10 PM on weeknights",
-      "n": 19,
+      "n": 23,
       "n_unit": "shops",
-      "shops_agreeing": 16,
-      "shops_total": 19,
+      "shops_agreeing": 20,
+      "shops_total": 23,
       "level": "Strong",
       "census": true,
       "caveat": "Hours are as listed on Google Maps.",
-      "share": 0.1579,
+      "share": 0.1304,
       "range_90": null,
       "raw": {
        "open_late": 3,
-       "shops": 19
+       "shops": 23
       }
      },
      {
@@ -5965,18 +6150,18 @@
       "id": "crowd",
       "kind": "crowd",
       "label": "popular and well rated shops",
-      "n": 18,
+      "n": 23,
       "n_unit": "shops",
-      "shops_agreeing": 6,
-      "shops_total": 18,
+      "shops_agreeing": 8,
+      "shops_total": 23,
       "level": "Strong",
       "census": true,
       "caveat": "Ratings and review counts are as listed on Google Maps.",
-      "share": 0.3333,
+      "share": 0.3478,
       "range_90": null,
       "raw": {
-       "shops_listed": 20,
-       "shops_in_area": 19
+       "shops_listed": 24,
+       "shops_in_area": 23
       }
      }
     ],
@@ -6385,14 +6570,14 @@
       "kind": "hours",
       "label": "open past 10 PM",
       "shops_open": 3,
-      "shops": 19,
-      "closed_share": 0.84,
+      "shops": 23,
+      "closed_share": 0.87,
       "weekend_open": 6,
       "source": "posted hours",
       "caveat": "Hours are as listed on Google Maps.",
       "mentions_per_100_reviews": 15.7,
       "mentions": 23,
-      "evidence": "3 of 19 shops are open past 10 PM on a typical weeknight, 6 on Fridays or Saturdays; 23 reviews in the window mention hours or studying"
+      "evidence": "3 of 23 shops are open past 10 PM on a typical weeknight, 6 on Fridays or Saturdays; 23 reviews in the window mention hours or studying"
      }
     ],
     "dip_test": {
@@ -6404,14 +6589,18 @@
      "label": "relative to each shop's own peak, not visitor counts",
      "fetched_at": "2026-12-13",
      "source": "Google Search knowledge panel, popular times (SerpApi)",
-     "shops_in_area": 19,
+     "shops_in_area": 23,
      "shops_with_data": 14,
      "shops_without_data": [
       "MACU TEA",
       "CoCo Bubble Tea",
       "OH! Bear Cafe & TeaHouse",
       "Cafe Happy",
-      "Grean Matcha"
+      "Grean Matcha",
+      "Tea Addicts",
+      "One Bite Cafe - Seattle",
+      "Cold Plate",
+      "Mochinut - University Village"
      ],
      "shops": [
       {
@@ -12494,7 +12683,7 @@
     "features": {
      "fetched_at": "2026-12-13",
      "source": "Google Maps place details (SerpApi)",
-     "shops_in_area": 19,
+     "shops_in_area": 23,
      "shops_with_listings": 0,
      "note": "Google returned no service, amenity or crowd attributes for these shops, so these counts are unknown.",
      "features": [
@@ -12782,7 +12971,12 @@
          "pos": 56,
          "neg": 21
         },
-        "excerpt": null
+        "excerpt": {
+         "rival": "Dont Yell At Me",
+         "text": "the drinks were just okay",
+         "source": "Google",
+         "month": "2026-11"
+        }
        },
        {
         "competitor": "MACU TEA",
@@ -13292,12 +13486,7 @@
          "pos": 10,
          "neg": 7
         },
-        "excerpt": {
-         "rival": "Tea Republik",
-         "text": "they don't have plugs so come fully charged",
-         "source": "Yelp",
-         "month": "2026-03"
-        }
+        "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
@@ -13463,7 +13652,12 @@
          "pos": 50,
          "neg": 6
         },
-        "excerpt": null
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "Dimly lighted and relaxing",
+         "source": "Google",
+         "month": "2026-10"
+        }
        },
        {
         "competitor": "Dont Yell At Me",
@@ -13974,20 +14168,20 @@
     "gaps": [
      {
       "opportunity_id": "theme:staff/service",
-      "gap": "Friendly, attentive service is a repeat complaint at some rivals and costs them stars",
+      "gap": "Service is the theme where a complaint costs the most stars and where repeat complaints show up at more than one shop.",
       "number": "1.28 fewer stars per complaint (90% range 0.89 to 1.81)",
-      "evidence": "26 staff/service complaints go with about 1.28 fewer stars, with repeat complaints at 2 of 6 read shops. Customers at Dont Yell At Me mention attitude (10 complaints) and at Timeless Tea Dessert Cafe 茶千岁(UW) mention attentiveness (6). Tea Republik shows the upside: 41 praise mentions for service.",
-      "how_to_win": "Make friendly, attentive counter service a stated standard from day one and train for it. Tea Republik shows customers notice and praise it.",
+      "evidence": "26 service complaints; repeat complaints at 2 of 6 read shops. Evidence level: Fair.",
+      "how_to_win": "Treat attentive, fast counter service as a core part of the opening plan: staff the rush hours properly and set clear order-ready expectations, since a service miss goes with lower ratings.",
       "group": "Fix first",
       "stars_at_stake": 1.28,
       "excerpt": null
      },
      {
       "opportunity_id": "hours:late_night",
-      "gap": "Few shops are open late, so evening and study-hour customers have little choice",
-      "number": "3 of 19 shops open past 10 PM on weeknights",
-      "evidence": "3 of 19 shops are open past 10 PM on a typical weeknight and 6 on Fridays or Saturdays. 23 reviews in the window mention hours or studying.",
-      "how_to_win": "Stay open past 10 PM, at least Friday and Saturday, and say so clearly on Google Maps and at the door.",
+      "gap": "Few shops stay open late, even though students ask for it.",
+      "number": "3 of 23 shops open past 10 PM on a typical weeknight (6 on Fridays and Saturdays)",
+      "evidence": "23 reviews in the window mention hours or studying. Evidence level: Strong.",
+      "how_to_win": "Open until 11 PM or later on weeknights and Fridays and Saturdays, and promote the late hours to study groups and students.",
       "group": "Supply gap",
       "stars_at_stake": null,
       "excerpt": {
@@ -13999,20 +14193,25 @@
      },
      {
       "opportunity_id": "theme:taste",
-      "gap": "Taste is the biggest star cost, so drinks must be at least as good as what rivals serve",
+      "gap": "Taste is the table-stakes theme: complaints go with the biggest star loss, but most shops here get it right.",
       "number": "1.45 fewer stars per complaint (90% range 1.17 to 1.76)",
-      "evidence": "51 taste complaints go with about 1.45 fewer stars, but repeat complaints show up at only 1 of 6 read shops. Most shops here mostly get taste right, so this is a standard to match, not a way to stand out.",
-      "how_to_win": "Treat consistent taste as the entry ticket: fresh toppings, tested recipes and a short signature menu done well.",
+      "evidence": "51 taste complaints; repeat complaints at 1 of 6 read shops. Evidence level: Fair.",
+      "how_to_win": "Match the leaders on drink quality before anything else: fresh tea, consistent sweetness and freshly made toppings.",
       "group": "Must match",
       "stars_at_stake": 1.45,
-      "excerpt": null
+      "excerpt": {
+       "rival": "Dont Yell At Me",
+       "text": "the drinks were just okay",
+       "source": "Google",
+       "month": "2026-11"
+      }
      },
      {
       "opportunity_id": "theme:wait time",
-      "gap": "Wait time is a smaller cost, and shops mostly keep it under control",
+      "gap": "Wait time is a must-match theme with a smaller and less certain star cost.",
       "number": "0.59 fewer stars per complaint (90% range -0.38 to 1.55)",
-      "evidence": "11 wait-time complaints, with repeat complaints at 1 of 6 read shops. The range crosses zero, so the effect on stars is uncertain. MACU TEA earns 12 praise mentions for speed.",
-      "how_to_win": "Staff for peak hours so one person is never alone on a rush. Match the pace MACU TEA customers praise.",
+      "evidence": "11 wait time complaints; repeat complaints at 1 of 6 read shops. Evidence level: Fair; the range includes zero.",
+      "how_to_win": "Staff for peak hours and aim for quick service as a baseline, without treating it as the main selling point.",
       "group": "Must match",
       "stars_at_stake": 0.59,
       "excerpt": null
@@ -14021,19 +14220,24 @@
     "insight_cards": [
      {
       "question": "Who am I up against?",
-      "headline": "A crowded field of 19 shops, with 6 Leaders already well rated",
-      "number": "19 shops",
-      "so_what": "Six Leaders hold both high ratings and large review counts, so a new shop needs a clear reason to be chosen. Three Vulnerable incumbents and five Strugglers show that being open is not enough.",
-      "play": "Pick one clear difference rather than competing with Leaders on everything.",
+      "headline": "A crowded field with 8 leaders and a long tail of strugglers",
+      "number": "23 shops in the area",
+      "so_what": "8 shops are Leaders on both rating and review volume, and 6 are Strugglers, so well-run newcomers can stand out.",
+      "play": "Benchmark against Boba Up, MACU TEA and Tea Republik, then differentiate on hours and service rather than price.",
       "evidence": [
        {
         "kind": "stat",
-        "text": "Leaders: Boba Up, MACU TEA, Dont Yell At Me, Sunright Tea Studio, OH! Bear Cafe & TeaHouse, Tea Republik",
+        "text": "Leaders: 8 shops; Hidden gems: 5; Vulnerable incumbents: 4; Strugglers: 6",
         "source": "quadrants"
        },
        {
         "kind": "stat",
-        "text": "Median benchmark price for a regular classic milk tea is $6.56",
+        "text": "Boba Up has 4.5 stars on Google from 1201 reviews",
+        "source": "Boba Up"
+       },
+       {
+        "kind": "stat",
+        "text": "Median regular milk tea price among compared shops is $6.56",
         "source": "price_ladder.median"
        }
       ],
@@ -14041,29 +14245,40 @@
      },
      {
       "question": "What do customers love and hate here?",
-      "headline": "Customers love taste and atmosphere; complaints centre on taste consistency and service",
-      "number": "51 taste complaints",
-      "so_what": "Taste is both the most praised and the most complained-about theme. Service is the complaint that repeats at more shops.",
-      "play": "Win on consistent taste and friendly service before adding extras.",
-      "evidence": [],
+      "headline": "Customers love taste and atmosphere; service and taste misses cost the most stars",
+      "number": "1.45 fewer stars per taste complaint",
+      "so_what": "Taste is both the most praised and the most complained-about theme, so quality is the entry ticket.",
+      "play": "Get taste right first, then win on service and a calm place to sit.",
+      "evidence": [
+       {
+        "kind": "stat",
+        "text": "51 taste complaints and 26 service complaints across the read shops",
+        "source": "priorities"
+       }
+      ],
       "excerpt": {
-       "rival": "Dont Yell At Me",
-       "text": "Their creme brulee drink is amazing",
+       "rival": "Tea Republik",
+       "text": "Dimly lighted and relaxing",
        "source": "Google",
        "month": "2026-10"
       }
      },
      {
       "question": "Where's the gap?",
-      "headline": "Late hours are rare, and service is the complaint that costs the most stars",
-      "number": "3 of 19 shops open past 10 PM",
-      "so_what": "Only 3 of 19 shops are open past 10 PM on weeknights, while 23 reviews in the window mention hours or studying. Service complaints go with about 1.28 fewer stars.",
-      "play": "Open late and make attentive service a promise you keep.",
+      "headline": "Late hours are rare and service stands out as the costly miss",
+      "number": "3 of 23 shops open past 10 PM on weeknights",
+      "so_what": "Late opening is a supply gap that few rivals fill, and service is where repeat complaints cluster.",
+      "play": "Open late on Fridays and Saturdays first, and build the service routine before opening day.",
       "evidence": [
        {
         "kind": "stat",
-        "text": "3 of 19 shops open past 10 PM on weeknights, 6 on Fridays or Saturdays",
+        "text": "3 of 23 shops are open past 10 PM on a typical weeknight, 6 on Fridays or Saturdays",
         "source": "hours_past_10pm_per_day"
+       },
+       {
+        "kind": "stat",
+        "text": "A service complaint goes with about 1.28 fewer stars (90% range 0.89 to 1.81)",
+        "source": "priorities"
        }
       ],
       "excerpt": {
@@ -14075,14 +14290,14 @@
      },
      {
       "question": "Who are the customers?",
-      "headline": "Regulars and studiers lead, with friends, students and families behind them",
-      "number": "20 regulars",
-      "so_what": "Regulars (20) and studiers/remote workers (16) are the largest tagged groups, ahead of friends/groups (12) and students (7). Tea Republik alone accounts for 28 studier mentions.",
-      "play": "Build for repeat visits and long stays: comfortable seating, a loyalty hook and evening hours.",
+      "headline": "Regulars and studiers lead, followed by friends and groups",
+      "number": "20 regulars, 16 studiers/remote workers",
+      "so_what": "Repeat customers and people who stay to study make up the largest groups seen in the reviews.",
+      "play": "Offer a comfortable place to stay, a loyalty hook for regulars and a reason to come back in the evening.",
       "evidence": [
        {
         "kind": "stat",
-        "text": "Regulars 20, studiers/remote workers 16, friends/groups 12, students 7",
+        "text": "Segment mentions: regulars 20, studiers/remote workers 16, friends/groups 12, students 7",
         "source": "segment_totals"
        }
       ],
@@ -14095,20 +14310,20 @@
      },
      {
       "question": "Should I open, and how?",
-      "headline": "Open only with a clear difference: consistent taste, friendly service and late hours",
-      "number": "6 Leaders",
-      "so_what": "The market is crowded with 6 Leaders, but gaps exist in late hours and in service. Taste is an entry ticket, not a differentiator.",
-      "play": "Go with a twist: a focused menu done well, attentive service and hours past 10 PM.",
+      "headline": "Open if you can match taste and add service and late hours",
+      "number": "6 Strugglers and 4 Vulnerable incumbents out of 23 shops",
+      "so_what": "The weaker shops show that quality and service lapses are noticed, while few shops cover late hours.",
+      "play": "Open with leader-level drinks, strong service and late weeknight hours, priced near the $6.56 median.",
       "evidence": [
        {
         "kind": "stat",
-        "text": "Staff/service complaints go with about 1.28 fewer stars (90% range 0.89 to 1.81)",
-        "source": "priorities"
+        "text": "10 of 23 shops are Strugglers or Vulnerable incumbents",
+        "source": "quadrants"
        },
        {
         "kind": "stat",
-        "text": "3 of 19 shops open past 10 PM on weeknights",
-        "source": "hours_past_10pm_per_day"
+        "text": "Median regular milk tea price is $6.56",
+        "source": "price_ladder.median"
        }
       ],
       "excerpt": null
@@ -14118,7 +14333,12 @@
      {
       "wish": "Control over sweetness",
       "count": 2,
-      "excerpt": null
+      "excerpt": {
+       "rival": "Boba Up",
+       "text": "allowing everyone to self-sweeten with a simple syrup dispenser",
+       "source": "Yelp",
+       "month": "2026-06"
+      }
      },
      {
       "wish": "Dairy milk options",
@@ -14126,7 +14346,7 @@
       "excerpt": null
      },
      {
-      "wish": "More menu variety and pastries",
+      "wish": "More menu variety and hot options",
       "count": 2,
       "excerpt": {
        "rival": "Dont Yell At Me",
@@ -14136,7 +14356,7 @@
       }
      },
      {
-      "wish": "Longer opening hours",
+      "wish": "Later opening hours",
       "count": 1,
       "excerpt": {
        "rival": "Tea Republik",
@@ -14146,120 +14366,110 @@
       }
      },
      {
-      "wish": "Hot versions of drinks",
-      "count": 1,
-      "excerpt": {
-       "rival": "Dont Yell At Me",
-       "text": "the hot option for any of their drinks",
-       "source": "Google",
-       "month": "2026-07"
-      }
-     },
-     {
-      "wish": "More locations",
+      "wish": "More pastries",
       "count": 1,
       "excerpt": null
      }
     ],
     "menu_gaps": [
      {
-      "item_or_option": "Mango drinks",
-      "offered_by_count": 4,
-      "demand_evidence": "Tastewise reports mango as the fastest-growing fruit in mango bubble tea at +12.7%. Locally, MACU TEA's King of Mango Smoothie has 10 mentions."
-     },
-     {
       "item_or_option": "Guava fruit tea",
       "offered_by_count": 1,
-      "demand_evidence": "A bubbletea-supply.com.au trend article calls guava the breakout fruit of 2026. Only Boba Up lists pink guava."
+      "demand_evidence": "Trend result: \"Guava is the breakout fruit of 2026\" (bubbletea-supply.com.au). Only Boba Up lists pink guava."
      },
      {
-      "item_or_option": "Matcha",
+      "item_or_option": "Matcha drinks",
       "offered_by_count": 0,
-      "demand_evidence": "Tastewise reports matcha as the rising modifier in bubble tea, up 56.3%. No shop's signature items or options list it."
+      "demand_evidence": "Trend result: matcha is the rising modifier, up 56.3% (tastewise.io). None of the read shops list matcha among signature items or options."
      },
      {
-      "item_or_option": "Low-sugar and sweetness control",
+      "item_or_option": "Plant-based or non-dairy milk",
       "offered_by_count": 2,
-      "demand_evidence": "Blinktea lists low sugar recipes among popular healthy options. 7 sweetness complaints at Boba Up and a wish for self-sweetening back this up."
+      "demand_evidence": "Trend result lists oat milk bubble tea and plant-based cream toppings (blinktea.com); 5 dairy-free/vegan segment mentions in reviews. Timeless Tea Dessert Cafe lists soy and almond milk, and Tea Republik offers soy milk."
      },
      {
-      "item_or_option": "Oat milk and plant-based milks",
+      "item_or_option": "Customizable sugar levels",
       "offered_by_count": 2,
-      "demand_evidence": "Blinktea lists oat milk bubble tea as a popular healthy option. Timeless Tea lists soy and almond milk, and Tea Republik offers soy milk. No shop lists oat milk."
+      "demand_evidence": "Trend result: many cafes now offer customizable sugar levels (blinktea.com). Reviews at Boba Up wish for self-sweetening, and 21 sweetness control complaints were counted. Timeless Tea Dessert Cafe and Dont Yell At Me list sugar levels."
+     },
+     {
+      "item_or_option": "Floral flavors (lavender)",
+      "offered_by_count": 3,
+      "demand_evidence": "Trend result: Botanicals and florals such as lavender are a refined signature or limited-time option (fokusinc.com). Boba Up and Dont Yell At Me list lavender milk tea, and Tea Republik is praised for its lavender london fog."
      }
     ],
     "errc": {
      "eliminate": [
       {
-       "item": "Toppings left out and not fresh",
+       "item": "Toppings left out for long periods",
        "evidence": null,
-       "excerpt": {
-        "rival": "Boba Up",
-        "text": "Toppings can get stale (particularly the boba) as it's left out and not always fresh.",
-        "source": "Yelp",
-        "month": "2026-07"
-       }
+       "excerpt": null
       },
       {
-       "item": "Single-person staffing at peak times",
-       "evidence": null,
+       "item": "Single-person shifts at peak times",
+       "evidence": "Wait time complaints total 11.",
        "excerpt": null
       }
      ],
      "reduce": [
       {
-       "item": "Menu sprawl",
-       "evidence": null,
-       "excerpt": {
-        "rival": "Dont Yell At Me",
-        "text": "just wish they had more variety in the menu",
-        "source": "Yelp",
-        "month": "2025-11"
-       }
-      },
-      {
        "item": "Default sweetness",
-       "evidence": null,
+       "evidence": "21 sweetness control complaints at 3 of 5 shops with data.",
        "excerpt": {
         "rival": "Boba Up",
         "text": "The lychee jelly is a bit too sweet",
         "source": "Google",
         "month": "2026-11"
        }
+      },
+      {
+       "item": "Pricing above the typical level without a clear reason",
+       "evidence": "Dont Yell At Me has 11 price/value complaints; the median regular milk tea price is $6.56.",
+       "excerpt": null
       }
      ],
      "raise": [
       {
-       "item": "Attentive, friendly service",
-       "evidence": "Staff/service complaints go with about 1.28 fewer stars (90% range 0.89 to 1.81). Tea Republik has 41 service praise mentions.",
+       "item": "Counter service quality",
+       "evidence": "A service complaint goes with about 1.28 fewer stars (90% range 0.89 to 1.81); Tea Republik has 41 reviews praising service.",
        "excerpt": null
       },
       {
-       "item": "Taste consistency",
-       "evidence": "51 taste complaints go with about 1.45 fewer stars (90% range 1.17 to 1.76). Taste is the top praise theme at Tea Republik (66) and MACU TEA (63).",
+       "item": "Drink taste and consistency",
+       "evidence": "51 taste complaints, each going with about 1.45 fewer stars (90% range 1.17 to 1.76).",
+       "excerpt": null
+      },
+      {
+       "item": "Opening hours",
+       "evidence": "Only 3 of 23 shops are open past 10 PM on a typical weeknight.",
        "excerpt": null
       }
      ],
      "create": [
       {
-       "item": "Opening past 10 PM",
-       "evidence": "Only 3 of 19 shops are open past 10 PM on weeknights, and 23 reviews in the window mention hours or studying.",
-       "excerpt": null
-      },
-      {
-       "item": "A study-friendly space with an evening menu",
-       "evidence": "Studiers/remote workers are 16 tagged mentions, and Tea Republik has 28.",
+       "item": "Self-serve sweetness station",
+       "evidence": "2 wish quotes ask for sweetness control.",
        "excerpt": {
-        "rival": "Tea Republik",
-        "text": "they don't have plugs so come fully charged",
+        "rival": "Boba Up",
+        "text": "allowing everyone to self-sweeten with a simple syrup dispenser",
         "source": "Yelp",
-        "month": "2026-03"
+        "month": "2026-06"
        }
       },
       {
-       "item": "Dairy and plant-milk options alongside sweetness control",
-       "evidence": null,
+       "item": "Dairy and non-dairy milk choice",
+       "evidence": "5 dairy-free/vegan segment mentions.",
        "excerpt": null
+      },
+      {
+       "item": "Late-night study spot",
+       "evidence": "16 studiers/remote workers in segment mentions. (Tea Republik).",
+       "excerpt": {
+        "rival": "Tea Republik",
+        "text": "wish it was open later!",
+        "source": "Google",
+        "month": "2026-04"
+       }
       }
      ]
     },
@@ -14328,7 +14538,12 @@
          "pos": 56,
          "neg": 21
         },
-        "excerpt": null
+        "excerpt": {
+         "rival": "Dont Yell At Me",
+         "text": "the drinks were just okay",
+         "source": "Google",
+         "month": "2026-11"
+        }
        },
        {
         "competitor": "MACU TEA",
@@ -14838,12 +15053,7 @@
          "pos": 10,
          "neg": 7
         },
-        "excerpt": {
-         "rival": "Tea Republik",
-         "text": "they don't have plugs so come fully charged",
-         "source": "Yelp",
-         "month": "2026-03"
-        }
+        "excerpt": null
        },
        {
         "competitor": "Dont Yell At Me",
@@ -15009,7 +15219,12 @@
          "pos": 50,
          "neg": 6
         },
-        "excerpt": null
+        "excerpt": {
+         "rival": "Tea Republik",
+         "text": "Dimly lighted and relaxing",
+         "source": "Google",
+         "month": "2026-10"
+        }
        },
        {
         "competitor": "Dont Yell At Me",
@@ -15350,9 +15565,7 @@
      }
     ],
     "quotes_dropped": 0
-   },
-   "stale": false,
-   "stale_inputs": []
+   }
   },
   "plays": {
    "source": "Python",
@@ -15427,7 +15640,7 @@
      "fires_when": "a trending item carried by at most 1 rival",
      "kpi": "share of sales from the signature item",
      "fires": true,
-     "evidence": "Guava fruit tea offered by 1; Matcha offered by 0"
+     "evidence": "Guava fruit tea offered by 1; Matcha drinks offered by 0"
     },
     {
      "id": 9,
@@ -15490,81 +15703,82 @@
    "data": {
     "moves": [
      {
-      "play_id": null,
+      "play_id": 10,
       "lane": "Place",
-      "move": "Stay open until midnight through finals week and push order-ahead pickup for students studying late. Post the new hours on Google Maps and at the door today.",
-      "why_now": "UW autumn finals run Dec 12 to 18 and are on now. Students study late and want caffeine and fast pickup. Only 3 of 19 nearby shops stay open past 10 PM on weeknights. 23 reviews in the window mention hours or studying.",
-      "when": "Now through Fri Dec 18",
-      "promo_copy": "Finals week fuel: we're open until midnight through Fri 12/18. Order ahead, skip the wait, get back to studying. Good luck, Huskies!",
-      "in_store_sign": "Open until midnight through finals. Order ahead.",
-      "kpi": "Drinks sold after 10 PM and share of order-ahead pickups, Dec 13 to 18",
-      "label": "Claude's idea",
+      "move": "Run a finals-week fast lane. Take order-ahead pickup orders and feature a short list of quick, caffeinated teas. Stay open until 11 PM through Dec 18, and staff the evening rush so ready times hold.",
+      "why_now": "UW autumn quarter finals run Dec 12 to Dec 18 and are on now. Students study late and want late hours, caffeine and fast pickup. Only 3 of 23 shops stay open past 10 PM on a typical weeknight (6 on Fridays and Saturdays). 23 reviews mention hours or studying, and wait-time complaints show up at 4 shops.",
+      "when": "Now through Dec 18, evenings until 11 PM",
+      "promo_copy": "Finals week fuel. Order ahead, skip the line, and grab your boba on the way back to the books. Open until 11 PM through Dec 18. Good luck, Huskies!",
+      "in_store_sign": "Order ahead. Open until 11 PM for finals.",
+      "kpi": "average wait, pre-order share, sales after 10 PM",
+      "label": "Catalog",
       "excerpt": null
      },
      {
       "play_id": 5,
       "lane": "Promotion",
-      "move": "Invite U District newcomers in with a first-visit offer: a free topping and a stamp card. Greet every guest warmly and write names on cups, since friendly service is what customers here reward. Boost the post to people within walking distance.",
-      "why_now": "Dont Yell At Me: Unusual dip, a 2.33 average over 30 days vs a usual 4.39. A dip this deep happens less than 1 time in 100 by chance, on 3 reviews. Boba Up: Possible dip, 3.83 vs a usual 4.46, about 1 time in 9 by chance (6 reviews). Finals keep students on campus until Dec 18, so this is the week to win first visits.",
-      "when": "Mon Dec 14 to Fri Dec 18, before students leave for break",
-      "promo_copy": "New to us? Your first drink comes with a free topping and a stamp card. Come say hi, we'd love to meet you. Through Fri 12/18.",
-      "in_store_sign": "First visit? Your topping is on us.",
-      "kpi": "New customers from the neighborhood (first-visit stamp cards issued) and how many return within 2 weeks",
+      "move": "Run a first-visit welcome for the nearby blocks this week: the first topping is free on a first drink. Back it with what the market rewards: fresh tea, freshly made toppings, a clear ready time on every order, and a reply to every review within a day.",
+      "why_now": "Dont Yell At Me shows an Unusual dip: last-30-day average 2.33 vs a usual 4.39, and a dip this deep happens less than 1 time in 100 by chance, though only 3 reviews sit behind it. Boba Up shows a Possible dip: 3.83 vs 4.46, about 1 time in 9 by chance (6 reviews), with 2 new reviews in the last 7 days. Both samples are small, so keep the offer short and light. Service complaints go with 1.28 fewer stars per complaint (Fix first), and the median owner reply rate is 12%.",
+      "when": "Dec 14 to Dec 18",
+      "promo_copy": "First time stopping by? Your first topping is on us this week. Fresh tea, toppings made daily, and a clear ready time on every order.",
+      "in_store_sign": "First visit? Your first topping is on us.",
+      "kpi": "new customers from nearby blocks (first-visit offers redeemed), reply rate on our reviews",
       "label": "Catalog",
       "excerpt": null
      },
      {
       "play_id": 3,
       "lane": "Place",
-      "move": "Shift to locals and delivery for winter break. Make sure delivery apps are live, add a warm-drink rainy-day special, and set break hours to match fewer walk-ins. Plan a welcome-back offer for Jan 4.",
-      "why_now": "UW winter break runs Dec 19 to Jan 3 and starts in 6 days. Many students leave, so walk-ins drop and locals and delivery matter more. Rain season is on through April, which also cuts foot traffic.",
-      "when": "Set up Dec 14 to 18; run Dec 19 to Jan 3",
-      "promo_copy": "Staying in the U District over break? So are we. Warm drinks for rainy days, plus delivery to your door, Dec 19 to Jan 3.",
-      "in_store_sign": "Here all break: warm drinks and delivery.",
-      "kpi": "Sales vs prior week and delivery orders, Dec 19 to Jan 3",
+      "move": "Get ready for the break before students leave. Go live on delivery apps by Dec 18. Put warm drinks up front for rainy days, and invite neighbors staying through break with a locals punch card. Match break-week staffing to fewer walk-ins, and collect sign-ups now for a back-to-class offer on Jan 4.",
+      "why_now": "UW winter break runs Dec 19 to Jan 3 and starts in 6 days: many students leave, so locals and delivery matter more. Seattle rain season is on and cuts foot traffic. Winter quarter starts Jan 4 (in 22 days), a window to win new regulars. The minimum wage rises to $22.14 on Jan 1 (in 19 days), so break-week staffing needs to fit the lower traffic.",
+      "when": "Set up Dec 14 to Dec 18; run Dec 19 to Jan 3",
+      "promo_copy": "Staying in the U District over break? We are too. Warm drinks for rainy days, now on delivery from Dec 19. Neighbors, come say hi.",
+      "in_store_sign": "Here all break. Warm drinks, delivery too.",
+      "kpi": "sales vs prior week, delivery orders",
       "label": "Catalog",
       "excerpt": null
      }
     ],
     "problems": []
-   },
-   "stale": false,
-   "stale_inputs": []
+   }
   },
   "strategy": {
    "source": "Claude (claude-opus-5-5)",
    "data": {
     "verdict": "go with a twist",
     "confidence": "medium",
-    "positioning": "The friendly, consistent boba shop by campus: classic milk teas made right or remade on the spot, sweetness levels and plant milks on every drink, priced at the neighborhood norm, with every review answered.",
+    "positioning": "The dependable boba stop in the University District: classic milk tea that matches the leaders on taste, counter service people mention for the right reasons, real dairy and non-dairy choice with set sugar levels, and an owner who answers every review.",
     "target_segment": {
-     "segment": "Studiers and regulars near the UW campus",
-     "why": "They are the two groups customers name most, and a studier who finds a reliable seat and a consistent drink is the customer most likely to become a regular.",
-     "evidence": "Regulars are named in 13 of every 100 reviews (Strong) and studiers/remote workers in 12 of every 100 (Fair), out of 150 reviews of 20 words or more; students follow at 5 of every 100. 23 reviews in the window mention opening hours or studying (Thin)."
+     "segment": "Neighborhood regulars, including people who come to study",
+     "why": "They are the largest groups named in reviews, and repeat visits are what clear the bar of 91 drinks a day that pays the staff alone before rent. Students matter, but the student hunch (h3) is only mixed, so the plan does not lean on the school calendar alone.",
+     "evidence": "Regulars are named in 13 of every 100 reviews (20 mentions, Strong); studiers and remote workers in 12 of every 100 (16 mentions, Fair); friends and groups in 8 of every 100 (Strong). Student words show up at 5 of 6 read shops but in only 14 of 234 reviews."
     },
     "marketing_mix": {
-     "product": "A short signature menu of classic milk teas done consistently, with toppings made fresh in small batches. Taste is the entry ticket: a taste complaint goes with about 1.4 fewer stars (likely 1.2 to 1.8), and taste is praised in 59 of every 100 reviews here. Offer sweetness levels on every drink and an oat or other plant milk: only 2 of 6 menus checked offer a dairy-free milk.",
-     "price": "Regular classic milk tea at $6.56, level with the typical like-for-like price (Fair, 3 posted prices). Hunch h4 holds: price complaints show no clear star loss (-0.1 to 0.6), so there is no need to undercut. Protect margin ahead of the Jan 1 minimum wage rise to $22.14 through topping add-ons, not a higher base price.",
-     "place": "University District near the UW campus, with study-friendly seating and outlets. Open to 10 PM as standard; later weeknight hours run only as a term-time trial, since only 3 of 19 shops stay open past 10 PM on weeknights but the late-demand evidence is thin.",
-     "promotion": "Soft-open during UW winter break (Dec 19 to Jan 3) and launch publicly the week winter quarter starts (Jan 4). Answer every Google review: the typical shop's owner replies to 12 of every 100. Post the remake promise at the counter, and lean on warm drinks through the rain season."
+     "product": "Match the leaders on taste first: a taste complaint goes with about 1.4 fewer stars (range 1.2 to 1.8) and 59 of every 100 reviews praise taste. Keep a short core menu with toppings made in small batches, list sugar levels on every drink, offer both dairy and non-dairy milk (only 2 of 6 menus checked offer a dairy-free milk), and add one guava signature (listed by 1 read shop).",
+     "price": "Hold the regular classic milk tea at $6.56, the typical like-for-like price here (3 comparable prices, Fair). Do not undercut: no price hunch holds, and at $6.56 one drink leaves $5.36 after ingredients, cup and card fees. Build margin with toppings and non-dairy add-ons, not discounts.",
+     "place": "A University District storefront with seating for people who stay to study, two people on the counter at every rush, and a visible order-ready board. Open to the usual close at launch; weeknight hours past 10 PM are a trial, kept only where each late hour clears the 10-drink break-even.",
+     "promotion": "Reply to every Google review (the typical shop replies to 12 of every 100), run invite-only practice days before the public launch, time the public opening to a quarter start such as Jan 4 rather than a break, and promote dairy-free options and sugar levels to the health-conscious and dairy-free crowd."
     },
     "recommended_price": {
      "item": "regular classic milk tea",
      "price": 6.56,
-     "rationale": "Matches the typical like-for-like price of $6.56 (Fair, n=3): MACU TEA lists $6.04 on a delivery app (likely marked up), OH! Bear Cafe & TeaHouse $6.56 and Boba Up $6.77 on their own sites. Hunch h4 holds: price complaints show no clear star loss (-0.1 to 0.6), so matching is safe and the value goes into consistency, sweetness control and plant milks instead of a discount."
+     "rationale": "Python sets the price at the typical like-for-like price because no price hunch holds (h4 is mixed). The comparable regular-size prices are MACU TEA $6.04 (delivery app, likely marked up), OH! Bear Cafe & TeaHouse $6.56 and Boba Up $6.77; only 1 of 3 is lower than $6.56. Price complaints appear in 5 of every 100 reviews but are frequent at 2 of 6 read shops, so pricing above the typical level without a clear reason is the risk to avoid. At $6.56 a drink leaves $5.36.",
+     "suggested_price": 6.56,
+     "rule": "the typical price: no hunch about price holds"
     },
     "reasons": [
-     "Service is the gap to win: a service complaint goes with about 1.3 fewer stars (likely 0.9 to 1.8), and it repeats at 2 of the 6 shops we read.",
-     "Demand is proven but the field is full: 19 shops, 6 of them popular and well rated, with a typical 4.4 stars and 255 reviews, so a new shop needs a clear difference rather than another menu.",
-     "No price war is needed: price complaints show no clear star loss (-0.1 to 0.6), so matching the typical $6.56 is safe."
+     "Demand is proven: 23 shops of this kind are in the area, the typical one holds 4.4 stars on 234 Google reviews, and 8 are both popular and well rated.",
+     "The costly miss is open: a service complaint goes with about 1.3 fewer stars (range 0.9 to 1.8), repeat service complaints show up at 2 of 6 read shops, and the typical owner replies to only 12 of every 100 reviews.",
+     "There are product gaps a newcomer can own: only 2 of 6 menus checked offer a dairy-free milk, guava is listed by 1 read shop, and taste praise goes with about 0.5 more stars."
     ],
     "risks": [
-     "Taste is the entry ticket: a taste complaint goes with about 1.4 fewer stars (likely 1.2 to 1.8), and taste is praised in 59 of every 100 reviews, so a weak recipe costs more than any edge earns.",
-     "Late-night demand is unproven: the busy-hours read covers only 5 late shops, so later weeknight hours stay a trial against the late-hour break-even.",
-     "Labor costs rise when Seattle's minimum wage reaches $22.14 on Jan 1; two-person rush staffing and any late hours both add wage cost.",
-     "The price benchmark rests on only 3 like-for-like prices, one from a delivery app, so recheck rivals' own menus before printing prices.",
-     "New arrivals keep coming: 6 new drink-shop licenses nearby in the last 18 months, 2 of them tea or boba (Thin).",
-     "The remake promise costs drinks; watch remakes per 100 drinks so it does not eat into the margin each drink leaves."
+     "Crowded field: 23 shops compete here, and a taste complaint goes with about 1.4 fewer stars (range 1.2 to 1.8), so a newcomer that does not match the leaders on taste has no edge to fall back on.",
+     "Costs rise soon: Seattle's minimum wage goes to $22.14 on Jan 1, and the staff alone already need 91 drinks a day before rent at $5.36 per drink; rent is unknown, so the full daily bar is not yet set.",
+     "Price evidence is thin: only 3 like-for-like prices (2 from shops' own menus), and price complaints are frequent at 2 of 6 read shops (h4 is mixed).",
+     "Students may matter less than assumed (h3 is mixed: student words in 14 of 234 reviews), and UW winter break (Dec 19 to Jan 3) and the rain season cut walk-ins.",
+     "Late weeknight demand is unproven: busy data covers as few as 2 shops on weeknights, so late hours must earn their 10-drink break-even.",
+     "New entrants: 6 new drink-shop licenses nearby in the last 18 months, 2 of them tea or boba (Thin).",
+     "Reviews were read at 6 of 23 shops, so market-wide shares rest on that read set."
     ],
     "notes": [],
     "price_rule": {
@@ -15572,33 +15786,33 @@
      "price_hunches": [
       {
        "id": "h4",
-       "verdict": "holds"
+       "verdict": "mixed"
       }
      ],
-     "price_is": "the strategist's choice"
+     "price_is": "the typical price: no hunch about price holds"
     },
     "win_plays": [
      {
       "play_id": 4,
-      "play": "Make friendly service the house standard",
+      "play": "Make counter service the thing people praise",
       "lane": "Product",
-      "why_now": "Service is the only Fix first theme here: a service complaint goes with about 1.3 fewer stars (likely 0.9 to 1.8, clear of zero; 26 complaints), and repeat service complaints show up at 2 of 6 read shops. Hunch h2 holds. Service is praised in 30 of every 100 reviews, and Tea Republik draws 41 service praise mentions, so customers notice it.",
-      "what_to_do": "Write a short service standard before opening: greet every customer, repeat the order and sweetness level back, and call names clearly at pickup. Train every hire on it during the soft opening, and staff the rush with two people so no one works the counter alone.",
-      "kpi": "share of our reviews praising service; service complaints per 100 of our reviews",
+      "why_now": "Service is the Fix first theme: a service complaint goes with about 1.28 fewer stars (90% range 0.89 to 1.81), with 26 service complaints read and repeat complaints at 2 of 6 read shops. It is noticed both ways: 30 of every 100 reviews praise service.",
+      "what_to_do": "Never leave one person alone on the counter at rush; schedule two at peak hours, call order numbers clearly and post an honest order-ready estimate. Train every hire on a greeting, on explaining sugar and milk options, and on a no-argument remake rule.",
+      "kpi": "Share of our reviews praising service; service complaints per 100 reviews",
       "wildcard": false,
       "label": "Catalog",
       "original": false,
-      "hunch_id": "h2",
+      "hunch_id": "h1",
       "test": null,
       "excerpt": null
      },
      {
-      "play_id": 9,
-      "play": "Answer every review",
-      "lane": "Promotion",
-      "why_now": "The typical shop's owner replies to 12 of every 100 reviews (Strong, 297 reviews). The typical shop already holds 4.4 stars and 255 Google reviews, so a newcomer has to make each early review count.",
-      "what_to_do": "Reply to every Google review within 48 hours from day one. Thank praise by naming the drink, and answer each complaint with the fix made and an invitation to come back. Ask for a review at pickup during the first month.",
-      "kpi": "owner reply rate (target: every review); rating after 30 days",
+      "play_id": 6,
+      "play": "Real milk choice and set sugar levels",
+      "lane": "Product",
+      "why_now": "Only 2 of 6 menus checked offer a dairy-free milk; dairy-free and vegan customers are named in 3 of every 100 reviews (5 mentions), with 6 diet or health mentions and 1 labeling complaint. Reviewers wish for dairy milk options at a shop without them and for a way to self-sweeten. Praise for sweetness goes with about 0.2 more stars (range 0.03 to 0.39).",
+      "what_to_do": "Offer dairy milk and at least oat milk on every milk tea, print sugar levels (0, 25, 50, 75, 100 percent) on the menu board, keep the default sweetness moderate, and label dairy-free and lower-sugar drinks clearly.",
+      "kpi": "Repeat visits from dairy-free and low-sugar customers; share of orders with a non-dairy milk or a reduced sugar level",
       "wildcard": false,
       "label": "Catalog",
       "original": false,
@@ -15607,12 +15821,26 @@
       "excerpt": null
      },
      {
-      "play_id": 3,
-      "play": "Time the opening to the UW calendar",
-      "lane": "Place",
-      "why_now": "UW finals run Dec 12 to 18, then winter break empties much of campus from Dec 19 to Jan 3 (16 days). Winter quarter starts Jan 4, when returning students pick their regular spots. Seattle's minimum wage rises to $22.14 on Jan 1.",
-      "what_to_do": "Use the break as a quiet soft opening for neighbors and as recipe and service training time, with wages budgeted at $22.14. Hold the public launch the week of Jan 4, with a first-week offer for students returning to campus.",
-      "kpi": "launch-week sales vs soft-opening week; repeat visits in the first four weeks",
+      "play_id": 8,
+      "play": "A guava signature on top of a classic menu that matches the leaders",
+      "lane": "Product",
+      "why_now": "Guava fruit tea is listed by 1 read shop (Boba Up's pink guava), and a trend source calls guava the breakout fruit of 2026. Matcha is listed on 0 of 6 read menus, but Grean Matcha already operates in the area. Taste praise goes with about 0.5 more stars (range 0.33 to 0.64, Strong).",
+      "what_to_do": "Launch with one guava signature drink beside a short classic lineup, and rotate a lavender or matcha seasonal rather than building the brand on matcha. Test every signature for consistent sweetness before it goes on the board.",
+      "kpi": "Share of sales from the signature drink",
+      "wildcard": false,
+      "label": "Catalog",
+      "original": false,
+      "hunch_id": null,
+      "test": null,
+      "excerpt": null
+     },
+     {
+      "play_id": 9,
+      "play": "Answer every review, every time",
+      "lane": "Promotion",
+      "why_now": "The typical shop's owner replies to 12 of every 100 reviews (Strong, 297 reviews). With service and taste complaints going with about 1.3 and 1.4 fewer stars, a quick, calm reply is the cheapest visible sign of care.",
+      "what_to_do": "Reply to every Google review within two days: thank people for praise by naming what they liked, and answer complaints with an offer of a remake or a conversation, never an argument in public.",
+      "kpi": "Owner reply rate (target: every review); rating after 30 days",
       "wildcard": false,
       "label": "Catalog",
       "original": false,
@@ -15622,29 +15850,29 @@
      },
      {
       "play_id": 1,
-      "play": "Trial later weeknight hours during term",
+      "play": "Late weeknights as a trial, not a promise",
       "lane": "Place",
-      "why_now": "Only 3 of 19 shops stay open past 10 PM on a typical weeknight (6 on Friday or Saturday). The 5 late shops with busy-hours data run at 64% of their own peak from 9 PM to close, against a 51% all-week average (relative to each shop's own peak, not visitor counts). The catalog rule does not fire (3 shops, not 2 or fewer), and hunch h1 is mixed because the late-busy read covers only 5 shops.",
-      "what_to_do": "Open to 10 PM as standard. From Jan 4, trial weeknight hours to midnight during term weeks, with a quiet study corner and outlets. Keep the late hours only while each late hour sells at least the late-hour break-even from the money check; otherwise fall back to 10 PM.",
-      "kpi": "drinks sold per late hour against the late-hour break-even; late-night share of sales",
+      "why_now": "The catalog rule does not fire: 3 of 23 shops are open past 10 PM on a typical weeknight and 6 on Fridays and Saturdays, so no day has 2 or fewer. Hunch h2 is mixed: late shops run at 64% of their own peak from 9 PM to close (5 shops, Fair; relative to each shop's own peak, not visitor counts), but weeknight busy data is thin (53%, as few as 2 shops). 23 of 234 reviews mention hours or studying (Thin).",
+      "what_to_do": "Open to the usual close at launch, then try weeknight hours to 11 PM during a busy stretch of the quarter. Keep each late hour only while it sells at least 10 drinks, the late-hour break-even at $5.36 per drink; otherwise go back to the usual close and spend those wages on rush staffing.",
+      "kpi": "Drinks sold per late hour against the 10-drink break-even",
       "wildcard": true,
       "label": "Wildcard",
       "original": false,
-      "hunch_id": "h1",
+      "hunch_id": "h2",
       "test": null,
       "excerpt": null
      },
      {
       "play_id": null,
-      "play": "Made right or remade: a counter promise",
-      "lane": "Product",
-      "why_now": "Hunch h2 holds: a service complaint goes with about 1.3 fewer stars (likely 0.9 to 1.8). Taste carries the largest star cost too: a taste complaint goes with about 1.4 fewer stars (likely 1.2 to 1.8; 51 complaints). A visible remake promise turns a drink that missed into a good service moment before it turns into a review.",
-      "what_to_do": "Post a plain promise at the counter: if a drink is not right, too sweet or the toppings are off, we remake it on the spot. Let any staff member remake without asking a manager. Log each remake with its reason, and review the log weekly to fix recipes and default sweetness.",
-      "kpi": "remakes per 100 drinks and their reasons; taste and service complaints per 100 of our reviews",
+      "play": "Rehearse service before the first public review",
+      "lane": "Promotion",
+      "why_now": "Hunch h1 holds: a service complaint goes with about 1.3 fewer stars, likely between 0.9 and 1.8 (26 complaints, Fair), and repeat service complaints show up at 2 of 6 read shops. A new shop has few reviews, so each early service slip moves its average far more than it would for the typical shop with 234 reviews and 4.4 stars.",
+      "what_to_do": "Before the public opening, run three to five invite-only practice days for neighbors, nearby businesses and campus clubs, with full rush drills and free drinks in exchange for a private feedback card. Fix every service note before launch, and time the public opening to a quarter start such as winter quarter on Jan 4, using a quiet stretch like UW winter break (Dec 19 to Jan 3) for the practice days.",
+      "kpi": "Service complaints in the first 50 public reviews; share of first reviews praising service",
       "wildcard": false,
       "label": "Claude's idea",
       "original": true,
-      "hunch_id": "h2",
+      "hunch_id": "h1",
       "test": null,
       "excerpt": null
      }
@@ -15657,194 +15885,12 @@
     "hunches": [
      {
       "id": "h1",
-      "hunch": "Only {late_weeknight} of {hours_shops} shops stay open past {late_hour} on weeknights, and late shops stay busy then.",
-      "why_it_matters": "The plan would keep the shop open late on weeknights to serve students and studiers.",
-      "claim": "other",
-      "if_fails": "If this fails, the plan changes by keeping standard hours and dropping the late weeknight shift.",
-      "verdict": "mixed",
-      "sentence": "Only {late_weeknight} of {hours_shops} shops open late weeknights; late shops hit {late_busy_share} of peak, but data is thin.",
-      "fact_ids": [
-       "late_weeknight",
-       "hours_shops",
-       "late_busy_share",
-       "late_busy_shops",
-       "busy_weeknights_21_24",
-       "busy_weeknights_21_24_shops",
-       "busy_week_average"
-      ],
-      "checks": [
-       {
-        "check": "late_check",
-        "args": {},
-        "note": null,
-        "error": null,
-        "facts": [
-         {
-          "id": "late_weeknight",
-          "value": 3,
-          "unit": "shops",
-          "n": 19,
-          "how_sure": "Strong",
-          "source": "posted hours on Google Maps",
-          "as_of": "2026-12-13",
-          "text": "3",
-          "label": "shops open past 10 PM on a typical weeknight",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         },
-         {
-          "id": "late_weekend",
-          "value": 6,
-          "unit": "shops",
-          "n": 19,
-          "how_sure": "Strong",
-          "source": "posted hours on Google Maps",
-          "as_of": "2026-12-13",
-          "text": "6",
-          "label": "shops open past 10 PM on a Friday or Saturday",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         },
-         {
-          "id": "hours_shops",
-          "value": 19,
-          "unit": "shops",
-          "n": 19,
-          "how_sure": "Strong",
-          "source": "posted hours on Google Maps",
-          "as_of": "2026-12-13",
-          "text": "19",
-          "label": "shops with posted hours",
-          "about": "hours:late_night",
-          "role": "context",
-          "range": null
-         },
-         {
-          "id": "late_busy_share",
-          "value": 64,
-          "unit": "percent of own peak",
-          "n": 5,
-          "how_sure": "Fair",
-          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
-          "as_of": "2026-12-13",
-          "text": "64%",
-          "label": "how busy late shops are from 9 PM to close, against their own peak",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         },
-         {
-          "id": "late_busy_shops",
-          "value": 5,
-          "unit": "shops",
-          "n": 5,
-          "how_sure": "Fair",
-          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
-          "as_of": "2026-12-13",
-          "text": "5",
-          "label": "late shops with busy-hours data",
-          "about": "hours:late_night",
-          "role": "context",
-          "range": null
-         },
-         {
-          "id": "late_mentions",
-          "value": 23,
-          "unit": "reviews",
-          "n": 234,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
-          "as_of": "2026-12-13",
-          "text": "23",
-          "label": "reviews that mention opening hours or studying",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         },
-         {
-          "id": "late_mentions_share",
-          "value": 0.157,
-          "unit": "share",
-          "n": 234,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
-          "as_of": "2026-12-13",
-          "text": "16 of every 100",
-          "label": "reviews that mention opening hours or studying",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         }
-        ]
-       },
-       {
-        "check": "busy_share",
-        "args": {
-         "days": [
-          "weeknights"
-         ],
-         "from_hour": 21,
-         "to_hour": 24
-        },
-        "note": null,
-        "error": null,
-        "facts": [
-         {
-          "id": "busy_weeknights_21_24",
-          "value": 53,
-          "unit": "percent of own peak",
-          "n": 11,
-          "how_sure": "Thin",
-          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
-          "as_of": "2026-12-13",
-          "text": "53%",
-          "label": "average busyness 9 PM to 12 AM, weeknights, against each shop's own peak",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         },
-         {
-          "id": "busy_weeknights_21_24_shops",
-          "value": 2,
-          "unit": "shops",
-          "n": 11,
-          "how_sure": "Thin",
-          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
-          "as_of": "2026-12-13",
-          "text": "2",
-          "label": "fewest shops open with data in any of those hours (9 PM to 12 AM, weeknights)",
-          "about": "hours:late_night",
-          "role": "context",
-          "range": null
-         },
-         {
-          "id": "busy_week_average",
-          "value": 51,
-          "unit": "percent of own peak",
-          "n": 14,
-          "how_sure": "Fair",
-          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
-          "as_of": "2026-12-13",
-          "text": "51%",
-          "label": "average busyness across every open hour of the week, against each shop's own peak",
-          "about": "hours:late_night",
-          "role": "evidence",
-          "range": null
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "id": "h2",
-      "hunch": "Complaints about staff and service go with clearly fewer stars in this market.",
-      "why_it_matters": "The plan would put friendly, steady service first, ahead of menu extras.",
+      "hunch": "A complaint about service goes with clearly fewer stars at bubble tea shops here.",
+      "why_it_matters": "The plan puts staff training and enough people on each shift ahead of menu extras.",
       "claim": "an effect",
-      "if_fails": "If this fails, the plan changes by moving service training down and putting drink quality first.",
+      "if_fails": "If this fails, the plan changes by treating service as a basic standard and spending more on drinks.",
       "verdict": "holds",
-      "sentence": "A service complaint goes with about {service_stars_lost} fewer stars, likely between {service_stars_lost_low} and {service_stars_lost_high}.",
+      "sentence": "A service complaint goes with {service_stars_lost} fewer stars, likely between {service_stars_lost_low} and {service_stars_lost_high}.",
       "fact_ids": [
        "service_stars_lost",
        "service_stars_lost_low",
@@ -16042,204 +16088,520 @@
       ]
      },
      {
-      "id": "h3",
-      "hunch": "Complaints about long waits go with fewer stars, so a faster line would earn better reviews.",
-      "why_it_matters": "The plan would spend on a quick-order setup and extra hands at busy times.",
-      "claim": "an effect",
-      "if_fails": "If this fails, the plan changes by dropping the speed setup and spending that money elsewhere.",
+      "id": "h2",
+      "hunch": "Few shops stay open past {late_hour} on weeknights, yet the late ones stay fairly busy.",
+      "why_it_matters": "The plan keeps the shop open past {late_hour} on weeknights to serve that late crowd.",
+      "claim": "other",
+      "if_fails": "If this fails, the plan changes by closing at the usual hour and spending late-shift wages elsewhere.",
       "verdict": "mixed",
-      "sentence": "Waiting complaints may go with fewer stars, but the range from {waiting_stars_lost_low} to {waiting_stars_lost_high} includes no effect.",
+      "sentence": "Just {late_weeknight} of {hours_shops} shops open late on weeknights; late busyness looks good, but weeknight data is thin.",
       "fact_ids": [
-       "waiting_stars_lost",
-       "waiting_stars_lost_low",
-       "waiting_stars_lost_high",
-       "waiting_complaints",
-       "waiting_complaint_shops",
-       "waiting_complaint_share_of_reviews"
+       "late_weeknight",
+       "hours_shops",
+       "late_busy_share",
+       "late_busy_shops",
+       "busy_weeknights_21_24",
+       "busy_weeknights_21_24_shops",
+       "busy_week_average"
       ],
       "checks": [
        {
-        "check": "stars_at_stake",
-        "args": {
-         "theme": "wait time"
-        },
-        "note": "group: Must match; hinges on a threshold (a small change makes it Low stakes)",
+        "check": "late_check",
+        "args": {},
+        "note": null,
         "error": null,
         "facts": [
          {
-          "id": "waiting_stars_lost",
-          "value": 0.59,
-          "unit": "stars",
-          "n": 11,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "0.6",
-          "label": "fewer stars that go with a complaint about waiting",
-          "about": "theme:wait time",
-          "role": "evidence",
-          "range": {
-           "low": -0.38,
-           "high": 1.55
-          }
-         },
-         {
-          "id": "waiting_stars_lost_low",
-          "value": -0.38,
-          "unit": "stars",
-          "n": 11,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "-0.4",
-          "label": "low end of the likely range for waiting",
-          "about": "theme:wait time",
-          "role": "evidence",
-          "range": {
-           "low": -0.38,
-           "high": 1.55
-          }
-         },
-         {
-          "id": "waiting_stars_lost_high",
-          "value": 1.55,
-          "unit": "stars",
-          "n": 11,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "1.6",
-          "label": "high end of the likely range for waiting",
-          "about": "theme:wait time",
-          "role": "evidence",
-          "range": {
-           "low": -0.38,
-           "high": 1.55
-          }
-         },
-         {
-          "id": "waiting_complaints",
-          "value": 11,
-          "unit": "reviews",
-          "n": 11,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "11",
-          "label": "reviews we read that complain about waiting",
-          "about": "theme:wait time",
-          "role": "context",
-          "range": null
-         },
-         {
-          "id": "waiting_complaint_shops",
-          "value": 1,
+          "id": "late_weeknight",
+          "value": 3,
           "unit": "shops",
-          "n": 20,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "n": 23,
+          "how_sure": "Strong",
+          "source": "posted hours on Google Maps",
           "as_of": "2026-12-13",
-          "text": "1",
-          "label": "read shops where waiting is a frequent complaint",
-          "about": "theme:wait time",
+          "text": "3",
+          "label": "shops open past 10 PM on a typical weeknight",
+          "about": "hours:late_night",
           "role": "evidence",
           "range": null
          },
          {
-          "id": "waiting_shops",
+          "id": "late_weekend",
           "value": 6,
           "unit": "shops",
-          "n": 20,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "n": 23,
+          "how_sure": "Strong",
+          "source": "posted hours on Google Maps",
           "as_of": "2026-12-13",
           "text": "6",
-          "label": "read shops with enough comments on waiting to judge",
-          "about": "theme:wait time",
+          "label": "shops open past 10 PM on a Friday or Saturday",
+          "about": "hours:late_night",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "hours_shops",
+          "value": 23,
+          "unit": "shops",
+          "n": 23,
+          "how_sure": "Strong",
+          "source": "posted hours on Google Maps",
+          "as_of": "2026-12-13",
+          "text": "23",
+          "label": "shops with posted hours",
+          "about": "hours:late_night",
           "role": "context",
           "range": null
          },
          {
-          "id": "waiting_praise_lift",
-          "value": 0.17,
-          "unit": "stars",
-          "n": 39,
+          "id": "late_busy_share",
+          "value": 64,
+          "unit": "percent of own peak",
+          "n": 5,
           "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
+          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
           "as_of": "2026-12-13",
-          "text": "0.2",
-          "label": "more stars that go with praise for waiting",
-          "about": "love:wait time",
+          "text": "64%",
+          "label": "how busy late shops are from 9 PM to close, against their own peak",
+          "about": "hours:late_night",
           "role": "evidence",
-          "range": {
-           "low": -0.0,
-           "high": 0.33
-          }
+          "range": null
+         },
+         {
+          "id": "late_busy_shops",
+          "value": 5,
+          "unit": "shops",
+          "n": 5,
+          "how_sure": "Fair",
+          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
+          "as_of": "2026-12-13",
+          "text": "5",
+          "label": "late shops with busy-hours data",
+          "about": "hours:late_night",
+          "role": "context",
+          "range": null
+         },
+         {
+          "id": "late_mentions",
+          "value": 23,
+          "unit": "reviews",
+          "n": 234,
+          "how_sure": "Thin",
+          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "as_of": "2026-12-13",
+          "text": "23",
+          "label": "reviews that mention opening hours or studying",
+          "about": "hours:late_night",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "late_mentions_share",
+          "value": 0.157,
+          "unit": "share",
+          "n": 234,
+          "how_sure": "Thin",
+          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "as_of": "2026-12-13",
+          "text": "16 of every 100",
+          "label": "reviews that mention opening hours or studying",
+          "about": "hours:late_night",
+          "role": "evidence",
+          "range": null
+         }
+        ]
+       },
+       {
+        "check": "busy_share",
+        "args": {
+         "days": [
+          "weeknights"
+         ],
+         "from_hour": 21,
+         "to_hour": 24
+        },
+        "note": null,
+        "error": null,
+        "facts": [
+         {
+          "id": "busy_weeknights_21_24",
+          "value": 53,
+          "unit": "percent of own peak",
+          "n": 11,
+          "how_sure": "Thin",
+          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
+          "as_of": "2026-12-13",
+          "text": "53%",
+          "label": "average busyness 9 PM to 12 AM, weeknights, against each shop's own peak",
+          "about": "hours:late_night",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "busy_weeknights_21_24_shops",
+          "value": 2,
+          "unit": "shops",
+          "n": 11,
+          "how_sure": "Thin",
+          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
+          "as_of": "2026-12-13",
+          "text": "2",
+          "label": "fewest shops open with data in any of those hours (9 PM to 12 AM, weeknights)",
+          "about": "hours:late_night",
+          "role": "context",
+          "range": null
+         },
+         {
+          "id": "busy_week_average",
+          "value": 51,
+          "unit": "percent of own peak",
+          "n": 14,
+          "how_sure": "Fair",
+          "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
+          "as_of": "2026-12-13",
+          "text": "51%",
+          "label": "average busyness across every open hour of the week, against each shop's own peak",
+          "about": "hours:late_night",
+          "role": "evidence",
+          "range": null
          }
         ]
        },
        {
         "check": "mentions",
         "args": {
-         "theme": "wait time",
-         "sentiment": "neg"
+         "terms": [
+          "open late",
+          "late night",
+          "late hours",
+          "midnight"
+         ],
+         "sentiment": "any"
         },
         "note": null,
         "error": null,
         "facts": [
          {
-          "id": "waiting_shops",
-          "value": 6,
-          "unit": "shops",
-          "n": 20,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "id": "said_open_late_late_night_late_hours_midnight_any",
+          "value": 4,
+          "unit": "reviews",
+          "n": 234,
+          "how_sure": "Fair",
+          "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
           "as_of": "2026-12-13",
-          "text": "6",
-          "label": "read shops with enough comments on waiting to judge",
-          "about": "theme:wait time",
+          "text": "4",
+          "label": "reviews that say \"open late\" or \"late night\" or \"late hours\" or \"midnight\"",
+          "about": "words",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "said_open_late_late_night_late_hours_midnight_any_of",
+          "value": 234,
+          "unit": "reviews",
+          "n": 234,
+          "how_sure": "Strong",
+          "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+          "as_of": "2026-12-13",
+          "text": "234",
+          "label": "reviews searched",
+          "about": "words",
           "role": "context",
           "range": null
          },
          {
-          "id": "waiting_complaint_share_of_reviews",
-          "value": 0.0326,
-          "unit": "share",
-          "n": 20,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "id": "said_open_late_late_night_late_hours_midnight_any_shops",
+          "value": 3,
+          "unit": "shops",
+          "n": 6,
+          "how_sure": "Fair",
+          "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
           "as_of": "2026-12-13",
-          "text": "3 of every 100",
-          "label": "reviews that complain about waiting",
-          "about": "theme:wait time",
+          "text": "3",
+          "label": "read shops with a review that says \"open late\" or \"late night\" or \"late hours\" or \"midnight\"",
+          "about": "words",
+          "role": "evidence",
+          "range": null
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "h3",
+      "hunch": "Students and people studying make up a large part of the crowd here.",
+      "why_it_matters": "The plan times its opening and offers around finals, winter break and the start of winter quarter.",
+      "claim": "other",
+      "if_fails": "If this fails, the plan changes by ignoring the school calendar and aiming at regulars and groups.",
+      "verdict": "mixed",
+      "sentence": "Student words show up at {said_student_uw_studying_finals_campus_class_any_shops} read shops, but in only {said_student_uw_studying_finals_campus_class_any} of {said_student_uw_studying_finals_campus_class_any_of} reviews.",
+      "fact_ids": [
+       "said_student_uw_studying_finals_campus_class_any_shops",
+       "said_student_uw_studying_finals_campus_class_any",
+       "said_student_uw_studying_finals_campus_class_any_of"
+      ],
+      "checks": [
+       {
+        "check": "mentions",
+        "args": {
+         "terms": [
+          "student",
+          "UW",
+          "studying",
+          "finals",
+          "campus",
+          "class"
+         ],
+         "sentiment": "any"
+        },
+        "note": null,
+        "error": null,
+        "facts": [
+         {
+          "id": "said_student_uw_studying_finals_campus_class_any",
+          "value": 14,
+          "unit": "reviews",
+          "n": 234,
+          "how_sure": "Fair",
+          "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+          "as_of": "2026-12-13",
+          "text": "14",
+          "label": "reviews that say \"student\" or \"uw\" or \"studying\" or \"finals\" or \"campus\" or \"class\"",
+          "about": "words",
           "role": "evidence",
           "range": null
          },
          {
-          "id": "waiting_complaint_shops",
-          "value": 1,
+          "id": "said_student_uw_studying_finals_campus_class_any_of",
+          "value": 234,
+          "unit": "reviews",
+          "n": 234,
+          "how_sure": "Strong",
+          "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+          "as_of": "2026-12-13",
+          "text": "234",
+          "label": "reviews searched",
+          "about": "words",
+          "role": "context",
+          "range": null
+         },
+         {
+          "id": "said_student_uw_studying_finals_campus_class_any_shops",
+          "value": 5,
           "unit": "shops",
-          "n": 20,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "n": 6,
+          "how_sure": "Fair",
+          "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+          "as_of": "2026-12-13",
+          "text": "5",
+          "label": "read shops with a review that says \"student\" or \"uw\" or \"studying\" or \"finals\" or \"campus\" or \"class\"",
+          "about": "words",
+          "role": "evidence",
+          "range": null
+         }
+        ]
+       },
+       {
+        "check": "calendar",
+        "args": {
+         "days_ahead": 30
+        },
+        "note": null,
+        "error": null,
+        "facts": [
+         {
+          "id": "events_next_30d",
+          "value": 4,
+          "unit": "events",
+          "n": 4,
+          "how_sure": "Strong",
+          "source": "public calendar",
+          "as_of": "2026-12-13",
+          "text": "4",
+          "label": "dated events in the next 30 days",
+          "about": "calendar",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_finals_autumn_start",
+          "value": "2026-12-12",
+          "unit": "date",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "Dec 12",
+          "label": "UW autumn quarter finals: first day",
+          "about": "calendar:uw_finals_autumn",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_finals_autumn_dates",
+          "value": "2026-12-12/2026-12-18",
+          "unit": "dates",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "Dec 12 to 18",
+          "label": "UW autumn quarter finals: dates",
+          "about": "calendar:uw_finals_autumn",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_finals_autumn_days",
+          "value": 7,
+          "unit": "days",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "7",
+          "label": "UW autumn quarter finals: how many days it lasts",
+          "about": "calendar:uw_finals_autumn",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_winter_break_start",
+          "value": "2026-12-19",
+          "unit": "date",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "Dec 19",
+          "label": "UW winter break: first day",
+          "about": "calendar:uw_winter_break",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_winter_break_dates",
+          "value": "2026-12-19/2027-01-03",
+          "unit": "dates",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "Dec 19 to Jan 3",
+          "label": "UW winter break: dates",
+          "about": "calendar:uw_winter_break",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_winter_break_days",
+          "value": 16,
+          "unit": "days",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "16",
+          "label": "UW winter break: how many days it lasts",
+          "about": "calendar:uw_winter_break",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_winter_start_start",
+          "value": "2027-01-04",
+          "unit": "date",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "Jan 4",
+          "label": "UW winter quarter starts: first day",
+          "about": "calendar:uw_winter_start",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_winter_start_dates",
+          "value": "2027-01-04/2027-01-04",
+          "unit": "dates",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
+          "as_of": "2026-12-13",
+          "text": "Jan 4",
+          "label": "UW winter quarter starts: dates",
+          "about": "calendar:uw_winter_start",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "uw_winter_start_days",
+          "value": 1,
+          "unit": "days",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.washington.edu/students/reg/2627cal.html",
           "as_of": "2026-12-13",
           "text": "1",
-          "label": "read shops where waiting is a frequent complaint",
-          "about": "theme:wait time",
+          "label": "UW winter quarter starts: how many days it lasts",
+          "about": "calendar:uw_winter_start",
           "role": "evidence",
           "range": null
          },
          {
-          "id": "waiting_complaint_share_of_comments",
-          "value": 0.3935,
-          "unit": "share",
-          "n": 20,
-          "how_sure": "Thin",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
+          "id": "sea_min_wage_2027_start",
+          "value": "2027-01-01",
+          "unit": "date",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/",
           "as_of": "2026-12-13",
-          "text": "39 of every 100",
-          "label": "comments on waiting that are complaints",
-          "about": "theme:wait time",
+          "text": "Jan 1",
+          "label": "Seattle minimum wage rises to $22.14: first day",
+          "about": "calendar:sea_min_wage_2027",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "sea_min_wage_2027_dates",
+          "value": "2027-01-01/2027-01-01",
+          "unit": "dates",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/",
+          "as_of": "2026-12-13",
+          "text": "Jan 1",
+          "label": "Seattle minimum wage rises to $22.14: dates",
+          "about": "calendar:sea_min_wage_2027",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "sea_min_wage_2027_days",
+          "value": 1,
+          "unit": "days",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/",
+          "as_of": "2026-12-13",
+          "text": "1",
+          "label": "Seattle minimum wage rises to $22.14: how many days it lasts",
+          "about": "calendar:sea_min_wage_2027",
+          "role": "evidence",
+          "range": null
+         },
+         {
+          "id": "sea_min_wage_2027_amount",
+          "value": 22.14,
+          "unit": "dollars",
+          "n": null,
+          "how_sure": "Strong",
+          "source": "https://www.kiro7.com/news/minimum-wage-seattle-set-increase-2214-2027/KGIX55L7XFFJHNUMTEQNNO3RSA/",
+          "as_of": "2026-12-13",
+          "text": "$22.14",
+          "label": "Seattle minimum wage rises to $22.14: the amount",
+          "about": "calendar:sea_min_wage_2027",
           "role": "evidence",
           "range": null
          }
@@ -16249,143 +16611,21 @@
      },
      {
       "id": "h4",
-      "hunch": "Price complaints do not go with clearly fewer stars, so matching the typical price is safe.",
-      "why_it_matters": "The plan would price the regular drink at the typical {typical_price} instead of going lower.",
-      "claim": "no effect",
-      "if_fails": "If this fails, the plan changes by pricing below the typical level and stressing value.",
-      "verdict": "holds",
-      "sentence": "Price complaints show no clear star loss ({price_stars_lost_low} to {price_stars_lost_high}), so matching {typical_price} looks safe.",
+      "hunch": "Customers here rarely complain about price, so the typical price {typical_price} is a safe starting point.",
+      "why_it_matters": "The plan prices the benchmark drink at the typical level instead of undercutting nearby shops.",
+      "claim": "other",
+      "if_fails": "If this fails, the plan changes by adding a lower-priced drink and watching price complaints closely.",
+      "verdict": "mixed",
+      "sentence": "Price complaints appear in {price_complaint_share_of_reviews} reviews, but are frequent at {price_complaint_shops} of {price_shops} read shops.",
       "fact_ids": [
-       "price_stars_lost",
-       "price_stars_lost_low",
-       "price_stars_lost_high",
-       "price_complaints",
+       "price_complaint_share_of_reviews",
+       "price_complaint_shops",
+       "price_shops",
+       "price_complaint_share_of_comments",
        "typical_price",
-       "prices_found",
-       "price_656_gap",
-       "price_complaint_share_of_reviews"
+       "prices_found"
       ],
       "checks": [
-       {
-        "check": "stars_at_stake",
-        "args": {
-         "theme": "price/value"
-        },
-        "note": "group: Low stakes; firm (no nearby threshold changes it)",
-        "error": null,
-        "facts": [
-         {
-          "id": "price_stars_lost",
-          "value": 0.23,
-          "unit": "stars",
-          "n": 23,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "0.2",
-          "label": "fewer stars that go with a complaint about price",
-          "about": "theme:price/value",
-          "role": "evidence",
-          "range": {
-           "low": -0.1,
-           "high": 0.61
-          }
-         },
-         {
-          "id": "price_stars_lost_low",
-          "value": -0.1,
-          "unit": "stars",
-          "n": 23,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "-0.1",
-          "label": "low end of the likely range for price",
-          "about": "theme:price/value",
-          "role": "evidence",
-          "range": {
-           "low": -0.1,
-           "high": 0.61
-          }
-         },
-         {
-          "id": "price_stars_lost_high",
-          "value": 0.61,
-          "unit": "stars",
-          "n": 23,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "0.6",
-          "label": "high end of the likely range for price",
-          "about": "theme:price/value",
-          "role": "evidence",
-          "range": {
-           "low": -0.1,
-           "high": 0.61
-          }
-         },
-         {
-          "id": "price_complaints",
-          "value": 23,
-          "unit": "reviews",
-          "n": 23,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "23",
-          "label": "reviews we read that complain about price",
-          "about": "theme:price/value",
-          "role": "context",
-          "range": null
-         },
-         {
-          "id": "price_complaint_shops",
-          "value": 2,
-          "unit": "shops",
-          "n": 30,
-          "how_sure": "Fair",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
-          "as_of": "2026-12-13",
-          "text": "2",
-          "label": "read shops where price is a frequent complaint",
-          "about": "theme:price/value",
-          "role": "evidence",
-          "range": null
-         },
-         {
-          "id": "price_shops",
-          "value": 6,
-          "unit": "shops",
-          "n": 30,
-          "how_sure": "Fair",
-          "source": "Google and Yelp reviews, each shop's review window, shops weighted equally",
-          "as_of": "2026-12-13",
-          "text": "6",
-          "label": "read shops with enough comments on price to judge",
-          "about": "theme:price/value",
-          "role": "context",
-          "range": null
-         },
-         {
-          "id": "price_praise_lift",
-          "value": 0.16,
-          "unit": "stars",
-          "n": 32,
-          "how_sure": "Fair",
-          "source": "every Google and Yelp review we read",
-          "as_of": "2026-12-13",
-          "text": "0.2",
-          "label": "more stars that go with praise for price",
-          "about": "love:price/value",
-          "role": "evidence",
-          "range": {
-           "low": -0.02,
-           "high": 0.33
-          }
-         }
-        ]
-       },
        {
         "check": "price_position",
         "args": {
@@ -16537,8 +16777,8 @@
      }
     ],
     "counts": {
-     "holds": 2,
-     "mixed": 2,
+     "holds": 1,
+     "mixed": 3,
      "doesn't hold": 0
     }
    }
@@ -16548,13 +16788,13 @@
    "data": [
     {
      "id": "shops_in_area",
-     "value": 19,
+     "value": 23,
      "unit": "shops",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "Google Maps listings",
      "as_of": "2026-12-13",
-     "text": "19",
+     "text": "23",
      "label": "shops of this kind inside the area",
      "about": "crowd",
      "role": "context",
@@ -16562,13 +16802,13 @@
     },
     {
      "id": "shops_listed",
-     "value": 20,
+     "value": 24,
      "unit": "shops",
-     "n": 20,
+     "n": 24,
      "how_sure": "Strong",
      "source": "Google Maps listings",
      "as_of": "2026-12-13",
-     "text": "20",
+     "text": "24",
      "label": "shops the map search listed, nearby ones included",
      "about": "crowd",
      "role": "context",
@@ -16578,7 +16818,7 @@
      "id": "shops_nearby",
      "value": 1,
      "unit": "shops",
-     "n": 20,
+     "n": 24,
      "how_sure": "Strong",
      "source": "Google Maps listings",
      "as_of": "2026-12-13",
@@ -16662,7 +16902,7 @@
      "id": "late_weeknight",
      "value": 3,
      "unit": "shops",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "posted hours on Google Maps",
      "as_of": "2026-12-13",
@@ -16676,7 +16916,7 @@
      "id": "late_weekend",
      "value": 6,
      "unit": "shops",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "posted hours on Google Maps",
      "as_of": "2026-12-13",
@@ -16688,13 +16928,13 @@
     },
     {
      "id": "hours_shops",
-     "value": 19,
+     "value": 23,
      "unit": "shops",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "posted hours on Google Maps",
      "as_of": "2026-12-13",
-     "text": "19",
+     "text": "23",
      "label": "shops with posted hours",
      "about": "hours:late_night",
      "role": "context",
@@ -16702,13 +16942,13 @@
     },
     {
      "id": "popular_shops",
-     "value": 6,
+     "value": 8,
      "unit": "shops",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "Google Maps listings",
      "as_of": "2026-12-13",
-     "text": "6",
+     "text": "8",
      "label": "shops that are both popular and well rated",
      "about": "crowd",
      "role": "evidence",
@@ -16718,7 +16958,7 @@
      "id": "typical_stars",
      "value": 4.4,
      "unit": "stars",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "Google Maps listings",
      "as_of": "2026-12-13",
@@ -16730,13 +16970,13 @@
     },
     {
      "id": "typical_reviews",
-     "value": 255,
+     "value": 234,
      "unit": "reviews",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "Google Maps listings",
      "as_of": "2026-12-13",
-     "text": "255",
+     "text": "234",
      "label": "the typical shop's number of Google reviews",
      "about": "crowd",
      "role": "evidence",
@@ -18892,7 +19132,7 @@
      "id": "busy_shops",
      "value": 14,
      "unit": "shops",
-     "n": 19,
+     "n": 23,
      "how_sure": "Strong",
      "source": "Google Search knowledge panel, popular times (SerpApi): relative to each shop's own peak, not visitor counts",
      "as_of": "2026-12-13",
@@ -19295,6 +19535,104 @@
      "range": null
     },
     {
+     "id": "said_open_late_late_night_late_hours_midnight_any",
+     "value": 4,
+     "unit": "reviews",
+     "n": 234,
+     "how_sure": "Fair",
+     "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+     "as_of": "2026-12-13",
+     "text": "4",
+     "label": "reviews that say \"open late\" or \"late night\" or \"late hours\" or \"midnight\"",
+     "about": "words",
+     "role": "evidence",
+     "range": null
+    },
+    {
+     "id": "said_open_late_late_night_late_hours_midnight_any_of",
+     "value": 234,
+     "unit": "reviews",
+     "n": 234,
+     "how_sure": "Strong",
+     "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+     "as_of": "2026-12-13",
+     "text": "234",
+     "label": "reviews searched",
+     "about": "words",
+     "role": "context",
+     "range": null
+    },
+    {
+     "id": "said_open_late_late_night_late_hours_midnight_any_shops",
+     "value": 3,
+     "unit": "shops",
+     "n": 6,
+     "how_sure": "Fair",
+     "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+     "as_of": "2026-12-13",
+     "text": "3",
+     "label": "read shops with a review that says \"open late\" or \"late night\" or \"late hours\" or \"midnight\"",
+     "about": "words",
+     "role": "evidence",
+     "range": null
+    },
+    {
+     "id": "said_student_uw_studying_finals_campus_class_any",
+     "value": 14,
+     "unit": "reviews",
+     "n": 234,
+     "how_sure": "Fair",
+     "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+     "as_of": "2026-12-13",
+     "text": "14",
+     "label": "reviews that say \"student\" or \"uw\" or \"studying\" or \"finals\" or \"campus\" or \"class\"",
+     "about": "words",
+     "role": "evidence",
+     "range": null
+    },
+    {
+     "id": "said_student_uw_studying_finals_campus_class_any_of",
+     "value": 234,
+     "unit": "reviews",
+     "n": 234,
+     "how_sure": "Strong",
+     "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+     "as_of": "2026-12-13",
+     "text": "234",
+     "label": "reviews searched",
+     "about": "words",
+     "role": "context",
+     "range": null
+    },
+    {
+     "id": "said_student_uw_studying_finals_campus_class_any_shops",
+     "value": 5,
+     "unit": "shops",
+     "n": 6,
+     "how_sure": "Fair",
+     "source": "review text inside each shop's review window (a word search, not Claude's tagging; pooled, not weighted)",
+     "as_of": "2026-12-13",
+     "text": "5",
+     "label": "read shops with a review that says \"student\" or \"uw\" or \"studying\" or \"finals\" or \"campus\" or \"class\"",
+     "about": "words",
+     "role": "evidence",
+     "range": null
+    },
+    {
+     "id": "events_next_30d",
+     "value": 4,
+     "unit": "events",
+     "n": 4,
+     "how_sure": "Strong",
+     "source": "public calendar",
+     "as_of": "2026-12-13",
+     "text": "4",
+     "label": "dated events in the next 30 days",
+     "about": "calendar",
+     "role": "evidence",
+     "range": null
+    },
+    {
      "id": "price_656_below",
      "value": 1,
      "unit": "prices",
@@ -19356,26 +19694,27 @@
    "source": "Claude (claude-opus-5-5)",
    "data": {
     "block": {
-     "verdict_sentence": "Yes, if you make friendly service your standard, get the taste right, and answer every review.",
+     "verdict_sentence": "Yes, if you get service right, match the leaders on taste, and offer dairy-free milk.",
      "verdict_clauses": [
       {
-       "text": "make friendly service your standard",
+       "text": "get service right",
        "fact_ids": [
         "service_stars_lost"
        ],
        "stance": "commit"
       },
       {
-       "text": "get the taste right",
+       "text": "match the leaders on taste",
        "fact_ids": [
-        "taste_stars_lost"
+        "taste_praise_lift",
+        "taste_praise_share_of_comments"
        ],
        "stance": "commit"
       },
       {
-       "text": "answer every review",
+       "text": "offer dairy-free milk",
        "fact_ids": [
-        "reply_share"
+        "menus_with_dairy_free"
        ],
        "stance": "commit"
       }
@@ -19383,21 +19722,21 @@
      "reasons": [
       {
        "about": "theme:staff/service",
-       "headline": "Service moves the stars",
-       "number_phrase": "about {service_stars_lost} fewer stars out of five, likely {service_stars_lost_low} to {service_stars_lost_high}, when a review faults service",
-       "meaning": "A new shop controls its service from day one, so this edge is within reach."
+       "headline": "Service slips weigh heavily",
+       "number_phrase": "{service_complaint_share_of_reviews} reviews fault service, and a complaint goes with about {service_stars_lost} fewer stars",
+       "meaning": "A new shop has few reviews, so each service slip shows up more in its rating."
       },
       {
-       "about": "reply:owner_replies",
-       "headline": "Few reviews get an answer",
-       "number_phrase": "the typical shop replies to only {reply_share} reviews",
-       "meaning": "Answering each review stands out here, and a thoughtful reply can bring an unhappy guest back."
+       "about": "love:taste",
+       "headline": "Taste wins the praise here",
+       "number_phrase": "{taste_praise_share_of_comments} taste comments are praise, and taste praise goes with about {taste_praise_lift} more stars",
+       "meaning": "Most shops we read already earn taste praise, so a newcomer must match the leaders to keep up."
       },
       {
-       "about": "theme:taste",
-       "headline": "Taste carries real weight",
-       "number_phrase": "about {taste_stars_lost} fewer stars out of five when a review faults the taste",
-       "meaning": "Good drinks are the ticket in here, so recipes must be right from the first cup."
+       "about": "menu",
+       "headline": "Few dairy-free choices",
+       "number_phrase": "only {menus_with_dairy_free} of {menus_checked} menus we checked offer a dairy-free milk",
+       "meaning": "Dairy-free drinkers seem to have few choices here, so a real oat milk option can stand out."
       }
      ],
      "recipe": [
@@ -19406,71 +19745,75 @@
        "about": "reply:owner_replies",
        "title": "Answer every review within two days",
        "why": "The typical shop here replies to only {reply_share} reviews.",
-       "how_to_measure": "Each review gets a reply within two days, and your rating holds steady after the first month.",
-       "timing": "do_first"
-      },
-      {
-       "play": 4,
-       "about": "theme:staff/service",
-       "title": "Write a friendly service standard before opening",
-       "why": "A service complaint goes with about {service_stars_lost} fewer stars out of five.",
-       "how_to_measure": "Count reviews praising your service, and keep service complaints below the market's {service_complaint_share_of_reviews} reviews.",
+       "how_to_measure": "Reply to every review, and aim to rate above the typical {typical_stars} stars here.",
        "timing": "do_first"
       },
       {
        "play": "idea",
-       "about": "theme:taste",
-       "title": "Promise to remake any drink that misses",
-       "why": "A taste complaint goes with about {taste_stars_lost} fewer stars out of five.",
-       "how_to_measure": "Log each remake and its reason; remakes and taste complaints should fall month by month.",
+       "about": "theme:staff/service",
+       "title": "Rehearse with invite-only practice days",
+       "why": "A service complaint goes with about {service_stars_lost} fewer stars, so practice before the public arrives.",
+       "how_to_measure": "Count service complaints in your early public reviews, and aim for very few.",
+       "timing": "do_first"
+      },
+      {
+       "play": 6,
+       "about": "who",
+       "title": "Offer oat milk and printed sugar levels",
+       "why": "Dairy-free and vegan customers appear in {who_dairy_free_vegan_share} reviews, yet few menus here serve them.",
+       "how_to_measure": "Track the share of orders with a non-dairy milk or a lower sugar level.",
        "timing": "next"
       },
       {
-       "play": 3,
-       "about": "calendar:uw_winter_start",
-       "title": "Soft-open over break, launch when classes resume",
-       "why": "UW winter quarter starts {uw_winter_start_start}, when many returning students may choose new regular spots.",
-       "how_to_measure": "Compare launch-week sales with the soft-opening week, and count repeat visits over the first four weeks.",
+       "play": 8,
+       "about": "love:taste",
+       "title": "Add a guava signature to a classic menu",
+       "why": "Taste praise goes with about {taste_praise_lift} more stars, so taste-test every drink for steady flavor.",
+       "how_to_measure": "Track the signature's share of sales, and watch for taste praise in new reviews.",
        "timing": "next"
+      },
+      {
+       "play": 1,
+       "about": "hours:late_night",
+       "title": "Test later weeknight hours for one term",
+       "why": "Shops open late here stay at about {late_busy_share} of their own peak in late evening.",
+       "how_to_measure": "Keep each late hour only while it sells at least {late_hour_drinks} drinks, its break-even. Otherwise, go back to the usual close.",
+       "timing": "later"
       }
      ],
      "watch_outs": [
       {
        "about": "crowd",
        "headline": "A crowded field",
-       "sentence": "{popular_shops} of {shops_in_area} shops here are already popular and well rated, so an average shop could blend in."
+       "sentence": "Already {shops_in_area} shops sell bubble tea here, and {popular_shops} of them are popular and well rated. More may be coming: {new_licenses_tea} of {new_licenses} recent drink licenses nearby went to tea or boba."
       },
       {
        "about": "calendar:sea_min_wage_2027",
-       "headline": "Wages go up",
-       "sentence": "Seattle's minimum wage rises to {sea_min_wage_2027_amount} an hour on {sea_min_wage_2027_start}, so each extra shift costs more."
+       "headline": "Costs rise soon",
+       "sentence": "Seattle's minimum wage rises to {sea_min_wage_2027_amount} on {sea_min_wage_2027_start}. At {drink_margin} left per drink, wages alone take about {staff_only_drinks} drinks a day, before rent."
       },
       {
-       "about": "price",
-       "headline": "Few prices to compare",
-       "sentence": "Only {prices_own_menu} of {prices_found} matching prices came from a shop's own menu. Recheck menus before printing yours."
+       "about": "calendar:uw_winter_break",
+       "headline": "The winter-break dip",
+       "sentence": "Many students leave over winter break, {uw_winter_break_dates}, so expect fewer walk-ins."
       }
      ],
-     "price_tip": "Charge {our_price} for a regular classic milk tea, at the typical {typical_price} here.",
+     "price_tip": "Charge {our_price} for a regular classic milk tea, at the typical {typical_price} for the same drink here.",
      "rivals": {
       "boba-up": {
        "loves": [
-        "build-your-own self-serve drinks",
+        "a self-serve, build-your-own format",
         "a wide choice of teas and toppings",
-        "board games and a playful feel"
+        "board games to play while you sip"
        ],
        "complaints": [
         {
          "theme": "sweetness control",
-         "line": "drinks that can come out too sweet"
+         "line": "drinks that can come out too sweet, with no easy way to adjust"
         },
         {
          "theme": "toppings/texture",
-         "line": "boba that is sometimes firm or not fresh"
-        },
-        {
-         "theme": "wait time",
-         "line": "lines at busy times"
+         "line": "boba that is at times firm or not fresh"
         }
        ]
       },
@@ -19478,29 +19821,29 @@
        "loves": [
         "crepe cakes and mochi desserts",
         "drinks that are not overly sweet",
-        "late opening hours"
+        "late hours"
        ],
        "complaints": [
         {
          "theme": "taste",
-         "line": "a few drinks or cakes that missed"
+         "line": "a few drinks or cakes that fell short for some"
         },
         {
          "theme": "wait time",
-         "line": "long waits for orders at times"
+         "line": "long waits for orders at busy times"
         }
        ]
       },
       "tea-republik": {
        "loves": [
-        "a wide range of freshly brewed teas",
+        "a wide, freshly brewed tea selection",
         "lavender earl grey",
         "a calm, cozy place to study"
        ],
        "complaints": [
         {
          "theme": "seating/space",
-         "line": "few power outlets for laptops"
+         "line": "few power outlets"
         },
         {
          "theme": "music/vibe",
@@ -19514,22 +19857,22 @@
       },
       "dont-yell-at-me": {
        "loves": [
-        "cheese foam and osmanthus teas",
-        "fresh, chewy boba",
-        "a bright, roomy shop"
+        "cheese foam drinks",
+        "osmanthus and milk tea flavors",
+        "a bright, spacious shop"
        ],
        "complaints": [
         {
-         "theme": "price/value",
-         "line": "prices on the higher side"
+         "theme": "taste",
+         "line": "some drinks that miss on flavor"
         },
         {
          "theme": "sweetness control",
-         "line": "sweetness that varies from cup to cup"
+         "line": "sweetness that is not always consistent"
         },
         {
-         "theme": "toppings/texture",
-         "line": "boba portions that vary"
+         "theme": "price/value",
+         "line": "prices some find high"
         }
        ]
       },
@@ -19537,12 +19880,12 @@
        "loves": [
         "fresh fruit drinks, mango above all",
         "soft, chewy boba",
-        "a bright, open shop"
+        "a bright, open space"
        ],
        "complaints": [
         {
          "theme": "taste",
-         "line": "a few drinks that tasted watery"
+         "line": "a few drinks that came out watery or mild"
         },
         {
          "theme": "wait time",
@@ -19550,7 +19893,7 @@
         },
         {
          "theme": "price/value",
-         "line": "prices on the higher side"
+         "line": "higher prices than some expect"
         }
        ]
       },
@@ -19562,34 +19905,34 @@
        ],
        "complaints": [
         {
-         "theme": "taste",
-         "line": "coffee that missed at times"
+         "theme": "hours",
+         "line": "posted hours that did not always match"
         },
         {
-         "theme": "hours",
-         "line": "opening hours that sometimes differed from those listed"
+         "theme": "taste",
+         "line": "coffee that missed for some"
         }
        ]
       }
      },
      "this_week": {
       "captions": {
-       "None": {
-        "title": "Open until midnight for finals",
-        "when": "{day_1} to {day_6}"
+       "10": {
+        "title": "Finals-week fast lane",
+        "when": "Evenings, {day_1} to {day_6}"
        },
        "5": {
-        "title": "A free topping on your first visit",
+        "title": "Your first topping is on us",
         "when": "{day_2} to {day_6}"
        },
        "3": {
-        "title": "Warm drinks over winter break",
+        "title": "Warm drinks through winter break",
         "when": "Set up {day_2} to {day_6}, run {uw_winter_break_dates}"
        }
       }
      }
     },
-    "attempts": 1
+    "attempts": 2
    }
   }
  },
@@ -19630,59 +19973,59 @@
     "stage": "analysis",
     "model": "claude-sonnet-5-5",
     "calls": 1,
-    "input_tokens": 8296,
-    "output_tokens": 2350,
+    "input_tokens": 8321,
+    "output_tokens": 2400,
     "estimated": true,
-    "cost_usd": 0.0401
-   },
-   {
-    "stage": "moves",
-    "model": "claude-opus-5-5",
-    "calls": 1,
-    "input_tokens": 3199,
-    "output_tokens": 642,
-    "estimated": true,
-    "cost_usd": 0.0256
+    "cost_usd": 0.0406
    },
    {
     "stage": "hunches",
     "model": "claude-opus-5-5",
     "calls": 1,
-    "input_tokens": 10894,
-    "output_tokens": 770,
+    "input_tokens": 11928,
+    "output_tokens": 792,
     "estimated": true,
-    "cost_usd": 0.059
+    "cost_usd": 0.0636
    },
    {
     "stage": "judge",
     "model": "claude-opus-5-5",
     "calls": 1,
-    "input_tokens": 3805,
-    "output_tokens": 347,
+    "input_tokens": 4161,
+    "output_tokens": 362,
     "estimated": true,
-    "cost_usd": 0.0222
+    "cost_usd": 0.0239
+   },
+   {
+    "stage": "moves",
+    "model": "claude-opus-5-5",
+    "calls": 1,
+    "input_tokens": 3197,
+    "output_tokens": 765,
+    "estimated": true,
+    "cost_usd": 0.0281
    },
    {
     "stage": "strategy",
     "model": "claude-opus-5-5",
     "calls": 1,
-    "input_tokens": 15259,
-    "output_tokens": 1985,
+    "input_tokens": 16896,
+    "output_tokens": 2366,
     "estimated": true,
-    "cost_usd": 0.1007
+    "cost_usd": 0.1149
    },
    {
     "stage": "write_plain",
     "model": "claude-opus-5-5",
     "calls": 1,
-    "input_tokens": 20489,
-    "output_tokens": 1370,
+    "input_tokens": 24155,
+    "output_tokens": 1498,
     "estimated": true,
-    "cost_usd": 0.1094
+    "cost_usd": 0.1266
    }
   ],
-  "input_tokens": 124788,
-  "output_tokens": 40546,
-  "total_usd": 0.8135
+  "input_tokens": 131504,
+  "output_tokens": 41265,
+  "total_usd": 0.8542
  }
 }

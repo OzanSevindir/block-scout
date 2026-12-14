@@ -31,6 +31,7 @@ from datetime import date, timedelta
 
 import extras
 import money as ledger
+import settings
 
 LATE_HOUR = "10 PM"
 LEVELS = ("Strong", "Fair", "Thin")
@@ -350,6 +351,13 @@ def clear_of_zero(fact: dict) -> bool | None:
     return None if not rng else rng["low"] > 0
 
 
+def under_must_match(fact: dict) -> bool | None:
+    """For an effect: True when the upper end of its range is under STAKE_MIN_STARS, the Must match line. Only
+    then can "this has no real effect" hold: a range that reaches half a star has not ruled an effect out."""
+    rng = fact.get("range")
+    return None if not rng else rng["high"] < settings.STAKE_MIN_STARS
+
+
 def is_evidence(fact: dict) -> bool:
     """Context (a total or a denominator) frames a number; everything else is evidence."""
     return fact.get("role", "evidence") != "context"
@@ -366,6 +374,18 @@ def license_facts(rows: list[dict], tag: str, span: str, source: str | None) -> 
     return [one(tag, count["total"], f"new drink-shop licenses nearby {span}, coffee and juice bars included", LICENSE_LEVEL),
             one(f"{tag}_tea", count["tea"], f"of those, licenses for tea or boba (by trade name, or matched to a listed shop) {span}", LICENSE_LEVEL),
             one(f"{tag}_on_map", count["on_map"], f"of those, shops our map search listed {span}", MATCHED_LICENSE_LEVEL)]
+
+
+GENERAL_TOPICS = ("reply:owner_replies", "money", "reading", "week", "check")
+
+
+def is_local(fact: dict) -> bool:
+    """Does this fact describe this area in particular: what its shops offer, lack or charge, who comes, how busy
+    it gets, what is on its calendar? An effect (how many stars go with a complaint) is how reviews work, and a
+    habit such as replying to reviews would apply anywhere: neither is local. Context is never local evidence."""
+    if not is_evidence(fact) or fact.get("range"):
+        return False
+    return (fact.get("about") or "") not in GENERAL_TOPICS
 
 
 def by_id(table: list[dict]) -> dict[str, dict]:
@@ -388,9 +408,9 @@ def brief(table: list[dict]) -> list[dict]:
     out = []
     for x in table:
         row = {"id": x["id"], "is": x["label"], "reads": x["text"], "n": x["n"], "how_sure": x["how_sure"],
-               "about": x.get("about"), "role": x.get("role", "evidence")}
+               "about": x.get("about"), "role": x.get("role", "evidence"), "local": is_local(x)}
         if x.get("range"):
-            row["range"] = {**x["range"], "clear_of_zero": clear_of_zero(x)}
+            row["range"] = {**x["range"], "clear_of_zero": clear_of_zero(x), "upper_end_under_must_match": under_must_match(x)}
         out.append(row)
     return out
 

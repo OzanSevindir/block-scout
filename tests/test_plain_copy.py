@@ -306,24 +306,53 @@ class ClauseRulesTest(Base):
         self.assertEqual(len(four), 4)
         self.assertTrue(any("needs 1 to 3 clauses, has 4" in p and "move the rest to the recipe" in p for p in hits), hits)
 
-    def test_replying_to_reviews_is_in_the_verdict_or_the_first_recipe_step(self):
+    def test_a_habit_goes_to_the_recipe_never_the_verdict(self):
+        known = fact_book.by_id(self.table)
         self.assertEqual(vm.reply_play(self.f), "9")
-        in_verdict = any(known_about == vm.REPLY_ABOUT for c in self.clauses
-                         for known_about in (fact_book.by_id(self.table)[x]["about"] for x in c["fact_ids"]))
-        if not in_verdict:
-            self.assertEqual(str(self.plain["recipe"][0]["play"]), "9")
-        cut = [c for c in copy.deepcopy(self.clauses) if "reply_share" not in c["fact_ids"]]
-        reasons = [r for r in copy.deepcopy(self.plain["reasons"]) if r["about"] != vm.REPLY_ABOUT]
+        for c in self.clauses:                                               # no shipped clause rests only on replying to reviews
+            self.assertFalse(all(known[x]["about"] in vm.HABIT_ABOUTS for x in c["fact_ids"]), c["text"])
+        self.assertEqual(str(self.plain["recipe"][0]["play"]), "9")          # it leads the recipe instead
+        habit = copy.deepcopy(self.clauses)
+        habit[0] = {"text": "answer every review", "fact_ids": ["reply_share"], "stance": "commit"}
+        hits = vm.plain_rule_problems(self.with_clauses(habit), self.f, self.table)
+        self.assertTrue(any("plain.verdict_clauses[0]: a habit that would work anywhere belongs in the recipe" in p for p in hits), hits)
         recipe = copy.deepcopy(self.plain["recipe"])
         replies = next(s for s in recipe if str(s["play"]) == "9")
-        first = [replies] + [s for s in recipe if s is not replies]
         last = [s for s in recipe if s is not replies] + [replies]
-        said = "replying to reviews is not in the verdict, so play 9 must be the first step"
-        plain = self.with_clauses(cut)
-        self.assertFalse(any(said in p for p in vm.plain_rule_problems({**plain, "recipe": first}, self.f, self.table)))
-        self.assertTrue(any(said in p for p in vm.plain_rule_problems({**plain, "recipe": last}, self.f, self.table)))
-        self.assertFalse(any(said in p for p in vm.plain_rule_problems({**self.plain, "recipe": last}, self.f, self.table)))   # it made the verdict
-        self.assertLess(len(reasons), 4)
+        said = "replying to reviews is a habit, not a verdict clause, so play 9 must be the first step"
+        self.assertTrue(any(said in p for p in vm.plain_rule_problems({**self.plain, "recipe": last}, self.f, self.table)))
+        self.assertFalse(any(said in p for p in vm.plain_rule_problems(self.plain, self.f, self.table)))
+
+    def test_one_clause_at_least_is_specific_to_this_area(self):
+        known = fact_book.by_id(self.table)
+        local = [c for c in self.clauses if any(fact_book.is_local(known[x]) for x in c["fact_ids"])]
+        self.assertTrue(local)                                               # the shipped verdict has one
+        general = [{"text": "get service right", "fact_ids": ["service_stars_lost"], "stance": "commit"},
+                   {"text": "match the leaders on taste", "fact_ids": ["taste_praise_lift"], "stance": "commit"}]
+        hits = vm.plain_rule_problems(self.with_clauses(general), self.f, self.table)
+        self.assertTrue(any("no clause is specific to this area" in p for p in hits), hits)
+        self.assertIn("as a test if its evidence is mixed", next(p for p in hits if "specific to this area" in p))
+        with_gap = general + [{"text": "try later weeknight hours", "fact_ids": ["late_weeknight"], "stance": "test"}]
+        hits = vm.plain_rule_problems(self.with_clauses(with_gap), self.f, self.table)
+        self.assertFalse(any("specific to this area" in p for p in hits), hits)                 # a local gap, as a test
+        framed = general + [{"text": "open where the shops are", "fact_ids": ["hours_shops"], "stance": "commit"}]
+        hits = vm.plain_rule_problems(self.with_clauses(framed), self.f, self.table)
+        self.assertTrue(any("specific to this area" in p for p in hits))                        # a total is context, not a local gap
+
+    def test_claudes_idea_names_a_fact_from_the_hunch_it_rests_on(self):
+        idea = next(p for p in self.sample["stages"]["strategy"]["data"]["win_plays"] if p.get("original"))
+        rests_on = vm.hunch_facts(self.f, idea["hunch_id"])
+        self.assertTrue(rests_on)
+        step = next(s for s in self.plain["recipe"] if s["play"] == "idea")
+        used = {m for k in ("title", "why", "how_to_measure") for m in vm.SLOT.findall(step[k])}
+        self.assertTrue(used & rests_on, (used, sorted(rests_on)))           # the shipped step does
+        other = next(x["id"] for x in self.table if x["id"] not in rests_on and x["how_sure"] == "Strong" and x["about"] == "crowd")
+        recipe = copy.deepcopy(self.plain["recipe"])
+        mine = next(s for s in recipe if s["play"] == "idea")
+        mine.update(why="Shops here are well rated: {%s}." % other, how_to_measure="Count the remakes each week.", title="A promise")
+        hits = vm.plain_rule_problems({**self.plain, "recipe": recipe}, self.f, self.table)
+        self.assertTrue(any(f"the \"idea\" step rests on hunch {idea['hunch_id']} and must name at least one of its facts" in p for p in hits), hits)
+        self.assertEqual(vm.hunch_facts(self.f, "h99"), set())
 
     def test_a_commit_clause_cannot_read_as_a_trial_or_cite_nothing(self):
         clauses = copy.deepcopy(self.clauses)

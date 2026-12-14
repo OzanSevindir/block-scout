@@ -45,6 +45,7 @@ import offline
 import plays
 import reviews
 import serp
+import settings
 import tavily_tools as tv
 
 log = logging.getLogger("block_scout")
@@ -644,7 +645,7 @@ JUDGE_SYSTEM = """You rule on hunches about a local market, using only the check
 For each hunch decide: holds (the checks support it), mixed (some support, some against, or the evidence is thin), or doesn't hold (the checks go against it).
 A check that returned an error or no facts supports nothing.
 Each fact has a role. Evidence is what a ruling rests on. Context is a total or a denominator: it frames a number and proves nothing by itself.
-A hunch can hold only when every evidence fact you cite for it is Strong or Fair. When the hunch's claim is "an effect", it can hold only if the effect you cite has a range that is clear of zero (range.clear_of_zero is true). Python checks both and sends back a ruling that breaks them.
+A hunch can hold only when every evidence fact you cite for it is Strong or Fair. When the hunch's claim is "an effect", it can hold only if the effect you cite has a range that is clear of zero (range.clear_of_zero is true). When its claim is "no effect", it can hold only if the upper end of the effect's range is under half a star, the Must match line (range.upper_end_under_must_match is true): a range that reaches further has not ruled an effect out. Python checks all three and sends back a ruling that breaks them.
 Cite every fact the ruling rests on, thin ones included. Never leave a thin fact out to make a hunch hold: if the hunch needs it, the hunch is mixed.
 Write one plain sentence per ruling, under 20 words, for a shop owner. Never type a number: name a fact by its id in braces, like {late_weeknight}; Python fills it in. List every fact id the ruling rests on in fact_ids."""
 
@@ -708,7 +709,8 @@ def hunches(concept: str, area: str, run: dict, table: list[dict], refresh: bool
             f"- if_fails: one sentence that starts with \"{IF_FAILS}\" and says what changes.\n"
             "Pick hunches the checks can really test, and at least one that could plausibly fail. A hunch can "
             "hold only on evidence facts that are Strong or Fair (role context is a total or a denominator, not "
-            "evidence), and a claimed effect only when its range is clear of zero.\n\n"
+            "evidence), a claimed effect only when its range is clear of zero, and a claim of no effect only when "
+            "the upper end of the range is under half a star.\n\n"
             "DATA:\n" + json.dumps(data, ensure_ascii=False))
     prompt, out, probs = base, [], []
     for attempt in range(2):
@@ -743,8 +745,9 @@ def extras_days() -> list[str]:
 
 def hold_problems(hunch: dict, ruling: dict, by_id: dict[str, dict]) -> list[str]:
     """Why a ruling of "holds" cannot stand. A hunch can hold only when every evidence fact it cites is Fair or
-    Strong (the ruling's fact_ids and the facts the hunch itself names; context facts do not count either way)
-    and, when the hunch claims an effect, the effect's likely range stays clear of zero. Pure."""
+    Strong (the ruling's fact_ids and the facts the hunch itself names; context facts do not count either way);
+    when the hunch claims an effect, the effect's likely range stays clear of zero; and when it claims no
+    effect, the upper end of that range is under STAKE_MIN_STARS, the Must match line. Pure."""
     if ruling.get("verdict") != "holds":
         return []
     hid = hunch["id"]
@@ -757,14 +760,21 @@ def hold_problems(hunch: dict, ruling: dict, by_id: dict[str, dict]) -> list[str
     if thin:
         out.append(f"{hid}: cannot hold: {thin} are thin evidence, and a hunch holds only when every evidence fact "
                    "it cites is Strong or Fair; rule it mixed or doesn't hold")
+    effects = [x for x in evidence if x.get("range")]
     if hunch.get("claim") == "an effect":
-        effects = [x for x in evidence if x.get("range")]
         reaches_zero = [x["id"] for x in effects if not facts.clear_of_zero(x)]
         if not effects:
             out.append(f"{hid}: cannot hold: the hunch claims an effect, so the ruling must cite it (a stars fact with a range)")
         if reaches_zero:
             out.append(f"{hid}: cannot hold: the hunch claims an effect, and the likely range of {reaches_zero} "
                        "reaches zero; rule it mixed or doesn't hold")
+    if hunch.get("claim") == "no effect":
+        too_wide = [x["id"] for x in effects if not facts.under_must_match(x)]
+        if not effects:
+            out.append(f"{hid}: cannot hold: the hunch claims no effect, so the ruling must cite the effect (a stars fact with a range)")
+        if too_wide:
+            out.append(f"{hid}: cannot hold: the hunch claims no effect, and the range of {too_wide} reaches "
+                       f"{settings.STAKE_MIN_STARS:g} stars or more, the Must match line; rule it mixed")
     return out
 
 
@@ -924,7 +934,9 @@ Copy rules. Python checks every one and sends the copy back if any is broken.
 14. The verdict is a list of clauses. A clause commits only to what the evidence carries. If any of its fact_ids is in test_only_facts, its stance is test and it reads as a trial ("try", "test"); a commit clause never reads as a trial. No clause uses a Thin fact.
 15. Every reason supports a verdict clause: they share a fact id. No watch-out may doubt something a commit clause commits to; if the doubt is real, make the clause a test.
 16. The price tip states {our_price}. When it equals the typical price, say "at the typical", never "under" or "below".
-17. The verdict has two or three clauses, never more: keep the ones the plan turns on, so the sentence stays punchy. When reply_play names a play and no verdict clause is about replying to reviews, that play is the first recipe step."""
+17. The verdict has two or three clauses, never more: keep the ones the plan turns on, so the sentence stays punchy.
+18. At least one verdict clause is specific to this area: it rests on a fact marked local (what shops here offer, lack or charge, who comes, the calendar), such as how few shops open late on weeknights. Make it a test when its evidence is unsettled (rule 14). A habit that would work anywhere, such as answering every review, is never a verdict clause: no clause may rest only on facts about replying to reviews. When reply_play names a play, that play is the first recipe step.
+19. When the "idea" play rests on a hunch (rests_on_hunch), its recipe step names at least one fact from hunch_facts, so the step is backed by the hunch it rests on."""
 
 
 def plain_inputs(run: dict) -> tuple[dict, dict]:
@@ -978,6 +990,8 @@ def plain_inputs(run: dict) -> tuple[dict, dict]:
     limits = vm.test_only_facts(f, table)
     for p_in, p in zip(plays_in, f.strat.get("win_plays") or []):
         p_in["trial"] = p.get("test")              # Claude's own play, when it is a time-boxed test: weeks and the keep-or-stop rule
+        if p_in["play"] == "idea" and p.get("hunch_id"):
+            p_in["hunch_facts"] = sorted(vm.hunch_facts(f, p["hunch_id"]))
     data = {
         "question": f"Should I open a {f.concept} shop in {f.area}?",
         "reply_play": vm.reply_play(f),
@@ -1061,7 +1075,7 @@ def write_plain(run: dict, refresh: bool = False) -> dict:
         "number_phrase: a short phrase with at least one fact and a reference point. meaning: one sentence on why it matters. "
         "Every fact in a reason has the reason's own topic, and each reason shares a fact id with a verdict clause.\n"
         "- recipe: three to five steps, each for a different play from plays (\"idea\" is the original play), most urgent first "
-        "(reply_play first when rule 17 says so). "
+        "(reply_play first: rule 18). "
         "about: the key whose proof backs the step. title: what to do, in a few words. why: exactly one sentence with exactly one fact. "
         "how_to_measure: how the owner will know it works. timing: do_first, next or later. When the \"idea\" play has a trial, "
         "its step reads as a time-boxed test and its how_to_measure states the keep-or-stop number from the trial's fact_ids.\n"
@@ -1433,6 +1447,56 @@ def rescore(path: str, fetch_extras: bool = False) -> str:
     return out
 
 
+def use_scan(path: str, scan_path: str) -> str:
+    """One list per neighborhood: make a saved run's area list the neighborhood scan's list for the same area.
+    A shop the scan lists and the run does not is added to the run's universe (map fields only: it has no Yelp
+    match and no press); a shop the run could not rate takes the rating the scan looked up. The area is marked
+    again and the read set checked: it stays the top reviews.DEEP_SET_SIZE shops by review count, and when that
+    would change, nothing is written (use --reread, which reads the new shop). Then the run is re-scored. No calls."""
+    run, scan_doc = load_run(path), load_run(scan_path)
+    st, concept, area_name = run["stages"], run["concept"], run["area"]
+    wanted = analyze.area._norm(area_name)
+    hood = next((h for h in scan_doc.get("neighborhoods") or []
+                 if wanted in (analyze.area._norm(h.get("name")), analyze.area._norm((h.get("layer") or {}).get("asked")))), None)
+    if hood is None or hood.get("shops") is None:
+        raise RuntimeError(f"the scan has no shop list for {area_name}")
+    universe = st["competitors"]["data"]["universe"]
+    mine = {p.get("place_id"): p for p in universe if p.get("place_id")}
+    added, rated = [], []
+    for s in hood["shops"]:
+        old = mine.get(s.get("place_id"))
+        if old is None:
+            universe.append({"name": s["name"], "place_id": s.get("place_id"), "data_id": s.get("data_id"), "rating": s.get("rating"),
+                             "review_count": s.get("review_count"), "type": s.get("type"), "address": s.get("address"),
+                             "lat": s.get("lat"), "lng": s.get("lng"), "hours_week": s.get("hours"), "website": None,
+                             "google_position": None, "source": scan_doc.get("source") or reviews.SRC_MAPS, "deep": False,
+                             "yelp_place_id": None, "yelp_rating": None, "yelp_review_count": None, "yelp_price": None,
+                             "yelp_link": None, "yelp_name": None, "presence": "Google only",
+                             **({"rating_source": s["rating_source"]} if s.get("rating_source") else {}),
+                             "listed_by": "the neighborhood scan"})
+            added.append(s["name"])
+        elif old.get("rating") is None and s.get("rating") is not None:
+            old.update(rating=s["rating"], review_count=s.get("review_count"), rating_source=s.get("rating_source") or scan_doc.get("source"))
+            rated.append(s["name"])
+    was_read = [p["place"]["name"] for p in st["profiles"]["data"]]
+    keep_deep_set_in_area(universe, area_name)
+    deep = sorted((p for p in universe if p.get("deep")), key=lambda p: -(p.get("review_count") or 0))
+    if sorted(p["name"] for p in deep) != sorted(was_read):
+        raise RuntimeError(f"the read set would change ({sorted(p['name'] for p in deep)} instead of {sorted(was_read)}): "
+                           "use --reread to read the new shop")
+    in_area = [p["name"] for p in universe if p.get("in_area", True)]
+    scan_names = {s["name"] for s in hood["shops"]}
+    run["area_list"] = {"from": os.path.basename(scan_path), "scan_as_of": scan_doc.get("as_of"), "neighborhood": hood.get("name"),
+                        "scan_shops": len(hood["shops"]), "shops_in_area": len(in_area), "added": added, "rated_by_scan": rated,
+                        "in_area_not_on_scan": sorted(set(in_area) - scan_names)}
+    middle = _new_run_path(path, run)[:-len(".json")] + "-scan.json"
+    _save(middle, run)
+    try:
+        return rescore(middle)
+    finally:
+        os.remove(middle)
+
+
 def _new_run_path(path: str, run: dict) -> str:
     return os.path.join(os.path.dirname(os.path.abspath(path)),
                         f"{_slug(run['concept'])}-{_slug(run['area'])}-{datetime.now():%Y%m%d-%H%M%S}.json")
@@ -1779,12 +1843,23 @@ def main() -> int:
                     help="live: add busy hours, listings and new business licenses to a saved run, then re-score it")
     ap.add_argument("--rewrite-plain", metavar="RUN_JSON",
                     help="write the plain report again for a saved run; every other stage is kept")
+    ap.add_argument("--use-scan", nargs=2, metavar=("SCAN_JSON", "RUN_JSON"),
+                    help="make a saved run's area list the neighborhood scan's list for its area, then re-score (no API calls)")
     ap.add_argument("--reread", metavar="RUN_JSON",
                     help="draw the area again, re-pick the shops whose reviews are read, read any new one, then re-score")
     ap.add_argument("--replan", metavar="RUN_JSON",
                     help="redo the hunches and the strategy (and a stale analysis or moves) for a saved run")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING, format="  [%(name)s] %(levelname)s %(message)s")
+    if args.use_scan:
+        path = use_scan(args.use_scan[1], args.use_scan[0])
+        new = load_run(path)
+        print(json.dumps(new["area_list"], ensure_ascii=False, indent=1))
+        for name in CLAUDE_STAGES:
+            if name in new["stages"]:
+                print(f"[rescore] {name:9} {'STALE' if new['stages'][name].get('stale') else 'current'}")
+        print(f"Area list taken from the scan, then re-scored. Saved run: {os.path.relpath(path, cache.ROOT)}")
+        return 0
     for flag, redo, done in ((args.reread, reread, "Area and read set redrawn, then re-scored"),
                              (args.replan, replan, "Hunches and strategy redone"),
                              (args.rewrite_plain, rewrite_plain, "Plain report rewritten")):

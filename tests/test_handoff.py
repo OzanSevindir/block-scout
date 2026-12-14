@@ -432,7 +432,12 @@ class HunchTest(unittest.TestCase):
         self.assertEqual(len(zero), 1)
         self.assertIn("the likely range of ['waiting_stars_lost'] reaches zero", zero[0])
         self.assertTrue(any("must cite it" in p for p in why("an effect", ["late_weeknight"])))   # an effect claimed, none cited
-        self.assertEqual(why("no effect", ["price_stars_lost"]), [])                         # "no clear effect" may rest on a range that reaches zero
+        wide = why("no effect", ["price_stars_lost"])                                        # up to 0.6 stars: an effect is not ruled out
+        self.assertEqual(len(wide), 1)
+        self.assertIn("reaches 0.5 stars or more, the Must match line", wide[0])
+        by_id["tiny_stars_lost"] = fact("tiny_stars_lost", "Fair", rng={"low": -0.1, "high": 0.3})
+        self.assertEqual(why("no effect", ["tiny_stars_lost"]), [])                          # the whole range is under half a star
+        self.assertTrue(any("must cite the effect" in p for p in why("no effect", ["late_weeknight"])))
         for verdict in ("mixed", "doesn't hold"):                                            # the rule is about holding only
             self.assertEqual(why("an effect", ["waiting_stars_lost", "late_mentions"], verdict=verdict), [])
 
@@ -567,6 +572,68 @@ class SavedRunTest(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(run, f)
         return path
+
+    def test_use_scan_makes_the_scans_list_the_runs_area_list(self):
+        read = mock.patch.object(block_scout.reviews, "DEEP_SET_SIZE", 2)     # the fixture reads its two most-reviewed shops
+        read.start()
+        self.addCleanup(read.stop)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.saved(tmp)
+            run = block_scout.load_run(path)
+            universe = run["stages"]["competitors"]["data"]["universe"]
+            for i, p in enumerate(universe):                                  # the fixture's shops, with the ids a map search gives
+                p.update(place_id=f"place-{i}", data_id=f"data-{i}")
+                if not p.get("deep") and p.get("review_count"):               # the two shops it reads are its two most-reviewed
+                    p["review_count"] = min(p["review_count"], 5)
+            inside = [p for p in universe if p.get("in_area", True)]
+            unrated = next(p for p in reversed(inside) if not p.get("deep"))
+            unrated.update(rating=None, review_count=None)                    # one the report could not rate
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(run, f)
+            as_scan = lambda p: {"name": p["name"], "place_id": p["place_id"], "data_id": p["data_id"], "rating": p.get("rating"),  # noqa: E731
+                                 "review_count": p.get("review_count"), "lat": p.get("lat"), "lng": p.get("lng"),
+                                 "address": p.get("address"), "type": "Bubble tea store", "hours": p.get("hours_week")}
+            shops = [as_scan(p) for p in inside]
+            next(s for s in shops if s["place_id"] == unrated["place_id"]).update(
+                rating=4.3, review_count=4, rating_source="Google Maps place details (SerpApi)")                   # the scan looked it up
+            new = {**as_scan(inside[0]), "name": "Scan Tea", "place_id": "place-new", "data_id": "data-new", "rating": 4.0, "review_count": 1}
+            scan_path = os.path.join(tmp, "scan.json")
+            doc = {"as_of": "2026-12-12", "source": "the scan", "neighborhoods": [
+                {"name": "Somewhere Else", "layer": {"asked": "Elsewhere"}, "shops": []},
+                {"name": run["area"], "layer": {"asked": run["area"]}, "shops": shops + [new]}]}
+            with open(scan_path, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            with mock.patch("requests.get", side_effect=AssertionError("no calls")):
+                out = block_scout.load_run(block_scout.use_scan(path, scan_path))
+            self.assertEqual(out["area_list"]["added"], ["Scan Tea"])
+            self.assertEqual(out["area_list"]["rated_by_scan"], [unrated["name"]])
+            self.assertEqual(out["area_list"]["shops_in_area"], out["area_list"]["scan_shops"])                    # both pages count the same shops
+            self.assertEqual(out["area_list"]["in_area_not_on_scan"], [])
+            after = out["stages"]["competitors"]["data"]["universe"]
+            self.assertEqual(len(after), len(universe) + 1)
+            added = next(p for p in after if p["name"] == "Scan Tea")
+            self.assertEqual((added["deep"], added["presence"], added["listed_by"], added["yelp_place_id"]),
+                             (False, "Google only", "the neighborhood scan", None))
+            self.assertEqual(next(p for p in after if p["place_id"] == unrated["place_id"])["rating"], 4.3)
+            self.assertEqual([p["place"]["name"] for p in out["stages"]["profiles"]["data"]],
+                             [p["place"]["name"] for p in run["stages"]["profiles"]["data"]])                       # the read set stays
+            self.assertEqual(out["stages"]["signals"]["data"]["universe_size"], len(inside) + 1)                    # re-scored on the new list
+            self.assertTrue(out["rescored"])
+            # a new shop that would enter the read set: nothing is written, and the message says what to do
+            doc["neighborhoods"][1]["shops"][-1].update(review_count=999_999)
+            with open(scan_path, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            before = sorted(os.listdir(tmp))
+            with self.assertRaises(RuntimeError) as stop:
+                block_scout.use_scan(path, scan_path)
+            self.assertIn("the read set would change", str(stop.exception))
+            self.assertIn("--reread", str(stop.exception))
+            self.assertEqual(sorted(os.listdir(tmp)), before)
+            doc["neighborhoods"].pop()
+            with open(scan_path, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            with self.assertRaises(RuntimeError):                             # the scan does not cover this run's area
+                block_scout.use_scan(path, scan_path)
 
     def test_replan_redoes_hunches_and_strategy_and_the_old_price_does_not_leak(self):
         theme = "taste"

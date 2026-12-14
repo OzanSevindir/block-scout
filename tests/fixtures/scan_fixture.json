@@ -1,5 +1,5 @@
 {
- "_about": "Made-up data for tests/test_scan.py. layer: features in the shape of the trimmed City layer (the U-shaped 'Notch Hill' is concave: the notch between its arms is outside). pages: map results in the shape SerpApi's google_maps engine returns, keyed by neighborhood and start, with the photo and review fields a real result carries so the trim has something to remove. No shop, address or rating here is real.",
+ "_about": "Made-up data for tests/test_scan.py and tests/test_where.py. layer: features in the shape of the trimmed City layer (the U-shaped 'Notch Hill' is concave: the notch between its arms is outside). pages: map results in the shape SerpApi's google_maps engine returns, keyed by neighborhood and start, with the photo and review fields a real result carries so the trim has something to remove. ratings: what a place lookup returns for a shop the map search listed without a rating. No shop, address or rating here is real.",
  "layer": [
   {
    "type": "Feature",
@@ -8,7 +8,7 @@
     "NEIGH_NAME": "Notch Hill",
     "NEIGH_TYPE": "CRA",
     "NEIGH_SUB_TYPE": "Coummunity Reporting Area",
-    "AREA_SQMI": 0.3,
+    "AREA_SQMI": 3.0,
     "ACS_VINTAGE": "5Y24",
     "TOTAL_POPULATION": 20000,
     "TOTAL_HOUSEHOLDS": 10000,
@@ -23,7 +23,7 @@
      [
       [
        [
-        -122.31,
+        -122.33,
         47.6
        ],
        [
@@ -32,30 +32,30 @@
        ],
        [
         -122.3,
+        47.63
+       ],
+       [
+        -122.308,
+        47.63
+       ],
+       [
+        -122.308,
         47.61
        ],
        [
-        -122.303,
+        -122.322,
         47.61
        ],
        [
-        -122.303,
-        47.603
+        -122.322,
+        47.63
        ],
        [
-        -122.307,
-        47.603
+        -122.33,
+        47.63
        ],
        [
-        -122.307,
-        47.61
-       ],
-       [
-        -122.31,
-        47.61
-       ],
-       [
-        -122.31,
+        -122.33,
         47.6
        ]
       ]
@@ -70,7 +70,7 @@
     "NEIGH_NAME": "East Flat",
     "NEIGH_TYPE": "CRA",
     "NEIGH_SUB_TYPE": "Coummunity Reporting Area",
-    "AREA_SQMI": 0.3,
+    "AREA_SQMI": 3.0,
     "ACS_VINTAGE": "5Y24",
     "TOTAL_POPULATION": 5000,
     "TOTAL_HOUSEHOLDS": 2500,
@@ -89,16 +89,16 @@
         47.6
        ],
        [
-        -122.29,
+        -122.27,
         47.6
        ],
        [
-        -122.29,
-        47.61
+        -122.27,
+        47.63
        ],
        [
         -122.3,
-        47.61
+        47.63
        ],
        [
         -122.3,
@@ -116,7 +116,7 @@
     "NEIGH_NAME": "East Flat",
     "NEIGH_TYPE": "CNTR",
     "NEIGH_SUB_TYPE": "Urban Center",
-    "AREA_SQMI": 0.3,
+    "AREA_SQMI": 3.0,
     "ACS_VINTAGE": "5Y24",
     "TOTAL_POPULATION": 2500,
     "TOTAL_HOUSEHOLDS": 1250,
@@ -131,24 +131,24 @@
      [
       [
        [
-        -122.298,
-        47.602
+        -122.295,
+        47.605
        ],
        [
-        -122.292,
-        47.602
+        -122.28,
+        47.605
        ],
        [
-        -122.292,
-        47.608
+        -122.28,
+        47.62
        ],
        [
-        -122.298,
-        47.608
+        -122.295,
+        47.62
        ],
        [
-        -122.298,
-        47.602
+        -122.295,
+        47.605
        ]
       ]
      ]
@@ -162,7 +162,7 @@
     "NEIGH_NAME": "Harbor Center",
     "NEIGH_TYPE": "CNTR",
     "NEIGH_SUB_TYPE": "Regional Center",
-    "AREA_SQMI": 0.3,
+    "AREA_SQMI": 3.0,
     "ACS_VINTAGE": "5Y24",
     "TOTAL_POPULATION": 8000,
     "TOTAL_HOUSEHOLDS": 4000,
@@ -177,23 +177,23 @@
      [
       [
        [
-        -122.295,
-        47.6
-       ],
-       [
         -122.285,
         47.6
        ],
        [
+        -122.255,
+        47.6
+       ],
+       [
+        -122.255,
+        47.63
+       ],
+       [
         -122.285,
-        47.61
+        47.63
        ],
        [
-        -122.295,
-        47.61
-       ],
-       [
-        -122.295,
+        -122.285,
         47.6
        ]
       ]
@@ -208,7 +208,7 @@
     "NEIGH_NAME": "West End/Old Mill",
     "NEIGH_TYPE": "CRA",
     "NEIGH_SUB_TYPE": "Coummunity Reporting Area",
-    "AREA_SQMI": 0.3,
+    "AREA_SQMI": 3.0,
     "ACS_VINTAGE": "5Y24",
     "TOTAL_POPULATION": 0,
     "TOTAL_HOUSEHOLDS": 0,
@@ -223,23 +223,115 @@
      [
       [
        [
-        -122.32,
+        -122.36,
         47.6
        ],
        [
-        -122.31,
+        -122.33,
         47.6
        ],
        [
-        -122.31,
+        -122.33,
+        47.63
+       ],
+       [
+        -122.36,
+        47.63
+       ],
+       [
+        -122.36,
+        47.6
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NEIGH_NO": 203,
+    "NEIGH_NAME": "Old Mill",
+    "NEIGH_TYPE": "CNTR",
+    "NEIGH_SUB_TYPE": "Urban Center",
+    "AREA_SQMI": 3.0,
+    "ACS_VINTAGE": "5Y24",
+    "TOTAL_POPULATION": 900,
+    "TOTAL_HOUSEHOLDS": 450,
+    "Working_Age_Adults_18_64": 700,
+    "Median_Age": 35.0,
+    "PER_CAPITA_INCOME": 60000,
+    "HH_INCOME_100K_MORE_PERC": 30.0
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.35,
+        47.605
+       ],
+       [
+        -122.34,
+        47.605
+       ],
+       [
+        -122.34,
+        47.615
+       ],
+       [
+        -122.35,
+        47.615
+       ],
+       [
+        -122.35,
+        47.605
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NEIGH_NO": 1.4,
+    "NEIGH_NAME": "Pocket",
+    "NEIGH_TYPE": "CRA",
+    "NEIGH_SUB_TYPE": "Coummunity Reporting Area",
+    "AREA_SQMI": 3.0,
+    "ACS_VINTAGE": "5Y24",
+    "TOTAL_POPULATION": 3000,
+    "TOTAL_HOUSEHOLDS": 1500,
+    "Working_Age_Adults_18_64": 2500,
+    "Median_Age": 28.0,
+    "PER_CAPITA_INCOME": 70000,
+    "HH_INCOME_100K_MORE_PERC": 50.0
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -122.4,
+        47.6
+       ],
+       [
+        -122.39,
+        47.6
+       ],
+       [
+        -122.39,
         47.61
        ],
        [
-        -122.32,
+        -122.4,
         47.61
        ],
        [
-        -122.32,
+        -122.4,
         47.6
        ]
       ]
@@ -255,14 +347,17 @@
      "position": 1,
      "title": "Fixture Boba",
      "place_id": "fixture-boba",
-     "data_id": "0x0:1",
+     "data_id": "0x0:fixturetea1",
      "rating": 4.8,
      "reviews": 900,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "100 Test Ave NE Ste 2, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.601,
-      "longitude": -122.3095
+      "latitude": 47.602,
+      "longitude": -122.3285
      },
      "operating_hours": {
       "monday": "11 AM–11 PM",
@@ -281,14 +376,17 @@
      "position": 2,
      "title": "Fixture Tea 2",
      "place_id": "fixture-fixture-tea-2",
-     "data_id": "0x0:2",
+     "data_id": "0x0:fixturetea2",
      "rating": 4.6,
      "reviews": 800,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "102 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6011,
-      "longitude": -122.3089
+      "latitude": 47.602399999999996,
+      "longitude": -122.3263
      },
      "operating_hours": {
       "monday": "11 AM–11 PM",
@@ -307,14 +405,17 @@
      "position": 3,
      "title": "Fixture Tea 3",
      "place_id": "fixture-fixture-tea-3",
-     "data_id": "0x0:3",
+     "data_id": "0x0:fixturetea3",
      "rating": 4.5,
      "reviews": 40,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "103 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6012,
-      "longitude": -122.3083
+      "latitude": 47.602799999999995,
+      "longitude": -122.3241
      },
      "operating_hours": {
       "monday": "11 AM–11 PM",
@@ -333,14 +434,17 @@
      "position": 4,
      "title": "Fixture Tea 4",
      "place_id": "fixture-fixture-tea-4",
-     "data_id": "0x0:4",
+     "data_id": "0x0:fixturetea4",
      "rating": 4.1,
      "reviews": 700,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "104 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6013,
-      "longitude": -122.3077
+      "latitude": 47.603199999999994,
+      "longitude": -122.3219
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -359,14 +463,17 @@
      "position": 5,
      "title": "Fixture Tea 5",
      "place_id": "fixture-fixture-tea-5",
-     "data_id": "0x0:5",
+     "data_id": "0x0:fixturetea5",
      "rating": 4.4,
      "reviews": 120,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "105 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6014,
-      "longitude": -122.3071
+      "latitude": 47.6036,
+      "longitude": -122.31970000000001
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -385,14 +492,17 @@
      "position": 6,
      "title": "Fixture Tea 6",
      "place_id": "fixture-fixture-tea-6",
-     "data_id": "0x0:6",
+     "data_id": "0x0:fixturetea6",
      "rating": null,
      "reviews": null,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "106 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6015,
-      "longitude": -122.3065
+      "latitude": 47.604,
+      "longitude": -122.31750000000001
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -411,14 +521,17 @@
      "position": 7,
      "title": "Fixture Tea 7",
      "place_id": "fixture-fixture-tea-7",
-     "data_id": "0x0:7",
+     "data_id": "0x0:fixturetea7",
      "rating": 4.7,
      "reviews": 30,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "107 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6016,
-      "longitude": -122.3059
+      "latitude": 47.6044,
+      "longitude": -122.31530000000001
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -437,14 +550,17 @@
      "position": 8,
      "title": "Fixture Tea 8",
      "place_id": "fixture-fixture-tea-8",
-     "data_id": "0x0:8",
+     "data_id": "0x0:fixturetea8",
      "rating": 4.3,
      "reviews": 20,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "108 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6017,
-      "longitude": -122.3053
+      "latitude": 47.6048,
+      "longitude": -122.3131
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -463,14 +579,17 @@
      "position": 9,
      "title": "Fixture Tea 9",
      "place_id": "fixture-fixture-tea-9",
-     "data_id": "0x0:9",
+     "data_id": "0x0:fixturetea9",
      "rating": 4.8,
      "reviews": 900,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "109 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6018,
-      "longitude": -122.3047
+      "latitude": 47.605199999999996,
+      "longitude": -122.3109
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -489,14 +608,17 @@
      "position": 10,
      "title": "Fixture Tea 10",
      "place_id": "fixture-fixture-tea-10",
-     "data_id": "0x0:10",
+     "data_id": "0x0:fixturetea10",
      "rating": 4.6,
      "reviews": 800,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "110 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6019,
-      "longitude": -122.3041
+      "latitude": 47.605599999999995,
+      "longitude": -122.3087
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -515,14 +637,17 @@
      "position": 11,
      "title": "Fixture Tea 11",
      "place_id": "fixture-fixture-tea-11",
-     "data_id": "0x0:11",
+     "data_id": "0x0:fixturetea11",
      "rating": 4.5,
      "reviews": 40,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "111 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.602,
-      "longitude": -122.3035
+      "latitude": 47.618,
+      "longitude": -122.326
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -541,14 +666,17 @@
      "position": 12,
      "title": "Fixture Tea 12",
      "place_id": "fixture-fixture-tea-12",
-     "data_id": "0x0:12",
+     "data_id": "0x0:fixturetea12",
      "rating": 4.1,
      "reviews": 700,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "112 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6021,
-      "longitude": -122.3029
+      "latitude": 47.626,
+      "longitude": -122.326
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -567,14 +695,17 @@
      "position": 13,
      "title": "Fixture Tea 13",
      "place_id": "fixture-fixture-tea-13",
-     "data_id": "0x0:13",
+     "data_id": "0x0:fixturetea13",
      "rating": 4.4,
      "reviews": 120,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "113 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.606,
-      "longitude": -122.3085
+      "latitude": 47.618,
+      "longitude": -122.304
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -593,117 +724,16 @@
      "position": 14,
      "title": "Fixture Tea 14",
      "place_id": "fixture-fixture-tea-14",
-     "data_id": "0x0:14",
+     "data_id": "0x0:fixturetea14",
      "rating": 3.9,
      "reviews": 650,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "114 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.608,
-      "longitude": -122.3085
-     },
-     "operating_hours": {
-      "monday": "11 AM–9 PM",
-      "tuesday": "11 AM–9 PM",
-      "wednesday": "11 AM–9 PM",
-      "thursday": "11 AM–9 PM",
-      "friday": "11 AM–9 PM",
-      "saturday": "11 AM–9 PM",
-      "sunday": "11 AM–9 PM"
-     },
-     "thumbnail": "https://example.com/photo.jpg",
-     "photos_link": "https://example.com/photos",
-     "user_review": "Made-up review text that must not be kept."
-    },
-    {
-     "position": 15,
-     "title": "Fixture Tea 15",
-     "place_id": "fixture-fixture-tea-15",
-     "data_id": "0x0:15",
-     "rating": 4.7,
-     "reviews": 30,
-     "type": "Bubble tea store",
-     "address": "115 Test Ave NE, Seattle, WA 98105",
-     "gps_coordinates": {
-      "latitude": 47.606,
-      "longitude": -122.3015
-     },
-     "operating_hours": {
-      "monday": "11 AM–9 PM",
-      "tuesday": "11 AM–9 PM",
-      "wednesday": "11 AM–9 PM",
-      "thursday": "11 AM–9 PM",
-      "friday": "11 AM–9 PM",
-      "saturday": "11 AM–9 PM",
-      "sunday": "11 AM–9 PM"
-     },
-     "thumbnail": "https://example.com/photo.jpg",
-     "photos_link": "https://example.com/photos",
-     "user_review": "Made-up review text that must not be kept."
-    },
-    {
-     "position": 16,
-     "title": "Fixture Tea 16",
-     "place_id": "fixture-fixture-tea-16",
-     "data_id": "0x0:16",
-     "rating": 4.3,
-     "reviews": 20,
-     "type": "Bubble tea store",
-     "address": "116 Test Ave NE, Seattle, WA 98105",
-     "gps_coordinates": {
-      "latitude": 47.608,
-      "longitude": -122.3015
-     },
-     "operating_hours": {
-      "monday": "11 AM–9 PM",
-      "tuesday": "11 AM–9 PM",
-      "wednesday": "11 AM–9 PM",
-      "thursday": "11 AM–9 PM",
-      "friday": "11 AM–9 PM",
-      "saturday": "11 AM–9 PM",
-      "sunday": "11 AM–9 PM"
-     },
-     "thumbnail": "https://example.com/photo.jpg",
-     "photos_link": "https://example.com/photos",
-     "user_review": "Made-up review text that must not be kept."
-    },
-    {
-     "position": 17,
-     "title": "Notch Tea A",
-     "place_id": "fixture-notch-tea-a",
-     "data_id": "0x0:17",
-     "rating": 4.9,
-     "reviews": 999,
-     "type": "Bubble tea store",
-     "address": "117 Test Ave NE, Seattle, WA 98105",
-     "gps_coordinates": {
-      "latitude": 47.606,
-      "longitude": -122.305
-     },
-     "operating_hours": {
-      "monday": "11 AM–9 PM",
-      "tuesday": "11 AM–9 PM",
-      "wednesday": "11 AM–9 PM",
-      "thursday": "11 AM–9 PM",
-      "friday": "11 AM–9 PM",
-      "saturday": "11 AM–9 PM",
-      "sunday": "11 AM–9 PM"
-     },
-     "thumbnail": "https://example.com/photo.jpg",
-     "photos_link": "https://example.com/photos",
-     "user_review": "Made-up review text that must not be kept."
-    },
-    {
-     "position": 18,
-     "title": "Notch Tea B",
-     "place_id": "fixture-notch-tea-b",
-     "data_id": "0x0:18",
-     "rating": 4.9,
-     "reviews": 999,
-     "type": "Bubble tea store",
-     "address": "118 Test Ave NE, Seattle, WA 98105",
-     "gps_coordinates": {
-      "latitude": 47.609,
+      "latitude": 47.626,
       "longitude": -122.304
      },
      "operating_hours": {
@@ -720,17 +750,136 @@
      "user_review": "Made-up review text that must not be kept."
     },
     {
-     "position": 19,
-     "title": "Far Tea A",
-     "place_id": "fixture-far-tea-a",
-     "data_id": "0x0:19",
+     "position": 15,
+     "title": "Boundary Tea",
+     "place_id": "fixture-boundary-tea",
+     "data_id": "0x0:boundarytea",
+     "rating": 4.2,
+     "reviews": 300,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "115 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.6305,
+      "longitude": -122.326
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 16,
+     "title": "Fixture Noodles",
+     "place_id": "fixture-fixture-noodles",
+     "data_id": "0x0:fixturenoodles",
+     "rating": 4.6,
+     "reviews": 2242,
+     "type": "Chinese restaurant",
+     "types": [
+      "Chinese restaurant"
+     ],
+     "address": "116 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.604,
+      "longitude": -122.32
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 17,
+     "title": "Fixture Games",
+     "place_id": "fixture-fixture-games",
+     "data_id": "0x0:fixturegames",
+     "rating": 4.7,
+     "reviews": 688,
+     "type": "Video game store",
+     "types": [
+      "Video game store"
+     ],
+     "address": "117 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.606,
+      "longitude": -122.318
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 18,
+     "title": "Notch Tea A",
+     "place_id": "fixture-notch-tea-a",
+     "data_id": "0x0:notchteaa",
      "rating": 4.9,
      "reviews": 999,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "118 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.622,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 19,
+     "title": "Notch Tea B",
+     "place_id": "fixture-notch-tea-b",
+     "data_id": "0x0:notchteab",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "119 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.65,
-      "longitude": -122.305
+      "latitude": 47.626,
+      "longitude": -122.315
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -747,16 +896,19 @@
     },
     {
      "position": 20,
-     "title": "Far Tea B",
-     "place_id": "fixture-far-tea-b",
-     "data_id": "0x0:20",
+     "title": "Far Tea 1",
+     "place_id": "fixture-far-tea-1",
+     "data_id": "0x0:fartea1",
      "rating": 4.9,
      "reviews": 999,
      "type": "Bubble tea store",
-     "address": "120 Test Ave NE, Seattle, WA 98105",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "120 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.601,
-      "longitude": -122.25
+      "latitude": 47.701,
+      "longitude": -122.315
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -775,16 +927,19 @@
    "20": [
     {
      "position": 21,
-     "title": "Fixture Tea 21",
-     "place_id": "fixture-fixture-tea-21",
-     "data_id": "0x0:21",
+     "title": "Second Tea 1",
+     "place_id": "fixture-second-tea-1",
+     "data_id": "0x0:secondtea1",
      "rating": 4.2,
      "reviews": 300,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "121 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.602,
-      "longitude": -122.305
+      "latitude": 47.6045,
+      "longitude": -122.327
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -801,16 +956,19 @@
     },
     {
      "position": 22,
-     "title": "Fixture Tea 22",
-     "place_id": "fixture-fixture-tea-22",
-     "data_id": "0x0:22",
+     "title": "Second Tea 2",
+     "place_id": "fixture-second-tea-2",
+     "data_id": "0x0:secondtea2",
      "rating": 4.0,
      "reviews": 500,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "122 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6025,
-      "longitude": -122.306
+      "latitude": 47.604800000000004,
+      "longitude": -122.323
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -827,25 +985,28 @@
     },
     {
      "position": 23,
-     "title": "Fixture Tea 2",
-     "place_id": "fixture-fixture-tea-2",
-     "data_id": "0x0:2",
-     "rating": 4.6,
-     "reviews": 800,
+     "title": "Second Tea 3",
+     "place_id": "fixture-second-tea-3",
+     "data_id": "0x0:secondtea3",
+     "rating": 4.5,
+     "reviews": 60,
      "type": "Bubble tea store",
-     "address": "102 Test Ave NE, Seattle, WA 98105",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "123 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.6011,
-      "longitude": -122.3089
+      "latitude": 47.6051,
+      "longitude": -122.319
      },
      "operating_hours": {
-      "monday": "11 AM–11 PM",
-      "tuesday": "11 AM–11 PM",
-      "wednesday": "11 AM–11 PM",
-      "thursday": "11 AM–11 PM",
-      "friday": "11 AM–11 PM",
-      "saturday": "11 AM–11 PM",
-      "sunday": "11 AM–11 PM"
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
      },
      "thumbnail": "https://example.com/photo.jpg",
      "photos_link": "https://example.com/photos",
@@ -853,16 +1014,19 @@
     },
     {
      "position": 24,
-     "title": "Far Tea C",
-     "place_id": "fixture-far-tea-c",
-     "data_id": "0x0:24",
-     "rating": 4.9,
-     "reviews": 999,
+     "title": "Second Tea 4",
+     "place_id": "fixture-second-tea-4",
+     "data_id": "0x0:secondtea4",
+     "rating": 4.4,
+     "reviews": 90,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "124 Test Ave NE, Seattle, WA 98105",
      "gps_coordinates": {
-      "latitude": 47.7,
-      "longitude": -122.305
+      "latitude": 47.6054,
+      "longitude": -122.315
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -879,16 +1043,1037 @@
     },
     {
      "position": 25,
-     "title": "Notch Tea C",
-     "place_id": "fixture-notch-tea-c",
-     "data_id": "0x0:25",
+     "title": "Second Tea 5",
+     "place_id": "fixture-second-tea-5",
+     "data_id": "0x0:secondtea5",
+     "rating": 4.6,
+     "reviews": 45,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "125 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.6057,
+      "longitude": -122.31099999999999
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 26,
+     "title": "Fixture Tea 2",
+     "place_id": "fixture-fixture-tea-2",
+     "data_id": "0x0:fixturetea2",
+     "rating": 4.6,
+     "reviews": 800,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "102 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.602399999999996,
+      "longitude": -122.3263
+     },
+     "operating_hours": {
+      "monday": "11 AM–11 PM",
+      "tuesday": "11 AM–11 PM",
+      "wednesday": "11 AM–11 PM",
+      "thursday": "11 AM–11 PM",
+      "friday": "11 AM–11 PM",
+      "saturday": "11 AM–11 PM",
+      "sunday": "11 AM–11 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 27,
+     "title": "Corner Cafe",
+     "place_id": "fixture-corner-cafe",
+     "data_id": "0x0:cornercafe",
+     "rating": 4.3,
+     "reviews": 150,
+     "type": "Cafe",
+     "types": [
+      "Cafe",
+      "Bubble tea store"
+     ],
+     "address": "127 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.607,
+      "longitude": -122.303
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 28,
+     "title": "Far Tea 2",
+     "place_id": "fixture-far-tea-2",
+     "data_id": "0x0:fartea2",
      "rating": 4.9,
      "reviews": 999,
      "type": "Bubble tea store",
-     "address": "125 Test Ave NE, Seattle, WA 98105",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "128 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.607,
+      "latitude": 47.702000000000005,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 29,
+     "title": "Far Tea 3",
+     "place_id": "fixture-far-tea-3",
+     "data_id": "0x0:fartea3",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "129 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.703,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 30,
+     "title": "Far Tea 4",
+     "place_id": "fixture-far-tea-4",
+     "data_id": "0x0:fartea4",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "130 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.704,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 31,
+     "title": "Far Tea 5",
+     "place_id": "fixture-far-tea-5",
+     "data_id": "0x0:fartea5",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "131 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.705000000000005,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 32,
+     "title": "Far Tea 6",
+     "place_id": "fixture-far-tea-6",
+     "data_id": "0x0:fartea6",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "132 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.706,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 33,
+     "title": "Far Tea 7",
+     "place_id": "fixture-far-tea-7",
+     "data_id": "0x0:fartea7",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "133 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.707,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 34,
+     "title": "Far Tea 8",
+     "place_id": "fixture-far-tea-8",
+     "data_id": "0x0:fartea8",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "134 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.708000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 35,
+     "title": "Far Tea 9",
+     "place_id": "fixture-far-tea-9",
+     "data_id": "0x0:fartea9",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "135 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.709,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 36,
+     "title": "Far Tea 10",
+     "place_id": "fixture-far-tea-10",
+     "data_id": "0x0:fartea10",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "136 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.71,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 37,
+     "title": "Far Tea 11",
+     "place_id": "fixture-far-tea-11",
+     "data_id": "0x0:fartea11",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "137 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.711000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 38,
+     "title": "Far Tea 12",
+     "place_id": "fixture-far-tea-12",
+     "data_id": "0x0:fartea12",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "138 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.712,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 39,
+     "title": "Far Tea 13",
+     "place_id": "fixture-far-tea-13",
+     "data_id": "0x0:fartea13",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "139 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.713,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 40,
+     "title": "Far Tea 14",
+     "place_id": "fixture-far-tea-14",
+     "data_id": "0x0:fartea14",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "140 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.714000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    }
+   ],
+   "40": [
+    {
+     "position": 41,
+     "title": "Third Tea 1",
+     "place_id": "fixture-third-tea-1",
+     "data_id": "0x0:thirdtea1",
+     "rating": 4.1,
+     "reviews": 80,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "141 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.6055,
+      "longitude": -122.31
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 42,
+     "title": "Third Tea 2",
+     "place_id": "fixture-third-tea-2",
+     "data_id": "0x0:thirdtea2",
+     "rating": 4.5,
+     "reviews": 70,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "142 Test Ave NE, Seattle, WA 98105",
+     "gps_coordinates": {
+      "latitude": 47.6058,
       "longitude": -122.306
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 43,
+     "title": "Far Tea 20",
+     "place_id": "fixture-far-tea-20",
+     "data_id": "0x0:fartea20",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "143 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.720000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 44,
+     "title": "Far Tea 21",
+     "place_id": "fixture-far-tea-21",
+     "data_id": "0x0:fartea21",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "144 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.721000000000004,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 45,
+     "title": "Far Tea 22",
+     "place_id": "fixture-far-tea-22",
+     "data_id": "0x0:fartea22",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "145 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.722,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 46,
+     "title": "Far Tea 23",
+     "place_id": "fixture-far-tea-23",
+     "data_id": "0x0:fartea23",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "146 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.723000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 47,
+     "title": "Far Tea 24",
+     "place_id": "fixture-far-tea-24",
+     "data_id": "0x0:fartea24",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "147 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.724000000000004,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 48,
+     "title": "Far Tea 25",
+     "place_id": "fixture-far-tea-25",
+     "data_id": "0x0:fartea25",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "148 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.725,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 49,
+     "title": "Far Tea 26",
+     "place_id": "fixture-far-tea-26",
+     "data_id": "0x0:fartea26",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "149 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.726000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 50,
+     "title": "Far Tea 27",
+     "place_id": "fixture-far-tea-27",
+     "data_id": "0x0:fartea27",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "150 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.727000000000004,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 51,
+     "title": "Far Tea 28",
+     "place_id": "fixture-far-tea-28",
+     "data_id": "0x0:fartea28",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "151 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.728,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 52,
+     "title": "Far Tea 29",
+     "place_id": "fixture-far-tea-29",
+     "data_id": "0x0:fartea29",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "152 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.729000000000006,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 53,
+     "title": "Far Tea 30",
+     "place_id": "fixture-far-tea-30",
+     "data_id": "0x0:fartea30",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "153 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.730000000000004,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 54,
+     "title": "Far Tea 31",
+     "place_id": "fixture-far-tea-31",
+     "data_id": "0x0:fartea31",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "154 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.731,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 55,
+     "title": "Far Tea 32",
+     "place_id": "fixture-far-tea-32",
+     "data_id": "0x0:fartea32",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "155 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.732,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 56,
+     "title": "Far Tea 33",
+     "place_id": "fixture-far-tea-33",
+     "data_id": "0x0:fartea33",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "156 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.733000000000004,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 57,
+     "title": "Far Tea 34",
+     "place_id": "fixture-far-tea-34",
+     "data_id": "0x0:fartea34",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "157 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.734,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 58,
+     "title": "Far Tea 35",
+     "place_id": "fixture-far-tea-35",
+     "data_id": "0x0:fartea35",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "158 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.735,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 59,
+     "title": "Far Tea 36",
+     "place_id": "fixture-far-tea-36",
+     "data_id": "0x0:fartea36",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "159 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.736000000000004,
+      "longitude": -122.315
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 60,
+     "title": "Far Tea 37",
+     "place_id": "fixture-far-tea-37",
+     "data_id": "0x0:fartea37",
+     "rating": 4.9,
+     "reviews": 999,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "160 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.737,
+      "longitude": -122.315
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -911,14 +2096,17 @@
      "position": 1,
      "title": "Flat Tea 1",
      "place_id": "fixture-flat-tea-1",
-     "data_id": "0x0:1",
+     "data_id": "0x0:flattea1",
      "rating": 4.6,
      "reviews": 500,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "101 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.605,
-      "longitude": -122.299
+      "latitude": 47.615,
+      "longitude": -122.298
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -937,65 +2125,16 @@
      "position": 2,
      "title": "Flat Tea 2",
      "place_id": "fixture-flat-tea-2",
-     "data_id": "0x0:2",
-     "rating": 4.0,
-     "reviews": 50,
-     "type": "Bubble tea store",
-     "address": "102 Test Ave NE, Seattle, WA 98199",
-     "gps_coordinates": {
-      "latitude": 47.606,
-      "longitude": -122.298
-     },
-     "operating_hours": {
-      "monday": "11 AM–9 PM",
-      "tuesday": "11 AM–9 PM",
-      "wednesday": "11 AM–9 PM",
-      "thursday": "11 AM–9 PM",
-      "friday": "11 AM–9 PM",
-      "saturday": "11 AM–9 PM",
-      "sunday": "11 AM–9 PM"
-     },
-     "thumbnail": "https://example.com/photo.jpg",
-     "photos_link": "https://example.com/photos",
-     "user_review": "Made-up review text that must not be kept."
-    },
-    {
-     "position": 3,
-     "title": "Flat Tea 3",
-     "place_id": "fixture-flat-tea-3",
-     "data_id": "0x0:3",
+     "data_id": "0x0:flattea2",
      "rating": null,
      "reviews": null,
      "type": "Bubble tea store",
-     "address": "103 Test Ave NE, Seattle, WA 98199",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "102 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.607,
-      "longitude": -122.297
-     },
-     "operating_hours": {
-      "monday": "11 AM–9 PM",
-      "tuesday": "11 AM–9 PM",
-      "wednesday": "11 AM–9 PM",
-      "thursday": "11 AM–9 PM",
-      "friday": "11 AM–9 PM",
-      "saturday": "11 AM–9 PM",
-      "sunday": "11 AM–9 PM"
-     },
-     "thumbnail": "https://example.com/photo.jpg",
-     "photos_link": "https://example.com/photos",
-     "user_review": "Made-up review text that must not be kept."
-    },
-    {
-     "position": 4,
-     "title": "Flat Tea 4",
-     "place_id": "fixture-flat-tea-4",
-     "data_id": "0x0:4",
-     "rating": 4.3,
-     "reviews": 260,
-     "type": "Bubble tea store",
-     "address": "104 Test Ave NE, Seattle, WA 98199",
-     "gps_coordinates": {
-      "latitude": 47.604,
+      "latitude": 47.616,
       "longitude": -122.296
      },
      "operating_hours": {
@@ -1012,17 +2151,20 @@
      "user_review": "Made-up review text that must not be kept."
     },
     {
-     "position": 5,
+     "position": 3,
      "title": "Shared Tea",
      "place_id": "fixture-shared-tea",
-     "data_id": "0x0:5",
+     "data_id": "0x0:sharedtea",
      "rating": 4.7,
      "reviews": 400,
      "type": "Bubble tea store",
-     "address": "105 Test Ave NE, Seattle, WA 98199",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "103 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.605,
-      "longitude": -122.293
+      "latitude": 47.615,
+      "longitude": -122.28
      },
      "operating_hours": {
       "monday": "11 AM–11 PM",
@@ -1038,17 +2180,78 @@
      "user_review": "Made-up review text that must not be kept."
     },
     {
-     "position": 6,
+     "position": 4,
+     "title": "Edge Tea",
+     "place_id": "fixture-edge-tea",
+     "data_id": "0x0:edgetea",
+     "rating": 4.4,
+     "reviews": 220,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "104 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.615,
+      "longitude": -122.2695
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 5,
      "title": "Outside Tea 1",
      "place_id": "fixture-outside-tea-1",
-     "data_id": "0x0:6",
+     "data_id": "0x0:outsidetea1",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "105 Test Ave NE, Seattle, WA 98199",
+     "gps_coordinates": {
+      "latitude": 47.66,
+      "longitude": -122.285
+     },
+     "operating_hours": {
+      "monday": "11 AM–9 PM",
+      "tuesday": "11 AM–9 PM",
+      "wednesday": "11 AM–9 PM",
+      "thursday": "11 AM–9 PM",
+      "friday": "11 AM–9 PM",
+      "saturday": "11 AM–9 PM",
+      "sunday": "11 AM–9 PM"
+     },
+     "thumbnail": "https://example.com/photo.jpg",
+     "photos_link": "https://example.com/photos",
+     "user_review": "Made-up review text that must not be kept."
+    },
+    {
+     "position": 6,
+     "title": "Outside Tea 2",
+     "place_id": "fixture-outside-tea-2",
+     "data_id": "0x0:outsidetea2",
+     "rating": 4.5,
+     "reviews": 100,
+     "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "106 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.63,
-      "longitude": -122.295
+      "latitude": 47.660999999999994,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1065,16 +2268,19 @@
     },
     {
      "position": 7,
-     "title": "Outside Tea 2",
-     "place_id": "fixture-outside-tea-2",
-     "data_id": "0x0:7",
+     "title": "Outside Tea 3",
+     "place_id": "fixture-outside-tea-3",
+     "data_id": "0x0:outsidetea3",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "107 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.631,
-      "longitude": -122.295
+      "latitude": 47.662,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1091,16 +2297,19 @@
     },
     {
      "position": 8,
-     "title": "Outside Tea 3",
-     "place_id": "fixture-outside-tea-3",
-     "data_id": "0x0:8",
+     "title": "Outside Tea 4",
+     "place_id": "fixture-outside-tea-4",
+     "data_id": "0x0:outsidetea4",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "108 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.632000000000005,
-      "longitude": -122.295
+      "latitude": 47.663,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1117,16 +2326,19 @@
     },
     {
      "position": 9,
-     "title": "Outside Tea 4",
-     "place_id": "fixture-outside-tea-4",
-     "data_id": "0x0:9",
+     "title": "Outside Tea 5",
+     "place_id": "fixture-outside-tea-5",
+     "data_id": "0x0:outsidetea5",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "109 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.633,
-      "longitude": -122.295
+      "latitude": 47.663999999999994,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1143,16 +2355,19 @@
     },
     {
      "position": 10,
-     "title": "Outside Tea 5",
-     "place_id": "fixture-outside-tea-5",
-     "data_id": "0x0:10",
+     "title": "Outside Tea 6",
+     "place_id": "fixture-outside-tea-6",
+     "data_id": "0x0:outsidetea6",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "110 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.634,
-      "longitude": -122.295
+      "latitude": 47.665,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1169,16 +2384,19 @@
     },
     {
      "position": 11,
-     "title": "Outside Tea 6",
-     "place_id": "fixture-outside-tea-6",
-     "data_id": "0x0:11",
+     "title": "Outside Tea 7",
+     "place_id": "fixture-outside-tea-7",
+     "data_id": "0x0:outsidetea7",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "111 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.635000000000005,
-      "longitude": -122.295
+      "latitude": 47.666,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1195,16 +2413,19 @@
     },
     {
      "position": 12,
-     "title": "Outside Tea 7",
-     "place_id": "fixture-outside-tea-7",
-     "data_id": "0x0:12",
+     "title": "Outside Tea 8",
+     "place_id": "fixture-outside-tea-8",
+     "data_id": "0x0:outsidetea8",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "112 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.636,
-      "longitude": -122.295
+      "latitude": 47.666999999999994,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1221,16 +2442,19 @@
     },
     {
      "position": 13,
-     "title": "Outside Tea 8",
-     "place_id": "fixture-outside-tea-8",
-     "data_id": "0x0:13",
+     "title": "Outside Tea 9",
+     "place_id": "fixture-outside-tea-9",
+     "data_id": "0x0:outsidetea9",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "113 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.637,
-      "longitude": -122.295
+      "latitude": 47.668,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1247,16 +2471,19 @@
     },
     {
      "position": 14,
-     "title": "Outside Tea 9",
-     "place_id": "fixture-outside-tea-9",
-     "data_id": "0x0:14",
+     "title": "Outside Tea 10",
+     "place_id": "fixture-outside-tea-10",
+     "data_id": "0x0:outsidetea10",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "114 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.638000000000005,
-      "longitude": -122.295
+      "latitude": 47.669,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1273,16 +2500,19 @@
     },
     {
      "position": 15,
-     "title": "Outside Tea 10",
-     "place_id": "fixture-outside-tea-10",
-     "data_id": "0x0:15",
+     "title": "Outside Tea 11",
+     "place_id": "fixture-outside-tea-11",
+     "data_id": "0x0:outsidetea11",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "115 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.639,
-      "longitude": -122.295
+      "latitude": 47.669999999999995,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1299,16 +2529,19 @@
     },
     {
      "position": 16,
-     "title": "Outside Tea 11",
-     "place_id": "fixture-outside-tea-11",
-     "data_id": "0x0:16",
+     "title": "Outside Tea 12",
+     "place_id": "fixture-outside-tea-12",
+     "data_id": "0x0:outsidetea12",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "116 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.64,
-      "longitude": -122.295
+      "latitude": 47.671,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1325,16 +2558,19 @@
     },
     {
      "position": 17,
-     "title": "Outside Tea 12",
-     "place_id": "fixture-outside-tea-12",
-     "data_id": "0x0:17",
+     "title": "Outside Tea 13",
+     "place_id": "fixture-outside-tea-13",
+     "data_id": "0x0:outsidetea13",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "117 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.641000000000005,
-      "longitude": -122.295
+      "latitude": 47.672,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1351,16 +2587,19 @@
     },
     {
      "position": 18,
-     "title": "Outside Tea 13",
-     "place_id": "fixture-outside-tea-13",
-     "data_id": "0x0:18",
+     "title": "Outside Tea 14",
+     "place_id": "fixture-outside-tea-14",
+     "data_id": "0x0:outsidetea14",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "118 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.642,
-      "longitude": -122.295
+      "latitude": 47.672999999999995,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1377,16 +2616,19 @@
     },
     {
      "position": 19,
-     "title": "Outside Tea 14",
-     "place_id": "fixture-outside-tea-14",
-     "data_id": "0x0:19",
+     "title": "Outside Tea 15",
+     "place_id": "fixture-outside-tea-15",
+     "data_id": "0x0:outsidetea15",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "119 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.643,
-      "longitude": -122.295
+      "latitude": 47.674,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1403,16 +2645,19 @@
     },
     {
      "position": 20,
-     "title": "Outside Tea 15",
-     "place_id": "fixture-outside-tea-15",
-     "data_id": "0x0:20",
+     "title": "Outside Tea 16",
+     "place_id": "fixture-outside-tea-16",
+     "data_id": "0x0:outsidetea16",
      "rating": 4.5,
      "reviews": 100,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "120 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.644000000000005,
-      "longitude": -122.295
+      "latitude": 47.675,
+      "longitude": -122.285
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1435,14 +2680,17 @@
      "position": 1,
      "title": "Shared Tea",
      "place_id": "fixture-shared-tea",
-     "data_id": "0x0:5",
+     "data_id": "0x0:sharedtea",
      "rating": 4.7,
      "reviews": 400,
      "type": "Bubble tea store",
-     "address": "105 Test Ave NE, Seattle, WA 98199",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "103 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.605,
-      "longitude": -122.293
+      "latitude": 47.615,
+      "longitude": -122.28
      },
      "operating_hours": {
       "monday": "11 AM–11 PM",
@@ -1459,16 +2707,19 @@
     },
     {
      "position": 2,
-     "title": "Harbor Tea 1",
-     "place_id": "fixture-harbor-tea-1",
-     "data_id": "0x0:2",
+     "title": "Edge Tea",
+     "place_id": "fixture-edge-tea",
+     "data_id": "0x0:edgetea",
      "rating": 4.4,
-     "reviews": 80,
+     "reviews": 220,
      "type": "Bubble tea store",
-     "address": "102 Test Ave NE, Seattle, WA 98199",
+     "types": [
+      "Bubble tea store"
+     ],
+     "address": "104 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.605,
-      "longitude": -122.288
+      "latitude": 47.615,
+      "longitude": -122.2695
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1485,16 +2736,19 @@
     },
     {
      "position": 3,
-     "title": "Outside Tea 99",
-     "place_id": "fixture-outside-tea-99",
-     "data_id": "0x0:3",
-     "rating": 4.5,
-     "reviews": 100,
+     "title": "Harbor Tea 1",
+     "place_id": "fixture-harbor-tea-1",
+     "data_id": "0x0:harbortea1",
+     "rating": 4.4,
+     "reviews": 80,
      "type": "Bubble tea store",
+     "types": [
+      "Bubble tea store"
+     ],
      "address": "103 Test Ave NE, Seattle, WA 98199",
      "gps_coordinates": {
-      "latitude": 47.64,
-      "longitude": -122.288
+      "latitude": 47.615,
+      "longitude": -122.26
      },
      "operating_hours": {
       "monday": "11 AM–9 PM",
@@ -1511,5 +2765,12 @@
     }
    ]
   }
+ },
+ "ratings": {
+  "fixture-flat-tea-2": {
+   "rating": 4.3,
+   "reviews": 260
+  },
+  "fixture-fixture-tea-6": null
  }
 }
