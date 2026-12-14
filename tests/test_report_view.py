@@ -76,6 +76,7 @@ MAY_BE_EMPTY = [
     (r"\.supply_gaps\[\d+\]\.proof\.excerpts$", "a count from posted hours has no review to quote"),
     (r"\.topics\[\d+\]\.(praise_lift|praise_range|praise_sentence)$", "fewer than 10 reviews praise this topic"),
     (r"\.topics\[\d+\]\.close_call$", "no threshold within 0.1 would change this topic's group"),
+    (r"\.recipe\[\d+\]\.hunch_id$", "a catalog play that rests on no tested hunch"),
     (r"\.no_clear_link\[\d+\]\.(close_call|praise_lift|praise_range|praise_sentence)$",
      "a topic in no group has no cut-off to hinge on; praise needs 10 mentions"),
     (r"\.stars_at_stake\.no_clear_link(_sentence)?$", "every Fix first and Must match topic has a range clear of zero"),
@@ -750,6 +751,31 @@ class StarsAtStakeTest(Base):
         for g in self.k.groups:
             for x in g.topics:
                 self.assertEqual(x.group, g.group)
+
+    def test_method_notes_are_grouped_by_subject_each_once(self):
+        """R4: How it works shows the notes by subject (balanced reviews, the area, stars at stake, hunches)."""
+        proof = self.view.proof
+        grouped = [n for s in proof.method_sections for n in s.notes]
+        self.assertEqual(sorted(grouped), sorted(proof.method_notes))              # every note, once
+        ids = [s.id for s in proof.method_sections]
+        self.assertEqual(ids, [i for i in vm.METHOD_ORDER if i in ids])            # in reading order
+        self.assertNotIn("other", ids)                                             # no note is left unsorted
+        by = {s.id: s for s in proof.method_sections}
+        self.assertEqual(by["reviews"].title, "Balanced reviews")
+        self.assertTrue(any("counts equally" in n for n in by["reviews"].notes))
+        self.assertTrue(any("neighborhood" in n and "boundary streets" in n for n in by["area"].notes))
+        self.assertTrue(any("Fix first" in n for n in by["stakes"].notes))
+        self.assertTrue(any("Python ran each check" in n for n in by["hunches"].notes))
+        self.assertEqual(vm.method_sections(["A line no rule knows."])[0].id, "other")
+
+    def test_a_recipe_step_names_the_hunch_it_rests_on(self):
+        tested = {h.id for h in self.view.hunches}
+        plays = {p.get("play_id"): p for p in self.sample["stages"]["strategy"]["data"]["win_plays"]}
+        idea = next(s for s in self.view.recipe if s.kind == "claude_idea")
+        self.assertEqual(idea.hunch_id, plays[None]["hunch_id"])                   # Claude's own play has no catalog id
+        self.assertIn(idea.hunch_id, tested)
+        for s in self.view.recipe:
+            self.assertTrue(s.hunch_id is None or s.hunch_id in tested)
 
     def test_the_calendar_names_the_true_span_of_its_events(self):
         events = [e for e in self.sample["stages"]["signals"]["data"]["calendar_next_30d"] if e.get("source_url")]

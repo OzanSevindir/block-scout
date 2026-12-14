@@ -236,6 +236,10 @@ export function MapPanel({
             node.style.cssText = "margin:0;font:500 14px/20px var(--font-funnel-sans),sans-serif;color:#1b1814";
             new maplibre.Popup({ closeButton: false, offset: 10 }).setLngLat(f.geometry.coordinates).setDOMContent(node).addTo(map);
           });
+          // the credit starts folded (its button opens it), so it never lies across a small map
+          const credit = holder.current?.querySelector(".maplibregl-ctrl-attrib");
+          credit?.classList.remove("maplibregl-compact-show");
+          credit?.removeAttribute("open");
           window.clearTimeout(giveUp);
           setMode("live");
         });
@@ -307,7 +311,7 @@ export function MapLegend({ items }: { items: ("read" | "listed" | "nearby" | "o
     nearby: <span className="size-3 rounded-full border-2 border-dashed border-ink-muted bg-sheet" />,
     outline: <span className="h-0 w-5 border-t-2 border-dashed border-ink" />,
   };
-  const word = { read: "We read its reviews", listed: "On the map only", nearby: "Just outside the area", outline: "The area's edge" };
+  const word = { read: "Reviews read", listed: "Listed only", nearby: "Just outside the area", outline: "The area's edge" };
   return (
     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-small text-ink-muted">
       {items.map((i) => (

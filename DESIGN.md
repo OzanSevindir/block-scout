@@ -6,7 +6,7 @@ colors:
   sheet: "#fdfcf9"
   sunk: "#ebe7dc"
   ink: "#1b1814"
-  ink-muted: "#57514a"
+  ink-muted: "#504a43"
   ink-faint: "#6b645b"
   cobalt: "#1f2de6"
   cobalt-deep: "#1722b8"
@@ -18,7 +18,7 @@ colors:
   mixed-bg: "#f2e6c4"
   complaint: "#8f2f12"
   complaint-bg: "#f5ddd0"
-  nodata: "#57514a"
+  nodata: "#504a43"
   nodata-bg: "#ebe7dc"
   chart-you: "#1f2de6"
   chart-vermilion: "#c2410c"
@@ -33,6 +33,12 @@ colors:
   seq-5: "#5d554a"
   seq-6: "#2e2923"
 typography:
+  hero:
+    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3.75rem"
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: "-0.04em"
   display:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.75rem"
@@ -191,7 +197,7 @@ Warm neutrals with a single saturated accent. Text contrast is at least 4.5 to 1
 - **Sheet** (#fdfcf9): cards and panels. Always lighter than the page, never darker.
 - **Sunk** (#ebe7dc): wells: tracks, skeletons, resting chips, the sample banner.
 - **Ink** (#1b1814): everything people read. 15.5:1 on paper.
-- **Ink, muted** (#57514a): reading labels and secondary lines. 6.9:1 on paper.
+- **Ink, muted** (#504a43): reading labels and secondary lines. 7.7:1 on paper, 7.1:1 on the sunk ground.
 - **Ink, faint** (#6b645b): dates and units only, never a sentence. 5.1:1 on paper.
 - **Rule** (ink at 13%), **Rule, strong** (ink at 30%) and **Rule, control** (ink at 50%): hairlines between rows;
   the frame of a resting button or chip; an edge that carries meaning (a field, an empty mark, an hour with no
@@ -206,7 +212,7 @@ Each is a text colour on its own tint (6.3:1 or better), and each is always show
 - **Mixed** (#6b4a00 on #f2e6c4): mixed views, a possible dip, Must match. Scale or equals sign, "Mixed".
 - **Complaint** (#8f2f12 on #f5ddd0): what people complain about, an unusual dip, Fix first, an error. Speech
   bubble or alert, "A complaint".
-- **No data** (#57514a on #ebe7dc, dashed border): unknown, shown as "Not known", never as zero.
+- **No data** (#504a43 on #ebe7dc, dashed border): unknown, shown as "Not known", never as zero.
 
 They map onto three families of labels:
 
@@ -249,6 +255,7 @@ A humanist grotesque with a little width in its display cut: plain-spoken, not t
 A fixed rem scale (ratio about 1.25 above body). It does not flex with the viewport; the display size steps down
 one level on a phone.
 
+- **Hero** (400, 60/61, -0.04em): Home's promise only, from a laptop up. Display size below that.
 - **Display** (400, 44/47, -0.035em): the verdict sentence and a page title. H1 size on a phone.
 - **H1** (400, 34/38, -0.03em): a section of the page.
 - **H2** (400, 26/31, -0.025em): a group inside a section, a large quote.
@@ -371,6 +378,26 @@ what went wrong, that nothing was lost, and offers "Try again".
   **NeighborhoodMap** (shapes in the sequential scale, hatched when unranked, a cobalt outline on the pick),
   **CompareTable** (sortable, first column pinned, unknown sinks), **RankStability** (ten marks and a sentence).
 
+### Screen pieces
+
+Added with the nine screens (R4). They follow the same rules as the library above.
+
+- **PageHead, Band, Section, NextScreen**: a screen is a `main` of sections, each holding the one page column
+  (`.wrap`). The first band carries the screen's question as its only first-level heading; a Section opens with a
+  second-level heading; the last band names the next screen.
+- **ShowMore**: the rest of a list, opened in place. A screen shows at most five sheets and one filled button;
+  everything else waits behind "Show more" or a proof drawer.
+- **WatchOutList, StepList, SureLine**: ruled rows that lie on the paper, three across on a wide screen. A list
+  that would become a wall of cards is a list of rows. A how-sure chip in a row is followed by what it grades
+  ("Based on a count of all 20 shops"), because the level belongs to the count, not to the advice built on it.
+- **MoneyHeadline**: the drinks a day that cover the costs, with rent as the owner's number.
+- **ReadShopsList, LovesAndWishes, WhoComes, PlanBoard, IdeaCard, ForMarketers, AlertList**: the lists of
+  Competition, Customers, Plan and This week. A share out of 100 is drawn on a track of 100.
+- **RankedCards, TakesList, BestFit**: Where to open. On a phone ranked rows stand in for the table. A bar to the
+  right of the line is above the average; an outline to the left is below it. Hatching is kept for doubt.
+- **Pipeline, HowSureGuide, MethodNotes**: How it works. The steps are sheets set on the paper.
+- **HomeStart, BuildReplay**: Home's fields and actions, and the replay of the build steps.
+
 ### Buttons and fields
 
 - **Primary**: cobalt fill, white label, 44 high, 8 radius. One per view. Steps up 1 pixel on hover, down on press.
@@ -382,7 +409,9 @@ what went wrong, that nothing was lost, and offers "Try again".
 
 ## Motion
 
-Motion shows a change of state and nothing else. There is no entrance animation and nothing moves on scroll.
+Motion shows a change of state and nothing else. Nothing moves on scroll. There is one entrance in the whole
+product: on Home, the sample's verdict sheet settles in once on load (320 ms), because Home is the one screen
+that persuades. No report screen has an entrance.
 
 - **Quick** (120 ms): a press, a hover.
 - **Base** (200 ms): a drawer or a popover opening.

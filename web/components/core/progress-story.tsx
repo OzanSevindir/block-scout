@@ -1,5 +1,6 @@
 // "Building your report": what is happening, step by step, in the report's own words.
 // Finished steps are checked, the current one says so, the rest wait.
+import type { ReactNode } from "react";
 import { ArrowRight, Check, Circle, LoaderCircle } from "lucide-react";
 import { cx } from "@/lib/format";
 import { buttonPrimary, EmptyState, ErrorState, Sheet, SkeletonBlock, type StateProps } from "@/components/core/states";
@@ -19,6 +20,8 @@ export function ProgressStory({
   current,
   title = "Building your report",
   doneHref,
+  doneLabel = "Open your report",
+  action,
   status = "ready",
   onRetry,
 }: {
@@ -28,11 +31,17 @@ export function ProgressStory({
   title?: string;
   /** Where the finished report opens. Shown as the main action once every step is done. */
   doneHref?: string;
+  doneLabel?: string;
+  /** What sits beside the title: the way past a replay. */
+  action?: ReactNode;
 } & StateProps) {
   const allDone = steps.length > 0 && current >= steps.length;
   return (
     <Sheet>
-      <h2 className="text-h2">{title}</h2>
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <h2 className="text-h2">{title}</h2>
+        {action}
+      </div>
       {status === "loading" ? (
         <SkeletonBlock lines={4} label="the steps" className="mt-5" />
       ) : status === "error" ? (
@@ -75,7 +84,7 @@ export function ProgressStory({
       {status === "ready" && allDone && doneHref ? (
         <p className="mt-5">
           <a href={doneHref} className={buttonPrimary}>
-            Open your report
+            {doneLabel}
             <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </p>

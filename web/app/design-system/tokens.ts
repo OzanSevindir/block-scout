@@ -8,7 +8,7 @@ export const COLOR_ROLES: Swatch[] = [
   { token: "--sheet", name: "Sheet", value: "#fdfcf9", use: "Cards and panels. Always lighter than the page." },
   { token: "--sunk", name: "Sunk", value: "#ebe7dc", use: "Wells: tracks, skeletons, resting chips, the sample banner." },
   { token: "--ink", name: "Ink", value: "#1b1814", use: "Everything people read.", contrast: "15.5:1 on paper" },
-  { token: "--ink-muted", name: "Ink, muted", value: "#57514a", use: "Reading labels and secondary lines.", contrast: "6.9:1 on paper" },
+  { token: "--ink-muted", name: "Ink, muted", value: "#504a43", use: "Reading labels and secondary lines.", contrast: "7.7:1 on paper" },
   { token: "--ink-faint", name: "Ink, faint", value: "#6b645b", use: "Dates and units only. Never a sentence.", contrast: "5.1:1 on paper" },
   { token: "--rule", name: "Rule", value: "ink at 13%", use: "The hairline between rows and round a sheet." },
   { token: "--rule-strong", name: "Rule, strong", value: "ink at 30%", use: "Frames of resting buttons and chips, and the underline of a link." },
@@ -22,7 +22,7 @@ export const SEMANTIC: (Swatch & { bg: string; word: string })[] = [
   { token: "--praised", name: "Praised", value: "#1f5a3c", bg: "#e2ecdf", word: "heart icon, “Praise”", use: "What people love; a hunch that holds; an event that helps sales.", contrast: "6.7:1 on its tint" },
   { token: "--mixed", name: "Mixed", value: "#6b4a00", bg: "#f2e6c4", word: "scale icon, “Mixed”", use: "Mixed views; a possible dip; Must match.", contrast: "6.5:1 on its tint" },
   { token: "--complaint", name: "Complaint", value: "#8f2f12", bg: "#f5ddd0", word: "speech bubble, “A complaint”", use: "What people complain about; an unusual dip; Fix first; an error.", contrast: "6.3:1 on its tint" },
-  { token: "--nodata", name: "No data", value: "#57514a", bg: "#ebe7dc", word: "dashed ring, “Not known”", use: "Unknown is shown as unknown, never as zero.", contrast: "6.3:1 on its tint" },
+  { token: "--nodata", name: "No data", value: "#504a43", bg: "#ebe7dc", word: "dashed ring, “Not known”", use: "Unknown is shown as unknown, never as zero.", contrast: "6.3:1 on its tint" },
 ];
 
 export const CHART: Swatch[] = [
@@ -38,6 +38,7 @@ export const CHART: Swatch[] = [
 export const SEQUENTIAL = ["#ebe7dc", "#d5cebf", "#b4ab99", "#8b8272", "#5d554a", "#2e2923"];
 
 export const TYPE_SCALE = [
+  { role: "Hero", cls: "font-display text-hero", spec: "Funnel Display 400 · 60/61 · -0.04em · Home only", sample: "Know your block" },
   { role: "Display", cls: "font-display text-display", spec: "Funnel Display 400 · 44/47 · -0.035em", sample: "Yes, if you get the taste right." },
   { role: "H1", cls: "font-display text-h1", spec: "Funnel Display 400 · 34/38 · -0.03em", sample: "Should I open a bubble tea shop here?" },
   { role: "H2", cls: "font-display text-h2", spec: "Funnel Display 400 · 26/31 · -0.025em", sample: "Popular and well rated" },

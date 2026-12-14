@@ -1468,6 +1468,34 @@
    "title": "LateShop",
    "type": "object"
   },
+  "MethodSection": {
+   "additionalProperties": false,
+   "description": "The method notes on one subject, for the How it works screen.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "notes"
+   ],
+   "title": "MethodSection",
+   "type": "object"
+  },
   "MoneyCheck": {
    "additionalProperties": false,
    "description": "What one drink earns and how many drinks cover the costs, for the default inputs. A bar to clear, not a forecast.\nThe screens recompute it with web/lib/money.ts when the owner changes an input.",
@@ -2058,6 +2086,14 @@
      "title": "Method Notes",
      "type": "array"
     },
+    "method_sections": {
+     "description": "The same notes, each once, grouped by subject and in reading order.",
+     "items": {
+      "$ref": "#/$defs/MethodSection"
+     },
+     "title": "Method Sections",
+     "type": "array"
+    },
     "snapshot_date": {
      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
      "title": "Snapshot Date",
@@ -2072,6 +2108,7 @@
     "sources_by_section",
     "single_review_wishes",
     "method_notes",
+    "method_sections",
     "snapshot_date",
     "disclaimer"
    ],
@@ -2432,6 +2469,18 @@
      "title": "Kind",
      "type": "string"
     },
+    "hunch_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The tested hunch this step rests on (an id in hunches). Null when it rests on none.",
+     "title": "Hunch Id"
+    },
     "proof": {
      "$ref": "#/$defs/Proof"
     }
@@ -2442,6 +2491,7 @@
     "how_to_measure",
     "timing",
     "kind",
+    "hunch_id",
     "proof"
    ],
    "title": "RecipeStep",

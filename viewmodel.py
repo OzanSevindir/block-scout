@@ -142,6 +142,7 @@ class RecipeStep(Model):
     how_to_measure: str
     timing: Timing
     kind: Literal["playbook", "claude_idea"]
+    hunch_id: Optional[str] = Field(description="The tested hunch this step rests on (an id in hunches). Null when it rests on none.")
     proof: Proof
 
 
@@ -617,10 +618,18 @@ class AreaView(Model):
                                                     "Null when the area is a radius.")
 
 
+class MethodSection(Model):
+    """The method notes on one subject, for the How it works screen."""
+    id: str
+    title: str
+    notes: list[str]
+
+
 class PageProof(Model):
     sources_by_section: dict[str, list[SourceLink]]
     single_review_wishes: list[Wish] = Field(description="Wishes only 1 review asks for: for the proof drawer, not the Customers list.")
     method_notes: list[str]
+    method_sections: list[MethodSection] = Field(description="The same notes, each once, grouped by subject and in reading order.")
     snapshot_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     disclaimer: str
 
@@ -1729,6 +1738,7 @@ def stake_proof(f: Facts, about, item: dict, proof: Proof) -> Proof:
 def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
     """The steps, and the play ids they came from (for the marketers' references)."""
     plays = f.strat.get("win_plays") or []
+    tested = {h.get("id") for h in (fact_book.stage(f.doc, "hunches") or {}).get("hunches") or []}
     is_idea = lambda p: bool(p.get("original")) or p.get("play_id") is None  # noqa: E731
     written = w.get("recipe")
     if written:
@@ -1761,6 +1771,7 @@ def recipe(f: Facts, w: Words) -> tuple[list[RecipeStep], list]:
             how_to_measure=item.get("how_to_measure") or cap(shorten(plain_words(play.get("kpi") or "Track weekly sales"))),
             timing=item.get("timing") or ("do_first" if i < 2 else "next" if i < 4 else "later"),
             kind="claude_idea" if is_idea(play) else "playbook",
+            hunch_id=play.get("hunch_id") if play.get("hunch_id") in tested else None,
             proof=proof))
     return out, [play.get("play_id") for play, _ in picks]
 
@@ -2419,6 +2430,32 @@ def stake_notes(f: Facts) -> list[str]:
     ]
 
 
+METHOD_SECTIONS = [   # id, title, what puts a note in it (the first match wins)
+    ("how_sure", "How sure we are", r"Strong evidence|Fair means|strong evidence too|A range shows"),
+    ("dips", "Dips and fluke odds", r"\b[Dd]ips?\b|Recent ratings cover|tested against Google"),
+    ("hunches", "Hunches, tested", r"\b[Hh]unch"),
+    ("stakes", "What costs stars", r"Stars at stake|compared with itself|Fix first|Must match|No clear link|complaints before we estimate|"
+                                   r"Star ranges|frequent complaint"),
+    ("money", "Prices and money", r"[Pp]rices?\b|money check"),
+    ("area", "The area and its shops", r"We listed|main Google listing|on the side are not counted|Market numbers count only|listed as nearby|"
+                                       r"The area is|Distance is|Google rating|adjustment|Open late means|Typical means|Hours and ratings"),
+    ("reviews", "Balanced reviews", r"We read|go back to|Market numbers use|gets \d+ months|counts equally|Raw counts|rate per 100|"
+                                    r"sorted each review"),
+    ("fairness", "Fairness", r"Excerpts|never show|Trend articles|written before these numbers"),
+]
+METHOD_ORDER = ["area", "reviews", "how_sure", "dips", "stakes", "hunches", "money", "fairness", "other"]
+
+
+def method_sections(notes: list[str]) -> list[MethodSection]:
+    """The method notes grouped by subject, each note once. A note no rule knows goes under "More about the method"."""
+    found: dict[str, list[str]] = {}
+    titles = {sid: title for sid, title, _ in METHOD_SECTIONS} | {"other": "More about the method"}
+    for note in notes:
+        sid = next((sid for sid, _, pattern in METHOD_SECTIONS if re.search(pattern, note)), "other")
+        found.setdefault(sid, []).append(note)
+    return [MethodSection(id=sid, title=titles[sid], notes=found[sid]) for sid in METHOD_ORDER if sid in found]
+
+
 def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, single_wishes: list[Wish]) -> PageProof:
     press = [SourceLink(title=x["title"], url=x["url"]) for p in f.universe for x in p.get("press") or [] if x.get("title")]
     oldest = min((v.get("oldest") or "9999" for p in f.profs
@@ -2462,6 +2499,9 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         "The money check is a bar to clear, not a sales forecast.",
         "Excerpts are short quotes from public reviews, at most 3 per shop.",
         "We never show excerpts or alerts about staff, named people or hygiene.",
+        *([area_drawn(f).sentence] if (f.sig.get("area") or {}).get("kind") == "polygon" else []),
+        *(["Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
+           "A hunch holds only when its evidence is Fair or Strong."] if (fact_book.stage(f.doc, "hunches") or {}).get("hunches") else []),
         f"Recent ratings cover the 30 days before {md(f.today)}, {f.today.year}.",
         ("Distance is a straight line from the middle of the neighborhood." if (f.sig.get("area") or {}).get("kind") == "polygon"
          else f"Distance is a straight line from the middle of the {f.shops_listed} listed shops."),
@@ -2480,6 +2520,7 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         },
         single_review_wishes=single_wishes,
         method_notes=w.get("method_notes", default=notes),
+        method_sections=method_sections(w.get("method_notes", default=notes)),
         snapshot_date=f.doc.get("snapshot_date") or f.today.isoformat(), disclaimer=DISCLAIMER)
 
 

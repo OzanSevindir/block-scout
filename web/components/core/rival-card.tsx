@@ -26,7 +26,7 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
   if (state || !rival) return state;
   const read = rival.depth === "read";
   // "$6.77 (own menu)" -> the figure and the note beside it; a price in another shape is shown whole
-  const price = rival.price ? (rival.price.match(/^(\$[\d.,]+)\s*(.*)$/) ?? ["", rival.price, ""]) : null;
+  const price = rival.price ? (rival.price.match(/^(\$+[\d.,]*)\s*(.*)$/) ?? ["", rival.price, ""]) : null;
   return (
     <Sheet as="article">
       <h3 className="text-h3 [overflow-wrap:anywhere]">{rival.name}</h3>
@@ -62,7 +62,7 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
 
       {read ? (
         <>
-          <div className="ruled mt-5 grid gap-x-8 sm:grid-cols-2">
+          <div className="ruled mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <div className="py-4">
               <p className="label inline-flex items-center gap-1.5">
                 <Heart aria-hidden="true" className="size-4" strokeWidth={1.75} />
@@ -78,7 +78,7 @@ export function RivalCard({ rival, groupLabel, status = "ready", onRetry }: { ri
                 <p className="mt-2 text-ink-muted">Nothing came up often enough to name.</p>
               )}
             </div>
-            <div className="ruled py-4 sm:border-t-0">
+            <div className="ruled py-4 sm:border-t-0 lg:border-t xl:border-t-0">
               <p className="label inline-flex items-center gap-1.5">
                 <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
                 What they complain about
@@ -181,6 +181,41 @@ export function RivalGroup({ group, children, status = "ready", onRetry }: { gro
   );
 }
 
+/** The shops whose reviews we read, one compact row each: the name, the Google rating, and the last 30 days. */
+export function ReadShopsList({ shops, title, note, status = "ready", onRetry }: { shops: Rival[]; title: string; note?: string } & StateProps) {
+  const state = stateView({
+    status: shops.length > 0 ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "the shops we read",
+    lines: 4,
+    emptyTitle: "No shop’s reviews were read",
+    emptyBody: "The report reads the shops with the most reviews. None was read in this run.",
+    framed: false,
+    bare: true,
+  });
+  if (state) return state;
+  return (
+    <div className="min-w-0">
+      <h2 className="text-h3">{title}</h2>
+      {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
+      <ul className="mt-3">
+        {shops.map((s) => (
+          <li key={s.id} className="ruled grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2.5">
+            <div className="min-w-0">
+              <p className="font-medium [overflow-wrap:anywhere]">{s.name}</p>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-ink-muted">
+                <StatChip icon={Star} value={s.stars === null ? null : oneDecimal(s.stars)} label={s.reviews === null ? undefined : `(${count(s.reviews)})`} />
+                {s.distance_text ? <span>{s.distance_text}</span> : null}
+              </p>
+            </div>
+            <StatusBadge value={s.status} label={s.status_label} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 type Row = Pick<Rival | NearbyShop, "id" | "name" | "stars" | "reviews" | "distance_text" | "links">;
 
 /** The shops we listed but did not read, as compact rows: name, rating, distance, a map link. */
@@ -188,9 +223,19 @@ export function MoreShopsList({
   shops,
   title,
   note,
+  bare = false,
+  scroll = false,
   status = "ready",
   onRetry,
-}: { shops: Row[]; title: string; note?: string } & StateProps) {
+}: {
+  shops: Row[];
+  title: string;
+  note?: string;
+  /** Inside a sheet (beside the map): no frame of its own. */
+  bare?: boolean;
+  /** Keep the list as tall as the map beside it and scroll the rest. */
+  scroll?: boolean;
+} & StateProps) {
   const state = stateView({
     status: shops.length > 0 ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -198,13 +243,20 @@ export function MoreShopsList({
     lines: 4,
     emptyTitle: "No other shops listed",
     emptyBody: "The map search listed no shop beyond the ones above.",
+    framed: !bare,
+    bare: true,
   });
   if (state) return state;
+  const Frame = bare ? "div" : Sheet;
   return (
-    <Sheet>
+    <Frame className="min-w-0">
       <h3 className="text-h3">{title}</h3>
       {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
-      <ul className="mt-4">
+      <ul
+        className={scroll ? "mt-4 max-h-[26rem] overflow-y-auto overscroll-contain border-b border-rule pr-2 lg:max-h-[30rem]" : "mt-4"}
+        tabIndex={scroll ? 0 : undefined}
+        aria-label={scroll ? `${title}, scrolls` : undefined}
+      >
         {shops.map((s) => {
           const map = mapLink(s.links);
           return (
@@ -231,6 +283,6 @@ export function MoreShopsList({
           );
         })}
       </ul>
-    </Sheet>
+    </Frame>
   );
 }

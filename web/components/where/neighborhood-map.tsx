@@ -66,7 +66,7 @@ export function NeighborhoodMap({
           />
         </div>
         <ul className="grid min-w-0 flex-[1_1_14rem] gap-y-2 text-small text-ink-muted">
-          <li className="flex flex-wrap items-center gap-2">
+          <li className="flex items-center gap-2 whitespace-nowrap">
             Lower score
             <span aria-hidden="true" className="inline-flex gap-[3px]">
               {[1, 2, 3, 4, 5, 6].map((s) => (
@@ -81,7 +81,7 @@ export function NeighborhoodMap({
           </li>
           <li className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-[2px] border-2 border-cobalt" />
-            The one you picked
+            Outlined: the one selected
           </li>
         </ul>
       </div>

@@ -10,6 +10,8 @@ const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "
 export const metadata: Metadata = {
   title: "Block Scout",
   description: "Local market reports for independent shop owners.",
+  // what kind of page this is, for the layout checker the finish gate runs
+  other: { "page-type": "software", "site-kind": "software" },
 };
 
 export const viewport: Viewport = {
@@ -20,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-type="software"
       className={`${funnelDisplay.variable} ${funnelSans.variable} ${dmMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>

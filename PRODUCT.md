@@ -45,15 +45,17 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 **The screens.**
 
-1. **Home.** What Block Scout does, the idea and the neighborhood, and the way into the sample.
-2. **Building your report.** What is happening, step by step, while a report is made.
-3. **Summary.** The question, the verdict and its parts, the three reasons, the watch-outs and the price tip.
-4. **Competition.** The map with the area's outline, the shops grouped by how popular and how well rated, prices, busy hours and new arrivals.
-5. **Customers.** What people love, what they complain about, what they wish for, who comes, and what costs stars.
-6. **Plan.** The recipe, the hunches behind it, and the money check.
-7. **This week.** The calendar, rival alerts, captions ready to post and the sign for the counter.
-8. **Where to open.** Neighborhoods compared for the idea: the best fit, the weights, the map and the table.
-9. **How it works.** The steps, the sources, how sure we are and why, the estimated cost of a run, and the marketing terms for those who want them.
+Each report screen is headed by the owner's question. A screen holds at most five sheets and one filled button; the rest opens with "Show more" or a proof drawer.
+
+1. **Home** (`/`). The promise, the idea and the neighborhood with examples, the way into the sample, "Run a live report" (which for now says a live run needs your own keys), and a link to compare neighborhoods.
+2. **Building your report** (`/report/[slug]/building`). The steps of a run, replayed in about six seconds for the sample, with the way past it from the first second.
+3. **Summary** (`/report/[slug]`). The verdict and its parts beside the money headline, the three reasons, the watch-outs, and the steps to do first.
+4. **Competition** (`/report/[slug]/competition`). The map with the area's outline beside the shop list, full cards for the shops whose reviews we read, shops just outside the area, prices and new arrivals.
+5. **Customers** (`/report/[slug]/customers`). What costs stars in its three groups, what people love and wish for, when people come and who they are.
+6. **Plan** (`/report/[slug]/plan`). Do first, Next and Later; Claude's own idea with the hunch it rests on; what we checked; the money check; and the marketing terms for those who want them.
+7. **This week** (`/report/[slug]/this-week`). The calendar, rival alerts with their odds, captions ready to post and the sign for the counter.
+8. **Where to open** (`/where/[concept]`). Neighborhoods compared for the idea: the best fit, the map beside the table (ranked rows on a phone), the sliders, and one line per neighborhood.
+9. **How it works** (`/how-it-works`). The steps, how the evidence is graded and what a dip's odds mean, the method notes, the sources with their fetch dates, and the estimated cost of a run.
 
 **The design system.** `DESIGN.md` at the repo root is the single source of truth for tokens, components, motion and voice. `/design-system` shows every token and every component in every state.
 

@@ -4,7 +4,7 @@
 // A darker cell is a busier hour, relative to each shop's own peak (never visitor counts).
 // Each cell also knows how many shops are open with data at that hour; a cell that rests on too few
 // shops is dotted, and pointing at any cell reads it out in words.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BusyHours } from "@/lib/report";
 import { cx } from "@/lib/format";
 import { SourceList } from "@/components/core/proof-drawer";
@@ -29,6 +29,13 @@ export function BusyHoursStrip({
   onRetry,
 }: { busy: BusyHours | null; title?: string } & StateProps) {
   const [picked, setPicked] = useState<string | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  // on a narrow screen the evening is off to the right: open the strip on the busiest hour
+  useEffect(() => {
+    const el = scroller.current;
+    const cell = el?.querySelector<HTMLElement>('[tabindex="0"]');
+    if (el && cell && el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, cell.offsetLeft + cell.offsetWidth - el.clientWidth + 12);
+  }, []);
   const state = stateView({
     status: busy && busy.available && busy.days.length > 0 ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -78,7 +85,7 @@ export function BusyHoursStrip({
         {busy.summary} {busy.note}
       </p>
       {/* on a narrow screen the strip scrolls sideways under a pinned day column; each cell keeps a finger's width */}
-      <div className="relative mt-5 overflow-x-auto pb-1" tabIndex={-1}>
+      <div ref={scroller} className="relative mt-5 overflow-x-auto pb-1" tabIndex={-1}>
         <table
           role="grid"
           aria-label="Busyness by weekday and hour, from 0 to 100 against each shop’s own peak, with the number of shops open. Arrow keys move between hours."
@@ -151,6 +158,7 @@ export function BusyHoursStrip({
           </tbody>
         </table>
       </div>
+      <p className="mt-2 text-small text-ink-muted md:hidden">Scroll the strip sideways for the other hours.</p>
       <p className="ruled mt-4 pt-3">
         <span className="font-medium">
           {shown.day}, {shown.label}:

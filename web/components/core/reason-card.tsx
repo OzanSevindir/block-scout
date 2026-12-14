@@ -1,6 +1,7 @@
 // One reason, one claim: a headline, the number with its reference point, what it means, and the proof.
 import type { Reason } from "@/lib/report";
 import { sentenceCase } from "@/lib/format";
+import { HowSureChip } from "@/components/core/how-sure-chip";
 import { ProofDrawer } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
@@ -39,8 +40,11 @@ export function ReasonCard({ reason, status = "ready", onRetry }: { reason: Reas
         {drawable ? <Dots filled={first.value} total={first.out_of ?? first.value} label={first.text} /> : null}
         <p className="min-w-0 max-w-[30ch] text-lead font-medium [overflow-wrap:anywhere]">{sentenceCase(reason.number_phrase)}</p>
       </div>
-      <p className="mt-4 mb-6 max-w-[60ch]">{reason.meaning}</p>
-      <ProofDrawer proof={reason.proof} className="mt-auto" />
+      <p className="mt-4 max-w-[60ch]">{reason.meaning}</p>
+      {reason.proof.how_sure ? <HowSureChip sure={reason.proof.how_sure} range={reason.proof.counts[0]?.range?.text ?? null} className="mt-4" /> : null}
+      <div className="mt-auto pt-6">
+        <ProofDrawer proof={reason.proof} />
+      </div>
     </Sheet>
   );
 }

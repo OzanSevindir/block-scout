@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 
 export function Figures({ text, strong = true }: { text: string; strong?: boolean }) {
-  const parts = text.split(/(\$?\d[\d,.:]*%?)/);
+  const parts = text.split(/(\$?\d(?:[\d,.:]*\d)?%?)/);
   return (
     <>
       {parts.map((p, i) =>

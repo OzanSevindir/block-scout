@@ -201,6 +201,10 @@ export interface RecipeStep {
   how_to_measure: string;
   timing: "do_first" | "next" | "later";
   kind: "playbook" | "claude_idea";
+  /**
+   * The tested hunch this step rests on (an id in hunches). Null when it rests on none.
+   */
+  hunch_id: string | null;
   proof: Proof;
 }
 export interface WatchOut {
@@ -923,8 +927,20 @@ export interface PageProof {
    */
   single_review_wishes: Wish[];
   method_notes: string[];
+  /**
+   * The same notes, each once, grouped by subject and in reading order.
+   */
+  method_sections: MethodSection[];
   snapshot_date: string;
   disclaimer: string;
+}
+/**
+ * The method notes on one subject, for the How it works screen.
+ */
+export interface MethodSection {
+  id: string;
+  title: string;
+  notes: string[];
 }
 /**
  * The only place marketing terms are allowed.

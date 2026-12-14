@@ -2,7 +2,7 @@
 
 // One row per neighborhood, every measure in plain words. Any column sorts. Shares show the raw count
 // ("17 of 20"); the score uses the share pulled toward the average, and the note says so.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpDown, Check } from "lucide-react";
 import type { WhereNeighborhood } from "@/lib/where";
@@ -22,8 +22,8 @@ const COLS: Col[] = [
   { id: "below", label: "Rated below typical", value: (n) => n.measures.well_known_below_typical },
   { id: "residents", label: "Residents", value: (n) => n.measures.residents },
   { id: "age", label: "Median age", value: (n) => n.measures.median_age },
-  { id: "per10k", label: "Shops per 10,000 residents", value: (n) => n.measures.shops_per_10k_residents },
-  { id: "steady", label: "Top 2, of 10 slider mixes", value: (n) => n.stability?.share ?? null },
+  { id: "per10k", label: "Shops per 10,000", value: (n) => n.measures.shops_per_10k_residents },
+  { id: "steady", label: "Top 2, of 10 mixes", value: (n) => n.stability?.share ?? null },
 ];
 
 
@@ -32,9 +32,9 @@ function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
   const none = <span className="font-sans text-ink-muted">Not known</span>;
   switch (col.id) {
     case "rank":
-      return r ? <span className="font-medium">{r.rank}</span> : <span className="font-sans text-ink-muted">Not ranked</span>;
+      return r ? <span className="font-medium">{r.rank}</span> : <span className="font-sans text-ink-muted"><span aria-hidden="true">–</span><span className="sr-only">Not ranked</span></span>;
     case "shops":
-      return m.shop_count === null ? none : <>{m.shop_count}<span className="font-sans text-ink-muted"> ({m.rated_shops ?? 0} rated)</span></>;
+      return m.shop_count === null ? none : <>{m.shop_count}<span className="block font-sans text-small text-ink-muted">{m.rated_shops ?? 0} rated</span></>;
     case "rating":
       return m.median_rating === null ? none : <>{oneDecimal(m.median_rating)}</>;
     case "late":
@@ -42,7 +42,7 @@ function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
     case "below":
       if (m.well_known_below_typical === null) return none;
       // none of none is not zero: with no well-known shop there is nothing to rate
-      if (!m.well_known_shops) return <span className="font-sans text-ink-muted">No well-known shops</span>;
+      if (!m.well_known_shops) return <span className="font-sans text-ink-muted">None<span className="sr-only"> well known</span></span>;
       return <>{m.well_known_below_typical}<span className="font-sans"> of </span>{m.well_known_shops}</>;
     case "residents":
       return m.residents === null ? none : <>{count(m.residents)}</>;
@@ -51,7 +51,7 @@ function Cell({ col, n, r }: { col: Col; n: WhereNeighborhood; r?: Ranked }) {
     case "per10k":
       return m.shops_per_10k_residents === null ? none : <>{oneDecimal(m.shops_per_10k_residents)}</>;
     case "steady":
-      return n.stability ? <>{n.stability.tenths}<span className="font-sans"> of </span>10</> : <span className="font-sans text-ink-muted">Not ranked</span>;
+      return n.stability ? <>{n.stability.tenths}<span className="font-sans"> of </span>10</> : <span className="font-sans text-ink-muted"><span aria-hidden="true">–</span><span className="sr-only">Not ranked</span></span>;
     default: {
       const v = col.value(n, r);
       return v === null ? none : <>{v}</>;
@@ -63,6 +63,7 @@ export function CompareTable({
   neighborhoods,
   ranking,
   selected,
+  bestFit,
   onSelect,
   note,
   columnNotes = [],
@@ -74,6 +75,8 @@ export function CompareTable({
   /** The ranking for the weights in force (from rank.ts). Neighborhoods without enough data are not in it. */
   ranking: Ranked[];
   selected?: string | null;
+  /** The engine's pick: marked in words, whatever the sliders say. */
+  bestFit?: string | null;
   onSelect?: (name: string) => void;
   note?: string;
   /** What each column counts, with the engine's cut-offs (WhereView.measure_notes). */
@@ -82,6 +85,21 @@ export function CompareTable({
   reportHref?: (slug: string) => string;
 } & StateProps) {
   const [sort, setSort] = useState<{ id: string; dir: 1 | -1 }>({ id: "rank", dir: 1 });
+  // the right edge fades while more columns wait there, and stops fading at the end
+  const scroller = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      el.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [neighborhoods.length]);
   const state = stateView({
     status: neighborhoods.length > 0 ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -105,23 +123,29 @@ export function CompareTable({
     <Sheet>
       <h3 className="text-h3">Side by side</h3>
       {note ? <p className="mt-1 max-w-[65ch] text-ink-muted">{note}</p> : null}
-      <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Neighborhood comparison, scrolls sideways">
-        <table className="w-full min-w-[62rem] border-collapse text-left">
+      <div
+        ref={scroller}
+        className={cx("relative mt-4 overflow-x-auto", more && "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]")}
+        tabIndex={0}
+        role="region"
+        aria-label="Neighborhood comparison, scrolls sideways"
+      >
+        <table className="w-full min-w-[42rem] border-collapse text-left">
           <caption className="sr-only">One row per neighborhood, one column per measure. A column head sorts the table.</caption>
           <thead>
             <tr>
-              <th scope="col" className="sticky left-0 z-10 w-28 min-w-28 bg-sheet py-2 pr-3 pl-1 align-bottom text-small font-medium text-ink-muted sm:w-56 sm:min-w-56 sm:pr-4">Neighborhood</th>
+              <th scope="col" className="sticky left-0 z-10 w-28 min-w-28 bg-sheet py-2 pr-3 pl-1 align-bottom text-small font-medium text-ink-muted sm:w-36 sm:min-w-36 sm:pr-2">Neighborhood</th>
               {COLS.map((c) => {
                 const on = sort.id === c.id;
                 const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
                 return (
-                  <th key={c.id} scope="col" aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className="py-2 pl-4 text-right align-bottom">
+                  <th key={c.id} scope="col" aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className="py-2 pl-1.5 text-right align-bottom">
                     <button
                       type="button"
                       onClick={() => setSort((s) => ({ id: c.id, dir: s.id === c.id ? (s.dir === 1 ? -1 : 1) : 1 }))}
                       className={cx("inline-flex min-h-11 cursor-pointer items-end gap-1 text-right text-small font-medium hover:text-ink", on ? "text-ink" : "text-ink-muted")}
                     >
-                      <span className="max-w-[7rem]">{c.label}</span>
+                      <span className="max-w-[4.75rem]">{c.label}</span>
                       <Icon aria-hidden="true" className="mb-0.5 size-3.5 shrink-0" />
                     </button>
                   </th>
@@ -134,10 +158,10 @@ export function CompareTable({
               const r = byName.get(n.name);
               const on = selected === n.name;
               return (
-                <tr key={n.name} className={cx("ruled", on && "bg-cobalt-wash")}>
-                  <th scope="row" className={cx("sticky left-0 z-10 w-28 min-w-28 py-1 pr-3 pl-1 text-left align-top font-normal sm:w-56 sm:min-w-56 sm:pr-4", on ? "bg-cobalt-wash" : "bg-sheet")}>
+                <tr key={n.name} className={cx("ruled", on && "bg-cobalt-wash", !r && "text-ink-muted")}>
+                  <th scope="row" className={cx("sticky left-0 z-10 w-28 min-w-28 py-1 pr-3 pl-1 text-left align-top font-normal sm:w-36 sm:min-w-36 sm:pr-2", on ? "bg-cobalt-wash" : "bg-sheet")}>
                     {onSelect ? (
-                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link inline-flex min-h-11 cursor-pointer items-center text-left font-medium [overflow-wrap:anywhere]">
+                      <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className="link inline-flex min-h-11 cursor-pointer items-center text-left font-medium text-ink [overflow-wrap:anywhere]">
                         {n.name}
                       </button>
                     ) : (
@@ -151,13 +175,16 @@ export function CompareTable({
                         </span>
                       ) : null}
                       {n.polygon_label ? <span>{n.polygon_label}</span> : null}
+                      {/* not ranked: the row stays, greyed, and says why */}
+                      {!r ? <span>Not ranked. {n.not_enough_data.join(" ")}</span> : null}
                     </span>
-                    {on ? (
-                      <span className="mt-1 flex items-center gap-1 text-small font-medium text-cobalt">
+                    {bestFit === n.name ? (
+                      <span className="mt-1 flex items-center gap-1 text-small font-medium text-ink">
                         <Check aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
-                        Your pick
+                        Best fit
                       </span>
                     ) : null}
+                    {on ? <span className="mt-1 block text-small font-medium text-cobalt">Outlined on the map</span> : null}
                     {n.full_report_slug && reportHref ? (
                       <Link href={reportHref(n.full_report_slug)} aria-label={`Read the full report for ${n.name}`} className="link inline-flex min-h-11 w-fit items-center text-small">
                         Read the full report
@@ -165,7 +192,7 @@ export function CompareTable({
                     ) : null}
                   </th>
                   {COLS.map((c) => (
-                    <td key={c.id} className="figure py-3.5 pl-4 text-right align-top whitespace-nowrap">
+                    <td key={c.id} className="figure py-3.5 pl-1.5 text-right align-top whitespace-nowrap">
                       <Cell col={c} n={n} r={r} />
                     </td>
                   ))}
@@ -175,6 +202,7 @@ export function CompareTable({
           </tbody>
         </table>
       </div>
+      {more ? <p className="mt-2 text-small text-ink-muted">More columns to the right: scroll the table sideways.</p> : null}
       {columnNotes.length > 0 ? (
         <ul className="ruled mt-2 pt-3 text-small text-ink-muted">
           {columnNotes.map((n) => (

@@ -2,7 +2,7 @@
 // Colour never works alone here: each chip has a word, and a shape or an icon.
 // (HowSureChip, which opens a panel, lives in how-sure-chip.tsx.)
 import type { ReactNode } from "react";
-import { CircleDashed, Minus, TrendingDown, type LucideIcon } from "lucide-react";
+import { Check, CircleDashed, Minus, Scale, TrendingDown, X, type LucideIcon } from "lucide-react";
 import { cx } from "@/lib/format";
 import { Figures } from "@/components/core/figures";
 import { Skeleton, type StateProps } from "@/components/core/states";
@@ -72,9 +72,9 @@ export function SureMeter({ level }: { level: Level }) {
 export function SureWord({ level }: { level: Level | null }) {
   if (!level) return null;
   return (
-    <span className="inline-flex items-center gap-1.5 text-small text-ink-muted">
+    <span className="inline-flex items-center gap-1.5 text-small whitespace-nowrap text-ink-muted">
       <SureMeter level={level} />
-      {level.charAt(0).toUpperCase() + level.slice(1)}
+      {level.charAt(0).toUpperCase() + level.slice(1)} evidence
     </span>
   );
 }
@@ -129,6 +129,28 @@ export function StatusBadge({
         {label}
       </span>
       {flukeLine ? <span className="text-small text-ink-muted">{flukeLine}</span> : null}
+    </span>
+  );
+}
+
+// ---------------------------------------------------------------- RulingTag
+
+type Ruling = "holds" | "mixed" | "doesnt_hold";
+
+const RULING: Record<Ruling, { icon: LucideIcon; color: string; bg: string }> = {
+  holds: { icon: Check, color: "var(--praised)", bg: "var(--praised-bg)" },
+  mixed: { icon: Scale, color: "var(--mixed)", bg: "var(--mixed-bg)" },
+  doesnt_hold: { icon: X, color: "var(--complaint)", bg: "var(--complaint-bg)" },
+};
+
+/** How a tested belief came out: Holds, Mixed or Does not hold. A word and an icon; colour only repeats it. */
+export function RulingTag({ hunch, prefix }: { hunch: { verdict: Ruling; verdict_label: string }; prefix?: string }) {
+  const r = RULING[hunch.verdict];
+  const Icon = r.icon;
+  return (
+    <span className="inline-flex min-h-7 w-fit items-center gap-1.5 rounded-control px-2 py-1 text-small font-medium" style={{ color: r.color, background: r.bg }}>
+      <Icon aria-hidden="true" className="size-3.5" strokeWidth={2.25} />
+      {prefix ? `${prefix} ${hunch.verdict_label.toLowerCase()}` : hunch.verdict_label}
     </span>
   );
 }

@@ -5,8 +5,8 @@
 // stress the layout; they are labeled and are never sample data.
 import { useState, type ReactNode } from "react";
 import { Clock, MapPin, Star, Tag } from "lucide-react";
-import { report, where } from "@/lib/sample";
-import type { Excerpt, HowSure, Rival } from "@/lib/report";
+import type { Excerpt, HowSure, ReportView, Rival } from "@/lib/report";
+import type { WhereView } from "@/lib/where";
 import { DEFAULT_WEIGHTS, rank, type MeasureRow, type Weights } from "@/lib/rank";
 import { SampleBanner, TopNav } from "@/components/core/app-shell";
 import { StatChip, StatusBadge } from "@/components/core/chips";
@@ -34,7 +34,20 @@ import { CompareTable } from "@/components/where/compare-table";
 import { NeighborhoodMap } from "@/components/where/neighborhood-map";
 import { RankStability } from "@/components/where/rank-stability";
 import { WeightSliders } from "@/components/where/weight-sliders";
-import { BestFit } from "@/components/where/where-board";
+import { BestFit } from "@/components/where/best-fit";
+import { RankedCards } from "@/components/where/ranked-cards";
+import { TakesList } from "@/components/where/takes-list";
+import { PageHead, Section } from "@/components/core/app-shell";
+import { StepList, WatchOutList } from "@/components/core/rows";
+import { ShowMore } from "@/components/core/show-more";
+import { LovesAndWishes, WhoComes } from "@/components/customers/voices";
+import { BuildReplay } from "@/components/home/build-replay";
+import { HomeStart } from "@/components/home/start";
+import { HowSureGuide, MethodNotes } from "@/components/how/method-notes";
+import { Pipeline } from "@/components/how/pipeline";
+import { MoneyHeadline } from "@/components/plan/money-headline";
+import { ForMarketers, IdeaCard, PlanBoard } from "@/components/plan/plan-board";
+import { AlertList } from "@/components/week/alert-list";
 
 // ---- made-up long text, for the stress specimens only ----
 const LONG_NAME = "The Extraordinarily Long-Named Tea, Dessert and Late-Night Study House of the Upper University District (Second Floor, Rear Entrance)";
@@ -86,7 +99,7 @@ function Family({ id, title, lead, index, children }: { id: string; title: strin
   );
 }
 
-export function ComponentGallery() {
+export function ComponentGallery({ report, where }: { report: ReportView; where: WhereView }) {
   const [note, setNote] = useState<string | null>(null);
   const retry = () => {
     setNote("This is a specimen. On a real screen, Try again loads the data once more.");
@@ -127,6 +140,9 @@ export function ComponentGallery() {
   const rows: MeasureRow[] = where.neighborhoods.map((n) => ({ name: n.name, enough_data: n.enough_data, values: n.rank_values as MeasureRow["values"] }));
   const ranking = rank(rows, weights);
   const ranked = where.neighborhoods.find((n) => n.stability) ?? null;
+  const idea = r.recipe.find((x) => x.kind === "claude_idea") ?? null;
+  const ideaHunch = r.hunches.find((h) => h.id === idea?.hunch_id) ?? null;
+  const dipNote = r.proof.method_sections.find((x) => x.id === "dips")?.notes.filter((n) => /possible dip|alert/i.test(n)).join(" ");
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-20">
@@ -451,6 +467,113 @@ export function ComponentGallery() {
               ) : null}
             </ul>
           </Sheet>
+        </Specimen>
+      </Family>
+
+      {/* ------------------------------------------------------------ Screen pieces */}
+      <Family
+        id="screens"
+        title="Screen pieces"
+        lead="What the nine screens add to the library: the page head, ruled rows that lie on the paper, and the pieces of Home, Customers, Plan, This week, Where to open and How it works."
+        index={["PageHead and Section", "ShowMore", "WatchOutList", "StepList", "MoneyHeadline", "LovesAndWishes", "WhoComes", "PlanBoard", "IdeaCard", "ForMarketers", "AlertList", "RankedCards", "TakesList", "Pipeline", "HowSureGuide", "MethodNotes", "HomeStart", "BuildReplay"]}
+      >
+        <Specimen name="PageHead and Section" what="The top of a screen: its question as the one first-level heading, and a line that says what the screen holds. A section is a second-level heading with room above it. Neither has data states.">
+          <div className="rounded-panel border border-rule-strong p-6">
+            <PageHead title={r.question} lead={r.confidence_reason} />
+            <Section id="specimen-section" title="A section of the screen" lead="A line under the heading says what follows." className="mt-0 sm:mt-0">
+              <p className="text-ink-muted">The section’s sheets and rows go here.</p>
+            </Section>
+          </div>
+          <div className="mt-5 rounded-panel border border-rule-strong p-6">
+            <p className="label mb-2">Long text (made-up words, a layout test)</p>
+            <PageHead title={LONG_LINE} lead={LONG_LINE} />
+          </div>
+        </Specimen>
+
+        <Specimen name="ShowMore" what="The rest of a list, opened in place. A screen shows a handful of cards and keeps the others here. When it opens, focus moves to what appeared.">
+          <ShowMore more="Show the other 2 reasons" less="Show fewer reasons" className="grid gap-5 lg:grid-cols-2">
+            {r.reasons.slice(1).map((x) => (
+              <ReasonCard key={x.headline} reason={x} />
+            ))}
+          </ShowMore>
+        </Specimen>
+
+        <Specimen name="WatchOutList" what="What could go wrong, as ruled rows on the paper: a headline, one plain sentence, how sure we are, and the proof." states={three((s) => <WatchOutList items={s === "empty" ? [] : r.watch_outs} status={s} onRetry={retry} />, <WatchOutList items={[{ ...r.watch_outs[0], headline: LONG_NAME, sentence: LONG_LINE }]} />)}>
+          <WatchOutList items={r.watch_outs} />
+        </Specimen>
+
+        <Specimen name="StepList" what="Steps of the plan as ruled rows on the paper. The numbering can start anywhere, so a part of the plan keeps the whole plan’s numbers." states={three((s) => <StepList steps={s === "empty" ? [] : r.recipe.slice(0, 1)} status={s} onRetry={retry} />, <StepList showTiming steps={[{ ...r.recipe[1], title: LONG_NAME, why: LONG_LINE, how_to_measure: LONG_LINE }]} />)}>
+          <StepList steps={r.recipe.filter((x) => x.timing === "do_first")} />
+        </Specimen>
+
+        <Specimen name="MoneyHeadline" what="Drinks a day to cover the costs at the suggested price. Rent is your number and starts empty; until it is filled the card shows what the staff alone takes. Computed only by money.ts. A bar to clear, not a forecast." states={three((s) => <MoneyHeadline check={s === "empty" ? null : r.money_check} status={s} onRetry={retry} />)}>
+          <div className="max-w-md">
+            <MoneyHeadline check={r.money_check} detailHref="#moneycheck" />
+          </div>
+        </Specimen>
+
+        <Specimen name="LovesAndWishes" what="What people love, then what they wish for. A wish only one review asks for waits in a drawer, because one review is not a pattern." states={three((s) => <LovesAndWishes customers={s === "empty" ? null : r.customers} status={s} onRetry={retry} />, <LovesAndWishes stacked customers={{ ...r.customers, loves: [{ ...r.customers.loves[0], sentence: LONG_LINE }], wishes: r.customers.wishes.slice(0, 1).map((w) => ({ ...w, wish: LONG_NAME })) }} />)}>
+          <LovesAndWishes customers={r.customers} singleWishes={r.proof.single_review_wishes} />
+        </Specimen>
+
+        <Specimen name="WhoComes" what="Of every 100 reviews at a typical shop, how many name each group. The bar repeats the sentence; the sentence carries the number." states={three((s) => <WhoComes customers={s === "empty" ? { ...r.customers, who_comes: [] } : r.customers} status={s} onRetry={retry} />, <WhoComes customers={{ ...r.customers, who_comes: [{ ...r.customers.who_comes[0], sentence: LONG_LINE }] }} />)}>
+          <div className="max-w-md">
+            <WhoComes customers={r.customers} />
+          </div>
+        </Specimen>
+
+        <Specimen name="PlanBoard" what="The plan as one sheet: Do first, Next and Later side by side on a wide screen. Numbers run through the whole plan. A stage with no step is said in a line, not given a column." states={three((s) => <PlanBoard steps={s === "empty" ? [] : r.recipe} status={s} onRetry={retry} />, <PlanBoard steps={[{ ...r.recipe[0], title: LONG_NAME, why: LONG_LINE, timing: "later" }]} />)}>
+          <PlanBoard steps={r.recipe} />
+        </Specimen>
+
+        <Specimen name="IdeaCard" what="Claude’s own idea beside the hunch it rests on: the step, then the belief, its ruling and what changes if it fails." states={three((s) => <IdeaCard step={s === "empty" ? null : idea} hunch={ideaHunch} status={s} onRetry={retry} />, <IdeaCard step={idea ? { ...idea, title: LONG_NAME, why: LONG_LINE } : null} hunch={null} />)}>
+          <IdeaCard step={idea} hunch={ideaHunch} />
+        </Specimen>
+
+        <Specimen name="ForMarketers" what="The same plan in marketing terms, for readers who want them. The only place those terms appear. On the Plan screen it sits behind a disclosure." states={three((s) => <Sheet as="div"><ForMarketers block={s === "empty" ? null : r.for_marketers} status={s} onRetry={retry} /></Sheet>)}>
+          <Sheet as="div">
+            <ForMarketers block={r.for_marketers} />
+          </Sheet>
+        </Specimen>
+
+        <Specimen name="AlertList" what="A shop whose last 30 days dipped further than chance explains, with the odds. Only an unusual dip raises an alert." states={three((s) => <AlertList alerts={[]} status={s === "empty" ? "ready" : s} onRetry={retry} note={dipNote} />, <AlertList alerts={r.this_week.alerts.slice(0, 1).map((a) => ({ ...a, rival: LONG_NAME, sentence: LONG_LINE }))} note={LONG_LINE} />)}>
+          <div className="max-w-md">
+            <AlertList alerts={r.this_week.alerts} note={dipNote} />
+          </div>
+        </Specimen>
+
+        <Specimen name="RankedCards" what="The comparison on a phone, in place of the wide table: rank, score, three group bars against the average, how sure we are, and the take. An unranked neighborhood stays, greyed, with the reason." states={three((s) => <RankedCards neighborhoods={s === "empty" ? [] : where.neighborhoods} ranking={ranking} groups={where.groups} status={s} onRetry={retry} />)}>
+          <div className="max-w-md">
+            <RankedCards neighborhoods={where.neighborhoods} ranking={ranking} groups={where.groups} selected={picked} onSelect={(n) => setPicked((p) => (p === n ? null : n))} reportHref={() => "#verdictcard"} />
+          </div>
+        </Specimen>
+
+        <Specimen name="TakesList" what="One line per neighborhood: its rank, the take, how steady the rank is, and how sure we are. The one with a full sample report links to it." states={three((s) => <TakesList neighborhoods={s === "empty" ? [] : where.neighborhoods} ranking={ranking} status={s} onRetry={retry} />, <TakesList neighborhoods={where.neighborhoods.slice(0, 1).map((n) => ({ ...n, take: LONG_LINE }))} ranking={ranking} limit={LONG_LINE} weightsMoved />)}>
+          <TakesList neighborhoods={where.neighborhoods} ranking={ranking} limit={where.limit} reportHref={() => "#verdictcard"} />
+        </Specimen>
+
+        <Specimen name="Pipeline" what="How a report is made, as a line of steps. The words of each step come from the report; the tag says whether code or Claude does it." states={three((s) => <Pipeline steps={s === "empty" ? [] : r.how_it_works.steps} status={s} onRetry={retry} />, <Pipeline steps={[LONG_LINE, `Claude ${LONG_LINE}`]} sourcesLabel={LONG_NAME} />)}>
+          <Pipeline steps={r.how_it_works.steps} />
+        </Specimen>
+
+        <Specimen name="HowSureGuide" what="The three evidence levels and the four statuses, each beside the report’s own rules for it." states={three((s) => <HowSureGuide sections={s === "empty" ? [] : r.proof.method_sections} status={s} onRetry={retry} />)}>
+          <HowSureGuide sections={r.proof.method_sections} />
+        </Specimen>
+
+        <Specimen name="MethodNotes" what="Every other method note, grouped by subject. The notes are the report’s own." states={three((s) => <MethodNotes sections={s === "empty" ? [] : r.proof.method_sections} status={s} onRetry={retry} />, <MethodNotes sections={[{ id: "long", title: LONG_NAME, notes: [LONG_LINE, LONG_WORD] }]} />)}>
+          <MethodNotes sections={r.proof.method_sections.slice(0, 2)} skip={[]} />
+        </Specimen>
+
+        <Specimen name="HomeStart" what="Where a visit starts: what you will sell and where, with examples one tap away, the way into the sample, and Run a live report, which for now explains in place that a live run needs your own keys. It has no data states.">
+          <Sheet as="div">
+            <HomeStart sample={{ concept: r.concept, area: r.area }} concepts={[r.concept, "ramen", "coffee"]} areas={[r.area, "Capitol Hill", "Ballard"]} />
+          </Sheet>
+        </Specimen>
+
+        <Specimen name="BuildReplay" what="Building your report, replayed: the sample’s steps tick by in about six seconds, then the report opens. The way past it is there from the first second.">
+          <div className="max-w-xl">
+            <BuildReplay reportHref="#verdictcard" />
+          </div>
         </Specimen>
       </Family>
 

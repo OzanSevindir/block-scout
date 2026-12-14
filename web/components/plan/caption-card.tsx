@@ -4,15 +4,15 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import type { Caption } from "@/lib/report";
-import { buttonSecondary, Sheet, stateView, type StateProps } from "@/components/core/states";
+import { buttonPrimary, buttonSecondary, Sheet, stateView, type StateProps } from "@/components/core/states";
 
-function CopyButton({ text, what }: { text: string; what: string }) {
+function CopyButton({ text, what, primary = false }: { text: string; what: string; primary?: boolean }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   return (
     <>
     <button
       type="button"
-      className={buttonSecondary}
+      className={primary ? buttonPrimary : buttonSecondary}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -35,7 +35,16 @@ function CopyButton({ text, what }: { text: string; what: string }) {
   );
 }
 
-export function CaptionCard({ caption, status = "ready", onRetry }: { caption: Caption | null } & StateProps) {
+export function CaptionCard({
+  caption,
+  primary = false,
+  status = "ready",
+  onRetry,
+}: {
+  caption: Caption | null;
+  /** The screen's one filled button: set on the first caption only. */
+  primary?: boolean;
+} & StateProps) {
   const state = stateView({
     status: caption ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -55,7 +64,7 @@ export function CaptionCard({ caption, status = "ready", onRetry }: { caption: C
         </div>
       </dl>
       <div className="ruled pt-4">
-        <CopyButton text={caption.caption} what="caption" />
+        <CopyButton text={caption.caption} what="caption" primary={primary} />
       </div>
     </Sheet>
   );

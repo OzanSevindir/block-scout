@@ -324,6 +324,7 @@
    "how_to_measure": "Reply to every review within two days, then watch your star rating each month.",
    "timing": "do_first",
    "kind": "playbook",
+   "hunch_id": null,
    "proof": {
     "summary": "From 297 rated reviews at 6 shops, inside each shop's review window.",
     "how_sure": {
@@ -384,6 +385,7 @@
    "how_to_measure": "Aim for taste complaints in fewer than the market's 14 of every 100 reviews.",
    "timing": "do_first",
    "kind": "claude_idea",
+   "hunch_id": "h1",
    "proof": {
     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
     "how_sure": {
@@ -473,6 +475,7 @@
    "how_to_measure": "Aim for service complaints in fewer than the market's 8 of every 100 reviews.",
    "timing": "do_first",
    "kind": "playbook",
+   "hunch_id": "h2",
    "proof": {
     "summary": "From 234 reviews at 6 shops, each shop counted equally.",
     "how_sure": {
@@ -578,6 +581,7 @@
    "how_to_measure": "Count repeat visits from customers who order plant milk or less sugar.",
    "timing": "next",
    "kind": "playbook",
+   "hunch_id": null,
    "proof": {
     "summary": "From 6 menus and 8 trend articles. Trend articles are national or global, not Seattle data.",
     "how_sure": {
@@ -637,6 +641,7 @@
    "how_to_measure": "Keep a late hour only while it sells 10 drinks, enough to pay its staff.",
    "timing": "next",
    "kind": "playbook",
+   "hunch_id": "h3",
    "proof": {
     "summary": "From the opening hours of 20 shops on Google Maps.",
     "how_sure": {
@@ -5835,11 +5840,108 @@
    "The money check is a bar to clear, not a sales forecast.",
    "Excerpts are short quotes from public reviews, at most 3 per shop.",
    "We never show excerpts or alerts about staff, named people or hygiene.",
+   "The area is the City of Seattle's University District neighborhood, plus 0.1 mile for shops on its boundary streets.",
+   "Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
+   "A hunch holds only when its evidence is Fair or Strong.",
    "Recent ratings cover the 30 days before Dec 13, 2026.",
    "Distance is a straight line from the middle of the neighborhood.",
    "A rate per 100 reviews counts reviews of 20 words or more, the ones that describe a visit.",
    "Prices are compared for the same drink at a regular size.",
    "Trend articles are national or global, not Seattle data."
+  ],
+  "method_sections": [
+   {
+    "id": "area",
+    "title": "The area and its shops",
+    "notes": [
+     "We listed 21 bubble tea shops from Google Maps and Yelp.",
+     "Shops count by their main Google listing.",
+     "Cafes, restaurants and donut shops that sell bubble tea on the side are not counted.",
+     "Hours and ratings are as listed on Google Maps.",
+     "Each shop shows its Google rating. Groups use that rating adjusted for how many reviews it has.",
+     "The adjustment pulls a rating toward the area average, with the weight of 20 reviews.",
+     "Typical means the middle value: half the shops are above it and half below.",
+     "Open late means open past 10 PM at least one night a week.",
+     "The area is the City of Seattle's University District neighborhood, plus 0.1 mile for shops on its boundary streets.",
+     "Distance is a straight line from the middle of the neighborhood."
+    ]
+   },
+   {
+    "id": "reviews",
+    "title": "Balanced reviews",
+    "notes": [
+     "We read the 424 newest reviews from 6 of them, the ones with the most reviews.",
+     "Some of those reviews go back to 2023.",
+     "Market numbers use 234 of the 424: each shop's last 12 months of reviews.",
+     "A shop with under 15 reviews in 12 months gets 24 months instead.",
+     "Each shop we read counts equally, however many reviews it has.",
+     "Raw counts cover all 424 reviews, with no time limit and no equal weighting.",
+     "Claude sorted each review by topic. Python did all the counting.",
+     "A rate per 100 reviews counts reviews of 20 words or more, the ones that describe a visit."
+    ]
+   },
+   {
+    "id": "how_sure",
+    "title": "How sure we are",
+    "notes": [
+     "Strong evidence means 100 or more reviews and 4 or more shops agreeing.",
+     "Fair means 30 or more reviews, or 3 shops agreeing. Thin is anything less.",
+     "A count of all 20 shops is strong evidence too: nothing is sampled.",
+     "A range shows where a share likely sits, 9 times in 10."
+    ]
+   },
+   {
+    "id": "dips",
+    "title": "Dips and fluke odds",
+    "notes": [
+     "Dip odds compare the last 30 days with 10,000 random draws from a shop's own rating history.",
+     "Google ratings are tested against Google ratings, and Yelp against Yelp.",
+     "We check 6 shops for dips, so a possible dip somewhere is expected by chance.",
+     "Only an unusual dip raises an alert.",
+     "Recent ratings cover the 30 days before Dec 13, 2026."
+    ]
+   },
+   {
+    "id": "stakes",
+    "title": "What costs stars",
+    "notes": [
+     "Stars at stake use all 424 reviews, because what a complaint costs changes slowly.",
+     "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
+     "Fix first: a complaint goes with 0.5 fewer stars or more, at 2 or more shops.",
+     "Must match: the same loss of stars, with repeat complaints at fewer shops.",
+     "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
+     "A topic needs 10 complaints before we estimate what it costs.",
+     "Star ranges come from 1,000 resamples of the reviews.",
+     "A frequent complaint means at least 3 in 10 comments on that topic are negative."
+    ]
+   },
+   {
+    "id": "hunches",
+    "title": "Hunches, tested",
+    "notes": [
+     "Claude proposed the hunches the plan leans on. Python ran each check, and Claude ruled on the results.",
+     "A hunch holds only when its evidence is Fair or Strong."
+    ]
+   },
+   {
+    "id": "money",
+    "title": "Prices and money",
+    "notes": [
+     "Prices come from a shop's own menu when we found one. Delivery-app prices are marked.",
+     "A money check default needs two sources that agree. Anything else is your number or a labeled assumption.",
+     "The money check is a bar to clear, not a sales forecast.",
+     "Prices are compared for the same drink at a regular size."
+    ]
+   },
+   {
+    "id": "fairness",
+    "title": "Fairness",
+    "notes": [
+     "Excerpts are short quotes from public reviews, at most 3 per shop.",
+     "We never show excerpts or alerts about staff, named people or hygiene.",
+     "Trend articles are national or global, not Seattle data."
+    ]
+   }
   ],
   "snapshot_date": "2026-12-13",
   "disclaimer": "Based on public reviews. A snapshot, not an endorsement or criticism."

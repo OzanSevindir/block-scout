@@ -2,6 +2,7 @@
 // Each row says whether our map search listed the shop, in words and with a mark.
 import { CircleDashed, MapPinCheck } from "lucide-react";
 import type { NewArrivals as Arrivals } from "@/lib/report";
+import { Figures } from "@/components/core/figures";
 import { SourceList } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
@@ -25,7 +26,7 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
         {arrivals.arrivals.map((a) => {
           const Icon = a.on_maps ? MapPinCheck : CircleDashed;
           return (
-            <li key={`${a.name}-${a.license_start}`} className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[1fr_7rem_12rem]">
+            <li key={`${a.name}-${a.license_start}`} className="ruled grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0">
                 <p className="font-medium [overflow-wrap:anywhere]">{a.name}</p>
                 {a.address ? (
@@ -35,14 +36,15 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
                   </p>
                 ) : null}
               </div>
-              <p className="text-ink-muted">
-                <span className="sr-only">Licensed from </span>
-                <span className="figure">{a.started}</span>
-              </p>
-              <p className="inline-flex items-start gap-1.5">
-                <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
-                <span className={a.on_maps ? "" : "text-ink-muted"}>{a.status_text}</span>
-              </p>
+              <div className="min-w-0 sm:text-right">
+                <p className="inline-flex items-start gap-1.5">
+                  <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
+                  <span className={a.on_maps ? "" : "text-ink-muted"}>{a.status_text}</span>
+                </p>
+                <p className="text-small text-ink-muted">
+                  Licensed <Figures text={a.started} strong={false} />
+                </p>
+              </div>
             </li>
           );
         })}

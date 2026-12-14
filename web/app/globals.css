@@ -12,7 +12,7 @@
   --sheet: #fdfcf9; /* cards and panels: always lighter than the page */
   --sunk: #ebe7dc; /* wells: tracks, skeletons, resting chips */
   --ink: #1b1814; /* everything people read */
-  --ink-muted: #57514a; /* reading labels (6.9:1 on paper) */
+  --ink-muted: #504a43; /* reading labels and secondary text (7.7:1 on paper, 7.1:1 on the sunk ground) */
   --ink-faint: #6b645b; /* dates and units only (5.1:1 on paper) */
   --rule: color-mix(in oklab, var(--ink) 13%, transparent); /* hairlines between rows */
   --rule-strong: color-mix(in oklab, var(--ink) 30%, transparent); /* frames of resting chips and buttons, underlines */
@@ -29,7 +29,7 @@
   --mixed-bg: #f2e6c4;
   --complaint: #8f2f12;
   --complaint-bg: #f5ddd0;
-  --nodata: #57514a;
+  --nodata: #504a43;
   --nodata-bg: #ebe7dc;
 
   /* ---- statuses: a rival's last 30 days ---- */
@@ -167,6 +167,9 @@
   --font-heading: var(--font-display);
 
   /* the type scale: a fixed rem scale, ratio about 1.25 from body up */
+  --text-hero: 3.75rem; /* Home's promise only, from a laptop up */
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.04em;
   --text-display: 2.75rem;
   --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.035em;
@@ -205,7 +208,7 @@
   --breakpoint-lg: 64rem; /* 1024: laptop, the side column appears */
   --breakpoint-xl: 80rem; /* 1280: the content stops growing */
   --container-page: 80rem; /* the page column: max-w-page */
-  --container-prose: 45rem; /* a reading column: max-w-prose-page */
+  --container-prose: 45rem; /* a reading column: max-w-prose */
 }
 
 @layer base {
@@ -252,6 +255,17 @@
   /* a grid or flex child may always shrink: long words wrap inside it and never push the page sideways */
   :where(.grid, .flex, .inline-flex) > :where(*) {
     min-width: 0;
+  }
+  /* the page column: one container for the menu, every section and the footer, so they share one pair of edges */
+  .wrap {
+    /* a box with margins, not padding: its own edges are the page's two lines, 16 pixels in on a phone, 24 from 640 */
+    width: min(calc(var(--container-page) - 3rem), calc(100% - 2rem));
+    margin-inline: auto;
+  }
+  @media (min-width: 40rem) {
+    .wrap {
+      width: min(calc(var(--container-page) - 3rem), calc(100% - 3rem));
+    }
   }
   /* figures and measurements: prices, counts, distances, odds */
   .figure {
@@ -344,6 +358,20 @@
     transform: none;
   }
 }
+/* the one entrance: Home's sample sheet settles in once, on load */
+@keyframes enter-once {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter-once {
+  animation: enter-once var(--duration-slow) var(--ease-out-expo) both;
+}
 details[open] > .drawer-body {
   animation: drawer-in var(--duration-base) var(--ease-out-expo);
 }
@@ -374,8 +402,8 @@ details[open] > .drawer-body {
   border: 1px solid var(--rule-control);
 }
 .maplibregl-ctrl-group button {
-  width: 44px;
-  height: 44px;
+  width: 44px !important;
+  height: 44px !important;
 }
 .maplibregl-ctrl-group button:focus-visible {
   box-shadow: none;

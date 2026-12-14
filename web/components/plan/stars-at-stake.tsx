@@ -60,7 +60,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
   const at = (v: number) => `${(Math.min(Math.max(v, 0), max) / max) * 100}%`;
   return (
     <Sheet>
-      <h3 className="text-h3">What costs stars</h3>
+      <h3 className="text-h3">What each complaint goes with</h3>
       <p className="mt-1 max-w-[65ch] text-ink-muted">
         {stakes.summary} {stakes.caution}
       </p>
@@ -100,7 +100,8 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
       <div className="ruled grid grid-cols-[1fr_auto] gap-x-4 pt-2" aria-hidden="true">
         <div className="relative h-5">
           {ticks.map((t) => (
-            <span key={t} className="figure absolute -translate-x-1/2 text-small text-ink-faint first:translate-x-0 last:-translate-x-full" style={{ left: at(t) }}>
+            // on a phone only the whole stars are labelled, so the marks never crowd
+            <span key={t} className={cx("figure absolute -translate-x-1/2 text-small text-ink-faint first:translate-x-0 last:-translate-x-full", !Number.isInteger(t) && "hidden sm:inline")} style={{ left: at(t) }}>
               {oneDecimal(t)}
             </span>
           ))}
@@ -108,7 +109,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
         <span className="w-24" />
       </div>
       <p className="mt-2 max-w-[75ch] text-small text-ink-muted">
-        Fewer stars that go with a complaint. {stakes.range_note} A hatched bar has a range that reaches zero, and a bracket with no left end runs below it.
+        Each bar is how many fewer stars go with a complaint. {stakes.range_note} A hatched bar means the loss may be nothing. A line with no left end may go below zero.
       </p>
     </Sheet>
   );
@@ -127,7 +128,7 @@ export function StakesGroups({ stakes, status = "ready", onRetry }: { stakes: St
   if (state || !stakes) return state;
   return (
     <Sheet>
-      <h3 className="text-h3">Where to spend your effort</h3>
+      <h3 className="text-h3">Which complaints cost stars?</h3>
       <div className="mt-4 grid gap-x-8 lg:grid-cols-3">
         {stakes.groups.map((g) => (
           <section key={g.group} aria-label={g.label} className="ruled min-w-0 py-4">
@@ -137,6 +138,8 @@ export function StakesGroups({ stakes, status = "ready", onRetry }: { stakes: St
               <EmptyState bare title="Nothing here" className="mt-3">
                 No topic in this market falls in this group.
               </EmptyState>
+            ) : g.group === "low_stakes" ? (
+              <p className="ruled mt-3 pt-3 font-medium [overflow-wrap:anywhere]">{sentenceCase(g.topics.map((t) => t.topic).join(", "))}.</p>
             ) : (
               <ul className="mt-3">
                 {g.topics.map((t) => (

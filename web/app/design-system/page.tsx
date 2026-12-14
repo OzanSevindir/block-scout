@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { defaultSlug, getReport, getWhere, whereFor } from "@/lib/samples";
 import { ComponentGallery } from "./component-gallery";
 import { TokenGallery } from "./token-gallery";
 
@@ -14,24 +16,30 @@ const SECTIONS = [
   { href: "#market", label: "Market" },
   { href: "#plan", label: "Customers and plan" },
   { href: "#where", label: "Where to open" },
+  { href: "#screens", label: "Screen pieces" },
 ];
 
 // Every token and every component, in every state. The components are filled from the two shipped samples:
 // the bubble tea report for the University District and the bubble tea "Where to open" scan.
-export default function DesignSystem() {
+export default async function DesignSystem() {
+  const slug = await defaultSlug();
+  const report = slug ? await getReport(slug) : null;
+  const concept = await whereFor(slug);
+  const where = concept ? await getWhere(concept) : null;
+  if (!report || !where) notFound();
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-sheet focus:px-3 focus:py-2">
         Skip to the tokens
       </a>
       <header className="sticky top-0 z-40 border-b border-rule bg-paper">
-        <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-8 px-4 sm:px-6">
+        <div className="wrap flex flex-wrap items-center gap-x-8">
           <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em]">
             Block Scout
           </Link>
           <nav
             aria-label="Design system"
-            className="-mx-4 min-w-0 basis-full overflow-x-auto px-4 [mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] sm:mx-0 sm:flex-1 sm:basis-0 sm:px-0 sm:[mask-image:none]"
+            className="min-w-0 basis-full overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] sm:flex-1 sm:basis-0 sm:[mask-image:none]"
           >
             <ul className="flex w-max gap-x-1 pr-8 sm:pr-0">
               {SECTIONS.map((s) => (
@@ -45,7 +53,7 @@ export default function DesignSystem() {
           </nav>
         </div>
       </header>
-      <main id="main" className="wrap mx-auto w-full max-w-page flex-1 px-4 py-10 sm:px-6 sm:py-14">
+      <main id="main" className="wrap flex-1 py-10 sm:py-14">
         <h1 className="max-w-[18ch] text-h1 sm:text-display">The Block Scout design system</h1>
         <p className="mt-4 max-w-[65ch] text-lead text-ink-muted">
           A survey sheet: warm paper, ink, flat white sheets ruled into rows, and one accent. Every token and every component is
@@ -57,11 +65,11 @@ export default function DesignSystem() {
           <TokenGallery />
         </section>
         <div className="mt-20">
-          <ComponentGallery />
+          <ComponentGallery report={report} where={where} />
         </div>
       </main>
       <footer className="border-t border-rule">
-        <p className="mx-auto w-full max-w-page px-4 py-6 text-small text-ink-muted sm:px-6">
+        <p className="wrap py-6 text-small text-ink-muted">
           Shop names, figures and excerpts on this page come from the sample report. Based on public reviews. A snapshot, not an endorsement or criticism.
         </p>
       </footer>

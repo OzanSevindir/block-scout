@@ -11,6 +11,7 @@ import { moneyCheck, type MoneyOutputs } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { buttonSecondary, EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+import { useKeptRent } from "@/components/plan/kept-rent";
 
 const UNIT: Record<string, { before?: string; after?: string; step: number }> = {
   dollars: { before: "$", step: 0.25 },
@@ -32,6 +33,8 @@ const UNIT_WORDS: Record<string, string> = {
   days: "days",
 };
 
+const ANSWER = "break_even_drinks_per_day";
+
 type OutKey = Exclude<keyof MoneyOutputs, "status" | "missing" | "assumed_zero" | "what_if" | "costs_per_month" | "late_hour_cost">;
 
 /** A result as [figure, words after it]: "$14,775" and "a month". */
@@ -52,7 +55,15 @@ function asTyped(i: MoneyInput): string {
 
 export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check | null } & StateProps) {
   const defaults = useMemo(() => Object.fromEntries((check?.inputs ?? []).map((i) => [i.id, asTyped(i)])), [check]);
-  const [text, setText] = useState<Record<string, string>>(defaults);
+  const [typed, setTyped] = useState<Record<string, string>>(defaults);
+  // rent is kept for the visit and shared with Summary's money headline (it never leaves the browser)
+  const [keptRent, keepRent] = useKeptRent();
+  const text: Record<string, string> = { ...typed, rent_per_month: keptRent };
+  const setText = (next: Record<string, string> | ((t: Record<string, string>) => Record<string, string>)) => {
+    const value = typeof next === "function" ? next(text) : next;
+    keepRent(value.rent_per_month ?? "");
+    setTyped(value);
+  };
   const state = stateView({
     status: check && check.available ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -76,6 +87,14 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
     return raw !== "" && !(Number.isFinite(Number(raw)) && Number(raw) >= 0);
   };
   const needsRent = out.status === "add_rent";
+  // the answer the check exists for comes first; the late-hour rows sit together at the end
+  const isLate = (id: string) => id.startsWith("late_");
+  const ordered = [
+    ...check.outputs.filter((o) => o.id === ANSWER),
+    ...check.outputs.filter((o) => o.id !== ANSWER && !isLate(o.id)),
+    ...check.outputs.filter((o) => isLate(o.id)),
+  ];
+  const firstLate = ordered.find((o) => isLate(o.id))?.id;
 
   return (
     <Sheet>
@@ -94,10 +113,11 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
 
       <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* inputs */}
-        <form className="min-w-0" onSubmit={(e) => e.preventDefault()} noValidate>
-          <p className="label">What it starts from</p>
+        <form className="min-w-0 pb-2" onSubmit={(e) => e.preventDefault()} noValidate>
+          <p className="label">What it starts from: your numbers first</p>
           <ul className="mt-2">
-            {check.inputs.map((i) => {
+            {/* the numbers only the owner knows come first: the check waits for them */}
+            {[...check.inputs.filter((i) => i.origin === "yours"), ...check.inputs.filter((i) => i.origin !== "yours")].map((i) => {
               const u = UNIT[i.unit] ?? { step: 1 };
               const bad = invalid(i);
               const empty = (text[i.id] ?? "").trim() === "";
@@ -156,11 +176,11 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                 A drink leaves <span className="figure font-medium">{money(out.margin_per_drink)}</span>.{" "}
                 {out.break_even_drinks_per_day !== null ? (
                   <>
-                    <span className="figure font-medium">{count(out.break_even_drinks_per_day)}</span> drinks a day cover your costs.
+                    You need <span className="figure font-medium">{count(out.break_even_drinks_per_day)}</span> drinks a day to cover your costs.
                   </>
                 ) : out.staff_only_drinks_per_day !== null ? (
                   <>
-                    <span className="figure font-medium">{count(out.staff_only_drinks_per_day)}</span> drinks a day pay the staff alone.
+                    You need <span className="figure font-medium">{count(out.staff_only_drinks_per_day)}</span> drinks a day to pay the staff alone.
                   </>
                 ) : null}
               </>
@@ -172,7 +192,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
         <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
           <p className="label">What it comes to</p>
           {out.status === "missing_inputs" ? (
-            <EmptyState bare title="Fill in the numbers on the left" className="ruled mt-2 pt-4">
+            <EmptyState bare title="Fill in the numbers first" className="ruled mt-2 pt-4">
               The check needs a price, a cost for a drink, a wage and your opening hours.
             </EmptyState>
           ) : out.status === "no_margin" ? (
@@ -181,13 +201,17 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
             </EmptyState>
           ) : (
             <dl className="mt-2">
-              {check.outputs.map((o) => {
+              {ordered.map((o) => {
                 const v = out[o.id as OutKey];
                 const waits = v === null || v === undefined;
+                const answer = o.id === ANSWER;
                 return (
-                  <div key={o.id} className="ruled grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3">
-                    <dt className="min-w-0 [overflow-wrap:anywhere]">{o.label}</dt>
-                    <dd className={cx("text-right", waits && "text-ink-muted")}>
+                  <div key={o.id} className={cx("ruled grid grid-cols-[1fr_auto] items-baseline gap-x-4", answer ? "py-4 text-lead font-medium" : "py-3")}>
+                    <dt className="min-w-0 [overflow-wrap:anywhere]">
+                      {o.id === firstLate ? <span className="label mb-1 block">Late hours</span> : null}
+                      {o.label}
+                    </dt>
+                    <dd className={cx("text-right", waits && "font-normal text-ink-muted")}>
                       {waits ? (
                         needsRent ? "Add your rent" : "Not known"
                       ) : (
@@ -212,7 +236,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
             <>
               <p className="label mt-6">If you moved the price</p>
               <div className="relative mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="If you moved the price, scrolls sideways">
-                <table className="w-full min-w-[18rem] text-left">
+                <table className="w-full text-left">
                   <caption className="sr-only">The same check at a lower price, your price and a higher price</caption>
                   <thead>
                     <tr className="text-small text-ink-muted">
@@ -229,7 +253,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         <tr key={w.price_change} className={cx("ruled", now && "font-medium")}>
                           <th scope="row" className={cx("py-2.5 pr-4", now ? "font-medium" : "font-normal")}>
                             <span className="figure">{money(w.drink_price)}</span>
-                            {now ? <span className="text-small text-ink-muted"> your price</span> : null}
+                            {now ? <span className="block text-small font-normal text-ink-muted">your price</span> : null}
                           </th>
                           <td className="figure py-2.5 pr-4 text-right">{money(w.margin_per_drink)}</td>
                           <td className="py-2.5 text-right">{drinks === null ? <span className="text-ink-muted">Not known</span> : <span className="figure">{count(drinks)}</span>}</td>

@@ -36,7 +36,7 @@ export function SourceList({
         const title = "title" in s ? s.title : s.name;
         const fetched = "fetched_at" in s ? dayLabel(s.fetched_at) : null;
         return (
-          <li key={`${title}-${i}`} className="ruled flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
+          <li key={`${title}-${i}`} className="ruled">
             {s.url ? (
               <a href={s.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 min-w-0 items-center gap-1.5 py-1.5 [overflow-wrap:anywhere]">
                 {title}
@@ -44,9 +44,9 @@ export function SourceList({
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             ) : (
-              <span className="min-w-0 py-2.5 [overflow-wrap:anywhere]">{title}</span>
+              <span className="block min-w-0 py-2.5 [overflow-wrap:anywhere]">{title}</span>
             )}
-            {fetched ? <span className="text-small text-ink-faint">Fetched {fetched}</span> : null}
+            {fetched ? <span className="-mt-1.5 block pb-2 text-small text-ink-faint">Fetched {fetched}</span> : null}
           </li>
         );
       })}
@@ -90,7 +90,8 @@ export function ProofDrawer({
   defaultOpen?: boolean;
   className?: string;
 } & StateProps) {
-  const firstRange = proof?.counts.find((c) => c.range)?.range?.text ?? null;
+  // the range in the chip's panel is the headline count's own; the other counts print theirs beside them below
+  const firstRange = proof?.counts[0]?.range?.text ?? null;
   return (
     <Disclosure label={label} defaultOpen={defaultOpen} className={className}>
         {status === "loading" ? (

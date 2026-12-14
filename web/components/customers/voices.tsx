@@ -1,0 +1,141 @@
+// What customers say, in their own order of importance: what they love first, then what they wish for,
+// and who they are. Every line carries how sure we are and its proof.
+import { Heart, Lightbulb, Users } from "lucide-react";
+import type { Customers, Wish } from "@/lib/report";
+import { cx, sentenceCase } from "@/lib/format";
+import { Figures } from "@/components/core/figures";
+import { HowSureChip } from "@/components/core/how-sure-chip";
+import { Disclosure, ProofDrawer } from "@/components/core/proof-drawer";
+import { QuoteCard } from "@/components/core/quote-card";
+import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+
+function WishRow({ wish }: { wish: Wish }) {
+  return (
+    <li className="ruled py-3">
+      <p className="font-medium [overflow-wrap:anywhere]">{sentenceCase(wish.wish)}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="text-ink-muted">
+          Asked for in <span className="figure text-ink">{wish.count}</span> {wish.count === 1 ? "review" : "reviews"}
+        </span>
+        <HowSureChip sure={wish.how_sure} />
+      </div>
+      {wish.excerpt ? <QuoteCard excerpt={wish.excerpt} variant="inline" className="mt-3" /> : null}
+    </li>
+  );
+}
+
+/** What people love beside what they wish for. A wish only one review asks for is not a pattern: it waits in a drawer. */
+export function LovesAndWishes({
+  customers,
+  singleWishes = [],
+  stacked = false,
+  status = "ready",
+  onRetry,
+}: {
+  customers: Customers | null;
+  singleWishes?: Wish[];
+  /** In a narrow column: love above wishes, never side by side. */
+  stacked?: boolean;
+} & StateProps) {
+  const state = stateView({
+    status: customers ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "what customers say",
+    lines: 5,
+    emptyTitle: "No reviews read yet",
+    emptyBody: "What people love and wish for appears once the report has read the shops’ reviews.",
+  });
+  if (state || !customers) return state;
+  return (
+    <Sheet>
+      <div className={cx("grid gap-x-10 gap-y-8", !stacked && "lg:grid-cols-2")}>
+        <section aria-labelledby="loves-title" className="min-w-0">
+          <h3 id="loves-title" className="inline-flex items-center gap-2 text-h3">
+            <Heart aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+            What people love
+          </h3>
+          {customers.loves.length === 0 ? (
+            <EmptyState bare title="Nothing came up often enough to name" className="mt-4" />
+          ) : (
+            <ul className="mt-4">
+              {customers.loves.map((l) => (
+                <li key={l.sentence} className="ruled py-3">
+                  <p className="[overflow-wrap:anywhere]">
+                    <Figures text={l.sentence} />
+                  </p>
+                  {l.proof.how_sure ? <HowSureChip sure={l.proof.how_sure} range={l.proof.counts[0]?.range?.text ?? null} className="mt-2" /> : null}
+                  <ProofDrawer proof={l.proof} className="mt-2 border-t-0" />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <section aria-labelledby="wishes-title" className="min-w-0">
+          <h3 id="wishes-title" className="inline-flex items-center gap-2 text-h3">
+            <Lightbulb aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+            What people wish for
+          </h3>
+          {customers.wishes.length === 0 ? (
+            <EmptyState bare title="No wish came up in more than one review" className="mt-4">
+              A wish is listed here once more than one review asks for it.
+            </EmptyState>
+          ) : (
+            <ul className="mt-4">
+              {customers.wishes.map((w) => (
+                <WishRow key={w.wish} wish={w} />
+              ))}
+            </ul>
+          )}
+          {singleWishes.length > 0 ? (
+            <Disclosure label={`${singleWishes.length === 1 ? "One wish" : `${singleWishes.length} wishes`} from a single review each`}>
+              <p className="text-ink-muted">One review is not a pattern, so these stay out of the list above.</p>
+              <ul className="mt-2">
+                {singleWishes.map((w) => (
+                  <WishRow key={w.wish} wish={w} />
+                ))}
+              </ul>
+            </Disclosure>
+          ) : null}
+        </section>
+      </div>
+    </Sheet>
+  );
+}
+
+/** Who comes: of every 100 reviews at a typical shop, how many name each group. */
+export function WhoComes({ customers, status = "ready", onRetry }: { customers: Customers | null } & StateProps) {
+  const state = stateView({
+    status: customers && customers.who_comes.length > 0 ? status : status === "ready" ? "empty" : status,
+    onRetry,
+    what: "who comes",
+    lines: 4,
+    emptyTitle: "The reviews do not say who comes",
+    emptyBody: "A group is listed once reviews name it often enough to count.",
+  });
+  if (state || !customers) return state;
+  return (
+    <Sheet>
+      <h3 className="inline-flex items-center gap-2 text-h3">
+        <Users aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+        Who comes
+      </h3>
+      <p className="mt-1 text-ink-muted">
+        From <span className="figure">{customers.reviews_counted}</span> reviews at <span className="figure">{customers.shops_read}</span> shops, each shop counted equally.
+      </p>
+      <ul className="mt-4">
+        {customers.who_comes.map((w) => (
+          <li key={w.who} className="ruled py-3">
+            <p className="[overflow-wrap:anywhere]">
+              <Figures text={w.sentence} />
+            </p>
+            {/* the track is all 100 reviews, so a bar is as long as its share and no longer */}
+            <div aria-hidden="true" className="mt-2 h-2 rounded-[2px] bg-sunk">
+              <div className="settle h-full rounded-[2px] bg-ink" style={{ width: `${Math.min(w.per_100, 100)}%` }} />
+            </div>
+            {w.how_sure ? <HowSureChip sure={w.how_sure} range={w.range?.text ?? null} className="mt-3" /> : null}
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+  );
+}

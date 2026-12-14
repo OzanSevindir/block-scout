@@ -12,7 +12,7 @@ function unitWord(sure: Pick<HowSure, "n" | "unit">): string {
 }
 
 function sureLabel(sure: Pick<HowSure, "level" | "label" | "n" | "unit">): string {
-  if (sure.level !== "thin") return sure.label;
+  if (sure.level !== "thin") return `${sure.label} evidence`;
   // thin evidence says why, in the chip itself, with the count it rests on: "Thin: only 2 shops"
   return `Thin: only ${count(sure.n)} ${unitWord(sure)}`;
 }
@@ -31,7 +31,7 @@ export function HowSureChip({
   if (status === "loading") return <Skeleton className={cx("inline-block h-8 w-20 align-middle", className)} />;
   if (status === "error" || status === "empty" || !sure) {
     return (
-      <span className={cx("inline-flex min-h-8 items-center gap-2 rounded-control border border-dashed border-rule-control px-2.5 text-small text-ink-muted", className)}>
+      <span className={cx("inline-flex min-h-8 w-fit items-center gap-2 rounded-control border border-dashed border-rule-control px-2.5 text-small text-ink-muted", className)}>
         <CircleDashed aria-hidden="true" className="size-3.5" />
         {status === "error" ? "Could not load how sure we are" : "No evidence level for this"}
       </span>
@@ -39,7 +39,7 @@ export function HowSureChip({
   }
   return (
     <Hint
-      triggerClassName={cx("rounded-control border border-rule-control bg-sheet px-2.5 text-small font-medium hover:border-ink", sure.level === "thin" && "border-dashed", className)}
+      triggerClassName={cx("w-fit rounded-control border border-rule-control bg-sheet px-2.5 text-small font-medium hover:border-ink", sure.level === "thin" && "border-dashed", className)}
       trigger={
         <>
           <SureMeter level={sure.level} />
@@ -58,7 +58,7 @@ export function HowSureChip({
         </div>
         {sure.shops_agreeing !== null && sure.shops_total !== null && !sure.counted_all ? (
           <div className="ruled flex justify-between gap-4 py-2">
-            <dt className="text-ink-muted">Shops</dt>
+            <dt className="text-ink-muted">Shops that agree</dt>
             <dd className="text-right">
               <span className="figure">{sure.shops_agreeing}</span> of <span className="figure">{sure.shops_total}</span>
             </dd>
@@ -66,7 +66,7 @@ export function HowSureChip({
         ) : null}
         {range ? (
           <div className="ruled py-2">
-            <dt className="text-ink-muted">Likely range</dt>
+            <dt className="text-ink-muted">Range</dt>
             <dd>{range}</dd>
           </div>
         ) : null}

@@ -15,6 +15,7 @@ export function WeightSliders({
   weights,
   onChange,
   onReset,
+  result,
   status = "ready",
   onRetry,
 }: {
@@ -23,6 +24,8 @@ export function WeightSliders({
   onChange: (next: Weights) => void;
   /** Back to equal weights. Shown only when a slider has moved. */
   onReset?: () => void;
+  /** What the weights give, in words: "First: Capitol Hill. Second: Ballard." Read out when it changes. */
+  result?: string;
 } & StateProps) {
   const state = stateView({
     status: groups.length > 0 ? status : status === "ready" ? "empty" : status,
@@ -39,12 +42,12 @@ export function WeightSliders({
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h3 className="text-h3">What matters most to you?</h3>
-          <p className="mt-1 text-ink-muted">Move a slider and the ranking follows. Every group starts equal.</p>
+          <p className="mt-1 text-ink-muted">Move a slider and the ranking follows. They all start equal.</p>
         </div>
         {moved && onReset ? (
           <button type="button" className={buttonSecondary} onClick={onReset}>
             <RotateCcw aria-hidden="true" className="size-4" />
-            Equal weights
+            Reset to equal weights
           </button>
         ) : null}
       </div>
@@ -79,6 +82,11 @@ export function WeightSliders({
           );
         })}
       </ul>
+      {result ? (
+        <p role="status" className="ruled pt-3 font-medium">
+          {result}
+        </p>
+      ) : null}
       {allZero ? <p className="ruled pt-3 text-small text-ink-muted">Every group is set to ignore, so they are counted equally.</p> : null}
     </Sheet>
   );
