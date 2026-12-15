@@ -6,7 +6,8 @@ and stopping a run is stopping its process. The job arrives on stdin as one JSON
     {"kind": "where", "concept": ..., "neighborhoods": [...], "keys": {...}, "workdir": ...}
 Keys come only from there: never from the environment, never from a file. Events leave on stdout, one JSON
 object per line (the API turns them into Server-Sent Events):
-    {"type": "plan", "plan": {...}}                      the search plan, before any paid call
+    {"type": "plan", "plan": {...}}                      the search plan, before any paid call (a report may send a
+                                                         second one, the full plan, once its account shows room)
     {"type": "step", "index": i, "stage": "..."}         a step of the run has started
     {"type": "result", "kind": "report", "view": {...}}  the ReportView or WhereView
     {"type": "error", "code": "...", "message": "...", "service": ...}   a friendly failure; nothing else follows
@@ -121,10 +122,16 @@ def run_report(job: dict, run_keys: "keyring.Keys") -> dict:
     import budget
     import viewmodel
     concept, area = job["concept"], job["area"]
+    # the plan goes out before anything reaches SerpApi: the fitted plan, the most a run uses unless the account
+    # has room for more; once the free account endpoint answers, a roomy account gets the full plan, sent again
+    plan = budget.plan_for_account(None)
+    emit({"type": "plan", "plan": plan, "text": budget.describe(plan)})
     with keyring.activate(run_keys):
         account = _account()
-        plan = budget.plan_for_account(account)      # the full plan when the account has room, else the fitted one
-        emit({"type": "plan", "plan": plan, "text": budget.describe(plan)})
+        roomy = budget.plan_for_account(account)
+        if roomy["chosen"] != plan["chosen"]:
+            plan = roomy
+            emit({"type": "plan", "plan": plan, "text": budget.describe(plan)})
         _account_check(plan, "report", account)
         order = [s for _, stages in REPORT_STEPS for s in stages]
         group = {s: i for i, (_, stages) in enumerate(REPORT_STEPS) for s in stages}

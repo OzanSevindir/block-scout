@@ -2,8 +2,13 @@
 
 The app runs with Next's cache components, which `output: 'export'` does not support yet, so this copies the
 production build as it is served: every page reachable from Home, saved as <path>/index.html, with the
-build's static files and web/public/. Between pages the browser asks Next for page data a static host does
-not have; Next then loads the page itself, so every link still works, as a plain page load.
+build's static files and web/public/.
+
+A static host may serve only exact file paths (Hugging Face does: /report/x/ and /report/x are not found, while
+/report/x/index.html is). So every link to a page points at its index.html, and a small script at the top of
+each page (NAV_SCRIPT) turns Next's in-app navigation into a plain load of that file: a click on a page link,
+and any request for Next's page data (which the copy does not have; a prefetch just waits). Same-page links
+(#reasons) are left to the browser.
 
 Dev-only. Build the samples-only site and serve it, then copy it:
     cd web && NEXT_PUBLIC_LIVE=off npm run build && npm run start -- --port 3211
@@ -25,6 +30,24 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "web")
 ATTR = re.compile(r'''(?:href|src)=["']([^"'#]+)["']''')
+HREF = re.compile(r'''href="(/[^"#?]*)([?#][^"]*)?"''')
+NAV_SCRIPT = """<script>(function(){
+var own=/^\\/(_next|vendor|samples)\\//,file=/\\.[a-z0-9]+$/i;
+function idx(p){if(p==="/"||p==="")return"/";return /\\/index\\.html$/.test(p)?p:p.replace(/\\/?$/,"/")+"index.html";}
+function page(u){return u.origin===location.origin&&!own.test(u.pathname)&&(!file.test(u.pathname)||/\\/index\\.html$/.test(u.pathname));}
+addEventListener("click",function(e){
+if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+var u=new URL(a.getAttribute("href"),location.href);if(!page(u))return;
+if(idx(u.pathname)===idx(location.pathname)&&u.hash)return;
+e.preventDefault();e.stopImmediatePropagation();location.assign(idx(u.pathname)+u.search+u.hash);},true);
+var f=window.fetch;window.fetch=function(i,o){try{
+var u=new URL(typeof i==="string"?i:(i&&i.url)||String(i),location.href),h=(o&&o.headers)||(i&&i.headers)||{};
+var g=function(k){return h.get?h.get(k):(h[k]||h[k.toLowerCase()]);};
+if(u.origin===location.origin&&(u.searchParams.has("_rsc")||g("RSC"))){
+if(!g("Next-Router-Prefetch"))location.assign(idx(u.pathname)+u.hash);
+return new Promise(function(){});}}catch(_){}
+return f.apply(this,arguments);};})();</script>"""
 SKIP = ("/report/live", "/where/live", "/_next/", "/vendor/", "/samples/")
 
 
@@ -49,7 +72,7 @@ def main() -> int:
     os.makedirs(args.out)
     shutil.copytree(os.path.join(WEB, "public"), args.out, dirs_exist_ok=True)
     shutil.copytree(os.path.join(WEB, ".next", "static"), os.path.join(args.out, "_next", "static"))
-    todo, seen, files = ["/"], set(), set()
+    todo, seen, files, pages = ["/"], set(), set(), []
     while todo:
         path = todo.pop(0)
         if path in seen:
@@ -59,10 +82,7 @@ def main() -> int:
         if "text/html" not in kind:
             continue
         html = body.decode("utf-8")
-        dest = page_file(args.out, path)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        with open(dest, "w", encoding="utf-8", newline="\n") as f:
-            f.write(html)
+        pages.append((path, html))
         print(f"page  {path or '/'}")
         for link in ATTR.findall(html):
             u = urllib.parse.urlsplit(link)
@@ -85,11 +105,24 @@ def main() -> int:
                     print(f"file  {u.path}")
             elif not u.path.startswith(SKIP):
                 todo.append(u.path)
+    saved = {p.rstrip("/") or "/" for p, _ in pages}
+    def to_index(m: re.Match) -> str:
+        path = m.group(1).rstrip("/") or "/"
+        if path not in saved or path == "/":
+            return m.group(0)
+        return f'href="{path}/index.html{m.group(2) or ""}"'
+    for path, html in pages:
+        html = HREF.sub(to_index, html)
+        html = html.replace("<head>", "<head>" + NAV_SCRIPT, 1)
+        dest = page_file(args.out, path)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "w", encoding="utf-8", newline="\n") as f:
+            f.write(html)
     try:                                                          # the not-found page, for hosts that serve 404.html
         fetch(base + "/no-such-page-for-the-copy")
     except urllib.error.HTTPError as e:
         with open(os.path.join(args.out, "404.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(e.read().decode("utf-8"))
+            f.write(HREF.sub(to_index, e.read().decode("utf-8")).replace("<head>", "<head>" + NAV_SCRIPT, 1))
         print("page  404.html")
     pages = sum(1 for p in seen)
     print(f"{pages} pages and {len(files)} files saved to {args.out}")

@@ -567,6 +567,10 @@ class ApiTest(unittest.TestCase):
         r, evs = self.post(c, "/api/report", {"concept": "bubble tea", "area": "University District"}, {"X-SerpApi-Key": "serp-test-short-month"})
         self.assertEqual(evs[-1][1]["message"], "This report needs about 45 searches; your SerpApi account has 20 left this month.")
         self.assertEqual([e for e, _ in evs], ["plan", "error"], "the account is checked before any paid call")
+        # a made-up SerpApi key: the plan still streams first, then the free account endpoint refuses the key
+        r, evs = self.post(c, "/api/report", {"concept": "bubble tea", "area": "University District"}, {"X-SerpApi-Key": "serp-test-invalid"})
+        self.assertEqual([e for e, _ in evs], ["plan", "error"])
+        self.assertEqual((evs[0][1]["plan"]["total"], evs[-1][1]["code"], evs[-1][1]["service"]), (45, "invalid_key", "SerpApi"))
 
     def test_a_refused_claude_key_and_a_refused_tavily_key(self):
         c = self.client()
