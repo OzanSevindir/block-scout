@@ -1,6 +1,6 @@
 // Summary: the answer first, as a short conversation (your question, then the verdict, its conditions and how
-// sure), then the three reasons, each led by whether to do it or test it first. The money headline, what to
-// watch out for and what to do first follow.
+// sure) beside the money headline; then the three reasons, each led by whether to do it or test it first, with
+// the numbers and the proof; then what to watch out for and what to do first.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Band, Section } from "@/components/core/app-shell";
@@ -18,9 +18,13 @@ export function SummaryScreen({ report, screens, base, live = false }: ScreenPro
   return (
     <ReportFrame report={report} screens={screens} live={live} current="summary">
       <OpenOnHash />
-      {/* the answer first, as a short conversation: your question is the page's heading */}
+      {/* the answer first, as a short conversation (your question is the page's heading), beside what it takes
+          in drinks a day. The numbers behind each condition are in the reason cards below, once. */}
       <Band>
-        <ChatAnswer view={report} questionAs="h1" facts proofHref="#proof-1" />
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 sm:grid-cols-2 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+          <ChatAnswer view={report} questionAs="h1" proofHref="#proof-1" />
+          <MoneyHeadline check={report.money_check} detailHref={`${base}/plan#money-check`} />
+        </div>
       </Band>
 
       <Section id="reasons" title="Why this answer?">
@@ -30,20 +34,13 @@ export function SummaryScreen({ report, screens, base, live = false }: ScreenPro
             <ReasonCard key={r.headline} reason={r} proofId={`proof-${i + 1}`} />
           ))}
         </div>
-      </Section>
-
-      {/* below this line Summary waits for D2: the money headline, the watch-outs and the first steps */}
-      <Band>
-        <div className="max-w-prose">
-          <MoneyHeadline check={report.money_check} detailHref={`${base}/plan#money-check`} />
-        </div>
-        <p className="mt-4">
+        <p className="mt-6">
           <Link href={`${base}/plan`} className={buttonPrimary}>
             See the full plan
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </p>
-      </Band>
+      </Section>
 
       <Section id="watch-outs" title="What could go wrong?">
         <WatchOutList items={report.watch_outs} />
@@ -53,12 +50,12 @@ export function SummaryScreen({ report, screens, base, live = false }: ScreenPro
         {first.length > 0 ? (
           <StepList steps={first} hunches={report.hunches} />
         ) : (
-          <p className="max-w-[60ch] text-ink-muted">The plan puts no step first. Its steps, in order, are on the plan.</p>
+          <p className="max-w-[60ch] text-muted">The plan puts no step first. Its steps, in order, are on the plan.</p>
         )}
         <p className="mt-2">
           <Link href={`${base}/plan`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
             {later > 0 ? `See the full plan, with ${later} more ${later === 1 ? "step" : "steps"}` : "See the full plan"}
-            <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+            <ArrowRight aria-hidden="true" className="size-4 text-muted" />
           </Link>
         </p>
       </Section>

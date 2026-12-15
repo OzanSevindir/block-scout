@@ -1,5 +1,5 @@
-// Prices side by side: each shop's posted price for the same drink, your suggested price in cobalt,
-// and a line at the typical price. A delivery-app price is hatched and says so; a price for another
+// Prices side by side: each shop's posted price for the same drink in Info (a fact, neither good nor bad),
+// your suggested price in cobalt, and a line at the typical price. A delivery-app price is hatched and says so; a price for another
 // size or drink is shown, marked, and left out of the comparison.
 import type { PriceTip } from "@/lib/report";
 import { cx, money } from "@/lib/format";
@@ -30,19 +30,19 @@ export function PriceBars({ tip, status = "ready", onRetry }: { tip: PriceTip | 
         {rows.map((r) => (
           <li key={r.name} className="ruled py-3">
             <div className="flex items-baseline justify-between gap-4">
-              <p className={cx("min-w-0 [overflow-wrap:anywhere]", r.ours && "font-medium text-cobalt", !r.compared && "text-ink-muted")}>{r.name}</p>
-              <p className={cx("figure shrink-0", r.ours && "font-medium text-cobalt", !r.compared && "text-ink-muted")}>{money(r.price)}</p>
+              <p className={cx("min-w-0 [overflow-wrap:anywhere]", r.ours && "font-medium text-cobalt", !r.compared && "text-muted")}>{r.name}</p>
+              <p className={cx("num shrink-0", r.ours && "font-medium text-cobalt", !r.compared && "text-muted")}>{money(r.price)}</p>
             </div>
             <div className="relative mt-2 h-2">
               <div
-                className={cx("settle h-full rounded-mark", r.ours ? "bg-cobalt" : r.compared ? "bg-chart-rest" : "border border-dashed border-rule-control", r.app && r.compared && "hatch")}
+                className={cx("settle h-full rounded-mark", r.ours ? "bg-cobalt" : r.compared ? "bg-info-edge" : "border border-dashed border-border-strong", r.app && r.compared && "hatch")}
                 style={{ width: `${(r.price / max) * 100}%` }}
               />
-              <span aria-hidden="true" className="absolute -top-1.5 -bottom-1.5 w-px bg-ink" style={{ left: typicalAt }} />
+              <span aria-hidden="true" className="absolute -top-1.5 -bottom-1.5 w-0.5 bg-info" style={{ left: typicalAt }} />
             </div>
             {/* the pattern never works alone: a delivery-app price says so in words, compared or not */}
             {r.note || r.app ? (
-              <p className="mt-1.5 text-small text-ink-muted">
+              <p className="mt-1.5 text-small text-muted">
                 {r.app && !/delivery/i.test(r.note ?? "") ? "A delivery-app price. " : ""}
                 {r.note}
               </p>
@@ -51,7 +51,7 @@ export function PriceBars({ tip, status = "ready", onRetry }: { tip: PriceTip | 
         ))}
       </ul>
       <p className="ruled flex items-center gap-2.5 py-3">
-        <span aria-hidden="true" className="h-4 w-px shrink-0 bg-ink" />
+        <span aria-hidden="true" className="h-4 w-0.5 shrink-0 bg-info" />
         <span>
           Typical price here: <span className="num font-medium">{money(tip.typical_price)}</span> for a {tip.item}
         </span>

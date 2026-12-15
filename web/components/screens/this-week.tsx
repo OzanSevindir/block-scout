@@ -20,7 +20,7 @@ export function ThisWeekScreen({ report, screens, live = false }: ScreenProps) {
           <ol className="mb-8 border-b border-rule">
             {week.captions.map((c, i) => (
               <li key={c.title} className="ruled grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline gap-x-3 py-3 lg:grid-cols-[2.25rem_minmax(0,1fr)_minmax(0,1fr)]">
-                <span className="figure text-ink-muted">
+                <span className="num text-ink-muted">
                   <span className="sr-only">Move </span>
                   {i + 1}
                 </span>

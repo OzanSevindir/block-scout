@@ -11,7 +11,9 @@ import { buttonPrimary, buttonSecondary, Sheet } from "@/components/core/states"
 import { IconTile, SIGNALS, StatusChip, VerdictPill, type Signal } from "@/components/core/status";
 import { BetaTag } from "@/components/live/beta";
 import { ComboSpecimen } from "./specimens";
-import { BREAKPOINTS, CHART_HUES, COBALT, contrast, MAP_LIGHT_FROM, MAP_STEPS, MOTION, RADII, ROLES, SHADOWS, SPACING, SURFACES, TEXT, TYPE_SCALE, VALUES, VOICE, type Swatch } from "./tokens";
+import { BREAKPOINTS, CHART_HUES, COBALT, contrast, HEAT_LIGHT_FROM, HEAT_STEPS, MAP_LIGHT_FROM, MAP_STEPS, MARKS, MOTION, PADDING, RADII, ROLES, SHADOWS, SPACING, SURFACES, TEXT, TYPE_SCALE, VALUES, VOICE, type Swatch } from "./tokens";
+import { ListRow, ListRows } from "@/components/core/list-row";
+import { EdgeMark, RankBadge, ShopMark } from "@/components/market/markers";
 
 function Block({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
   return (
@@ -31,7 +33,7 @@ function Row({ swatch }: { swatch: Swatch }) {
       <span aria-hidden="true" className="h-12 w-14 rounded-control border border-border" style={{ background: `var(${swatch.token})` }} />
       <div className="min-w-0">
         <p>
-          <span className="font-medium text-strong">{swatch.name}</span> <span className="figure text-small text-muted">{swatch.value}</span>
+          <span className="font-medium text-strong">{swatch.name}</span> <span className="num text-small text-muted">{swatch.value}</span>
         </p>
         <p className="text-small text-muted">{swatch.use}</p>
         {swatch.on ? (
@@ -40,7 +42,7 @@ function Row({ swatch }: { swatch: Swatch }) {
             {swatch.kind ? ` (${FLOOR[swatch.kind]})` : null}
           </p>
         ) : null}
-        <p className="figure text-small text-muted">{swatch.token}</p>
+        <p className="num text-small text-muted">{swatch.token}</p>
       </div>
     </li>
   );
@@ -73,15 +75,6 @@ const STATUSES: { group: string; items: { signal: Signal; word: string }[] }[] =
 ];
 
 const ROLE_WORD = { good: "Good", careful: "Careful", risk: "Risk", neutral: "Neutral", info: "Info", idea: "Claude’s idea" } as const;
-
-function Shape({ shape, token, filled }: { shape: (typeof CHART_HUES)[number]["shape"]; token: string; filled: boolean }) {
-  const paint = filled ? { fill: `var(${token})`, stroke: `var(${token})` } : { fill: "none", stroke: `var(${token})` };
-  return (
-    <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true" strokeWidth={2} strokeLinejoin="round" {...paint}>
-      {shape === "circle" ? <circle cx="12" cy="12" r="8" /> : shape === "square" ? <rect x="4.5" y="4.5" width="15" height="15" rx="1" /> : shape === "triangle" ? <path d="M12 3.5 21 19.5H3Z" /> : <path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" />}
-    </svg>
-  );
-}
 
 export function TokenGallery({ report }: { report: ReportView }) {
   return (
@@ -121,15 +114,15 @@ export function TokenGallery({ report }: { report: ReportView }) {
                   <tr key={r.id} className="ruled align-top">
                     <th scope="row" className="px-3 py-3 font-medium text-strong">
                       {r.name}
-                      <span className="figure block font-normal text-muted">{VALUES[`--${r.id}`]}</span>
+                      <span className="num block font-normal text-muted">{VALUES[`--${r.id}`]}</span>
                     </th>
                     <td className="px-3 py-3">
                       <StatusChip signal={sample}>{r.name}</StatusChip>
                     </td>
-                    <td className="figure px-3 py-3">{contrast(`--${r.id}`, `--${r.id}-tint`)}</td>
-                    <td className="figure px-3 py-3">{contrast(`--${r.id}-edge`, `--${r.id}-tint`)}</td>
-                    <td className="figure px-3 py-3">{contrast(`--${r.id}`, "--page")}</td>
-                    <td className="figure px-3 py-3">{r.solid ? contrast("--on-solid", `--${r.id}`) : "none"}</td>
+                    <td className="num px-3 py-3">{contrast(`--${r.id}`, `--${r.id}-tint`)}</td>
+                    <td className="num px-3 py-3">{contrast(`--${r.id}-edge`, `--${r.id}-tint`)}</td>
+                    <td className="num px-3 py-3">{contrast(`--${r.id}`, "--page")}</td>
+                    <td className="num px-3 py-3">{r.solid ? contrast("--on-solid", `--${r.id}`) : "none"}</td>
                     <td className="px-3 py-3 text-muted">{r.use}</td>
                   </tr>
                 );
@@ -247,13 +240,21 @@ export function TokenGallery({ report }: { report: ReportView }) {
             </li>
           ))}
         </ul>
-        <a href="#cards" className="card card-press mt-6 block max-w-prose p-4">
-          <span className="block font-medium text-strong">A card you press as a whole</span>
-          <span className="block text-small text-muted">Point at it: the edge turns to the strong border and the shadow steps up to sm.</span>
-        </a>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <a href="#cards" className="card card-press card-pad block">
+            <span className="block font-medium text-strong">A card you press as a whole</span>
+            <span className="block text-small text-muted">Point at it: the edge turns to the strong border, it lifts two pixels and the shadow steps up to sm.</span>
+          </a>
+          <div className="card card-pad picked">
+            <span className="flex items-center gap-2 font-medium text-strong">
+              <RankBadge rank={2} picked />A selected card
+            </span>
+            <span className="block text-small text-muted">Selected means a border, never a fill: two pixels of cobalt drawn inside the card, so nothing moves, and a solid cobalt badge. No other card has a coloured border.</span>
+          </div>
+        </div>
       </Block>
 
-      <Block id="type" title="Type" lead="Funnel Display at 500 for headings, Funnel Sans for everything read, DM Mono for stand-alone figures. Nothing under 14 pixels.">
+      <Block id="type" title="Type" lead="Funnel Display at 500 for headings, Funnel Sans for everything read, figures included: one face for figures, tabular, and no mono. Nothing under 14 pixels.">
         <ul>
           {TYPE_SCALE.map((t) => (
             <li key={t.role} className="ruled grid gap-x-6 gap-y-1 py-3 md:grid-cols-[16rem_minmax(0,1fr)]">
@@ -272,7 +273,7 @@ export function TokenGallery({ report }: { report: ReportView }) {
           {SPACING.map((s) => (
             <li key={s} className="flex flex-col items-start gap-2">
               <span aria-hidden="true" className="h-4 rounded-mark bg-cobalt" style={{ width: s }} />
-              <span className="figure text-small text-muted">{s}</span>
+              <span className="num text-small text-muted">{s}</span>
             </li>
           ))}
         </ul>
@@ -281,53 +282,118 @@ export function TokenGallery({ report }: { report: ReportView }) {
             <li key={r.name}>
               <span aria-hidden="true" className={`block h-16 border border-border-strong bg-surface-subtle ${r.cls} ${r.name === "Full" ? "w-16" : "w-full"}`} />
               <p className="mt-2 font-medium text-strong">
-                {r.name} <span className="figure text-small font-normal text-muted">{r.value}</span>
+                {r.name} <span className="num text-small font-normal text-muted">{r.value}</span>
               </p>
               <p className="text-small text-muted">{r.use}</p>
             </li>
           ))}
         </ul>
+        <div className="mt-8 overflow-x-auto" tabIndex={0} role="group" aria-label="Padding by screen size, scrolls sideways">
+          <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-left text-small">
+            <caption className="pb-2 text-left text-muted">Padding grows with the screen. A row is one unit tall to two wide. Components use these tokens, never a value of their own.</caption>
+            <thead>
+              <tr>
+                {["Token", "Used for", "Phone, under 640", "Tablet, 640 to 1279", "Laptop, 1280 and up"].map((h, i) => (
+                  <th key={h} scope="col" className={`border-b border-border bg-surface-subtle px-cell py-2 font-medium text-muted first:pl-row-x last:pr-row-x ${i > 1 ? "text-right" : ""}`}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {PADDING.map((p, i) => (
+                <tr key={p.token} className={i % 2 === 1 ? "bg-surface-subtle" : undefined}>
+                  <th scope="row" className="py-row-y pr-cell pl-row-x font-medium whitespace-nowrap text-strong">{p.token}</th>
+                  <td className="px-cell py-row-y text-muted">{p.use}</td>
+                  <td className="num px-cell py-row-y text-right">{p.phone}</td>
+                  <td className="num px-cell py-row-y text-right">{p.tablet}</td>
+                  <td className="num py-row-y pr-row-x pl-cell text-right">{p.laptop}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="card card-rows mt-8 max-w-prose">
+          <p className="mb-3 font-medium text-strong">ListRow: one row for every list</p>
+          <ListRows>
+            <ListRow lead={<RankBadge rank={1} />} title="A leading badge, icon or marker" line="A title, then one muted line" value={<span className="num font-medium text-strong">4.5</span>} />
+            <ListRow lead={<ShopMark group="strong_popular" kind="read" />} title="A trailing value, right aligned" line="A hairline between rows; padding from --row-y and --row-x" value={<span className="num font-medium text-strong">1,201</span>} />
+            <ListRow picked lead={<RankBadge rank={2} picked />} title="A selected row" line="The same two-pixel cobalt ring, inside the row" value={<span className="num font-medium text-strong">7 of 10</span>} />
+          </ListRows>
+        </div>
         <ul className="mt-8">
           {BREAKPOINTS.map((b) => (
             <li key={b.name} className="ruled grid grid-cols-[6rem_6rem_minmax(0,1fr)] gap-x-4 py-2 text-small">
               <span className="font-medium text-strong">{b.name}</span>
-              <span className="figure text-muted">{b.value}</span>
+              <span className="num text-muted">{b.value}</span>
               <span className="text-muted">{b.use}</span>
             </li>
           ))}
         </ul>
       </Block>
 
-      <Block id="map" title="The map scale and the chart hues" lead="Five teal steps, low to high, and a rank badge on every shape so the order is a number as well as a colour. Four chart hues, each with its own shape: filled is measured, outlined is estimated.">
+      <Block id="marks" title="Colour by meaning" lead="Black is for text only. A bar, a meter, a mark or an icon takes the colour of what it means and keeps a second cue: a direction, a shape, a count or a word. Marks sit on white, where each holds 3:1; the track behind a bar is a one-pixel outline, never a grey fill.">
+        <ul className="grid gap-x-8 sm:grid-cols-2">
+          {MARKS.map((m) => (
+            <li key={m.token} className="ruled grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 py-3">
+              <span aria-hidden="true" className="h-2.5 rounded-mark border border-border">
+                <span className="block h-full w-2/3 rounded-mark" style={{ background: `var(${m.token})` }} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-medium text-strong">
+                  {m.name} <span className="num text-small font-normal text-muted">{VALUES[m.token]} · {contrast(m.token, "--page")} on white</span>
+                </span>
+                <span className="block text-small text-muted">{m.means}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block id="map" title="The map scale, the heat steps and the chart hues" lead="Five teal steps for a score on the map, low to high, with a rank badge on every shape so the order is a number as well as a colour. Six heat steps for busy hours. Four chart hues, each with its own shape: filled means reviews read, a ring means listed only.">
         <ol className="grid grid-cols-5 gap-2">
           {MAP_STEPS.map((token, i) => (
             <li key={token} className="relative flex h-24 items-end rounded-chip border border-border p-2" style={{ background: `var(${token})` }}>
               {/* the best score is the darkest step and rank 1 */}
-              <span className="absolute top-2 right-2 inline-flex size-7 items-center justify-center rounded-full border border-border bg-page text-small font-medium text-strong shadow-xs">
-                <span className="num">{MAP_STEPS.length - i}</span>
-              </span>
-              <span className={`figure text-small ${i + 1 >= MAP_LIGHT_FROM ? "text-on-solid" : "text-strong"}`}>{VALUES[token]}</span>
+              <RankBadge rank={MAP_STEPS.length - i} className="absolute top-2 right-2" />
+              <span className={`num text-small ${i + 1 >= MAP_LIGHT_FROM ? "text-on-solid" : "text-strong"}`}>{VALUES[token]}</span>
             </li>
           ))}
         </ol>
         <p className="mt-2 text-small text-muted">
-          Text on a step: strong text on the first three ({contrast("--text-strong", "--map-3")} on the third), white on the last two ({contrast("--on-solid", "--map-4")} on the fourth).
+          Text on a step: strong text on the first three ({contrast("--text-strong", "--map-3")} on the third), white on the last two ({contrast("--on-solid", "--map-4")} on the fourth). On the street map the steps are laid at 70% and parted by white lines.
+        </p>
+        <ol className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {HEAT_STEPS.map((h, i) => (
+            <li key={h.token} className="relative flex h-20 flex-col justify-end rounded-chip p-2 edge-in" style={{ background: `var(${h.token})` }}>
+              {/* the few-shops dot: strong text on the first four steps, white on the last two */}
+              <span aria-hidden="true" className={`absolute top-2 right-2 size-1.5 rounded-full ${i + 1 >= HEAT_LIGHT_FROM ? "bg-on-solid" : "bg-strong"}`} />
+              <span className={`text-small font-medium ${i + 1 >= HEAT_LIGHT_FROM ? "text-on-solid" : "text-strong"}`}>{h.word}</span>
+              <span className={`num text-small ${i + 1 >= HEAT_LIGHT_FROM ? "text-on-solid" : "text-strong"}`}>{VALUES[h.token]}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-2 text-small text-muted">
+          Busy hours, very quiet to busiest, in the families of Good, Careful and Risk. Lightness falls at every step, so the order holds in greyscale; every cell keeps a one-pixel edge, and the picked cell takes a white ring inside a strong ring.
         </p>
         <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           {CHART_HUES.map((h) => (
             <li key={h.token} className="ruled flex items-center gap-3 py-3">
-              <Shape shape={h.shape} token={h.token} filled />
-              <Shape shape={h.shape} token={h.token} filled={false} />
+              <ShopMark group={h.group} kind="read" />
+              <ShopMark group={h.group} kind="listed" />
               <span className="min-w-0">
                 <span className="block font-medium text-strong">
                   {h.name}, {h.shape}
                 </span>
-                <span className="figure block text-small text-muted">
+                <span className="block text-small text-muted">{h.means}</span>
+                <span className="num block text-small text-muted">
                   {VALUES[h.token]} · {contrast(h.token, "--page")}
                 </span>
               </span>
             </li>
           ))}
+        </ul>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-small text-muted">
+          <li className="inline-flex items-center gap-2"><ShopMark kind="nearby" />Just outside the area: neutral, a dashed ring</li>
+          <li className="inline-flex items-center gap-2"><EdgeMark />The area’s edge: dashed cobalt on a white casing</li>
         </ul>
       </Block>
 
@@ -336,7 +402,7 @@ export function TokenGallery({ report }: { report: ReportView }) {
           {MOTION.map((m) => (
             <li key={m.name} className="ruled grid grid-cols-[6rem_6rem_minmax(0,1fr)] gap-x-4 py-2 text-small">
               <span className="font-medium text-strong">{m.name}</span>
-              <span className="figure text-muted">{m.value}</span>
+              <span className="num text-muted">{m.value}</span>
               <span className="text-muted">{m.use}</span>
             </li>
           ))}

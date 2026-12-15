@@ -103,8 +103,10 @@ FOCUS_JS = """
 () => {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
-  const s = getComputedStyle(el);
-  const ring = (parseFloat(s.outlineWidth) > 0 && s.outlineStyle !== 'none') || (s.boxShadow && s.boxShadow !== 'none');
+  // a control may hand its ring to the row it stands for (a table row that is pressed as a whole): the row's counts
+  const drawn = (x) => { const s = getComputedStyle(x); return (parseFloat(s.outlineWidth) > 0 && s.outlineStyle !== 'none') || (s.boxShadow && s.boxShadow !== 'none'); };
+  const row = el.closest('tr');
+  const ring = drawn(el) || (row && parseFloat(getComputedStyle(row).outlineWidth) > 0 && getComputedStyle(row).outlineStyle !== 'none');
   const r = el.getBoundingClientRect();
   return { ring: Boolean(ring), tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.textContent || el.id || '').trim().slice(0, 40),
            seen: r.width > 0 && r.height > 0, key: el.tagName + '|' + (el.id || '') + '|' + Math.round(r.top + scrollY) + '|' + Math.round(r.left) };

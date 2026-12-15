@@ -5,6 +5,7 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import type { DataSource, Proof, SourceLink } from "@/lib/report";
 import { cx, dayLabel } from "@/lib/format";
 import { HowSureChip } from "@/components/core/how-sure-chip";
+import { ListRow, ListRows } from "@/components/core/list-row";
 import { QuoteCard } from "@/components/core/quote-card";
 import { EmptyState, ErrorState, SkeletonBlock, type StateProps } from "@/components/core/states";
 
@@ -31,26 +32,31 @@ export function SourceList({
       </EmptyState>
     );
   return (
-    <ul className={cx("min-w-0", className)}>
+    <ListRows className={cx("min-w-0", className)}>
       {sources.map((s, i) => {
         const title = "title" in s ? s.title : s.name;
         const fetched = "fetched_at" in s ? dayLabel(s.fetched_at) : null;
         return (
-          <li key={`${title}-${i}`} className="ruled">
-            {s.url ? (
-              <a href={s.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 min-w-0 items-center gap-1.5 py-1.5 [overflow-wrap:anywhere]">
-                {title}
-                <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 text-ink-muted" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ) : (
-              <span className="block min-w-0 py-2.5 [overflow-wrap:anywhere]">{title}</span>
-            )}
-            {fetched ? <span className="-mt-1.5 block pb-2 text-small text-ink-faint">Fetched {fetched}</span> : null}
-          </li>
+          // the link is the row's own height, so the row adds none
+          <ListRow
+            key={`${title}-${i}`}
+            className="py-0"
+            title={
+              s.url ? (
+                <a href={s.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 min-w-0 items-center gap-1.5 py-1.5 font-normal [overflow-wrap:anywhere]">
+                  {title}
+                  <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : (
+                <span className="block min-w-0 py-2.5 font-normal text-text [overflow-wrap:anywhere]">{title}</span>
+              )
+            }
+            line={fetched ? <span className="-mt-1.5 block pb-2">Fetched {fetched}</span> : undefined}
+          />
         );
       })}
-    </ul>
+    </ListRows>
   );
 }
 
@@ -73,7 +79,7 @@ export function Disclosure({
     <details id={id} open={defaultOpen} className={cx("group ruled min-w-0", className)}>
       <summary className="flex min-h-11 cursor-pointer scroll-mb-24 list-none items-center justify-between gap-3 py-2 font-medium lg:scroll-mb-0 [&::-webkit-details-marker]:hidden">
         <span className="link">{label}</span>
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-ink-muted transition-transform duration-(--duration-base) ease-expo group-open:rotate-180" />
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted transition-transform duration-(--duration-base) ease-expo group-open:rotate-180" />
       </summary>
       <div className="drawer-body pb-2">{children}</div>
     </details>
@@ -86,7 +92,7 @@ export function ProofBody({ proof }: { proof: Proof }) {
   const firstRange = proof.counts[0]?.range?.text ?? null;
   return (
     <>
-            <p className="text-ink-muted">{proof.summary}</p>
+            <p className="text-muted">{proof.summary}</p>
             {proof.how_sure ? (
               <div className="mt-3">
                 <HowSureChip sure={proof.how_sure} range={firstRange} />
@@ -96,8 +102,8 @@ export function ProofBody({ proof }: { proof: Proof }) {
               <ul className="mt-3">
                 {proof.counts.map((c) => (
                   <li key={c.text} className="ruled py-2.5">
-                    <span className={c.raw ? "text-ink-muted" : ""}>{c.text}.</span>
-                    {c.range ? <span className="text-ink-muted"> {c.range.text}</span> : null}
+                    <span className={c.raw ? "text-muted" : ""}>{c.text}.</span>
+                    {c.range ? <span className="text-muted"> {c.range.text}</span> : null}
                   </li>
                 ))}
               </ul>

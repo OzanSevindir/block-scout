@@ -10,7 +10,7 @@ import { RotateCcw } from "lucide-react";
 import type { MoneyCheck as Check, MoneyInput } from "@/lib/report";
 import { moneyCheck, type MoneyOutputs } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
-import { Mono } from "@/components/core/figures";
+import { Num } from "@/components/core/figures";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { buttonSecondary, EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
 import { useKeptRent } from "@/components/plan/kept-rent";
@@ -115,7 +115,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                       <span className="sr-only">, in {UNIT_WORDS[i.unit] ?? i.unit.replace(/_/g, " ")}</span>
                     </label>
                     <div className="flex items-center gap-1.5">
-                      {u.before ? <span aria-hidden="true" className="figure text-ink-muted">{u.before}</span> : null}
+                      {u.before ? <span aria-hidden="true" className="num text-ink-muted">{u.before}</span> : null}
                       <input
                         id={`money-${i.id}`}
                         type="number"
@@ -129,7 +129,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         aria-describedby={`money-${i.id}-note`}
                         onChange={(e) => setText((t) => ({ ...t, [i.id]: e.target.value }))}
                         className={cx(
-                          "figure h-11 w-28 scroll-mb-24 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint read-only:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
+                          "num h-11 w-28 scroll-mb-24 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint read-only:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
                           bad ? "border-complaint" : yours && empty ? "border-dashed border-cobalt" : "border-rule-control",
                         )}
                       />
@@ -223,7 +223,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         needsRent ? "Add your rent" : "Not known"
                       ) : (
                         <>
-                          <Mono className="font-medium">{shown(o.unit, v as number)[0]}</Mono>
+                          <Num className="font-medium">{shown(o.unit, v as number)[0]}</Num>
                           {shown(o.unit, v as number)[1] ? <span className="text-ink-muted"> {shown(o.unit, v as number)[1]}</span> : null}
                         </>
                       )}
@@ -252,11 +252,11 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                       return (
                         <tr key={w.price_change} className={cx("ruled", now && "font-medium")}>
                           <th scope="row" className={cx("py-2.5 pr-4", now ? "font-medium" : "font-normal")}>
-                            <span className="figure">{money(w.drink_price)}</span>
+                            <span className="num">{money(w.drink_price)}</span>
                             {now ? <span className="block text-small font-normal text-ink-muted">your price</span> : null}
                           </th>
-                          <td className="figure py-2.5 pr-4 text-right">{money(w.margin_per_drink)}</td>
-                          <td className="py-2.5 text-right">{drinks === null ? <span className="text-ink-muted">Not known</span> : <span className="figure">{count(drinks)}</span>}</td>
+                          <td className="num py-2.5 pr-4 text-right">{money(w.margin_per_drink)}</td>
+                          <td className="py-2.5 text-right">{drinks === null ? <span className="text-ink-muted">Not known</span> : <span className="num">{count(drinks)}</span>}</td>
                         </tr>
                       );
                     })}
@@ -291,7 +291,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         "Not known"
                       ) : (
                         <>
-                          <Mono className="font-medium">{shown(o.unit, v as number)[0]}</Mono>
+                          <Num className="font-medium">{shown(o.unit, v as number)[0]}</Num>
                           {shown(o.unit, v as number)[1] ? <span className="text-ink-muted"> {shown(o.unit, v as number)[1]}</span> : null}
                         </>
                       )}

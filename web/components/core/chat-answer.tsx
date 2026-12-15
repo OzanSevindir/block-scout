@@ -1,7 +1,8 @@
 // The answer as a short conversation: your question in a cobalt bubble, and Block Scout's answer in a white card.
 // The answer is the verdict as a pill, each condition once as a row (do it, or test it first), how sure we are
-// and the way to the proof. Home shows it in a chat window; Summary shows it at full width with each
-// condition's facts. Everything is in the server's HTML: the arrival is the stylesheet's (globals.css).
+// and the way to the proof. Home shows it in a chat window; Summary shows the same answer at full width. The
+// numbers, the evidence and the proof belong to the reason cards below it, so nothing is said twice.
+// Everything is in the server's HTML: the arrival is the stylesheet's (globals.css).
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -12,7 +13,6 @@ import { SureMeter } from "@/components/core/chips";
 import { Figures } from "@/components/core/figures";
 import { stateView, type StateProps } from "@/components/core/states";
 import { IconTile, roleText, SIGNALS, VerdictPill } from "@/components/core/status";
-import { FactChip } from "@/components/core/verdict-card";
 
 export type ChatView = Pick<ReportView, "question" | "verdict" | "verdict_clauses" | "confidence_level" | "confidence_label" | "confidence_reason">;
 
@@ -20,7 +20,6 @@ export function ChatAnswer({
   view,
   proofHref,
   questionAs: Question = "p",
-  facts = false,
   framed = false,
   id,
   status = "ready",
@@ -32,8 +31,6 @@ export function ChatAnswer({
   proofHref?: string;
   /** "h1" on Summary, where your question is the page's heading. */
   questionAs?: "h1" | "p";
-  /** The facts under each condition (Summary). Home shows the conditions alone. */
-  facts?: boolean;
   /** In a chat window: a panel of its own (Home). */
   framed?: boolean;
   id?: string;
@@ -76,28 +73,11 @@ export function ChatAnswer({
           {view.verdict_clauses.map((clause) => {
             const signal = SIGNALS.stance[clause.stance];
             return (
-              <li
-                key={clause.text}
-                className={cx(
-                  "ruled grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-3",
-                  facts ? "lg:grid-cols-[auto_minmax(0,16rem)_minmax(0,1fr)_auto] lg:gap-x-6" : "sm:grid-cols-[auto_minmax(0,1fr)_auto]",
-                )}
-              >
-                <IconTile signal={signal} className={facts ? "lg:self-center" : "sm:self-center"} />
+              <li key={clause.text} className="ruled grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+                <IconTile signal={signal} className="sm:self-center" />
                 <p className="min-w-0 self-center text-lead font-medium text-strong [overflow-wrap:anywhere]">{sentenceCase(clause.text)}</p>
-                {/* the stance word comes right after the condition, to the eye and to a screen reader; from a laptop up it sits at the row's end */}
-                <p className={cx("col-start-2 text-small font-medium whitespace-nowrap", facts ? "lg:col-start-4 lg:row-start-1 lg:self-center" : "sm:col-start-3 sm:self-center", roleText(signal.role))}>
-                  {clause.stance_label}
-                </p>
-                {facts ? (
-                  <ul className="col-start-2 mt-1 grid gap-1.5 lg:col-start-3 lg:row-start-1 lg:mt-0 lg:self-center">
-                    {clause.facts.map((f) => (
-                      <li key={f.id}>
-                        <FactChip fact={f} />
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                {/* the stance word comes right after the condition, to the eye and to a screen reader; from a tablet up it sits at the row's end */}
+                <p className={cx("col-start-2 text-small font-medium whitespace-nowrap sm:col-start-3 sm:self-center", roleText(signal.role))}>{clause.stance_label}</p>
               </li>
             );
           })}

@@ -74,7 +74,7 @@ class StatusSetTest(unittest.TestCase):
         "quiet": ("neutral", "CircleDashed"),
         "holds": ("good", "Check"), "mixed": ("careful", "Scale"), "doesnt_hold": ("risk", "X"),
         "pro": ("good", "Heart"), "con": ("risk", "MessageCircle"), "wish": ("info", "Lightbulb"),
-        "idea": ("idea", "Sparkles"), "sample": ("info", "Info"),
+        "best_fit": ("good", "BadgeCheck"), "idea": ("idea", "Sparkles"), "sample": ("info", "Info"),
     }
     DASHED = {"no_clear_link", "quiet"}
 

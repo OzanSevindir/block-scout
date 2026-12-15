@@ -31,9 +31,9 @@ export function StatChip({
   const unknown = value === null || status === "empty" || status === "error";
   return (
     <span className={cx("inline-flex max-w-full min-w-0 items-center gap-1.5 align-middle", className)}>
-      {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 text-ink-muted" strokeWidth={1.75} /> : null}
+      {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 text-muted" strokeWidth={1.75} /> : null}
       {unknown ? (
-        <span className="text-ink-muted">{status === "error" ? "Could not load" : "Not known"}</span>
+        <span className="text-muted">{status === "error" ? "Could not load" : "Not known"}</span>
       ) : (
         <span className="min-w-0 [overflow-wrap:anywhere]">
           {typeof value === "string" ? <Figures text={value} /> : <span className="num font-medium">{value}</span>}
@@ -55,14 +55,14 @@ const SURE_STEPS = { strong: 3, fair: 2, thin: 1 } as const;
 export type Level = keyof typeof SURE_STEPS;
 
 /** Three bars: all filled is Strong, two is Fair, one is Thin. The word says the same. A bar not reached is an
- *  outline, so the meter always reads as "of three". Neutral: how sure is not good or bad news. */
+ *  outline, so the meter always reads as "of three". Info: how sure is a fact about the count, not good or bad news. */
 export function SureMeter({ level }: { level: Level }) {
   return (
     <span aria-hidden="true" className="sure-meter inline-flex items-end gap-0.5">
       {[1, 2, 3].map((step) => (
         <span
           key={step}
-          className={cx("w-1.5 rounded-mark", step <= SURE_STEPS[level] ? "bg-neutral" : "edge-in")}
+          className={cx("w-1.5 rounded-mark", step <= SURE_STEPS[level] ? "bg-info-edge" : "edge-in")}
           style={{ height: 4 + step * 3 }}
         />
       ))}

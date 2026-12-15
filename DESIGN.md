@@ -38,6 +38,12 @@ colors:
   map-3: "#3fae9f"
   map-4: "#0f7f73"
   map-5: "#0b4f49"
+  heat-1: "#86efac"
+  heat-2: "#facc15"
+  heat-3: "#f59e0b"
+  heat-4: "#ea580c"
+  heat-5: "#dc2626"
+  heat-6: "#991b1b"
   chart-you: "#1f2de6"
   chart-vermilion: "#c2410c"
   chart-green: "#00735c"
@@ -101,11 +107,10 @@ typography:
     fontWeight: 500
     lineHeight: 1.43
   figure:
-    fontFamily: "DM Mono, ui-monospace, Menlo, Consolas, monospace"
+    fontFamily: "Funnel Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
-    letterSpacing: "-0.01em"
     fontFeature: "tnum"
 rounded:
   mark: "2px"
@@ -257,7 +262,8 @@ more.
 - **Cobalt** (#1f2de6) means you: your question, your shop in every chart, buttons, links, the focus ring, the text
   caret, the selection. 8.2:1 on the page; white on it is 8.2:1.
 - **Cobalt, deep** (#1722b8): the accent under the pointer or the finger.
-- **Cobalt wash** (#eef0ff): what you picked.
+- **Cobalt wash** (#eef0ff): small things only, such as a hovered menu item or a pin's fill. Never behind a
+  paragraph or a whole card: what you picked is shown by a border (see The Border Rule).
 
 ### Status roles
 
@@ -287,17 +293,62 @@ Every signal has one role and one icon, set in `web/components/core/status.tsx` 
 - **A tested hunch**: Holds, Good, check; Mixed, Careful, scale; Does not hold, Risk, cross.
 - **A review excerpt**: Praise, Good, heart; A complaint, Risk, speech bubble; A wish, Info, lightbulb.
 - **Claude's idea**: violet, sparkles. **The sample banner**: Info, the info mark.
-- **How sure** keeps its three-bar meter, in Neutral: Strong, Fair, Thin. It is not good or bad news.
+- **The best fit** (Where to open): Good, badge-check.
+- **How sure** keeps its three-bar meter: Strong, Fair, Thin. It is not good or bad news, so its filled bars are
+  Info and its empty bars are outlines.
+
+### Colour by meaning
+
+Black (text-strong) is for text only. Every bar, meter, mark and icon takes the colour of what it means and keeps
+a second cue: a direction, a shape, a count or a word. A mark sits on white, where each holds 3:1, and a role's
+mark colour is its edge colour. The track behind a bar is a one-pixel #e4e7ec outline, never a grey fill (amber
+on #f1f5f9 is only 2.91:1).
+
+| Meaning | Mark | Text | Mark on white |
+|---|---|---|---|
+| Better than average; good news | Good #16a34a | #15803d | 3.30:1 |
+| Below average; watch | Careful #d97706 | #b45309 | 3.19:1 |
+| Bad news | Risk #dc2626 | #b91c1c | 4.83:1 |
+| A fact with no good or bad in it: a share, a count, another shop's price, how sure, how steady | Info #0284c7 | #0369a1 | 4.10:1 |
+| Low stakes; an empty mark's outline | Neutral #7d8799 | #475569 | 3.62:1 |
+| You and your pick | Cobalt #1f2de6 | #1f2de6 | 8.15:1 |
+| Claude | Violet #8b5cf6 | #6d28d9 | 4.23:1 |
+| Public data and maps | Teal #0f7f73 | #0b4f49 | 4.88:1 |
+
+- **Group bars** (Where to open: People, Competition, Room to stand out): above the average a Good bar to the
+  right of the line, below it a Careful bar to the left. The direction keeps the meaning without colour.
+- **Rank steadiness** (ten marks) and **the how-sure meter**: filled marks in Info, empty marks as #7d8799
+  outlines.
+- **Stars at stake**: each bar in its group's role (Win here Good, Must match Careful, Low stakes Neutral), the
+  likely-range bracket in the role's text colour; a range that reaches zero is hatched and dashed.
+- **Who comes** and **the price bars**: Info; your own price is cobalt.
+- **How a report is made**: code steps in Info, Claude's steps in violet, the sources in teal (a #ccebe6 tile, a
+  #0b4f49 globe), the report in cobalt. The tag takes its step's text colour; the cards' borders stay neutral.
 
 ### Charts and the map
 
-- **Categories**: a colour-blind-safe set after Okabe and Ito, each with its own shape: vermilion #c2410c (circle),
-  bluish green #00735c (square), ochre #a16207 (triangle), sky #2f7fb5 (diamond). Filled is measured, outlined is
-  estimated. Cobalt is never a category: it is you.
-- **Rest** (#7d8799): every bar that is not the point of the chart.
+- **Categories**: a colour-blind-safe set after Okabe and Ito. Each group of shops has one hue and one shape:
+  popular and well rated, bluish green #00735c, a circle; well rated, less known, sky #2f7fb5, a square; well
+  known, rated below typical, vermilion #c2410c, a triangle; less known, rated below typical, ochre #a16207, a
+  diamond. Filled means reviews read, a ring means listed only. A shop just outside the area is Neutral with a
+  dashed ring. Cobalt is never a category: it is you.
 - **The map scale**: five teal steps, #ccebe6, #8fd3c8, #3fae9f, #0f7f73, #0b4f49, low to high. A shape always
-  carries its rank as a number too; dark text sits on the first three steps, white on the last two. (The
-  busy-hours strip still draws six steps until D2: the five, with one mixed between the third and fourth.)
+  carries its rank as a badge too; dark text sits on the first three steps, white on the last two.
+- **Busy hours**: six heat steps, very quiet to busiest: #86efac, #facc15, #f59e0b, #ea580c, #dc2626, #991b1b
+  (`--heat-1` to `--heat-6`), in the families of Good, Careful and Risk. Lightness falls at every step (L* 87,
+  84, 72, 57, 48, 33), so the order survives greyscale, and neighbouring steps stay apart for the three common
+  kinds of colour blindness. The six words (Very quiet to Busiest) are always shown, and the legend shows all six
+  swatches. A cell keeps a one-pixel edge, so the first step shows on white. The few-shops dot is strong text on
+  steps 1 to 4 and white on 5 and 6. The picked cell takes two pixels of white inside two of strong text (cobalt
+  on red is only 1.7:1).
+- **The street map**: OpenFreeMap's Liberty style (green parks, blue water, coloured roads), with its own pins,
+  shop names and 3D buildings hidden, so the only pins are ours; streets, parks and neighborhoods keep their
+  names. On it every mark has a two-pixel white halo; a shop whose reviews we read is 14 pixels and filled, a
+  listed one 12 pixels, white, with a 2.5-pixel ring. The area's edge is a 2.5-pixel dashed cobalt line on a
+  4-pixel white casing, with 6% cobalt inside. Neighborhood fills are laid at 70% with 1.5-pixel white lines
+  between them; the picked one takes a 2-pixel cobalt outline on a white casing, a neighborhood with too little
+  data is hatched in Neutral, and each ranked one carries a white 24-pixel rank badge. Without tiles the same
+  marks and edge are drawn on #f6f7f9. Each legend shows the real shapes and colours.
 
 ### Named Rules
 
@@ -310,16 +361,24 @@ pattern or the shape still says it.
 **The One Role Rule.** A signal has one role on every screen. Good is never used for decoration, Risk never for
 emphasis.
 
+**The Text Only Rule.** Black is for text. A bar, a meter, a mark or an icon is never text-strong: it takes the
+colour of what it means, and a second cue says the same.
+
+**The Border Rule.** Selected means a border, never a fill. The selected card is white with a two-pixel cobalt
+border, drawn as an inset ring so nothing moves, and its rank badge turns solid cobalt with a white number; a
+selected row is white inside the same ring. Because a coloured border means "selected", no other card has one.
+
 ## Typography
 
 **Display Font:** Funnel Display (with ui-sans-serif, system-ui)
 **Body Font:** Funnel Sans (with ui-sans-serif, system-ui)
-**Figure Font:** DM Mono (with ui-monospace, Menlo, Consolas)
+**Figure Font:** Funnel Sans, with tabular figures. There is no mono face for figures.
 
 A humanist grotesque with a little width in its display cut: plain-spoken, not techy. Headings are Funnel
-Display at weight 500 in the strong text colour, set tight. The mono face is for figures that stand alone: a
-table cell, a big stat, a number in a ring, a field. A figure inside a sentence stays in Funnel Sans with tabular
-figures.
+Display at weight 500 in the strong text colour, set tight. Every figure is Funnel Sans with tabular figures,
+whether it stands in a sentence, a table cell, a big stat or a field. The mono face was dropped: it set "4.5" in
+mono beside "of" in sans, slashed the zeros, and made a comma read as a gap. The one thing still set in the
+system's mono is an API key in its field, which is a string of characters and not a figure.
 
 ### Hierarchy
 
@@ -335,28 +394,50 @@ A fixed rem scale (ratio about 1.25 above body). It does not flex with the viewp
 - **Body** (400, 16/24, measure at most 60ch, about 74 characters of Funnel Sans): everything people read.
 - **Small** (400, 14/20): attributions, notes, legends, chips. The smallest text there is.
 - **Label** (500, 14/20, text-muted): the name of a row. Sentence case, never tracked capitals.
-- **Figure** (DM Mono 400 or 500, tabular; `.figure`, or `Mono` where a thousands comma can occur).
-- **Number in a sentence** (Funnel Sans, tabular figures; `.num`, set by `Figures`).
+- **Figure** (Funnel Sans 400 or 500, tabular; `.num`, set by `Num` or `Figures`). In a table, figures are right
+  aligned under right-aligned heads.
 
 ### Named Rules
 
 **The Fourteen Rule.** Nothing is under 14 pixels.
 
-**The Figures Only Rule.** Mono is for a number that stands alone, with its unit sign. A number inside a
-sentence is never mono: a mono comma opens a gap as wide as a digit ("1 , 201"), so sentences use the text face
-with tabular figures, and `Mono` pulls the comma in where a stand-alone figure has one.
+**The One Face Rule.** A figure is set in the text face with tabular figures, everywhere. No mono.
 
 **The One Eyebrow Rule.** Home's hero has one line above its promise ("Seattle · free sample, no sign-up").
 Nothing else gets a kicker.
 
 ## Layout
 
-A page column 1280 pixels wide at most (`max-w-page`), with 16 pixels of margin on a phone and 24 from 640 up.
+A page column 1280 pixels wide at most (`max-w-page`), with a side margin that grows with the screen (below).
 A phone is one column. A desktop is a full layout, not a stretched phone column: from 1024 up a screen pairs what
 belongs together (the verdict beside the money headline, the map beside the list or the table) and runs short
 cards in a row of three. Running text keeps a measure of 60 to 75 characters whatever the column. Cards sit
-24 pixels apart; sections are 64 to 96 apart. Inside a card the unit is the ruled row: a label column of
-160 pixels beside the value from 640 up, label over value below it.
+24 pixels apart. Inside a card the unit is the row.
+
+- **Padding grows with the screen.** A row is one unit tall to two wide. These are responsive tokens in
+  `globals.css`; a component uses them (`.card-pad`, `.card-rows`, `.section`, `.row`, `py-row-y`, `px-row-x`,
+  `px-cell`, `p-card`) and never a fixed value of its own, and `tests/test_web_tokens.py` checks it.
+
+  | Token | Phone, under 640 | Tablet, 640 to 1279 | Laptop, 1280 and up |
+  |---|---|---|---|
+  | `--row-y` / `--row-x` (a list row; a table row at its outer ends) | 8 / 16 | 12 / 24 | 16 / 32 |
+  | `--cell-gap` (each side, between two table columns) | 8 | 12 | 12 |
+  | `--card-pad` | 16 | 20 | 24 |
+  | `--section-gap` | 48 | 64 | 80 |
+  | `--page-x` (the page's side margin) | 16 | 24 | 32 |
+
+- **ListRow** (`components/core/list-row.tsx`) is the one row for every list: a leading badge, icon or marker; a
+  title; one muted line; a trailing value, right aligned; a one-pixel divider. Rivals, who comes, what each
+  complaint goes with, alerts, sources and the not-ranked list use it. As a card's own child a list reaches the
+  card's two edges (`Sheet rows`), so its heading and its rows share an edge; deeper in a card its rows are flush
+  with the text round them.
+- **Tables** (the compare table first): striped rows (#f6f7f9 on every other row); pointing at a row darkens it
+  to #f1f5f9 and turns its name cobalt, and the whole row is the target for the pointer, a press and the focus
+  ring. Columns stand in groups under a head row ("The shops", "The people") with a one-pixel divider between
+  groups. Figures are right aligned under right-aligned heads. Rank is the rank badge the map uses. The first
+  column stays put while a tablet scrolls the table sideways; from 1280 up nothing scrolls sideways, so the head
+  row stays under the report bar while the page scrolls. Under 640 the table becomes cards: each neighborhood's
+  figures as rows.
 
 - **Spacing scale** (4-pixel base): 4, 8, 12, 16, 24, 32, 48, 64, 96. No arbitrary value: `tests/test_web_tokens.py`
   fails on a bracketed spacing, radius or shadow class. Tight inside a group (4 to 12), a clear
@@ -456,7 +537,7 @@ page, sunk is the subtle surface, ink is the strong text, a rule is the hairline
   street map cannot load, the same outline and dots are drawn plainly and a line says so.
 - **PriceBars**: one bar per posted price, yours in cobalt, a line at the typical price; hatched for a
   delivery app, dashed and left out for another size or drink.
-- **BusyHoursStrip**: a table of weekday by hour in the sequential scale, with a readout in words, a dot on
+- **BusyHoursStrip**: a table of weekday by hour on the six heat steps, with a readout in words, a dot on
   cells that rest on fewer than three shops, and the late check. Each cell is a button at least 24 pixels wide;
   the grid is one tab stop and the arrow keys walk it.
 - **NewArrivals**: license rows with whether our search listed each one.
@@ -476,7 +557,7 @@ page, sunk is the subtle surface, ink is the strong text, a rule is the hairline
 ### Where to open
 
 - **BestFit**, **WeightSliders** (native range inputs in cobalt, re-ranking with `web/lib/rank.ts`),
-  **NeighborhoodMap** (shapes in the sequential scale, hatched when unranked, a cobalt outline on the pick),
+  **NeighborhoodMap** (shapes on the five teal steps with rank badges, hatched when unranked, a cobalt outline on the pick, the legend under the map),
   **CompareTable** (sortable, first column pinned, unknown sinks), **RankStability** (ten marks and a sentence).
 
 ### Live runs
@@ -586,7 +667,7 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
   hatched).
 - **Do** take a signal's role and icon from `SIGNALS`, so it looks the same on every screen.
 - **Do** put text on a tint in text-muted or stronger, or in the role's own text colour.
-- **Do** set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.
+- **Do** set every figure in Funnel Sans with tabular numerals, right aligned in a table.
 - **Do** show an unknown value as "Not known" in muted text with a dashed edge.
 - **Do** keep every text at 14 pixels or more and body copy at most 60ch wide (about 74 characters a line).
 - **Do** give every component a loading skeleton, an empty state that teaches, and an error with "Try again".
@@ -598,7 +679,8 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
 - **Don't** put a framed box inside a card (the chat window is the one room).
 - **Don't** tell a state by colour alone, or use red and green as the only difference between two things.
 - **Don't** type a colour, or a bracketed spacing, radius or shadow value, into a component: use a token.
-- **Don't** set sentences, labels or buttons in the mono face, nor a number inside a sentence.
+- **Don't** use a mono face for anything but an API key in its field.
+- **Don't** colour a bar, a meter or an icon black, fill a bar's track with grey, or show "selected" with a fill.
 - **Don't** track capitals, add a kicker beyond Home's one eyebrow, or number sections that have no order.
 - **Don't** fade sections in on scroll, add an entrance beyond the moments above, or move anything when reduced
   motion is on.

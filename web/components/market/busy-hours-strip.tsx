@@ -1,7 +1,9 @@
 "use client";
 
 // When the area's shops are busy: one row per weekday, one cell per hour.
-// A darker cell is a busier hour, relative to each shop's own peak (never visitor counts).
+// A hotter cell is a busier hour, on six heat steps from very quiet (light green) to busiest (dark red),
+// relative to each shop's own peak (never visitor counts). The steps also darken one by one, so the order holds
+// without colour, and the busiest hour is named in words under the strip.
 // Each cell also knows how many shops are open with data at that hour; a cell that rests on too few
 // shops is dotted, and pointing at any cell reads it out in words. Below a laptop the day and the hour can also
 // be picked from two full-size lists, because a cell is smaller than a fingertip.
@@ -18,7 +20,7 @@ function shortHour(label: string): string {
   return label.replace(" AM", "a").replace(" PM", "p");
 }
 
-/** 0 to 100 -> step 1 to 6 on the sequential scale */
+/** 0 to 100 -> step 1 to 6 on the heat scale */
 export function seqStep(busyness: number): number {
   return Math.min(6, Math.max(1, Math.floor(busyness / (100 / 6)) + 1));
 }
@@ -83,12 +85,12 @@ export function BusyHoursStrip({
   return (
     <Sheet>
       <h3 className="text-h3">{title}</h3>
-      <p className="mt-1 max-w-[60ch] text-ink-muted">
+      <p className="mt-1 max-w-[60ch] text-muted">
         {busy.summary} {busy.note}
       </p>
       {/* a cell is smaller than a fingertip, so below a laptop the same pick is offered as two full-size lists */}
       <div id={pickId} className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2 lg:hidden">
-        <label className="grid gap-1 text-small font-medium text-ink-muted">
+        <label className="grid gap-1 text-small font-medium text-muted">
           Day
           <select
             value={shown.day}
@@ -99,19 +101,19 @@ export function BusyHoursStrip({
               const hour = row.includes(shown.hour) ? shown.hour : row.reduce((a, b) => (Math.abs(b - shown.hour) < Math.abs(a - shown.hour) ? b : a), row[0]);
               if (hour !== undefined) setPicked(`${day}-${hour}`);
             }}
-            className="h-11 min-w-32 cursor-pointer rounded-control border border-rule-control bg-sheet px-3 text-body font-normal text-ink"
+            className="h-11 min-w-32 cursor-pointer rounded-control border border-border-strong bg-page px-3 text-body font-normal text-strong"
           >
             {dayNames.map((d) => (
               <option key={d} value={d}>{d}</option>
             ))}
           </select>
         </label>
-        <label className="grid gap-1 text-small font-medium text-ink-muted">
+        <label className="grid gap-1 text-small font-medium text-muted">
           Hour
           <select
             value={shown.hour}
             onChange={(e) => setPicked(`${shown.day}-${e.target.value}`)}
-            className="h-11 min-w-28 cursor-pointer rounded-control border border-rule-control bg-sheet px-3 text-body font-normal text-ink"
+            className="h-11 min-w-28 cursor-pointer rounded-control border border-border-strong bg-page px-3 text-body font-normal text-strong"
           >
             {hours.filter((h) => has.has(`${shown.day}-${h}`)).map((h) => (
               <option key={h} value={h}>{labelOf.get(h)}</option>
@@ -129,14 +131,14 @@ export function BusyHoursStrip({
         >
           <thead>
             <tr>
-              <th scope="col" className="sticky left-0 z-10 w-12 bg-sheet text-left text-small font-medium text-ink-muted md:w-28">Day</th>
+              <th scope="col" className="sticky left-0 z-10 w-12 bg-page text-left text-small font-medium text-muted md:w-28">Day</th>
               {hours.map((h, i) => (
-                <th key={h} scope="col" className="figure overflow-visible text-left text-small font-normal whitespace-nowrap text-ink-faint">
+                <th key={h} scope="col" className="num overflow-visible text-left text-small font-normal whitespace-nowrap text-muted">
                   <span aria-hidden="true">{i % 3 === 0 ? shortHour(labelOf.get(h) ?? "") : ""}</span>
                   <span className="sr-only">{labelOf.get(h)}</span>
                 </th>
               ))}
-              <th scope="col" className="hidden w-16 pl-3 text-left text-small font-medium text-ink-muted md:table-cell">Peak</th>
+              <th scope="col" className="hidden w-16 pl-3 text-left text-small font-medium text-muted md:table-cell">Peak</th>
             </tr>
           </thead>
           <tbody>
@@ -144,7 +146,7 @@ export function BusyHoursStrip({
               const byHour = new Map(d.hours.map((h) => [h.hour, h]));
               return (
                 <tr key={d.day}>
-                  <th scope="row" className="sticky left-0 z-10 bg-sheet text-left font-normal whitespace-nowrap">
+                  <th scope="row" className="sticky left-0 z-10 bg-page text-left font-normal whitespace-nowrap">
                     <span className="md:hidden">{d.day.slice(0, 3)}</span>
                     <span className="hidden md:inline">{d.day}</span>
                   </th>
@@ -153,7 +155,7 @@ export function BusyHoursStrip({
                     const key = `${d.day}-${h}`;
                     if (!cell)
                       return (
-                        <td key={h} role="gridcell" className="h-7 rounded-mark border border-dashed border-rule-control">
+                        <td key={h} role="gridcell" className="h-7 rounded-mark border border-dashed border-border-strong">
                           <span className="sr-only">No data</span>
                         </td>
                       );
@@ -171,21 +173,22 @@ export function BusyHoursStrip({
                           onKeyDown={(e) => move(e, d.day, h)}
                           aria-label={`${d.day}, ${cell.label}: ${cell.busyness} of 100, ${cell.shops} ${cell.shops === 1 ? "shop" : "shops"} open`}
                           className={cx(
-                            // the inner edge keeps a quiet hour visible on the sheet, and apart from an hour with no data
-                            "relative block h-7 w-full cursor-pointer rounded-mark edge-in focus-visible:outline-offset-1",
-                            shown.key === key && "outline-2 outline-offset-1 outline-cobalt",
+                            // the inner edge keeps a quiet hour visible on white, and apart from an hour with no data.
+                            // Picked: a white ring inside a strong ring, which shows on every step (cobalt on red does not)
+                            "relative block h-7 w-full cursor-pointer rounded-mark focus-visible:outline-offset-1",
+                            shown.key === key ? "cell-picked" : "edge-in",
                           )}
-                          style={{ background: `var(--seq-${step})` }}
+                          style={{ background: `var(--heat-${step})` }}
                         >
                           {thin ? (
-                            <span aria-hidden="true" className="absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full" style={{ background: step > 3 ? "var(--sheet)" : "var(--ink)" }} />
+                            <span aria-hidden="true" className={cx("absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full", step > 4 ? "bg-on-solid" : "bg-strong")} />
                           ) : null}
                         </button>
                       </td>
                     );
                   })}
-                  <td className="hidden pl-3 text-small whitespace-nowrap text-ink-muted md:table-cell">
-                    {d.peak_label ? <span className="figure">{d.peak_label}</span> : "Not known"}
+                  <td className="hidden pl-3 text-small whitespace-nowrap text-muted md:table-cell">
+                    {d.peak_label ? <span className="num">{d.peak_label}</span> : "Not known"}
                   </td>
                 </tr>
               );
@@ -193,33 +196,33 @@ export function BusyHoursStrip({
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-small text-ink-muted md:hidden">Scroll the strip sideways for the other hours.</p>
+      <p className="mt-2 text-small text-muted md:hidden">Scroll the strip sideways for the other hours.</p>
       <p className="ruled mt-4 pt-3">
         <span className="font-medium">
           {shown.day}, {shown.label}:
         </span>{" "}
         <span className="num">{shown.busyness}%</span> of each shop’s own peak ({WORDS[seqStep(shown.busyness) - 1].toLowerCase()}), from{" "}
         <span className="num">{shown.shops}</span> {shown.shops === 1 ? "shop" : "shops"} open with data.
-        {shown.shops < few ? <span className="text-ink-muted"> Thin: only {shown.shops} {shown.shops === 1 ? "shop" : "shops"}.</span> : null}
+        {shown.shops < few ? <span className="text-muted"> Thin: only {shown.shops} {shown.shops === 1 ? "shop" : "shops"}.</span> : null}
       </p>
-      <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-ink-muted">
+      {/* all six steps, each with its word */}
+      <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-muted">
+        {WORDS.map((word, i) => (
+          <li key={word} className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="h-3.5 w-5 rounded-mark edge-in" style={{ background: `var(--heat-${i + 1})` }} />
+            {word}
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-muted">
         <li className="inline-flex items-center gap-2">
-          Quiet
-          <span aria-hidden="true" className="inline-flex gap-0.5">
-            {[1, 2, 3, 4, 5, 6].map((s) => (
-              <span key={s} className="h-3.5 w-5 rounded-mark edge-in" style={{ background: `var(--seq-${s})` }} />
-            ))}
-          </span>
-          Busy
-        </li>
-        <li className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="relative h-3.5 w-5 rounded-mark bg-seq-2 edge-in">
-            <span className="absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full bg-ink" />
+          <span aria-hidden="true" className="relative h-3.5 w-5 rounded-mark bg-heat-2 edge-in">
+            <span className="absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full bg-strong" />
           </span>
           Fewer than {few} shops open
         </li>
         <li className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-3.5 w-5 rounded-mark border border-dashed border-rule-control" />
+          <span aria-hidden="true" className="h-3.5 w-5 rounded-mark border border-dashed border-border-strong" />
           No data
         </li>
       </ul>
@@ -233,8 +236,8 @@ export function BusyHoursStrip({
                 {busy.late_shops.map((s) => (
                   <li key={s.shop} className="ruled flex items-baseline justify-between gap-4 py-2 text-small">
                     <span className="min-w-0 [overflow-wrap:anywhere]">{s.shop}</span>
-                    <span className="shrink-0 text-ink-muted">
-                      <span className="num text-ink">{s.busyness}%</span> of its own peak
+                    <span className="shrink-0 text-muted">
+                      <span className="num text-strong">{s.busyness}%</span> of its own peak
                     </span>
                   </li>
                 ))}

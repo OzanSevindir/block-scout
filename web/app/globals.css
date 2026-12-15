@@ -21,11 +21,14 @@
   /* ---- cobalt means you: your question, your shop, buttons, links, focus ---- */
   --cobalt: #1f2de6; /* 8.2:1 on the page; white on it is 8.2:1 */
   --cobalt-deep: #1722b8; /* under the pointer or the finger */
-  --cobalt-wash: #eef0ff; /* what you picked */
+  --cobalt-wash: #eef0ff; /* small things only: a hovered menu item, a pin's fill. Never behind a paragraph or a card */
   --on-cobalt: #ffffff;
 
   /* ---- status roles: text and icon / tint / edge. Good, Careful and Risk also make a solid pill with white text.
-     A role is always a word and an icon as well as a colour. ---- */
+     A role is always a word and an icon as well as a colour. The edge is also the role's mark: a bar, a meter, a
+     dot on white, where each holds 3:1 (good 3.30, careful 3.19, risk 4.83, neutral 3.62, info 4.10, idea 4.23).
+     Black is for text only: a mark takes the colour of what it means and keeps a second cue (direction, shape,
+     count or word). ---- */
   --good: #15803d; /* 4.79:1 on its tint; white on it 5.02:1 */
   --good-tint: #f0fdf4;
   --good-edge: #16a34a; /* 3.15:1 on its tint */
@@ -53,12 +56,22 @@
   --map-4: #0f7f73; /* white text from here (4.88:1) */
   --map-5: #0b4f49;
 
+  /* ---- busy hours: six heat steps, very quiet to busiest, in the families of Good, Careful and Risk. Lightness
+     falls at every step (L* 87, 84, 72, 57, 48, 33), so the order survives greyscale; each cell keeps a one-pixel
+     edge, and the word is always written. The few-shops dot is strong text on steps 1 to 4, white on 5 and 6. ---- */
+  --heat-1: #86efac;
+  --heat-2: #facc15;
+  --heat-3: #f59e0b;
+  --heat-4: #ea580c;
+  --heat-5: #dc2626;
+  --heat-6: #991b1b;
+
   /* ---- charts: a colour-blind-safe set (after Okabe and Ito). Each hue has its own shape ---- */
   --chart-you: var(--cobalt);
-  --chart-1: #c2410c; /* vermilion, circle */
-  --chart-2: #00735c; /* bluish green, square */
-  --chart-3: #a16207; /* ochre, triangle */
-  --chart-4: #2f7fb5; /* sky, diamond */
+  --chart-1: #c2410c; /* vermilion, triangle: well known, rated below typical */
+  --chart-2: #00735c; /* bluish green, circle: popular and well rated */
+  --chart-3: #a16207; /* ochre, diamond: less known, rated below typical */
+  --chart-4: #2f7fb5; /* sky, square: well rated, less known */
   --chart-rest: var(--border-strong); /* every other bar */
 
   /* ---- shape ---- */
@@ -82,6 +95,15 @@
   --duration-arrive: 400ms; /* the answer arriving */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- padding that grows with the screen: a phone (under 640), a tablet (640 to 1279), a laptop (1280 and up).
+     A row is one unit tall to two wide. Components use these, never a fixed value of their own. ---- */
+  --row-y: 8px; /* a list row; a table row */
+  --row-x: 16px; /* a list row's two ends; a table row's outer ends */
+  --cell-gap: 8px; /* each side, between two table columns */
+  --card-pad: 16px;
+  --section-gap: 48px; /* between two sections of a page */
+  --page-x: 16px; /* the page's side margin */
 
   /* the sticky report bar's height, for scroll-padding */
   --bar-height: 3rem;
@@ -122,13 +144,26 @@
   --stake-low: var(--neutral);
   --stake-low-bg: var(--neutral-tint);
   --chart-5: var(--neutral);
-  /* the busy-hours strip still draws six steps: the five map steps, with one mixed between the third and fourth */
-  --seq-1: var(--map-1);
-  --seq-2: var(--map-2);
-  --seq-3: var(--map-3);
-  --seq-4: color-mix(in oklab, var(--map-3), var(--map-4));
-  --seq-5: var(--map-4);
-  --seq-6: var(--map-5);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --row-y: 12px;
+    --row-x: 24px;
+    --cell-gap: 12px;
+    --card-pad: 20px;
+    --section-gap: 64px;
+    --page-x: 24px;
+  }
+}
+@media (min-width: 80rem) {
+  :root {
+    --row-y: 16px;
+    --row-x: 32px;
+    --card-pad: 24px;
+    --section-gap: 80px;
+    --page-x: 32px;
+  }
 }
 
 /* html.js is set by a line in the layout's head before the first paint: "Show more" hides cards only when it can show them */
@@ -173,6 +208,12 @@
   --color-map-3: var(--map-3);
   --color-map-4: var(--map-4);
   --color-map-5: var(--map-5);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-heat-5: var(--heat-5);
+  --color-heat-6: var(--heat-6);
   --color-chart-you: var(--chart-you);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -199,16 +240,10 @@
   --color-nodata: var(--nodata);
   --color-nodata-bg: var(--nodata-bg);
   --color-chart-5: var(--chart-5);
-  --color-seq-1: var(--seq-1);
-  --color-seq-2: var(--seq-2);
-  --color-seq-3: var(--seq-3);
-  --color-seq-4: var(--seq-4);
-  --color-seq-5: var(--seq-5);
-  --color-seq-6: var(--seq-6);
 
   --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace; /* an API key in its field, nothing else: figures use the text face */
   --font-heading: var(--font-display);
 
   /* the type scale: a fixed rem scale, ratio about 1.25 from body up. Headings are Funnel Display at 500 */
@@ -252,6 +287,14 @@
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-overlay: var(--shadow-overlay);
+
+  /* the responsive paddings, as spacing names: py-row-y, px-row-x, px-cell, p-card, gap-card, px-page */
+  --spacing-row-y: var(--row-y);
+  --spacing-row-x: var(--row-x);
+  --spacing-cell: var(--cell-gap);
+  --spacing-card: var(--card-pad);
+  --spacing-section: var(--section-gap);
+  --spacing-page: var(--page-x);
 
   --ease-expo: var(--ease-out-expo);
   --ease-standard: var(--ease-standard);
@@ -312,31 +355,24 @@
   :where(.grid, .flex, .inline-flex) > :where(*) {
     min-width: 0;
   }
-  /* the page column: one container for the menu, every section and the footer, so they share one pair of edges */
+  /* the page column: one container for the menu, every section and the footer, so they share one pair of edges.
+     A box with margins, not padding: its own edges are the page's two lines, --page-x in from the window */
   .wrap {
-    /* a box with margins, not padding: its own edges are the page's two lines, 16 pixels in on a phone, 24 from 640 */
-    width: min(calc(var(--container-page) - 3rem), calc(100% - 2rem));
+    width: min(calc(var(--container-page) - 2 * var(--page-x)), calc(100% - 2 * var(--page-x)));
     margin-inline: auto;
   }
-  @media (min-width: 40rem) {
-    .wrap {
-      width: min(calc(var(--container-page) - 3rem), calc(100% - 3rem));
-    }
+  /* a section of a page: half the section gap above and below, so two sections stand one gap apart */
+  .section {
+    padding-block: calc(var(--section-gap) / 2);
   }
   /* the display face is always set at 500, on a heading or not */
   :where(.font-display) {
     font-weight: 500;
   }
-  /* a figure inside a sentence: the text face with tabular figures, so a comma reads as a comma and not as a gap */
+  /* every figure is set in the text face with tabular figures: in a sentence, a table cell, a big stat or a
+     field. There is no mono face for figures (it set "4.5" in mono beside "of" in sans, and slashed the zeros) */
   .num {
     font-variant-numeric: tabular-nums;
-  }
-  /* figures that stand alone: a table cell, a big stat, a number in a ring, a field. Never inside a sentence */
-  .figure {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "zero" 0;
-    letter-spacing: -0.01em;
   }
   /* a card: white, a hairline round it, the softest shadow at rest (.sheet is its earlier name) */
   .card,
@@ -346,9 +382,64 @@
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-xs);
   }
-  /* a card that is pressed as a whole: under the pointer its edge darkens and it lifts one step */
+  /* a card's own padding. A card of rows pads its sides as a row does, so its heading and its rows share an edge */
+  .card-pad {
+    padding: var(--card-pad);
+  }
+  .card-rows {
+    padding: var(--card-pad) var(--row-x);
+  }
+  /* a list of rows. As a card's own child it reaches the card's two edges, so a divider or a hovered row runs
+     the card's full width, and each row pads its ends as the card does. Deeper in (a column of a card) the rows
+     are flush with the text around them */
+  .rows {
+    list-style: none;
+  }
+  /* a row: one unit tall to two wide, a hairline above it */
+  .row {
+    padding-block: var(--row-y);
+    border-top: 1px solid var(--border);
+  }
+  .card-rows > .rows {
+    margin-inline: calc(-1 * var(--row-x));
+  }
+  .card-rows > .rows > .row,
+  .row.row-pad {
+    padding-inline: var(--row-x);
+  }
+  .card-pad > .rows {
+    margin-inline: calc(-1 * var(--card-pad));
+  }
+  .card-pad > .rows > .row {
+    padding-inline: var(--card-pad);
+  }
+  /* a picked row: the same two-pixel cobalt ring, inside the row */
+  .row-picked {
+    box-shadow: inset 0 0 0 2px var(--cobalt);
+  }
+  /* a picked table row: the ring is drawn on its cells, so it holds while the first column stays put */
+  .cells-picked > * {
+    background: var(--page);
+    box-shadow:
+      inset 0 2px 0 var(--cobalt),
+      inset 0 -2px 0 var(--cobalt);
+  }
+  .cells-picked > :first-child {
+    box-shadow:
+      inset 0 2px 0 var(--cobalt),
+      inset 0 -2px 0 var(--cobalt),
+      inset 2px 0 0 var(--cobalt);
+  }
+  .cells-picked > :last-child {
+    box-shadow:
+      inset 0 2px 0 var(--cobalt),
+      inset 0 -2px 0 var(--cobalt),
+      inset -2px 0 0 var(--cobalt);
+  }
+  /* a card that is pressed as a whole: under the pointer its edge darkens and it lifts two pixels, one shadow step */
   .card-press {
     transition:
+      transform var(--duration-base) var(--ease-standard),
       box-shadow var(--duration-base) var(--ease-standard),
       border-color var(--duration-base) var(--ease-standard);
   }
@@ -356,15 +447,43 @@
     .card-press:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
     }
   }
-  /* the picked row in a plain list: the wash spreads past the row, so the text keeps its place */
-  .halo-pick {
-    box-shadow: 0 0 0 0.75rem var(--cobalt-wash);
+  /* selected means a border, never a fill: two pixels of cobalt drawn as an inset ring, so nothing moves */
+  .picked {
+    box-shadow:
+      inset 0 0 0 2px var(--cobalt),
+      var(--shadow-xs);
+    border-color: var(--cobalt);
   }
-  /* a thousands comma in the mono face, pulled in: a mono comma is as wide as a digit ("14 , 775") */
-  .comma-in {
-    margin-inline: -0.14em;
+  /* a place in the ranking: a white 24-pixel circle with its number, the same on the map, a card and the table */
+  .rank-badge {
+    display: inline-flex;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--border-strong);
+    background: var(--page);
+    color: var(--text-strong);
+    font: 500 0.875rem/1 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  /* picked: solid cobalt, a white number */
+  .rank-badge-picked {
+    border-color: var(--cobalt);
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+  }
+  /* the picked hour on the busy-hours strip: two pixels of white inside two of strong text, which shows on every
+     heat step (cobalt on the red steps is 1.7:1) */
+  .cell-picked {
+    box-shadow:
+      inset 0 0 0 2px var(--text-strong),
+      inset 0 0 0 4px var(--page);
   }
   /* a one-pixel edge drawn inside a mark, where a border would change its size */
   .edge-in {
@@ -394,11 +513,11 @@
   }
   /* a delivery-app price, an estimate: marked by pattern as well as by words */
   .hatch {
-    background-image: repeating-linear-gradient(
-      135deg,
-      transparent 0 5px,
-      var(--sheet) 5px 8px
-    );
+    background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--page) 5px 8px);
+  }
+  /* not enough data: neutral hatching on white, on the map and in its legend */
+  .hatch-neutral {
+    background-image: repeating-linear-gradient(45deg, transparent 0 3px, var(--border-strong) 3px 4px);
   }
   /* loading: a quiet well where the content will be */
   .skeleton {

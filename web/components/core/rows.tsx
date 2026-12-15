@@ -72,7 +72,7 @@ export function StepItem({
 }) {
   return (
     <li className="ruled grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 py-5">
-      <span className="figure flex size-8 items-center justify-center rounded-full border border-rule-control font-medium">
+      <span className="num flex size-8 items-center justify-center rounded-full border border-rule-control font-medium">
         <span className="sr-only">Step </span>
         {number}
       </span>

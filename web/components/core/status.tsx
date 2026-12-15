@@ -4,6 +4,7 @@
 // decided in one place, SIGNALS below, so the same thing looks the same on every screen.
 import type { ReactNode } from "react";
 import {
+  BadgeCheck,
   Check,
   CircleCheck,
   CircleDashed,
@@ -82,6 +83,8 @@ export const SIGNALS = {
     con: { role: "risk", icon: MessageCircle },
     wish: { role: "info", icon: Lightbulb },
   },
+  // the neighborhood the scan picked
+  best_fit: { role: "good", icon: BadgeCheck },
   idea: { role: "idea", icon: Sparkles },
   sample: { role: "info", icon: Info },
 } as const satisfies Record<string, Signal | Record<string, Signal>>;

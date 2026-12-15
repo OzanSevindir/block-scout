@@ -5,13 +5,16 @@
 // place is. Neighborhoods without enough data stay on the page in one quieter list, each with the reason.
 import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import type { WeightGroup, WhereNeighborhood } from "@/lib/where";
 import type { GroupId, Ranked } from "@/lib/rank";
 import { cx } from "@/lib/format";
 import { SureMeter } from "@/components/core/chips";
-import { RankStability } from "@/components/where/rank-stability";
+import { ListRow, ListRows } from "@/components/core/list-row";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
+import { SIGNALS, StatusChip } from "@/components/core/status";
+import { RankBadge } from "@/components/market/markers";
+import { RankStability } from "@/components/where/rank-stability";
 
 /** A neighborhood's name, which may wrap after a slash or between words and never inside a word. */
 export function HoodName({ name }: { name: string }) {
@@ -38,25 +41,26 @@ export function HoodSure({ hood }: { hood: WhereNeighborhood }) {
   const thin = hood.how_sure === "Thin";
   const shops = hood.measures.shop_count;
   return (
-    <span className="inline-flex items-center gap-1.5 text-small text-ink-muted">
+    <span className="inline-flex items-center gap-1.5 text-small text-muted">
       <SureMeter level={thin ? "thin" : "fair"} />
       {thin && shops !== null ? `Thin: only ${shops} ${shops === 1 ? "shop" : "shops"}` : hood.how_sure}
     </span>
   );
 }
 
-/** A group score against the average of the ranked neighborhoods: a bar to the right is better than average. */
+/** A group score against the average of the ranked neighborhoods. Above it: a Good bar to the right of the
+ *  line. Below it: a Careful bar to the left. The direction carries the meaning; the colour repeats it. The
+ *  track is an outline, never a grey fill. */
 export function GroupBar({ label, value, span }: { label: string; value: number; span: number }) {
   const half = Math.min(Math.abs(value) / span, 1) * 50;
   const word = value > 0 ? "above average" : value < 0 ? "below average" : "at the average";
   return (
     <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-x-3 text-small">
-      <span className="text-ink-muted">{label}</span>
-      <span className="relative block h-3" role="img" aria-label={`${label}: ${word}`}>
-        <span className="absolute inset-y-0 left-1/2 w-px bg-rule-control" />
-        {/* above the average: a filled bar. Below it: an outline. Hatching is kept for doubt elsewhere. */}
+      <span className="text-muted">{label}</span>
+      <span className="relative block h-3 rounded-mark border border-border" role="img" aria-label={`${label}: ${word}`}>
+        <span className="absolute -inset-y-1 left-1/2 w-px bg-border-strong" />
         <span
-          className={cx("settle absolute inset-y-0.5 rounded-mark", value >= 0 ? "bg-ink" : "border border-rule-control")}
+          className={cx("settle absolute inset-y-0 rounded-mark", value >= 0 ? "bg-good-edge" : "bg-careful-edge")}
           style={value >= 0 ? { left: "50%", width: `${half}%` } : { right: "50%", width: `${half}%` }}
         />
       </span>
@@ -156,7 +160,7 @@ export function RankedCards({
   const unranked = neighborhoods.filter((n) => !byName.has(n.name));
   const pickable = (n: WhereNeighborhood, big: boolean) => {
     const on = selected === n.name;
-    const cls = cx("text-left font-medium text-ink", big && "font-display text-h3");
+    const cls = cx("text-left font-medium text-strong", big && "font-display text-h3");
     // a toggle, not a link: no underline; the pin says it marks the map, and aria-pressed says whether it does
     return onSelect ? (
       <button type="button" onClick={() => onSelect(n.name)} aria-pressed={on} className={cx("inline-flex min-h-11 cursor-pointer items-center gap-2 hover:text-cobalt", cls)}>
@@ -164,7 +168,7 @@ export function RankedCards({
           <HoodName name={n.name} />
           <span className="sr-only">, outline on the map</span>
         </span>
-        <MapPin aria-hidden="true" className={cx("size-4 shrink-0", on ? "fill-cobalt-wash text-cobalt" : "text-ink-muted")} strokeWidth={1.75} />
+        <MapPin aria-hidden="true" className={cx("size-4 shrink-0", on ? "fill-cobalt-wash text-cobalt" : "text-muted")} strokeWidth={1.75} />
       </button>
     ) : (
       <p className={cls}>
@@ -175,8 +179,8 @@ export function RankedCards({
   return (
     <div className={className}>
       <h3 className="text-h3">The ranking</h3>
-      <p className="mt-1 max-w-[60ch] text-ink-muted">
-        A filled bar to the right of the line is better than the average of the ranked neighborhoods. An outline to the left is below it.
+      <p className="mt-1 max-w-[60ch] text-muted">
+        A bar to the right of the line is better than the average of the ranked neighborhoods. A bar to the left is below it.
         {weightsMoved ? " The order follows your sliders. Each line of words was written for equal weights." : ""}
       </p>
       {ranked.length === 0 ? (
@@ -189,27 +193,20 @@ export function RankedCards({
             const r = byName.get(n.name) as Ranked;
             const on = selected === n.name;
             return (
-              <Sheet as="li" key={n.name} data-name={n.name} className={cx("flex flex-col", on && "border-cobalt bg-cobalt-wash")}>
-                <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-x-3">
-                  <span className={cx("figure mt-1.5 flex size-8 items-center justify-center rounded-full border font-medium text-ink", n.how_sure !== "Thin" ? "border-rule-control" : "border-dashed border-rule-control")}>
-                    <span className="sr-only">Rank </span>
-                    {r.rank}
-                  </span>
+              // selected is a border, never a fill: two pixels of cobalt drawn inside the card, so nothing moves
+              <Sheet as="li" key={n.name} data-name={n.name} className={cx("flex flex-col", on && "picked")}>
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3">
+                  <RankBadge rank={r.rank} picked={on} thin={n.how_sure === "Thin"} className="mt-2.5" />
                   <div className="min-w-0">
                     {pickable(n, true)}
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <HoodSure hood={n} />
-                      {bestFit === n.name ? (
-                        <span className="inline-flex items-center gap-1 text-small font-medium text-ink">
-                          <Check aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
-                          Best fit
-                        </span>
-                      ) : null}
+                      {bestFit === n.name ? <StatusChip signal={SIGNALS.best_fit}>Best fit</StatusChip> : null}
                       {on ? <span className="text-small font-medium text-cobalt">Outlined on the map</span> : null}
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 grid gap-1.5">
+                <div className="mt-4 grid gap-2">
                   {groups.map((g) => (
                     <GroupBar key={g.id} label={g.label} value={r.scores[g.id as GroupId] ?? 0} span={span} />
                   ))}
@@ -218,9 +215,9 @@ export function RankedCards({
                 <div className="ruled mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-3">
                   {n.stability ? <RankStability stability={n.stability} compact /> : <span />}
                   {n.full_report_slug && reportHref ? (
-                    <Link href={reportHref(n.full_report_slug)} aria-label={`Read the full report for ${n.name}`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium text-ink">
+                    <Link href={reportHref(n.full_report_slug)} aria-label={`Read the full report for ${n.name}`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
                       Read the full report
-                      <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+                      <ArrowRight aria-hidden="true" className="size-4" />
                     </Link>
                   ) : runHere ? (
                     runHere(n)
@@ -232,25 +229,34 @@ export function RankedCards({
         </ol>
       )}
       {unranked.length > 0 ? (
-        <Sheet className="mt-5">
+        <Sheet rows className="mt-5">
           <h3 className="text-h3">Not ranked: not enough data</h3>
-          <p className="mt-1 text-ink-muted">These stay on the map, hatched. The sliders do not move them.</p>
-          <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-2">
+          <p className="mt-1 mb-3 text-muted">These stay on the map, hatched. The sliders do not move them.</p>
+          <ListRows className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2">
             {unranked.map((n) => (
-              <li key={n.name} className={cx("ruled py-3 text-ink-muted", selected === n.name && "bg-cobalt-wash halo-pick")}>
-                {pickable(n, false)}
-                {selected === n.name ? <p className="text-small font-medium text-cobalt">Outlined on the map</p> : null}
-                <p className="text-small">{n.not_enough_data.join(" ")}</p>
-                <p className="mt-1.5 max-w-[60ch]">{n.take}</p>
+              <ListRow
+                key={n.name}
+                top
+                picked={selected === n.name}
+                lead={<span aria-hidden="true" className="hatch-neutral mt-3.5 size-6 rounded-full border border-border-strong" />}
+                title={pickable(n, false)}
+                line={
+                  <>
+                    {selected === n.name ? <span className="block font-medium text-cobalt">Outlined on the map</span> : null}
+                    {n.not_enough_data.join(" ")}
+                  </>
+                }
+              >
+                <p className="max-w-[60ch]">{n.take}</p>
                 {!n.full_report_slug && runHere ? runHere(n) : null}
-              </li>
+              </ListRow>
             ))}
-          </ul>
+          </ListRows>
         </Sheet>
       ) : null}
       {/* said once for the whole list, not on every card */}
       {reportHref && !runHere && neighborhoods.some((n) => !n.full_report_slug) ? (
-        <p className="mt-4 text-ink-muted">A full report for a neighborhood without a link needs a live run.</p>
+        <p className="mt-4 text-muted">A full report for a neighborhood without a link needs a live run.</p>
       ) : null}
     </div>
   );

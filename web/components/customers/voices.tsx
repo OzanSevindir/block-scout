@@ -5,6 +5,7 @@ import type { Customers, Wish } from "@/lib/report";
 import { cx, sentenceCase } from "@/lib/format";
 import { Figures } from "@/components/core/figures";
 import { HowSureChip } from "@/components/core/how-sure-chip";
+import { ListRow, ListRows } from "@/components/core/list-row";
 import { Disclosure, ProofDrawer } from "@/components/core/proof-drawer";
 import { QuoteCard } from "@/components/core/quote-card";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
@@ -14,8 +15,8 @@ function WishRow({ wish }: { wish: Wish }) {
     <li className="ruled py-3">
       <p className="font-medium [overflow-wrap:anywhere]">{sentenceCase(wish.wish)}</p>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="text-ink-muted">
-          Asked for in <span className="num text-ink">{wish.count}</span> {wish.count === 1 ? "review" : "reviews"}
+        <span className="text-muted">
+          Asked for in <span className="num text-strong">{wish.count}</span> {wish.count === 1 ? "review" : "reviews"}
         </span>
         <HowSureChip sure={wish.how_sure} />
       </div>
@@ -39,7 +40,7 @@ export function TopLoves({ customers, limit = 3, status = "ready", onRetry }: { 
   return (
     <Sheet>
       <h2 className="inline-flex items-center gap-2 text-h3">
-        <Heart aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+        <Heart aria-hidden="true" className="size-5 text-good" strokeWidth={1.75} />
         What people love
       </h2>
       <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-3">
@@ -90,7 +91,7 @@ export function LovesAndWishes({
         {showLoves ? (
         <div role="group" aria-labelledby="loves-title" className="min-w-0">
           <h3 id="loves-title" className="inline-flex items-center gap-2 text-h3">
-            <Heart aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+            <Heart aria-hidden="true" className="size-5 text-good" strokeWidth={1.75} />
             {skipLoves > 0 ? "What else people love" : "What people love"}
           </h3>
           {loves.length === 0 ? (
@@ -112,7 +113,7 @@ export function LovesAndWishes({
         ) : null}
         <div role="group" aria-labelledby="wishes-title" className="min-w-0">
           <h3 id="wishes-title" className="inline-flex items-center gap-2 text-h3">
-            <Lightbulb aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+            <Lightbulb aria-hidden="true" className="size-5 text-info" strokeWidth={1.75} />
             What people wish for
           </h3>
           {customers.wishes.length === 0 ? (
@@ -128,7 +129,7 @@ export function LovesAndWishes({
           )}
           {singleWishes.length > 0 ? (
             <Disclosure label={`${singleWishes.length === 1 ? "One wish" : `${singleWishes.length} wishes`} from a single review each`}>
-              <p className="text-ink-muted">One review is not a pattern, so these stay out of the list above.</p>
+              <p className="text-muted">One review is not a pattern, so these stay out of the list above.</p>
               <ul className="mt-2">
                 {singleWishes.map((w) => (
                   <WishRow key={w.wish} wish={w} />
@@ -154,28 +155,32 @@ export function WhoComes({ customers, status = "ready", onRetry }: { customers: 
   });
   if (state || !customers) return state;
   return (
-    <Sheet>
+    <Sheet rows>
       <h3 className="inline-flex items-center gap-2 text-h3">
-        <Users aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
+        <Users aria-hidden="true" className="size-5 text-info" strokeWidth={1.75} />
         Who comes
       </h3>
-      <p className="mt-1 text-ink-muted">
+      <p className="mt-1 mb-4 text-muted">
         From <span className="num">{customers.reviews_counted}</span> reviews at <span className="num">{customers.shops_read}</span> shops, each shop counted equally.
       </p>
-      <ul className="mt-4">
+      <ListRows>
         {customers.who_comes.map((w) => (
-          <li key={w.who} className="ruled py-3">
-            <p className="[overflow-wrap:anywhere]">
-              <Figures text={w.sentence} />
-            </p>
-            {/* the track is all 100 reviews, so a bar is as long as its share and no longer */}
-            <div aria-hidden="true" className="mt-2 h-2 rounded-mark bg-sunk">
-              <div className="settle h-full rounded-mark bg-ink" style={{ width: `${Math.min(w.per_100, 100)}%` }} />
+          <ListRow
+            key={w.who}
+            title={
+              <span className="font-normal text-text">
+                <Figures text={w.sentence} />
+              </span>
+            }
+          >
+            {/* the track is all 100 reviews, so a bar is as long as its share and no longer: an outline, never a grey fill */}
+            <div aria-hidden="true" className="mt-1 h-2.5 rounded-mark border border-border">
+              <div className="settle h-full rounded-mark bg-info-edge" style={{ width: `${Math.min(w.per_100, 100)}%` }} />
             </div>
             {w.how_sure ? <HowSureChip sure={w.how_sure} range={w.range?.text ?? null} className="mt-3" /> : null}
-          </li>
+          </ListRow>
         ))}
-      </ul>
+      </ListRows>
     </Sheet>
   );
 }

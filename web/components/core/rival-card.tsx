@@ -7,7 +7,9 @@ import { count, oneDecimal, sentenceCase } from "@/lib/format";
 import { StatChip, StatusBadge } from "@/components/core/chips";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { QuoteCard } from "@/components/core/quote-card";
+import { ListRow, ListRows } from "@/components/core/list-row";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+import { ShopMark, type ShopGroup } from "@/components/market/markers";
 
 function mapLink(links: { title: string; url: string }[]) {
   return links.find((l) => /google maps/i.test(l.title)) ?? links[0] ?? null;
@@ -51,7 +53,7 @@ export function RivalCard({
             <span className="inline-flex items-center gap-1.5">
               <Tag aria-hidden="true" className="size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
               <span className="[overflow-wrap:anywhere]">
-                <span className="figure font-medium">{price[1]}</span>
+                <span className="num font-medium">{price[1]}</span>
                 {price[2] ? <span className="text-ink-muted"> {price[2]}</span> : null}
               </span>
             </span>
@@ -137,14 +139,14 @@ export function RivalCard({
           {rival.stars !== null ? (
             <div className="ruled flex flex-wrap items-baseline justify-between gap-x-4 py-2.5">
               <dt>Google rating</dt>
-              <dd className="figure">{oneDecimal(rival.stars)}</dd>
+              <dd className="num">{oneDecimal(rival.stars)}</dd>
             </div>
           ) : null}
           {rival.adjusted_stars !== null ? (
             <div className="ruled py-2.5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <dt>Rating, adjusted for how many reviews it has</dt>
-                <dd className="figure">{rival.adjusted_stars.toFixed(2)}</dd>
+                <dd className="num">{rival.adjusted_stars.toFixed(2)}</dd>
               </div>
               <p className="mt-1 text-small text-ink-muted">Its group uses this figure, so a handful of reviews cannot carry a high rating.</p>
             </div>
@@ -177,7 +179,7 @@ export function RivalGroup({ group, children, status = "ready", onRetry }: { gro
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-h2">{group.label}</h2>
         <p className="text-ink-muted">
-          <span className="figure font-medium text-ink">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
+          <span className="num font-medium text-ink">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
         </p>
       </div>
       <p className="mt-1 max-w-[60ch] text-ink-muted">{group.meaning}</p>
@@ -209,25 +211,27 @@ export function ReadShopsList({ shops, title, note, status = "ready", onRetry }:
     <div className="min-w-0">
       <h2 className="text-h3">{title}</h2>
       {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
-      <ul className="mt-3">
+      <ListRows className="mt-3">
         {shops.map((s) => (
-          <li key={s.id} className="ruled grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2.5">
-            <div className="min-w-0">
-              <p className="font-medium [overflow-wrap:anywhere]">{s.name}</p>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-ink-muted">
+          <ListRow
+            key={s.id}
+            lead={<ShopMark group={s.group} kind="read" />}
+            title={s.name}
+            line={
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                 <StatChip icon={Star} value={s.stars === null ? null : oneDecimal(s.stars)} label={s.reviews === null ? undefined : `(${count(s.reviews)})`} />
                 {s.distance_text ? <span>{s.distance_text}</span> : null}
-              </p>
-            </div>
-            <StatusBadge value={s.status} label={s.status_label} />
-          </li>
+              </span>
+            }
+            value={<StatusBadge value={s.status} label={s.status_label} />}
+          />
         ))}
-      </ul>
+      </ListRows>
     </div>
   );
 }
 
-type Row = Pick<Rival | NearbyShop, "id" | "name" | "stars" | "reviews" | "distance_text" | "links">;
+type Row = Pick<Rival | NearbyShop, "id" | "name" | "stars" | "reviews" | "distance_text" | "links"> & { group?: ShopGroup | null };
 
 /** The shops we listed but did not read, as compact rows: name, rating, distance, a map link. */
 export function MoreShopsList({
@@ -236,12 +240,15 @@ export function MoreShopsList({
   note,
   bare = false,
   scroll = false,
+  outside = false,
   status = "ready",
   onRetry,
 }: {
   shops: Row[];
   title: string;
   note?: string;
+  /** Shops past the area's edge: each takes the neutral dashed mark. */
+  outside?: boolean;
   /** Inside a sheet (beside the map): no frame of its own. */
   bare?: boolean;
   /** Keep the list as tall as the map beside it and scroll the rest. */
@@ -263,37 +270,41 @@ export function MoreShopsList({
     <Frame className="min-w-0">
       <h3 className="text-h3">{title}</h3>
       {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
-      <ul
-        className={scroll ? "mt-4 max-h-[26rem] overflow-y-auto overscroll-contain border-b border-rule pr-2 lg:max-h-[30rem]" : "mt-4"}
+      <ListRows
+        className={scroll ? "mt-4 max-h-[26rem] overflow-y-auto overscroll-contain border-b border-border lg:max-h-[30rem]" : "mt-4"}
         tabIndex={scroll ? 0 : undefined}
         aria-label={scroll ? `${title}, scrolls` : undefined}
       >
         {shops.map((s) => {
           const map = mapLink(s.links);
           return (
-            <li key={s.id} className="ruled grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-2.5">
-              <div className="min-w-0">
-                <p className="font-medium [overflow-wrap:anywhere]">{s.name}</p>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-ink-muted">
+            <ListRow
+              key={s.id}
+              lead={<ShopMark group={s.group} kind={outside ? "nearby" : "listed"} />}
+              title={s.name}
+              line={
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                   <StatChip icon={Star} value={s.stars === null ? null : oneDecimal(s.stars)} label={s.reviews === null ? undefined : `(${count(s.reviews)})`} />
                   <span className="inline-flex items-center gap-1.5 [overflow-wrap:anywhere]">
-                    <MapPin aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
+                    <MapPin aria-hidden="true" className="size-4 shrink-0 text-info" strokeWidth={1.75} />
                     {s.distance_text ?? "Distance not known"}
                   </span>
-                </p>
-              </div>
-              {map ? (
-                <a href={map.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-1.5" aria-label={`${s.name} on the map (opens in a new tab)`}>
-                  Map
-                  <ExternalLink aria-hidden="true" className="size-3.5 text-ink-muted" />
-                </a>
-              ) : (
-                <span className="text-ink-muted">No link</span>
-              )}
-            </li>
+                </span>
+              }
+              value={
+                map ? (
+                  <a href={map.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center gap-1.5" aria-label={`${s.name} on the map (opens in a new tab)`}>
+                    Map
+                    <ExternalLink aria-hidden="true" className="size-3.5" />
+                  </a>
+                ) : (
+                  <span className="text-muted">No link</span>
+                )
+              }
+            />
           );
         })}
-      </ul>
+      </ListRows>
     </Frame>
   );
 }

@@ -14,18 +14,24 @@ export type StateProps = {
   onRetry?: () => void;
 };
 
+/** A card: white, a hairline, the softest shadow. Its padding grows with the screen (--card-pad). A card of
+ *  rows pads its sides as a row does, so its heading and its rows share one edge and a row's divider runs the
+ *  card's full width. */
 export function Sheet({
   as: Tag = "section",
+  rows = false,
   className,
   children,
   ...rest
 }: {
   as?: "section" | "article" | "div" | "li" | "aside";
+  /** The card holds a list of rows (ListRows). */
+  rows?: boolean;
   className?: string;
   children: ReactNode;
 } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <Tag className={cx("sheet min-w-0 p-6 sm:p-8", className)} {...rest}>
+    <Tag className={cx("card min-w-0", rows ? "card-rows" : "card-pad", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -63,11 +69,11 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-dashed border-rule-control p-5", className)}>
-      <CircleDashed aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ink-faint" strokeWidth={1.75} />
+    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-dashed border-border-strong p-card", className)}>
+      <CircleDashed aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted" strokeWidth={1.75} />
       <div className="min-w-0">
         <p className="font-medium">{title}</p>
-        {children ? <div className="mt-1 text-ink-muted">{children}</div> : null}
+        {children ? <div className="mt-1 text-muted">{children}</div> : null}
         {action ? <div className="mt-3">{action}</div> : null}
       </div>
     </div>
@@ -89,11 +95,11 @@ export function ErrorState({
   className?: string;
 }) {
   return (
-    <div role="alert" className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-complaint/40 bg-complaint-bg/50 p-5", className)}>
-      <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-complaint" strokeWidth={1.75} />
+    <div role="alert" className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-risk-edge bg-risk-tint p-card", className)}>
+      <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-risk" strokeWidth={1.75} />
       <div className="min-w-0">
         <p className="font-medium">{title}</p>
-        {children ? <div className="mt-1 text-ink-muted">{children}</div> : null}
+        {children ? <div className="mt-1 text-muted">{children}</div> : null}
         {onRetry ? (
           <button type="button" onClick={onRetry} className={cx(buttonSecondary, "mt-3")}>
             <RotateCw aria-hidden="true" className="size-4" />
@@ -149,4 +155,4 @@ export function stateView({
 export const buttonPrimary =
   "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control bg-cobalt px-5 font-medium text-on-cobalt hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-50";
 export const buttonSecondary =
-  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-rule-strong bg-sheet px-4 font-medium text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-50";
+  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-border-strong bg-page px-4 font-medium text-strong hover:border-strong disabled:cursor-not-allowed disabled:opacity-50";

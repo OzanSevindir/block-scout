@@ -1,5 +1,6 @@
 // Home: the promise and the two ways in, beside the sample's answer as a short conversation. Then "Try your own
 // idea" as one sentence, what a report answers (each line opens the sample at that screen), and how it works.
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,6 +21,9 @@ export const metadata: Metadata = {
   title: "Block Scout: know your block before you open your shop",
   description: "Block Scout reads your rivals’ reviews and shows what wins stars, with the proof one click away.",
 };
+
+// the promise, in the phrases it may break between
+const PROMISE = ["Know your block", "before", "you open", "your shop"];
 
 // example ideas for the first field. Words only: picking one starts nothing.
 const IDEAS = ["ramen", "coffee"];
@@ -89,12 +93,19 @@ export default async function Home() {
     >
       {/* the hero: the promise and the two ways in on the left, the sample's answer on the right. On a phone,
           one column: the promise, the two ways in, then the answer */}
-      <section aria-labelledby="promise" className="py-12 lg:py-24">
-        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-12 lg:grid-cols-2">
+      <section aria-labelledby="promise" className="py-10 lg:py-12">
+        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="min-w-0">
             <p className="text-small font-medium text-muted">Seattle · free sample, no sign-up</p>
-            <h1 id="promise" className="mt-3 max-w-[14ch] text-hero-phone lg:text-hero">
-              Know your block before you open your shop
+            {/* the promise breaks between phrases, never inside one: two lines on a laptop ("Know your block before /
+                you open your shop"), three even ones on a phone */}
+            <h1 id="promise" className="mt-3 max-w-[22ch] text-hero-phone text-balance lg:text-hero">
+              {PROMISE.map((phrase, i) => (
+                <Fragment key={phrase}>
+                  {i > 0 ? " " : null}
+                  <span className="inline-block">{phrase}</span>
+                </Fragment>
+              ))}
             </h1>
             <p className="mt-4 max-w-[46ch] text-lead">Block Scout reads your rivals’ reviews and shows what wins stars, with the proof one click away.</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -120,13 +131,13 @@ export default async function Home() {
       </section>
 
       {/* your own idea: a full-width band right under the hero */}
-      <section className="border-y border-border bg-surface-subtle py-12">
+      <section className="border-y border-border bg-surface-subtle py-section">
         <div className="wrap">
           <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} costs={costs} sampleHref={base} />
         </div>
       </section>
 
-      <section aria-labelledby="answers" className="py-16 lg:py-24">
+      <section aria-labelledby="answers" className="py-section">
         <div className="wrap">
           <h2 id="answers" className="max-w-[20ch] text-h1 sm:text-display">
             What a report answers

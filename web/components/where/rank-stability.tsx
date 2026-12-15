@@ -12,8 +12,8 @@ export function RankStability({
   status = "ready",
 }: { stability: Stability | null; compact?: boolean } & StateProps) {
   if (status === "loading") return <Skeleton className="h-5 w-44" />;
-  if (status === "error") return <span className="text-ink-muted">Could not load how steady this rank is</span>;
-  if (status === "empty" || !stability) return <span className="text-ink-muted">Not ranked, so no steadiness to show</span>;
+  if (status === "error") return <span className="text-muted">Could not load how steady this rank is</span>;
+  if (status === "empty" || !stability) return <span className="text-muted">Not ranked, so no steadiness to show</span>;
   return (
     <Hint
       triggerClassName={cx("flex-wrap gap-x-2.5 gap-y-1 rounded-control text-left", compact && "text-small")}
@@ -21,16 +21,16 @@ export function RankStability({
         <>
           <span aria-hidden="true" className="inline-flex gap-0.5">
             {Array.from({ length: 10 }, (_, i) => (
-              <span key={i} className={cx("h-3.5 w-1.5 rounded-mark", i < stability.tenths ? "bg-ink" : "border border-rule-control")} />
+              <span key={i} className={cx("h-3.5 w-1.5 rounded-mark", i < stability.tenths ? "bg-info-edge" : "edge-in")} />
             ))}
           </span>
-          <span className="min-w-0 underline decoration-rule-control decoration-dotted underline-offset-4 [overflow-wrap:anywhere]">{stability.text}</span>
+          <span className="min-w-0 underline decoration-border-strong decoration-dotted underline-offset-4 [overflow-wrap:anywhere]">{stability.text}</span>
           <span className="sr-only">. What a slider setting is: show the detail</span>
         </>
       }
       title={stability.detail}
     >
-      <p className="mt-2 text-ink-muted">A neighborhood that stays near the top however you set the sliders is a steadier pick.</p>
+      <p className="mt-2 text-muted">A neighborhood that stays near the top however you set the sliders is a steadier pick.</p>
     </Hint>
   );
 }

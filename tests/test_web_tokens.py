@@ -7,6 +7,9 @@ read as text.
     shadow-[...]): the scales are the tokens'.
   - Every text pair is at least 4.5:1 and every edge or mark that carries meaning at least 3:1, on the ground it
     is used on (WCAG contrast, computed from the stylesheet's values).
+  - Padding grows with the screen from the responsive tokens (--row-y, --row-x, --cell-gap, --card-pad,
+    --section-gap, --page-x); a card, a section or a table cell never types a padding of its own.
+  - One face for figures: no mono face in a component (an API key in its field is the one exception).
 """
 from __future__ import annotations
 
@@ -96,13 +99,14 @@ TINTS = tuple(f"--{r}-tint" for r in ROLES)
 
 # text (4.5:1): token -> the grounds it is read on
 TEXT_PAIRS: dict[str, tuple[str, ...]] = {
-    "--text-strong": ("--page", "--surface-subtle", "--cobalt-wash", *TINTS, "--map-1", "--map-2", "--map-3"),
+    "--text-strong": ("--page", "--surface-subtle", "--cobalt-wash", *TINTS, "--map-1", "--map-2", "--map-3",
+                      "--heat-1", "--heat-2", "--heat-3", "--heat-4"),          # a word or the few-shops dot on the lighter steps
     "--text": ("--page", "--surface-subtle", "--cobalt-wash", *TINTS),
     "--text-muted": ("--page", "--surface-subtle", "--cobalt-wash", *TINTS),     # any text on a tint is muted or stronger
     "--text-subtle": ("--page",),                                                 # captions on white only
     "--cobalt": ("--page", "--surface-subtle", "--cobalt-wash"),
     "--on-cobalt": ("--cobalt", "--cobalt-deep"),
-    "--on-solid": ("--good", "--careful", "--risk", "--map-4", "--map-5"),        # the solid pills; text on the dark map steps
+    "--on-solid": ("--good", "--careful", "--risk", "--map-4", "--map-5", "--heat-5", "--heat-6"),   # the solid pills; text on the dark map and heat steps
     **{f"--{r}": (f"--{r}-tint", "--page") for r in ROLES},
     # the earlier names, kept for one step as aliases: the screens D1 has not rebuilt still read on these
     "--ink": ("--paper", "--sheet", "--sunk"),
@@ -122,8 +126,10 @@ TEXT_PAIRS: dict[str, tuple[str, ...]] = {
 # an edge or a mark that carries meaning (3:1)
 MARK_PAIRS: dict[str, tuple[str, ...]] = {
     "--border-strong": ("--page", "--surface-subtle"),          # fields, neutral chip edges
-    **{f"--{r}-edge": (f"--{r}-tint", "--page") for r in ROLES},
-    "--neutral": ("--page", "--surface-subtle"),                # the how-sure meter's filled bars
+    **{f"--{r}-edge": (f"--{r}-tint", "--page") for r in ROLES if r != "info"},
+    "--info-edge": ("--info-tint", "--page", "--surface-subtle"),   # the how-sure meter and the steadiness marks, on a striped row too
+    "--info": ("--page",),                                      # the typical-price line
+    "--map-4": ("--page",), "--map-5": ("--map-1",),            # public data: the globe on its teal tile
     "--cobalt": ("--page", "--surface-subtle"),                 # your shop in a chart, the focus ring
     "--chart-1": ("--page",), "--chart-2": ("--page",), "--chart-3": ("--page",), "--chart-4": ("--page",),
     "--chart-rest": ("--page",),
@@ -245,8 +251,81 @@ class ContrastTest(unittest.TestCase):
                 "--info": "#0369a1", "--info-tint": "#f0f9ff", "--info-edge": "#0284c7",
                 "--idea": "#6d28d9", "--idea-tint": "#f5f3ff", "--idea-edge": "#8b5cf6",
                 "--map-1": "#ccebe6", "--map-2": "#8fd3c8", "--map-3": "#3fae9f", "--map-4": "#0f7f73", "--map-5": "#0b4f49",
+                "--heat-1": "#86efac", "--heat-2": "#facc15", "--heat-3": "#f59e0b", "--heat-4": "#ea580c", "--heat-5": "#dc2626", "--heat-6": "#991b1b",
                 "--chart-1": "#c2410c", "--chart-2": "#00735c", "--chart-3": "#a16207", "--chart-4": "#2f7fb5"}
         self.assertEqual({k: css.get(k) for k in spec}, spec)
+
+    def test_the_heat_steps_darken_one_by_one(self):
+        css = tokens()
+        lum = [luminance(css[f"--heat-{i}"]) for i in range(1, 7)]
+        self.assertEqual(lum, sorted(lum, reverse=True), "the order must hold without colour")
+        self.assertNotIn("--seq-", read(CSS))                  # the teal steps left the busy hours
+        self.assertEqual([p for p in sources("app", "components") if "--seq-" in read(p) or "bg-seq-" in read(p)], [])
+
+
+def at_width(width: int) -> dict[str, str]:
+    """The responsive tokens as they stand at a window width: :root, then each min-width block that applies."""
+    css = read(CSS)
+    out = declared()
+    for rem, block in re.findall(r"@media \(min-width: (\d+)rem\) \{\s*:root \{(.*?)\}\s*\}", css, re.S):
+        if width >= int(rem) * 16:
+            out.update((k, v.strip()) for k, v in re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", block))
+    return out
+
+
+class ResponsivePaddingTest(unittest.TestCase):
+    NAMES = ("--row-y", "--row-x", "--cell-gap", "--card-pad", "--section-gap", "--page-x")
+
+    def test_the_paddings_grow_with_the_screen(self):
+        want = {390: ("8px", "16px", "8px", "16px", "48px", "16px"),
+                768: ("12px", "24px", "12px", "20px", "64px", "24px"),
+                1279: ("12px", "24px", "12px", "20px", "64px", "24px"),
+                1280: ("16px", "32px", "12px", "24px", "80px", "32px")}
+        for width, values in want.items():
+            got = at_width(width)
+            self.assertEqual(tuple(got[n] for n in self.NAMES), values, f"at {width}")
+            self.assertTrue(all(int(v[:-2]) % 4 == 0 for v in values))            # on the 4-pixel grid
+            self.assertEqual(int(got["--row-x"][:-2]), 2 * int(got["--row-y"][:-2]))   # one unit tall to two wide
+
+    def test_the_page_the_sections_the_cards_and_the_rows_use_them(self):
+        css = read(CSS)
+        for rule, token in ((r"\.wrap\s*\{[^}]*", "--page-x"), (r"\.section\s*\{[^}]*", "--section-gap"), (r"\.card-pad\s*\{[^}]*", "--card-pad"),
+                            (r"\.row\s*\{[^}]*", "--row-y"), (r"\.row\.row-pad\s*\{[^}]*", "--row-x")):
+            self.assertIn(token, re.search(rule, css).group(0), f"{rule} does not use {token}")
+
+    def test_no_component_types_a_card_section_or_cell_padding(self):
+        fixed = r"-?p[xytrblse]?-(?:\d|\[)"
+        found = []
+        for path in sources("app", "components", ext=(".tsx",)):
+            code = read(path)
+            name = os.path.relpath(path, WEB)
+            # a card (.card, .sheet) with a padding typed beside it; a section with its own block padding
+            for m in re.finditer(r'"(?:[^"\n]*[\s])?(?:card|sheet)(?![\w-])[^"\n]*"', code):
+                if re.search(r"(?<![\w-])" + fixed, m.group(0)):
+                    found.append(f"{name}: {m.group(0)[:70]}")
+            for m in re.finditer(r"<(?:Sheet|Band|Section)\b[^>]*className=\"([^\"]*)\"", code):
+                if re.search(r"(?<![\w:-])" + fixed, m.group(1)):
+                    found.append(f"{name}: {m.group(0)[:70]}")
+            # a table cell pads with --row-y, --row-x and --cell-gap
+            if name.replace(os.sep, "/") == "components/where/compare-table.tsx":
+                for m in re.finditer(r"<t[dh]\b[^>]*>", code):
+                    if re.search(r"(?<![\w-])" + fixed, m.group(0)):
+                        found.append(f"{name}: {m.group(0)[:70]}")
+        self.assertEqual(found, [], "use the responsive padding tokens (card-pad, section, py-row-y, px-row-x, px-cell)")
+
+
+class OneFaceForFiguresTest(unittest.TestCase):
+    KEY_FIELD = os.path.join("components", "live", "keys-dialog.tsx")       # an API key in its field: characters, not a figure
+
+    def test_no_mono_face_for_figures(self):
+        css = read(CSS)
+        self.assertNotIn("dm-mono", css.lower())
+        self.assertNotIn("DM_Mono", read(LAYOUT))
+        block = re.search(r"\.num,\s*\.figure\s*\{(.*?)\}", css, re.S) or re.search(r"\.num\s*\{(.*?)\}", css, re.S)
+        self.assertIn("tabular-nums", block.group(1))
+        self.assertNotIn("font-family", block.group(1))
+        users = [os.path.relpath(p, WEB) for p in sources("app", "components", ext=(".tsx",)) if "font-mono" in read(p)]
+        self.assertEqual(users, [self.KEY_FIELD])
 
 
 if __name__ == "__main__":

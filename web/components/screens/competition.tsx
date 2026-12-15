@@ -21,7 +21,7 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
   const listed = report.rivals.filter((r) => r.depth !== "read");
   const groupLabel = new Map(report.rival_groups.map((g) => [g.group, g.label]));
   const points: MapPoint[] = [
-    ...report.rivals.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: x.depth === "read" ? ("read" as const) : ("listed" as const) })),
+    ...report.rivals.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: x.depth === "read" ? ("read" as const) : ("listed" as const), group: x.group })),
     ...report.also_nearby.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: "nearby" as const })),
   ];
   const rest = read.slice(SHOWN);
@@ -39,14 +39,14 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
             <Suspense>
             {listed.length > 0 ? (
               <Disclosure label={`${plural(listed.length, "more shop")} in the area`} className="mt-4">
-                <p className="text-ink-muted">On the map and in every count. We did not read their reviews.</p>
+                <p className="text-muted">On the map and in every count. We did not read their reviews.</p>
                 <MoreShopsList bare title="Listed, not read" shops={listed} />
               </Disclosure>
             ) : null}
             {report.also_nearby.length > 0 ? (
-              <Disclosure label={`Just outside the area (${report.also_nearby.length})`} className="border-b border-rule">
-                <p className="text-ink-muted">Listed by the search, past the neighborhood’s edge. They take no part in the numbers.</p>
-                <MoreShopsList bare title="Past the edge" shops={report.also_nearby} />
+              <Disclosure label={`Just outside the area (${report.also_nearby.length})`} className="border-b border-border">
+                <p className="text-muted">Listed by the search, past the neighborhood’s edge. They take no part in the numbers.</p>
+                <MoreShopsList bare outside title="Past the edge" shops={report.also_nearby} />
               </Disclosure>
             ) : null}
             </Suspense>
@@ -61,8 +61,8 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
               heightClass="h-[340px] sm:h-[460px] lg:h-[34rem]"
               label={`Map of ${report.rivals.length} ${report.concept} shops in ${placeName(report.area)}. ${report.area_drawn.sentence} The same shops are listed with the map.`}
             />
-            <MapLegend items={["read", "listed", ...(report.also_nearby.length > 0 ? (["nearby"] as const) : []), ...(report.area_drawn.outline ? (["outline"] as const) : [])]} />
-            <p className="mt-2 text-small text-ink-muted">{report.area_drawn.sentence}</p>
+            <MapLegend groups={report.rival_groups} nearby={report.also_nearby.length > 0} outline={Boolean(report.area_drawn.outline)} />
+            <p className="mt-2 text-small text-muted">{report.area_drawn.sentence}</p>
           </div>
         </div>
       </Sheet>

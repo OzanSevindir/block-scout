@@ -86,7 +86,7 @@ function Specimen({ name, what, children, states }: { name: string; what: string
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return (
     <section id={id} aria-labelledby={`${id}-name`} className="min-w-0 scroll-mt-24 border-t border-rule-strong pt-6">
-      <h3 id={`${id}-name`} className="figure text-lead font-medium">{name}</h3>
+      <h3 id={`${id}-name`} className="num text-lead font-medium">{name}</h3>
       <p className="mt-1 max-w-[65ch] text-ink-muted">{what}</p>
       <div className="mt-5 min-w-0">{children}</div>
       {states ? (
@@ -113,7 +113,7 @@ function Family({ id, title, lead, index, children }: { id: string; title: strin
         <ul className="flex flex-wrap gap-x-5 gap-y-1">
           {index.map((name) => (
             <li key={name}>
-              <a href={`#${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="link figure inline-flex min-h-11 items-center text-small">
+              <a href={`#${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="link num inline-flex min-h-11 items-center text-small">
                 {name}
               </a>
             </li>
@@ -153,7 +153,7 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
   const thin = (r.customers.wishes[0]?.how_sure ?? r.customers.complaints.map((c) => c.proof.how_sure).find((h) => h?.level === "thin")) as HowSure;
   const who = r.customers.who_comes[0];
   const points: MapPoint[] = [
-    ...r.rivals.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: x.depth === "read" ? ("read" as const) : ("listed" as const) })),
+    ...r.rivals.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: x.depth === "read" ? ("read" as const) : ("listed" as const), group: x.group })),
     ...r.also_nearby.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: "nearby" as const })),
   ];
   const mapLabel = `Map of ${r.rivals.length} ${r.concept} shops in ${placeName(r.area)}. ${r.area_drawn.sentence} The shops are listed below the map.`;
@@ -375,7 +375,7 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
         <Specimen name="MapPanel" what="MapLibre GL on free OpenStreetMap-based tiles, no token. It draws the neighborhood outline the report uses as its area and every listed shop. If the street map cannot load, the same outline and points are drawn plainly." states={three((s) => <MapPanel label={mapLabel} points={s === "empty" ? [] : points} outline={s === "empty" ? null : r.area_drawn.outline} status={s} onRetry={retry} heightClass="h-56" />)}>
           <Sheet as="div">
             <MapPanel label={mapLabel} points={points} outline={r.area_drawn.outline} />
-            <MapLegend items={["read", "listed", "nearby", "outline"]} />
+            <MapLegend groups={r.rival_groups} nearby outline />
             <p className="mt-2 text-small text-ink-muted">{r.area_drawn.sentence}</p>
           </Sheet>
         </Specimen>

@@ -41,6 +41,12 @@ export const VALUES: Record<string, string> = {
   "--map-3": "#3fae9f",
   "--map-4": "#0f7f73",
   "--map-5": "#0b4f49",
+  "--heat-1": "#86efac",
+  "--heat-2": "#facc15",
+  "--heat-3": "#f59e0b",
+  "--heat-4": "#ea580c",
+  "--heat-5": "#dc2626",
+  "--heat-6": "#991b1b",
   "--chart-1": "#c2410c",
   "--chart-2": "#00735c",
   "--chart-3": "#a16207",
@@ -76,7 +82,7 @@ export const COBALT: Swatch[] = [
   { token: "--cobalt", name: "Cobalt", value: VALUES["--cobalt"], use: "You: your question, your shop, buttons, links, focus.", on: ["--page", "--surface-subtle", "--cobalt-wash"], kind: "text" },
   { token: "--on-cobalt", name: "On cobalt", value: VALUES["--on-cobalt"], use: "The label of a button, the words of your question.", on: ["--cobalt", "--cobalt-deep"], kind: "text" },
   { token: "--cobalt-deep", name: "Cobalt, deep", value: VALUES["--cobalt-deep"], use: "The accent under the pointer or the finger." },
-  { token: "--cobalt-wash", name: "Cobalt wash", value: VALUES["--cobalt-wash"], use: "What you picked." },
+  { token: "--cobalt-wash", name: "Cobalt wash", value: VALUES["--cobalt-wash"], use: "Small things only: a hovered menu item, a pin’s fill. Never behind a paragraph or a card." },
 ];
 
 export type RoleId = "good" | "careful" | "risk" | "neutral" | "info" | "idea";
@@ -84,8 +90,8 @@ export const ROLES: { id: RoleId; name: string; use: string; solid: boolean }[] 
   { id: "good", name: "Good", use: "Yes; do this; Win here; a hunch that holds; praise.", solid: true },
   { id: "careful", name: "Careful", use: "Must match; a possible dip; a mixed ruling.", solid: true },
   { id: "risk", name: "Risk", use: "Not yet; an unusual dip; a hunch that does not hold; a complaint; an error.", solid: true },
-  { id: "neutral", name: "Neutral", use: "Steady; Low stakes; Quiet and No clear link (dashed); how sure.", solid: false },
-  { id: "info", name: "Info", use: "Test this first; a wish; the sample banner.", solid: false },
+  { id: "neutral", name: "Neutral", use: "Steady; Low stakes; Quiet and No clear link (dashed); a shop just outside the area.", solid: false },
+  { id: "info", name: "Info", use: "Test this first; a wish; the sample banner; facts with no good or bad in them: shares, counts, other shops’ prices, how sure, how steady.", solid: false },
   { id: "idea", name: "Claude’s idea", use: "A play Claude proposed and the data tested.", solid: false },
 ];
 
@@ -93,12 +99,46 @@ export const MAP_STEPS = ["--map-1", "--map-2", "--map-3", "--map-4", "--map-5"]
 /** From this step up a rank badge is white; below it, strong text. */
 export const MAP_LIGHT_FROM = 4;
 
+/** Busy hours: six heat steps, very quiet to busiest. */
+export const HEAT_STEPS = [
+  { token: "--heat-1", word: "Very quiet" },
+  { token: "--heat-2", word: "Quiet" },
+  { token: "--heat-3", word: "Moderate" },
+  { token: "--heat-4", word: "Fairly busy" },
+  { token: "--heat-5", word: "Busy" },
+  { token: "--heat-6", word: "Busiest" },
+];
+/** From this step up the few-shops dot is white; below it, strong text. */
+export const HEAT_LIGHT_FROM = 5;
+
+/** A mark is a bar, a meter or a dot on white: it takes the colour of what it means. */
+export const MARKS: { token: string; name: string; means: string }[] = [
+  { token: "--good-edge", name: "Good", means: "Better than average; good news." },
+  { token: "--careful-edge", name: "Careful", means: "Below average; watch." },
+  { token: "--risk-edge", name: "Risk", means: "Bad news." },
+  { token: "--info-edge", name: "Info", means: "A fact with no good or bad in it: a share, a count, another shop’s price, how sure, how steady." },
+  { token: "--neutral-edge", name: "Neutral", means: "Low stakes; an empty mark’s outline." },
+  { token: "--cobalt", name: "Cobalt", means: "You and your pick." },
+  { token: "--idea-edge", name: "Violet", means: "Claude." },
+  { token: "--map-4", name: "Teal", means: "Public data and maps." },
+];
+
+// each group of shops has a hue and a shape; filled means reviews read, a ring means listed only
 export const CHART_HUES = [
-  { token: "--chart-1", name: "Vermilion", shape: "circle" },
-  { token: "--chart-2", name: "Bluish green", shape: "square" },
-  { token: "--chart-3", name: "Ochre", shape: "triangle" },
-  { token: "--chart-4", name: "Sky", shape: "diamond" },
+  { token: "--chart-2", name: "Bluish green", shape: "circle", group: "strong_popular", means: "Popular and well rated" },
+  { token: "--chart-4", name: "Sky", shape: "square", group: "loved_small", means: "Well rated, less known" },
+  { token: "--chart-1", name: "Vermilion", shape: "triangle", group: "busy_slipping", means: "Well known, rated below typical" },
+  { token: "--chart-3", name: "Ochre", shape: "diamond", group: "struggling", means: "Less known, rated below typical" },
 ] as const;
+
+/** Padding that grows with the screen. */
+export const PADDING = [
+  { token: "--row-y / --row-x", use: "A list row; a table row at its outer ends", phone: "8 / 16", tablet: "12 / 24", laptop: "16 / 32" },
+  { token: "--cell-gap", use: "Each side, between two table columns", phone: "8", tablet: "12", laptop: "12" },
+  { token: "--card-pad", use: "A card", phone: "16", tablet: "20", laptop: "24" },
+  { token: "--section-gap", use: "Between two sections of a page", phone: "48", tablet: "64", laptop: "80" },
+  { token: "--page-x", use: "The page’s side margin", phone: "16", tablet: "24", laptop: "32" },
+];
 
 export const TYPE_SCALE = [
   { role: "Hero", cls: "font-display text-hero text-strong", spec: "Funnel Display 500 · 56/58 · -0.035em · Home, from a laptop up", sample: "Know your block" },
@@ -110,8 +150,8 @@ export const TYPE_SCALE = [
   { role: "Lead", cls: "text-lead", spec: "Funnel Sans 400 · 18/28", sample: "Only 3 of 20 shops open past 10 PM on weeknights." },
   { role: "Body", cls: "text-body", spec: "Funnel Sans 400 · 16/24", sample: "Evenings here are thinly served, so later hours are worth a trial before you commit." },
   { role: "Small", cls: "text-small text-muted", spec: "Funnel Sans 400 or 500 · 14/20 · the smallest text there is", sample: "Google review, Nov 2026" },
-  { role: "Figure", cls: "figure text-lead text-strong", spec: "DM Mono 400 or 500 · tabular figures · a table cell, a big stat, a field", sample: "$6.50   4.5   92   0.3 mi" },
-  { role: "Number in a sentence", cls: "num text-lead", spec: "Funnel Sans · tabular figures · never mono, so a comma reads as a comma", sample: "1,201 reviews at 6 of 20 shops" },
+  { role: "Figure", cls: "num text-lead font-medium text-strong", spec: "Funnel Sans 400 or 500 · tabular figures · a table cell, a big stat, a field. No mono face", sample: "$6.50   4.5   92   0.3 mi" },
+  { role: "Number in a sentence", cls: "num text-lead", spec: "Funnel Sans · tabular figures · the same face as the words round it", sample: "1,201 reviews at 6 of 20 shops" },
 ];
 
 export const SPACING = [4, 8, 12, 16, 24, 32, 48, 64, 96];
@@ -134,11 +174,11 @@ export const SHADOWS = [
 ];
 
 export const BREAKPOINTS = [
-  { name: "Phone", value: "under 640", use: "One column. Rows stack label over value." },
-  { name: "sm", value: "640", use: "Label and value sit side by side." },
+  { name: "Phone", value: "under 640", use: "One column. Rows stack label over value. A wide table becomes cards." },
+  { name: "sm", value: "640", use: "Label and value sit side by side. Padding steps up." },
   { name: "md", value: "768", use: "Two-column lists." },
   { name: "lg", value: "1024", use: "Cards pair up; the site menu sits in the header." },
-  { name: "xl", value: "1280", use: "The page column stops growing." },
+  { name: "xl", value: "1280", use: "The page column stops growing. Padding steps up again." },
 ];
 
 export const MOTION = [

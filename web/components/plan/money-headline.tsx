@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 import type { MoneyCheck } from "@/lib/report";
 import { moneyCheck } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
-import { Mono } from "@/components/core/figures";
+import { Num } from "@/components/core/figures";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 import { useKeptRent } from "@/components/plan/kept-rent";
 import { useEffect, useState } from "react";
@@ -82,13 +82,13 @@ export function MoneyHeadline({
         {full !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>
-            <Mono className="mt-1 block text-h2 leading-none font-medium">{count(full)}</Mono>
+            <Num className="mt-1 block text-h2 leading-none font-medium">{count(full)}</Num>
             <span className="mt-2 block text-lead font-medium">drinks a day to cover your costs{price?.shown ? ` at ${price.shown}` : ""}.</span>
           </>
         ) : staff !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>
-            <Mono className="mt-1 block text-h2 leading-none font-medium">{count(staff)}</Mono>
+            <Num className="mt-1 block text-h2 leading-none font-medium">{count(staff)}</Num>
             <span className="mt-2 block text-lead font-medium">drinks a day to pay the staff alone{price?.shown ? ` at ${price.shown}` : ""}. Rent comes on top.</span>
           </>
         ) : (
@@ -102,7 +102,7 @@ export function MoneyHeadline({
 Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted">(try any figure)</span>
           </label>
           <div className="mt-2 flex items-center gap-1.5">
-            <span aria-hidden="true" className="figure text-ink-muted">$</span>
+            <span aria-hidden="true" className="num text-ink-muted">$</span>
             <input
               id="headline-rent"
               type="number"
@@ -115,7 +115,7 @@ Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted
               aria-describedby="headline-rent-note"
               onChange={(e) => keep(e.target.value)}
               className={cx(
-                "figure h-11 w-36 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
+                "num h-11 w-36 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
                 bad ? "border-complaint" : typed === "" ? "border-dashed border-cobalt" : "border-rule-control",
               )}
             />
@@ -133,7 +133,7 @@ Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted
           <div key={r.label} className="ruled flex items-baseline justify-between gap-4 py-3">
             <dt className="min-w-0 [overflow-wrap:anywhere]">{r.label}</dt>
             <dd className="shrink-0 text-right">
-              <Mono className="font-medium">{r.figure}</Mono>
+              <Num className="font-medium">{r.figure}</Num>
               {r.after ? <span className="text-ink-muted"> {r.after}</span> : null}
             </dd>
           </div>

@@ -2,7 +2,7 @@
 // live report what that run's calls cost, from the API's own token counts (receipt.measured).
 import type { CostReceipt as Receipt } from "@/lib/report";
 import { count } from "@/lib/format";
-import { Mono } from "@/components/core/figures";
+import { Num } from "@/components/core/figures";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
 export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: Receipt | null } & StateProps) {
@@ -60,10 +60,10 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
               <tr key={`${l.step}-${l.model}`} className="ruled">
                 <th scope="row" className="sticky left-0 z-10 max-w-40 bg-sheet py-2.5 pr-4 font-normal sm:max-w-none">{l.step}</th>
                 <td className="hidden py-2.5 pr-4 text-small whitespace-nowrap text-ink-muted sm:table-cell">{l.model}</td>
-                <td className="figure hidden py-2.5 pr-4 text-right sm:table-cell">{count(l.calls)}</td>
-                <td className="hidden py-2.5 pr-4 text-right sm:table-cell"><Mono>{count(l.input_tokens)}</Mono></td>
-                <td className="hidden py-2.5 pr-4 text-right sm:table-cell"><Mono>{count(l.output_tokens)}</Mono></td>
-                <td className="figure py-2.5 text-right whitespace-nowrap">{usd(l.cost_usd)}</td>
+                <td className="num hidden py-2.5 pr-4 text-right sm:table-cell">{count(l.calls)}</td>
+                <td className="hidden py-2.5 pr-4 text-right sm:table-cell"><Num>{count(l.input_tokens)}</Num></td>
+                <td className="hidden py-2.5 pr-4 text-right sm:table-cell"><Num>{count(l.output_tokens)}</Num></td>
+                <td className="num py-2.5 text-right whitespace-nowrap">{usd(l.cost_usd)}</td>
               </tr>
             ))}
           </tbody>
@@ -71,9 +71,9 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
             <tr className="border-t border-ink font-medium">
               <th scope="row" className="py-3 pr-4">Estimated cost per run</th>
               <td className="hidden sm:table-cell" colSpan={2} />
-              <td className="hidden py-3 pr-4 text-right sm:table-cell"><Mono>{count(receipt.input_tokens)}</Mono></td>
-              <td className="hidden py-3 pr-4 text-right sm:table-cell"><Mono>{count(receipt.output_tokens)}</Mono></td>
-              <td className="figure py-3 text-right">{usd(receipt.total_usd)}</td>
+              <td className="hidden py-3 pr-4 text-right sm:table-cell"><Num>{count(receipt.input_tokens)}</Num></td>
+              <td className="hidden py-3 pr-4 text-right sm:table-cell"><Num>{count(receipt.output_tokens)}</Num></td>
+              <td className="num py-3 text-right">{usd(receipt.total_usd)}</td>
             </tr>
           </tfoot>
         </table>

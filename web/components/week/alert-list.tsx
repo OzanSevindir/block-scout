@@ -3,7 +3,9 @@
 // shops are checked at once, one possible dip is expected by chance.
 import type { Alert } from "@/lib/report";
 import { StatusBadge } from "@/components/core/chips";
+import { ListRow, ListRows } from "@/components/core/list-row";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+import { IconTile, SIGNALS } from "@/components/core/status";
 
 export function AlertList({
   alerts,
@@ -18,29 +20,33 @@ export function AlertList({
   const state = stateView({ status, onRetry, what: "the rival alerts", lines: 3, emptyTitle: "No alerts this week", emptyBody: note });
   if (state) return state;
   return (
-    <Sheet>
+    <Sheet rows>
       <h3 className="text-h3">Who is slipping?</h3>
       {alerts.length === 0 ? (
         <EmptyState bare title="No unusual dips this week" className="mt-4">
           {note ?? "No shop’s recent reviews fell further than chance would explain."}
         </EmptyState>
       ) : (
-        <ul className="mt-4">
+        <ListRows className="mt-4">
           {alerts.map((a) => (
-            <li key={a.rival} className="ruled py-4">
-              <p className="font-medium [overflow-wrap:anywhere]">{a.rival}</p>
-              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <StatusBadge value={a.status} label={a.status_label} />
-                <span className="text-small text-ink-muted">
+            <ListRow
+              key={a.rival}
+              top
+              lead={<IconTile signal={SIGNALS.rival[a.status]} />}
+              title={a.rival}
+              line={
+                <>
                   From <span className="num">{a.recent_reviews}</span> recent {a.recent_reviews === 1 ? "review" : "reviews"}
-                </span>
-              </p>
-              <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{a.sentence}</p>
-            </li>
+                </>
+              }
+              value={<StatusBadge value={a.status} label={a.status_label} />}
+            >
+              <p className="max-w-[60ch] [overflow-wrap:anywhere]">{a.sentence}</p>
+            </ListRow>
           ))}
-        </ul>
+        </ListRows>
       )}
-      {alerts.length > 0 && note ? <p className="ruled pt-3 text-small text-ink-muted">{note}</p> : null}
+      {alerts.length > 0 && note ? <p className="ruled pt-3 text-small text-muted">{note}</p> : null}
     </Sheet>
   );
 }

@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { MAIN_ID, SiteFooter, SiteHeader, SkipLink } from "@/components/core/site-header";
 import "./globals.css";
 
-// The three faces (DESIGN.md, Typography). Self-hosted by next/font.
+// The two faces (DESIGN.md, Typography): Funnel Display for headings, Funnel Sans for everything else, figures
+// included. Self-hosted by next/font.
 const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
 const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
-const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
   title: "Block Scout",
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       data-type="software"
-      className={`${funnelDisplay.variable} ${funnelSans.variable} ${dmMono.variable} h-full antialiased`}
+      className={`${funnelDisplay.variable} ${funnelSans.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />

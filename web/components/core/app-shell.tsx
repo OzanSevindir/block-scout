@@ -173,11 +173,14 @@ export function AppShell({
     <>
       {bar.length > 0 ? <ReportBar current={current} screens={bar} /> : null}
       {banner}
-      {/* every child is a section (Band or Section) that holds the page column */}
-      <div className={closing ? undefined : "pb-8 sm:pb-14"}>{children}</div>
+      {/* every child is a section (Band or Section) that holds the page column. Under a report bar, anything that
+          sticks to the top of the window (a table's head row) stops below the bar */}
+      <div className={closing ? undefined : "pb-8 sm:pb-14"} style={bar.length > 0 ? ({ "--sticky-top": "var(--bar-height)" } as React.CSSProperties) : undefined}>
+        {children}
+      </div>
       {closing ? (
         <section className="closing">
-          <div className="wrap py-16 lg:py-24">{closing}</div>
+          <div className="wrap py-section">{closing}</div>
         </section>
       ) : null}
     </>
@@ -193,7 +196,7 @@ export function NextScreen({ screens, current }: { screens: readonly Screen[]; c
       <p className="ruled pt-4">
         <Link href={next.href} className="link inline-flex min-h-11 items-center gap-1.5 text-lead font-medium">
           Next: {next.label}
-          <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+          <ArrowRight aria-hidden="true" className="size-4 text-muted" />
         </Link>
       </p>
     </Band>
@@ -203,7 +206,7 @@ export function NextScreen({ screens, current }: { screens: readonly Screen[]; c
 /** A part of a screen with no heading of its own: the first band holds the page head and what leads the screen. */
 export function Band({ children, className, id, ...rest }: { children: ReactNode; className?: string; id?: string } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <section id={id} className={cx("py-8 sm:py-10", className)} {...rest}>
+    <section id={id} className={cx("section", className)} {...rest}>
       <div className="wrap">{children}</div>
     </section>
   );
@@ -228,7 +231,7 @@ export function PageHead({
   return (
     <header className="mb-8 sm:mb-10">
       <Heading className={cx("max-w-[24ch] font-display text-strong text-balance [overflow-wrap:anywhere]", quiet ? "text-h1" : "text-h1 sm:text-display")}>{title}</Heading>
-      {lead ? <p className="mt-3 max-w-[60ch] text-lead text-ink-muted">{lead}</p> : null}
+      {lead ? <p className="mt-3 max-w-[60ch] text-lead text-muted">{lead}</p> : null}
       {children}
     </header>
   );
@@ -249,12 +252,12 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={cx("scroll-mt-6 py-8 sm:py-10", className)}>
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={cx("section", className)}>
       <div className="wrap">
         <h2 id={id ? `${id}-title` : undefined} className="text-h2">
           {title}
         </h2>
-        {lead ? <p className="mt-2 max-w-[60ch] text-ink-muted">{lead}</p> : null}
+        {lead ? <p className="mt-2 max-w-[60ch] text-muted">{lead}</p> : null}
         <div className="mt-6">{children}</div>
       </div>
     </section>
