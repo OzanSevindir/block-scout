@@ -27,10 +27,24 @@ export type MapShape = {
 };
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
-const SEQ = ["#ebe7dc", "#d5cebf", "#b4ab99", "#8b8272", "#5d554a", "#2e2923"];
-const INK = "#1b1814";
-const COBALT = "#1f2de6";
-const SHEET = "#fdfcf9";
+/** MapLibre paints on a canvas and cannot read CSS variables, so the map's colours are typed here, each under
+ *  the token it copies. tests/test_web_tokens.py checks every value against web/app/globals.css, and that no
+ *  other colour is typed in this file. */
+export const MAP_TOKENS = {
+  "--seq-1": "#ebe7dc",
+  "--seq-2": "#d5cebf",
+  "--seq-3": "#b4ab99",
+  "--seq-4": "#8b8272",
+  "--seq-5": "#5d554a",
+  "--seq-6": "#2e2923",
+  "--ink": "#1b1814",
+  "--cobalt": "#1f2de6",
+  "--sheet": "#fdfcf9",
+} as const;
+const SEQ = [MAP_TOKENS["--seq-1"], MAP_TOKENS["--seq-2"], MAP_TOKENS["--seq-3"], MAP_TOKENS["--seq-4"], MAP_TOKENS["--seq-5"], MAP_TOKENS["--seq-6"]];
+const INK = MAP_TOKENS["--ink"];
+const COBALT = MAP_TOKENS["--cobalt"];
+const SHEET = MAP_TOKENS["--sheet"];
 
 function bounds(points: MapPoint[], shapes: MapShape[], outline?: Geometry | null) {
   let w = 180, s = 90, e = -180, n = -90;
@@ -175,7 +189,7 @@ export function MapPanel({
           if (gone) return;
           const feature = (g: Geometry, props: Record<string, unknown>) => ({ type: "Feature" as const, geometry: g, properties: props });
           map.addSource("shapes", { type: "geojson", data: { type: "FeatureCollection", features: shapes.map((s) => feature(s.geometry, { name: s.name, step: s.step ?? 0, selected: !!s.selected })) } });
-          map.addLayer({ id: "shapes-fill", type: "fill", source: "shapes", paint: { "fill-color": ["match", ["get", "step"], 1, SEQ[0], 2, SEQ[1], 3, SEQ[2], 4, SEQ[3], 5, SEQ[4], 6, SEQ[5], "#ffffff"], "fill-opacity": ["case", ["==", ["get", "step"], 0], 0, 0.78] } });
+          map.addLayer({ id: "shapes-fill", type: "fill", source: "shapes", paint: { "fill-color": ["match", ["get", "step"], 1, SEQ[0], 2, SEQ[1], 3, SEQ[2], 4, SEQ[3], 5, SEQ[4], 6, SEQ[5], SHEET], "fill-opacity": ["case", ["==", ["get", "step"], 0], 0, 0.78] } });
           // the two marks the legend promises, drawn once on a canvas: hatching and a dashed ring
           const draw = (size: number, paint: (g: CanvasRenderingContext2D) => void) => {
             const c = document.createElement("canvas");
@@ -234,7 +248,7 @@ export function MapPanel({
             if (!f?.properties?.name) return;
             const node = document.createElement("p");
             node.textContent = f.properties.name; // text only: a shop's name is never read as markup
-            node.style.cssText = "margin:0;font:500 14px/20px var(--font-funnel-sans),sans-serif;color:#1b1814";
+            node.style.cssText = `margin:0;font:500 14px/20px var(--font-funnel-sans),sans-serif;color:${INK}`;
             new maplibre.Popup({ closeButton: false, offset: 10 }).setLngLat(f.geometry.coordinates).setDOMContent(node).addTo(map);
           });
           // the credit starts folded (its button opens it), so it never lies across a small map

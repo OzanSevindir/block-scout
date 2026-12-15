@@ -114,7 +114,7 @@ It recomputes the Python stages (signals, plays), keeps Claude's saved stages (a
 - **Review table.** One row per tagged review in the run (all of them, not only the recent window): stars, shop, source, date, and per theme a complained flag and a praised flag. What a complaint costs moves slowly, so older reviews help here. The table is never written to a run's signals or to a public sample.
 - **Fit.** Stars regressed on the theme flags with shop fixed effects (each shop compared with itself) and a source term (Google and Yelp rate differently), ridge-regularized. A bootstrap of 1,000 resamples within shops (fixed seed) gives a 90% range. An effect is reported only with 10 or more reviews behind it; other themes say "not enough data".
 - **Gap.** The share of read shops with repeat complaints on the theme, from the balanced window.
-- **Groups.** Fix first (a complaint goes with 0.5 stars or more, and the gap is 0.33 or more, which is 2 of 6 read shops), Must match (0.5 stars or more, smaller gap), Low stakes (the rest). The thresholds live in `settings.py`; the signals record how each theme's group would change if a threshold moved by 0.1.
+- **Groups.** Win here (a complaint goes with 0.5 stars or more, and the gap is 0.33 or more, which is 2 of 6 read shops), Must match (0.5 stars or more, smaller gap), Low stakes (the rest). The thresholds live in `settings.py`; the signals record how each theme's group would change if a threshold moved by 0.1.
 - **Supply gap.** The late-night gap stays on its own: it is counted from posted hours, not from reviews.
 
 These numbers show what goes together in reviews. They do not prove that fixing a theme adds stars.

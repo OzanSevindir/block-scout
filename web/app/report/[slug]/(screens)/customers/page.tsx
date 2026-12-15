@@ -1,4 +1,4 @@
-// Customers: what people love first, in three lines; then what costs stars (Fix first leads) beside what
+// Customers: what people love first, in three lines; then what costs stars (Win here leads) beside what
 // people wish for; then when they come and who they are.
 import type { Metadata } from "next";
 import { Band, PageHead, Section } from "@/components/core/app-shell";
@@ -18,7 +18,7 @@ const LOVES_FIRST = 3; // lines of love the screen opens with
 
 export default async function Customers({ params }: PageProps<"/report/[slug]/customers">) {
   const { report, screens } = await loadReport((await params).slug);
-  // "Fix first: service. Must match: taste." Groups with no topic are left out; low stakes is not the answer
+  // "Win here: service. Must match: taste." Groups with no topic are left out; low stakes is not the answer
   const answer = report.stars_at_stake.groups
     .filter((g) => g.group !== "low_stakes" && g.topics.length > 0)
     .map((g) => `${g.label}: ${g.topics.map((t) => t.topic).join(", ")}.`);

@@ -80,7 +80,7 @@ MAY_BE_EMPTY = [
     (r"\.recipe\[\d+\]\.hunch_id$", "a catalog play that rests on no tested hunch"),
     (r"\.no_clear_link\[\d+\]\.(close_call|praise_lift|praise_range|praise_sentence)$",
      "a topic in no group has no cut-off to hinge on; praise needs 10 mentions"),
-    (r"\.stars_at_stake\.no_clear_link(_sentence)?$", "every Fix first and Must match topic has a range clear of zero"),
+    (r"\.stars_at_stake\.no_clear_link(_sentence)?$", "every Win here and Must match topic has a range clear of zero"),
     (r"\.stars_at_stake\.not_enough_(data|sentence)$", "every topic has 10 or more complaints"),
     (r"\.stars_at_stake\.groups\[\d+\]\.topics$", "no topic falls in this group"),
     (r"\.(busy_hours|features)\.sources\[\d+\]\.url$", "a SerpApi lookup has no public page to link to"),
@@ -813,11 +813,11 @@ class StarsAtStakeTest(Base):
 
     def test_three_groups_in_order(self):
         self.assertEqual([(g.group, g.label) for g in self.k.groups],
-                         [("fix_first", "Fix first"), ("must_match", "Must match"), ("low_stakes", "Low stakes")])
+                         [("win_here", "Win here"), ("must_match", "Must match"), ("low_stakes", "Low stakes")])
         saved = self.sample["stages"]["signals"]["data"]["stars_at_stake"]["groups"]
         unclear = {x.topic for x in self.k.no_clear_link}
         self.assertEqual({g.label: sorted(x.topic for x in g.topics) for g in self.k.groups},
-                         {label: sorted(set(vm.SHORT[t] for t in saved[label]) - unclear) for label in ("Fix first", "Must match", "Low stakes")})
+                         {label: sorted(set(vm.SHORT[t] for t in saved[label]) - unclear) for label in ("Win here", "Must match", "Low stakes")})
         self.assertIn("taste", [x.topic for x in self.k.groups[1].topics])                    # shops here mostly get taste right
         for g in self.k.groups:
             for x in g.topics:
@@ -835,7 +835,7 @@ class StarsAtStakeTest(Base):
         self.assertEqual(by["reviews"].title, "Balanced reviews")
         self.assertTrue(any("counts equally" in n for n in by["reviews"].notes))
         self.assertTrue(any("neighborhood" in n and "boundary streets" in n for n in by["area"].notes))
-        self.assertTrue(any("Fix first" in n for n in by["stakes"].notes))
+        self.assertTrue(any("Win here" in n for n in by["stakes"].notes))
         self.assertTrue(any("Code ran each check" in n for n in by["hunches"].notes))
         self.assertEqual(vm.method_sections(["A line no rule knows."])[0].id, "other")
 
@@ -918,7 +918,7 @@ class StarsAtStakeTest(Base):
         self.assertIn("no clear link", waiting.sentence)
         self.assertEqual(self.k.no_clear_link_label, "No clear link to stars")
         self.assertEqual(self.k.no_clear_link_sentence, "Waiting: reviews mention it, but it shows no clear link to stars.")
-        for g in self.k.groups[:2]:                               # Fix first and Must match hold only clear losses
+        for g in self.k.groups[:2]:                               # Win here and Must match hold only clear losses
             for x in g.topics:
                 self.assertGreater(x.range.low, 0, x.topic)
         self.assertNotIn("waiting", self.lines)
@@ -929,7 +929,7 @@ class StarsAtStakeTest(Base):
         for x in self.lines.values():
             costly = x.stars_lost >= cfg["stake_min_stars"]
             gap = x.shops_with_gap / x.shops_read + 1e-9 >= cfg["gap_min_share"]
-            self.assertEqual(x.group, "fix_first" if costly and gap else "must_match" if costly else "low_stakes", x.topic)
+            self.assertEqual(x.group, "win_here" if costly and gap else "must_match" if costly else "low_stakes", x.topic)
             self.assertGreaterEqual(x.complaints, cfg["min_mentions"])
         self.assertEqual((self.lines["taste"].shops_with_gap, self.lines["taste"].shops_read), (1, 6))
 
@@ -983,7 +983,7 @@ class StarsAtStakeTest(Base):
         self.assertGreater(at_stake["tagged_reviews"], self.view.customers.reviews_counted)   # ... not only the ones in the window
         play = next(p for p in self.sample["stages"]["plays"]["data"] if p["id"] == 4)
         self.assertTrue(play["fires"])
-        self.assertIn("Fix first: ", play["evidence"])
+        self.assertIn("Win here: ", play["evidence"])
 
     def test_slots_carry_stars_at_stake(self):
         numbers = vm.slots(vm.Facts(self.sample))

@@ -179,8 +179,8 @@ class WithheldTest(unittest.TestCase):
 
 class GroupsTest(unittest.TestCase):
     def test_the_three_groups(self):
-        self.assertEqual(stakes.group_of(0.5, 2 / 6), "Fix first")          # 2 of 6 read shops is a gap of 0.33
-        self.assertEqual(stakes.group_of(1.2, 0.5), "Fix first")
+        self.assertEqual(stakes.group_of(0.5, 2 / 6), "Win here")          # 2 of 6 read shops is a gap of 0.33
+        self.assertEqual(stakes.group_of(1.2, 0.5), "Win here")
         self.assertEqual(stakes.group_of(0.5, 1 / 6), "Must match")
         self.assertEqual(stakes.group_of(1.3, 0.0), "Must match")
         self.assertEqual(stakes.group_of(0.49, 1.0), "Low stakes")
@@ -190,7 +190,7 @@ class GroupsTest(unittest.TestCase):
     def test_thresholds_live_in_settings(self):
         self.assertEqual((settings.STAKE_MIN_STARS, settings.GAP_MIN_SHARE, settings.SENSITIVITY_STEP), (0.5, 0.33, 0.1))
         with mock.patch.object(settings, "STAKE_MIN_STARS", 0.3):
-            self.assertEqual(stakes.group_of(0.35, 0.4), "Fix first")
+            self.assertEqual(stakes.group_of(0.35, 0.4), "Win here")
         with mock.patch.object(settings, "GAP_MIN_SHARE", 0.5):
             self.assertEqual(stakes.group_of(1.2, 2 / 6), "Must match")
 
@@ -232,13 +232,13 @@ class ReviewTableTest(unittest.TestCase):
         self.assertEqual(taste["complaints"], 42)
         self.assertGreater(taste["stars_lost"], 1.0)                        # 5-star praise against 1 and 2-star complaints
         self.assertEqual(taste["gap"], {"shops_with_repeat_complaints": 1, "shops_read": 2, "share": 0.5})   # from the window
-        self.assertEqual((taste["group"], taste["level"]), ("Fix first", analyze.how_sure(42, taste["shops_agreeing"])))
+        self.assertEqual((taste["group"], taste["level"]), ("Win here", analyze.how_sure(42, taste["shops_agreeing"])))
         self.assertEqual(at_stake["groups"]["Not enough data"], ["wait time"])
         claim = next(c for c in sig["claims"] if c["id"] == "stake:taste")
-        self.assertEqual((claim["n"], claim["stars_lost"], claim["group"]), (42, taste["stars_lost"], "Fix first"))
+        self.assertEqual((claim["n"], claim["stars_lost"], claim["group"]), (42, taste["stars_lost"], "Win here"))
         self.assertEqual(sig["today"], TODAY.isoformat())
 
-    def test_priorities_fix_first_then_supply_gaps_then_must_match(self):
+    def test_priorities_win_here_then_supply_gaps_then_must_match(self):
         sig = analyze.analyze(self.run)
         ids = [p["id"] for p in analyze.priorities(sig)]
         self.assertEqual(ids, ["theme:taste", "hours:late_night"])          # no shop in the fixture is open past 10 PM
@@ -251,11 +251,11 @@ class ReviewTableTest(unittest.TestCase):
         old = {"opportunities": [{"id": "theme:taste", "label": "taste", "demand": 9, "failing_share": 0.5, "score": 4.5, "evidence": "x"}]}
         self.assertEqual(analyze.priorities(old)[0]["score"], 4.5)          # signals scored before E2 still read
 
-    def test_the_fix_play_fires_on_the_fix_first_group(self):
+    def test_the_fix_play_fires_on_the_win_here_group(self):
         sig = analyze.analyze(self.run)
         play = next(p for p in plays.evaluate(sig, []) if p["id"] == 4)
         self.assertTrue(play["fires"])
-        self.assertIn("Fix first: taste", play["evidence"])
+        self.assertIn("Win here: taste", play["evidence"])
         with mock.patch.object(settings, "STAKE_MIN_STARS", 9.0):
             play = next(p for p in plays.evaluate(analyze.analyze(self.run), []) if p["id"] == 4)
         self.assertFalse(play["fires"])

@@ -46,6 +46,7 @@ import plays
 import reviews
 import serp
 import settings
+import stakes
 import tavily_tools as tv
 
 log = logging.getLogger("block_scout")
@@ -425,7 +426,7 @@ def analysis(concept: str, area: str, comp: dict, profs: list[dict], num: dict, 
         "analysis", ANALYSIS_SYSTEM,
         f"Analyze the {concept} market in {area}, Seattle.\n"
         "- gaps: one per priority worth acting on (top 3-5), in the priorities' order; opportunity_id = the priority's id; "
-        "number = the key figure. Fix first: a complaint there costs stars and shops here draw repeat complaints. "
+        "number = the key figure. Win here: a complaint there costs stars and shops here draw repeat complaints. "
         "Supply gap: something few shops offer. Must match: it costs stars, but shops here mostly get it right.\n"
         "- insight_cards: one per question (" + " | ".join(SECTION_QUESTIONS) + "), each with 1-3 evidence items "
         "(kind quote = exact review quote, kind stat = a number from the data; source = shop name or data field).\n"
@@ -940,7 +941,7 @@ Copy rules. Python checks every one and sends the copy back if any is broken.
 8. Customer-facing copy (caption titles and timing) never names another business.
 9. Hedge what the data does not measure: "many students leave", not "campus empties". No absolutes such as everyone, nobody, guarantee.
 10. The verdict sentence and the three reasons may use only facts marked Strong or Fair, and a reason's about keys must not be Thin either (about_keys shows how sure each is). A Thin fact may appear only in a watch-out, and only hedged (may, might, could, some, early sign, small sample). Nowhere else.
-11. When a theme's group is not firm (group_is_firm is false), lean on its stars at stake, not on the labels Fix first, Must match or Low stakes.
+11. When a theme's group is not firm (group_is_firm is false), lean on its stars at stake, not on the labels Win here, Must match or Low stakes.
 12. Words only: never quote a review, and say "goes with", never "causes".
 13. One reason, one claim: a reason has one about key, and every fact in it has that same topic (the fact's "about"). Its proof is that topic's proof. Do not join two topics in one reason.
 14. The verdict is a list of clauses. A clause commits only to what the evidence carries. If any of its fact_ids is in test_only_facts, its stance is test and it reads as a trial ("try", "test"); a commit clause never reads as a trial. No clause uses a Thin fact.
@@ -1388,6 +1389,15 @@ def _changed(old, new, prefix: str = "", depth: int = 2) -> list[str]:
     return [prefix or "(all)"]
 
 
+def relabeled(run: dict) -> dict:
+    """A copy of a run with every renamed label (stakes.RENAMED_LABELS) in its current name. A re-score compares
+    Claude's inputs through it, so a label that was only renamed never marks a Claude stage stale. Pure."""
+    text = json.dumps(run, ensure_ascii=False, default=str)
+    for old, new in stakes.RENAMED_LABELS:
+        text = text.replace(json.dumps(old, ensure_ascii=False)[1:-1], json.dumps(new, ensure_ascii=False)[1:-1])
+    return json.loads(text)
+
+
 def claude_inputs(run: dict) -> dict:
     """The data each Claude stage would be shown for this run, from its saved stages. Pure."""
     st = {k: (v or {}).get("data") for k, v in (run.get("stages") or {}).items()}
@@ -1434,7 +1444,8 @@ def rescore(path: str, fetch_extras: bool = False) -> str:
     if "facts" in st:
         st["facts"] = {"source": "Python", "data": facts.build(run, check_facts((st.get("hunches") or {}).get("data")))}
 
-    before, after = claude_inputs(old), claude_inputs(run)
+    # both sides through the current labels: the old signals carry the old names, and Claude's saved words may too
+    before, after = claude_inputs(relabeled(old)), claude_inputs(relabeled(run))
     stale: dict[str, list[str]] = {}
     for name in CLAUDE_STAGES:
         if name not in st:

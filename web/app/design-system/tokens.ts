@@ -21,7 +21,7 @@ export const COLOR_ROLES: Swatch[] = [
 export const SEMANTIC: (Swatch & { bg: string; word: string })[] = [
   { token: "--praised", name: "Praised", value: "#1f5a3c", bg: "#e2ecdf", word: "heart icon, “Praise”", use: "What people love; a hunch that holds; an event that helps sales.", contrast: "6.7:1 on its tint" },
   { token: "--mixed", name: "Mixed", value: "#6b4a00", bg: "#f2e6c4", word: "scale icon, “Mixed”", use: "Mixed views; a possible dip; Must match.", contrast: "6.5:1 on its tint" },
-  { token: "--complaint", name: "Complaint", value: "#8f2f12", bg: "#f5ddd0", word: "speech bubble, “A complaint”", use: "What people complain about; an unusual dip; Fix first; an error.", contrast: "6.3:1 on its tint" },
+  { token: "--complaint", name: "Complaint", value: "#8f2f12", bg: "#f5ddd0", word: "speech bubble, “A complaint”", use: "What people complain about; an unusual dip; Win here; an error.", contrast: "6.3:1 on its tint" },
   { token: "--nodata", name: "No data", value: "#504a43", bg: "#ebe7dc", word: "dashed ring, “Not known”", use: "Unknown is shown as unknown, never as zero.", contrast: "6.3:1 on its tint" },
 ];
 

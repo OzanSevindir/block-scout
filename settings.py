@@ -58,8 +58,8 @@ STAKE_MIN_MENTIONS = 10       # a complaint (or praise) effect is reported only 
 STAKE_RIDGE = 0.25
 STAKE_BOOTSTRAP = 1_000       # resamples for the 90% range
 STAKE_SEED = 20261213
-STAKE_MIN_STARS = 0.5         # Fix first and Must match: a complaint goes with at least this many fewer stars
-GAP_MIN_SHARE = 0.33          # Fix first: repeat complaints at this share of the read shops (2 of 6) or more
+STAKE_MIN_STARS = 0.5         # Win here and Must match: a complaint goes with at least this many fewer stars
+GAP_MIN_SHARE = 0.33          # Win here: repeat complaints at this share of the read shops (2 of 6) or more
 SENSITIVITY_STEP = 0.1        # each threshold is moved by this much to see which themes would change group
 
 

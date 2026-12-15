@@ -2933,7 +2933,7 @@
    "properties": {
     "group": {
      "enum": [
-      "fix_first",
+      "win_here",
       "must_match",
       "low_stakes"
      ],
@@ -2976,7 +2976,7 @@
     "group": {
      "description": "no_clear_link: the likely range of the loss reaches zero, so the topic is in no group.",
      "enum": [
-      "fix_first",
+      "win_here",
       "must_match",
       "low_stakes",
       "no_clear_link"
@@ -3126,7 +3126,7 @@
      "type": "string"
     },
     "groups": {
-     "description": "Always three, in order: fix_first, must_match, low_stakes.",
+     "description": "Always three, in order: win_here, must_match, low_stakes.",
      "items": {
       "$ref": "#/$defs/StakeGroup"
      },
@@ -3134,7 +3134,7 @@
      "type": "array"
     },
     "no_clear_link": {
-     "description": "Topics that would be Fix first or Must match by their estimate, but whose likely range reaches zero. Shown on one muted line, in no group.",
+     "description": "Topics that would be Win here or Must match by their estimate, but whose likely range reaches zero. Shown on one muted line, in no group.",
      "items": {
       "$ref": "#/$defs/StakeLine"
      },

@@ -82,7 +82,7 @@ export function TokenGallery() {
           <div>
             <p className="label">What costs stars</p>
             <ul className="mt-2 grid gap-2">
-              <li><StakeTag group="fix_first" label="Fix first" /></li>
+              <li><StakeTag group="win_here" label="Win here" /></li>
               <li><StakeTag group="must_match" label="Must match" /></li>
               <li><StakeTag group="low_stakes" label="Low stakes" /></li>
             </ul>
@@ -95,7 +95,7 @@ export function TokenGallery() {
             <span className="inline-flex items-center gap-1"><X aria-hidden="true" className="size-4" /> does not hold</span>
             <span className="inline-flex items-center gap-1"><Minus aria-hidden="true" className="size-4" /> steady or low stakes</span>
             <span className="inline-flex items-center gap-1"><TrendingDown aria-hidden="true" className="size-4" /> a dip</span>
-            <span className="inline-flex items-center gap-1"><CircleAlert aria-hidden="true" className="size-4" /> fix first</span>
+            <span className="inline-flex items-center gap-1"><CircleAlert aria-hidden="true" className="size-4" /> win here</span>
             <span className="inline-flex items-center gap-1"><Equal aria-hidden="true" className="size-4" /> must match</span>
           </span>
         </p>

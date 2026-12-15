@@ -5786,7 +5786,7 @@
        "low": 0.89,
        "high": 1.81
       },
-      "group": "Fix first"
+      "group": "Win here"
      },
      {
       "id": "stake:taste",
@@ -6078,7 +6078,7 @@
         "shops_read": 6,
         "share": 0.33
        },
-       "group": "Fix first",
+       "group": "Win here",
        "sensitivity": {
         "stable": false,
         "changes": {
@@ -6405,7 +6405,7 @@
       }
      ],
      "groups": {
-      "Fix first": [
+      "Win here": [
        "staff/service"
       ],
       "Must match": [
@@ -15442,10 +15442,10 @@
      "id": 4,
      "lane": "Product",
      "play": "Fix the market's #1 complaint",
-     "fires_when": "a theme is in Fix first: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
+     "fires_when": "a theme is in the Win here group: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
      "kpi": "share of our reviews praising that theme",
      "fires": true,
-     "evidence": "Fix first: staff/service (a complaint goes with about 1.28 fewer stars; repeat complaints at 2 of 6 read shops)"
+     "evidence": "Win here: staff/service (a complaint goes with about 1.28 fewer stars; repeat complaints at 2 of 6 read shops)"
     },
     {
      "id": 5,
@@ -19819,7 +19819,9 @@
      }
     },
     "attempts": 1
-   }
+   },
+   "stale": false,
+   "stale_inputs": []
   }
  },
  "cost_receipt": {

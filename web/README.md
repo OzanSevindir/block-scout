@@ -1,6 +1,6 @@
 # Block Scout web
 
-The Next.js front end (App Router, TypeScript, Tailwind, shadcn/ui, lucide-react). It renders one object,
+The Next.js front end (App Router, TypeScript, Tailwind, lucide-react). It renders one object,
 the `ReportView` produced by the Python side, and nothing else.
 
 ```bash

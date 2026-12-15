@@ -187,7 +187,7 @@ class ValidatorTest(Base):
         self.assertTrue(hinge, "this sample has themes whose group hinges on a threshold")
         word = vm.SHORT[sorted(hinge)[0]]
         first = self.plain["watch_outs"][0]
-        plain = self.changed(watch_outs=[{**first, "sentence": f"{word.capitalize()} is a fix first topic for {{popular_shops}} shops."}]
+        plain = self.changed(watch_outs=[{**first, "sentence": f"{word.capitalize()} is a win here topic for {{popular_shops}} shops."}]
                              + self.plain["watch_outs"][1:])
         self.assertTrue(any("hinges on a threshold" in p for p in self.problems(plain)))
         self.assertFalse(any("hinges on a threshold" in p for p in self.problems(self.plain)))    # the shipped copy leans on stars

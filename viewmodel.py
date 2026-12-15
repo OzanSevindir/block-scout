@@ -14,7 +14,7 @@ equally) and come from the signals stage (analyze.py). Every market-level claim 
 (n, shops agreeing, Strong / Fair / Thin) and shares carry a 90% range; raw totals are kept and marked raw.
 
 Stars at stake: for each topic, how many stars a complaint goes with (all reviews read, each shop compared
-with itself), set against how many read shops draw repeat complaints: Fix first, Must match, Low stakes.
+with itself), set against how many read shops draw repeat complaints: Win here, Must match, Low stakes.
 
 Busy hours, shop features and new arrivals come from the places and licenses stages (enrich.py), each with
 its source and the date it was fetched. Busyness is relative to each shop's own peak, never a visitor count,
@@ -66,8 +66,8 @@ Timing = Literal["do_first", "next", "later"]
 Direction = Literal["up", "down"]
 Level = Literal["strong", "fair", "thin"]
 Status = Literal["unusual_dip", "possible_dip", "steady", "quiet"]
-StakeCode = Literal["fix_first", "must_match", "low_stakes"]
-StakeShown = Literal["fix_first", "must_match", "low_stakes", "no_clear_link"]
+StakeCode = Literal["win_here", "must_match", "low_stakes"]
+StakeShown = Literal["win_here", "must_match", "low_stakes", "no_clear_link"]
 MoneyState = Literal["ok", "add_rent", "no_margin", "missing_inputs"]
 MoneyOrigin = Literal["run", "law", "sources", "assumption", "yours"]
 
@@ -376,8 +376,8 @@ class StarsAtStake(Model):
     summary: str
     caution: str
     range_note: str = Field(description="How to read a bar and its bracket, with how often the range holds.")
-    groups: list[StakeGroup] = Field(description="Always three, in order: fix_first, must_match, low_stakes.")
-    no_clear_link: list[StakeLine] = Field(description="Topics that would be Fix first or Must match by their estimate, but whose "
+    groups: list[StakeGroup] = Field(description="Always three, in order: win_here, must_match, low_stakes.")
+    no_clear_link: list[StakeLine] = Field(description="Topics that would be Win here or Must match by their estimate, but whose "
                                                        "likely range reaches zero. Shown on one muted line, in no group.")
     no_clear_link_label: str = Field(description='The name of the line, e.g. "No clear link to stars".')
     no_clear_link_sentence: Optional[str] = Field(description='e.g. "Waiting: reviews mention it, but it shows no clear link to stars."')
@@ -922,7 +922,7 @@ class Facts:
         self.at_stake = self.sig.get("stars_at_stake") or {}
         self.stake = {t["theme"]: t for t in self.at_stake.get("themes") or []}
         self.supply = {g["id"]: g for g in self.sig.get("supply_gaps") or []}
-        self.priorities = engine.priorities(self.sig)        # Fix first, then open supply gaps, then Must match
+        self.priorities = engine.priorities(self.sig)        # Win here, then open supply gaps, then Must match
         self.watch = {r["name"]: r for r in self.sig.get("rival_watch") or []}
         self.stale = [k for k in ("analysis", "strategy", "moves") if (stages.get(k) or {}).get("stale")]
         self.today = as_date(doc.get("as_of")) or date.today()
@@ -1233,7 +1233,7 @@ ASKS_FOR_A_LOCATION = fact_book.ASKS_FOR_A_LOCATION
 HEDGES = re.compile(r"\b(may|might|could|can|some|many|often|likely|about|early|suggests?|hints?|appears?|seems?|"
                     r"small sample|so far|tends? to|roughly)\b", re.I)
 ABSOLUTES = re.compile(r"\b(empties|everyone|everybody|nobody|no one|guarantee\w*|all students|will sell|will flock|certain to)\b", re.I)
-GROUP_LABELS = re.compile(r"\b(fix[- ]first|must[- ]match|low[- ]stakes)\b", re.I)
+GROUP_LABELS = re.compile(r"\b(win[- ]here|must[- ]match|low[- ]stakes)\b", re.I)
 SERVICE_WORD = re.compile(r"\bservice\b", re.I)
 
 
@@ -2082,10 +2082,10 @@ def customers(f: Facts, w: Words) -> Customers:
         wishes=wishes, who_comes=who)
 
 
-STAKE_GROUPS = {"Fix first": "fix_first", "Must match": "must_match", "Low stakes": "low_stakes"}
+STAKE_GROUPS = {"Win here": "win_here", "Must match": "must_match", "Low stakes": "low_stakes"}
 NO_CLEAR_LINK = "No clear link to stars"
 STAKE_TEXT = {
-    "fix_first": ("Fix first", "A complaint here goes with a real loss of stars, and shops here draw repeat complaints."),
+    "win_here": ("Win here", "A complaint here goes with a real loss of stars, and shops here draw repeat complaints."),
     "must_match": ("Must match", "A complaint here goes with a real loss of stars, but shops here mostly get it right."),
     "low_stakes": ("Low stakes", "Complaints here go with little or no loss of stars in these reviews."),
 }
@@ -2464,7 +2464,7 @@ def stake_notes(f: Facts) -> list[str]:
     return [
         f"Stars at stake use all {f.at_stake['tagged_reviews']} reviews, because what a complaint costs changes slowly.",
         "Each shop is compared with itself, and Google and Yelp reviews are told apart.",
-        f"Fix first: a complaint goes with {cfg['stake_min_stars']} fewer stars or more, at {shops} or more shops.",
+        f"Win here: a complaint goes with {cfg['stake_min_stars']} fewer stars or more, at {shops} or more shops.",
         "Must match: the same loss of stars, with repeat complaints at fewer shops.",
         "No clear link: the likely range of the loss reaches zero, so the topic is in neither group.",
         f"A topic needs {cfg['min_mentions']} complaints before we estimate what it costs.",
@@ -2476,7 +2476,7 @@ METHOD_SECTIONS = [   # id, title, what puts a note in it (the first match wins)
     ("how_sure", "How sure we are", r"Strong evidence|Fair means|strong evidence too|A range shows"),
     ("dips", "Dips and fluke odds", r"\b[Dd]ips?\b|Recent ratings cover|tested against Google"),
     ("hunches", "Hunches, tested", r"\b[Hh]unch"),
-    ("stakes", "What costs stars", r"Stars at stake|compared with itself|Fix first|Must match|No clear link|complaints before we estimate|"
+    ("stakes", "What costs stars", r"Stars at stake|compared with itself|Win here|Must match|No clear link|complaints before we estimate|"
                                    r"Star ranges|frequent complaint"),
     ("money", "Prices and money", r"[Pp]rices?\b|money check"),
     ("area", "The area and its shops", r"We listed|main Google listing|on the side are not counted|Market numbers count only|listed as nearby|"

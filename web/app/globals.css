@@ -47,8 +47,8 @@
   --sure-off: color-mix(in oklab, var(--ink) 18%, transparent);
 
   /* ---- stakes groups: what costs stars ---- */
-  --stake-fix: var(--complaint);
-  --stake-fix-bg: var(--complaint-bg);
+  --stake-win: var(--complaint);
+  --stake-win-bg: var(--complaint-bg);
   --stake-match: var(--mixed);
   --stake-match-bg: var(--mixed-bg);
   --stake-low: var(--ink-muted);
@@ -85,7 +85,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  /* ---- the shadcn names the ui/ primitives read ---- */
+  /* ---- the shadcn names its base stylesheet (imported above) reads ---- */
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--sheet);

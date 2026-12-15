@@ -10,7 +10,7 @@ import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core
 type Code = StakeLine["group"];
 
 const GROUP: Record<Code, { icon: LucideIcon; color: string; bg: string; border: string }> = {
-  fix_first: { icon: CircleAlert, color: "var(--stake-fix)", bg: "var(--stake-fix-bg)", border: "transparent" },
+  win_here: { icon: CircleAlert, color: "var(--stake-win)", bg: "var(--stake-win-bg)", border: "transparent" },
   must_match: { icon: Equal, color: "var(--stake-match)", bg: "var(--stake-match-bg)", border: "transparent" },
   low_stakes: { icon: Minus, color: "var(--stake-low)", bg: "var(--stake-low-bg)", border: "transparent" },
   // in no group: the likely range of the loss reaches zero
@@ -110,7 +110,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
   );
 }
 
-/** The three groups side by side: Fix first, Must match, Low stakes, each with what puts a topic in it. */
+/** The three groups side by side: Win here, Must match, Low stakes, each with what puts a topic in it. */
 export function StakesGroups({
   stakes,
   headingless = false,

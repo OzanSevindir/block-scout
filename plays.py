@@ -33,7 +33,7 @@ CATALOG = [
     {"id": 3, "lane": "Place", "play": "Break-period pivot",
      "fires_when": "an academic break starts within 14 days", "kpi": "sales vs prior week, delivery orders"},
     {"id": 4, "lane": "Product", "play": "Fix the market's #1 complaint",
-     "fires_when": "a theme is in Fix first: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
+     "fires_when": "a theme is in the Win here group: a complaint goes with half a star or more, and 2+ of the read shops draw repeat complaints",
      "kpi": "share of our reviews praising that theme"},
     {"id": 5, "lane": "Promotion", "play": "Win the vulnerable incumbent's customers",
      "fires_when": "above-median review count and below-median rating, or slipping in the last 30 days",
@@ -120,17 +120,17 @@ def evaluate(sig: dict, menu_gaps: list[dict] | None = None) -> list[dict]:
     brk = _starts_within(sig, "break", 14)
     add(3, bool(brk), f"{brk['name']} starts in {brk['days_until']} days" if brk else "no break within 14 days")
 
-    # stars at stake replaced the opportunity score: the play fires on the Fix first group
+    # stars at stake replaced the opportunity score: the play fires on the Win here group
     at_stake = sig.get("stars_at_stake")
     if at_stake is None:
         add(4, None, "needs stars at stake from the signals")
     else:
-        fix = [t for t in at_stake.get("themes") or [] if t.get("group") == "Fix first"]
+        fix = [t for t in at_stake.get("themes") or [] if t.get("group") == "Win here"]
         must = [t["theme"] for t in at_stake.get("themes") or [] if t.get("group") == "Must match"]
         add(4, bool(fix),
-            "; ".join(f"Fix first: {t['theme']} (a complaint goes with about {t['stars_lost']} fewer stars; repeat "
+            "; ".join(f"Win here: {t['theme']} (a complaint goes with about {t['stars_lost']} fewer stars; repeat "
                       f"complaints at {t['gap']['shops_with_repeat_complaints']} of {t['gap']['shops_read']} read shops)"
-                      for t in fix) or ("no theme is in Fix first" + (f"; must match: {', '.join(must)}" if must else "")))
+                      for t in fix) or ("no theme is in the Win here group" + (f"; must match: {', '.join(must)}" if must else "")))
 
     vul = sig.get("vulnerable") or []
     add(5, bool(vul), "; ".join(f"{v['name']}: {v['why']}" for v in vul) or "no vulnerable incumbent")

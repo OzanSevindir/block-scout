@@ -469,11 +469,11 @@ export interface StarsAtStake {
    */
   range_note: string;
   /**
-   * Always three, in order: fix_first, must_match, low_stakes.
+   * Always three, in order: win_here, must_match, low_stakes.
    */
   groups: StakeGroup[];
   /**
-   * Topics that would be Fix first or Must match by their estimate, but whose likely range reaches zero. Shown on one muted line, in no group.
+   * Topics that would be Win here or Must match by their estimate, but whose likely range reaches zero. Shown on one muted line, in no group.
    */
   no_clear_link: StakeLine[];
   /**
@@ -492,7 +492,7 @@ export interface StarsAtStake {
   supply_gaps: SupplyGap[];
 }
 export interface StakeGroup {
-  group: "fix_first" | "must_match" | "low_stakes";
+  group: "win_here" | "must_match" | "low_stakes";
   label: string;
   meaning: string;
   topics: StakeLine[];
@@ -505,7 +505,7 @@ export interface StakeLine {
   /**
    * no_clear_link: the likely range of the loss reaches zero, so the topic is in no group.
    */
-  group: "fix_first" | "must_match" | "low_stakes" | "no_clear_link";
+  group: "win_here" | "must_match" | "low_stakes" | "no_clear_link";
   /**
    * e.g. "A taste complaint goes with about 1.1 fewer stars."
    */

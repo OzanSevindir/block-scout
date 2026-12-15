@@ -8,7 +8,7 @@
      and Yelp rate differently). The theme flags are ridge-regularized. A bootstrap (resampling reviews
      within each shop, fixed seed) gives a 90% range.
   3. A complaint or praise effect is reported only with settings.STAKE_MIN_MENTIONS reviews behind it.
-  4. group_of(): Fix first (a complaint costs stars and shops here draw repeat complaints), Must match
+  4. group_of(): Win here (a complaint costs stars and shops here draw repeat complaints), Must match
      (it costs stars, shops here mostly get it right), Low stakes (the rest).
 
 The numbers describe what goes together in these reviews. They are not proof that fixing a theme adds stars.
@@ -21,7 +21,12 @@ from datetime import datetime
 
 import settings
 
-GROUPS = ("Fix first", "Must match", "Low stakes")
+GROUPS = ("Win here", "Must match", "Low stakes")
+# Labels a saved run may still carry, with what they are called now (old, new), most specific first. A re-score
+# reads a saved Claude stage's inputs through these, so a renamed label alone never marks the stage stale.
+RENAMED_LABELS = (("a theme is in Fix first:", "a theme is in the Win here group:"),
+                  ("no theme is in Fix first", "no theme is in the Win here group"),
+                  ("Fix first", "Win here"))
 NOT_ENOUGH = "Not enough data"
 
 
@@ -188,7 +193,7 @@ def _shops_agreeing(table: list[dict], kind: str, theme: str) -> tuple[int, int]
 
 
 def group_of(stars_lost: float | None, gap: float, stake_min: float | None = None, gap_min: float | None = None) -> str:
-    """Fix first: stars at stake >= stake_min and gap >= gap_min. Must match: stars at stake >= stake_min,
+    """Win here: stars at stake >= stake_min and gap >= gap_min. Must match: stars at stake >= stake_min,
     gap below gap_min. Low stakes: the rest. No estimate, no group."""
     stake_min = settings.STAKE_MIN_STARS if stake_min is None else stake_min
     gap_min = settings.GAP_MIN_SHARE if gap_min is None else gap_min
@@ -196,7 +201,7 @@ def group_of(stars_lost: float | None, gap: float, stake_min: float | None = Non
         return NOT_ENOUGH
     if stars_lost + 1e-9 < stake_min:
         return "Low stakes"
-    return "Fix first" if gap + 1e-9 >= gap_min else "Must match"
+    return "Win here" if gap + 1e-9 >= gap_min else "Must match"
 
 
 def sensitivity(stars_lost: float | None, gap: float) -> dict:

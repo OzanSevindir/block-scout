@@ -374,7 +374,7 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
           <StarsAtStake stakes={r.stars_at_stake} />
         </Specimen>
 
-        <Specimen name="StakesGroups" what="Fix first, Must match and Low stakes, each with what puts a topic in it, plus the topics we cannot estimate and the gaps in what shops offer." states={three((s) => <StakesGroups stakes={s === "empty" ? null : r.stars_at_stake} status={s} onRetry={retry} />, <StakesGroups stakes={{ ...r.stars_at_stake, not_enough_sentence: LONG_LINE, supply_gaps: [], groups: r.stars_at_stake.groups.map((g, i) => ({ ...g, meaning: LONG_LINE, topics: i === 1 ? g.topics.map((t) => ({ ...t, topic: LONG_WORD, sentence: LONG_LINE, gap_sentence: LONG_LINE })) : [] })) }} />)}>
+        <Specimen name="StakesGroups" what="Win here, Must match and Low stakes, each with what puts a topic in it, plus the topics we cannot estimate and the gaps in what shops offer." states={three((s) => <StakesGroups stakes={s === "empty" ? null : r.stars_at_stake} status={s} onRetry={retry} />, <StakesGroups stakes={{ ...r.stars_at_stake, not_enough_sentence: LONG_LINE, supply_gaps: [], groups: r.stars_at_stake.groups.map((g, i) => ({ ...g, meaning: LONG_LINE, topics: i === 1 ? g.topics.map((t) => ({ ...t, topic: LONG_WORD, sentence: LONG_LINE, gap_sentence: LONG_LINE })) : [] })) }} />)}>
           <StakesGroups stakes={r.stars_at_stake} />
         </Specimen>
 

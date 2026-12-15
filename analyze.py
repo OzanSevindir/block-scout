@@ -16,7 +16,7 @@ What "fair evidence" means here:
   - Fluke odds: how often a shop's older ratings, drawn at random, average as low as its last 30 days.
   - Groups use a shrunk rating, so a handful of reviews cannot put a shop at the top or the bottom.
   - Stars at stake (stakes.py): how many stars a complaint on each theme goes with, set against the gap
-    (how many read shops draw repeat complaints) to sort themes into Fix first, Must match and Low stakes.
+    (how many read shops draw repeat complaints) to sort themes into Win here, Must match and Low stakes.
     These groups replace the old opportunity score. The late-night gap stays a supply gap of its own: it
     comes from posted hours, not from reviews.
   - Busy hours, shop features and new arrivals (extras.py), from the "places" and "licenses" stages when a run
@@ -827,7 +827,7 @@ def compute(universe: list[dict], profs: list[dict], themes: list[str], coming_s
 # ---------- what to act on, in order ----------
 
 def priorities(signals: dict) -> list[dict]:
-    """The gaps worth acting on, most pressing first: Fix first themes (most stars at stake first), then open
+    """The gaps worth acting on, most pressing first: Win here themes (most stars at stake first), then open
     supply gaps (the late-night gap), then Must match themes. Low stakes themes are left out.
     For signals scored before stars at stake existed, the old opportunity list is returned as it was."""
     at_stake = signals.get("stars_at_stake")
@@ -847,7 +847,7 @@ def priorities(signals: dict) -> list[dict]:
     supply = [{"id": g["id"], "label": g["label"], "group": "Supply gap", "stars_at_stake": None, "range_90": None,
                "complaints": None, "level": "Strong", "evidence": g["evidence"]}
               for g in signals.get("supply_gaps") or [] if g.get("closed_share", 0) >= 0.5]
-    return ([theme(r) for r in rows if r["group"] == "Fix first"] + supply
+    return ([theme(r) for r in rows if r["group"] == "Win here"] + supply
             + [theme(r) for r in rows if r["group"] == "Must match"])
 
 

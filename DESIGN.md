@@ -210,7 +210,7 @@ Each is a text colour on its own tint (6.3:1 or better), and each is always show
 - **Praised** (#1f5a3c on #e2ecdf): what people love, a hunch that holds, an event that helps sales. Heart or
   check, "Praise".
 - **Mixed** (#6b4a00 on #f2e6c4): mixed views, a possible dip, Must match. Scale or equals sign, "Mixed".
-- **Complaint** (#8f2f12 on #f5ddd0): what people complain about, an unusual dip, Fix first, an error. Speech
+- **Complaint** (#8f2f12 on #f5ddd0): what people complain about, an unusual dip, Win here, an error. Speech
   bubble or alert, "A complaint".
 - **No data** (#504a43 on #ebe7dc, dashed border): unknown, shown as "Not known", never as zero.
 
@@ -220,7 +220,7 @@ They map onto three families of labels:
   Unusual dip (complaint, falling line, a border), Quiet (faint, dashed ring).
 - **How sure**: Strong, Fair, Thin. Carried by a three-bar meter in ink and the word; no hue. Thin has a dashed
   border and says why: "Thin: only 2 shops".
-- **Stakes groups**: Fix first (complaint), Must match (mixed), Low stakes (muted on sunk).
+- **Stakes groups**: Win here (complaint), Must match (mixed), Low stakes (muted on sunk).
 
 ### Charts
 
@@ -370,7 +370,7 @@ what went wrong, that nothing was lost, and offers "Try again".
 
 - **StarsAtStake**: a bar to the estimate and a bracket for its range per topic; hatched when the range
   reaches zero.
-- **StakesGroups**: Fix first, Must match, Low stakes, with what puts a topic in each.
+- **StakesGroups**: Win here, Must match, Low stakes, with what puts a topic in each.
 - **HunchCard**: the ruling label (Holds, Mixed, Doesn't hold), the hunch, the ruling, the checks as fact chips.
 - **MoneyCheck**: number fields with their sources on the left, results on the right, the price what-if, and
   the late-hour bar with its evidence. Rent is a dashed cobalt field that starts empty. Computed only by
