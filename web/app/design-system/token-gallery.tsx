@@ -12,6 +12,10 @@ import { IconTile, SIGNALS, StatusChip, VerdictPill, type Signal } from "@/compo
 import { BetaTag } from "@/components/live/beta";
 import { ComboSpecimen } from "./specimens";
 import { BREAKPOINTS, CHART_HUES, COBALT, contrast, HEAT_LIGHT_FROM, HEAT_STEPS, MAP_LIGHT_FROM, MAP_STEPS, MARKS, MOTION, PADDING, RADII, ROLES, SHADOWS, SPACING, SURFACES, TEXT, TYPE_SCALE, VALUES, VOICE, type Swatch } from "./tokens";
+import { NextScreen, SCREEN_QUESTION } from "@/components/core/app-shell";
+import { CountUp } from "@/components/core/count-up";
+import { Illustration } from "@/components/core/illustrations";
+import { LogoLockup, LogoMark } from "@/components/core/logo";
 import { ListRow, ListRows } from "@/components/core/list-row";
 import { EdgeMark, RankBadge, ShopMark } from "@/components/market/markers";
 
@@ -351,7 +355,7 @@ export function TokenGallery({ report }: { report: ReportView }) {
       <Block id="map" title="The map scale, the heat steps and the chart hues" lead="Five teal steps for a score on the map, low to high, with a rank badge on every shape so the order is a number as well as a colour. Six heat steps for busy hours. Four chart hues, each with its own shape: filled means reviews read, a ring means listed only.">
         <ol className="grid grid-cols-5 gap-2">
           {MAP_STEPS.map((token, i) => (
-            <li key={token} className="relative flex h-24 items-end rounded-chip border border-border p-2" style={{ background: `var(${token})` }}>
+            <li key={token} className="relative flex h-24 items-end rounded-chip p-2 edge-in" style={{ background: `var(${token})` }}>
               {/* the best score is the darkest step and rank 1 */}
               <RankBadge rank={MAP_STEPS.length - i} className="absolute top-2 right-2" />
               <span className={`num text-small ${i + 1 >= MAP_LIGHT_FROM ? "text-on-solid" : "text-strong"}`}>{VALUES[token]}</span>
@@ -397,7 +401,34 @@ export function TokenGallery({ report }: { report: ReportView }) {
         </ul>
       </Block>
 
-      <Block id="motion" title="Motion" lead="A change of state and nothing else. Cut to nothing under reduced motion.">
+      <Block id="pieces" title="The logo, the Next card and the illustrations" lead="The logo is “Your block”: nine city blocks, the middle one yours. Every report screen ends with one card that leads on. Three line drawings in cobalt and muted text stand at the head of How it works and in an empty state that has room.">
+        <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+          <LogoLockup className="h-10 w-auto" />
+          {[16, 32, 64].map((size) => (
+            <span key={size} className="inline-flex" style={{ width: size, height: size }}>
+              <LogoMark className="h-full w-full" />
+            </span>
+          ))}
+          <p className="max-w-[44ch] text-small text-muted">Clear space: one block’s width on every side. Smallest: 16 pixels for the mark, 24 pixels high for the lockup. Colours: strong text and cobalt on a light ground; near-white and the lighter blue on a dark one (docs/brand/logo-dark.svg).</p>
+        </div>
+        <div className="mt-8">
+          <NextScreen current="summary" screens={[{ id: "summary", label: "Summary", href: "#pieces" }, { id: "competition", label: "Competition", href: "#pieces", question: SCREEN_QUESTION.competition }]} />
+        </div>
+        <ul className="mt-2 flex flex-wrap gap-x-12 gap-y-6">
+          {(["reviews", "stars", "shop"] as const).map((spot) => (
+            <li key={spot} className="flex items-center gap-4">
+              <Illustration spot={spot} />
+              <span className="text-small text-muted">{spot === "reviews" ? "Reading reviews" : spot === "stars" ? "Weighing stars" : "A storefront"}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 flex items-baseline gap-3">
+          <CountUp value={report.money_check.outputs.find((o) => o.id === "staff_only_drinks_per_day")?.value ?? 0} className="num font-display text-display text-strong" />
+          <span className="text-small text-muted">A number that counts up once, over 400 ms, the first time it scrolls into view.</span>
+        </p>
+      </Block>
+
+      <Block id="motion" title="Motion" lead="A change of state and nothing else. Each plays once; nothing loops, and nothing holds content back more than 400 ms. Under reduced motion each is replaced by its end state.">
         <ul>
           {MOTION.map((m) => (
             <li key={m.name} className="ruled grid grid-cols-[6rem_6rem_minmax(0,1fr)] gap-x-4 py-2 text-small">

@@ -1,6 +1,6 @@
 // Customers: what people love first, in three lines; then what costs stars (Win here leads) beside what
 // people wish for; then when they come and who they are.
-import { Band, PageHead, Section } from "@/components/core/app-shell";
+import { Band, PageHead, SCREEN_QUESTION, Section } from "@/components/core/app-shell";
 import { LovesAndWishes, TopLoves, WhoComes } from "@/components/customers/voices";
 import { BusyHoursStrip } from "@/components/market/busy-hours-strip";
 import { StakesGroups, StarsAtStake } from "@/components/plan/stars-at-stake";
@@ -17,11 +17,11 @@ export function CustomersScreen({ report, screens, live = false }: ScreenProps) 
     <ReportFrame report={report} screens={screens} live={live} current="customers">
       <Band>
       <PageHead
-        title="What do customers love and complain about?"
+        title={SCREEN_QUESTION.customers}
         lead={
           <>
             {/* the answer first, in the report's own group names and topics; how much was read comes after */}
-            {answer.length > 0 ? <span className="block font-medium text-ink">{answer.join(" ")}</span> : null}
+            {answer.length > 0 ? <span className="block font-medium text-strong">{answer.join(" ")}</span> : null}
             {report.confidence_reason}
           </>
         }

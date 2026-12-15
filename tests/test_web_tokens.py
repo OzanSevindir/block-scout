@@ -108,20 +108,6 @@ TEXT_PAIRS: dict[str, tuple[str, ...]] = {
     "--on-cobalt": ("--cobalt", "--cobalt-deep"),
     "--on-solid": ("--good", "--careful", "--risk", "--map-4", "--map-5", "--heat-5", "--heat-6"),   # the solid pills; text on the dark map and heat steps
     **{f"--{r}": (f"--{r}-tint", "--page") for r in ROLES},
-    # the earlier names, kept for one step as aliases: the screens D1 has not rebuilt still read on these
-    "--ink": ("--paper", "--sheet", "--sunk"),
-    "--ink-muted": ("--paper", "--sheet", "--sunk", "--praised-bg", "--mixed-bg", "--complaint-bg", "--nodata-bg"),
-    "--ink-faint": ("--paper", "--sheet", "--sunk"),
-    "--praised": ("--praised-bg", "--sheet"),
-    "--mixed": ("--mixed-bg", "--sheet"),
-    "--complaint": ("--complaint-bg", "--sheet"),
-    "--nodata": ("--nodata-bg", "--sheet"),
-    "--status-steady": ("--status-steady-bg",),
-    "--status-possible": ("--status-possible-bg",),
-    "--status-unusual": ("--status-unusual-bg",),
-    "--stake-win": ("--stake-win-bg",),
-    "--stake-match": ("--stake-match-bg",),
-    "--stake-low": ("--stake-low-bg",),
 }
 # an edge or a mark that carries meaning (3:1)
 MARK_PAIRS: dict[str, tuple[str, ...]] = {
@@ -132,12 +118,9 @@ MARK_PAIRS: dict[str, tuple[str, ...]] = {
     "--map-4": ("--page",), "--map-5": ("--map-1",),            # public data: the globe on its teal tile
     "--cobalt": ("--page", "--surface-subtle"),                 # your shop in a chart, the focus ring
     "--chart-1": ("--page",), "--chart-2": ("--page",), "--chart-3": ("--page",), "--chart-4": ("--page",),
-    "--chart-rest": ("--page",),
-    "--rule-control": ("--sheet", "--sunk"),
-    "--rule-strong": ("--sheet", "--sunk"),
 }
 # decoration only: no floor, and so never the one thing that says something
-DECORATION = ("--border", "--rule")
+DECORATION = ("--border",)
 
 
 def map_block() -> tuple[dict[str, str], str]:
@@ -312,6 +295,29 @@ class ResponsivePaddingTest(unittest.TestCase):
                     if re.search(r"(?<![\w-])" + fixed, m.group(0)):
                         found.append(f"{name}: {m.group(0)[:70]}")
         self.assertEqual(found, [], "use the responsive padding tokens (card-pad, section, py-row-y, px-row-x, px-cell)")
+
+
+class NoOldNamesTest(unittest.TestCase):
+    """D2 removed the earlier look's token names: nothing reads them any more."""
+    OLD = r"(?:paper|sheet|sunk|ink|ink-muted|ink-faint|rule|rule-strong|rule-control|praised|mixed|complaint|nodata|seq-\d|chart-5|chart-rest)"
+
+    def test_the_stylesheet_has_no_alias(self):
+        css = read(CSS)
+        self.assertEqual(re.findall(r"--(?:color-)?" + self.OLD + r"(?:-bg)?\s*:", css), [])
+        self.assertEqual(re.findall(r"var\(--" + self.OLD + r"(?:-bg)?\)", css), [])
+        self.assertEqual(re.findall(r"--(?:status|sure|stake)-[a-z-]+\s*:", css), [])
+
+    def test_no_component_uses_an_old_name(self):
+        klass = re.compile(r"(?<![\w-])(?:text|bg|border|ring|fill|stroke|decoration|outline|divide|from|to|via)-" + self.OLD + r"(?:-bg)?(?![\w-])")
+        found = []
+        for path in sources("app", "components", "lib"):
+            if path in GENERATED:
+                continue
+            code = read(path)
+            hits = klass.findall(code) + re.findall(r"var\(--" + self.OLD + r"(?:-bg)?\)", code)
+            if hits:
+                found.append(f"{os.path.relpath(path, WEB)}: {sorted(set(hits))[:4]}")
+        self.assertEqual(found, [])
 
 
 class OneFaceForFiguresTest(unittest.TestCase):

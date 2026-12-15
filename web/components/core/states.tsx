@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import { CircleDashed, RotateCw, TriangleAlert } from "lucide-react";
 import { cx } from "@/lib/format";
+import { Illustration, type Spot } from "@/components/core/illustrations";
 
 export type Status = "ready" | "loading" | "empty" | "error";
 
@@ -59,6 +60,7 @@ export function EmptyState({
   children,
   action,
   bare = false,
+  art = "shop",
   className,
 }: {
   title: string;
@@ -66,11 +68,13 @@ export function EmptyState({
   action?: ReactNode;
   /** Inside a sheet: no frame of its own, so a box never sits in a box. */
   bare?: boolean;
+  /** The spot illustration of a state that stands on its own. A state inside a card keeps the small dashed ring. */
+  art?: Spot;
   className?: string;
 }) {
   return (
-    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-dashed border-border-strong p-card", className)}>
-      <CircleDashed aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted" strokeWidth={1.75} />
+    <div className={cx("flex items-start gap-3", bare ? "" : "flex-wrap items-center gap-x-5 rounded-card border border-dashed border-border-strong p-card", className)}>
+      {bare ? <CircleDashed aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-neutral" strokeWidth={1.75} /> : <Illustration spot={art} className="w-20" />}
       <div className="min-w-0">
         <p className="font-medium">{title}</p>
         {children ? <div className="mt-1 text-muted">{children}</div> : null}
@@ -155,4 +159,4 @@ export function stateView({
 export const buttonPrimary =
   "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control bg-cobalt px-5 font-medium text-on-cobalt hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-50";
 export const buttonSecondary =
-  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-border-strong bg-page px-4 font-medium text-strong hover:border-strong disabled:cursor-not-allowed disabled:opacity-50";
+  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-border-strong bg-page px-4 font-medium text-strong hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50";

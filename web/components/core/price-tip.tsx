@@ -26,7 +26,7 @@ export function PriceTip({ tip, status = "ready", onRetry }: { tip: Tip | null }
       <div className="mt-5">
         <PriceBars tip={tip} />
       </div>
-      {tip.caveat ? <p className="ruled py-3 text-ink-muted">{tip.caveat}</p> : null}
+      {tip.caveat ? <p className="ruled py-3 text-muted">{tip.caveat}</p> : null}
       <div className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
         <p className="label">To do</p>
         <p>{tip.to_do}</p>

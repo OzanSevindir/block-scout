@@ -16,7 +16,7 @@ export function FactChip({ fact }: { fact: FactRef }) {
         <span className="text-body">
           <Figures text={fact.text} />
         </span>{" "}
-        <span className="text-ink-muted">{fact.meaning}</span>
+        <span className="text-muted">{fact.meaning}</span>
       </span>
       {/* on a phone the level always takes its own line, so every fact wraps the same way */}
       <span className="basis-full sm:basis-auto">
@@ -60,7 +60,7 @@ export function VerdictCard({
   return (
     // the card lays itself out by its own width, not the screen's: beside the money check on a tablet it is narrow
     <Sheet className="@container">
-      {showQuestion ? <p className="mb-6 text-lead text-ink-muted">{view.question}</p> : null}
+      {showQuestion ? <p className="mb-6 text-lead text-muted">{view.question}</p> : null}
       <Heading className="max-w-[22ch] font-display text-h1 text-balance @lg:text-display [overflow-wrap:anywhere]">{view.verdict_sentence}</Heading>
       {/* on a phone the way on sits right under the answer, so it is seen without scrolling past the parts */}
       {reasonsHref ? (
@@ -78,7 +78,7 @@ export function VerdictCard({
           const Icon = test ? FlaskConical : Check;
           return (
             <li key={clause.text} style={{ "--i": i } as React.CSSProperties} className="ruled grid gap-x-6 gap-y-2 py-4 @lg:grid-cols-[10rem_1fr]">
-              <p className="inline-flex items-center gap-2 self-start text-small font-medium text-ink-muted @lg:pt-1">
+              <p className="inline-flex items-center gap-2 self-start text-small font-medium text-muted @lg:pt-1">
                 <Icon aria-hidden="true" className="ink-mark size-4 shrink-0" strokeWidth={1.75} />
                 {clause.stance_label}
               </p>

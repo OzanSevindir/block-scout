@@ -3,7 +3,7 @@
 // The page is long, so what sits below the first screen, or in a closed drawer, is wrapped in Suspense: React then
 // hydrates it as its own piece after the first screen, with breaks between, instead of in one long task.
 import { Suspense } from "react";
-import { Band, PageHead, Section } from "@/components/core/app-shell";
+import { Band, PageHead, SCREEN_QUESTION, Section } from "@/components/core/app-shell";
 import { PriceTip } from "@/components/core/price-tip";
 import { Disclosure } from "@/components/core/proof-drawer";
 import { MoreShopsList, ReadShopsList, RivalCard } from "@/components/core/rival-card";
@@ -31,7 +31,7 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
   return (
     <ReportFrame report={report} screens={screens} live={live} current="competition">
       <Band>
-      <PageHead title="Who am I up against?" lead={lead} />
+      <PageHead title={SCREEN_QUESTION.competition} lead={lead} />
       <Sheet>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="min-w-0">

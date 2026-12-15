@@ -6,7 +6,7 @@ import { ISSUES_URL } from "@/lib/site";
 
 export function BetaTag({ className }: { className?: string }) {
   return (
-    <span className={cx("inline-flex shrink-0 items-center rounded-chip border border-rule-strong px-1.5 text-small leading-5 font-medium text-ink-muted", className)}>
+    <span className={cx("inline-flex shrink-0 items-center rounded-chip border border-border-strong px-1.5 text-small leading-5 font-medium text-muted", className)}>
       Beta
     </span>
   );
@@ -15,9 +15,9 @@ export function BetaTag({ className }: { className?: string }) {
 /** "Live runs are new. If something breaks, tell us", with the repo's issues behind "tell us". */
 export function BetaLine({ className }: { className?: string }) {
   return (
-    <p className={cx("text-small text-ink-muted", className)}>
+    <p className={cx("text-small text-muted", className)}>
       Live runs are new. If something breaks,{" "}
-      <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="link text-ink">
+      <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="link text-strong">
         tell us
         <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3.5 align-[-0.1em]" />
         <span className="sr-only">(opens in a new tab)</span>

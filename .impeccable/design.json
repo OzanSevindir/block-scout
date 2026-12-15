@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T00:00:00Z",
+  "generatedAt": "2026-12-15T12:00:00Z",
   "title": "Design System: Block Scout",
   "extensions": {
     "colorMeta": {
@@ -205,7 +205,7 @@
       "refersTo": "button-secondary",
       "description": "Every other action.",
       "html": "<button class=\"ds-btn-secondary\">Copy the caption</button>",
-      "css": ".ds-btn-secondary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 10px; background: #ffffff; color: #0f172a; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), border-color 120ms; } .ds-btn-secondary:hover { border-color: #0f172a; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid #7d8799; border-radius: 10px; background: #ffffff; color: #0f172a; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), border-color 120ms; } .ds-btn-secondary:hover { border-color: #0f172a; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
     },
     {
       "name": "How sure chip",
@@ -213,7 +213,7 @@
       "refersTo": "chip-how-sure",
       "description": "Strong, Fair or Thin: three bars and the word.",
       "html": "<button class=\"ds-sure\"><span class=\"ds-sure-meter\"><i style=\"height:7px\"></i><i style=\"height:10px\"></i><i style=\"height:13px;opacity:.18\"></i></span>Fair</button>",
-      "css": ".ds-sure { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; font-size: 14px; font-weight: 500; color: #0f172a; background: #ffffff; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 10px; cursor: pointer; } .ds-sure:hover { border-color: #0f172a; } .ds-sure:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; } .ds-sure-meter { display: inline-flex; align-items: flex-end; gap: 3px; } .ds-sure-meter i { width: 5px; border-radius: 1px; background: #0f172a; }"
+      "css": ".ds-sure { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; font-size: 14px; font-weight: 500; color: #0f172a; background: #ffffff; border: 1px solid #7d8799; border-radius: 10px; cursor: pointer; } .ds-sure:hover { border-color: #0f172a; } .ds-sure:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; } .ds-sure-meter { display: inline-flex; align-items: flex-end; gap: 3px; } .ds-sure-meter i { width: 5px; border-radius: 1px; background: #0f172a; }"
     },
     {
       "name": "Status badge",
@@ -235,9 +235,9 @@
       "name": "Number field",
       "kind": "input",
       "refersTo": "input-number",
-      "description": "A money-check input: figures right-aligned in the mono face.",
+      "description": "A money-check input: figures right-aligned, in the text face with tabular figures.",
       "html": "<label class=\"ds-field\">Price of a drink <span>$</span><input class=\"ds-input\" type=\"number\" value=\"6.50\" step=\"0.25\"></label>",
-      "css": ".ds-field { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #0f172a; } .ds-field span { color: #475569; font-family: var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; } .ds-input { height: 44px; width: 112px; padding: 0 12px; text-align: right; font: 400 16px var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; color: #0f172a; background: #ffffff; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 10px; } .ds-input:hover { border-color: #0f172a; } .ds-input:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+      "css": ".ds-field { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #0f172a; } .ds-field span { color: #475569; font-variant-numeric: tabular-nums; } .ds-input { height: 44px; width: 112px; padding: 0 12px; text-align: right; font: 400 16px var(--font-funnel-sans, 'Funnel Sans'), ui-sans-serif, sans-serif; font-variant-numeric: tabular-nums; color: #0f172a; background: #ffffff; border: 1px solid #7d8799; border-radius: 10px; } .ds-input:hover { border-color: #0f172a; } .ds-input:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -248,7 +248,9 @@
       "Cobalt means you: your question, your shop, what you press, where focus is.",
       "Six status roles, each a word and an icon as well as a colour: Good, Careful, Risk, Neutral, Info and Claude's idea.",
       "The answer is a conversation: your question in a bubble, the answer in a card.",
-      "Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words."
+      "Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words.",
+      "Colour by meaning: a bar, a meter or an icon is never black; it takes the colour of what it means.",
+      "Padding grows with the screen from six responsive tokens; one row component for every list."
     ],
     "rules": [
       {
@@ -272,8 +274,8 @@
         "section": "typography"
       },
       {
-        "name": "The Figures Only Rule",
-        "body": "Mono is for a number that stands alone, with its unit sign. A number inside a sentence is never mono: a mono comma opens a gap as wide as a digit (\"1 , 201\"), so sentences use the text face with tabular figures, and `Mono` pulls the comma in where a stand-alone figure has one.",
+        "name": "The One Face Rule",
+        "body": "A figure is set in the text face with tabular figures, everywhere: in a sentence, a table cell, a big stat or a field. There is no mono face.",
         "section": "typography"
       },
       {
@@ -290,6 +292,16 @@
         "name": "The No Box In A Box Rule",
         "body": "A card never holds another framed box of text. Inside a card, an empty or error state is bare, and groups are separated by hairlines. The one exception is the chat window, which is a room for a conversation: a subtle panel that holds the answer card.",
         "section": "elevation"
+      },
+      {
+        "name": "The Text Only Rule",
+        "body": "Black is for text. A bar, a meter, a mark or an icon takes the colour of what it means (Good, Careful, Risk, Info, cobalt for you, violet for Claude, teal for public data) and keeps a second cue: a direction, a shape, a count or a word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Border Rule",
+        "body": "Selected means a border, never a fill: two pixels of cobalt drawn inside the card or the row, and a solid cobalt rank badge. No other card has a coloured border.",
+        "section": "colors"
       }
     ],
     "dos": [
@@ -297,7 +309,7 @@
       "**Do** pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted, hatched).",
       "**Do** take a signal's role and icon from `SIGNALS`, so it looks the same on every screen.",
       "**Do** put text on a tint in text-muted or stronger, or in the role's own text colour.",
-      "**Do** set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.",
+      "**Do** set every figure in Funnel Sans with tabular numerals, right aligned in a table.",
       "**Do** show an unknown value as \"Not known\" in muted text with a dashed edge.",
       "**Do** keep every text at 14 pixels or more and body copy at most 60ch wide (about 74 characters a line).",
       "**Do** give every component a loading skeleton, an empty state that teaches, and an error with \"Try again\"."
@@ -308,7 +320,7 @@
       "**Don't** put a framed box inside a card (the chat window is the one room).",
       "**Don't** tell a state by colour alone, or use red and green as the only difference between two things.",
       "**Don't** type a colour, or a bracketed spacing, radius or shadow value, into a component: use a token.",
-      "**Don't** set sentences, labels or buttons in the mono face, nor a number inside a sentence.",
+      "**Don't** use a mono face for anything but an API key in its field, colour a bar or an icon black, fill a bar's track with grey, or show \"selected\" with a fill.",
       "**Don't** track capitals, add a kicker beyond Home's one eyebrow, or number sections that have no order.",
       "**Don't** fade sections in on scroll, add an entrance beyond the moments above, or move anything when reduced motion is on.",
       "**Don't** let the UI write or change a number, a price, a name or a quote: it renders the report."

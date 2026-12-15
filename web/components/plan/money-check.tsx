@@ -115,7 +115,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                       <span className="sr-only">, in {UNIT_WORDS[i.unit] ?? i.unit.replace(/_/g, " ")}</span>
                     </label>
                     <div className="flex items-center gap-1.5">
-                      {u.before ? <span aria-hidden="true" className="num text-ink-muted">{u.before}</span> : null}
+                      {u.before ? <span aria-hidden="true" className="num text-muted">{u.before}</span> : null}
                       <input
                         id={`money-${i.id}`}
                         type="number"
@@ -129,16 +129,16 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         aria-describedby={`money-${i.id}-note`}
                         onChange={(e) => setText((t) => ({ ...t, [i.id]: e.target.value }))}
                         className={cx(
-                          "num h-11 w-28 scroll-mb-24 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint read-only:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
-                          bad ? "border-complaint" : yours && empty ? "border-dashed border-cobalt" : "border-rule-control",
+                          "num h-11 w-28 scroll-mb-24 rounded-control border bg-page px-3 text-right placeholder:font-sans placeholder:text-muted read-only:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
+                          bad ? "border-risk-edge" : yours && empty ? "border-dashed border-cobalt" : "border-border-strong",
                         )}
                       />
-                      {u.after ? <span aria-hidden="true" className="w-16 text-small text-ink-muted">{u.after}</span> : <span className="w-16" />}
+                      {u.after ? <span aria-hidden="true" className="w-16 text-small text-muted">{u.after}</span> : <span className="w-16" />}
                     </div>
                   </div>
-                  <p id={`money-${i.id}-note`} className="mt-1 text-small text-ink-muted">
+                  <p id={`money-${i.id}-note`} className="mt-1 text-small text-muted">
                     {bad ? (
-                      <span className="text-complaint">Enter a number, zero or more. </span>
+                      <span className="text-risk">Enter a number, zero or more. </span>
                     ) : null}
                     {yours ? <span className="font-medium">Your number. </span> : null}
                     {yours ? i.hint : i.note} {i.range ? i.range.text : ""}
@@ -173,12 +173,12 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
           <p className="label">Your numbers</p>
           <ul className="mt-2">{front.map(field)}</ul>
           {others.length > 0 ? (
-            <Disclosure label={`Change the other assumptions${othersChanged > 0 ? ` (${othersChanged} changed)` : ""}`} className="border-b border-rule">
+            <Disclosure label={`Change the other assumptions${othersChanged > 0 ? ` (${othersChanged} changed)` : ""}`} className="border-b border-border">
               <ul>{others.map(field)}</ul>
             </Disclosure>
           ) : null}
           {/* on a phone the results sit far below the fields: this line keeps the answer in sight while typing */}
-          <p role="status" className="sticky bottom-3 mt-3 rounded-card border border-rule-strong bg-sheet px-4 py-2.5 text-small shadow-overlay lg:static lg:sr-only">
+          <p role="status" className="sticky bottom-3 mt-3 rounded-card border border-border-strong bg-page px-4 py-2.5 text-small shadow-overlay lg:static lg:sr-only">
             {out.margin_per_drink === null ? (
               "Fill in the numbers to see what a drink leaves."
             ) : (
@@ -218,13 +218,13 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                 return (
                   <div key={o.id} className={cx("ruled grid grid-cols-[1fr_auto] items-baseline gap-x-4", answer ? "py-4 text-lead font-medium" : "py-3")}>
                     <dt className="min-w-0 [overflow-wrap:anywhere]">{o.label}</dt>
-                    <dd className={cx("text-right", waits && "font-normal text-ink-muted")}>
+                    <dd className={cx("text-right", waits && "font-normal text-muted")}>
                       {waits ? (
                         needsRent ? "Add your rent" : "Not known"
                       ) : (
                         <>
                           <Num className="font-medium">{shown(o.unit, v as number)[0]}</Num>
-                          {shown(o.unit, v as number)[1] ? <span className="text-ink-muted"> {shown(o.unit, v as number)[1]}</span> : null}
+                          {shown(o.unit, v as number)[1] ? <span className="text-muted"> {shown(o.unit, v as number)[1]}</span> : null}
                         </>
                       )}
                     </dd>
@@ -239,7 +239,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                 <table className="w-full text-left">
                   <caption className="sr-only">The same check at a lower price, your price and a higher price</caption>
                   <thead>
-                    <tr className="text-small text-ink-muted">
+                    <tr className="text-small text-muted">
                       <th scope="col" className="py-2 pr-4 font-medium">Price</th>
                       <th scope="col" className="py-2 pr-4 text-right font-medium">A drink leaves</th>
                       <th scope="col" className="py-2 text-right font-medium">{needsRent ? "Drinks a day, staff only" : "Drinks a day to cover costs"}</th>
@@ -253,10 +253,10 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                         <tr key={w.price_change} className={cx("ruled", now && "font-medium")}>
                           <th scope="row" className={cx("py-2.5 pr-4", now ? "font-medium" : "font-normal")}>
                             <span className="num">{money(w.drink_price)}</span>
-                            {now ? <span className="block text-small font-normal text-ink-muted">your price</span> : null}
+                            {now ? <span className="block text-small font-normal text-muted">your price</span> : null}
                           </th>
                           <td className="num py-2.5 pr-4 text-right">{money(w.margin_per_drink)}</td>
-                          <td className="py-2.5 text-right">{drinks === null ? <span className="text-ink-muted">Not known</span> : <span className="num">{count(drinks)}</span>}</td>
+                          <td className="py-2.5 text-right">{drinks === null ? <span className="text-muted">Not known</span> : <span className="num">{count(drinks)}</span>}</td>
                         </tr>
                       );
                     })}
@@ -286,13 +286,13 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                 return (
                   <div key={o.id} className="ruled grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-2.5">
                     <dt className="min-w-0 [overflow-wrap:anywhere]">{o.label}</dt>
-                    <dd className={cx("text-right", waits && "text-ink-muted")}>
+                    <dd className={cx("text-right", waits && "text-muted")}>
                       {waits ? (
                         "Not known"
                       ) : (
                         <>
                           <Num className="font-medium">{shown(o.unit, v as number)[0]}</Num>
-                          {shown(o.unit, v as number)[1] ? <span className="text-ink-muted"> {shown(o.unit, v as number)[1]}</span> : null}
+                          {shown(o.unit, v as number)[1] ? <span className="text-muted"> {shown(o.unit, v as number)[1]}</span> : null}
                         </>
                       )}
                     </dd>
@@ -300,19 +300,19 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
                 );
               })}
             </dl>
-            <ul className="text-ink-muted">
+            <ul className="text-muted">
               {[check.late_evidence.busy_sentence, check.late_evidence.mentions_sentence, check.late_evidence.open_late_sentence]
                 .filter((x): x is string => Boolean(x))
                 .map((x) => (
                   <li key={x} className="ruled py-2">{x}</li>
                 ))}
             </ul>
-            {check.late_evidence.busy_note ? <p className="ruled py-2 text-small text-ink-muted">{check.late_evidence.busy_note}</p> : null}
+            {check.late_evidence.busy_note ? <p className="ruled py-2 text-small text-muted">{check.late_evidence.busy_note}</p> : null}
           </Disclosure>
         </div>
       </div>
-      <Disclosure label="How this is counted" className="border-b border-rule">
-        <ul className="text-small text-ink-muted">
+      <Disclosure label="How this is counted" className="border-b border-border">
+        <ul className="text-small text-muted">
           {check.notes.map((n) => (
             <li key={n} className="py-0.5">{n}</li>
           ))}

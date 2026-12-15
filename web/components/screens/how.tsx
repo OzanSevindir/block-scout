@@ -6,7 +6,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import type { DataSource, ReportView } from "@/lib/report";
 import { dayLabel } from "@/lib/format";
 import { HACKATHON_URL } from "@/lib/site";
-import { AppShell, Band, PageHead, SampleBanner, Section, type Screen } from "@/components/core/app-shell";
+import { AppShell, Band, PageHead, SampleBanner, SCREEN_QUESTION, Section, type Screen } from "@/components/core/app-shell";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { Sheet } from "@/components/core/states";
 import { HowSureGuide, MethodNotes } from "@/components/how/method-notes";
@@ -54,31 +54,31 @@ export function HowScreen({
       }
     >
       <Band>
-        <PageHead title="How Block Scout works" lead="Code does the counting, Claude does the reading and the writing, and every number is checked before you see it." />
+        <PageHead title="How Block Scout works" lead={SCREEN_QUESTION.how} />
         <Pipeline steps={report.how_it_works.steps} />
         {buildingHref ? (
           <p className="mt-4">
             <Link href={buildingHref} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
               Watch how a report is built
-              <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </p>
         ) : null}
       </Band>
 
-      <Section id="sure" title="How we grade the evidence">
+      <Section id="sure" title="How we grade the evidence" art="stars">
         <HowSureGuide sections={p.method_sections} />
       </Section>
 
-      <Section id="method" title="How the numbers are counted">
+      <Section id="method" title="How the numbers are counted" art="reviews">
         <MethodNotes sections={p.method_sections} />
       </Section>
 
-      <Section id="sources" title="Sources and cost">
+      <Section id="sources" title="Sources and cost" art="shop">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Sheet>
             <h3 className="text-h3">Where the data comes from</h3>
-            <p className="mt-1 text-ink-muted">Each source, with the day it was fetched.</p>
+            <p className="mt-1 text-muted">Each source, with the day it was fetched.</p>
             <SourceList sources={fetched} className="mt-3" />
             {lists.map(([key, links]) => (
               <Disclosure key={key} label={`${LINKS[key] ?? key} (${links.length})`}>
@@ -91,10 +91,10 @@ export function HowScreen({
       </Section>
 
       <Band>
-        <p className="max-w-[70ch] text-ink-muted">
+        <p className="max-w-[70ch] text-muted">
           {live ? `Your live report was made on ${dayLabel(p.snapshot_date)}.` : `This sample is a snapshot from ${dayLabel(p.snapshot_date)}.`} Block Scout
           began at the Claude x Tavily Build Day in Seattle.{" "}
-          <a href={HACKATHON_URL} target="_blank" rel="noreferrer" className="link text-ink">
+          <a href={HACKATHON_URL} target="_blank" rel="noreferrer" className="link">
             See the hackathon version
             <ExternalLink aria-hidden="true" className="ml-1 inline size-3.5 align-[-0.1em]" />
             <span className="sr-only">(opens in a new tab)</span>

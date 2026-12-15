@@ -8,12 +8,12 @@ import "./globals.css";
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <html lang="en">
-      <body className="bg-paper text-ink">
+      <body className="bg-page text-strong">
         <main className="wrap max-w-prose py-16">
           <h1 className="font-display text-h1">Block Scout stopped working</h1>
           <p className="mt-4 text-lead">Something failed before the page could load. The report itself is safe.</p>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            <button type="button" onClick={reset} className="inline-flex min-h-11 cursor-pointer items-center rounded-control border border-rule-strong bg-sheet px-4 font-medium">
+            <button type="button" onClick={reset} className="inline-flex min-h-11 cursor-pointer items-center rounded-control border border-border-strong bg-page px-4 font-medium">
               Try again
             </button>
             <Link href="/" className="link inline-flex min-h-11 items-center font-medium">

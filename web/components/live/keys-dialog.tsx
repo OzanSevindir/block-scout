@@ -36,7 +36,7 @@ export function buildingHref(kind: LiveJob["kind"]): string {
 }
 
 function CostNote({ job, costs }: { job: LiveAsk; costs: LiveCosts | null }) {
-  if (!costs) return <p className="text-ink-muted">A live run spends searches and credits on your own accounts.</p>;
+  if (!costs) return <p className="text-muted">A live run spends searches and credits on your own accounts.</p>;
   if (job.kind === "where")
     return (
       <p>
@@ -67,7 +67,7 @@ function CostNote({ job, costs }: { job: LiveAsk; costs: LiveCosts | null }) {
 function Verdict({ check }: { check: KeyCheck }) {
   const Icon = check.ok === true ? Check : check.ok === false ? X : CircleHelp;
   return (
-    <span className={cx("inline-flex items-start gap-1.5 text-small", check.ok === false ? "text-complaint" : "text-ink-muted")}>
+    <span className={cx("inline-flex items-start gap-1.5 text-small", check.ok === false ? "text-risk" : "text-muted")}>
       <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span>
         <span className="sr-only">{check.ok === true ? "Passed: " : check.ok === false ? "Failed: " : "Not checked: "}</span>
@@ -157,19 +157,19 @@ export function KeysDialog({
       onClose={() => onOpenChange(false)}
       aria-labelledby={`${formId}-title`}
       aria-describedby={`${formId}-what`}
-      className="m-auto max-h-[calc(100svh-2rem)] w-[min(38rem,calc(100vw-2rem))] overflow-y-auto rounded-card bg-sheet p-6 text-ink shadow-overlay backdrop:bg-ink/35 sm:p-8"
+      className="m-auto max-h-[calc(100svh-2rem)] w-[min(38rem,calc(100vw-2rem))] overflow-y-auto rounded-card bg-page p-6 text-strong shadow-overlay backdrop:bg-strong/35 sm:p-8"
     >
           <div className="flex items-start justify-between gap-4">
             <h2 id={`${formId}-title`} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-h2">
               {title}
               <BetaTag />
             </h2>
-            <button type="button" onClick={() => onOpenChange(false)} aria-label="Close" className="press -mt-1 -mr-2 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-control hover:bg-sunk">
+            <button type="button" onClick={() => onOpenChange(false)} aria-label="Close" className="press -mt-1 -mr-2 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-control hover:bg-surface-subtle">
               <X aria-hidden="true" className="size-5" />
             </button>
           </div>
-          <p id={`${formId}-what`} className="mt-1 text-ink-muted [overflow-wrap:anywhere]">For {what}. It runs on your own keys.</p>
-          <div className="mt-4 rounded-control bg-sunk p-4">
+          <p id={`${formId}-what`} className="mt-1 text-muted [overflow-wrap:anywhere]">For {what}. It runs on your own keys.</p>
+          <div className="mt-4 rounded-control bg-surface-subtle p-4">
             <CostNote job={job} costs={costs} />
           </div>
           <BetaLine className="mt-3" />
@@ -182,22 +182,24 @@ export function KeysDialog({
                     <label htmlFor={`${formId}-${f.id}`} className="font-medium">
                       {f.label}
                     </label>
-                    <a href={f.where} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center text-small text-ink-muted">
+                    <a href={f.where} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center text-small text-muted">
                       Where to find it<span className="sr-only"> (opens {f.service} in a new tab)</span>
                     </a>
                   </div>
                   <input
                     id={`${formId}-${f.id}`}
                     type="password"
+                    // a name of its own and no autocomplete="off": a password manager can fill and save each key,
+                    // and pasting is never blocked
+                    name={`${f.id}-api-key`}
                     value={keys[f.id]}
-                    autoComplete="off"
                     spellCheck={false}
                     onChange={(e) => {
                       setKeys({ ...keys, [f.id]: e.target.value });
                       setChecks(null);
                     }}
                     aria-describedby={checks?.[f.id] ? `${formId}-${f.id}-check` : undefined}
-                    className="mt-1 h-12 w-full rounded-control border border-rule-control bg-sheet px-3 font-mono text-small focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+                    className="mt-1 h-12 w-full rounded-control border border-border-strong bg-page px-3 font-mono text-small focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
                   />
                   {checks?.[f.id] ? (
                     <p id={`${formId}-${f.id}-check`} className="mt-1.5">
@@ -207,7 +209,7 @@ export function KeysDialog({
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-small text-ink-muted">
+            <p className="mt-4 text-small text-muted">
               Your keys stay in this browser tab. They go only to the live server, with each run, and it keeps none of them.
             </p>
             <p role="status" className={cx(note ? "mt-3 font-medium" : "sr-only")}>
@@ -271,17 +273,17 @@ export function LiveStart({
       >
         {label}
         <BetaTag />
-        {look === "link" ? <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" /> : null}
+        {look === "link" ? <ArrowRight aria-hidden="true" className="size-4 text-muted" /> : null}
       </button>
       {liveEnabled ? null : (
-        <div id={noteId} role="status" className={cx(explained ? "mt-3 max-w-[60ch] rounded-card bg-sunk p-4" : "sr-only")}>
+        <div id={noteId} role="status" className={cx(explained ? "mt-3 max-w-[60ch] rounded-card bg-surface-subtle p-4" : "sr-only")}>
           {explained ? (
             <>
               <p className="font-medium">Live runs are off on this site.</p>
-              <p className="mt-1 text-ink-muted">It has no live server to run them. The sample shows what a run makes, from the same steps.</p>
+              <p className="mt-1 text-muted">It has no live server to run them. The sample shows what a run makes, from the same steps.</p>
               <Link href={sampleHref} className="link mt-1 inline-flex min-h-11 items-center gap-1.5 font-medium">
                 See the sample instead
-                <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+                <ArrowRight aria-hidden="true" className="size-4 text-muted" />
               </Link>
             </>
           ) : null}

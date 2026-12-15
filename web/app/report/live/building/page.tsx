@@ -13,7 +13,7 @@ export default async function LiveBuilding() {
       <Band>
         <div className="mx-auto w-full max-w-prose">
           <h1 className="sr-only">Building your report</h1>
-          <p className="mb-5 max-w-[60ch] text-lead text-ink-muted">A live report reads today’s listings and reviews. It takes a few minutes; keep this tab open.</p>
+          <p className="mb-5 max-w-[60ch] text-lead text-muted">A live report reads today’s listings and reviews. It takes a few minutes; keep this tab open.</p>
           <LiveBuild kind="report" sampleHref={slug ? `/report/${slug}` : "/"} costs={await getLiveCosts()} />
         </div>
       </Band>

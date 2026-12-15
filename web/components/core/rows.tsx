@@ -1,6 +1,6 @@
 // Ruled rows that lie on the page itself, not in a sheet: watch-outs, and the steps of the plan.
 // A screen keeps its sheets for claims; a list that would become a wall of cards is a list of rows.
-import { SIGNALS, StatusChip } from "@/components/core/status";
+import { IconTile, SIGNALS, StatusChip } from "@/components/core/status";
 import type { HowSure, Hunch, RecipeStep as Step, WatchOut } from "@/lib/report";
 import { RulingTag } from "@/components/core/chips";
 import { HowSureChip } from "@/components/core/how-sure-chip";
@@ -16,7 +16,7 @@ export function SureLine({ sure, className, chipOnlyOnPhone = false }: { sure: H
   return (
     <p className={["flex flex-wrap items-center gap-x-3 gap-y-1", className].filter(Boolean).join(" ")}>
       <HowSureChip sure={sure} />
-      <span className={["min-w-0 text-small text-ink-muted [overflow-wrap:anywhere]", chipOnlyOnPhone ? "hidden sm:inline" : ""].join(" ")}>{sure.basis}</span>
+      <span className={["min-w-0 text-small text-muted [overflow-wrap:anywhere]", chipOnlyOnPhone ? "hidden sm:inline" : ""].join(" ")}>{sure.basis}</span>
     </p>
   );
 }
@@ -37,6 +37,7 @@ export function WatchOutList({ items, status = "ready", onRetry }: { items: Watc
     <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((w) => (
         <li key={w.headline} className="ruled flex min-w-0 flex-col py-5">
+          <IconTile signal={SIGNALS.watch_out} className="mb-3" />
           <h3 className="text-h3 [overflow-wrap:anywhere]">{w.headline}</h3>
           <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{w.sentence}</p>
           {w.proof.how_sure ? <SureLine sure={w.proof.how_sure} className="mt-3" /> : null}
@@ -72,27 +73,28 @@ export function StepItem({
 }) {
   return (
     <li className="ruled grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 py-5">
-      <span className="num flex size-8 items-center justify-center rounded-full border border-rule-control font-medium">
+      {/* the step's number in a tile: cobalt, because a step is yours to do; violet when the step is Claude's idea */}
+      <span className={cx("num flex size-8 items-center justify-center rounded-control font-medium", step.kind === "claude_idea" ? "bg-idea-tint text-idea" : "bg-cobalt-wash text-cobalt")}>
         <span className="sr-only">Step </span>
         {number}
       </span>
       <div className="min-w-0">
         <Heading className="font-display text-h3 [overflow-wrap:anywhere]">{step.title}</Heading>
-        <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted">
+        <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-muted">
           {showTiming ? <span className="font-medium">{TIMING[step.timing]}</span> : null}
           {step.kind === "claude_idea" ? (
             <StatusChip signal={SIGNALS.idea}>Claude’s idea, tested against the data</StatusChip>
           ) : null}
         </p>
         {step.why ? <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{step.why}</p> : null}
-        <p className={cx("mt-2 max-w-[60ch] text-ink-muted [overflow-wrap:anywhere]", foldOnPhone && "hidden sm:block")}>
-          <span className="font-medium text-ink">How you’ll know: </span>
+        <p className={cx("mt-2 max-w-[60ch] text-muted [overflow-wrap:anywhere]", foldOnPhone && "hidden sm:block")}>
+          <span className="font-medium text-strong">How you’ll know: </span>
           {step.how_to_measure}
         </p>
         {hunch && hunch.verdict !== "holds" ? (
           <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             <RulingTag hunch={hunch} prefix="The hunch behind it is" />
-            <span className="text-small text-ink-muted">So treat this step as a trial.</span>
+            <span className="text-small text-muted">So treat this step as a trial.</span>
           </p>
         ) : null}
         {step.proof.how_sure ? <SureLine sure={step.proof.how_sure} className="mt-3" chipOnlyOnPhone={foldOnPhone} /> : null}

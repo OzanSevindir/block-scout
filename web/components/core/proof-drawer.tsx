@@ -76,7 +76,7 @@ export function Disclosure({
   id?: string;
 }) {
   return (
-    <details id={id} open={defaultOpen} className={cx("group ruled min-w-0", className)}>
+    <details id={id} open={defaultOpen} className={cx("drawer group ruled min-w-0", className)}>
       <summary className="flex min-h-11 cursor-pointer scroll-mb-24 list-none items-center justify-between gap-3 py-2 font-medium lg:scroll-mb-0 [&::-webkit-details-marker]:hidden">
         <span className="link">{label}</span>
         <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted transition-transform duration-(--duration-base) ease-expo group-open:rotate-180" />

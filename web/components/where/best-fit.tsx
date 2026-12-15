@@ -25,14 +25,14 @@ export function BestFit({
   const hood = best ? view.neighborhoods.find((n) => n.name === best.name) : null;
   return (
     <Sheet>
-      {showQuestion ? <p className="mb-6 text-lead text-ink-muted">{view.question}</p> : null}
+      {showQuestion ? <p className="mb-6 text-lead text-muted">{view.question}</p> : null}
       {best ? (
         <div className="grid gap-x-6 gap-y-6 lg:grid-cols-2">
           <div className="min-w-0 lg:pr-6">
             <p className="font-display text-h1 text-balance sm:text-display [overflow-wrap:anywhere]">
               <span className="sr-only">The best fit: </span>
               {best.name}
-              <span aria-hidden="true" className="block font-sans text-body font-medium tracking-normal text-ink-muted">is the best fit</span>
+              <span aria-hidden="true" className="block font-sans text-body font-medium tracking-normal text-muted">is the best fit</span>
             </p>
             <p className="mt-3 max-w-[60ch] text-lead">{best.why}</p>
           </div>

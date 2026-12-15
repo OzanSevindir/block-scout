@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <AppShell>
       <Band>
-      <div className="mx-auto w-full max-w-prose py-10">
+      <div className="mx-auto w-full max-w-prose">
         <h1 className="text-h1 sm:text-display">There is no page here</h1>
         <EmptyState title="For now there is the sample report" className="mt-6">
           If you were looking for a report or a comparison for another idea or neighborhood, it needs a live run. Live reports open in a later release.

@@ -31,7 +31,7 @@ export function StatChip({
   const unknown = value === null || status === "empty" || status === "error";
   return (
     <span className={cx("inline-flex max-w-full min-w-0 items-center gap-1.5 align-middle", className)}>
-      {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 text-muted" strokeWidth={1.75} /> : null}
+      {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 text-info" strokeWidth={1.75} /> : null}
       {unknown ? (
         <span className="text-muted">{status === "error" ? "Could not load" : "Not known"}</span>
       ) : (

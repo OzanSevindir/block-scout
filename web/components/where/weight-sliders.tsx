@@ -42,7 +42,7 @@ export function WeightSliders({
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h3 className="text-h3">What matters most to you?</h3>
-          <p className="mt-1 text-ink-muted">Move a slider and the map and the ranking follow. They all start equal.</p>
+          <p className="mt-1 text-muted">Move a slider and the map and the ranking follow. They all start equal.</p>
         </div>
         {moved && onReset ? (
           <button type="button" className={buttonSecondary} onClick={onReset}>
@@ -60,7 +60,7 @@ export function WeightSliders({
                 <label htmlFor={`weight-${g.id}`} className="font-medium">
                   {g.label}
                 </label>
-                <p className="text-small text-ink-muted">
+                <p className="text-small text-muted">
                   {g.measures.map((m) => `${m.label} (${m.better} is better)`).join(". ")}.
                 </p>
               </div>
@@ -76,7 +76,7 @@ export function WeightSliders({
                   onChange={(e) => onChange({ ...weights, [g.id]: Number(e.target.value) })}
                   className="h-11 w-full cursor-pointer accent-cobalt"
                 />
-                <p className="text-small text-ink-muted" aria-hidden="true">{WORD[String(value)] ?? value}</p>
+                <p className="text-small text-muted" aria-hidden="true">{WORD[String(value)] ?? value}</p>
               </div>
             </li>
           );
@@ -87,7 +87,7 @@ export function WeightSliders({
           {result}
         </p>
       ) : null}
-      {allZero ? <p className="ruled pt-3 text-small text-ink-muted">Every group is set to ignore, so they are counted equally.</p> : null}
+      {allZero ? <p className="ruled pt-3 text-small text-muted">Every group is set to ignore, so they are counted equally.</p> : null}
     </Sheet>
   );
 }

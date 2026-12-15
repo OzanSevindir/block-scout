@@ -64,9 +64,9 @@ export function WhereScreen({
         <WhereBoard view={view} reportBase="/report" live={{ costs, sampleHref }} />
       </Section>
       <Band>
-      <div className="border-b border-rule">
+      <div className="border-b border-border">
         <Disclosure label="How the neighborhoods were compared">
-          <p className="max-w-[70ch] text-ink-muted">
+          <p className="max-w-[70ch] text-muted">
             {view.share_shrink.note} {view.stability_note}
           </p>
           <ul className="mt-2">

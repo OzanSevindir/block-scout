@@ -1,12 +1,12 @@
 // The plan as one sheet: Do first, Next and Later side by side on a wide screen, in order on a phone.
 // Step numbers run through the whole plan, because the order matters.
 import type { ReactNode } from "react";
-import { Sparkles } from "lucide-react";
 import type { ForMarketers as Marketers, Hunch, RecipeStep as Step } from "@/lib/report";
 import { cx, sentenceCase } from "@/lib/format";
 import { RulingTag } from "@/components/core/chips";
 import { StepItem } from "@/components/core/rows";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+import { IconTile, SIGNALS, StatusChip } from "@/components/core/status";
 
 const COLUMNS = [
   { id: "do_first", label: "Do first" },
@@ -36,7 +36,7 @@ export function PlanBoard({ steps, hunches = [], status = "ready", onRetry }: { 
             <section key={c.id} aria-labelledby={`plan-${c.id}`} className="min-w-0">
               <h2 id={`plan-${c.id}`} className="flex items-baseline justify-between gap-3 text-h3">
                 {c.label}
-                <span className="font-sans text-small text-ink-muted">
+                <span className="font-sans text-small text-muted">
                   <span className="num">{mine.length}</span> {mine.length === 1 ? "step" : "steps"}
                 </span>
               </h2>
@@ -57,7 +57,7 @@ export function PlanBoard({ steps, hunches = [], status = "ready", onRetry }: { 
       </div>
       {/* a stage with no step is said in a line, not given a column of its own */}
       {unused.length > 0 ? (
-        <p className="ruled mt-2 pt-4 text-ink-muted">
+        <p className="ruled mt-2 pt-4 text-muted">
           {unused.map((c) => c.label).join(" and ")}: the plan puts no step here yet.
         </p>
       ) : null}
@@ -91,13 +91,14 @@ export function IdeaCard({
     <Sheet>
       <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-ink-muted">
-            <Sparkles aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {stepNumber ? `Step ${stepNumber} of the plan above` : "A step of the plan above"}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <IconTile signal={SIGNALS.idea} />
+            <StatusChip signal={SIGNALS.idea}>Claude’s idea, tested against the data</StatusChip>
+            <span className="text-muted">{stepNumber ? `Step ${stepNumber} of the plan above` : "A step of the plan above"}</span>
           </p>
-          <h3 className="mt-2 text-h3 sm:text-h2 [overflow-wrap:anywhere]">{step.title}</h3>
+          <h3 className="mt-3 text-h3 sm:text-h2 [overflow-wrap:anywhere]">{step.title}</h3>
         </div>
-        <div className="ruled min-w-0 pt-5 lg:border-t-0 lg:border-l lg:border-rule lg:pt-0 lg:pl-10">
+        <div className="ruled min-w-0 pt-5 lg:border-t-0 lg:border-l lg:border-border lg:pt-0 lg:pl-10">
           <p className="label">The hunch it rests on</p>
           {hunch ? (
             <>
@@ -145,7 +146,7 @@ export function ForMarketers({ block, status = "ready", onRetry }: { block: Mark
   const errc = [...ERRC_ORDER.filter((k) => block.errc[k]), ...Object.keys(block.errc).filter((k) => !ERRC_ORDER.includes(k))];
   return (
     <div className="min-w-0">
-      {block.trend_note ? <p className="mb-3 text-ink-muted">{block.trend_note}</p> : null}
+      {block.trend_note ? <p className="mb-3 text-muted">{block.trend_note}</p> : null}
       <p className="label">The marketing mix (4P)</p>
       <dl className="mt-1">
         <Term term="Product">{block.four_p.product}</Term>
@@ -158,13 +159,13 @@ export function ForMarketers({ block, status = "ready", onRetry }: { block: Mark
         {errc.map((k) => (
           <Term key={k} term={sentenceCase(k)}>
             {block.errc[k].length === 0 ? (
-              <span className="text-ink-muted">Nothing in this report.</span>
+              <span className="text-muted">Nothing in this report.</span>
             ) : (
               <ul className="grid gap-2">
                 {block.errc[k].map((x) => (
                   <li key={x.item}>
                     <span className="font-medium">{x.item}</span>
-                    {x.evidence ? <span className="block text-small text-ink-muted">{x.evidence}</span> : null}
+                    {x.evidence ? <span className="block text-small text-muted">{x.evidence}</span> : null}
                   </li>
                 ))}
               </ul>
@@ -178,15 +179,15 @@ export function ForMarketers({ block, status = "ready", onRetry }: { block: Mark
           <li key={p.play_id} className="ruled grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
             <p className="label">
               {p.lane}
-              <span className={cx("block font-normal", p.condition_met === false && "text-ink-faint")}>
+              <span className={cx("block font-normal", p.condition_met === false && "text-muted")}>
                 {p.used_in.length > 0 ? `Used in ${p.used_in.map((u) => (u === "recipe" ? "the plan" : "this week")).join(" and ")}` : "Not used"}
               </span>
             </p>
             <div className="min-w-0 max-w-[60ch]">
               <p className="font-medium [overflow-wrap:anywhere]">{p.name}</p>
-              {p.evidence ? <p className="mt-1 text-small text-ink-muted [overflow-wrap:anywhere]">{p.evidence}</p> : null}
+              {p.evidence ? <p className="mt-1 text-small text-muted [overflow-wrap:anywhere]">{p.evidence}</p> : null}
               {p.kpi ? (
-                <p className="mt-1 text-small text-ink-muted [overflow-wrap:anywhere]">
+                <p className="mt-1 text-small text-muted [overflow-wrap:anywhere]">
                   <span className="font-medium">KPI: </span>
                   {p.kpi}
                 </p>

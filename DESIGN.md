@@ -206,8 +206,9 @@ after a product designer reviewed the screens: the beige page read as sad, statu
 (tints about 1.2:1 from their cards, map greys 1.3 to 2:1 apart), the Home hero was busy, the question was
 nearly invisible, and the verdict took seconds to parse. Clear keeps the structure, the plain words, the honesty
 and the rule that colour never works alone. It replaces the world, the palette, the surfaces, the depth and the
-motion. D1 pilots it on `/design-system`, Home and the top of Summary; the other screens render in the new
-colours through one-step aliases of the old token names, which D2 removes.
+motion. D1 piloted it on `/design-system`, Home and the top of Summary; D2 rolled it out to every screen, the
+live and error pages included, applied the logo, and removed the earlier look's token names: nothing reads
+`--paper`, `--ink`, `--rule` or their kin any more, and `tests/test_web_tokens.py` keeps it so.
 
 ## Overview
 
@@ -483,6 +484,28 @@ answer. Borders are one pixel: the hairline for structure, the strong border for
 role's edge on its chip, a dashed edge for what is missing, quiet or unclear. Patterns carry doubt: hatching for
 an estimate that reaches zero or a delivery-app price, a dot for an hour that rests on one or two shops.
 
+## Logo
+
+"Your block": a three-by-three grid of rounded city blocks in the strong text colour, with the middle block in
+cobalt. It is the product in one picture: the block you are looking at, among the ones around it. The lockup
+sets the mark beside "Block Scout" in Funnel Display 500, outlined to paths so it renders where there are no web
+fonts (GitHub).
+
+- **Files** (`docs/brand/`): `logo-light.svg` (the lockup for a light ground), `logo-dark.svg` (for a dark one),
+  `mark.svg`, `mark-512.png`. `web/app/icon.svg` is the mark as the favicon. In the page the logo is drawn inline
+  (`web/components/core/logo.tsx`: `LogoLockup` in the site header at 32 pixels high, `LogoMark` as Block Scout's
+  avatar in the chat answer), in the tokens' colours, never as an image file: a browser paints an SVG image on
+  the main thread in a document of its own, and that cost Summary a long task. A test keeps the inline drawing
+  equal to the brand file.
+- **Clear space**: the width of one block on every side of the mark or the lockup. Nothing enters it.
+- **Minimum size**: 16 pixels for the mark (each block is then 4 pixels, each street 1). 24 pixels high for the
+  lockup; below that, use the mark alone.
+- **The only colours allowed**: on a light ground, strong text #0f172a with the cobalt block #1f2de6. On a dark
+  ground, near-white #f8fafc with the lighter blue #525eff (cobalt is only 2.3:1 on GitHub's #0d1117). One block
+  is coloured, always the middle one. No other tint, gradient, outline or shadow, and the mark is never rotated,
+  stretched or re-drawn with a different count of blocks.
+- The three options it was chosen from are kept in `docs/brand/options/` (sheet: `docs/design/d1/logo-options.png`).
+
 ## Components
 
 All live in `web/components`, typed against `web/lib/report.ts` and `web/lib/where.ts`. Every one takes
@@ -490,8 +513,7 @@ All live in `web/components`, typed against `web/lib/report.ts` and `web/lib/whe
 Loading is a skeleton where the content will be. Empty says what will appear and how to get it. An error says
 what went wrong, that nothing was lost, and offers "Try again".
 
-The components D1 has not rebuilt are still described in the earlier words: a sheet is a card, the paper is the
-page, sunk is the subtle surface, ink is the strong text, a rule is the hairline border. D2 rewrites them.
+Where a component below still says "sheet", read "card": the component is named `Sheet` and draws a card.
 
 ### Core
 
@@ -509,11 +531,19 @@ page, sunk is the subtle surface, ink is the strong text, a rule is the hairline
   pill, each condition once as a row (icon tile, the condition, its stance word), "How sure: Fair" with the meter
   and the reason line, and "See the proof", which opens the first reason's proof on Summary. Summary adds each
   condition's facts; Home puts the conversation in a chat window (a subtle panel, radius 20).
-- **VerdictCard**: the earlier answer card, kept until D2 for its fact chip; no screen shows it.
-- **ReasonCard**: led by the status chip of the part of the verdict it supports ("Do this" or "Test this first"),
-  then the H3 headline, the number phrase in lead, the meaning, the proof drawer. A count of shops up to
-  30 is drawn one mark each.
-- **RecipeStep**: a numbered step (order matters), its timing, why, "How you'll know", proof.
+- **VerdictCard**: the earlier answer card. No screen shows it; it stays in the gallery, and its fact chip is
+  what a hunch's checks are listed with.
+- **ReasonCard**: led by the icon tile and the word of the part of the verdict it supports ("Do this" or "Test
+  this first"), then the H3 headline, the number phrase in lead, the meaning, the proof drawer. A count of shops
+  up to 30 is drawn one mark each, the counted ones in Info.
+- **A step** (`StepItem`): its number in a 32-pixel tile, cobalt because a step is yours to do and violet when the
+  step is Claude's idea (with the violet chip "Claude's idea, tested against the data"); then why, "How you'll
+  know" and the proof. A watch-out is led by a Careful tile.
+- **ListRow, ListRows** (`list-row.tsx`): the one row for every list (see Layout).
+- **Illustration** (`illustrations.tsx`): three spot drawings in cobalt and muted text (reading reviews, weighing
+  stars, a storefront), hidden from a screen reader. They stand at the head of three sections of How it works,
+  and the storefront stands in an empty state that has a frame of its own.
+- **CountUp** (`count-up.tsx`): the drinks-a-day number counts up once (see Motion).
 - **PriceTip**: the tip, how sure, PriceBars, the caveat, "To do", the price sources.
 - **StatChip**: icon, figure, unit. Unknown reads "Not known".
 - **HowSureChip**: the three-bar meter and the word in a chip 32 pixels high to the eye with a 44-pixel hit
@@ -582,7 +612,9 @@ Added with the nine screens (R4). They follow the same rules as the library abov
 
 - **PageHead, Band, Section, NextScreen**: a screen is a run of sections inside the layout's one `main`, each holding the one page column
   (`.wrap`). The first band carries the screen's question as its only first-level heading; a Section opens with a
-  second-level heading; the last band names the next screen.
+  second-level heading. Every report screen ends with the **Next card**: one pressable card the page's full
+  width, "Next: Competition" with the question that screen answers under it, in that screen's own words
+  (`SCREEN_QUESTION` in `app-shell.tsx` feeds both the heading and the card), and a cobalt arrow.
 - **ShowMore**: the rest of a list, opened in place. A screen shows at most five sheets and one filled button;
   everything else waits behind "Show more" or a proof drawer.
 - **WatchOutList, StepList, SureLine**: ruled rows that lie on the paper, three across on a wide screen. A list
@@ -612,30 +644,44 @@ Added with the nine screens (R4). They follow the same rules as the library abov
 - **Focus**: a 2-pixel cobalt ring, 2 pixels off, on everything that takes focus.
 ## Motion
 
-Motion shows a change of state and nothing else. Nothing moves on scroll. Four durations and two easings.
+Motion shows a change of state and nothing else. Nothing moves on scroll. Each moment plays once; nothing loops
+except a loading mark while something really is loading (the skeleton, the spinner of a live step of unknown
+length), and nothing holds content back more than 400 ms. Four durations and two easings.
 
-- **Quick** (120 ms): a press, a hover.
-- **Base** (200 ms): a drawer or a popover opening; a card's shadow under the pointer.
-- **Slow** (320 ms): a re-rank, a bar finding its length.
-- **Arrive** (400 ms): the answer arriving.
+- **Quick** (120 ms): a press, a hover's change of colour.
+- **Base** (200 ms): a popover opening; a pressable card under the pointer; the report bar's line.
+- **Slow** (320 ms): a re-rank, a drawer, Show more, a bar finding its length.
+- **Arrive** (400 ms): the answer arriving, the count-up.
 - **Easing**: exponential ease-out `cubic-bezier(0.16, 1, 0.3, 1)` for things that arrive; a standard curve
   `cubic-bezier(0.2, 0, 0, 1)` for colour and shadow.
 
 The authored moments, each one-shot:
 
+- **A press** (`.press`): a button scales to 0.98 under the finger over 120 ms.
+- **A pressable card** (`.card-press`: the Next card): under the pointer it lifts 2 pixels, its edge turns to
+  the strong border and its shadow steps up to sm.
+- **The report bar's line**: one cobalt line under the current screen. On the next screen it starts where the
+  last screen's line stood and slides to the picked tab (200 ms). Without script the current tab keeps a rule
+  of its own.
 - **The answer arrives** (Home and Summary, once per browser session): your question is there at once; three dots
   wait 400 ms beside the sender's name; then the answer fades in and rises 8 pixels over 400 ms. The answer is in
   the server's HTML, so it reads without script; the dots are hidden from a screen reader and nothing is
   announced twice. On a later page of the same session the answer is simply there.
+- **The count-up** (the money headline): the drinks-a-day number counts from nothing to its value over 400 ms,
+  the first time it scrolls into view. The value is in the server's HTML and is what a screen reader reads; a
+  later change (the owner typing their rent) is shown at once.
+- **A drawer** ("Why we say this" and every disclosure): it fades and grows open over 320 ms where the browser
+  can size it (`::details-content`); elsewhere it opens at once with a short fade.
+- **Cards set down** ("Show more"): the opened cards fade in and rise one after another (320 ms, 50 ms apart,
+  capped at 150 ms).
+- **The re-rank** (Where to open): when a slider changes the order, the cards that change places slide to
+  their new places (first, last, invert, play; 320 ms); the others do not move.
 - **The step under way** (the build replay): a line crosses the step's row for as long as the step takes, and a
   finished step's check is drawn (260 ms). A step of unknown length (a live run) spins instead.
-- **Cards set down** ("Show more"): the opened cards arrive one after another (320 ms, 50 ms apart, capped at
-  150 ms).
-- **The re-rank glide** (Where to open): when a slider changes the order, the cards that change places glide to
-  their new places (320 ms); the others do not move.
 
-- **Reduced motion**: with `prefers-reduced-motion: reduce`, every animation and transition is cut to nothing,
-  the dots never show, and buttons do not move.
+- **Reduced motion**: with `prefers-reduced-motion: reduce`, each moment is replaced by its end state: every
+  animation and transition is cut to nothing, the dots never show, a press and a hovered card do not move, the
+  cards of a re-rank change place at once and the count-up shows its value.
 
 ## Voice & Tone
 

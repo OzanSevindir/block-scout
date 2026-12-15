@@ -52,7 +52,7 @@ export function ProgressStory({
           Start a report with a business idea and a neighborhood.
         </EmptyState>
       ) : (
-        <p className="mt-1 text-ink-muted" role="status">
+        <p className="mt-1 text-muted" role="status">
           {allDone ? `All ${steps.length} steps are done.` : `Step ${Math.min(current + 1, steps.length)} of ${steps.length}`}
           {allDone ? null : <span className="sr-only">: {steps[Math.min(current, steps.length - 1)]}</span>}
           {allDone ? null : "."}
@@ -75,9 +75,9 @@ export function ProgressStory({
                 <Icon
                   aria-hidden="true"
                   strokeWidth={done ? 2.25 : 1.75}
-                  className={cx("mt-0.5 size-5 shrink-0", done ? "check-draw text-ink" : now ? (stepMs ? "fill-cobalt text-cobalt" : "animate-spin text-cobalt [animation-duration:1.4s]") : "text-ink-faint")}
+                  className={cx("mt-0.5 size-5 shrink-0", done ? "check-draw text-good" : now ? (stepMs ? "fill-cobalt text-cobalt" : "animate-spin text-cobalt [animation-duration:1.4s]") : "text-muted")}
                 />
-                <p className={cx("min-w-0 [overflow-wrap:anywhere]", !done && !now && "text-ink-muted", now && "font-medium")}>
+                <p className={cx("min-w-0 [overflow-wrap:anywhere]", !done && !now && "text-muted", now && "font-medium")}>
                   {step}
                   <span className="sr-only">{done ? " Done." : now ? " In progress." : " Waiting."}</span>
                 </p>

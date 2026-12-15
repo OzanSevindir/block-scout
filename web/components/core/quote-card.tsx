@@ -41,8 +41,8 @@ export function QuoteCard({
       >
         “{excerpt.text}”
       </blockquote>
-      <figcaption className={cx("flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted", variant === "sheet" ? "ruled mt-6 pt-3" : "mt-2")}>
-        <span className="font-medium text-ink">{excerpt.rival}</span>
+      <figcaption className={cx("flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-muted", variant === "sheet" ? "ruled mt-6 pt-3" : "mt-2")}>
+        <span className="font-medium text-strong">{excerpt.rival}</span>
         <span>
           {excerpt.source} review, {monthLabel(excerpt.month)}
         </span>

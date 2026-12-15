@@ -1,10 +1,14 @@
 "use client";
 
 // On a phone the report bar scrolls sideways. This brings the current screen's link wholly into view once, so the
-// owner always sees where they are, and fades whichever edge has more to scroll.
+// owner always sees where they are, and fades whichever edge has more to scroll. It also places the bar's one
+// cobalt line under the current screen: the line starts where the last screen's stood and slides over (the
+// stylesheet's transition; under reduced motion it is simply there).
 import { useEffect, useRef } from "react";
 
 const FADE = "2.5rem";
+// where the line stood on the screen you came from; each screen draws its own bar, so this is what joins them
+let lineWas: { x: number; w: number } | null = null;
 
 export function CurrentIntoView() {
   const mark = useRef<HTMLSpanElement>(null);
@@ -29,11 +33,47 @@ export function CurrentIntoView() {
       else if (item.left < box.left + pad && nav.scrollLeft > 0) nav.scrollLeft = Math.max(0, nav.scrollLeft - (box.left + pad - item.left));
     }
     fade();
+    // the line under the current screen
+    const line = nav.querySelector<HTMLElement>(".bar-line");
+    const link = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    const place = (at: { x: number; w: number }) => {
+      line?.style.setProperty("--bar-x", `${at.x}px`);
+      line?.style.setProperty("--bar-w", String(at.w));
+    };
+    const settle = () => {
+      const item = link?.closest("li");
+      if (!line || !item) return null;
+      const at = { x: item.offsetLeft, w: item.offsetWidth };
+      place(at);
+      return at;
+    };
+    if (line && link) {
+      const from = lineWas;
+      if (!from) {
+        // the first screen of a visit: the line is simply there, it has nowhere to slide from
+        line.style.transition = "none";
+        settle();
+        void line.offsetWidth;
+        line.style.transition = "";
+      }
+      if (from) {
+        // start where the last screen's line stood, then let the transition carry it over
+        line.style.transition = "none";
+        place(from);
+        void line.offsetWidth;
+        line.style.transition = "";
+      }
+      lineWas = settle();
+    }
+    const resized = () => {
+      fade();
+      lineWas = settle() ?? lineWas;
+    };
     nav.addEventListener("scroll", fade, { passive: true });
-    window.addEventListener("resize", fade);
+    window.addEventListener("resize", resized);
     return () => {
       nav.removeEventListener("scroll", fade);
-      window.removeEventListener("resize", fade);
+      window.removeEventListener("resize", resized);
     };
   }, []);
   return <span ref={mark} hidden />;

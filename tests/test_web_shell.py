@@ -74,7 +74,7 @@ class StatusSetTest(unittest.TestCase):
         "quiet": ("neutral", "CircleDashed"),
         "holds": ("good", "Check"), "mixed": ("careful", "Scale"), "doesnt_hold": ("risk", "X"),
         "pro": ("good", "Heart"), "con": ("risk", "MessageCircle"), "wish": ("info", "Lightbulb"),
-        "best_fit": ("good", "BadgeCheck"), "idea": ("idea", "Sparkles"), "sample": ("info", "Info"),
+        "watch_out": ("careful", "TriangleAlert"), "up": ("good", "TrendingUp"), "down": ("careful", "TrendingDown"), "best_fit": ("good", "BadgeCheck"), "idea": ("idea", "Sparkles"), "sample": ("info", "Info"),
     }
     DASHED = {"no_clear_link", "quiet"}
 
@@ -109,6 +109,77 @@ class StatusSetTest(unittest.TestCase):
         css = read(os.path.join(WEB, "app", "globals.css"))
         self.assertRegex(css, r"@media \(prefers-reduced-motion: no-preference\) \{\s*\.chat-first \.chat-dots")     # nothing moves under reduced motion
         self.assertIn('aria-hidden="true" className="chat-dots', chat)                # the dots are not announced
+
+
+class ClearEverywhereTest(unittest.TestCase):
+    """D2: the logo, the Next card, the motion rules and the key fields, read from the sources."""
+
+    def test_the_logo_is_your_block(self):
+        mark = read(os.path.join(ROOT, "docs", "brand", "mark.svg"))
+        icon = read(os.path.join(WEB, "app", "icon.svg"))
+        for drawing in (mark, icon):
+            self.assertEqual(len(re.findall(r"<rect ", drawing)), 9)                  # nine city blocks
+            self.assertEqual(len(re.findall(r'fill="#1F2DE6"', drawing)), 1)          # one of them yours
+        self.assertNotIn("<text", read(os.path.join(ROOT, "docs", "brand", "logo-light.svg")))     # outlined: GitHub has no web fonts
+        self.assertIn("#525EFF", read(os.path.join(ROOT, "docs", "brand", "logo-dark.svg")).upper().replace("#525EFF", "#525EFF"))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "brand", "mark-512.png")))
+        # in the page the logo is drawn inline (an SVG image file is painted on the main thread in a document of its
+        # own): the header's lockup and the chat avatar are the brand file's drawing, in the tokens' colours
+        inline = read(os.path.join(WEB, "components", "core", "logo.tsx"))
+        wordmark = re.search(r'<path fill="#0F172A" d="([^"]+)"/>', read(os.path.join(ROOT, "docs", "brand", "logo-light.svg"))).group(1)
+        self.assertIn(f'd="{wordmark}"', inline)
+        self.assertEqual(len(re.findall(r"\[\d+, \d+\]", inline)), 8)             # eight blocks in strong text, and the cobalt one
+        self.assertNotRegex(inline, r"#[0-9a-fA-F]{6}")
+        self.assertIn("<LogoLockup", read(os.path.join(WEB, "components", "core", "site-header.tsx")))
+        self.assertIn("<LogoMark", read(os.path.join(WEB, "components", "core", "chat-answer.tsx")))     # the mark is the chat avatar
+        for path in sources():
+            self.assertNotRegex(read(path), r'src="/(?:logo|icon)\.svg"', path)
+
+    def test_every_report_screen_ends_with_the_next_card(self):
+        shell = read(os.path.join(WEB, "components", "core", "app-shell.tsx"))
+        frame = read(os.path.join(WEB, "components", "screens", "frame.tsx"))
+        self.assertIn("<NextScreen screens={screens} current={current} />", frame)
+        self.assertRegex(shell, r"Next: \{next\.label\}")
+        self.assertIn("next.question", shell)
+        # a screen's heading and the Next card that leads to it read the same words
+        for name in ("competition", "customers", "plan", "this-week"):
+            code = read(os.path.join(WEB, "components", "screens", f"{name}.tsx"))
+            self.assertRegex(code, r"SCREEN_QUESTION(\.|\[\")" + name.replace("-", r"\-"))
+
+    def test_motion_plays_once_and_rests_under_reduced_motion(self):
+        css = read(os.path.join(WEB, "app", "globals.css"))
+        self.assertRegex(css, r"\.press:active\s*\{\s*transform: scale\(0\.98\)")
+        self.assertRegex(css, r"\.card-press:hover\s*\{[^}]*translateY\(-2px\)")
+        self.assertIn(".bar-line", css)
+        self.assertIn("details.drawer::details-content", css)
+        reduced = css[css.index("@media (prefers-reduced-motion: reduce)"):]
+        self.assertIn("transition-duration: 0.01ms !important", reduced)
+        self.assertRegex(reduced, r"\.press:active,\s*\.card-press:hover\s*\{\s*transform: none")
+        loops = re.findall(r"animation:[^;]*infinite", css)
+        self.assertEqual(len(loops), 1, loops)       # the loading well, while something loads; nothing else loops
+        # the chat arrival is never switched off by changing the root element (that restyles the whole page):
+        # a later answer is marked on its own element
+        arrival = read(os.path.join(WEB, "components", "core", "chat-arrival.tsx"))
+        self.assertNotIn('documentElement.classList.remove("chat-first")', arrival)
+        self.assertIn('classList.add("chat-seen")', arrival)
+        self.assertIn(".chat-first .chat-seen:not(.chat-arriving) .chat-reply", css)
+        count = read(os.path.join(WEB, "components", "core", "count-up.tsx"))
+        self.assertIn("prefers-reduced-motion: reduce", count)
+        self.assertIn("sr-only", count)             # a screen reader reads the value, not the count
+
+    def test_the_key_fields_take_a_paste_and_a_password_manager(self):
+        code = read(os.path.join(WEB, "components", "live", "keys-dialog.tsx"))
+        self.assertIn('type="password"', code)
+        self.assertNotIn('autoComplete="off"', code)
+        self.assertNotIn("onPaste", code)
+        self.assertIn("name={`${f.id}-api-key`}", code)
+
+    def test_selected_is_a_border_never_a_fill(self):
+        for name in ("ranked-cards.tsx", "compare-table.tsx"):
+            code = read(os.path.join(WEB, "components", "where", name))
+            self.assertNotRegex(code, r"on && \"[^\"]*bg-cobalt-wash")
+        css = read(os.path.join(WEB, "app", "globals.css"))
+        self.assertRegex(css, r"\.picked\s*\{[^}]*inset 0 0 0 2px var\(--cobalt\)")
 
 
 if __name__ == "__main__":

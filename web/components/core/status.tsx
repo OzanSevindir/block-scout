@@ -21,6 +21,8 @@ import {
   Sparkles,
   Target,
   TrendingDown,
+  TrendingUp,
+  TriangleAlert,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -82,6 +84,13 @@ export const SIGNALS = {
     pro: { role: "good", icon: Heart },
     con: { role: "risk", icon: MessageCircle },
     wish: { role: "info", icon: Lightbulb },
+  },
+  // what could go wrong
+  watch_out: { role: "careful", icon: TriangleAlert },
+  // what a dated event near the shop tends to do to sales
+  calendar: {
+    up: { role: "good", icon: TrendingUp },
+    down: { role: "careful", icon: TrendingDown },
   },
   // the neighborhood the scan picked
   best_fit: { role: "good", icon: BadgeCheck },

@@ -136,7 +136,10 @@ export function StakesGroups({
       <div className={cx("grid gap-x-8 lg:grid-cols-3", !headingless && "mt-4")}>
         {stakes.groups.map((g) => (
           <div key={g.group} role="group" aria-label={g.label} className="ruled min-w-0 py-4">
-            <StakeTag group={g.group} label={g.label} />
+            <p className="flex items-center gap-2.5">
+              <IconTile signal={SIGNALS.stakes[g.group]} />
+              <StakeTag group={g.group} label={g.label} />
+            </p>
             <p className="mt-2 text-muted">{g.meaning}</p>
             {g.topics.length === 0 ? (
               <EmptyState bare title="Nothing here" className="mt-3">

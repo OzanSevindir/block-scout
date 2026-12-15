@@ -183,9 +183,9 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
       <Sheet>
         <EmptyState bare title="Nothing is running in this tab">
           <p>Start a live report from the home page, or a live scan from Where to open.</p>
-          <Link href={sampleHref} className="link mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-ink">
+          <Link href={sampleHref} className="link mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-strong">
             See the sample instead
-            <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+            <ArrowRight aria-hidden="true" className="size-4 text-muted" />
           </Link>
         </EmptyState>
       </Sheet>
@@ -194,7 +194,7 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
     return (
       <Sheet>
         <h2 className="text-h2">The run was interrupted</h2>
-        <p className="mt-2 max-w-[60ch] text-ink-muted">
+        <p className="mt-2 max-w-[60ch] text-muted">
           The page was reloaded or left while the run was going, so it stopped. Nothing was saved. Starting again spends searches again.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">

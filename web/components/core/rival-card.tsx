@@ -43,7 +43,11 @@ export function RivalCard({
   return (
     <Sheet as="article">
       <h3 className="text-h3 [overflow-wrap:anywhere]">{rival.name}</h3>
-      {groupLabel ? <p className="mt-1 text-ink-muted">{groupLabel}</p> : null}
+      {/* the same mark the shop has on the map, beside its group's name */}
+      <p className="mt-1 flex items-center gap-2 text-muted">
+        <ShopMark group={rival.group} kind={read ? "read" : "listed"} />
+        {groupLabel}
+      </p>
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
         <li>
           <StatChip icon={Star} value={rival.stars === null ? null : oneDecimal(rival.stars)} label={rival.reviews === null ? "stars" : `stars from ${count(rival.reviews)} Google reviews`} />
@@ -51,10 +55,10 @@ export function RivalCard({
         <li>
           {price ? (
             <span className="inline-flex items-center gap-1.5">
-              <Tag aria-hidden="true" className="size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
+              <Tag aria-hidden="true" className="size-4 shrink-0 text-info" strokeWidth={1.75} />
               <span className="[overflow-wrap:anywhere]">
                 <span className="num font-medium">{price[1]}</span>
-                {price[2] ? <span className="text-ink-muted"> {price[2]}</span> : null}
+                {price[2] ? <span className="text-muted"> {price[2]}</span> : null}
               </span>
             </span>
           ) : (
@@ -62,12 +66,12 @@ export function RivalCard({
           )}
         </li>
         <li className="inline-flex items-center gap-1.5">
-          <Clock aria-hidden="true" className="size-4 text-ink-muted" strokeWidth={1.75} />
-          {rival.hours_text ?? <span className="text-ink-muted">Hours not known</span>}
+          <Clock aria-hidden="true" className="size-4 text-info" strokeWidth={1.75} />
+          {rival.hours_text ?? <span className="text-muted">Hours not known</span>}
         </li>
         {rival.distance_text ? (
           <li className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="size-4 text-ink-muted" strokeWidth={1.75} />
+            <MapPin aria-hidden="true" className="size-4 text-info" strokeWidth={1.75} />
             {rival.distance_text}
           </li>
         ) : null}
@@ -78,7 +82,7 @@ export function RivalCard({
           <div className="ruled mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <div className="py-4">
               <p className="label inline-flex items-center gap-1.5">
-                <Heart aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                <Heart aria-hidden="true" className="size-4 text-good" strokeWidth={1.75} />
                 What people love
               </p>
               {rival.loves.length > 0 ? (
@@ -88,12 +92,12 @@ export function RivalCard({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 text-ink-muted">Nothing came up often enough to name.</p>
+                <p className="mt-2 text-muted">Nothing came up often enough to name.</p>
               )}
             </div>
             <div className="ruled py-4 sm:border-t-0 lg:border-t xl:border-t-0">
               <p className="label inline-flex items-center gap-1.5">
-                <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                <MessageCircle aria-hidden="true" className="size-4 text-risk" strokeWidth={1.75} />
                 What they complain about
               </p>
               {rival.complaints.length > 0 ? (
@@ -103,7 +107,7 @@ export function RivalCard({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 text-ink-muted">No complaint came up often enough to name.</p>
+                <p className="mt-2 text-muted">No complaint came up often enough to name.</p>
               )}
             </div>
           </div>
@@ -111,7 +115,7 @@ export function RivalCard({
             <p className="label">{recentDays ? `Last ${recentDays} days` : "Recent reviews"}</p>
             <div className="min-w-0">
               <StatusBadge value={rival.status} label={rival.status_label} flukeLine={rival.fluke?.sentence ?? null} />
-              {!rival.fluke ? <p className="mt-1.5 text-small text-ink-muted">{rival.status_plain}</p> : null}
+              {!rival.fluke ? <p className="mt-1.5 text-small text-muted">{rival.status_plain}</p> : null}
             </div>
           </div>
           {rival.excerpts.length > 0 ? (
@@ -125,7 +129,7 @@ export function RivalCard({
           ) : null}
         </>
       ) : (
-        <p className="ruled mt-5 py-4 text-ink-muted">{rival.status_plain}</p>
+        <p className="ruled mt-5 py-4 text-muted">{rival.status_plain}</p>
       )}
       {/* the proof: which reviews were counted, the rating the groups use, and where to read the reviews */}
       <Disclosure label="Why we say this">
@@ -133,7 +137,7 @@ export function RivalCard({
           {rival.window ? (
             <div className="ruled py-2.5">
               <dt className="label">Reviews we counted</dt>
-              <dd className="text-ink-muted">{rival.window.text}</dd>
+              <dd className="text-muted">{rival.window.text}</dd>
             </div>
           ) : null}
           {rival.stars !== null ? (
@@ -148,7 +152,7 @@ export function RivalCard({
                 <dt>Rating, adjusted for how many reviews it has</dt>
                 <dd className="num">{rival.adjusted_stars.toFixed(2)}</dd>
               </div>
-              <p className="mt-1 text-small text-ink-muted">Its group uses this figure, so a handful of reviews cannot carry a high rating.</p>
+              <p className="mt-1 text-small text-muted">Its group uses this figure, so a handful of reviews cannot carry a high rating.</p>
             </div>
           ) : null}
         </dl>
@@ -178,11 +182,11 @@ export function RivalGroup({ group, children, status = "ready", onRetry }: { gro
     <section className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-h2">{group.label}</h2>
-        <p className="text-ink-muted">
-          <span className="num font-medium text-ink">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
+        <p className="text-muted">
+          <span className="num font-medium text-strong">{group.count}</span> {group.count === 1 ? "shop" : "shops"}
         </p>
       </div>
-      <p className="mt-1 max-w-[60ch] text-ink-muted">{group.meaning}</p>
+      <p className="mt-1 max-w-[60ch] text-muted">{group.meaning}</p>
       {group.count === 0 ? (
         <EmptyState title="No shops in this group" className="mt-4">
           Every listed shop falls in another group.
@@ -210,7 +214,7 @@ export function ReadShopsList({ shops, title, note, status = "ready", onRetry }:
   return (
     <div className="min-w-0">
       <h2 className="text-h3">{title}</h2>
-      {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
+      {note ? <p className="mt-1 max-w-[60ch] text-muted">{note}</p> : null}
       <ListRows className="mt-3">
         {shops.map((s) => (
           <ListRow
@@ -269,7 +273,7 @@ export function MoreShopsList({
   return (
     <Frame className="min-w-0">
       <h3 className="text-h3">{title}</h3>
-      {note ? <p className="mt-1 max-w-[60ch] text-ink-muted">{note}</p> : null}
+      {note ? <p className="mt-1 max-w-[60ch] text-muted">{note}</p> : null}
       <ListRows
         className={scroll ? "mt-4 max-h-[26rem] overflow-y-auto overscroll-contain border-b border-border lg:max-h-[30rem]" : "mt-4"}
         tabIndex={scroll ? 0 : undefined}

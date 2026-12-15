@@ -2,10 +2,10 @@
 // the ways into the sample (Sample report, Where to open, How it works, GitHub), and the footer line. A report's
 // own screens are a bar inside the page (ReportBar).
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { defaultSlug, whereFor } from "@/lib/samples";
 import { REPO_URL } from "@/lib/site";
+import { LogoLockup } from "@/components/core/logo";
 import { SiteLinks, type SiteLink } from "@/components/core/site-links";
 
 export const MAIN_ID = "main";
@@ -21,12 +21,12 @@ export function SkipLink() {
   );
 }
 
-/** The mark and the name. Today's favicon is the mark; the chosen logo takes its place in D2. */
+/** The logo, "Your block": nine city blocks with the middle one in cobalt, beside the wordmark. The lockup is
+ *  drawn in the page (components/core/logo.tsx, the drawing of docs/brand/logo-light.svg), 32 pixels high here. */
 export function Logo() {
   return (
-    <Link href="/" className="flex min-h-14 items-center gap-2 font-display text-h3 text-strong transition-colors duration-(--duration-quick) hover:text-cobalt">
-      <Image src="/icon.svg" alt="" width={28} height={28} unoptimized className="size-7" />
-      Block Scout
+    <Link href="/" className="flex min-h-14 items-center">
+      <LogoLockup className="h-8 w-auto" />
     </Link>
   );
 }

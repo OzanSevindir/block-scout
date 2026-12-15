@@ -13,7 +13,7 @@ export default async function LiveScanning() {
       <Band>
         <div className="mx-auto w-full max-w-prose">
           <h1 className="sr-only">Scanning the neighborhoods</h1>
-          <p className="mb-5 max-w-[60ch] text-lead text-ink-muted">A live scan reads today’s map listings in each neighborhood. It takes a minute or two; keep this tab open.</p>
+          <p className="mb-5 max-w-[60ch] text-lead text-muted">A live scan reads today’s map listings in each neighborhood. It takes a minute or two; keep this tab open.</p>
           <LiveBuild kind="where" sampleHref={concept ? `/where/${concept}` : "/"} costs={await getLiveCosts()} />
         </div>
       </Band>

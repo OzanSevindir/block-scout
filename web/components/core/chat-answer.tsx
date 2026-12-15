@@ -3,7 +3,6 @@
 // and the way to the proof. Home shows it in a chat window; Summary shows the same answer at full width. The
 // numbers, the evidence and the proof belong to the reason cards below it, so nothing is said twice.
 // Everything is in the server's HTML: the arrival is the stylesheet's (globals.css).
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReportView } from "@/lib/report";
@@ -11,6 +10,7 @@ import { cx, sentenceCase } from "@/lib/format";
 import { ChatArrival } from "@/components/core/chat-arrival";
 import { SureMeter } from "@/components/core/chips";
 import { Figures } from "@/components/core/figures";
+import { LogoMark } from "@/components/core/logo";
 import { stateView, type StateProps } from "@/components/core/states";
 import { IconTile, roleText, SIGNALS, VerdictPill } from "@/components/core/status";
 
@@ -58,8 +58,8 @@ export function ChatAnswer({
       </div>
       {/* Block Scout's answer: left-aligned, under the sender line */}
       <p className="mt-4 flex items-center gap-2 text-small font-medium text-strong">
-        {/* today's favicon as the avatar; the logo takes its place in D2 */}
-        <Image src="/icon.svg" alt="" width={24} height={24} unoptimized className="size-6 rounded-full" />
+        {/* the logo's mark as Block Scout's avatar */}
+        <LogoMark className="size-6" />
         Block Scout
         <span aria-hidden="true" className="chat-dots items-center gap-1 pl-1">
           <span className="size-1.5 rounded-full bg-neutral" />

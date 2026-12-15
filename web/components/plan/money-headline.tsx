@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import type { MoneyCheck } from "@/lib/report";
 import { moneyCheck } from "@/lib/money";
 import { count, cx, dollars, money } from "@/lib/format";
+import { CountUp } from "@/components/core/count-up";
 import { Num } from "@/components/core/figures";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 import { useKeptRent } from "@/components/plan/kept-rent";
@@ -82,27 +83,27 @@ export function MoneyHeadline({
         {full !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>
-            <Num className="mt-1 block text-h2 leading-none font-medium">{count(full)}</Num>
+            <CountUp value={full} format={count} className="num mt-1 block font-display text-display leading-none text-strong" />
             <span className="mt-2 block text-lead font-medium">drinks a day to cover your costs{price?.shown ? ` at ${price.shown}` : ""}.</span>
           </>
         ) : staff !== null ? (
           <>
             <span className="block text-lead font-medium">You need</span>
-            <Num className="mt-1 block text-h2 leading-none font-medium">{count(staff)}</Num>
+            <CountUp value={staff} format={count} className="num mt-1 block font-display text-display leading-none text-strong" />
             <span className="mt-2 block text-lead font-medium">drinks a day to pay the staff alone{price?.shown ? ` at ${price.shown}` : ""}. Rent comes on top.</span>
           </>
         ) : (
           <span className="block text-lead font-medium">Open the full money check to fill in the numbers.</span>
         )}
       </p>
-      <p className="mt-2 text-ink-muted">{check.line}</p>
+      <p className="mt-2 text-muted">{check.line}</p>
       {rentInput ? (
         <div className="ruled mt-5 pt-4">
           <label htmlFor="headline-rent" className="font-medium">
-Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted">(try any figure)</span>
+Your {rentInput.label.toLowerCase()} <span className="font-normal text-muted">(try any figure)</span>
           </label>
           <div className="mt-2 flex items-center gap-1.5">
-            <span aria-hidden="true" className="num text-ink-muted">$</span>
+            <span aria-hidden="true" className="num text-muted">$</span>
             <input
               id="headline-rent"
               type="number"
@@ -115,14 +116,14 @@ Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted
               aria-describedby="headline-rent-note"
               onChange={(e) => keep(e.target.value)}
               className={cx(
-                "num h-11 w-36 rounded-control border bg-paper px-3 text-right placeholder:font-sans placeholder:text-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
-                bad ? "border-complaint" : typed === "" ? "border-dashed border-cobalt" : "border-rule-control",
+                "num h-11 w-36 rounded-control border bg-page px-3 text-right placeholder:font-sans placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
+                bad ? "border-risk-edge" : typed === "" ? "border-dashed border-cobalt" : "border-border-strong",
               )}
             />
-            <span aria-hidden="true" className="text-small text-ink-muted">a month</span>
+            <span aria-hidden="true" className="text-small text-muted">a month</span>
           </div>
-          <p id="headline-rent-note" className="mt-2 text-small text-ink-muted">
-            {bad ? <span className="text-complaint">Enter a number, zero or more. </span> : null}
+          <p id="headline-rent-note" className="mt-2 text-small text-muted">
+            {bad ? <span className="text-risk">Enter a number, zero or more. </span> : null}
             {rentInput.hint}
           </p>
         </div>
@@ -134,7 +135,7 @@ Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted
             <dt className="min-w-0 [overflow-wrap:anywhere]">{r.label}</dt>
             <dd className="shrink-0 text-right">
               <Num className="font-medium">{r.figure}</Num>
-              {r.after ? <span className="text-ink-muted"> {r.after}</span> : null}
+              {r.after ? <span className="text-muted"> {r.after}</span> : null}
             </dd>
           </div>
         ))}
@@ -143,7 +144,7 @@ Your {rentInput.label.toLowerCase()} <span className="font-normal text-ink-muted
         <p className="ruled mt-auto pt-2">
           <Link href={detailHref} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
             Open the full money check
-            <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+            <ArrowRight aria-hidden="true" className="size-4 text-muted" />
           </Link>
         </p>
       ) : null}

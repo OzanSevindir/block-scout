@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { count } from "@/lib/format";
 import { defaultSlug, getLiveCosts, getReport, getWhere, whereFor } from "@/lib/samples";
 import { BadgeCheck, Calculator, FileSearch } from "lucide-react";
-import { AppShell } from "@/components/core/app-shell";
+import { AppShell, SCREEN_QUESTION } from "@/components/core/app-shell";
 import { ChatAnswer } from "@/components/core/chat-answer";
 import { Figures } from "@/components/core/figures";
 import { ReasonCard } from "@/components/core/reason-card";
@@ -42,7 +42,7 @@ export default async function Home() {
     { q: "Who am I up against?", a: "Every shop on the map, what people love and complain about at each, and what they charge.", href: `${base}/competition`, to: "Competition" },
     { q: "Which complaints cost stars?", a: "What a complaint goes with in stars here, so you fix what matters first.", href: `${base}/customers`, to: "Customers" },
     { q: "What should I do, and does the money work?", a: "A short plan in order, the hunches behind it tested, and a money check you fill with your own rent.", href: `${base}/plan`, to: "Plan" },
-    ...(concept && where ? [{ q: where.question, a: "Neighborhoods compared for the same idea, re-ranked as you move three sliders.", href: `/where/${concept}`, to: "Where to open" }] : []),
+    ...(concept && where ? [{ q: where.question, a: SCREEN_QUESTION.where, href: `/where/${concept}`, to: "Where to open" }] : []),
   ];
   const graded = report.proof.method_sections.filter((s) => s.id === "how_sure");
   // how it works, in three points, each led by an icon tile

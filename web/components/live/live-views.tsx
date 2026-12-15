@@ -50,9 +50,9 @@ function Nothing({ what, sampleHref }: { what: string; sampleHref: string }) {
         <Sheet>
           <EmptyState bare title={`No ${what} in this tab`}>
             <p>A live run is kept in the browser tab that ran it, until the tab closes. Start one from the home page.</p>
-            <Link href={sampleHref} className="link mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-ink">
+            <Link href={sampleHref} className="link mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-strong">
               See the sample instead
-              <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+              <ArrowRight aria-hidden="true" className="size-4 text-muted" />
             </Link>
           </EmptyState>
         </Sheet>

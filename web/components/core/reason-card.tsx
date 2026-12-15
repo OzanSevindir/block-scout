@@ -4,9 +4,9 @@ import { sentenceCase } from "@/lib/format";
 import { HowSureChip } from "@/components/core/how-sure-chip";
 import { ProofDrawer } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
-import { SIGNALS, StatusChip } from "@/components/core/status";
+import { IconTile, roleText, SIGNALS } from "@/components/core/status";
 
-/** One mark per shop, the first `filled` in ink. The same count is always written beside it. */
+/** One mark per shop, the first `filled` in Info (a count is a fact, neither good nor bad). The same count is always written beside it. */
 export function Dots({ filled, total, label }: { filled: number; total: number; label: string }) {
   return (
     <div role="img" aria-label={label} className="grid w-fit grid-cols-10 gap-1.5">
@@ -14,7 +14,7 @@ export function Dots({ filled, total, label }: { filled: number; total: number; 
         <span
           key={i}
           aria-hidden="true"
-          className={i < filled ? "size-3.5 rounded-mark bg-strong" : "edge-in size-3.5 rounded-mark"}
+          className={i < filled ? "size-3.5 rounded-mark bg-info-edge" : "edge-in size-3.5 rounded-mark"}
         />
       ))}
     </div>
@@ -47,9 +47,10 @@ export function ReasonCard({
     <Sheet as="article" className="flex flex-col">
       {/* led by the stance of the part of the verdict it supports: do this, or test this first */}
       {reason.stance && reason.stance_label ? (
-        <StatusChip signal={SIGNALS.stance[reason.stance]} className="mb-4">
+        <p className={`mb-4 flex items-center gap-2.5 text-small font-medium ${roleText(SIGNALS.stance[reason.stance].role)}`}>
+          <IconTile signal={SIGNALS.stance[reason.stance]} />
           {reason.stance_label}
-        </StatusChip>
+        </p>
       ) : null}
       <h3 className="text-h3 [overflow-wrap:anywhere]">{reason.headline}</h3>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">

@@ -40,7 +40,7 @@ export function HowSureGuide({ sections, status = "ready", onRetry }: { sections
         {sure ? (
           <div className="min-w-0">
             <Notes section={sure} />
-            <ul className="ruled mt-0 flex flex-wrap gap-x-6 gap-y-2 pt-3 text-small text-ink-muted" aria-label="The three marks">
+            <ul className="ruled mt-0 flex flex-wrap gap-x-6 gap-y-2 pt-3 text-small text-muted" aria-label="The three marks">
               {(["strong", "fair", "thin"] as const).map((l) => (
                 <li key={l} className="inline-flex items-center gap-2">
                   <SureMeter level={l} />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cx, dayLabel, placeName } from "@/lib/format";
 import { CurrentIntoView } from "@/components/core/current-into-view";
+import { Illustration, type Spot } from "@/components/core/illustrations";
 import { Skeleton, type StateProps } from "@/components/core/states";
 import { SIGNALS } from "@/components/core/status";
 
@@ -11,31 +12,45 @@ export type Screen = {
   id: string;
   label: string;
   href: string;
+  /** The question the screen answers, in its own words: its heading, or the line under it. Shown on the Next card. */
+  question?: string;
   /** A page of the site, not of this report: it is in the site header, and only the "Next" link names it. */
   site?: boolean;
 };
 
 export type ScreenId = "summary" | "competition" | "customers" | "plan" | "this-week" | "where" | "how";
 
+/** What each screen answers. A screen's own heading (or the line under it) reads from here, and so does the
+ *  Next card that leads to it, so the two never drift apart. */
+export const SCREEN_QUESTION = {
+  competition: "Who am I up against?",
+  customers: "What do customers love and complain about?",
+  plan: "What should I do, and in what order?",
+  "this-week": "What should I do this week?",
+  where: "Neighborhoods compared for the same idea, re-ranked as you move three sliders.",
+  how: "Code does the counting, Claude does the reading and the writing, and every number is checked before you see it.",
+} as const;
+
 /** The seven screens of a report, in reading order. A screen whose data is missing (no scan for the idea) is left out. */
 export function reportScreens(slug: string, whereConcept: string | null): Screen[] {
   const base = `/report/${slug}`;
   return [
     { id: "summary", label: "Summary", href: base },
-    { id: "competition", label: "Competition", href: `${base}/competition` },
-    { id: "customers", label: "Customers", href: `${base}/customers` },
-    { id: "plan", label: "Plan", href: `${base}/plan` },
-    { id: "this-week", label: "This week", href: `${base}/this-week` },
+    { id: "competition", label: "Competition", href: `${base}/competition`, question: SCREEN_QUESTION.competition },
+    { id: "customers", label: "Customers", href: `${base}/customers`, question: SCREEN_QUESTION.customers },
+    { id: "plan", label: "Plan", href: `${base}/plan`, question: SCREEN_QUESTION.plan },
+    { id: "this-week", label: "This week", href: `${base}/this-week`, question: SCREEN_QUESTION["this-week"] },
     // the sample's scan and How it works are in the site header; a live run's own are part of its bar
-    ...(whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}`, site: slug !== "live" }] : []),
+    ...(whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}`, site: slug !== "live", question: SCREEN_QUESTION.where }] : []),
     // a live report's own How it works shows its sources and what its calls cost
-    { id: "how", label: "How it works", href: slug === "live" ? `${base}/how-it-works` : "/how-it-works", site: slug !== "live" },
+    { id: "how", label: "How it works", href: slug === "live" ? `${base}/how-it-works` : "/how-it-works", site: slug !== "live", question: SCREEN_QUESTION.how },
   ];
 }
 
 /** A report's own menu: its screens, in a bar that stays at the top of the window while the page scrolls under
- *  it. The current screen is marked by weight and a cobalt rule, and named to a screen reader. On a phone the bar
- *  scrolls sideways, fades at the edge that has more, and keeps the current screen in view (CurrentIntoView). */
+ *  it. The current screen is marked by weight and a cobalt rule, and named to a screen reader. The rule is one
+ *  line that slides from the screen you left to the one you opened. On a phone the bar scrolls sideways, fades at
+ *  the edge that has more, and keeps the current screen in view (CurrentIntoView does all three). */
 export function ReportBar({
   current,
   screens,
@@ -66,7 +81,7 @@ export function ReportBar({
             {status === "error" ? "The menu did not load. Reload the page." : "Start a report to see its screens."}
           </p>
         ) : (
-          <ul className="-ml-3 flex w-max gap-x-1 pr-8 lg:pr-0">
+          <ul className="relative -ml-3 flex w-max gap-x-1 pr-8 lg:pr-0">
             {screens.map((s) => {
               const here = s.id === current;
               return (
@@ -75,8 +90,9 @@ export function ReportBar({
                     href={s.href}
                     aria-current={here ? "page" : undefined}
                     className={cx(
-                      "flex min-h-12 items-center border-b-2 px-3 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2",
-                      here ? "border-cobalt font-medium text-strong" : "border-transparent text-muted hover:text-strong active:text-strong",
+                      // without script the current screen keeps a rule of its own; with it, the one sliding line below
+                      "flex min-h-12 items-center border-b-2 border-transparent px-3 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2",
+                      here ? "font-medium text-strong nojs:border-cobalt" : "text-muted hover:text-strong active:text-strong",
                     )}
                   >
                     {s.label}
@@ -84,6 +100,7 @@ export function ReportBar({
                 </li>
               );
             })}
+            <li aria-hidden="true" className="bar-line nojs:hidden" />
           </ul>
         )}
       </nav>
@@ -187,18 +204,20 @@ export function AppShell({
   );
 }
 
-/** The way on, at the foot of a screen: the next screen of the report, by name. */
+/** The way on, at the foot of a screen: one card the page's full width, with the next screen's name and the
+ *  question it answers. */
 export function NextScreen({ screens, current }: { screens: readonly Screen[]; current: string }) {
   const next = screens[screens.findIndex((s) => s.id === current) + 1];
   if (!next) return null;
   return (
     <Band>
-      <p className="ruled pt-4">
-        <Link href={next.href} className="link inline-flex min-h-11 items-center gap-1.5 text-lead font-medium">
-          Next: {next.label}
-          <ArrowRight aria-hidden="true" className="size-4 text-muted" />
-        </Link>
-      </p>
+      <Link href={next.href} className="card card-press card-pad group flex items-center justify-between gap-6">
+        <span className="min-w-0">
+          <span className="block font-display text-h3 text-strong transition-colors duration-(--duration-quick) group-hover:text-cobalt">Next: {next.label}</span>
+          {next.question ? <span className="mt-1 block max-w-[60ch] text-muted">{next.question}</span> : null}
+        </span>
+        <ArrowRight aria-hidden="true" className="size-6 shrink-0 text-cobalt transition-transform duration-(--duration-quick) ease-expo group-hover:translate-x-1" />
+      </Link>
     </Band>
   );
 }
@@ -243,22 +262,26 @@ export function Section({
   title,
   lead,
   children,
+  art,
   className,
 }: {
   id?: string;
   title: string;
   lead?: ReactNode;
   children: ReactNode;
+  /** A spot illustration at the head of the section, from a tablet up (How it works). */
+  art?: Spot;
   className?: string;
 }) {
   return (
     <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={cx("section", className)}>
       <div className="wrap">
+        {art ? <Illustration spot={art} className="float-right -mt-4 ml-6 hidden sm:block" /> : null}
         <h2 id={id ? `${id}-title` : undefined} className="text-h2">
           {title}
         </h2>
         {lead ? <p className="mt-2 max-w-[60ch] text-muted">{lead}</p> : null}
-        <div className="mt-6">{children}</div>
+        <div className="mt-6 clear-both">{children}</div>
       </div>
     </section>
   );

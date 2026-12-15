@@ -1,6 +1,6 @@
 // Plan: what to do and in what order; Claude's own idea beside the hunch it rests on; what we checked;
 // the money check; and, for those who want them, the marketing terms.
-import { Band, PageHead, Section } from "@/components/core/app-shell";
+import { Band, PageHead, SCREEN_QUESTION, Section } from "@/components/core/app-shell";
 import { Disclosure } from "@/components/core/proof-drawer";
 import { ShowRest } from "@/components/core/show-more";
 import { HunchCard } from "@/components/plan/hunch-card";
@@ -16,7 +16,7 @@ export function PlanScreen({ report, screens, live = false }: ScreenProps) {
   return (
     <ReportFrame report={report} screens={screens} live={live} current="plan">
       <Band>
-        <PageHead title="What should I do, and in what order?" lead={report.verdict_sentence} />
+        <PageHead title={SCREEN_QUESTION.plan} lead={report.verdict_sentence} />
         <PlanBoard steps={report.recipe} hunches={report.hunches} />
       </Band>
 
@@ -41,8 +41,8 @@ export function PlanScreen({ report, screens, live = false }: ScreenProps) {
       </Section>
 
       <Section id="marketers" title="For marketers">
-        <Disclosure label="Show the same plan in marketing terms" className="border-b border-rule">
-          <p className="mb-3 text-ink-muted">Nothing here is new: it restates the plan above.</p>
+        <Disclosure label="Show the same plan in marketing terms" className="border-b border-border">
+          <p className="mb-3 text-muted">Nothing here is new: it restates the plan above.</p>
           <ForMarketers block={report.for_marketers} />
         </Disclosure>
       </Section>

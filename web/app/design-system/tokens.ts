@@ -182,10 +182,10 @@ export const BREAKPOINTS = [
 ];
 
 export const MOTION = [
-  { name: "Quick", value: "120 ms", use: "A press, a hover." },
-  { name: "Base", value: "200 ms", use: "A drawer or a popover opening; a card’s shadow under the pointer." },
-  { name: "Slow", value: "320 ms", use: "A re-rank, a bar finding its length." },
-  { name: "Arrive", value: "400 ms", use: "The answer arriving: 400 of dots, then 400 of fade and rise." },
+  { name: "Quick", value: "120 ms", use: "A button scales to 0.98 under the finger; a hover changes a colour." },
+  { name: "Base", value: "200 ms", use: "A popover opens; a pressable card lifts 2 pixels with the sm shadow; the report bar’s line slides to the picked tab." },
+  { name: "Slow", value: "320 ms", use: "Where to open cards slide to their new places when a slider moves; a drawer and Show more fade and grow." },
+  { name: "Arrive", value: "400 ms", use: "The answer arriving (400 of dots, then 400 of fade and rise); the drinks-a-day number counting up once." },
 ];
 
 export const VOICE = [

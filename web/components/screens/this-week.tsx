@@ -1,5 +1,5 @@
 // This week: what is coming up, which rival dipped further than chance explains, and copy ready to post.
-import { Band, PageHead, Section } from "@/components/core/app-shell";
+import { Band, PageHead, SCREEN_QUESTION, Section } from "@/components/core/app-shell";
 import { ShowMore } from "@/components/core/show-more";
 import { CalendarStrip } from "@/components/plan/calendar-strip";
 import { CaptionCard, InStoreSign } from "@/components/plan/caption-card";
@@ -14,18 +14,18 @@ export function ThisWeekScreen({ report, screens, live = false }: ScreenProps) {
   return (
     <ReportFrame report={report} screens={screens} live={live} current="this-week">
       <Band>
-        <PageHead title="What should I do this week?" lead={`${week.date_range}.`} />
+        <PageHead title={SCREEN_QUESTION["this-week"]} lead={`${week.date_range}.`} />
         {/* the answer first: this week's moves, one line each */}
         {week.captions.length > 0 ? (
-          <ol className="mb-8 border-b border-rule">
+          <ol className="mb-8 border-b border-border">
             {week.captions.map((c, i) => (
-              <li key={c.title} className="ruled grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline gap-x-3 py-3 lg:grid-cols-[2.25rem_minmax(0,1fr)_minmax(0,1fr)]">
-                <span className="num text-ink-muted">
+              <li key={c.title} className="ruled grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3 py-3 lg:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)]">
+                <span className="num flex size-8 items-center justify-center self-center rounded-control bg-cobalt-wash font-medium text-cobalt">
                   <span className="sr-only">Move </span>
                   {i + 1}
                 </span>
                 <span className="text-lead font-medium [overflow-wrap:anywhere]">{c.title}</span>
-                <span className="col-start-2 text-ink-muted lg:col-start-3 [overflow-wrap:anywhere]">{c.when}</span>
+                <span className="col-start-2 text-muted lg:col-start-3 [overflow-wrap:anywhere]">{c.when}</span>
               </li>
             ))}
           </ol>

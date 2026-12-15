@@ -18,7 +18,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
   // words stay in the text face; only the figure is set in mono
   const usd = (n: number | null) =>
     n === null ? (
-      <span className="font-sans text-ink-muted">Not known</span>
+      <span className="font-sans text-muted">Not known</span>
     ) : n < 0.01 ? (
       <>
         <span className="font-sans">under </span>$0.01
@@ -29,7 +29,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
   return (
     <Sheet>
       <h3 className="text-h3">{receipt.label}</h3>
-      <p className="mt-1 max-w-[60ch] text-ink-muted">{receipt.note}</p>
+      <p className="mt-1 max-w-[60ch] text-muted">{receipt.note}</p>
       {/* the total up front: on a phone the table's last column is off to the right */}
       <p className="mt-3 text-lead font-medium">
         {receipt.measured ? (
@@ -46,8 +46,8 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
         <table className="w-full text-left sm:min-w-[30rem]">
           <caption className="sr-only">{receipt.label}, by step</caption>
           <thead>
-            <tr className="text-small text-ink-muted">
-              <th scope="col" className="sticky left-0 z-10 bg-sheet py-2 pr-4 font-medium">Step</th>
+            <tr className="text-small text-muted">
+              <th scope="col" className="sticky left-0 z-10 bg-page py-2 pr-4 font-medium">Step</th>
               <th scope="col" className="hidden py-2 pr-4 font-medium sm:table-cell">Model</th>
               <th scope="col" className="hidden py-2 pr-4 text-right font-medium sm:table-cell">Calls</th>
               <th scope="col" className="hidden py-2 pr-4 text-right font-medium sm:table-cell">Text in, in tokens</th>
@@ -58,8 +58,8 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
           <tbody>
             {receipt.lines.map((l) => (
               <tr key={`${l.step}-${l.model}`} className="ruled">
-                <th scope="row" className="sticky left-0 z-10 max-w-40 bg-sheet py-2.5 pr-4 font-normal sm:max-w-none">{l.step}</th>
-                <td className="hidden py-2.5 pr-4 text-small whitespace-nowrap text-ink-muted sm:table-cell">{l.model}</td>
+                <th scope="row" className="sticky left-0 z-10 max-w-40 bg-page py-2.5 pr-4 font-normal sm:max-w-none">{l.step}</th>
+                <td className="hidden py-2.5 pr-4 text-small whitespace-nowrap text-muted sm:table-cell">{l.model}</td>
                 <td className="num hidden py-2.5 pr-4 text-right sm:table-cell">{count(l.calls)}</td>
                 <td className="hidden py-2.5 pr-4 text-right sm:table-cell"><Num>{count(l.input_tokens)}</Num></td>
                 <td className="hidden py-2.5 pr-4 text-right sm:table-cell"><Num>{count(l.output_tokens)}</Num></td>
@@ -68,7 +68,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-ink font-medium">
+            <tr className="border-t border-border-strong font-medium text-strong">
               <th scope="row" className="py-3 pr-4">Estimated cost per run</th>
               <td className="hidden sm:table-cell" colSpan={2} />
               <td className="hidden py-3 pr-4 text-right sm:table-cell"><Num>{count(receipt.input_tokens)}</Num></td>
@@ -78,7 +78,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
           </tfoot>
         </table>
       </div>
-      <p className="mt-2 hidden text-small text-ink-muted sm:block">A token is a small piece of text, shorter than a word, that a model reads or writes.</p>
+      <p className="mt-2 hidden text-small text-muted sm:block">A token is a small piece of text, shorter than a word, that a model reads or writes.</p>
     </Sheet>
   );
 }

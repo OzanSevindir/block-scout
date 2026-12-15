@@ -23,8 +23,8 @@ export function RecipeStep({
   if (state || !step) return state;
   return (
     <Sheet as="article">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted">
-        <span className="num flex size-8 items-center justify-center rounded-full border border-rule-control font-medium text-ink">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-muted">
+        <span className="num flex size-8 items-center justify-center rounded-full border border-border-strong font-medium text-strong">
           <span className="sr-only">Step </span>
           {number}
         </span>

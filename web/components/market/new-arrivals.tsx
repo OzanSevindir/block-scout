@@ -21,7 +21,7 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
   return (
     <Sheet>
       <h3 className="text-h3">New arrivals</h3>
-      <p className="mt-1 max-w-[60ch] text-ink-muted">{arrivals.summary}</p>
+      <p className="mt-1 max-w-[60ch] text-muted">{arrivals.summary}</p>
       <ul className="mt-4">
         {arrivals.arrivals.map((a) => {
           const Icon = a.on_maps ? MapPinCheck : CircleDashed;
@@ -30,7 +30,7 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
               <div className="min-w-0">
                 <p className="font-medium [overflow-wrap:anywhere]">{a.name}</p>
                 {a.address ? (
-                  <p className="max-w-[60ch] text-small text-ink-muted [overflow-wrap:anywhere]">
+                  <p className="max-w-[60ch] text-small text-muted [overflow-wrap:anywhere]">
                     {a.address}
                     {a.zip ? `, ${a.zip}` : ""}
                   </p>
@@ -38,10 +38,10 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
               </div>
               <div className="min-w-0 sm:text-right">
                 <p className="inline-flex items-start gap-1.5">
-                  <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-muted" strokeWidth={1.75} />
-                  <span className={a.on_maps ? "" : "text-ink-muted"}>{a.status_text}</span>
+                  <Icon aria-hidden="true" className={a.on_maps ? "mt-1 size-4 shrink-0 text-info" : "mt-1 size-4 shrink-0 text-neutral"} strokeWidth={1.75} />
+                  <span className={a.on_maps ? "" : "text-muted"}>{a.status_text}</span>
                 </p>
-                <p className="text-small text-ink-muted">
+                <p className="text-small text-muted">
                   Licensed <Figures text={a.started} strong={false} />
                 </p>
               </div>
@@ -49,7 +49,7 @@ export function NewArrivals({ arrivals, status = "ready", onRetry }: { arrivals:
           );
         })}
       </ul>
-      <p className="ruled py-3 text-small text-ink-muted">
+      <p className="ruled py-3 text-small text-muted">
         {arrivals.match_note} {arrivals.note}
       </p>
       <SourceList sources={arrivals.sources} />

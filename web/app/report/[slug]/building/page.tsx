@@ -17,7 +17,7 @@ export default async function Building({ params }: PageProps<"/report/[slug]/bui
       <Band>
       <div className="mx-auto w-full max-w-prose">
         <h1 className="sr-only">How the sample report was made</h1>
-        <p className="mb-5 max-w-[60ch] text-lead text-ink-muted">A short replay. A live report runs the same steps on today’s listings and reviews.</p>
+        <p className="mb-5 max-w-[60ch] text-lead text-muted">A short replay. A live report runs the same steps on today’s listings and reviews.</p>
         <BuildReplay reportHref={base} />
       </div>
       </Band>
