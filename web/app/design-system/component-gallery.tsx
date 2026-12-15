@@ -10,7 +10,7 @@ import type { Excerpt, HowSure, ReportView, Rival } from "@/lib/report";
 import { WAKING_STEP, WHERE_STEPS, type LiveCosts } from "@/lib/live";
 import type { WhereView } from "@/lib/where";
 import { DEFAULT_WEIGHTS, rank, type MeasureRow, type Weights } from "@/lib/rank";
-import { SampleBanner, TopNav } from "@/components/core/app-shell";
+import { ReportBar, SampleBanner } from "@/components/core/app-shell";
 import { StatChip, StatusBadge } from "@/components/core/chips";
 import { HowSureChip } from "@/components/core/how-sure-chip";
 import { PriceTip } from "@/components/core/price-tip";
@@ -173,10 +173,10 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-20">
       {/* ------------------------------------------------------------ Core */}
-      <Family id="core" title="Core" lead="The frame, the verdict and the pieces every screen is built from." index={["AppShell, TopNav and SampleBanner", "VerdictCard", "ReasonCard", "RecipeStep", "PriceTip", "StatChip", "HowSureChip", "StatusBadge", "RivalCard", "RivalGroup", "MoreShopsList", "QuoteCard", "ProofDrawer and SourceList", "ProgressStory", "EmptyState and ErrorState"]}>
-        <Specimen name="AppShell, TopNav and SampleBanner" what="The frame of every screen: the wordmark, the report’s seven screens, and the line that says this is a sample and which week it describes. The shell adds a skip link, the main column (1120 wide at most) and the footer.">
+      <Family id="core" title="Core" lead="The frame, the verdict and the pieces every screen is built from." index={["AppShell, ReportBar and SampleBanner", "VerdictCard", "ReasonCard", "RecipeStep", "PriceTip", "StatChip", "HowSureChip", "StatusBadge", "RivalCard", "RivalGroup", "MoreShopsList", "QuoteCard", "ProofDrawer and SourceList", "ProgressStory", "EmptyState and ErrorState"]}>
+        <Specimen name="AppShell, ReportBar and SampleBanner" what="What a report screen puts under the site header: the report’s own screens, and the line that says this is a sample and which day it describes. The site header, the one main landmark, the skip link and the footer are the root layout’s.">
           <div className="overflow-hidden rounded-panel border border-rule-strong">
-            <TopNav current="summary" screens={NAV} />
+            <ReportBar current="summary" screens={NAV} />
             <SampleBanner concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
             <div className="bg-paper px-4 py-8 text-ink-muted sm:px-6">The screen goes here.</div>
           </div>
@@ -185,7 +185,7 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
               <div key={s} className="min-w-0">
                 <p className="label mb-2">{s.charAt(0).toUpperCase() + s.slice(1)}</p>
                 <div className="overflow-hidden rounded-panel border border-rule-strong">
-                  <TopNav status={s} screens={NAV} />
+                  <ReportBar status={s} screens={NAV} />
                   <SampleBanner status={s} concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
                 </div>
               </div>
@@ -193,7 +193,7 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
             <div className="min-w-0">
               <p className="label mb-2">Long text (made-up words, a layout test)</p>
               <div className="overflow-hidden rounded-panel border border-rule-strong">
-                <TopNav current="competition" screens={NAV} />
+                <ReportBar current="competition" screens={NAV} />
                 <SampleBanner concept={LONG_WORD} area={LONG_NAME} snapshotDate={r.proof.snapshot_date} disclaimer={LONG_LINE} />
               </div>
             </div>

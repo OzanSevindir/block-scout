@@ -30,7 +30,8 @@ export function HowScreen({
   buildingHref,
 }: {
   report: ReportView;
-  screens: Screen[];
+  /** A live report's screens: its own How it works is one of them. The sample's is in the site header. */
+  screens?: Screen[];
   /** A live report the visitor ran with their own keys, rather than the shipped sample. */
   live?: boolean;
   /** Where "Watch how a report is built" goes; none for a live report. */

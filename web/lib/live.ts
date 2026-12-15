@@ -218,3 +218,6 @@ export const WHERE_STEPS = [
   "Writing a take on each neighborhood",
 ];
 export const WAKING_STEP = "Waking the server, about a minute";
+// The first step of every run, shown from the moment the request goes out until the server names its own first
+// step: the run's process starts, loads the engine and checks the SerpApi account before anything is fetched.
+export const STARTING_STEP = "Starting the run (up to 30 s on the free server)";

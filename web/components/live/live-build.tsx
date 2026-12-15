@@ -17,6 +17,7 @@ import {
   loadKeys,
   REPORT_STEPS,
   runLive,
+  STARTING_STEP,
   saveJob,
   saveView,
   WAKING_STEP,
@@ -91,6 +92,7 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
   const [waking, setWaking] = useState(false);
   const [woke, setWoke] = useState(false);
   const [current, setCurrent] = useState(0);
+  const [stepped, setStepped] = useState(false);     // the server has named its first step: the run has started
   const [failure, setFailure] = useState<LiveFailure | null>(null);
   const [keysOpen, setKeysOpen] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -110,6 +112,7 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
     setPhase("running");
     setFailure(null);
     setCurrent(0);
+    setStepped(false);
     setWaking(false);
     setWoke(false);
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -138,8 +141,10 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
       sent.current = true;
       await runLive(j, k, (e) => {
         if (leaving) return;
-        if (e.event === "step") setCurrent(e.data.index);
-        else if (e.event === "result") {
+        if (e.event === "step") {
+          setStepped(true);
+          setCurrent(e.data.index);
+        } else if (e.event === "result") {
           saveView(kind, e.data.view);
           saveJob(null);
           router.replace(kind === "report" ? "/report/live" : "/where/live");
@@ -161,8 +166,10 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
   }, [kind, router, attempt]);
 
   const steps = kind === "report" ? REPORT_STEPS : WHERE_STEPS;
-  const shown = waking ? [WAKING_STEP, ...steps] : steps;
-  const at = waking ? (woke ? current + 1 : 0) : current;
+  // "Starting the run" leads every run, so the page never looks stuck while the server gets going
+  const shown = [...(waking ? [WAKING_STEP] : []), STARTING_STEP, ...steps];
+  const lead = waking ? 1 : 0;
+  const at = waking && !woke ? 0 : stepped ? lead + 1 + current : lead;
   const title = kind === "report" ? "Building your report" : "Scanning the neighborhoods";
   const again = () => {
     if (!job) return;
@@ -208,7 +215,7 @@ export function LiveBuild({ kind, sampleHref, costs }: { kind: LiveKind; sampleH
           <FriendlyFailure failure={failure} sampleHref={sampleHref} onKeys={() => setKeysOpen(true)} onRetry={failure.code === "missing_key" ? undefined : again} />
         </Sheet>
       ) : null}
-      {phase === "running" || current > 0 ? <ProgressStory steps={shown} current={at} title={title} /> : null}
+      {phase === "running" || stepped ? <ProgressStory steps={shown} current={at} title={title} /> : null}
       {job && phase === "failed" ? (
         <KeysDialog
           open={keysOpen}

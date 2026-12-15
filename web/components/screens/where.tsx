@@ -17,7 +17,8 @@ export function WhereScreen({
   sampleHref,
 }: {
   view: WhereView;
-  screens: Screen[];
+  /** A live report's screens, when this scan sits among them. The shipped scan is in the site header. */
+  screens?: Screen[];
   /** A scan the visitor ran with their own keys, rather than the shipped one. */
   live?: boolean;
   /** What a live run uses, for the keys dialog. */

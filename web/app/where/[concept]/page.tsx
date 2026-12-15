@@ -3,7 +3,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { defaultSlug, getLiveCosts, getWhere, reportSlugs, whereConcepts } from "@/lib/samples";
-import { reportScreens } from "@/components/core/app-shell";
 import { WhereScreen } from "@/components/screens/where";
 
 export async function generateStaticParams() {
@@ -29,6 +28,5 @@ export default async function Where({ params }: PageProps<"/where/[concept]">) {
   const { view, slug, slugs } = await load(concept);
   // only a report that is shipped gets a link; the engine names the slug, the loader says whether it exists
   const hoods = view.neighborhoods.map((h) => (h.full_report_slug && slugs.includes(h.full_report_slug) ? h : { ...h, full_report_slug: null }));
-  const screens = slug ? reportScreens(slug, concept) : [{ id: "where", label: "Where to open", href: `/where/${concept}` }, { id: "how", label: "How it works", href: "/how-it-works" }];
-  return <WhereScreen view={{ ...view, neighborhoods: hoods }} screens={screens} costs={await getLiveCosts()} sampleHref={slug ? `/report/${slug}` : "/"} />;
+  return <WhereScreen view={{ ...view, neighborhoods: hoods }} costs={await getLiveCosts()} sampleHref={slug ? `/report/${slug}` : "/"} />;
 }

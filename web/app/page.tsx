@@ -81,12 +81,6 @@ export default async function Home() {
           </div>
         </div>
       }
-      navLabel="Block Scout"
-      screens={[
-        { id: "sample", label: "Sample report", href: base },
-        ...(concept ? [{ id: "where", label: "Where to open", href: `/where/${concept}` }] : []),
-        { id: "how", label: "How it works", href: "/how-it-works" },
-      ]}
     >
       {/* the hero is one screen on a laptop. On a phone: the promise and the way in, then a real piece of the
           sample, then the fields for your own idea */}

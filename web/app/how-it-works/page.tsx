@@ -2,8 +2,7 @@
 // own How it works (/report/live/how-it-works).
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { defaultSlug, getReport, whereFor } from "@/lib/samples";
-import { reportScreens } from "@/components/core/app-shell";
+import { defaultSlug, getReport } from "@/lib/samples";
 import { HowScreen } from "@/components/screens/how";
 
 export const metadata: Metadata = {
@@ -15,6 +14,5 @@ export default async function HowItWorks() {
   const slug = await defaultSlug();
   const report = slug ? await getReport(slug) : null;
   if (!slug || !report) notFound();
-  const concept = await whereFor(slug);
-  return <HowScreen report={report} screens={reportScreens(slug, concept)} buildingHref={`/report/${slug}/building`} />;
+  return <HowScreen report={report} buildingHref={`/report/${slug}/building`} />;
 }

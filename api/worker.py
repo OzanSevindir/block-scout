@@ -19,7 +19,10 @@ import json
 import logging
 import os
 import sys
+import time
 import traceback
+
+STARTED = time.monotonic()          # the process's start, for the log line that says how long the run took to get going
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -68,7 +71,14 @@ class Stop(Exception):
         self.code, self.message, self.service, self.extra = code, message, service, extra
 
 
+_said_ready = False
+
+
 def emit(event: dict) -> None:
+    global _said_ready
+    if not _said_ready and event.get("type") == "plan":   # the first thing a run sends: how long it took to get here
+        _said_ready = True
+        print(f"[worker] plan sent {time.monotonic() - STARTED:.1f} s after the process started", file=sys.stderr, flush=True)
     if event.get("type") in ("result", "error"):       # the last event: say the run's peak memory first, in the log
         mb = peak_memory_mb()
         if mb is not None:

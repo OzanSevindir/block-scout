@@ -31,6 +31,10 @@ COPY api/ api/
 # a report's view is built from the run in sample form (viewmodel.as_sample): the two files that make it
 COPY tools/make_sample.py tools/sample_safety.py tools/
 
+# The engine's bytecode, written once here: a run's worker is a new process and the app user cannot write to
+# /app, so without this every run would compile every engine file again (about 6 s on the 0.1 CPU free machine).
+RUN python -m compileall -q /app
+
 # an unprivileged user; the runs write only to the system temp folder
 RUN useradd --create-home --uid 1000 app
 USER app

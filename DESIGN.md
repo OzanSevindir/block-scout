@@ -331,7 +331,7 @@ what went wrong, that nothing was lost, and offers "Try again".
 
 ### Core
 
-- **AppShell, TopNav, SampleBanner**: the frame. The current screen is marked by weight and an ink rule (never
+- **SiteHeader, AppShell, ReportBar, SampleBanner**: the frame. The root layout draws the site header (wordmark, Sample report, Where to open, How it works), the one `main` and the footer; a report's own screens are a bar inside the page. The current screen is marked by weight and an ink rule (never
   cobalt), the menu scrolls sideways on a phone, the banner names the sample and its week on sunk.
 - **VerdictCard**: the question in lead, the verdict in display, then one ruled row per clause: "Do this" (check)
   or "Test this first" (flask), with fact chips. The one filled button on the view.
@@ -404,7 +404,7 @@ Added with live runs (R6). Same rules as above.
 
 Added with the nine screens (R4). They follow the same rules as the library above.
 
-- **PageHead, Band, Section, NextScreen**: a screen is a `main` of sections, each holding the one page column
+- **PageHead, Band, Section, NextScreen**: a screen is a run of sections inside the layout's one `main`, each holding the one page column
   (`.wrap`). The first band carries the screen's question as its only first-level heading; a Section opens with a
   second-level heading; the last band names the next screen.
 - **ShowMore**: the rest of a list, opened in place. A screen shows at most five sheets and one filled button;

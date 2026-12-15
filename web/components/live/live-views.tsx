@@ -44,7 +44,7 @@ function liveScreens(hasWhere: boolean): Screen[] {
 
 function Nothing({ what, sampleHref }: { what: string; sampleHref: string }) {
   return (
-    <AppShell screens={[{ id: "how", label: "How it works", href: "/how-it-works" }]} navLabel="Block Scout">
+    <AppShell>
       <Band>
         <h1 className="sr-only">{what}</h1>
         <Sheet>
@@ -63,7 +63,7 @@ function Nothing({ what, sampleHref }: { what: string; sampleHref: string }) {
 
 function Reading({ what }: { what: string }) {
   return (
-    <AppShell screens={[{ id: "how", label: "How it works", href: "/how-it-works" }]} navLabel="Block Scout">
+    <AppShell>
       <Band>
         <h1 className="sr-only">{what}</h1>
         <Sheet>
@@ -89,6 +89,7 @@ export function LiveWhere({ sampleHref, costs }: { sampleHref: string; costs: Li
   const report = useStored<ReportView>("report");
   if (where === undefined) return <Reading what="your live scan" />;
   if (where === null) return <Nothing what="live scan" sampleHref={sampleHref} />;
-  const screens = report ? liveScreens(true) : [{ id: "where", label: "Where to open", href: "/where/live" }, { id: "how", label: "How it works", href: "/how-it-works" }];
+  // a scan alone has no bar: the bar is a live report's screens, the scan among them
+  const screens = report ? liveScreens(true) : undefined;
   return <WhereScreen view={where} screens={screens} live costs={costs} sampleHref={sampleHref} />;
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { defaultSlug, getLiveCosts, getReport, getWhere, whereFor } from "@/lib/samples";
 import { ComponentGallery } from "./component-gallery";
@@ -29,14 +28,9 @@ export default async function DesignSystem() {
   if (!report || !where) notFound();
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-sheet focus:px-3 focus:py-2">
-        Skip to the tokens
-      </a>
-      <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+      {/* the page's own bar, under the site header: the families of the library */}
+      <div className="sticky top-0 z-40 border-b border-rule bg-paper">
         <div className="wrap flex flex-wrap items-center gap-x-8">
-          <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em]">
-            Block Scout
-          </Link>
           <nav
             aria-label="Design system"
             className="min-w-0 basis-full overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] sm:flex-1 sm:basis-0 sm:[mask-image:none]"
@@ -52,8 +46,8 @@ export default async function DesignSystem() {
             </ul>
           </nav>
         </div>
-      </header>
-      <main id="main" className="wrap flex-1 py-10 sm:py-14">
+      </div>
+      <div className="wrap flex-1 py-10 sm:py-14">
         <h1 className="max-w-[18ch] text-h1 sm:text-display">The Block Scout design system</h1>
         <p className="mt-4 max-w-[65ch] text-lead text-ink-muted">
           A survey sheet: warm paper, ink, flat white sheets ruled into rows, and one accent. Every token and every component is
@@ -67,12 +61,8 @@ export default async function DesignSystem() {
         <div className="mt-20">
           <ComponentGallery report={report} where={where} costs={await getLiveCosts()} />
         </div>
-      </main>
-      <footer className="border-t border-rule">
-        <p className="wrap py-6 text-small text-ink-muted">
-          Shop names, figures and excerpts on this page come from the sample report. Based on public reviews. A snapshot, not an endorsement or criticism.
-        </p>
-      </footer>
+        <p className="ruled mt-16 pt-6 text-small text-ink-muted">Shop names, figures and excerpts on this page come from the sample report.</p>
+      </div>
     </div>
   );
 }

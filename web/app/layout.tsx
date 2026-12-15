@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Funnel_Display, Funnel_Sans } from "next/font/google";
+import { MAIN_ID, SiteFooter, SiteHeader, SkipLink } from "@/components/core/site-header";
 import "./globals.css";
 
 // The survey sheet's three faces (DESIGN.md, Typography). Self-hosted by next/font.
@@ -30,7 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* before the first paint: "Show more" may hide cards only when script can show them again */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {/* The site's one main landmark. Next keeps the page you came from in the document, hidden, so a main
+            drawn by a page would be there twice and "Skip to the page" could land on the hidden one. */}
+        <SkipLink />
+        <SiteHeader />
+        <main id={MAIN_ID} tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

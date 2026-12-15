@@ -1,4 +1,4 @@
-// The frame every screen sits in: the wordmark, the report's screens, and the sample banner.
+// What a screen puts inside the page: the report's bar, the sample banner, and the sections' frames.
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -6,7 +6,13 @@ import { cx, dayLabel, placeName } from "@/lib/format";
 import { CurrentIntoView } from "@/components/core/current-into-view";
 import { Skeleton, type StateProps } from "@/components/core/states";
 
-export type Screen = { id: string; label: string; href: string };
+export type Screen = {
+  id: string;
+  label: string;
+  href: string;
+  /** A page of the site, not of this report: it is in the site header, and only the "Next" link names it. */
+  site?: boolean;
+};
 
 export type ScreenId = "summary" | "competition" | "customers" | "plan" | "this-week" | "where" | "how";
 
@@ -19,87 +25,64 @@ export function reportScreens(slug: string, whereConcept: string | null): Screen
     { id: "customers", label: "Customers", href: `${base}/customers` },
     { id: "plan", label: "Plan", href: `${base}/plan` },
     { id: "this-week", label: "This week", href: `${base}/this-week` },
-    ...(whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}` }] : []),
+    // the sample's scan and How it works are in the site header; a live run's own are part of its bar
+    ...(whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}`, site: slug !== "live" }] : []),
     // a live report's own How it works shows its sources and what its calls cost
-    { id: "how", label: "How it works", href: slug === "live" ? `${base}/how-it-works` : "/how-it-works" },
+    { id: "how", label: "How it works", href: slug === "live" ? `${base}/how-it-works` : "/how-it-works", site: slug !== "live" },
   ];
 }
 
-/** The top bar. The current screen is marked by weight and an ink rule, and named to a screen reader. */
-export function TopNav({
+/** A report's own menu: its screens, under the site header. The current screen is marked by weight and an ink
+ *  rule, and named to a screen reader. */
+export function ReportBar({
   current,
   screens,
   label = "Report",
-  skipTo,
-  children,
   status = "ready",
 }: {
   current?: string | null;
   screens: readonly Screen[];
   /** What the menu is, for a screen reader. */
   label?: string;
-  /** The id the skip link jumps to. Without it there is no skip link. */
-  skipTo?: string;
-  /** What sits under the bar, inside the header: the sample banner. */
-  children?: ReactNode;
 } & StateProps) {
-  const OUTSIDE = ["where", "how"];
-  const firstOutside = screens.some((s) => s.id === "summary") ? screens.find((s) => OUTSIDE.includes(s.id))?.id : undefined;
   return (
-    <header className="nav bg-paper">
-      <div className="border-b border-rule">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-8">
-        {skipTo ? (
-          <a href={`#${skipTo}`} className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-sheet focus:px-3 focus:py-2">
-            Skip to the page
-          </a>
-        ) : null}
-        <Link href="/" className="flex min-h-14 items-center font-display text-h3 tracking-[-0.02em] transition-colors duration-(--duration-quick) hover:text-ink-muted active:text-ink-muted">
-          Block Scout
-        </Link>
-        <nav
-          aria-label={label}
-          className="min-w-0 basis-full overflow-x-auto lg:basis-auto"
-        >
-          <CurrentIntoView />
-          {status === "loading" ? (
-            <div className="flex min-h-14 items-center gap-6" role="status">
-              <span className="sr-only">Loading the menu</span>
-              {["w-16", "w-24", "w-20", "w-14"].map((w) => (
-                <Skeleton key={w} className={`h-4 ${w}`} />
-              ))}
-            </div>
-          ) : status === "empty" || status === "error" || screens.length === 0 ? (
-            <p className="flex min-h-14 items-center text-ink-muted">
-              {status === "error" ? "The menu did not load. Reload the page." : "Start a report to see its screens."}
-            </p>
-          ) : (
-            <ul className="flex w-max gap-x-1 pr-8 lg:pr-0">
-              {screens.map((s) => {
-                const here = s.id === current;
-                return (
-                  // "Where to open" and "How it works" are not parts of this report: a rule sets them apart
-                  <li key={s.id} className={s.id === firstOutside ? "ml-2 border-l border-rule-strong pl-2" : undefined}>
-                    <Link
-                      href={s.href}
-                      aria-current={here ? "page" : undefined}
-                      className={cx(
-                        "flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2 lg:min-h-14",
-                        here ? "border-ink font-medium text-ink" : "border-transparent text-ink-muted hover:text-ink active:border-rule-strong active:text-ink",
-                      )}
-                    >
-                      {s.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </nav>
-      </div>
-      </div>
-      {children}
-    </header>
+    <div className="border-b border-rule bg-paper">
+      <nav aria-label={label} className="wrap overflow-x-auto">
+        <CurrentIntoView />
+        {status === "loading" ? (
+          <div className="flex min-h-11 items-center gap-6" role="status">
+            <span className="sr-only">Loading the menu</span>
+            {["w-16", "w-24", "w-20", "w-14"].map((w) => (
+              <Skeleton key={w} className={`h-4 ${w}`} />
+            ))}
+          </div>
+        ) : status === "empty" || status === "error" || screens.length === 0 ? (
+          <p className="flex min-h-11 items-center text-ink-muted">
+            {status === "error" ? "The menu did not load. Reload the page." : "Start a report to see its screens."}
+          </p>
+        ) : (
+          <ul className="-ml-2.5 flex w-max gap-x-1 pr-8 lg:pr-0">
+            {screens.map((s) => {
+              const here = s.id === current;
+              return (
+                <li key={s.id}>
+                  <Link
+                    href={s.href}
+                    aria-current={here ? "page" : undefined}
+                    className={cx(
+                      "flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2",
+                      here ? "border-ink font-medium text-ink" : "border-transparent text-ink-muted hover:text-ink active:border-rule-strong active:text-ink",
+                    )}
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </nav>
+    </div>
   );
 }
 
@@ -156,38 +139,38 @@ export function SampleBanner({
   );
 }
 
+/** What a page puts inside the layout's main landmark: a report's bar and banner, the page, and Home's closing
+ *  call. The site header, the one main (id "main") and the footer are the root layout's
+ *  (components/core/site-header.tsx): Next keeps the page you left in the document, hidden, so a landmark drawn by
+ *  a page would be there twice. */
 export function AppShell({
   children,
   current,
   screens,
   banner,
-  navLabel,
   closing,
 }: {
   children: ReactNode;
   current?: string | null;
-  screens: readonly Screen[];
-  /** The sample banner, or nothing on a live report. */
+  /** The report's own screens, for its bar. None on a page that is not part of a report. */
+  screens?: readonly Screen[];
+  /** The sample banner, or the live one. */
   banner?: ReactNode;
-  navLabel?: string;
-  /** Home's closing call: it sits in the footer, above the legal line, and the footer takes a screen. */
+  /** Home's closing call: the last section of the page. */
   closing?: ReactNode;
 }) {
+  const bar = (screens ?? []).filter((s) => !s.site);
   return (
     <>
-      <TopNav current={current} screens={screens} label={navLabel} skipTo="main">
-        {banner}
-      </TopNav>
-      {/* every child of main is a section (Band or Section) that holds the page column */}
-      <main id="main" className={closing ? "flex-1" : "flex-1 pb-8 sm:pb-14"}>
-        {children}
-      </main>
-      <footer className={cx("footer closing", closing ? "flex flex-col" : "border-t border-rule")}>
-        <div className={cx("wrap", closing ? "flex flex-1 flex-col" : null)}>
-          {closing ? <div className="py-16 lg:py-24">{closing}</div> : null}
-          <p className={cx("py-6 text-small text-ink-muted", closing ? "ruled" : null)}>Block Scout reads public listings and reviews. A snapshot, not an endorsement or criticism.</p>
-        </div>
-      </footer>
+      {bar.length > 0 ? <ReportBar current={current} screens={bar} /> : null}
+      {banner}
+      {/* every child is a section (Band or Section) that holds the page column */}
+      <div className={closing ? undefined : "pb-8 sm:pb-14"}>{children}</div>
+      {closing ? (
+        <section className="closing">
+          <div className="wrap py-16 lg:py-24">{closing}</div>
+        </section>
+      ) : null}
     </>
   );
 }

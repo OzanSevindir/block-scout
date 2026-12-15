@@ -12,6 +12,7 @@ import logging
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -505,6 +506,19 @@ class ApiTest(unittest.TestCase):
         for name, steps in (("REPORT_STEPS", worker.REPORT_STEPS), ("WHERE_STEPS", worker.WHERE_STEPS)):
             listed = re.search(rf"export const {name} = \[(.*?)\];", ts, re.S).group(1)
             self.assertEqual(re.findall(r'"([^"]+)"', listed), [label for label, _ in steps], name)
+        # the browser's own first step, shown while the run's process starts: the page never looks stuck
+        self.assertIn('export const STARTING_STEP = "Starting the run (up to 30 s on the free server)";', ts)
+
+    def test_a_run_starts_without_loading_the_anthropic_sdk(self):
+        """The SDK is the slowest import by far (about 28 of 31 s on a 0.1 CPU machine): a worker sends its plan
+        and checks the SerpApi account before it is needed, so importing the engine must not import it."""
+        code = ("import sys; import block_scout, budget, viewmodel, serp, scan, where, whereview, api.worker; "
+                "print('anthropic' in sys.modules)")
+        env = {**os.environ, "BLOCKSCOUT_OFFLINE": "1"}
+        out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+        self.assertEqual(out.stdout.strip(), "False", out.stderr[-400:])
+        with open(os.path.join(ROOT, "api", "Dockerfile"), encoding="utf-8") as f:
+            self.assertIn("python -m compileall -q /app", f.read())       # and the engine's bytecode is in the image
 
     def test_the_cost_note_comes_from_the_plan_and_the_samples_receipt(self):
         with open(os.path.join(ROOT, "samples", "live.costs.json"), encoding="utf-8") as f:

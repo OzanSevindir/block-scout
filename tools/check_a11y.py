@@ -17,6 +17,10 @@ Per screen, at 1440x900 and at 390x844 (touch):
   focus      every element Tab can reach shows a focus ring (an outline or a ring shadow) when focused.
   alt        every <img> has an alt attribute; every role="img" has a name.
   sideways   the page is no wider than the screen.
+  landmark   once per size, moving between pages by their links (Home, Summary, Competition, Where to open, How it
+             works): after each move the document holds exactly one <main> and one #main (Next keeps the page
+             you left in the document, hidden), and "Skip to the page" moves focus to it, with the visible page's
+             heading inside. Any other count fails the run.
 --sliders (phone size, Where to open): drags each slider with a touch and checks the ranking's status line changed.
 The live pages (keys dialog, a run under way, an interrupted run, a failure) come last, with the live API faked in
 the page by tools/live_pages.py, which says how to build the app so the keys dialog opens.
@@ -122,6 +126,54 @@ def walk_focus(page, limit: int = 400) -> tuple[int, list[str]]:
     return len(seen), bad
 
 
+# after a move: how many mains the document holds (hidden ones count), and whether the one with id "main" is shown
+MAIN_JS = """
+() => { const mains = [...document.querySelectorAll('main, [role=main]')]; const m = document.getElementById('main');
+  return { mains: mains.length, ids: document.querySelectorAll('[id="main"]').length,
+           shown: !!m && m.getClientRects().length > 0 && getComputedStyle(m).display !== 'none' }; }
+"""
+# after the skip link: where focus is, and the visible h1 inside it
+SKIP_JS = """
+() => { const a = document.activeElement; const shown = (el) => el.getClientRects().length > 0;
+  const h1 = a ? [...a.querySelectorAll('h1')].filter(shown).map((h) => h.textContent.trim()) : [];
+  return { id: a ? a.id : null, tag: a ? a.tagName.toLowerCase() : null, shown: !!a && shown(a), h1 }; }
+"""
+WALK = ["Sample report", "Competition", "Where to open", "How it works"]      # link names, pressed in this order from Home
+
+
+def walk_landmarks(page, url: str, phone: bool) -> tuple[int, list[str]]:
+    """Move between pages by their links, as a visitor does, and check the one <main> and the skip link each time."""
+    problems = []
+    page.goto(url + "/", wait_until="load")
+    page.wait_for_timeout(800)
+    stops = ["Home"] + WALK
+    for i, name in enumerate(stops):
+        if i:
+            link = page.get_by_role("link", name=name, exact=True).first
+            link.scroll_into_view_if_needed()
+            before = page.url
+            link.click()
+            page.wait_for_url(lambda u: u != before, timeout=15000)
+            page.wait_for_timeout(700)
+        got = page.evaluate(MAIN_JS)
+        if got["mains"] != 1 or got["ids"] != 1 or not got["shown"]:
+            problems.append(f'after moving to {name}: {got["mains"]} <main>, {got["ids"]} with id "main", shown: {got["shown"]}')
+        if phone:
+            continue                 # the skip link is a keyboard's first stop
+        # after a move by a link, focus is still where the link was: go to the skip link itself, as Shift+Tab would
+        skips = page.locator("a", has_text="Skip to the page")
+        if skips.count() != 1:
+            problems.append(f"on {name}: {skips.count()} skip links in the document")
+            continue
+        skips.first.focus()
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(150)
+        at = page.evaluate(SKIP_JS)
+        if at["id"] != "main" or not at["shown"] or len(at["h1"]) != 1:
+            problems.append(f'on {name}: the skip link left focus on <{at["tag"]} id="{at["id"]}"> (shown: {at["shown"]}) with {len(at["h1"])} visible h1')
+    return len(stops), problems
+
+
 def drag_sliders(page) -> list[str]:
     """Drag each range input with a finger and check the status line under the sliders changed."""
     problems = []
@@ -214,6 +266,12 @@ def main() -> int:
                 if args.sliders and phone and name == "where" and args.engine == "chromium":
                     failures += [f"{where}: {x}" for x in drag_sliders(page)]
                 release(held)
+                page.close()
+            if not only or "landmark" in only:
+                page = ctx.new_page()
+                moves, bad = walk_landmarks(page, args.url, phone)
+                print(f"{'landmark ' + str(w) + 'x' + str(h):24}{moves} pages by their links, {len(bad)} problem(s)")
+                failures += [f"landmark {w}x{h}: {x}" for x in bad]
                 page.close()
             ctx.close()
         browser.close()

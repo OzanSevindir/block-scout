@@ -13,7 +13,7 @@ export default async function Building({ params }: PageProps<"/report/[slug]/bui
   const { slug } = await params;
   const { base } = await loadReport(slug);
   return (
-    <AppShell screens={[{ id: "how", label: "How it works", href: "/how-it-works" }]} navLabel="Block Scout">
+    <AppShell>
       <Band>
       <div className="mx-auto w-full max-w-prose">
         <h1 className="sr-only">How the sample report was made</h1>

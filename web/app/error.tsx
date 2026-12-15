@@ -11,7 +11,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
     console.error(error);
   }, [error]);
   return (
-    <main id="main" className="flex-1 py-16">
+    <div className="py-16">
       <div className="wrap max-w-prose">
         <h1 className="text-h1">This screen stopped working</h1>
         <ErrorState title="Something on this screen failed to load." onRetry={reset} className="mt-6">
@@ -23,6 +23,6 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           </Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

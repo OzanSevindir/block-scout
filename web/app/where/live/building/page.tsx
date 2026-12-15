@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Scanning the neighborhoods · Block 
 export default async function LiveScanning() {
   const concept = (await whereConcepts())[0];
   return (
-    <AppShell screens={[{ id: "how", label: "How it works", href: "/how-it-works" }]} navLabel="Block Scout">
+    <AppShell>
       <Band>
         <div className="mx-auto w-full max-w-prose">
           <h1 className="sr-only">Scanning the neighborhoods</h1>

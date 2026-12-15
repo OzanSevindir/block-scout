@@ -25,10 +25,21 @@ import re
 import threading
 from datetime import date
 
-import anthropic
-
 import keys
 import offline
+
+
+class _LazySDK:
+    """The Anthropic SDK, imported when it is first used and not when the engine is imported. It is by far the
+    engine's slowest import (about 28 of the 31 seconds a live run took to start on a 0.1 CPU machine), and a run
+    sends its search plan and checks the visitor's SerpApi account long before it first calls Claude."""
+
+    def __getattr__(self, name: str):
+        import anthropic as sdk
+        return getattr(sdk, name)
+
+
+anthropic = _LazySDK()
 
 MODEL = "claude-sonnet-5-5"     # the default for a call that names no model; CLAUDE_MODEL overrides it when called
 EFFORT = "low"                  # likewise CLAUDE_EFFORT
