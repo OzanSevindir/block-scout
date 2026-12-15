@@ -1,7 +1,7 @@
 """Render the narrated Block Scout demo video, fully scripted (no human recording).
 
 Dev-only tools (requirements-dev.txt): playwright, edge-tts, imageio-ffmpeg, mutagen, pyyaml.
-Needs the app running in another terminal:  streamlit run app.py
+Needs the app running in another terminal (in legacy/):  streamlit run app.py
 Then:
     python tools/make_video.py                       # TTS + record + assemble + frame check
     python tools/make_video.py --voice en-US-AvaNeural --rate +5%
@@ -35,7 +35,7 @@ from PIL import Image
 from playwright.sync_api import TimeoutError as PWTimeout
 from playwright.sync_api import sync_playwright
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repo root
 sys.path.insert(0, ROOT)
 import block_scout as bs  # noqa: E402  (read-only: latest_run)
 
@@ -509,7 +509,7 @@ def frames(tl: dict) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Render the Block Scout demo video")
-    ap.add_argument("--script", default=os.path.join(ROOT, "tools", "video_script.yaml"))
+    ap.add_argument("--script", default=os.path.join(ROOT, "legacy", "tools", "video_script.yaml"))
     ap.add_argument("--voice", default=None, help="edge-tts voice (default from the script)")
     ap.add_argument("--rate", default=None, help='speech rate, e.g. "+5%%"')
     ap.add_argument("--url", default=None)

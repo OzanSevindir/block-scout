@@ -2,8 +2,8 @@
 
 Dev-only tool, not an app dependency:
     pip install playwright && python -m playwright install chromium
-Usage (with `streamlit run app.py` running):
-    python tools/shoot.py [--url http://localhost:8501] [--sizes 1600x1000,1280x800]
+Usage (with `streamlit run app.py` running in legacy/):
+    python legacy/tools/shoot.py [--url http://localhost:8501] [--sizes 1600x1000,1280x800]
 
 Clicks Run (demo mode replays the latest saved run, no API calls), waits for the replay to finish,
 clicks through every tab and sub-tab, and saves full-page PNGs to shots/{W}x{H}-{tab}.png.
@@ -21,7 +21,7 @@ from PIL import Image
 from playwright.sync_api import TimeoutError as PWTimeout
 from playwright.sync_api import sync_playwright
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repo root
 OUT = os.path.join(ROOT, "shots")
 TOP_TABS = ["Open a business", "Run your business"]
 OPEN_SUBTABS = ["Overview", "Competition", "Customers", "Gaps", "Plan"]

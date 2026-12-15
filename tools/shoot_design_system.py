@@ -1,6 +1,6 @@
 """Screenshot /design-system with headless Chromium (Playwright).
 
-Dev-only, like tools/shoot.py:  pip install playwright && python -m playwright install chromium
+Dev-only (requirements-dev.txt):  pip install playwright && python -m playwright install chromium
 Usage (with the web app running: `cd web && npm run build && npm run start -- --port 3210`):
     python tools/shoot_design_system.py [--url http://localhost:3210] [--out docs/design/r3] [--tiles]
 

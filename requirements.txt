@@ -2,4 +2,3 @@ anthropic==2.20.0
 tavily-python==0.8.5
 python-dotenv==1.2.4
 requests==2.34.2
-streamlit==1.68.0

@@ -6,7 +6,7 @@ Demo input: "bubble tea" in "University District".
 Judges score: local impact, does it work, real use of Claude AND Tavily, demo clarity. Feature freeze 12:15 PT.
 
 ## Stack
-Python + Streamlit on Windows (PowerShell). llm.py = Claude client. tavily_tools.py = Tavily. Google reviews via SerpApi (requests, key SERPAPI_API_KEY). No new dependencies, except FastAPI and uvicorn for the live API in `api/` (R6, `api/requirements.txt`).
+Python engine at the repo root, Next.js front end in `web/`, FastAPI live API in `api/`, on Windows (PowerShell). The hackathon's Streamlit app is in `legacy/` (not maintained). llm.py = Claude client. tavily_tools.py = Tavily. Google reviews via SerpApi (requests, key SERPAPI_API_KEY). No new dependencies, except FastAPI and uvicorn for the live API in `api/` (R6, `api/requirements.txt`).
 Models: claude-sonnet-5-5 (low effort) for extraction; claude-opus-5-5 for verdict and moves.
 
 ## Rules

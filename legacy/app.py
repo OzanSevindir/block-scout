@@ -1,10 +1,16 @@
-"""Block Scout: Streamlit UI.  Run: streamlit run app.py
+"""Block Scout: Streamlit UI, the hackathon version (legacy/README.md).  Run from legacy/: streamlit run app.py
 
 "Open a business" renders the Open report from block_scout.scout() (live) or a saved run (demo mode):
 a hero card with the answer, then sub-tabs Overview / Competition / Customers / Gaps / Plan.
 "Run your business" renders the Operate view from the same run.
 """
 from __future__ import annotations
+
+import os
+import sys
+
+# the engine lives at the repo root, one folder up
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import html
 import math

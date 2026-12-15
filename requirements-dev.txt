@@ -1,7 +1,5 @@
-# Dev-only tools for tools/shoot.py (screenshots) and tools/make_video.py (demo video).
-# Not needed to run the app. After installing: python -m playwright install chromium
+# Dev-only tools: the browser checks (tools/shoot_screens.py, tools/check_a11y.py, tools/check_screen_text.py)
+# and the README's GIF (tools/make_demo_gif.py, ffmpeg from imageio-ffmpeg). Not needed to run anything.
+# After installing: python -m playwright install chromium webkit
 playwright==1.66.0
-edge-tts==7.4.2
 imageio-ffmpeg==0.8.2
-mutagen==1.48.1
-PyYAML==6.0.4

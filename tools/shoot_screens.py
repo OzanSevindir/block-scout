@@ -1,6 +1,6 @@
 """Screenshot every screen of the web app with headless Chromium (Playwright).
 
-Dev-only, like tools/shoot.py:  pip install playwright && python -m playwright install chromium webkit
+Dev-only (requirements-dev.txt):  pip install playwright && python -m playwright install chromium webkit
 Usage (with the web app running: `cd web && npm run build && npm run start -- --port 3210`):
     python tools/shoot_screens.py [--url http://localhost:3210] [--out docs/design/r5] [--only home,summary]
                                   [--engine chromium|webkit] [--first-only]

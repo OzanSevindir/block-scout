@@ -91,7 +91,7 @@ Each report screen is headed by the owner's question. A screen holds at most fiv
 - `samples/bubble-tea.where.json`: the neighborhood scan for the same idea (8 neighborhoods, 5 ranked).
 - The sample's `plain` stage: the plain copy the engine wrote and checked. `prompts/plain_style_example.json` is the earlier hand-written copy, kept as the style example.
 - `schema/report.schema.json` and `schema/where.schema.json`: the contracts.
-- `docs/screenshots/`: the hackathon Streamlit app, kept as history, not as a design reference.
+- `legacy/screenshots/`: the hackathon Streamlit app, kept as history, not as a design reference. `docs/screenshots/` holds the README's shots of the rebuilt app.
 
 Not on hand, and not to be invented: testimonials, customer logos, usage numbers, pricing for the product itself, photographs of the shops.
 
