@@ -6,7 +6,8 @@ like yours in a Seattle neighborhood and tells you, with the proof behind each c
 ![A walkthrough: Home, Where to open with one slider moved, then the report's Summary, Competition, Customers and Plan](docs/demo.gif)
 
 **[Try it live](https://block-scout-seattle.vercel.app)**: the sample report and the neighborhood comparison need no
-account. A live report of your own runs on your own API keys (Beta).
+account. A live report of your own runs on your own API keys (Beta). The samples also run as a
+[Hugging Face Space](https://huggingface.co/spaces/OzanSevindir/block-scout).
 
 ## The questions it answers
 
@@ -73,7 +74,7 @@ More in [docs/engine.md](docs/engine.md): every stage, every rule the numbers fo
 - **Live API:** FastAPI and uvicorn in Docker, one worker process per run, Server-Sent Events.
 - **Engine:** Python 3.12, standard library and pydantic.
 - **AI and data:** Claude Opus 5.5 and Claude Sonnet 5.5, Tavily, SerpApi, City of Seattle open data.
-- **Hosting:** Vercel for the site, Render for the live API.
+- **Hosting:** Vercel for the site, Render for the live API (Docker, free plan), and a static Hugging Face Space for the samples.
 
 ## Run it locally
 
