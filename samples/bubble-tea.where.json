@@ -2846,6 +2846,7 @@
  "cost": {
   "available": true,
   "label": "Estimated cost per run at API prices, not counting thinking",
+  "measured": false,
   "note": "What Claude's step would cost at list prices, asked once. Tokens are estimated from the length of the text. Thinking is billed as output and is not counted, so a real run costs more.",
   "lines": [
    {

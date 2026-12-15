@@ -1,9 +1,10 @@
 """The search plan: how many SerpApi searches a live run needs, stage by stage, counted before any paid call.
 Pure: standard library only, no network.
 
-A live report must fit in REPORT_BUDGET searches, because SerpApi's free plan allows 50 an hour. The plan counts
-each stage at its most (a map page of 20 shops, all of them in the area, and every rating lookup), and when that
-is over the budget it drops, in this order:
+The plan counts each stage at its most (a map page of 20 shops, all of them in the area, and every rating
+lookup). plan_for_account() picks the plan a live report runs: the full plan when the visitor's SerpApi account
+has room for all of it this month and this hour, else the plan fitted to REPORT_BUDGET searches (SerpApi's free
+plan allows 50 an hour). To fit, report_plan() drops, in this order:
   1. busy-hours lookups for the shops we do not read;
   2. the third page of Google reviews for each shop we read;
   3. rating lookups for shops the map lists without a rating, cut to what is left.
@@ -25,11 +26,12 @@ RATING_LOOKUPS = 12           # enrich.MAX_RATING_LOOKUPS
 SCAN_SEARCHES_PER_HOOD = 2    # a live scan: one map page per neighborhood, and as many again for more pages and ratings
 SCAN_MAX_HOODS = 22           # 2 x 22 = 44, inside the hourly budget
 
-DROPS = (
-    ("busy_hours", "busy-hours lookups for the shops we do not read"),
-    ("third_page", "the third page of Google reviews for each shop we read"),
-    ("rating_lookups", "rating lookups for shops the map lists without a rating, cut to fit"),
+DROPS = (   # step, what it drops, and the same in a few words for the report's notes
+    ("busy_hours", "busy-hours lookups for the shops we do not read", "busy hours for shops we did not read"),
+    ("third_page", "the third page of Google reviews for each shop we read", "a third page of reviews"),
+    ("rating_lookups", "rating lookups for shops the map lists without a rating, cut to fit", "some rating lookups"),
 )
+NO_CAP = 10 ** 6              # a budget no plan reaches: the full plan
 
 
 def _rows(busy_for_area: bool, pages: int, ratings: int, read: int, area_shops: int) -> list[dict]:
@@ -57,7 +59,7 @@ def report_plan(budget: int = REPORT_BUDGET, read: int = READ_SHOPS, area_shops:
     total = lambda: sum(r["searches"] for r in _rows(busy_for_area, pages, ratings_left, read, area_shops))  # noqa: E731
     full = total()
     dropped: list[dict] = []
-    for step, why in DROPS:
+    for step, why, short in DROPS:
         before = total()
         if before <= budget:
             break
@@ -69,12 +71,40 @@ def report_plan(budget: int = REPORT_BUDGET, read: int = READ_SHOPS, area_shops:
             ratings_left = max(0, ratings_left - (before - budget))
         else:
             continue
-        dropped.append({"step": step, "what": why, "saves": before - total()})
+        dropped.append({"step": step, "what": why, "short": short, "saves": before - total()})
     rows = _rows(busy_for_area, pages, ratings_left, read, area_shops)
     n = sum(r["searches"] for r in rows)
     return {"budget": budget, "total": n, "full_total": full, "fits": n <= budget, "rows": rows, "dropped": dropped,
             "settings": {"busy_hours_read_only": not busy_for_area, "google_review_pages": pages,
                          "rating_lookups": ratings_left}}
+
+
+def full_plan() -> dict:
+    """The report plan with nothing dropped: every stage at its most."""
+    return report_plan(budget=report_plan(budget=NO_CAP)["total"])
+
+
+def plan_for_account(account: dict | None, budget: int = REPORT_BUDGET) -> dict:
+    """The plan a live report runs. The full plan when the account says it has room for all of it, both this
+    month and this hour (the hourly limit minus this hour's searches); else the plan fitted to budget. An account
+    that does not say how much room it has gets the fitted plan. The plan says which it is ("chosen": full or
+    capped) and, in "note", says so in a sentence or two for the report's method notes."""
+    full = full_plan()
+    month, hour, _ = _left(account or {})
+    roomy = month is not None and hour is not None and min(month, hour) >= full["total"]
+    plan = full if roomy else report_plan(budget=budget)
+    return {**plan, "chosen": "full" if roomy else "capped", "note": plan_note(plan, full["total"], roomy)}
+
+
+def plan_note(plan: dict, full_total: int, roomy: bool) -> str:
+    """Which search plan a report used, in plain sentences under 20 words each."""
+    if roomy or plan["total"] >= full_total:
+        return (f"This report used the full search plan, up to {plan['total']} SerpApi searches. "
+                "Your account had room for all of them.")
+    said = [d["short"] for d in plan["dropped"]]
+    skipped = said[0] if len(said) == 1 else " and ".join(said) if len(said) == 2 else f"{', '.join(said[:-1])}, and {said[-1]}"
+    return (f"This report used the smaller search plan, up to {plan['total']} of {full_total} SerpApi searches, "
+            "to fit your account." + (f" To fit, it skipped {skipped}." if skipped else ""))
 
 
 def where_plan(neighborhoods: int, budget: int = REPORT_BUDGET) -> dict:
@@ -107,12 +137,14 @@ def tavily_plan() -> dict:
 
 
 def cost_note(receipt_usd: float | None = None, report: dict | None = None, where: dict | None = None) -> dict:
-    """What a live run uses, for the keys dialog. Searches and credits come from the plans; Claude's cost from
+    """What a live run uses, for the keys dialog. Searches and credits come from the plans (a report's full plan,
+    and the fitted one an account short of room gets); Claude's cost from
     the sample's cost receipt (receipt_usd, estimated at API prices before thinking): from the receipt rounded up
     to the dollar, to THINKING_FACTOR times it, rounded up."""
-    report = report or report_plan()
+    report = report or full_plan()
     where = where or where_plan(8)
-    out = {"report_searches_max": report["total"], "report_tavily_credits_max": tavily_plan()["total"],
+    out = {"report_searches_max": report["total"], "report_searches_capped": report_plan()["total"],
+           "report_tavily_credits_max": tavily_plan()["total"],
            "where_searches_least": where["least"], "where_searches_most": where["total"], "where_claude_calls": 1}
     if receipt_usd:
         out.update(claude_usd_low=math.ceil(receipt_usd), claude_usd_high=math.ceil(receipt_usd * THINKING_FACTOR),
@@ -146,18 +178,23 @@ def check_account(account: dict, plan: dict, what: str = "report") -> dict | Non
 
 def describe(plan: dict) -> str:
     """The plan as lines of text, stage by stage, with what was dropped to fit."""
-    lines = [f"Search plan: {plan['total']} SerpApi searches at most (budget {plan['budget']})"]
+    lines = [f"Search plan{' (' + plan['chosen'] + ')' if plan.get('chosen') else ''}: "
+             f"{plan['total']} SerpApi searches at most (budget {plan['budget']})"]
     for r in plan["rows"]:
         lines.append(f"  {r['stage']:<12} {r['searches']:>3}  {r['what']}")
     for d in plan["dropped"]:
         lines.append(f"  dropped: {d['what']} (saves {d['saves']})")
     if plan.get("full_total") and plan["full_total"] != plan["total"]:
         lines.append(f"  before the drops it would have been {plan['full_total']}")
+    if plan.get("note"):
+        lines.append(f"  note: {plan['note']}")
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
-    print(describe(report_plan()))
+    print(describe(plan_for_account({"total_searches_left": 5000, "this_hour_searches": 0, "account_rate_limit_per_hour": 1000})))
+    print()
+    print(describe(plan_for_account({"total_searches_left": 250, "this_hour_searches": 0, "account_rate_limit_per_hour": 50})))
     print(f"\nTavily credits at most: {tavily_plan()['total']}")
     for r in tavily_plan()["rows"]:
         print(f"  {r['credits']:>3}  {r['what']}")

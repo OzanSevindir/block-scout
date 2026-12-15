@@ -20,7 +20,8 @@ export function reportScreens(slug: string, whereConcept: string | null): Screen
     { id: "plan", label: "Plan", href: `${base}/plan` },
     { id: "this-week", label: "This week", href: `${base}/this-week` },
     ...(whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}` }] : []),
-    { id: "how", label: "How it works", href: "/how-it-works" },
+    // a live report's own How it works shows its sources and what its calls cost
+    { id: "how", label: "How it works", href: slug === "live" ? `${base}/how-it-works` : "/how-it-works" },
   ];
 }
 

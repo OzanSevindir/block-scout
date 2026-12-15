@@ -8,13 +8,19 @@ Usage (with the web app running: `cd web && npm run build && npm run start -- --
 For each screen and each size (1440x900 and 390x844) it saves <screen>-<size>-first.png (the first screen) and
 <screen>-<size>-full.png (the full page), and prints the page's width, so a sideways scroll shows up as a number.
 No API calls. The maps ask OpenFreeMap for tiles; when they do not load, the page draws its plain outline.
+The live pages (keys dialog, a run under way, an interrupted run, a failure) come last, with the live API faked
+in the page by tools/live_pages.py, which says how to build the app so the keys dialog opens.
 """
 from __future__ import annotations
 
 import argparse
 import os
+import sys
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from live_pages import LIVE_PAGES, NAMES as LIVE_NAMES, open_live, release  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZES = [(1440, 900), (390, 844)]
@@ -29,6 +35,7 @@ SCREENS = [   # name, path, milliseconds to wait before the full-page shot (maps
     ("this-week", REPORT + "/this-week", 1200),
     ("where", "/where/bubble-tea", 9000),
     ("how-it-works", "/how-it-works", 1200),
+    *LIVE_PAGES,
 ]
 
 
@@ -62,14 +69,24 @@ def main() -> int:
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-                page.goto(args.url + path, wait_until="load")       # not networkidle: a map keeps asking for tiles
-                # a screen with a map gets time for its tiles before the first-screen shot; the build replay does not
-                page.wait_for_timeout(6000 if wait >= 9000 else 700)
+                held: list = []
+                if name in LIVE_NAMES:
+                    skipped, held = open_live(page, args.url, name)
+                    if skipped:
+                        print(f"{name:16} {w}x{h}  skipped: {skipped}")
+                        release(held)
+                        page.close()
+                        continue
+                else:
+                    page.goto(args.url + path, wait_until="load")   # not networkidle: a map keeps asking for tiles
+                    # a screen with a map gets time for its tiles before the first-screen shot; the build replay does not
+                    page.wait_for_timeout(6000 if wait >= 9000 else 700)
                 page.screenshot(path=os.path.join(args.out, f"{name}-{w}x{h}-first.png"))
                 if args.first_only:
                     size = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
                     bad += size[0] > w
-                    print(f"{name:13} {w}x{h}  page {size[0]}x{size[1]}" + ("  SIDEWAYS SCROLL" if size[0] > w else ""))
+                    print(f"{name:16} {w}x{h}  page {size[0]}x{size[1]}" + ("  SIDEWAYS SCROLL" if size[0] > w else ""))
+                    release(held)
                     page.close()
                     continue
                 # walk the page so every map near the screen starts, then go back to the top
@@ -84,8 +101,9 @@ def main() -> int:
                 wide = size[0] > w
                 bad += wide
                 real = [e for e in errors if "tiles.openfreemap" not in e and "Failed to load resource" not in e]
-                print(f"{name:13} {w}x{h}  page {size[0]}x{size[1]}" + ("  SIDEWAYS SCROLL" if wide else "")
+                print(f"{name:16} {w}x{h}  page {size[0]}x{size[1]}" + ("  SIDEWAYS SCROLL" if wide else "")
                       + (f"  errors: {real[:2]}" if real else ""))
+                release(held)
                 page.close()
             ctx.close()
         browser.close()

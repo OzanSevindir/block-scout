@@ -66,7 +66,7 @@ class Settings:
     heartbeat: float = 15.0
     report_timeout: float = 20 * 60
     where_timeout: float = 8 * 60
-    max_runs: int = 2
+    max_runs: int = 1          # Render's free machine is small: one run at a time unless BLOCKSCOUT_MAX_RUNS says more
     live: bool = True
     worker: list[str] = field(default_factory=lambda: [sys.executable, "-m", "api.worker"])
 
@@ -77,7 +77,7 @@ def _settings(**overrides) -> Settings:
         origins=[o.strip().rstrip("/") for o in (os.getenv("BLOCKSCOUT_SITE_ORIGINS") or "").split(",") if o.strip()],
         fake=os.getenv("BLOCKSCOUT_FAKE_CLIENTS") == "1",
         heartbeat=float(os.getenv("BLOCKSCOUT_HEARTBEAT_SECONDS") or 15),
-        max_runs=int(os.getenv("BLOCKSCOUT_MAX_RUNS") or 2),
+        max_runs=int(os.getenv("BLOCKSCOUT_MAX_RUNS") or 1),
         live=raw in ("", "0", "false", "no", "off"),   # the API is the live path: only an explicit switch turns it off
     )
     for k, v in overrides.items():
@@ -306,11 +306,15 @@ async def _stream(app: FastAPI, s: Settings, who: str, kind: str, job: dict, run
         if not ended:
             yield _sse("error", {"code": "engine_failed", "message": "The run stopped before the report was finished. Nothing was saved."})
     finally:
-        if stderr is not None:
-            stderr.cancel()
         # shielded: a visitor who left cancels the stream, and that must not cancel its cleanup
         app.state.running.pop(who, None)
         with anyio.CancelScope(shield=True):
+            if stderr is not None:          # the worker's last log lines (its peak memory) before it is stopped
+                try:
+                    await asyncio.wait_for(asyncio.shield(stderr), timeout=0.5)
+                except (asyncio.TimeoutError, asyncio.CancelledError, Exception):  # noqa: BLE001
+                    pass
+                stderr.cancel()
             if proc is not None and proc.returncode is None:
                 try:
                     proc.kill()

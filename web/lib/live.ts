@@ -1,6 +1,7 @@
 // Live runs: the visitor's own keys run a report or a neighborhood scan on the live API (api/app.py).
 // The API's address comes from NEXT_PUBLIC_API_URL at build time; with none set, live runs are off and every
-// live button says so and points to the samples.
+// live button says so and points to the samples. NEXT_PUBLIC_LIVE (default on) turns live runs off without a
+// code change: off, 0, false or no.
 // Keys live in sessionStorage only: this tab, until it closes or "Forget my keys". They leave the browser only
 // in the headers of a request to the live API. Finished views are kept in sessionStorage too, so a live report
 // survives a reload of its tab and nothing else.
@@ -8,7 +9,8 @@ import type { ReportView } from "@/lib/report";
 import type { WhereView } from "@/lib/where";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/+$/, "");
-export const liveEnabled = API_URL !== "";
+export const liveSwitchedOn = !["off", "0", "false", "no"].includes((process.env.NEXT_PUBLIC_LIVE ?? "on").trim().toLowerCase());
+export const liveEnabled = liveSwitchedOn && API_URL !== "";
 
 export type LiveKind = "report" | "where";
 export type LiveKeys = { anthropic: string; tavily: string; serpapi: string };
@@ -24,6 +26,8 @@ export type LiveFailure = { code: string; message: string; service?: string | nu
 export type KeyCheck = { ok: boolean | null; code: string; message: string };
 export type LiveCosts = {
   report_searches_max: number;
+  /** The plan an account short of room this hour gets. */
+  report_searches_capped?: number;
   report_tavily_credits_max: number;
   where_searches_least: number;
   where_searches_most: number;

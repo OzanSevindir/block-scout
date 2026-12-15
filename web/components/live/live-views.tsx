@@ -12,6 +12,7 @@ import { AppShell, Band, reportScreens, type Screen } from "@/components/core/ap
 import { EmptyState, Sheet, SkeletonBlock } from "@/components/core/states";
 import { CompetitionScreen } from "@/components/screens/competition";
 import { CustomersScreen } from "@/components/screens/customers";
+import { HowScreen } from "@/components/screens/how";
 import { PlanScreen } from "@/components/screens/plan";
 import { SummaryScreen } from "@/components/screens/summary";
 import { ThisWeekScreen } from "@/components/screens/this-week";
@@ -20,7 +21,7 @@ import { loadView, subscribeStore, type LiveCosts, type LiveKind } from "@/lib/l
 
 const BASE = "/report/live";
 const SCREENS = { summary: SummaryScreen, competition: CompetitionScreen, customers: CustomersScreen, plan: PlanScreen, "this-week": ThisWeekScreen };
-export type LiveScreen = keyof typeof SCREENS;
+export type LiveScreen = keyof typeof SCREENS | "how";
 
 /** The stored view of a kind: undefined before the tab is read, null when there is none. */
 function useStored<T>(kind: LiveKind): T | null | undefined {
@@ -78,6 +79,7 @@ export function LiveReport({ screen, sampleHref }: { screen: LiveScreen; sampleH
   const where = useStored<WhereView>("where");
   if (report === undefined) return <Reading what="your live report" />;
   if (report === null) return <Nothing what="live report" sampleHref={sampleHref} />;
+  if (screen === "how") return <HowScreen report={report} screens={liveScreens(Boolean(where))} live />;
   const Screen = SCREENS[screen];
   return <Screen report={report} screens={liveScreens(Boolean(where))} base={BASE} live />;
 }

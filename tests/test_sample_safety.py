@@ -67,7 +67,7 @@ class CommittedSamplesTest(unittest.TestCase):
         if not os.path.exists(COSTS):
             self.skipTest("no cost note")
         note = load(COSTS)
-        allowed = {"note", "from_sample", "report_searches_max", "report_tavily_credits_max", "where_searches_least",
+        allowed = {"note", "from_sample", "report_searches_max", "report_searches_capped", "report_tavily_credits_max", "where_searches_least",
                    "where_searches_most", "where_claude_calls", "claude_usd_low", "claude_usd_high", "claude_receipt_usd"}
         self.assertLessEqual(set(note), allowed)
         self.assertTrue(all(isinstance(v, (int, float)) for k, v in note.items() if k not in ("note", "from_sample")))

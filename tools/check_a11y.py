@@ -18,6 +18,8 @@ Per screen, at 1440x900 and at 390x844 (touch):
   alt        every <img> has an alt attribute; every role="img" has a name.
   sideways   the page is no wider than the screen.
 --sliders (phone size, Where to open): drags each slider with a touch and checks the ranking's status line changed.
+The live pages (keys dialog, a run under way, an interrupted run, a failure) come last, with the live API faked in
+the page by tools/live_pages.py, which says how to build the app so the keys dialog opens.
 
 No API calls. Prints one line per screen and size, then the failures. Exit code 1 when anything fails.
 """
@@ -25,9 +27,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from live_pages import LIVE_PAGES, NAMES as LIVE_NAMES, open_live, release  # noqa: E402
 
 SIZES = [(1440, 900), (390, 844)]
 REPORT = "/report/bubble-tea-university-district"
@@ -41,6 +47,7 @@ SCREENS = [
     ("this-week", REPORT + "/this-week"),
     ("where", "/where/bubble-tea"),
     ("how-it-works", "/how-it-works"),
+    *[(name, path) for name, path, _ in LIVE_PAGES],
 ]
 MIN_TAP = 44
 
@@ -165,9 +172,18 @@ def main() -> int:
                 if only and name not in only:
                     continue
                 page = ctx.new_page()
-                page.goto(args.url + path, wait_until="load")
-                page.wait_for_timeout(7500 if name == "building" else 1500)
                 where = f"{name} {w}x{h}"
+                held: list = []
+                if name in LIVE_NAMES:
+                    skipped, held = open_live(page, args.url, name)
+                    if skipped:
+                        print(f"{where:24}skipped: {skipped}")
+                        release(held)
+                        page.close()
+                        continue
+                else:
+                    page.goto(args.url + path, wait_until="load")
+                    page.wait_for_timeout(7500 if name == "building" else 1500)
                 line = [f"{where:24}"]
                 if axe:
                     page.evaluate(axe)
@@ -197,6 +213,7 @@ def main() -> int:
                 print("  ".join(line))
                 if args.sliders and phone and name == "where" and args.engine == "chromium":
                     failures += [f"{where}: {x}" for x in drag_sliders(page)]
+                release(held)
                 page.close()
             ctx.close()
         browser.close()

@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Block Scout design tokens. DESIGN.md at the repo root is the source of truth; change both together.
    The world: a survey sheet. Warm paper, warm near-black ink, flat white sheets with hairline rules,
@@ -84,26 +82,6 @@
   --duration-slow: 320ms; /* a re-rank, a bar finding its length */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-
-  /* ---- the shadcn names its base stylesheet (imported above) reads ---- */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--sheet);
-  --card-foreground: var(--ink);
-  --popover: var(--sheet);
-  --popover-foreground: var(--ink);
-  --primary: var(--cobalt);
-  --primary-foreground: var(--on-cobalt);
-  --secondary: var(--sunk);
-  --secondary-foreground: var(--ink);
-  --muted: var(--sunk);
-  --muted-foreground: var(--ink-muted);
-  --accent: var(--sunk);
-  --accent-foreground: var(--ink);
-  --destructive: var(--complaint);
-  --border: var(--rule);
-  --input: var(--rule-control);
-  --ring: var(--cobalt);
 }
 
 /* html.js is set by a line in the layout's head before the first paint: "Show more" hides cards only when it can show them */
@@ -111,25 +89,6 @@
 @custom-variant nojs (&:where(html:not(.js) *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
   --color-paper: var(--paper);
   --color-sheet: var(--sheet);
   --color-sunk: var(--sunk);
@@ -217,7 +176,7 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-rule;
   }
   html {
     @apply font-sans;
@@ -225,7 +184,7 @@
     scrollbar-color: var(--rule-strong) var(--paper);
   }
   body {
-    @apply bg-background text-body text-foreground;
+    @apply bg-paper text-body text-ink;
     caret-color: var(--cobalt);
   }
   ::selection {

@@ -1,0 +1,17 @@
+# Render Blueprint for the live API (api/Dockerfile). New > Blueprint in the Render dashboard, pick this repo.
+# The free plan needs no card. The only setting is the site's address, asked for when the Blueprint is created:
+# BLOCKSCOUT_SITE_ORIGINS, e.g. https://block-scout.vercel.app (comma-separated for more than one).
+# No key goes here: every live run brings the visitor's own keys, in its request headers.
+services:
+  - type: web
+    name: block-scout-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: BLOCKSCOUT_SITE_ORIGINS
+        sync: false

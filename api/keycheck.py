@@ -81,7 +81,6 @@ def check_tavily(key: str | None) -> dict:
 def check_serpapi(key: str | None, plan: dict | None = None) -> dict:
     if not key:
         return _missing("SerpApi")
-    plan = plan or budget.report_plan()
     try:
         r = _http_get(serp.ACCOUNT_URL, {"api_key": key}, {}, 20)
     except requests.RequestException:
@@ -94,6 +93,7 @@ def check_serpapi(key: str | None, plan: dict | None = None) -> dict:
         problem = serp._refusal(r.status_code, str(d.get("error") or ""))
         return _refused(problem) if problem else _unreachable("SerpApi")
     account = {k: d.get(k) for k in serp.ACCOUNT_FIELDS}
+    plan = plan or budget.plan_for_account(account)
     month, hour, limit = budget._left(account)
     short = budget.check_account(account, plan)
     parts = [f"{month:,} searches left this month" if month is not None else None,

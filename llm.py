@@ -55,6 +55,8 @@ HOW_TO_ANSWER = ('You are answering as the model named in "model". Follow "syste
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0)}
 RECEIPT_LABEL = "estimated at API prices, not counting thinking"      # thinking bills as output and is not counted
 RECEIPT_COVERS = "one clean run: each stage asked once, and the per-shop stages only for the shops read"
+MEASURED_LABEL = "this run at API prices, thinking included"   # the API's own token counts, thinking billed as output
+MEASURED_COVERS = "every call this run made to the API, retries included"
 PER_SUBJECT_STAGES = {"tagging", "menu"}     # stages asked once per shop: the usage log names the shop as the subject
 usage_log: list[dict] = []     # one entry per call: {stage, model, effort, input_tokens, output_tokens, estimated, cached}
 _pending: list[dict] = []      # handoff requests waiting for an answer
@@ -122,13 +124,25 @@ def clean_run(log: list[dict], subjects: set[str] | None = None) -> list[dict]:
     return list(last.values())
 
 
+def measured(log: list[dict]) -> bool:
+    """True when the API reported the tokens of every call that reached it: a run on the API backend. Its
+    output tokens include thinking, which bills as output. A call answered from the cache reached nothing."""
+    asked = [e for e in log if not e.get("cached")]
+    return bool(asked) and not any(e.get("estimated") for e in asked)
+
+
 def receipt(log: list[dict], subjects: set[str] | None = None) -> dict:
-    """Tokens per stage and what each stage would cost at API list prices. An estimate of cost per run,
-    never money spent: a cached or handed-off call costs nothing and is still priced here. It covers one
-    clean run (clean_run): retries, earlier drafts and shops that left the read set are not in it."""
+    """Tokens per stage and what each stage costs at API list prices, never money spent.
+
+    A run whose every call the API answered (measured()) gets its own receipt: every call it made, retries and
+    shops that left the read set included, from the token counts the API reported, thinking included; a call
+    answered from the cache cost nothing and is left out. Any other run (handed off, or estimated) gets an
+    estimate of cost per run: one clean run (clean_run), where a cached or handed-off call is still priced and
+    retries, earlier drafts and shops that left the read set are not in it."""
     rows: dict[tuple, dict] = {}
     asked = len(log)
-    log = clean_run(log, subjects)
+    whole = measured(log)
+    log = [e for e in log if not e.get("cached")] if whole else clean_run(log, subjects)
     for e in log:
         r = rows.setdefault((e["stage"], e["model"]), {"stage": e["stage"], "model": e["model"], "calls": 0,
                                                        "input_tokens": 0, "output_tokens": 0, "estimated": False})
@@ -143,7 +157,8 @@ def receipt(log: list[dict], subjects: set[str] | None = None) -> dict:
         out.append({**r, "price_per_million": None if price is None else {"input": price[0], "output": price[1]},
                     "cost_usd": cost})
     known = [r["cost_usd"] for r in out if r["cost_usd"] is not None]
-    return {"label": RECEIPT_LABEL, "covers": RECEIPT_COVERS, "calls": len(log), "calls_left_out": asked - len(log),
+    return {"label": MEASURED_LABEL if whole else RECEIPT_LABEL, "covers": MEASURED_COVERS if whole else RECEIPT_COVERS,
+            "measured": whole, "calls": len(log), "calls_left_out": asked - len(log),
             "tokens_estimated": any(r["estimated"] for r in out),
             "token_rule": "characters / 4 where the API did not report tokens",
             "stages": out, "input_tokens": sum(r["input_tokens"] for r in out),

@@ -267,7 +267,10 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
     lines = [vm.CostLine(step=vm.COST_STEPS.get(x["stage"], vm.cap(x["stage"].replace("_", " "))), model=vm.model_name(x["model"]), calls=x["calls"],
                          input_tokens=x["input_tokens"], output_tokens=x["output_tokens"], cost_usd=x.get("cost_usd"))
              for x in receipt.get("stages") or []]
-    cost_note = ("What Claude's step would cost at list prices, asked once. "
+    whole = bool(receipt.get("measured"))
+    cost_note = ("What this scan's call to Claude cost at API list prices, from the token counts Anthropic reported. "
+                 "Thinking is billed as output and is included." if whole else
+                 "What Claude's step would cost at list prices, asked once. "
                  + ("Tokens are estimated from the length of the text. " if receipt.get("tokens_estimated") else "")
                  + "Thinking is billed as output and is not counted, so a real run costs more.")
     pick = engine.pick_best_fit(out["rows"], run["ranking"])
@@ -316,7 +319,7 @@ def build_where_view(run: dict, samples_dir: str | None = None) -> WhereView:
                  vm.DataSource(name=f"{src.get('title')} (ACS {src.get('acs_vintage')})", url=src.get("source_url"), fetched_at=src.get("downloaded")),
                  vm.DataSource(name=lic_src.get("source") or "Seattle open data: business licenses", url=lic_src.get("url"),
                                fetched_at=lic_src.get("fetched_at"))],
-        cost=vm.CostReceipt(available=bool(lines), label=vm.COST_LABEL, note=cost_note if lines else "Not recorded for this run.", lines=lines,
+        cost=vm.CostReceipt(available=bool(lines), label=vm.COST_LABEL_MEASURED if whole else vm.COST_LABEL, measured=whole, note=cost_note if lines else "Not recorded for this run.", lines=lines,
                             input_tokens=receipt.get("input_tokens") or 0, output_tokens=receipt.get("output_tokens") or 0,
                             total_usd=receipt.get("total_usd") if lines else None))
 

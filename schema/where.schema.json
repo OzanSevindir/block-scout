@@ -90,9 +90,15 @@
      "type": "boolean"
     },
     "label": {
-     "description": "Always \"Estimated cost per run at API prices, not counting thinking\".",
+     "description": "\"Estimated cost per run at API prices, not counting thinking\" (a sample, its tokens estimated or handed off), or \"Cost of this run at API prices, thinking included\" (a live run, from the token counts the API reported).",
      "title": "Label",
      "type": "string"
+    },
+    "measured": {
+     "default": false,
+     "description": "True for a live run's own receipt: the API's token counts, thinking included.",
+     "title": "Measured",
+     "type": "boolean"
     },
     "note": {
      "title": "Note",
@@ -128,6 +134,7 @@
    "required": [
     "available",
     "label",
+    "measured",
     "note",
     "lines",
     "input_tokens",

@@ -1,10 +1,12 @@
 # The API image takes only what a live run needs. Everything else stays out, .env above all.
+# tests/test_live.py checks that every module a live run imports gets in (and is copied by api/Dockerfile).
 **
 !*.py
 !api/**
 !data/**
 !prompts/**
-app.py
+!tools/make_sample.py
+!tools/sample_safety.py
 smoke.py
 probe.py
 **/__pycache__

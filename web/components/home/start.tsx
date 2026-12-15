@@ -7,6 +7,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BetaLine, BetaTag } from "@/components/live/beta";
 import { KeysDialog } from "@/components/live/keys-dialog";
 import { buttonSecondary } from "@/components/core/states";
 import { cx } from "@/lib/format";
@@ -104,9 +105,11 @@ export function HomeStart({
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <button type="submit" className={buttonSecondary} aria-expanded={asked} aria-controls="live-run-note">
           Run a live report
+          <BetaTag />
         </button>
         {asked ? null : <span className="text-ink-muted">{liveEnabled ? "It runs on your own keys." : "Live runs are off on this site."}</span>}
       </div>
+      {liveEnabled ? <BetaLine className="mt-2" /> : null}
       {/* said in place, not in a modal: there is nothing to confirm */}
       <div id="live-run-note" role="status" className={cx(asked ? "mt-4 max-w-[60ch] rounded-panel bg-sunk p-4" : "sr-only")}>
         {asked && !named ? (

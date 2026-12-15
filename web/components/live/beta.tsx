@@ -1,0 +1,28 @@
+// Live runs are new: everything that starts one carries a small "Beta" tag, and the keys dialog and Home say
+// where to report a problem. Word and frame, no colour of its own: the tag is a label, not a state.
+import { ExternalLink } from "lucide-react";
+import { cx } from "@/lib/format";
+import { ISSUES_URL } from "@/lib/site";
+
+export function BetaTag({ className }: { className?: string }) {
+  return (
+    <span className={cx("inline-flex shrink-0 items-center rounded-sm border border-rule-strong px-1.5 text-small leading-5 font-medium text-ink-muted", className)}>
+      Beta
+    </span>
+  );
+}
+
+/** "Live runs are new. If something breaks, tell us", with the repo's issues behind "tell us". */
+export function BetaLine({ className }: { className?: string }) {
+  return (
+    <p className={cx("text-small text-ink-muted", className)}>
+      Live runs are new. If something breaks,{" "}
+      <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="link text-ink">
+        tell us
+        <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3.5 align-[-0.1em]" />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+      .
+    </p>
+  );
+}

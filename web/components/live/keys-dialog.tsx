@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, CircleHelp, X } from "lucide-react";
 import { buttonPrimary, buttonSecondary } from "@/components/core/states";
+import { BetaLine, BetaTag } from "@/components/live/beta";
 import { cx, placeName } from "@/lib/format";
 import {
   checkKeys,
@@ -45,8 +46,14 @@ function CostNote({ job, costs }: { job: LiveAsk; costs: LiveCosts | null }) {
     );
   return (
     <p>
-      On your own accounts, a report uses up to <span className="num font-medium">{costs.report_searches_max}</span> SerpApi searches and up to{" "}
-      <span className="num font-medium">{costs.report_tavily_credits_max}</span> Tavily credits.
+      On your own accounts, a report uses up to <span className="num font-medium">{costs.report_searches_max}</span> SerpApi searches
+      {costs.report_searches_capped && costs.report_searches_capped < costs.report_searches_max ? (
+        <>
+          {" "}
+          (<span className="num font-medium">{costs.report_searches_capped}</span> when your account has less room this hour)
+        </>
+      ) : null}{" "}
+      and up to <span className="num font-medium">{costs.report_tavily_credits_max}</span> Tavily credits.
       {costs.claude_usd_low && costs.claude_usd_high ? (
         <>
           {" "}
@@ -153,7 +160,10 @@ export function KeysDialog({
       className="m-auto max-h-[calc(100svh-2rem)] w-[min(38rem,calc(100vw-2rem))] overflow-y-auto rounded-panel bg-sheet p-6 text-ink shadow-overlay backdrop:bg-ink/35 sm:p-8"
     >
           <div className="flex items-start justify-between gap-4">
-            <h2 id={`${formId}-title`} className="text-h2">{title}</h2>
+            <h2 id={`${formId}-title`} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-h2">
+              {title}
+              <BetaTag />
+            </h2>
             <button type="button" onClick={() => onOpenChange(false)} aria-label="Close" className="press -mt-1 -mr-2 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-control hover:bg-sunk">
               <X aria-hidden="true" className="size-5" />
             </button>
@@ -162,6 +172,7 @@ export function KeysDialog({
           <div className="mt-4 rounded-control bg-sunk p-4">
             <CostNote job={job} costs={costs} />
           </div>
+          <BetaLine className="mt-3" />
 
           <form id={formId} noValidate onSubmit={start} className="mt-5">
             <ul className="grid gap-4">
@@ -259,6 +270,7 @@ export function LiveStart({
         className={look === "secondary" ? buttonSecondary : "link inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium"}
       >
         {label}
+        <BetaTag />
         {look === "link" ? <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" /> : null}
       </button>
       {liveEnabled ? null : (

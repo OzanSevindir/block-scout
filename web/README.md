@@ -27,12 +27,13 @@ npm run build && npm run lint
 - The map is MapLibre GL on OpenFreeMap tiles (free, no token). `scripts/copy-vendor.mjs` copies its worker
   to `public/vendor/` before `dev` and `build`; that folder is not committed.
 - Live runs (R6): `lib/live.ts` talks to the live API (`../api/`) at `NEXT_PUBLIC_API_URL`, set at build time.
-  With none set the live buttons say live runs are off and point to the samples. `components/live` holds the
-  keys dialog (`KeysDialog`, `LiveStart`), the run's progress and failures (`LiveBuild`, `FriendlyFailure`) and
-  the readers of a finished run (`LiveReport`, `LiveWhere`). Keys and finished views live in `sessionStorage`
-  only. The report screens are in `components/screens`, shared by `/report/[slug]` (a sample, loaded on the
-  server) and `/report/live` (a live report, read in the tab); `/where/live` and the two `building` routes
-  are the live scan and the runs' progress.
+  With none set, or with `NEXT_PUBLIC_LIVE=off` (default on), the live buttons say live runs are off and point
+  to the samples. `components/live` holds the keys dialog (`KeysDialog`, `LiveStart`), the Beta tag and line
+  (`BetaTag`, `BetaLine`), the run's progress and failures (`LiveBuild`, `FriendlyFailure`) and the readers of
+  a finished run (`LiveReport`, `LiveWhere`). Keys and finished views live in `sessionStorage` only. The report
+  screens are in `components/screens`, shared by `/report/[slug]` (a sample, loaded on the server) and
+  `/report/live` (a live report, read in the tab), How it works included; `/where/live` and the two
+  `building` routes are the live scan and the runs' progress.
 - `../samples/live.costs.json` (copied by `npm run sync:report`) is what a live run uses, for the keys dialog:
   written by `python ../tools/export_report.py` from the search plan and the sample's cost receipt.
 - The UI computes only in `lib/money.ts` and `lib/rank.ts`, the twins of `../money.py` and `../rank.py`

@@ -68,6 +68,10 @@ class Stop(Exception):
 
 
 def emit(event: dict) -> None:
+    if event.get("type") in ("result", "error"):       # the last event: say the run's peak memory first, in the log
+        mb = peak_memory_mb()
+        if mb is not None:
+            print(f"[worker] peak memory {mb} MB", file=sys.stderr, flush=True)
     sys.stdout.write(json.dumps(event, ensure_ascii=False, default=str) + "\n")
     sys.stdout.flush()
 
@@ -91,18 +95,22 @@ def _key_stop(e: "keyring.KeyProblem", concept: str = "", area: str = "") -> Sto
     return Stop(e.kind, MESSAGES[e.kind].format(service=e.service, concept=concept, area=area), e.service)
 
 
-def _account_check(plan: dict, what: str) -> None:
-    """Read the visitor's SerpApi account (the free endpoint) and stop before any paid call when the month or
-    the hour cannot cover the plan."""
-    import budget
+def _account() -> dict:
+    """The visitor's SerpApi account, from the free endpoint (no search is spent)."""
     import serp
     try:
-        account = serp.account()
+        return serp.account()
     except keyring.KeyProblem:
         raise
     except RuntimeError as e:
         raise Stop("engine_failed", "We could not reach SerpApi to check your account. Try again in a minute.",
                    "SerpApi") from e
+
+
+def _account_check(plan: dict, what: str, account: dict | None = None) -> None:
+    """Stop before any paid call when the account's month or hour cannot cover the plan."""
+    import budget
+    account = _account() if account is None else account
     problem = budget.check_account(account, plan, what)
     if problem:
         raise Stop(problem["code"], problem["message"], "SerpApi", needs=problem["needs"], left=problem["left"], per=problem["per"])
@@ -113,10 +121,11 @@ def run_report(job: dict, run_keys: "keyring.Keys") -> dict:
     import budget
     import viewmodel
     concept, area = job["concept"], job["area"]
-    plan = budget.report_plan()
-    emit({"type": "plan", "plan": plan, "text": budget.describe(plan)})
     with keyring.activate(run_keys):
-        _account_check(plan, "report")
+        account = _account()
+        plan = budget.plan_for_account(account)      # the full plan when the account has room, else the fitted one
+        emit({"type": "plan", "plan": plan, "text": budget.describe(plan)})
+        _account_check(plan, "report", account)
         order = [s for _, stages in REPORT_STEPS for s in stages]
         group = {s: i for i, (_, stages) in enumerate(REPORT_STEPS) for s in stages}
         step, furthest = 0, -1
@@ -187,7 +196,21 @@ def run_where(job: dict, run_keys: "keyring.Keys") -> dict:
             "plan_total": plan["total"]}
 
 
+def peak_memory_mb() -> float | None:
+    """This process's peak resident memory in MB (Linux and macOS; None where the platform cannot say)."""
+    try:
+        import resource
+    except ImportError:
+        return None
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
+
+
 def main() -> int:
+    return _main()
+
+
+def _main() -> int:
     logging.basicConfig(level=logging.WARNING, stream=sys.stderr, format="[%(name)s] %(levelname)s %(message)s")
     try:
         job = json.loads(sys.stdin.readline() or "{}")

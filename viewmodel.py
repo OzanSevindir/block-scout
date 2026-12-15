@@ -588,7 +588,10 @@ class CostLine(Model):
 class CostReceipt(Model):
     """What a run like this would cost at API list prices. An estimate of cost per run, never money spent."""
     available: bool
-    label: str = Field(description='Always "Estimated cost per run at API prices, not counting thinking".')
+    label: str = Field(description='"Estimated cost per run at API prices, not counting thinking" (a sample, its tokens '
+                                   'estimated or handed off), or "Cost of this run at API prices, thinking included" (a live '
+                                   'run, from the token counts the API reported).')
+    measured: bool = Field(default=False, description="True for a live run's own receipt: the API's token counts, thinking included.")
     note: str
     lines: list[CostLine]
     input_tokens: int
@@ -2479,7 +2482,7 @@ METHOD_SECTIONS = [   # id, title, what puts a note in it (the first match wins)
     ("stakes", "What costs stars", r"Stars at stake|compared with itself|Win here|Must match|No clear link|complaints before we estimate|"
                                    r"Star ranges|frequent complaint"),
     ("money", "Prices and money", r"[Pp]rices?\b|money check"),
-    ("area", "The area and its shops", r"We listed|main Google listing|on the side are not counted|Market numbers count only|listed as nearby|"
+    ("area", "The area and its shops", r"We listed|search plan|To fit, it skipped|main Google listing|on the side are not counted|Market numbers count only|listed as nearby|"
                                        r"The area is|Distance is|Google rating|adjustment|Open late means|Typical means|Hours and ratings"),
     ("reviews", "Balanced reviews", r"We read|go back to|Market numbers use|gets \d+ months|counts equally|Raw counts|rate per 100|"
                                     r"sorted each review"),
@@ -2552,6 +2555,8 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
         "Prices are compared for the same drink at a regular size.",
         *([TREND_NOTE] if f.comp.get("trends") else []),
     ]
+    plan_said = (((f.doc.get("meta") or {}).get("search_plan") or {}).get("note") or "")
+    plan_notes = [s if s.endswith(".") else s + "." for s in re.split(r"(?<=\.) ", plan_said) if s.strip()]
     return PageProof(
         sources_by_section={
             "rivals": unique(press)[:12],
@@ -2561,8 +2566,8 @@ def page_proof(f: Facts, w: Words, view_week: ThisWeek, tip: PriceTip | None, si
             "this_week": unique([c.source for c in view_week.calendar]),
         },
         single_review_wishes=single_wishes,
-        method_notes=w.get("method_notes", default=notes),
-        method_sections=method_sections(w.get("method_notes", default=notes)),
+        method_notes=w.get("method_notes", default=notes) + plan_notes,
+        method_sections=method_sections(w.get("method_notes", default=notes) + plan_notes),
         snapshot_date=f.doc.get("snapshot_date") or f.today.isoformat(), disclaimer=DISCLAIMER)
 
 
@@ -2576,6 +2581,7 @@ COST_STEPS = {"coming_soon": "Finding new openings in the news", "menu": "Readin
               "judge": "Ruling on the hunches", "strategy": "Writing the plan", "moves": "Planning this week",
               "write_plain": "Writing the report in plain words"}
 COST_LABEL = "Estimated cost per run at API prices, not counting thinking"
+COST_LABEL_MEASURED = "Cost of this run at API prices, thinking included"
 MODEL_ID = re.compile(r"^claude-([a-z]+)-(\d+)-(\d+)")
 
 
@@ -2628,11 +2634,17 @@ def how_it_works(f: Facts) -> HowItWorks:
     lines = [CostLine(step=COST_STEPS.get(r["stage"], cap(r["stage"].replace("_", " "))), model=model_name(r["model"]), calls=r["calls"],
                       input_tokens=r["input_tokens"], output_tokens=r["output_tokens"], cost_usd=r.get("cost_usd"))
              for r in receipt.get("stages") or []]
-    note = ("What Claude's steps would cost at list prices for one clean run, each step asked once. "
-            + ("Tokens are estimated from the length of the text. " if receipt.get("tokens_estimated") else "")
-            + "Thinking is billed as output and is not counted, so a real run costs more.")
+    whole = bool(receipt.get("measured"))
+    if whole:
+        note = ("What this run's calls to Claude cost at API list prices, from the token counts Anthropic reported. "
+                "Thinking is billed as output and is included.")
+    else:
+        note = ("What Claude's steps would cost at list prices for one clean run, each step asked once. "
+                + ("Tokens are estimated from the length of the text. " if receipt.get("tokens_estimated") else "")
+                + "Thinking is billed as output and is not counted, so a real run costs more.")
     return HowItWorks(steps=HOW_STEPS, cost=CostReceipt(
-        available=bool(lines), label=COST_LABEL, note=note if lines else "Not recorded for this run.", lines=lines,
+        available=bool(lines), label=COST_LABEL_MEASURED if whole else COST_LABEL, measured=whole,
+        note=note if lines else "Not recorded for this run.", lines=lines,
         input_tokens=receipt.get("input_tokens") or 0, output_tokens=receipt.get("output_tokens") or 0,
         total_usd=receipt.get("total_usd") if lines else None))
 

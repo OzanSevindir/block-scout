@@ -859,9 +859,13 @@ export interface HowItWorks {
 export interface CostReceipt {
   available: boolean;
   /**
-   * Always "Estimated cost per run at API prices, not counting thinking".
+   * "Estimated cost per run at API prices, not counting thinking" (a sample, its tokens estimated or handed off), or "Cost of this run at API prices, thinking included" (a live run, from the token counts the API reported).
    */
   label: string;
+  /**
+   * True for a live run's own receipt: the API's token counts, thinking included.
+   */
+  measured: boolean;
   note: string;
   lines: CostLine[];
   input_tokens: number;

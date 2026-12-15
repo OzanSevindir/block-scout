@@ -128,6 +128,153 @@ class PlanTest(unittest.TestCase):
         self.assertLessEqual(budget.MAP_PAGE, enrich.MAX_PLACE_LOOKUPS)
 
 
+class AccountPlanTest(unittest.TestCase):
+    """The plan a live report runs follows the account: the full plan when the month and the hour both have room
+    for all of it, the 45 cap otherwise, and the run's notes say which."""
+
+    def test_room_for_everything_gets_the_full_plan(self):
+        plan = budget.plan_for_account({"total_searches_left": 5000, "this_hour_searches": 100, "account_rate_limit_per_hour": 1000})
+        self.assertEqual((plan["chosen"], plan["total"], plan["dropped"]), ("full", 65, []))
+        self.assertEqual(plan["settings"], {"busy_hours_read_only": False, "google_review_pages": 3, "rating_lookups": 12})
+        self.assertEqual(plan["note"], "This report used the full search plan, up to 65 SerpApi searches. "
+                                       "Your account had room for all of them.")
+
+    def test_a_free_plan_hour_gets_the_cap(self):
+        plan = budget.plan_for_account({"total_searches_left": 250, "this_hour_searches": 0, "account_rate_limit_per_hour": 50})
+        self.assertEqual((plan["chosen"], plan["total"]), ("capped", 45))
+        self.assertEqual(plan["note"], "This report used the smaller search plan, up to 45 of 65 SerpApi searches, to fit your "
+                                       "account. To fit, it skipped busy hours for shops we did not read and a third page of reviews.")
+
+    def test_a_short_month_or_hour_or_a_silent_account_gets_the_cap(self):
+        for account in ({"total_searches_left": 60, "this_hour_searches": 0, "account_rate_limit_per_hour": 1000},
+                        {"total_searches_left": 5000, "this_hour_searches": 950, "account_rate_limit_per_hour": 1000},
+                        {"total_searches_left": 5000}, {}, None):
+            self.assertEqual(budget.plan_for_account(account)["chosen"], "capped", account)
+
+    def test_the_notes_sentences_are_short(self):
+        for account in ({"total_searches_left": 5000, "this_hour_searches": 0, "account_rate_limit_per_hour": 1000}, {}):
+            for sentence in re.split(r"(?<=\.) ", budget.plan_for_account(account)["note"]):
+                self.assertLess(len(sentence.split()), 20, sentence)
+
+    def test_the_report_says_which_plan_it_used(self):
+        if not ENGINE:
+            self.skipTest("engine not installed")
+        import viewmodel
+        with open(os.path.join(ROOT, "samples", "bubble-tea-university-district.json"), encoding="utf-8") as f:
+            run = json.load(f)
+        plan = budget.plan_for_account({"total_searches_left": 250, "this_hour_searches": 0, "account_rate_limit_per_hour": 50})
+        run["meta"] = {**(run.get("meta") or {}), "search_plan": plan}
+        view = viewmodel.build_report_view(run)
+        area = next(s for s in view.proof.method_sections if s.id == "area")
+        self.assertIn("This report used the smaller search plan, up to 45 of 65 SerpApi searches, to fit your account.", area.notes)
+        self.assertIn("To fit, it skipped busy hours for shops we did not read and a third page of reviews.", area.notes)
+        self.assertNotIn("other", [s.id for s in view.proof.method_sections])
+
+
+class ReceiptTest(unittest.TestCase):
+    """A live run's How it works shows its own receipt: every call it made, from the API's own token counts
+    (thinking included); a handed-off or estimated run keeps the estimate of one clean run."""
+
+    def log(self, **kw):
+        base = {"stage": "plain", "model": "claude-opus-5-5", "effort": "high", "input_tokens": 1000, "output_tokens": 500,
+                "estimated": False, "cached": False, "subject": None}
+        return {**base, **kw}
+
+    def test_an_api_run_gets_its_own_receipt_with_retries(self):
+        import llm
+        log = [self.log(), self.log(output_tokens=700), self.log(stage="tagging", model="claude-sonnet-5-5", subject="Left the read set")]
+        r = llm.receipt(log, {"Another shop"})
+        self.assertTrue(r["measured"])
+        self.assertEqual((r["label"], r["calls"], r["calls_left_out"]), (llm.MEASURED_LABEL, 3, 0))
+        self.assertEqual(r["output_tokens"], 1700)
+        self.assertEqual(r["total_usd"], round((2000 * 4 + 1200 * 20) / 1e6 + (1000 * 2 + 500 * 10) / 1e6, 4))
+
+    def test_a_cached_answer_cost_nothing_and_is_left_out(self):
+        import llm
+        r = llm.receipt([self.log(), self.log(stage="hunches", estimated=True, cached=True)])
+        self.assertTrue(r["measured"])
+        self.assertEqual([s["stage"] for s in r["stages"]], ["plain"])
+
+    def test_a_handed_off_run_keeps_the_estimate_of_one_clean_run(self):
+        import llm
+        r = llm.receipt([self.log(estimated=True), self.log(estimated=True, output_tokens=900)])
+        self.assertFalse(r["measured"])
+        self.assertEqual((r["label"], r["calls"], r["calls_left_out"]), (llm.RECEIPT_LABEL, 1, 1))
+
+    def test_the_view_says_which_receipt_it_is(self):
+        if not ENGINE:
+            self.skipTest("engine not installed")
+        import llm
+        import viewmodel
+        with open(os.path.join(ROOT, "samples", "bubble-tea-university-district.json"), encoding="utf-8") as f:
+            run = json.load(f)
+        sample = viewmodel.build_report_view(run).how_it_works.cost
+        self.assertEqual((sample.label, sample.measured), ("Estimated cost per run at API prices, not counting thinking", False))
+        run["cost_receipt"] = llm.receipt([self.log()])
+        live = viewmodel.build_report_view(run).how_it_works.cost
+        self.assertEqual((live.label, live.measured), ("Cost of this run at API prices, thinking included", True))
+        self.assertIn("Thinking is billed as output and is included.", live.note)
+
+
+class ImageTest(unittest.TestCase):
+    """The API image (api/Dockerfile, .dockerignore) holds every local module a live run imports, the ones it
+    reaches through tools/ included, and nothing it does not need: never .env, runs/ or cache/."""
+
+    def in_image(self, rel: str) -> bool:
+        import fnmatch
+        with open(os.path.join(ROOT, ".dockerignore"), encoding="utf-8") as f:
+            rules = [line.strip() for line in f if line.strip() and not line.startswith("#")]
+        kept = True
+        for rule in rules:                                  # Docker: the last rule that matches wins
+            neg, pat = rule.startswith("!"), rule.lstrip("!")
+            hit = fnmatch.fnmatch(rel, pat) and ("/" in pat or "/" not in rel or pat == "**")
+            if pat.endswith("/**"):
+                hit = rel.startswith(pat[:-2])
+            if pat.startswith("**/"):
+                hit = fnmatch.fnmatch(rel.split("/")[-1], pat[3:]) or fnmatch.fnmatch(rel, pat[3:])
+            if hit:
+                kept = neg
+        with open(os.path.join(ROOT, "api", "Dockerfile"), encoding="utf-8") as f:
+            copies = [line.split()[1:-1] for line in f if line.startswith("COPY ")]
+        copied = any(fnmatch.fnmatch(rel, src) if "/" not in rel else rel.startswith(src.rstrip("/") + "/") or rel == src
+                     for srcs in copies for src in srcs)
+        return kept and copied
+
+    def local_imports(self, path: str) -> set[str]:
+        import ast
+        with open(path, encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+        names = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names |= {a.name.split(".")[0] for a in node.names}
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                names.add(node.module.split(".")[0])
+        return names
+
+    def test_every_module_a_live_run_imports_is_in_the_image(self):
+        todo, seen, missing = ["api/worker.py", "api/app.py", "api/keycheck.py"], set(), []
+        while todo:
+            rel = todo.pop()
+            if rel in seen:
+                continue
+            seen.add(rel)
+            if not self.in_image(rel):
+                missing.append(rel)
+            for name in self.local_imports(os.path.join(ROOT, rel)):
+                # the repo root first, then api/, then tools/ (viewmodel puts tools/ on the path for make_sample)
+                where = next((w for w in (f"{name}.py", f"api/{name}.py", f"tools/{name}.py") if os.path.exists(os.path.join(ROOT, w))), None)
+                if where:
+                    todo.append(where)
+        self.assertIn("tools/make_sample.py", seen)            # viewmodel.as_sample builds the view from it
+        self.assertEqual(missing, [], "add them to .dockerignore's allowlist and to a COPY line in api/Dockerfile")
+
+    def test_nothing_private_gets_in(self):
+        for rel in (".env", "runs/block_scout/x.json", "cache/serpapi/x.json", "legacy/app.py", "samples/x.json",
+                    "web/package.json", "tools/export_report.py", "smoke.py"):
+            self.assertFalse(self.in_image(rel), rel)
+
+
 class AccountTest(unittest.TestCase):
     def setUp(self):
         self.plan = budget.report_plan()
@@ -314,8 +461,9 @@ class ApiTest(unittest.TestCase):
     def test_health_says_what_a_run_uses(self):
         body = self.client().get("/api/health").json()
         self.assertTrue(body["ok"] and body["live"] and body["fake_clients"])
-        self.assertEqual(body["costs"], {"report_searches_max": 45, "report_tavily_credits_max": 23, "where_searches_least": 8,
-                                         "where_searches_most": 16, "where_claude_calls": 1})
+        self.assertEqual(body["costs"], {"report_searches_max": 65, "report_searches_capped": 45, "report_tavily_credits_max": 23,
+                                         "where_searches_least": 8, "where_searches_most": 16, "where_claude_calls": 1})
+        self.assertEqual(body["max_runs"], 1)                   # Render's free machine: one run at a time by default
 
     def test_the_steps_the_server_numbers_are_the_steps_the_browser_shows(self):
         from api import worker

@@ -1,4 +1,5 @@
-// What a run like this would cost at API list prices, step by step. An estimate, never money spent.
+// What Claude's part costs at API list prices, step by step: for the sample an estimate of cost per run; for a
+// live report what that run's calls cost, from the API's own token counts (receipt.measured).
 import type { CostReceipt as Receipt } from "@/lib/report";
 import { count } from "@/lib/format";
 import { Mono } from "@/components/core/figures";
@@ -31,7 +32,15 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
       <p className="mt-1 max-w-[60ch] text-ink-muted">{receipt.note}</p>
       {/* the total up front: on a phone the table's last column is off to the right */}
       <p className="mt-3 text-lead font-medium">
-        About <span className="num">{usd(receipt.total_usd)}</span> a run.
+        {receipt.measured ? (
+          <>
+            This run: <span className="num">{usd(receipt.total_usd)}</span>.
+          </>
+        ) : (
+          <>
+            About <span className="num">{usd(receipt.total_usd)}</span> a run.
+          </>
+        )}
       </p>
       <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Cost by step">
         <table className="w-full text-left sm:min-w-[30rem]">

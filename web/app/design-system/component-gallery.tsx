@@ -44,6 +44,7 @@ import { ShowMore } from "@/components/core/show-more";
 import { LovesAndWishes, TopLoves, WhoComes } from "@/components/customers/voices";
 import { BuildReplay } from "@/components/home/build-replay";
 import { HomeStart } from "@/components/home/start";
+import { BetaLine, BetaTag } from "@/components/live/beta";
 import { KeysDialog, LiveStart } from "@/components/live/keys-dialog";
 import { FriendlyFailure } from "@/components/live/live-build";
 import { HowSureGuide, MethodNotes } from "@/components/how/method-notes";
@@ -591,7 +592,16 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
           <KeysSpecimen costs={costs} concept={r.concept} area={r.area} hoods={where.neighborhoods.map((n) => n.asked_as ?? n.name)} />
         </Specimen>
 
-        <Specimen name="LiveStart" what="The button that opens the keys dialog for one run. On a site with no live server (as here, unless NEXT_PUBLIC_API_URL is set) it says so in place and points to the sample.">
+        <Specimen name="BetaTag and BetaLine" what="Live runs are new: every button that starts one, and the keys dialog, carry the Beta tag. The line says where to report a problem (the repo’s GitHub issues). A word in a hairline frame, no colour of its own.">
+          <div className="grid gap-3">
+            <p className="flex flex-wrap items-center gap-3">
+              Run a live report <BetaTag />
+            </p>
+            <BetaLine />
+          </div>
+        </Specimen>
+
+        <Specimen name="LiveStart" what="The button that opens the keys dialog for one run, with the Beta tag. On a site with no live server (as here, unless NEXT_PUBLIC_API_URL is set), or with NEXT_PUBLIC_LIVE off, it says so in place and points to the sample.">
           <div className="flex flex-wrap items-start gap-8">
             <LiveStart job={{ kind: "report", concept: r.concept, area: r.area }} costs={costs} sampleHref="#verdictcard" label="Run a live report" />
             <LiveStart job={{ kind: "report", concept: r.concept, area: "Capitol Hill" }} costs={costs} sampleHref="#verdictcard" look="link" label="Run a full report here" />
