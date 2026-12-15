@@ -269,6 +269,39 @@ class ImageTest(unittest.TestCase):
         self.assertIn("tools/make_sample.py", seen)            # viewmodel.as_sample builds the view from it
         self.assertEqual(missing, [], "add them to .dockerignore's allowlist and to a COPY line in api/Dockerfile")
 
+    def render_filter(self) -> tuple[list[str], list[str]]:
+        with open(os.path.join(ROOT, "render.yaml"), encoding="utf-8") as f:
+            text = f.read()
+        block = text[text.index("buildFilter:"):]
+        def items(key):
+            part = block[block.index(key + ":") + len(key) + 1:]
+            out = []
+            for line in part.splitlines()[1:]:
+                s = line.strip()
+                if not s.startswith("- "):
+                    break
+                out.append(s[2:].strip().strip('"'))
+            return out
+        return items("paths"), items("ignoredPaths")
+
+    @staticmethod
+    def glob_match(rel: str, pattern: str) -> bool:
+        """Render's build filter globs: * and ? stop at a slash, ** crosses folders."""
+        rx = re.escape(pattern).replace(r"\*\*", "\0").replace(r"\*", "[^/]*").replace(r"\?", "[^/]").replace("\0", ".*")
+        return re.fullmatch(rx, rel) is not None
+
+    def test_the_api_rebuilds_only_for_files_in_its_image(self):
+        import subprocess
+        paths, ignored = self.render_filter()
+        files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        rebuilds = lambda rel: any(self.glob_match(rel, p) for p in paths) and not any(self.glob_match(rel, p) for p in ignored)  # noqa: E731
+        for rel in files:
+            if self.in_image(rel):
+                self.assertTrue(rebuilds(rel), f"{rel} is in the image but its change would not rebuild the API")
+        for rel in ("web/app/page.tsx", "docs/engine.md", "README.md", "tests/test_live.py", "legacy/app.py"):
+            self.assertFalse(rebuilds(rel), rel)
+        self.assertTrue(rebuilds("api/Dockerfile") and rebuilds("viewmodel.py"))
+
     def test_nothing_private_gets_in(self):
         for rel in (".env", "runs/block_scout/x.json", "cache/serpapi/x.json", "legacy/app.py", "samples/x.json",
                     "web/package.json", "tools/export_report.py", "smoke.py"):

@@ -1,6 +1,6 @@
 "use client";
 
-// The map: MapLibre GL on free OpenStreetMap-based tiles (OpenFreeMap, no token).
+// The map: MapLibre GL on free OpenStreetMap-based tiles (OpenFreeMap, no token), loaded after the page.
 // It draws the outline the report uses as its area, the shops, and, for "Where to open", the
 // neighborhood shapes shaded by score. If the map cannot start (no WebGL, tiles unreachable), the same
 // outline and points are drawn as a plain diagram, so the panel never sits empty.
@@ -27,6 +27,9 @@ export type MapShape = {
 };
 
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+/** A wide screen (the lg breakpoint) starts the map once the page is idle; a phone when the map scrolls into view. */
+const WIDE = "(min-width: 64rem)";
+const IDLE_WAIT_MS = 2500;
 /** MapLibre paints on a canvas and cannot read CSS variables, so the map's colours are typed here, each under
  *  the token it copies. tests/test_web_tokens.py checks every value against web/app/globals.css, and that no
  *  other colour is typed in this file. */
@@ -148,17 +151,34 @@ export function MapPanel({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapRef = useRef<any>(null);
 
-  // the map library is fetched when the panel nears the screen, not with the page
+  // the map library is fetched after the page, never with it: on a wide screen once the page has loaded and gone
+  // idle, on a phone only when the map scrolls into view. Until then the still drawing holds its place (same box,
+  // same outline and shops), so nothing moves when the street map takes over.
   useEffect(() => {
     const el = frame.current;
     if (!el || near) return;
-    if (typeof IntersectionObserver === "undefined") {
-      const t = window.setTimeout(() => setNear(true), 0);
-      return () => window.clearTimeout(t);
-    }
-    const seen = new IntersectionObserver((entries) => entries.some((x) => x.isIntersecting) && setNear(true), { rootMargin: "600px" });
-    seen.observe(el);
-    return () => seen.disconnect();
+    const go = () => setNear(true);
+    let idle = 0;
+    let timer = 0;
+    let seen: IntersectionObserver | null = null;
+    const start = () => {
+      if (window.matchMedia(WIDE).matches || typeof IntersectionObserver === "undefined") {
+        // Safari had no requestIdleCallback until recently: a plain wait does the same job there
+        if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(go, { timeout: IDLE_WAIT_MS });
+        else timer = window.setTimeout(go, IDLE_WAIT_MS);
+      } else {
+        seen = new IntersectionObserver((entries) => entries.some((x) => x.isIntersecting) && go(), { rootMargin: "0px 0px 160px 0px" });
+        seen.observe(el);
+      }
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      seen?.disconnect();
+      if (idle) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+    };
   }, [near, status]);
 
   useEffect(() => {

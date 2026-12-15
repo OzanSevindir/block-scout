@@ -1,6 +1,6 @@
 # Render Blueprint for the live API (api/Dockerfile). New > Blueprint in the Render dashboard, pick this repo.
 # The free plan needs no card. The only setting is the site's address, asked for when the Blueprint is created:
-# BLOCKSCOUT_SITE_ORIGINS, e.g. https://block-scout.vercel.app (comma-separated for more than one).
+# BLOCKSCOUT_SITE_ORIGINS, the site's address: https://block-scout-seattle.vercel.app (comma-separated for more than one).
 # No key goes here: every live run brings the visitor's own keys, in its request headers.
 services:
   - type: web
@@ -12,6 +12,24 @@ services:
     dockerContext: .
     healthCheckPath: /api/health
     autoDeployTrigger: commit
+    # rebuild only when a file the image holds changes (.dockerignore and api/Dockerfile list them; paths are from
+    # the repo root): a commit that touches only web/, docs/, tests/ or the README leaves the API running.
+    # tests/test_live.py checks these paths against the image. A change to this file is always applied.
+    buildFilter:
+      paths:
+        - "*.py"
+        - api/**
+        - data/**
+        - prompts/**
+        - tools/make_sample.py
+        - tools/sample_safety.py
+        - .dockerignore
+      ignoredPaths:
+        - web/**
+        - docs/**
+        - legacy/**
+        - tests/**
+        - README.md
     envVars:
       - key: BLOCKSCOUT_SITE_ORIGINS
         sync: false

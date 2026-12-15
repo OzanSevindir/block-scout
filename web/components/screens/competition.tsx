@@ -1,5 +1,8 @@
 // Competition: where the shops are, fairly told. The map beside the shop list; the shops we read as full
 // cards (two shown, the rest behind "Show more"); then prices and new arrivals.
+// The page is long, so what sits below the first screen, or in a closed drawer, is wrapped in Suspense: React then
+// hydrates it as its own piece after the first screen, with breaks between, instead of in one long task.
+import { Suspense } from "react";
 import { Band, PageHead, Section } from "@/components/core/app-shell";
 import { PriceTip } from "@/components/core/price-tip";
 import { Disclosure } from "@/components/core/proof-drawer";
@@ -32,18 +35,8 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
       <Sheet>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="min-w-0">
-            <MapPanel
-              bare
-              points={points}
-              outline={report.area_drawn.outline}
-              heightClass="h-[340px] sm:h-[460px] lg:h-[34rem]"
-              label={`Map of ${report.rivals.length} ${report.concept} shops in ${placeName(report.area)}. ${report.area_drawn.sentence} The same shops are listed beside the map.`}
-            />
-            <MapLegend items={["read", "listed", ...(report.also_nearby.length > 0 ? (["nearby"] as const) : []), ...(report.area_drawn.outline ? (["outline"] as const) : [])]} />
-            <p className="mt-2 text-small text-ink-muted">{report.area_drawn.sentence}</p>
-          </div>
-          <div className="min-w-0">
             <ReadShopsList title={read.length === 1 ? "The shop we read" : `The ${read.length} shops we read`} note="The ones with the most reviews. Their full cards are below." shops={read} />
+            <Suspense>
             {listed.length > 0 ? (
               <Disclosure label={`${plural(listed.length, "more shop")} in the area`} className="mt-4">
                 <p className="text-ink-muted">On the map and in every count. We did not read their reviews.</p>
@@ -56,11 +49,26 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
                 <MoreShopsList bare title="Past the edge" shops={report.also_nearby} />
               </Disclosure>
             ) : null}
+            </Suspense>
+          </div>
+          {/* the list first: on a phone it leads and the map loads when it scrolls into view; on a laptop the map
+              takes the left column (lg:order-first) and loads once the page is idle */}
+          <div className="min-w-0 lg:order-first">
+            <MapPanel
+              bare
+              points={points}
+              outline={report.area_drawn.outline}
+              heightClass="h-[340px] sm:h-[460px] lg:h-[34rem]"
+              label={`Map of ${report.rivals.length} ${report.concept} shops in ${placeName(report.area)}. ${report.area_drawn.sentence} The same shops are listed with the map.`}
+            />
+            <MapLegend items={["read", "listed", ...(report.also_nearby.length > 0 ? (["nearby"] as const) : []), ...(report.area_drawn.outline ? (["outline"] as const) : [])]} />
+            <p className="mt-2 text-small text-ink-muted">{report.area_drawn.sentence}</p>
           </div>
         </div>
       </Sheet>
       </Band>
 
+      <Suspense>
       {read.length > 0 ? (
       <Section id="read" title="What do people say at each shop?" lead={`What people love comes first, then what they complain about, then each shop’s last ${report.recent_days} days.`}>
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
@@ -68,6 +76,7 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
             <RivalCard key={r.id} rival={r} recentDays={report.recent_days} groupLabel={r.group ? groupLabel.get(r.group) : undefined} />
           ))}
         </div>
+        <Suspense>
         {rest.length > 0 ? (
           <ShowMore more={`Show the other ${rest.length} ${rest.length === 1 ? "shop" : "shops"}`} less="Show fewer shops" className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
             {rest.map((r) => (
@@ -75,15 +84,19 @@ export function CompetitionScreen({ report, screens, live = false }: ScreenProps
             ))}
           </ShowMore>
         ) : null}
+        </Suspense>
       </Section>
       ) : null}
+      </Suspense>
 
+      <Suspense>
       <Section id="prices" title="What do they charge, and who is new?">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
           <PriceTip tip={report.price_tip} />
           <NewArrivals arrivals={report.new_arrivals} />
         </div>
       </Section>
+      </Suspense>
     </ReportFrame>
   );
 }
