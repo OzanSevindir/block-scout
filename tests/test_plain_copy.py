@@ -668,14 +668,15 @@ class HunchesAndCostTest(Base):
             self.assertNotIn(word, text)
 
     def test_the_backend_is_not_in_the_sample_or_the_report(self):
-        for path in (SAMPLE, REPORT, os.path.join(ROOT, "README.md")):
+        docs = (os.path.join(ROOT, "README.md"), os.path.join(ROOT, "docs", "engine.md"))
+        for path in (SAMPLE, REPORT, *docs):
             with open(path, encoding="utf-8") as f:
                 text = f.read().lower()
             for word in ("llm_backend", "blockscout_llm", "subagent", "runs/handoff", "handoff backend", ".request.json", ".answer.json"):
                 self.assertNotIn(word, text, path)
             # the bare word may only be a shop's own counter routine ("order-check and handoff routine"), never the backend
             for hit in re.finditer(r"hand-?off", text):
-                self.assertNotEqual(path, os.path.join(ROOT, "README.md"), "the README never uses the word")
+                self.assertNotIn(path, docs, "the README and the engine notes never use the word")
                 self.assertRegex(text[max(hit.start() - 60, 0):hit.end() + 30], r"(greeting|order|counter|drink|cup)")
         self.assertNotIn("meta", self.sample)
         self.assertNotIn("usage_log", self.sample)

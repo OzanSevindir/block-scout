@@ -2,6 +2,9 @@
   "name": "block-scout-web",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "predev": "node scripts/copy-vendor.mjs",
     "dev": "next dev",

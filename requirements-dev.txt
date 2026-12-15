@@ -1,5 +1,7 @@
-# Dev-only tools: the browser checks (tools/shoot_screens.py, tools/check_a11y.py, tools/check_screen_text.py)
-# and the README's GIF (tools/make_demo_gif.py, ffmpeg from imageio-ffmpeg). Not needed to run anything.
+# Dev-only tools: the browser checks (tools/shoot_screens.py, tools/check_a11y.py, tools/check_screen_text.py),
+# the README's GIF (tools/make_demo_gif.py, ffmpeg from imageio-ffmpeg) and the Hugging Face showcase
+# (tools/export_static.py, tools/publish_space.py). Not needed to run anything.
 # After installing: python -m playwright install chromium webkit
 playwright==1.66.0
 imageio-ffmpeg==0.8.2
+huggingface_hub==2.7.0

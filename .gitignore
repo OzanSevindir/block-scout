@@ -12,3 +12,5 @@ videos/
 .impeccable/hook.cache.json
 # taste-skill: its working folder (history, gate state, check shots)
 .taste-skill/
+# Vercel's local link to a project
+.vercel/
