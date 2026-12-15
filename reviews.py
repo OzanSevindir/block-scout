@@ -644,8 +644,9 @@ def _pct(x) -> str:
     return "n/a" if x is None else f"{round(x * 100)}%"
 
 
-def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
-    """The newest Google reviews (settings.GOOGLE_REVIEW_PAGES pages) plus Yelp reviews when the shop is matched."""
+def _deep_dive(place: dict, themes: list[str], refresh: bool, pages: int | None = None) -> dict:
+    """The newest Google reviews (settings.GOOGLE_REVIEW_PAGES pages, or pages when a live run's search plan sets
+    it) plus Yelp reviews when the shop is matched."""
     out = {"place": place, "notes": []}
     try:
         yelp = None
@@ -654,7 +655,7 @@ def _deep_dive(place: dict, themes: list[str], refresh: bool) -> dict:
                 yelp = fetch_yelp_reviews(place["yelp_place_id"], refresh=refresh)
             except (SerpApiUnavailable, RuntimeError) as e:
                 out["notes"].append(serp.scrub(f"Yelp reviews unavailable ({e}); using Google page 2"))
-        google = fetch_reviews(place["data_id"], pages=settings.GOOGLE_REVIEW_PAGES, refresh=refresh)
+        google = fetch_reviews(place["data_id"], pages=pages or settings.GOOGLE_REVIEW_PAGES, refresh=refresh)
         merged = merge_reviews(google, yelp)
         out["sources"] = merged["sources"]
         out["stats"] = review_stats(place, merged)
@@ -776,5 +777,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.exit(main())
+    keyring.load_local_env()               # local development only: .env's settings and keys
+    with keyring.activate(keyring.Keys.from_env()):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.exit(main())

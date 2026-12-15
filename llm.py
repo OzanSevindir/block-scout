@@ -8,6 +8,9 @@ Two backends, chosen by BLOCKSCOUT_LLM:
     request file, acts as the model it names, and writes the answer file. An answer that breaks the schema is
     moved aside and the request is written again carrying the errors, as the API retry loop would.
 
+Keys: the Anthropic key is the run's (keys.activate); nothing here reads one from the environment. A refused
+key, an account out of credits or a rate limit raises keys.KeyProblem, so the run stops and says why.
+
 Usage: every call is logged in usage_log with its stage. The API reports real tokens; a handoff answer or a
 cached answer is estimated at characters / 4 and marked estimated. receipt() prices the log at API list prices.
 """
@@ -23,14 +26,12 @@ import threading
 from datetime import date
 
 import anthropic
-from dotenv import load_dotenv
 
+import keys
 import offline
 
-load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
-
-MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
-EFFORT = os.getenv("CLAUDE_EFFORT", "low")
+MODEL = "claude-sonnet-5-5"     # the default for a call that names no model; CLAUDE_MODEL overrides it when called
+EFFORT = "low"                  # likewise CLAUDE_EFFORT
 EXTRACT_MODEL = "claude-sonnet-5-5"  # extraction / tagging, run at low effort
 REASON_MODEL = "claude-opus-5-5"     # verdict and moves
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -260,15 +261,49 @@ def _handoff(stage: str, system: str, prompt: str, schema: dict, model: str, eff
     raise HandoffPending(stage, req_path, len(rejected))
 
 
+def default_model() -> str:
+    return (os.getenv("CLAUDE_MODEL") or "").strip() or MODEL
+
+
+def default_effort() -> str:
+    return (os.getenv("CLAUDE_EFFORT") or "").strip() or EFFORT
+
+
+def _new_client(api_key: str):
+    """The one place an Anthropic client is made. Tests and the API's fake mode replace it."""
+    return anthropic.Anthropic(api_key=api_key, timeout=600, max_retries=2)
+
+
+def _reset() -> None:
+    global _client
+    with _lock:
+        _client = None
+
+
+keys.on_change(_reset)
+
+
 def client() -> anthropic.Anthropic:
-    """Shared, thread-safe Anthropic client. Raises offline.OfflineError when the offline guard is on."""
+    """The run's Anthropic client, shared by its threads. Raises offline.OfflineError when the offline guard is
+    on or the run has no Anthropic key."""
     global _client
     offline.guard("Anthropic")
     with _lock:
         if _client is None:
-            key = os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API")
-            _client = anthropic.Anthropic(api_key=key, timeout=600, max_retries=2)
+            _client = _new_client(keys.current().anthropic)
         return _client
+
+
+def refusal(e: Exception) -> keys.KeyProblem | None:
+    """What an Anthropic error means for the key, or None when it is some other failure."""
+    msg = str(getattr(e, "message", "") or e).lower()
+    if isinstance(e, (anthropic.AuthenticationError, anthropic.PermissionDeniedError)):
+        return keys.KeyProblem("Anthropic", "invalid_key")
+    if isinstance(e, anthropic.RateLimitError):
+        return keys.KeyProblem("Anthropic", "rate_limited")
+    if isinstance(e, anthropic.BadRequestError) and ("credit balance" in msg or "billing" in msg):
+        return keys.KeyProblem("Anthropic", "out_of_credits")
+    return None
 
 
 def today() -> str:
@@ -353,10 +388,21 @@ def json_call(
     until a valid answer is there. stage names the call in the usage log and in the handoff file name;
     subject names the shop a per-shop call is about, for the cost receipt (it is not part of the request).
     """
-    model = model or MODEL
-    effort = effort or EFFORT
+    model = model or default_model()
+    effort = effort or default_effort()
     if backend() == "handoff":
         return _handoff(stage, system, prompt, schema, model, effort, max_tokens, subject)
+    try:
+        return _api_call(system, prompt, schema, model, effort, max_tokens, stage, subject)
+    except anthropic.APIError as e:
+        problem = refusal(e)
+        if problem:
+            raise problem from None
+        raise
+
+
+def _api_call(system: str, prompt: str, schema: dict, model: str, effort: str, max_tokens: int, stage: str,
+              subject: str | None) -> dict:
     sys_full = f"Today's date is {today()}.\n\n{system}"
     msgs = [{"role": "user", "content": prompt}]
     try:
@@ -393,6 +439,8 @@ _json_call = json_call
 
 
 if __name__ == "__main__":
+    keys.load_local_env()
+    keys.activate(keys.Keys.from_env()).__enter__()
     out = json_call(
         "You answer in JSON.",
         "Say hello and give the capital of Washington state.",
@@ -403,4 +451,4 @@ if __name__ == "__main__":
             "additionalProperties": False,
         },
     )
-    print(out, "| fallbacks on:", _use_fallbacks, "| model:", MODEL, "| effort:", EFFORT)
+    print(out, "| fallbacks on:", _use_fallbacks, "| model:", default_model(), "| effort:", default_effort())

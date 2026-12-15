@@ -14,6 +14,7 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+import keys  # noqa: E402
 import offline  # noqa: E402
 
 try:
@@ -45,9 +46,32 @@ class DefaultsTest(unittest.TestCase):
                 offline.guard("Tavily")
 
     def test_off_by_default_with_a_key(self):
-        with env(TAVILY_API_KEY="placeholder"):
+        with env(), keys.activate(keys.Keys(tavily="placeholder")):
             self.assertFalse(offline.is_offline())
             offline.guard("Tavily")  # does not raise
+
+    def test_a_key_in_the_environment_alone_counts_for_nothing(self):
+        # keys come from the run (keys.activate), never from the environment by themselves
+        with env(TAVILY_API_KEY="placeholder", ANTHROPIC_API_KEY="placeholder", SERPAPI_API_KEY="placeholder"):
+            self.assertTrue(offline.is_offline())
+            self.assertEqual(offline.reason(), "no API keys configured")
+            with self.assertRaises(offline.OfflineError):
+                offline.guard("Tavily")
+
+    def test_the_guard_holds_without_keys_even_when_switched_off(self):
+        # BLOCKSCOUT_OFFLINE=0 with no keys: no call goes out, whatever the switch says
+        with env(BLOCKSCOUT_OFFLINE="0"):
+            for service in ("Anthropic", "Tavily", "SerpApi"):
+                with self.assertRaises(offline.OfflineError) as cm:
+                    offline.guard(service)
+                self.assertIn(f"no {service} key", str(cm.exception))
+            offline.guard("Seattle open data")     # needs no key: the switch alone decides
+
+    def test_a_service_without_its_key_is_not_called(self):
+        with env(BLOCKSCOUT_OFFLINE="0"), keys.activate(keys.Keys(serpapi="placeholder")):
+            offline.guard("SerpApi")
+            with self.assertRaises(offline.OfflineError):
+                offline.guard("Anthropic")
 
     def test_explicit_switch_wins_both_ways(self):
         with env(BLOCKSCOUT_OFFLINE="1", ANTHROPIC_API_KEY="placeholder", SERPAPI_API_KEY="placeholder"):
@@ -60,7 +84,7 @@ class DefaultsTest(unittest.TestCase):
             self.assertTrue(offline.is_offline())
 
     def test_error_and_status_never_show_keys(self):
-        with env(BLOCKSCOUT_OFFLINE="1", ANTHROPIC_API_KEY="placeholder-key-value"):
+        with env(BLOCKSCOUT_OFFLINE="1"), keys.activate(keys.Keys(anthropic="placeholder-key-value")):
             with self.assertRaises(offline.OfflineError) as cm:
                 offline.guard("Anthropic")
             self.assertNotIn("placeholder-key-value", str(cm.exception))

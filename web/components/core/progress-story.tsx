@@ -4,17 +4,12 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Circle, LoaderCircle } from "lucide-react";
 import { cx } from "@/lib/format";
+import { REPORT_STEPS } from "@/lib/live";
 import { buttonPrimary, EmptyState, ErrorState, Sheet, SkeletonBlock, type StateProps } from "@/components/core/states";
 
-/** What a run does, in the owner's words. The tools behind each step are named on "How it works", not here. */
-export const BUILD_STEPS = [
-  "Listing the shops in your area",
-  "Reading their public reviews",
-  "Checking menus, prices and opening hours",
-  "Counting what people love and complain about",
-  "Testing the plan's hunches against the data",
-  "Writing your report",
-];
+/** What a run does, in the owner's words: the steps a live run reports, in the server's order. The tools behind
+ *  each step are named on "How it works", not here. */
+export const BUILD_STEPS = REPORT_STEPS;
 
 export function ProgressStory({
   steps,

@@ -40,6 +40,7 @@ from datetime import date, datetime
 
 import area
 import cache
+import keys as keyring
 import enrich
 import neighborhoods
 import offline
@@ -327,29 +328,42 @@ def known_shops(run_paths: list[str] | None) -> dict[str, list[dict]]:
 
 def collect(concept: str, entries: list[dict] | None = None, refresh: bool = False, today: date | None = None,
             max_searches: int | None = None, known: dict[str, list[dict]] | None = None,
-            lookups_in: list[str] | None = None, verify_types: bool = False, by_name: list[str] | None = None) -> dict:
+            lookups_in: list[str] | None = None, verify_types: bool = False, by_name: list[str] | None = None,
+            keys: keyring.Keys | None = None, progress=None, min_left: int | None = None) -> dict:
     """Scan every neighborhood on the list (a few at a time), fill in missing ratings (and, with verify_types,
     check main types), and fetch the licenses for their ZIP codes. At most max_searches live searches
     (MAX_SEARCHES when not given). known: see known_shops. lookups_in: see look_up's only. by_name: shops to
-    search once by name when the place lookup left them unrated (rate_by_name)."""
+    search once by name when the place lookup left them unrated (rate_by_name).
+    keys: the run's API keys, held for the length of the scan (None keeps whatever is active). progress: called
+    with "pages", "ratings" and "licenses" as each part starts. min_left: the floor of searches left this month
+    below which no search goes live (serp.MIN_PLAN_LEFT when None; a live API scan checked first passes 0)."""
+    with keyring.activate(keys):
+        return _collect(concept, entries, refresh, today, max_searches, known, lookups_in, verify_types, by_name,
+                        progress or (lambda step: None), min_left)
+
+
+def _collect(concept, entries, refresh, today, max_searches, known, lookups_in, verify_types, by_name, progress, min_left) -> dict:
     today = today or date.today()
     entries = neighborhoods.scan_list() if entries is None else entries
     budget = MAX_SEARCHES if max_searches is None else max_searches
-    serp.start_run()
+    serp.start_run(min_left=min_left)
     cap, serp.MAX_CALLS_PER_RUN = serp.MAX_CALLS_PER_RUN, min(serp.MAX_CALLS_PER_RUN, budget)
     try:
+        progress("pages")
         with ThreadPoolExecutor(max_workers=max(min(len(entries), MAX_WORKERS), 1)) as pool:
             scanned = list(pool.map(lambda e: scan_one(concept, e, refresh, (known or {}).get(area._norm(e.get("name")))), entries))
         hoods = [h for h in scanned if h]
         kept, twice = neighborhoods.dedupe([(h["name"], h["shops"]) for h in hoods if h["shops"] is not None])
         for h in hoods:
             h["shops"] = kept.get(h["name"])
+        progress("ratings")
         looked = look_up(hoods, concept, refresh, lookups_in, verify_types)
         left = drop_other_kinds(hoods, concept)
         named = rate_by_name(hoods, by_name, refresh)
     finally:
         serp.MAX_CALLS_PER_RUN = cap
     everyone = [{"name": s["name"], "address": s.get("address"), "in_area": True} for h in hoods for s in h["shops"] or []]
+    progress("licenses")
     try:
         licenses = enrich.business_licenses(everyone, today, refresh)
     except offline.OfflineError:
@@ -517,4 +531,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    keyring.load_local_env()               # local development only: .env's settings and keys
+    with keyring.activate(keyring.Keys.from_env()):
+        sys.exit(main())

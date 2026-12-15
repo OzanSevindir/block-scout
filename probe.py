@@ -25,8 +25,11 @@ from dotenv import load_dotenv
 ROOT = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(ROOT, ".env"), override=True)
 
+import keys  # noqa: E402
 import offline  # noqa: E402
 import tavily_tools  # noqa: E402
+
+keys.activate(keys.Keys.from_env()).__enter__()      # a local script: the run is the whole process
 
 CACHE_DIR = os.path.join(ROOT, "cache", "probe")
 TTL_SECONDS = 24 * 3600

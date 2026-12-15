@@ -86,7 +86,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.calls = []
         for p in (mock.patch.object(area, "_features", FIX["layer"]), mock.patch.object(serp, "search", fixture_search(self.calls)),
-                  mock.patch.object(serp, "start_run", lambda: None),
+                  mock.patch.object(serp, "start_run", lambda **kw: None),
                   mock.patch.object(serp, "run_counts", lambda: {"live": 0, "cached": len(self.calls), "skipped": 0}),
                   mock.patch.object(cache, "write", lambda *a, **k: None),
                   mock.patch.object(cache, "read", lambda *a, **k: None),           # nothing held: a test never reads the real cache

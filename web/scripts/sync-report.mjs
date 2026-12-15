@@ -1,6 +1,7 @@
 // Brings the Python side's contracts into the web app. Run: npm run sync:report
 //   ../samples/*.report.json        -> public/samples/   (what the report screens render)
 //   ../samples/*.where.json         -> public/samples/   (what the "where to open" page renders)
+//   ../samples/live.costs.json      -> public/samples/   (what a live run uses, for the keys dialog)
 //   ../schema/report.schema.json    -> lib/report.ts     (TypeScript types, generated: never edit by hand)
 //   ../schema/where.schema.json     -> lib/where.ts      (the same, for the where view)
 // The Python side owns the sources (viewmodel.py and tools/export_report.py; whereview.py and tools/export_where.py).
@@ -15,7 +16,7 @@ const samplesIn = path.join(repo, "samples");
 const samplesOut = path.join(web, "public", "samples");
 
 await mkdir(samplesOut, { recursive: true });
-const views = (await readdir(samplesIn)).filter((f) => f.endsWith(".report.json") || f.endsWith(".where.json")).sort();
+const views = (await readdir(samplesIn)).filter((f) => f.endsWith(".report.json") || f.endsWith(".where.json") || f === "live.costs.json").sort();
 for (const file of views) {
   await copyFile(path.join(samplesIn, file), path.join(samplesOut, file));
   console.log(`copied samples/${file} -> web/public/samples/${file}`);

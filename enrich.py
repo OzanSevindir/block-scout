@@ -33,6 +33,13 @@ import offline
 import serp
 
 log = logging.getLogger("enrich")
+
+
+def _http_get(url: str, params: dict, headers: dict, timeout: float):
+    """The one place a request leaves for Seattle's open data. Tests and the API's fake mode replace it."""
+    return requests.get(url, params=params, headers=headers, timeout=timeout)
+
+
 SRC_PLACES = "Google Search knowledge panel + Google Maps place details (SerpApi)"
 SRC_BUSY = "Google Search knowledge panel, popular times (SerpApi)"
 SRC_FEATURES = "Google Maps place details (SerpApi)"
@@ -129,17 +136,19 @@ def listed_rating(place: dict | None) -> tuple[float | None, int | None]:
     return round(sum(r["stars"] * r["amount"] for r in rows) / total, 1), total
 
 
-def fill_ratings(universe: list[dict], refresh: bool = False) -> list[str]:
+def fill_ratings(universe: list[dict], refresh: bool = False, limit: int | None = None) -> list[str]:
     """Google's map search sometimes lists a shop without its rating. For each such shop (MAX_RATING_LOOKUPS at
-    most) look the place up by its id and take the rating and the number of ratings from there: the same
-    source, never a guess. A shop the lookup cannot rate stays unrated. Returns the names that were filled."""
-    missing = [p for p in universe if p.get("rating") is None and p.get("place_id")][:MAX_RATING_LOOKUPS]
+    most, or limit when the run's search plan sets one) look the place up by its id and take the rating and the
+    number of ratings from there: the same source, never a guess. A shop the lookup cannot rate stays unrated.
+    A saved lookup with no rating is asked once more; a fresh one is not. Returns the names that were filled."""
+    cap = MAX_RATING_LOOKUPS if limit is None else max(0, min(limit, MAX_RATING_LOOKUPS))
+    missing = [p for p in universe if p.get("rating") is None and p.get("place_id")][:cap]
 
     def one(p: dict) -> bool:
         try:
             place = serp.search(place_params(p), refresh=refresh, ttl=WEEK, keep=_stamped(trim_place))
             rating, count = listed_rating(place)
-            if rating is None and not refresh and not offline.is_offline():      # a saved lookup with no rating: once more
+            if rating is None and serp.last_was_cached() and not refresh and not offline.is_offline():   # a saved lookup with no rating: once more
                 rating, count = listed_rating(serp.search(place_params(p), refresh=True, ttl=WEEK, keep=_stamped(trim_place)))
         except offline.OfflineError:
             raise
@@ -156,10 +165,12 @@ def fill_ratings(universe: list[dict], refresh: bool = False) -> list[str]:
     return [p["name"] for p, ok in zip(missing, done) if ok]
 
 
-def place_details(universe: list[dict], refresh: bool = False, retry_missing_summary: bool = True) -> dict:
+def place_details(universe: list[dict], refresh: bool = False, retry_missing_summary: bool = True,
+                  read_only: bool = False) -> dict:
     """The "places" stage: a knowledge panel per shop in the area (most-reviewed first, MAX_PLACE_LOOKUPS at
-    most), and Google Maps place details for the shops whose reviews we read."""
-    inside = sorted((p for p in universe if p.get("in_area", True) and p.get("place_id")),
+    most), and Google Maps place details for the shops whose reviews we read. read_only: busy hours for the
+    shops we read only, when a live run's search plan has to save searches (budget.report_plan)."""
+    inside = sorted((p for p in universe if p.get("in_area", True) and p.get("place_id") and (p.get("deep") or not read_only)),
                     key=lambda p: -(p.get("review_count") or 0))
     looked, over = inside[:MAX_PLACE_LOOKUPS], inside[MAX_PLACE_LOOKUPS:]
 
@@ -180,7 +191,7 @@ def place_details(universe: list[dict], refresh: bool = False, retry_missing_sum
         if p.get("deep"):
             try:
                 row["place"] = serp.search(place_params(p), refresh=refresh, ttl=WEEK, keep=_stamped(trim_place))
-                if (not row["place"].get("rating_summary") and not refresh and retry_missing_summary
+                if (not row["place"].get("rating_summary") and serp.last_was_cached() and not refresh and retry_missing_summary
                         and not offline.is_offline()):
                     # a saved lookup that came back without the rating summary is asked for once more
                     row["notes"].append("place details had no rating summary; looked up once more")
@@ -198,7 +209,8 @@ def place_details(universe: list[dict], refresh: bool = False, retry_missing_sum
             "shops": shops,
             "lookups": {"panels": len(looked), "panels_matched": sum(1 for s in shops if s["panel_matched"]),
                         "place_details": sum(1 for s in shops if s["place"]),
-                        "not_looked_up_over_cap": [p["name"] for p in over]}}
+                        "not_looked_up_over_cap": [p["name"] for p in over],
+                        "busy_hours_for": "the shops we read" if read_only else "every shop in the area"}}
 
 
 # ---------- new business licenses ----------
@@ -250,7 +262,7 @@ def business_licenses(universe: list[dict], today: date, refresh: bool = False) 
     if hit is None:
         offline.guard("Seattle open data")
         try:
-            r = requests.get(LICENSE_URL, params=params, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}, timeout=40)
+            r = _http_get(LICENSE_URL, params, {"User-Agent": USER_AGENT, "Accept": "application/json"}, 40)
             r.raise_for_status()
             raw = r.json()
         except (requests.RequestException, ValueError) as e:

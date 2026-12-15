@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cx, dayLabel } from "@/lib/format";
+import { cx, dayLabel, placeName } from "@/lib/format";
 import { CurrentIntoView } from "@/components/core/current-into-view";
 import { Skeleton, type StateProps } from "@/components/core/states";
 
@@ -102,17 +102,21 @@ export function TopNav({
   );
 }
 
-/** Says, on every screen, that this is the shipped sample, which day it describes, and the fairness line. */
+/** Says, on every screen, what this is (the shipped sample, or the visitor's own live report), which day it
+ *  describes, and the fairness line. */
 export function SampleBanner({
   concept,
   area,
   title,
+  kind = "sample",
   snapshotDate,
   disclaimer,
   status = "ready",
 }: {
   concept: string;
   area: string;
+  /** sample: the shipped sample. live: a report the visitor ran with their own keys, kept in their tab only. */
+  kind?: "sample" | "live";
   /** What this is, when it is not one neighborhood's report: "A sample scan: bubble tea across Seattle". */
   title?: string;
   /** YYYY-MM-DD */
@@ -138,9 +142,10 @@ export function SampleBanner({
         ) : (
           <>
             <span className="font-medium">
-              {title ?? `A sample report: ${concept} in the ${area}`}
+              {title ?? (kind === "live" ? `Your live report: ${concept} in ${placeName(area)}` : `A sample report: ${concept} in ${placeName(area)}`)}
               {snapshotDate ? `, as of ${dayLabel(snapshotDate)}` : ""}.
             </span>{" "}
+            {kind === "live" ? <span className="text-ink-muted">It is kept in this browser tab only. </span> : null}
             {/* on a phone the fairness line is in the footer of every screen; here it would cost a third line */}
             <span className="hidden text-ink-muted sm:inline">{disclaimer}</span>
           </>

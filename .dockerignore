@@ -1,0 +1,11 @@
+# The API image takes only what a live run needs. Everything else stays out, .env above all.
+**
+!*.py
+!api/**
+!data/**
+!prompts/**
+app.py
+smoke.py
+probe.py
+**/__pycache__
+**/*.pyc

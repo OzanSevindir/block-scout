@@ -31,6 +31,7 @@ from datetime import datetime
 
 import block_scout as engine
 import cache
+import keys as keyring
 import facts
 import llm
 import neighborhoods
@@ -305,20 +306,31 @@ def filled(answer: dict, table: list[dict]) -> dict:
 
 # ---------- one saved where run ----------
 
-def build(scan_path: str, refresh: bool = False) -> dict:
-    """Rank a saved scan and write its takes. Raises llm.HandoffPending while the takes wait for an answer."""
+def build(scan_path: str, refresh: bool = False, keys: keyring.Keys | None = None, progress=None) -> dict:
+    """Rank a saved scan and write its takes. Raises llm.HandoffPending while the takes wait for an answer.
+    keys: the run's API keys for the takes call (None keeps whatever is active). progress: called with "rank"
+    and then "takes" as each part starts."""
     with open(scan_path, encoding="utf-8") as f:
         raw = json.load(f)
+    with keyring.activate(keys):
+        return build_from(raw, os.path.basename(scan_path), refresh, progress or (lambda step: None))
+
+
+def build_from(raw: dict, scan_name: str, refresh: bool = False, progress=None) -> dict:
+    """build() for a scan already in memory. scan_name: the saved scan's file name, as the run records it."""
+    progress = progress or (lambda step: None)
+    progress("rank")
     out = neighborhoods.measures(raw)
     rows = rank.inputs(out["rows"])
     ranked, stab = rank.rank(rows), rank.stability(rows)
     table = fact_table(out, ranked, stab)
     mark = len(llm.usage_log)
     llm.clear_pending()
+    progress("takes")
     written = takes(raw["concept"], out, ranked, stab, table, refresh)
     log = [e for e in llm.usage_log[mark:] if e["stage"] == "where_takes"]
     return {"concept": raw["concept"], "as_of": raw.get("as_of"), "built_at": datetime.now().isoformat(timespec="seconds"),
-            "scan": {"from": os.path.basename(scan_path), "collected_at": raw.get("collected_at"), "source": raw.get("source"),
+            "scan": {"from": scan_name, "collected_at": raw.get("collected_at"), "source": raw.get("source"),
                      "licenses": {k: (raw.get("licenses") or {}).get(k) for k in ("source", "url", "fetched_at", "since")}},
             "layers": {h["name"]: h.get("layer") for h in raw.get("neighborhoods") or []},
             "measures": out, "rank_inputs": rows, "weights_default": dict(rank.DEFAULT_WEIGHTS), "ranking": ranked, "stability": stab,
@@ -416,4 +428,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    keyring.load_local_env()               # local development only: .env's settings and keys
+    with keyring.activate(keyring.Keys.from_env()):
+        sys.exit(main())

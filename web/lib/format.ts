@@ -43,6 +43,11 @@ export function plural(n: number, one: string, many: string = `${one}s`): string
   return `${count(n)} ${n === 1 ? one : many}`;
 }
 
+/** A neighborhood's name as a sentence uses it: "the University District", but "Ballard" and "Capitol Hill". */
+export function placeName(area: string): string {
+  return /\bdistrict$/i.test(area.trim()) && !/^the\s/i.test(area.trim()) ? `the ${area.trim()}` : area.trim();
+}
+
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
 }

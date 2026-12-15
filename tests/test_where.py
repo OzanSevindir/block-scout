@@ -57,7 +57,7 @@ class Base(unittest.TestCase):
     def setUpClass(cls):
         calls = []
         patches = [mock.patch.object(area, "_features", scan_fixture.FIX["layer"]),
-                   mock.patch.object(serp, "search", scan_fixture.fixture_search(calls)), mock.patch.object(serp, "start_run", lambda: None),
+                   mock.patch.object(serp, "search", scan_fixture.fixture_search(calls)), mock.patch.object(serp, "start_run", lambda **kw: None),
                    mock.patch.object(cache, "write", lambda *a, **k: None),
                    mock.patch.object(enrich, "business_licenses", scan_fixture.fake_licenses)]
         for p in patches:

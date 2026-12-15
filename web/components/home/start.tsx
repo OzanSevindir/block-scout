@@ -1,11 +1,16 @@
 "use client";
 
 // "Your own idea": what you will sell and where, with examples one tap away, and "Run a live report".
-// A live run needs the owner's own keys, which arrive in the next release; the line under the button says so
-// before it is pressed, and pressing it explains in place. Nothing typed here is sent anywhere.
+// A live run needs the owner's own keys: the button opens the keys dialog. With no live server configured
+// (NEXT_PUBLIC_API_URL unset) it explains in place and points to the sample. Nothing typed here is sent
+// anywhere until a run starts.
 import { useId, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { KeysDialog } from "@/components/live/keys-dialog";
 import { buttonSecondary } from "@/components/core/states";
 import { cx } from "@/lib/format";
+import { liveEnabled, type LiveCosts } from "@/lib/live";
 
 function Field({
   label,
@@ -60,24 +65,32 @@ export function HomeStart({
   sample,
   concepts,
   areas,
+  costs,
+  sampleHref,
 }: {
   /** The shipped sample's idea and neighborhood: shown as the fields' placeholders. */
   sample: { concept: string; area: string };
   /** Example ideas and neighborhoods. Words only: picking one fills the field and starts nothing. */
   concepts: string[];
   areas: string[];
+  /** What a live run uses (the search plan and the sample's receipt), for the keys dialog. */
+  costs: LiveCosts | null;
+  /** The sample report, for "See the sample instead". */
+  sampleHref: string;
 }) {
   const [concept, setConcept] = useState("");
   const [area, setArea] = useState("");
   const [asked, setAsked] = useState(false);
-  const what = concept.trim() && area.trim() ? `${concept.trim()} (${area.trim()})` : concept.trim() || area.trim() || "your own idea";
+  const [open, setOpen] = useState(false);
+  const named = Boolean(concept.trim() && area.trim());
   return (
     <form
       noValidate
       aria-labelledby="own-idea"
       onSubmit={(e) => {
         e.preventDefault();
-        setAsked(true);
+        if (named && liveEnabled) setOpen(true);
+        else setAsked(true);
       }}
     >
       <p id="own-idea" className="text-lead font-medium">
@@ -92,19 +105,28 @@ export function HomeStart({
         <button type="submit" className={buttonSecondary} aria-expanded={asked} aria-controls="live-run-note">
           Run a live report
         </button>
-        {asked ? null : <span className="text-ink-muted">Live reports open in the next release.</span>}
+        {asked ? null : <span className="text-ink-muted">{liveEnabled ? "It runs on your own keys." : "Live runs are off on this site."}</span>}
       </div>
       {/* said in place, not in a modal: there is nothing to confirm */}
       <div id="live-run-note" role="status" className={cx(asked ? "mt-4 max-w-[60ch] rounded-panel bg-sunk p-4" : "sr-only")}>
-        {asked ? (
+        {asked && !named ? (
+          <p className="font-medium">Name what you will sell and the neighborhood first.</p>
+        ) : asked ? (
           <>
-            <p className="font-medium">A live report for {what} needs your own keys.</p>
+            <p className="font-medium">Live runs are off on this site.</p>
             <p className="mt-1 text-ink-muted">
-              A live report reads today’s listings and reviews through paid data services (SerpApi, Tavily and Claude), so it runs on your own keys. Adding them comes in the next release. Nothing you typed was sent anywhere.
+              A live report reads today’s listings and reviews through paid services (SerpApi, Tavily and Claude), on your own keys. This site has no live server to run one. Nothing you typed was sent anywhere.
             </p>
+            <Link href={sampleHref} className="link mt-1 inline-flex min-h-11 items-center gap-1.5 font-medium">
+              See the sample instead
+              <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+            </Link>
           </>
         ) : null}
       </div>
+      {liveEnabled && named ? (
+        <KeysDialog open={open} onOpenChange={setOpen} job={{ kind: "report", concept: concept.trim(), area: area.trim() }} costs={costs} />
+      ) : null}
     </form>
   );
 }

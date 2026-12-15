@@ -26,6 +26,7 @@ from test_analyze import TODAY, fixture, iso  # noqa: E402
 
 try:
     import enrich  # noqa: E402
+    import keys  # noqa: E402
     import offline  # noqa: E402
     import serp  # noqa: E402
     ENGINE = True
@@ -101,6 +102,7 @@ class TrimTest(unittest.TestCase):
     def test_the_cached_copy_is_the_trimmed_copy(self):
         raw, written = load("serp_maps_place_no_popular_times.json"), {}
         with mock.patch.dict(os.environ, {"BLOCKSCOUT_OFFLINE": "0", "SERPAPI_MODE": "live"}), \
+                keys.activate(keys.Keys(serpapi="test-serpapi-key")), \
                 mock.patch("cache.read", return_value=None), \
                 mock.patch("cache.write", side_effect=lambda ns, key, data: written.update(data=data)), \
                 mock.patch.object(serp, "_get", return_value=raw), \

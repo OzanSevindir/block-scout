@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { defaultSlug, getReport, getWhere, whereFor } from "@/lib/samples";
+import { defaultSlug, getLiveCosts, getReport, getWhere, whereFor } from "@/lib/samples";
 import { ComponentGallery } from "./component-gallery";
 import { TokenGallery } from "./token-gallery";
 
@@ -65,7 +65,7 @@ export default async function DesignSystem() {
           <TokenGallery />
         </section>
         <div className="mt-20">
-          <ComponentGallery report={report} where={where} />
+          <ComponentGallery report={report} where={where} costs={await getLiveCosts()} />
         </div>
       </main>
       <footer className="border-t border-rule">

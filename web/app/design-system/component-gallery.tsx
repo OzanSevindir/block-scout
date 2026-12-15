@@ -5,7 +5,9 @@
 // stress the layout; they are labeled and are never sample data.
 import { useState, type ReactNode } from "react";
 import { Clock, MapPin, Star, Tag } from "lucide-react";
+import { placeName } from "@/lib/format";
 import type { Excerpt, HowSure, ReportView, Rival } from "@/lib/report";
+import { WAKING_STEP, WHERE_STEPS, type LiveCosts } from "@/lib/live";
 import type { WhereView } from "@/lib/where";
 import { DEFAULT_WEIGHTS, rank, type MeasureRow, type Weights } from "@/lib/rank";
 import { SampleBanner, TopNav } from "@/components/core/app-shell";
@@ -18,7 +20,7 @@ import { QuoteCard } from "@/components/core/quote-card";
 import { ReasonCard } from "@/components/core/reason-card";
 import { RecipeStep } from "@/components/core/recipe-step";
 import { MoreShopsList, RivalCard, RivalGroup } from "@/components/core/rival-card";
-import { EmptyState, ErrorState, Sheet, type Status } from "@/components/core/states";
+import { buttonSecondary, EmptyState, ErrorState, Sheet, type Status } from "@/components/core/states";
 import { VerdictCard } from "@/components/core/verdict-card";
 import { BusyHoursStrip } from "@/components/market/busy-hours-strip";
 import { MapLegend, MapPanel, type MapPoint } from "@/components/market/map-panel";
@@ -42,6 +44,8 @@ import { ShowMore } from "@/components/core/show-more";
 import { LovesAndWishes, TopLoves, WhoComes } from "@/components/customers/voices";
 import { BuildReplay } from "@/components/home/build-replay";
 import { HomeStart } from "@/components/home/start";
+import { KeysDialog, LiveStart } from "@/components/live/keys-dialog";
+import { FriendlyFailure } from "@/components/live/live-build";
 import { HowSureGuide, MethodNotes } from "@/components/how/method-notes";
 import { Pipeline } from "@/components/how/pipeline";
 import { MoneyHeadline } from "@/components/plan/money-headline";
@@ -54,6 +58,28 @@ const LONG_LINE = "This is a deliberately long line that keeps going well past w
 const LONG_WORD = "Supercalifragilisticexpialidocious-unbroken-string-without-any-spaces-at-all";
 
 type States = [label: string, node: ReactNode][];
+
+/** The keys dialog opens from a button here whether or not this build has a live server. */
+function KeysSpecimen({ costs, concept, area, hoods }: { costs: LiveCosts | null; concept: string; area: string; hoods: string[] }) {
+  const [open, setOpen] = useState<null | "report" | "where">(null);
+  return (
+    <div className="flex flex-wrap gap-3">
+      <button type="button" className={buttonSecondary} onClick={() => setOpen("report")}>
+        Open it for a report
+      </button>
+      <button type="button" className={buttonSecondary} onClick={() => setOpen("where")}>
+        Open it for a scan
+      </button>
+      <KeysDialog
+        open={open !== null}
+        onOpenChange={(o) => setOpen(o ? open : null)}
+        job={open === "where" ? { kind: "where", concept, neighborhoods: hoods } : { kind: "report", concept, area }}
+        costs={costs}
+        onStart={() => setOpen(null)}
+      />
+    </div>
+  );
+}
 
 function Specimen({ name, what, children, states }: { name: string; what: string; children: ReactNode; states?: States }) {
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -98,7 +124,7 @@ function Family({ id, title, lead, index, children }: { id: string; title: strin
   );
 }
 
-export function ComponentGallery({ report, where }: { report: ReportView; where: WhereView }) {
+export function ComponentGallery({ report, where, costs }: { report: ReportView; where: WhereView; costs: LiveCosts | null }) {
   const [note, setNote] = useState<string | null>(null);
   const retry = () => {
     setNote("This is a specimen. On a real screen, Try again loads the data once more.");
@@ -129,7 +155,7 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
     ...r.rivals.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: x.depth === "read" ? ("read" as const) : ("listed" as const) })),
     ...r.also_nearby.filter((x) => x.lat !== null && x.lon !== null).map((x) => ({ id: x.id, name: x.name, lat: x.lat as number, lon: x.lon as number, kind: "nearby" as const })),
   ];
-  const mapLabel = `Map of ${r.rivals.length} ${r.concept} shops in the ${r.area}. ${r.area_drawn.sentence} The shops are listed below the map.`;
+  const mapLabel = `Map of ${r.rivals.length} ${r.concept} shops in ${placeName(r.area)}. ${r.area_drawn.sentence} The shops are listed below the map.`;
 
   const longRival: Rival = { ...rival, name: LONG_NAME, loves: [LONG_LINE, LONG_WORD], complaints: [LONG_LINE], price: "$6.77 (own menu, large size, with every topping added)", excerpts: excerpt ? [{ ...excerpt, text: LONG_LINE, rival: LONG_NAME }] : [] };
 
@@ -561,9 +587,44 @@ export function ComponentGallery({ report, where }: { report: ReportView; where:
           <MethodNotes sections={r.proof.method_sections.slice(0, 2)} skip={[]} />
         </Specimen>
 
-        <Specimen name="HomeStart" what="Where a visit starts: what you will sell and where, with examples one tap away, the way into the sample, and Run a live report, which for now explains in place that a live run needs your own keys. It has no data states.">
+        <Specimen name="KeysDialog" what="A live run’s keys: the visitor’s own Anthropic, Tavily and SerpApi keys, what the run uses on their accounts (from the search plan and the sample’s receipt), Test keys with the free checks, and Forget my keys. Keys stay in this tab only. It has no data states: without the cost note it says the run spends on the visitor’s accounts.">
+          <KeysSpecimen costs={costs} concept={r.concept} area={r.area} hoods={where.neighborhoods.map((n) => n.asked_as ?? n.name)} />
+        </Specimen>
+
+        <Specimen name="LiveStart" what="The button that opens the keys dialog for one run. On a site with no live server (as here, unless NEXT_PUBLIC_API_URL is set) it says so in place and points to the sample.">
+          <div className="flex flex-wrap items-start gap-8">
+            <LiveStart job={{ kind: "report", concept: r.concept, area: r.area }} costs={costs} sampleHref="#verdictcard" label="Run a live report" />
+            <LiveStart job={{ kind: "report", concept: r.concept, area: "Capitol Hill" }} costs={costs} sampleHref="#verdictcard" look="link" label="Run a full report here" />
+          </div>
+        </Specimen>
+
+        <Specimen name="FriendlyFailure" what="What went wrong in a live run, in the server’s own sentence, with See the sample instead first. A refused key also offers Check your keys; anything else, Try again. Never a stack trace.">
+          <div className="grid items-start gap-5 lg:grid-cols-2">
+            <Sheet as="div">
+              <FriendlyFailure failure={{ code: "rate_limited", service: "SerpApi", message: "This report needs about 45 searches; your SerpApi account has 31 left this hour." }} sampleHref="#verdictcard" onKeys={retry} />
+            </Sheet>
+            <Sheet as="div">
+              <FriendlyFailure failure={{ code: "no_shops", message: `We found no ${r.concept} shops in Pioneer Square. Try another neighborhood, or a broader idea.` }} sampleHref="#verdictcard" onRetry={retry} />
+            </Sheet>
+            <Sheet as="div">
+              <FriendlyFailure failure={{ code: "timeout", message: "The run took longer than 20 minutes and was stopped. Nothing was saved." }} sampleHref="#verdictcard" onRetry={retry} />
+            </Sheet>
+            <Sheet as="div">
+              <FriendlyFailure failure={{ code: "unknown", message: LONG_LINE }} sampleHref="#verdictcard" />
+            </Sheet>
+          </div>
+        </Specimen>
+
+        <Specimen name="ProgressStory, live" what="A live run as it streams: when the server was asleep its first step is waking it; a scan has its own five steps.">
+          <div className="grid items-start gap-5 lg:grid-cols-2">
+            <ProgressStory steps={[WAKING_STEP, ...BUILD_STEPS]} current={0} />
+            <ProgressStory title="Scanning the neighborhoods" steps={WHERE_STEPS} current={3} />
+          </div>
+        </Specimen>
+
+        <Specimen name="HomeStart" what="Where a visit starts: what you will sell and where, with examples one tap away, and Run a live report, which opens the keys dialog, or says in place that this site has no live server. It has no data states.">
           <Sheet as="div">
-            <HomeStart sample={{ concept: r.concept, area: r.area }} concepts={[r.concept, "ramen", "coffee"]} areas={[r.area, "Capitol Hill", "Ballard"]} />
+            <HomeStart sample={{ concept: r.concept, area: r.area }} concepts={[r.concept, "ramen", "coffee"]} areas={[r.area, "Capitol Hill", "Ballard"]} costs={costs} sampleHref="#" />
           </Sheet>
         </Specimen>
 

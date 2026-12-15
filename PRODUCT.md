@@ -36,7 +36,7 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 - The owner arrives with one question and wants the answer before the analysis.
 - The report is a snapshot of one week. It names the week it describes.
-- The demo is a shipped sample: bubble tea in the University District, snapshot 2026-12-13, with a neighborhood scan for the same idea. Live runs come later through an API.
+- The demo is a shipped sample: bubble tea in the University District, snapshot 2026-12-13, with a neighborhood scan for the same idea. Live runs (R6) go through the live API on the visitor's own Anthropic, Tavily and SerpApi keys; the site says what a run uses before it starts and keeps the keys in the browser tab only.
 - Real businesses are named. The report is read by owners who may know those rivals personally.
 
 ## Capabilities and Constraints
@@ -47,14 +47,14 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 Each report screen is headed by the owner's question. A screen holds at most five sheets and one filled button; the rest opens with "Show more" or a proof drawer.
 
-1. **Home** (`/`). The promise, the idea and the neighborhood with examples, "See a sample report" (it opens Summary), "Run a live report" (which for now says a live run needs your own keys), a link to compare neighborhoods, and a text link, "Watch how a report is built".
-2. **Building your report** (`/report/[slug]/building`). The steps of a run, replayed in about six seconds for the sample, with the way past it from the first second. Reached from "Watch how a report is built" on Home and on How it works; it becomes the loading screen of a live run.
+1. **Home** (`/`). The promise, the idea and the neighborhood with examples, "See a sample report" (it opens Summary), "Run a live report" (it opens the keys dialog, or says live runs are off when the site has no live server), a link to compare neighborhoods, and a text link, "Watch how a report is built".
+2. **Building your report** (`/report/[slug]/building`). The steps of a run, replayed in about six seconds for the sample, with the way past it from the first second. Reached from "Watch how a report is built" on Home and on How it works. A live run streams into the same story at `/report/live/building` ("Waking the server, about a minute" first when it was asleep), then its report opens at `/report/live` with the same five screens; a failure says what happened and offers "See the sample instead".
 3. **Summary** (`/report/[slug]`). The verdict and its parts beside the money headline, the three reasons, the watch-outs, and the steps to do first.
 4. **Competition** (`/report/[slug]/competition`). The map with the area's outline beside the shop list, full cards for the shops whose reviews we read, shops just outside the area, prices and new arrivals.
 5. **Customers** (`/report/[slug]/customers`). What people love in three lines, then what costs stars in its three groups and what people wish for, then when people come and who they are.
 6. **Plan** (`/report/[slug]/plan`). Do first, Next and Later; Claude's own idea with the hunch it rests on; what we checked; the money check (four numbers up front, the other assumptions one tap away); and the marketing terms for those who want them.
 7. **This week** (`/report/[slug]/this-week`). The calendar, rival alerts with their odds, captions ready to post and the sign for the counter.
-8. **Where to open** (`/where/[concept]`). Neighborhoods compared for the idea: the best fit, the sliders beside the map they recolor, the ranked cards (two to a row on a laptop), and every number behind "See all the numbers".
+8. **Where to open** (`/where/[concept]`). Neighborhoods compared for the idea: the best fit, the sliders beside the map they recolor, the ranked cards (two to a row on a laptop), and every number behind "See all the numbers". The neighborhoods can be scanned again live (`/where/live`), and a neighborhood without a report offers "Run a full report here".
 9. **How it works** (`/how-it-works`). The steps, how the evidence is graded and what a dip's odds mean, the method notes, the sources with their fetch dates, and the estimated cost of a run.
 
 **The design system.** `DESIGN.md` at the repo root is the single source of truth for tokens, components, motion and voice. `/design-system` shows every token and every component in every state.

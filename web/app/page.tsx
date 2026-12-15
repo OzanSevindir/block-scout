@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { dayLabel } from "@/lib/format";
-import { defaultSlug, getReport, getWhere, whereFor } from "@/lib/samples";
+import { defaultSlug, getLiveCosts, getReport, getWhere, whereFor } from "@/lib/samples";
 import { AppShell } from "@/components/core/app-shell";
 import { Figures } from "@/components/core/figures";
 import { ReasonCard } from "@/components/core/reason-card";
@@ -29,6 +29,7 @@ export default async function Home() {
   if (!slug || !report) notFound();
   const concept = await whereFor(slug);
   const where = concept ? await getWhere(concept) : null;
+  const costs = await getLiveCosts();
   const base = `/report/${slug}`;
   const areas = [report.area, ...(where?.neighborhoods.map((n) => n.name).filter((n) => n !== report.area && n.length <= 14) ?? [])].slice(0, 2);
   const asks = [
@@ -122,7 +123,7 @@ export default async function Home() {
           </div>
           <div className="order-3 min-w-0 lg:mt-6">
             <div className="ruled pt-5">
-              <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} />
+              <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} costs={costs} sampleHref={base} />
             </div>
           </div>
           </div>

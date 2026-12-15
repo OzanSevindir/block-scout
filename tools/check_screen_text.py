@@ -57,7 +57,8 @@ JARGON = [
 # A word from the list that may stand where it stands. Each needs its reason, and the words that must be near it.
 PLAIN_HERE = {
     "mean": ("as a verb (\"what a dip's odds mean\")", r"\b(odds|it|they|what|does|do|not)\s+mean\b"),
-    "api": ("the owner's own label for the receipt: \"Estimated cost per run at API prices\"", r"at API prices"),
+    "api": ("the owner's own label for the receipt: \"Estimated cost per run at API prices\"; and \"API key\", each service's own name "
+            "for what the keys dialog asks the owner to paste", r"at API prices|API key"),
     "token": ("the cost receipt explains the word where it uses it", r"A token is a small piece of text"),
     "tokens": ("the cost receipt's column heads, explained under the table", r"(in tokens|Tokens are estimated)"),
     "median": ("the City's own name for the figure, explained in the notes (\"half the residents are younger\")", r"median age"),

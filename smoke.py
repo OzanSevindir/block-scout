@@ -14,9 +14,12 @@ from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
 
+import keys  # noqa: E402
 import llm  # noqa: E402
 import offline  # noqa: E402
 import tavily_tools  # noqa: E402
+
+keys.activate(keys.Keys.from_env()).__enter__()      # a local script: the run is the whole process
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(level=logging.WARNING, format="  [%(name)s] %(levelname)s %(message)s")

@@ -83,6 +83,34 @@ Turn **Demo mode** off for the first run. Demo mode replays the latest saved run
 python block_scout.py "bubble tea" "University District"
 ```
 
+The command line reads its keys from `.env` once, at start (`keys.Keys.from_env()`); the engine itself never reads a key from the environment. Every run is handed a `keys.Keys` object, and `keys.activate()` gives it to `serp`, `tavily_tools` and `llm` for the length of the run.
+
+## Live API
+
+`api/` runs a live report or a live neighborhood scan with the visitor's own keys. The web app on Vercel stays a static site with the samples; the API is its own Docker container (a Hugging Face Space in R7), because a full live report can run longer than Vercel's 5-minute limit.
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/health` | Is it up and live, and what a run uses. Also wakes a sleeping server. |
+| `POST /api/keys/check` | The cheapest check of each key: Anthropic lists one model, Tavily reads its usage, SerpApi reads its account. All free. |
+| `POST /api/report` | `{concept, area}`: a live report, streamed as Server-Sent Events. |
+| `POST /api/where` | `{concept, neighborhoods}`: a live neighborhood scan, streamed the same way. |
+
+- **Keys** travel in the `X-Anthropic-Key`, `X-Tavily-Key` and `X-SerpApi-Key` headers. They are never stored, logged, cached or echoed: each run is its own worker process (`api/worker.py`) that gets them on stdin, its files live in a temporary folder deleted when the run ends however it ends, and every cache write, run file, log line and streamed line is scrubbed of them. The access log is the server's own line (method, path, status, time).
+- **The stream** sends `plan` (the search plan, before any paid call), `step` (a step has started), then one `result` (the `ReportView` or `WhereView`) or one `error` (`{code, message, service}`: invalid key, out of credits, rate limited, no shops found, timeout, busy). A heartbeat comment goes out every 15 seconds.
+- **Search budget** (`budget.py`, pure): a live report must fit in 45 SerpApi searches, because the free plan allows 50 an hour. The plan counts each stage at its most (65), drops busy hours for the shops we do not read (51), then the third page of Google reviews (45), and prints itself (`python budget.py`). The run's cap is the plan's total. Before any paid call the API reads the visitor's SerpApi account and stops with the numbers when the month or the hour cannot cover it: "This report needs about 45 searches; your SerpApi account has 31 left this hour." A scan of 8 neighborhoods plans 8 to 16 searches and one Claude call.
+- **Safety:** CORS allows only `BLOCKSCOUT_SITE_ORIGINS` (comma-separated) and localhost, and any other origin is refused before anything runs. One run at a time per client, two in all (`BLOCKSCOUT_MAX_RUNS`). A report is stopped after 20 minutes, a scan after 8. A live run always calls Claude with the visitor's key: the server refuses to start in any other mode.
+- **Fakes:** `BLOCKSCOUT_FAKE_CLIENTS=1` answers every run and key check from `api/fakes.py` (made-up shops and reviews), for checking a built server. `/api/health` says so.
+
+```powershell
+pip install -r api/requirements.txt
+uvicorn --factory api.app:create_app --no-access-log --port 8000
+docker build -f api/Dockerfile -t block-scout-api .
+docker run --rm -p 7860:7860 -e BLOCKSCOUT_SITE_ORIGINS=https://your-site.example block-scout-api
+```
+
+The web app reads the API's address from `NEXT_PUBLIC_API_URL` at build time. With none set, "Run a live report" and the other live buttons say live runs are off and point to the samples.
+
 ## Fair evidence
 
 The engine has two halves. `collect` is everything that needs the network (shops, reviews, menus, Claude's review tags). `analyze.analyze(run)` turns those saved stages into signals in plain Python, so a saved run can be re-scored with no API calls:
@@ -179,7 +207,7 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 
 ## Offline mode
 
-`BLOCKSCOUT_OFFLINE=1` stops every engine call to SerpApi, Tavily and Anthropic: the call raises `OfflineError` instead of leaving the machine. Cached responses and saved runs still load. With no API key configured the guard is on by default, so a fresh clone cannot call out; `BLOCKSCOUT_OFFLINE=0` turns it off.
+`BLOCKSCOUT_OFFLINE=1` stops every engine call to SerpApi, Tavily and Anthropic: the call raises `OfflineError` instead of leaving the machine. Cached responses and saved runs still load. When the run under way has no key at all the guard is on by default, so a fresh clone cannot call out; `BLOCKSCOUT_OFFLINE=0` turns it off. Even then, a service whose key the run was not given is never called.
 
 ## Public sample
 

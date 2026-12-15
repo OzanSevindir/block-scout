@@ -1,4 +1,7 @@
-"""JSON file cache: cache/{namespace}/{key}.json. Entries expire after 24 h unless ttl says otherwise."""
+"""JSON file cache: cache/{namespace}/{key}.json. Entries expire after 24 h unless ttl says otherwise.
+
+CACHE_ROOT is read on every call, so a live API run points it at its own temporary folder. Every write is
+scrubbed of the run's keys first (keys.scrub): a key never reaches a cache file, whatever a response held."""
 from __future__ import annotations
 
 import hashlib
@@ -6,6 +9,8 @@ import json
 import os
 import tempfile
 import time
+
+import keys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_ROOT = os.path.join(ROOT, "cache")
@@ -39,8 +44,9 @@ def write(namespace: str, key: str, data) -> None:
     os.makedirs(os.path.dirname(p), exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p), suffix=".tmp")
     try:
+        text = keys.scrub(json.dumps(data, ensure_ascii=False, indent=1))
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=1)
+            f.write(text)
         os.replace(tmp, p)
     except OSError:
         if os.path.exists(tmp):

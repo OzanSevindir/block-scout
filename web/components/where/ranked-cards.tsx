@@ -3,7 +3,7 @@
 // The ranking as cards: one per ranked neighborhood, two to a row from a laptop up and one to a row on a
 // phone. Each says its rank, how it does on the three groups, how sure we are, its take and how steady its
 // place is. Neighborhoods without enough data stay on the page in one quieter list, each with the reason.
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import type { WeightGroup, WhereNeighborhood } from "@/lib/where";
@@ -120,6 +120,7 @@ export function RankedCards({
   bestFit,
   onSelect,
   reportHref,
+  runHere,
   weightsMoved = false,
   className,
   status = "ready",
@@ -133,6 +134,8 @@ export function RankedCards({
   bestFit?: string | null;
   onSelect?: (name: string) => void;
   reportHref?: (slug: string) => string;
+  /** For a neighborhood with no report: the way to run one (a live run on the visitor's own keys). */
+  runHere?: (n: WhereNeighborhood) => ReactNode;
   /** True when the sliders are off their defaults: the takes were written for equal weights, and the list says so. */
   weightsMoved?: boolean;
   className?: string;
@@ -219,6 +222,8 @@ export function RankedCards({
                       Read the full report
                       <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
                     </Link>
+                  ) : runHere ? (
+                    runHere(n)
                   ) : null}
                 </div>
               </Sheet>
@@ -237,13 +242,14 @@ export function RankedCards({
                 {selected === n.name ? <p className="text-small font-medium text-cobalt">Outlined on the map</p> : null}
                 <p className="text-small">{n.not_enough_data.join(" ")}</p>
                 <p className="mt-1.5 max-w-[60ch]">{n.take}</p>
+                {!n.full_report_slug && runHere ? runHere(n) : null}
               </li>
             ))}
           </ul>
         </Sheet>
       ) : null}
       {/* said once for the whole list, not on every card */}
-      {reportHref && neighborhoods.some((n) => !n.full_report_slug) ? (
+      {reportHref && !runHere && neighborhoods.some((n) => !n.full_report_slug) ? (
         <p className="mt-4 text-ink-muted">A full report for a neighborhood without a link needs a live run.</p>
       ) : null}
     </div>

@@ -40,6 +40,7 @@ import cache
 import checks
 import enrich
 import facts
+import keys as keyring
 import llm
 import offline
 import plays
@@ -201,8 +202,9 @@ def keep_deep_set_in_area(universe: list[dict], area: str | None = None) -> None
         p["deep"] = id(p) in deep
 
 
-def competitors(concept: str, area: str, refresh: bool = False) -> dict:
-    """Universe (Google + Yelp + Yelp-only), deep set, press mentions, coming-soon rivals, trend results."""
+def competitors(concept: str, area: str, refresh: bool = False, rating_lookups: int | None = None) -> dict:
+    """Universe (Google + Yelp + Yelp-only), deep set, press mentions, coming-soon rivals, trend results.
+    rating_lookups: at most this many lookups for unrated shops (a live run's search plan sets it)."""
     queries = {
         "best": (f"best {concept} in {area} Seattle", {"search_depth": "advanced", "max_results": 10}),
         "openings": (f"new {concept} opening {area} Seattle", {"topic": "news", "time_range": "year", "max_results": 10}),
@@ -213,7 +215,7 @@ def competitors(concept: str, area: str, refresh: bool = False) -> dict:
         f_q = {k: pool.submit(tv.search_cached, q, refresh, **kw) for k, (q, kw) in queries.items()}
         universe = f_uni.result()
         res = {k: f.result() for k, f in f_q.items()}
-    rated_by_lookup = enrich.fill_ratings(universe, refresh)     # shops the map search listed without a rating
+    rated_by_lookup = enrich.fill_ratings(universe, refresh, rating_lookups)     # shops the map listed without a rating
     keep_deep_set_in_area(universe, area)
 
     variants = {id(p): name_variants(p, concept) for p in universe}
@@ -338,9 +340,9 @@ def menu_prices(place: dict, concept: str, refresh: bool = False) -> dict:
     return out
 
 
-def _profile(place: dict, concept: str, themes: list[str], refresh: bool) -> dict:
+def _profile(place: dict, concept: str, themes: list[str], refresh: bool, pages: int | None = None) -> dict:
     with ThreadPoolExecutor(max_workers=2) as pool:
-        f_rev = pool.submit(reviews.deep_dive, place, themes, refresh)
+        f_rev = pool.submit(reviews.deep_dive, place, themes, refresh, pages)
         f_menu = pool.submit(menu_prices, place, concept, refresh)
         rev = f_rev.result()
         try:
@@ -353,10 +355,12 @@ def _profile(place: dict, concept: str, themes: list[str], refresh: bool) -> dic
     return {**rev, "menu": menu}
 
 
-def profiles(universe: list[dict], concept: str, themes: list[str], refresh: bool = False) -> list[dict]:
+def profiles(universe: list[dict], concept: str, themes: list[str], refresh: bool = False,
+             pages: int | None = None) -> list[dict]:
+    """pages: pages of Google reviews per shop (settings.GOOGLE_REVIEW_PAGES unless a live run's plan sets it)."""
     deep = sorted((p for p in universe if p.get("deep") and p.get("data_id")), key=lambda p: -(p.get("review_count") or 0))
     with ThreadPoolExecutor(max_workers=max(len(deep), 1)) as pool:
-        return list(pool.map(lambda p: _profile(p, concept, themes, refresh), deep))
+        return list(pool.map(lambda p: _profile(p, concept, themes, refresh, pages), deep))
 
 
 # ---------- C. signals: analyze.py (pure Python, no network) ----------
@@ -1195,11 +1199,13 @@ def collect(concept: str, area: str, refresh: bool = False):
         yield name, source, data
 
 
-def collect_extras(universe: list[dict], today: date, refresh: bool = False, retry_missing_summary: bool = True):
+def collect_extras(universe: list[dict], today: date, refresh: bool = False, retry_missing_summary: bool = True,
+                   busy_read_only: bool = False):
     """Busy hours and listings (SerpApi) and new business licenses (Seattle open data), as two stages.
-    A source that is down leaves its stage out with the reason; the offline guard is never swallowed."""
+    A source that is down leaves its stage out with the reason; the offline guard is never swallowed.
+    busy_read_only: busy hours for the shops we read only (a live run's search plan sets it)."""
     for name, source, fetch in (("places", enrich.SRC_PLACES,
-                                 lambda: enrich.place_details(universe, refresh, retry_missing_summary)),
+                                 lambda: enrich.place_details(universe, refresh, retry_missing_summary, busy_read_only)),
                                 ("licenses", enrich.SRC_LICENSES, lambda: enrich.business_licenses(universe, today, refresh))):
         try:
             yield name, source, fetch()
@@ -1229,21 +1235,35 @@ def progress_path(concept: str, area: str) -> str:
 
 
 def _save(path: str, run: dict) -> None:
+    """Write a run file, scrubbed of the run's keys: whatever an error message held, no key reaches the file."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
+    text = keyring.scrub(json.dumps(run, ensure_ascii=False, indent=1, default=str))
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(run, f, ensure_ascii=False, indent=1, default=str)
+        f.write(text)
     os.replace(tmp, path)
 
 
-def scout(concept: str, area: str, refresh: bool = False, fresh: bool = False, until: str | None = None):
+def scout(concept: str, area: str, refresh: bool = False, fresh: bool = False, until: str | None = None,
+          keys: keyring.Keys | None = None, plan: dict | None = None):
     """Generator: yields stage events as each part lands, then {"type": "done", "run_path"}.
+
+    keys: the run's API keys, handed to serp, tavily_tools and llm for the length of the run and taken back
+    after; None keeps whatever is active (the command line activates its .env keys once, in main()).
+    plan: a live run's search plan (budget.report_plan): its total caps the run's live searches, and its
+    settings (review pages, rating lookups, busy hours for the shops we read only) go to the collectors.
 
     With the handoff backend a stage that needs Claude stops the run cleanly: the stages finished so far are
     saved to progress_path(), a {"type": "waiting", "requests": [...]} event lists every request file, and the
     next call picks up from the saved stages (fresh=True starts over). until=<stage> stops after that stage."""
+    with keyring.activate(keys):
+        yield from _scout(concept, area, refresh, fresh, until, plan)
+
+
+def _scout(concept: str, area: str, refresh: bool, fresh: bool, until: str | None, plan: dict | None):
     t0 = time.time()
-    serp.start_run()
+    knobs = (plan or {}).get("settings") or {}
+    serp.start_run(cap=plan["total"], min_left=0) if plan else serp.start_run()
     tv.start_run()
     handoff = llm.backend() == "handoff"
     ppath = progress_path(concept, area)
@@ -1256,7 +1276,7 @@ def scout(concept: str, area: str, refresh: bool = False, fresh: bool = False, u
         run = {"concept": concept, "area": area, "as_of": date.today().isoformat(),
                "started_at": datetime.now().isoformat(timespec="seconds"), "stages": {}, "timings": {},
                "usage_log": [], "live_calls": {"seconds": 0.0, "serpapi_live": 0, "tavily_live": 0, "tavily_credits": 0},
-               "meta": {"llm_backend": llm.backend()}}
+               "meta": {"llm_backend": llm.backend(), **({"search_plan": plan} if plan else {})}}
     today = date.fromisoformat(run["as_of"])          # one snapshot date, even when a run is picked up later
     events: list[dict] = []
 
@@ -1299,13 +1319,14 @@ def scout(concept: str, area: str, refresh: bool = False, fresh: bool = False, u
         return run_it
 
     try:
-        comp = do("competitors", SRC_A, lambda: competitors(concept, area, refresh))
+        comp = do("competitors", SRC_A, lambda: competitors(concept, area, refresh, knobs.get("rating_lookups")))
         yield from _drain(events)
         themes = run.setdefault("themes", reviews.themes_for(concept))
-        profs = do("profiles", SRC_B, lambda: profiles(comp["universe"], concept, themes, refresh))
+        profs = do("profiles", SRC_B, lambda: profiles(comp["universe"], concept, themes, refresh, knobs.get("google_review_pages")))
         yield from _drain(events)
         if "places" not in run["stages"] and "signals" not in run["stages"]:
-            for name, source, data in collect_extras(comp["universe"], today, refresh):
+            for name, source, data in collect_extras(comp["universe"], today, refresh,
+                                                     busy_read_only=bool(knobs.get("busy_hours_read_only"))):
                 do(name, source, lambda data=data: data)
             yield from _drain(events)
 
@@ -1962,5 +1983,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.exit(main())
+    keyring.load_local_env()               # local development only: .env's settings and keys
+    with keyring.activate(keyring.Keys.from_env()):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.exit(main())

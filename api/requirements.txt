@@ -1,0 +1,7 @@
+# The live API's image (api/Dockerfile). The engine's own needs plus the web server; no Streamlit, no dotenv.
+anthropic==2.20.0
+tavily-python==0.8.5
+requests==2.34.2
+pydantic==2.14.4
+fastapi==0.168.1
+uvicorn==0.56.0

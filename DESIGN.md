@@ -384,6 +384,22 @@ what went wrong, that nothing was lost, and offers "Try again".
   **NeighborhoodMap** (shapes in the sequential scale, hatched when unranked, a cobalt outline on the pick),
   **CompareTable** (sortable, first column pinned, unknown sinks), **RankStability** (ten marks and a sentence).
 
+### Live runs
+
+Added with live runs (R6). Same rules as above.
+
+- **KeysDialog**: the native `<dialog>` opened with `showModal()` (the page behind is inert, Tab stays inside,
+  Escape closes it), one sheet with the overlay shadow. The run in one line, the cost note on a sunk panel
+  (figures in `.num`), three password fields in mono with "Where to find it", the privacy line, then one filled
+  button (Start), "Test keys" and the text button "Forget my keys". A key check is a word and an icon (check,
+  cross, question mark), never colour alone.
+- **LiveStart**: the button that opens it (secondary look, or a text link with an arrow). Without a live server it
+  says so in place, on a sunk panel, with "See the sample instead".
+- **LiveBuild, FriendlyFailure**: the ProgressStory of a live run, with "Waking the server, about a minute" as its
+  first step when the server was asleep. A failure is an ErrorState in the sheet: its title in words, the
+  server's own sentence, "See the sample instead" as the filled button, then "Check your keys" or "Try again".
+  An interrupted run says so and never sends itself again.
+
 ### Screen pieces
 
 Added with the nine screens (R4). They follow the same rules as the library above.

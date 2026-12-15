@@ -23,7 +23,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import make_sample  # noqa: E402
 import sample_safety as safety  # noqa: E402
 
-SAMPLES = sorted(glob.glob(os.path.join(ROOT, "samples", "*.json")))
+COSTS = os.path.join(ROOT, "samples", "live.costs.json")      # what a live run uses: numbers, not a sample of a run
+SAMPLES = sorted(p for p in glob.glob(os.path.join(ROOT, "samples", "*.json")) if p != COSTS)
 DEMO = os.path.join(ROOT, "samples", "bubble-tea-university-district.json")
 
 
@@ -61,6 +62,15 @@ class CommittedSamplesTest(unittest.TestCase):
         for path in SAMPLES:
             with self.subTest(sample=os.path.basename(path)):
                 self.assertEqual(safety.problems(load(path)), [])
+
+    def test_the_live_cost_note_holds_only_its_numbers(self):
+        if not os.path.exists(COSTS):
+            self.skipTest("no cost note")
+        note = load(COSTS)
+        allowed = {"note", "from_sample", "report_searches_max", "report_tavily_credits_max", "where_searches_least",
+                   "where_searches_most", "where_claude_calls", "claude_usd_low", "claude_usd_high", "claude_receipt_usd"}
+        self.assertLessEqual(set(note), allowed)
+        self.assertTrue(all(isinstance(v, (int, float)) for k, v in note.items() if k not in ("note", "from_sample")))
 
     def test_demo_sample_header(self):
         doc = load(DEMO)

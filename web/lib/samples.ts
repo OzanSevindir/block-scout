@@ -3,6 +3,7 @@
 // it feeds are prerendered at build time.
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import type { LiveCosts } from "@/lib/live";
 import type { ReportView } from "@/lib/report";
 import type { WhereView } from "@/lib/where";
 
@@ -46,6 +47,12 @@ export async function getReport(slug: string): Promise<ReportView | null> {
 
 export async function getWhere(concept: string): Promise<WhereView | null> {
   return (await read(`${concept}${WHERE}`)) as WhereView | null;
+}
+
+/** What a live run uses, for the keys dialog: written by tools/export_report.py from the search plan and the
+ *  sample's cost receipt. Null when the file is missing. */
+export async function getLiveCosts(): Promise<LiveCosts | null> {
+  return (await read("live.costs.json")) as LiveCosts | null;
 }
 
 /** The sample the home page and "How it works" point at: the first shipped report. */
