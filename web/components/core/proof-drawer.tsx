@@ -60,14 +60,17 @@ export function Disclosure({
   children,
   defaultOpen = false,
   className,
+  id,
 }: {
   label: ReactNode;
   children: ReactNode;
   defaultOpen?: boolean;
   className?: string;
+  /** A name a link can point at: a link to #id opens the drawer (components/core/open-on-hash.tsx). */
+  id?: string;
 }) {
   return (
-    <details open={defaultOpen} className={cx("group ruled min-w-0", className)}>
+    <details id={id} open={defaultOpen} className={cx("group ruled min-w-0", className)}>
       <summary className="flex min-h-11 cursor-pointer scroll-mb-24 list-none items-center justify-between gap-3 py-2 font-medium lg:scroll-mb-0 [&::-webkit-details-marker]:hidden">
         <span className="link">{label}</span>
         <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-ink-muted transition-transform duration-(--duration-base) ease-expo group-open:rotate-180" />
@@ -117,14 +120,16 @@ export function ProofDrawer({
   status = "ready",
   onRetry,
   className,
+  id,
 }: {
   proof: Proof | null;
   label?: string;
   defaultOpen?: boolean;
   className?: string;
+  id?: string;
 } & StateProps) {
   return (
-    <Disclosure label={label} defaultOpen={defaultOpen} className={className}>
+    <Disclosure label={label} defaultOpen={defaultOpen} className={className} id={id}>
         {status === "loading" ? (
           <SkeletonBlock lines={3} label="the proof" />
         ) : status === "error" ? (

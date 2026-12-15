@@ -1,34 +1,17 @@
 // What costs stars: for each topic, how many fewer stars a complaint goes with, drawn as a bar with
 // its likely range. The words say "goes with", never "causes".
-import { CircleAlert, CircleDashed, Equal, Minus, type LucideIcon } from "lucide-react";
 import type { StakeLine, StarsAtStake as Stakes } from "@/lib/report";
 import { cx, oneDecimal, sentenceCase } from "@/lib/format";
 import { HowSureChip } from "@/components/core/how-sure-chip";
 import { ProofDrawer } from "@/components/core/proof-drawer";
 import { EmptyState, Sheet, stateView, type StateProps } from "@/components/core/states";
+import { SIGNALS, StatusChip } from "@/components/core/status";
 
 type Code = StakeLine["group"];
 
-const GROUP: Record<Code, { icon: LucideIcon; color: string; bg: string; border: string }> = {
-  win_here: { icon: CircleAlert, color: "var(--stake-win)", bg: "var(--stake-win-bg)", border: "transparent" },
-  must_match: { icon: Equal, color: "var(--stake-match)", bg: "var(--stake-match-bg)", border: "transparent" },
-  low_stakes: { icon: Minus, color: "var(--stake-low)", bg: "var(--stake-low-bg)", border: "transparent" },
-  // in no group: the likely range of the loss reaches zero
-  no_clear_link: { icon: CircleDashed, color: "var(--ink-muted)", bg: "transparent", border: "var(--rule-control)" },
-};
-
+/** A topic's group as a status chip. Win here is good news for a new shop: it is where to stand out. */
 export function StakeTag({ group, label }: { group: Code; label: string }) {
-  const g = GROUP[group];
-  const Icon = g.icon;
-  return (
-    <span
-      className={cx("inline-flex min-h-7 w-fit items-center gap-1.5 rounded-control border px-2 py-1 text-small font-medium", group === "no_clear_link" && "border-dashed")}
-      style={{ color: g.color, background: g.bg, borderColor: g.border }}
-    >
-      <Icon aria-hidden="true" className="size-3.5" strokeWidth={2} />
-      {label}
-    </span>
-  );
+  return <StatusChip signal={SIGNALS.stakes[group]}>{label}</StatusChip>;
 }
 
 /** One bar per topic: the bar ends at the estimate, the bracket spans the likely range. */
@@ -75,7 +58,7 @@ export function StarsAtStake({ stakes, status = "ready", onRetry }: { stakes: St
               <div className="mt-3 grid grid-cols-[1fr_auto] items-center gap-x-4">
                 <div className="relative h-6" aria-hidden="true">
                   <span className="absolute inset-y-0 left-0 w-px bg-rule-control" />
-                  <span className={cx("settle absolute top-1.5 left-0 h-3 rounded-[2px]", unclear ? "hatch bg-chart-rest" : "bg-ink")} style={{ width: at(l.stars_lost) }} />
+                  <span className={cx("settle absolute top-1.5 left-0 h-3 rounded-mark", unclear ? "hatch bg-chart-rest" : "bg-ink")} style={{ width: at(l.stars_lost) }} />
                   {/* the likely range: a bracket from low to high */}
                   <span className="absolute top-1/2 h-px bg-ink" style={{ left: at(l.range.low), width: `calc(${at(l.range.high)} - ${at(l.range.low)})` }} />
                   {l.range.low >= 0 ? <span className="absolute top-0.5 bottom-0.5 w-px bg-ink" style={{ left: at(l.range.low) }} /> : null}
@@ -135,7 +118,7 @@ export function StakesGroups({
       {headingless ? null : <h3 className="text-h3">Which complaints cost stars?</h3>}
       <div className={cx("grid gap-x-8 lg:grid-cols-3", !headingless && "mt-4")}>
         {stakes.groups.map((g) => (
-          <section key={g.group} aria-label={g.label} className="ruled min-w-0 py-4">
+          <div key={g.group} role="group" aria-label={g.label} className="ruled min-w-0 py-4">
             <StakeTag group={g.group} label={g.label} />
             <p className="mt-2 text-ink-muted">{g.meaning}</p>
             {g.topics.length === 0 ? (
@@ -156,7 +139,7 @@ export function StakesGroups({
                 ))}
               </ul>
             )}
-          </section>
+          </div>
         ))}
       </div>
       {/* in no group: one muted line each, never a card */}

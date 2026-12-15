@@ -6,7 +6,7 @@ import { ISSUES_URL } from "@/lib/site";
 
 export function BetaTag({ className }: { className?: string }) {
   return (
-    <span className={cx("inline-flex shrink-0 items-center rounded-sm border border-rule-strong px-1.5 text-small leading-5 font-medium text-ink-muted", className)}>
+    <span className={cx("inline-flex shrink-0 items-center rounded-chip border border-rule-strong px-1.5 text-small leading-5 font-medium text-ink-muted", className)}>
       Beta
     </span>
   );

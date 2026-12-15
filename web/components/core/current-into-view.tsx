@@ -1,7 +1,7 @@
 "use client";
 
-// On a phone the menu scrolls sideways. This brings the current screen's link to the left edge once, so the
-// owner always sees where they are and no label is cut mid-word, and fades whichever edge has more to scroll.
+// On a phone the report bar scrolls sideways. This brings the current screen's link wholly into view once, so the
+// owner always sees where they are, and fades whichever edge has more to scroll.
 import { useEffect, useRef } from "react";
 
 const FADE = "2.5rem";
@@ -20,13 +20,13 @@ export function CurrentIntoView() {
     };
     const here = nav.querySelector<HTMLElement>('[aria-current="page"]')?.closest("li");
     if (here && nav.scrollWidth > nav.clientWidth) {
-      // where each item starts, in the menu's own scroll coordinates
-      const edge = nav.getBoundingClientRect().left - nav.scrollLeft;
-      const starts = Array.from(nav.querySelectorAll("li")).map((li) => li.getBoundingClientRect().left - edge);
-      const want = here.getBoundingClientRect().left - edge;
+      // bring the current screen wholly into view, clear of the fade at either edge, moving the bar as little as that takes
+      const pad = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2.5;
+      const box = nav.getBoundingClientRect();
+      const item = here.getBoundingClientRect();
       const most = nav.scrollWidth - nav.clientWidth;
-      // an item near the end cannot reach the left edge: start instead at the last item that can, so none is cut
-      nav.scrollLeft = want <= most ? want : Math.max(0, ...starts.filter((s) => s <= most));
+      if (item.right > box.right - pad) nav.scrollLeft = Math.min(most, nav.scrollLeft + item.right - (box.right - pad));
+      else if (item.left < box.left + pad && nav.scrollLeft > 0) nav.scrollLeft = Math.max(0, nav.scrollLeft - (box.left + pad - item.left));
     }
     fade();
     nav.addEventListener("scroll", fade, { passive: true });

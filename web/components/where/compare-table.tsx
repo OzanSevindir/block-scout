@@ -137,7 +137,7 @@ export function CompareTable({
         ref={scroller}
         className={cx("relative mt-4 overflow-x-auto", more && "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]")}
         tabIndex={0}
-        role="region"
+        role="group"
         aria-label="Neighborhood comparison, scrolls sideways"
       >
         <table className="w-full min-w-[42rem] border-collapse text-left">

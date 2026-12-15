@@ -9,11 +9,11 @@ import type { Ranked } from "@/lib/rank";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 import { boxAspect, MapPanel, shapesBox, type MapShape } from "@/components/market/map-panel";
 
-/** A ranked neighborhood's total -> step 1 to 6, spread between the lowest and highest totals. */
+/** A ranked neighborhood's total -> step 1 to 5 of the map scale, spread between the lowest and highest totals. */
 export function scoreSteps(ranking: Ranked[]): Map<string, number> {
   const totals = ranking.map((r) => r.total);
   const lo = Math.min(...totals), hi = Math.max(...totals);
-  return new Map(ranking.map((r) => [r.name, hi === lo ? 4 : 1 + Math.round(((r.total - lo) / (hi - lo)) * 5)]));
+  return new Map(ranking.map((r) => [r.name, hi === lo ? 3 : 1 + Math.round(((r.total - lo) / (hi - lo)) * 4)]));
 }
 
 export function NeighborhoodMap({
@@ -68,19 +68,19 @@ export function NeighborhoodMap({
         <ul className="grid min-w-0 flex-[1_1_14rem] gap-y-2 text-small text-ink-muted">
           <li className="flex items-center gap-2 whitespace-nowrap">
             Lower score
-            <span aria-hidden="true" className="inline-flex gap-[3px]">
-              {[1, 2, 3, 4, 5, 6].map((s) => (
-                <span key={s} className="h-3.5 w-5 rounded-[2px] shadow-[inset_0_0_0_1px_var(--rule-control)]" style={{ background: `var(--seq-${s})` }} />
+            <span aria-hidden="true" className="inline-flex gap-0.5">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <span key={s} className="h-3.5 w-5 rounded-mark edge-in" style={{ background: `var(--map-${s})` }} />
               ))}
             </span>
             Higher score
           </li>
           <li className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-[2px] border border-rule-control bg-[repeating-linear-gradient(45deg,transparent_0_3px,var(--rule-control)_3px_4px)]" />
+            <span aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-mark border border-rule-control bg-[repeating-linear-gradient(45deg,transparent_0_3px,var(--rule-control)_3px_4px)]" />
             Not enough data to rank
           </li>
           <li className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-[2px] border-2 border-cobalt" />
+            <span aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-mark border-2 border-cobalt" />
             Outlined: the one selected
           </li>
         </ul>

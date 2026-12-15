@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { cx, dayLabel, placeName } from "@/lib/format";
 import { CurrentIntoView } from "@/components/core/current-into-view";
 import { Skeleton, type StateProps } from "@/components/core/states";
+import { SIGNALS } from "@/components/core/status";
 
 export type Screen = {
   id: string;
@@ -32,36 +33,40 @@ export function reportScreens(slug: string, whereConcept: string | null): Screen
   ];
 }
 
-/** A report's own menu: its screens, under the site header. The current screen is marked by weight and an ink
- *  rule, and named to a screen reader. */
+/** A report's own menu: its screens, in a bar that stays at the top of the window while the page scrolls under
+ *  it. The current screen is marked by weight and a cobalt rule, and named to a screen reader. On a phone the bar
+ *  scrolls sideways, fades at the edge that has more, and keeps the current screen in view (CurrentIntoView). */
 export function ReportBar({
   current,
   screens,
   label = "Report",
+  sticky = true,
   status = "ready",
 }: {
   current?: string | null;
   screens: readonly Screen[];
   /** What the menu is, for a screen reader. */
   label?: string;
+  /** False where the bar is a specimen and must stay in its place (the design system). */
+  sticky?: boolean;
 } & StateProps) {
   return (
-    <div className="border-b border-rule bg-paper">
+    <div className={cx("border-b border-border bg-page", sticky && "sticky top-0 z-30")}>
       <nav aria-label={label} className="wrap overflow-x-auto">
         <CurrentIntoView />
         {status === "loading" ? (
-          <div className="flex min-h-11 items-center gap-6" role="status">
+          <div className="flex min-h-12 items-center gap-6" role="status">
             <span className="sr-only">Loading the menu</span>
             {["w-16", "w-24", "w-20", "w-14"].map((w) => (
               <Skeleton key={w} className={`h-4 ${w}`} />
             ))}
           </div>
         ) : status === "empty" || status === "error" || screens.length === 0 ? (
-          <p className="flex min-h-11 items-center text-ink-muted">
+          <p className="flex min-h-12 items-center text-muted">
             {status === "error" ? "The menu did not load. Reload the page." : "Start a report to see its screens."}
           </p>
         ) : (
-          <ul className="-ml-2.5 flex w-max gap-x-1 pr-8 lg:pr-0">
+          <ul className="-ml-3 flex w-max gap-x-1 pr-8 lg:pr-0">
             {screens.map((s) => {
               const here = s.id === current;
               return (
@@ -70,8 +75,8 @@ export function ReportBar({
                     href={s.href}
                     aria-current={here ? "page" : undefined}
                     className={cx(
-                      "flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2",
-                      here ? "border-ink font-medium text-ink" : "border-transparent text-ink-muted hover:text-ink active:border-rule-strong active:text-ink",
+                      "flex min-h-12 items-center border-b-2 px-3 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2",
+                      here ? "border-cobalt font-medium text-strong" : "border-transparent text-muted hover:text-strong active:text-strong",
                     )}
                   >
                     {s.label}
@@ -95,8 +100,11 @@ export function SampleBanner({
   kind = "sample",
   snapshotDate,
   disclaimer,
+  label = "About this report",
   status = "ready",
 }: {
+  /** The note's name, for a screen reader. A page that shows more than one (the design system) names each. */
+  label?: string;
   concept: string;
   area: string;
   /** sample: the shipped sample. live: a report the visitor ran with their own keys, kept in their tab only. */
@@ -107,42 +115,43 @@ export function SampleBanner({
   snapshotDate: string | null;
   disclaimer: string;
 } & StateProps) {
+  const frame = "wrap mt-4";
+  const box = "flex items-start gap-3 rounded-card border border-info-edge bg-info-tint px-4 py-3 text-small";
   if (status === "loading")
     return (
-      <div className="border-b border-rule bg-sunk">
-        <div className="wrap py-3" role="status">
-          <span className="sr-only">Loading the sample note</span>
-          <Skeleton className="h-4 w-3/5 bg-paper" />
-        </div>
+      <div className={frame} role="status">
+        <span className="sr-only">Loading the sample note</span>
+        <Skeleton className="h-11 w-full" />
       </div>
     );
+  const Icon = SIGNALS.sample.icon;
   return (
-    <aside aria-label="About this report" className="border-b border-rule bg-sunk">
-      <p className="wrap py-3 text-small">
-        {status === "error" ? (
-          <span>We could not tell which report this is. Reload the page before you rely on it.</span>
-        ) : status === "empty" ? (
-          <span>No report is open. Start one from the home page.</span>
-        ) : (
-          <>
-            <span className="font-medium">
-              {title ?? (kind === "live" ? `Your live report: ${concept} in ${placeName(area)}` : `A sample report: ${concept} in ${placeName(area)}`)}
-              {snapshotDate ? `, as of ${dayLabel(snapshotDate)}` : ""}.
-            </span>{" "}
-            {kind === "live" ? <span className="text-ink-muted">It is kept in this browser tab only. </span> : null}
-            {/* on a phone the fairness line is in the footer of every screen; here it would cost a third line */}
-            <span className="hidden text-ink-muted sm:inline">{disclaimer}</span>
-          </>
-        )}
-      </p>
+    // an Info alert: it says what you are looking at before you read a number
+    <aside aria-label={label} className={frame}>
+      <div className={box}>
+        <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-info" strokeWidth={2} />
+        <p className="min-w-0 text-muted">
+          {status === "error" ? (
+            <span>We could not tell which report this is. Reload the page before you rely on it.</span>
+          ) : status === "empty" ? (
+            <span>No report is open. Start one from the home page.</span>
+          ) : (
+            <>
+              <span className="font-medium text-strong">
+                {title ?? (kind === "live" ? `Your live report: ${concept} in ${placeName(area)}` : `A sample report: ${concept} in ${placeName(area)}`)}
+                {snapshotDate ? `, as of ${dayLabel(snapshotDate)}` : ""}.
+              </span>{" "}
+              {kind === "live" ? <span>It is kept in this browser tab only. </span> : null}
+              {/* on a phone the fairness line is in the footer of every screen; here it would cost a third line */}
+              <span className="hidden sm:inline">{disclaimer}</span>
+            </>
+          )}
+        </p>
+      </div>
     </aside>
   );
 }
 
-/** What a page puts inside the layout's main landmark: a report's bar and banner, the page, and Home's closing
- *  call. The site header, the one main (id "main") and the footer are the root layout's
- *  (components/core/site-header.tsx): Next keeps the page you left in the document, hidden, so a landmark drawn by
- *  a page would be there twice. */
 export function AppShell({
   children,
   current,
@@ -205,8 +214,11 @@ export function PageHead({
   title,
   lead,
   quiet = false,
+  headingAs: Heading = "h1",
   children,
 }: {
+  /** "p" where the head is a specimen on another page, so that page keeps its one first-level heading. */
+  headingAs?: "h1" | "p";
   title: string;
   lead?: ReactNode;
   /** One step smaller: for a screen whose answer, just below, is the largest thing on it. */
@@ -215,7 +227,7 @@ export function PageHead({
 }) {
   return (
     <header className="mb-8 sm:mb-10">
-      <h1 className={cx("max-w-[24ch] [overflow-wrap:anywhere]", quiet ? "text-h1" : "text-h1 sm:text-display")}>{title}</h1>
+      <Heading className={cx("max-w-[24ch] font-display text-strong text-balance [overflow-wrap:anywhere]", quiet ? "text-h1" : "text-h1 sm:text-display")}>{title}</Heading>
       {lead ? <p className="mt-3 max-w-[60ch] text-lead text-ink-muted">{lead}</p> : null}
       {children}
     </header>

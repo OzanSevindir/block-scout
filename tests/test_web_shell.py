@@ -61,5 +61,55 @@ class OneMainTest(unittest.TestCase):
             self.assertNotRegex(read(path), r"<footer[\s>]", f"{os.path.relpath(path, WEB)} draws a footer")
 
 
+class StatusSetTest(unittest.TestCase):
+    """Every signal has one role and one icon, decided in one place (DESIGN.md, Status roles)."""
+
+    STATUS = os.path.join(WEB, "components", "core", "status.tsx")
+    EXPECTED = {
+        "go": ("good", "CircleCheck"), "go_with_twist": ("good", "CircleCheck"), "no_go": ("risk", "CircleX"),
+        "commit": ("good", "Check"), "test": ("info", "FlaskConical"),
+        "win_here": ("good", "Target"), "must_match": ("careful", "Equal"), "low_stakes": ("neutral", "Minus"),
+        "no_clear_link": ("neutral", "CircleHelp"),
+        "steady": ("neutral", "Minus"), "possible_dip": ("careful", "TrendingDown"), "unusual_dip": ("risk", "TrendingDown"),
+        "quiet": ("neutral", "CircleDashed"),
+        "holds": ("good", "Check"), "mixed": ("careful", "Scale"), "doesnt_hold": ("risk", "X"),
+        "pro": ("good", "Heart"), "con": ("risk", "MessageCircle"), "wish": ("info", "Lightbulb"),
+        "idea": ("idea", "Sparkles"), "sample": ("info", "Info"),
+    }
+    DASHED = {"no_clear_link", "quiet"}
+
+    def test_every_signal_has_its_role_and_icon(self):
+        code = read(self.STATUS)
+        found = {k: (role, icon, bool(dashed)) for k, role, icon, dashed in
+                 re.findall(r"^\s+([a-z_]+): \{ role: \"([a-z]+)\", icon: ([A-Za-z]+)(, dashed: true)? \},?$", code, re.M)}
+        self.assertEqual({k: v[:2] for k, v in found.items()}, self.EXPECTED)
+        self.assertEqual({k for k, v in found.items() if v[2]}, self.DASHED)       # a dashed edge: nothing found, or unclear
+
+    def test_the_verdict_words(self):
+        code = read(self.STATUS)
+        for words in ('return "Not yet";', 'return "Yes";', "`Yes, with ${conditions} ${conditions === 1 ? \"condition\" : \"conditions\"}`"):
+            self.assertIn(words, code)
+
+    def test_no_component_decides_a_status_colour_itself(self):
+        """The old per-component tables of status colours are gone: a status is drawn by StatusChip from SIGNALS."""
+        for path in sources():
+            if path == self.STATUS:
+                continue
+            code = read(path)
+            self.assertNotRegex(code, r"var\(--(?:status|stake)-", f"{os.path.relpath(path, WEB)} picks a status colour itself")
+
+    def test_the_chat_answer_reads_without_script(self):
+        """The answer is in the server's HTML: the arrival is the stylesheet's, started by a class set in the head."""
+        chat = read(os.path.join(WEB, "components", "core", "chat-answer.tsx"))
+        self.assertNotIn('"use client"', chat)
+        layout = read(LAYOUT)
+        self.assertIn("chat-first", layout)
+        self.assertIn("bs-chat-seen", layout)
+        self.assertIn('CHAT_SEEN_KEY = "bs-chat-seen"', read(os.path.join(WEB, "components", "core", "chat-arrival.tsx")))
+        css = read(os.path.join(WEB, "app", "globals.css"))
+        self.assertRegex(css, r"@media \(prefers-reduced-motion: no-preference\) \{\s*\.chat-first \.chat-dots")     # nothing moves under reduced motion
+        self.assertIn('aria-hidden="true" className="chat-dots', chat)                # the dots are not announced
+
+
 if __name__ == "__main__":
     unittest.main()

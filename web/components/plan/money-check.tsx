@@ -178,7 +178,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
             </Disclosure>
           ) : null}
           {/* on a phone the results sit far below the fields: this line keeps the answer in sight while typing */}
-          <p role="status" className="sticky bottom-3 mt-3 rounded-panel border border-rule-strong bg-sheet px-4 py-2.5 text-small shadow-overlay lg:static lg:sr-only">
+          <p role="status" className="sticky bottom-3 mt-3 rounded-card border border-rule-strong bg-sheet px-4 py-2.5 text-small shadow-overlay lg:static lg:sr-only">
             {out.margin_per_drink === null ? (
               "Fill in the numbers to see what a drink leaves."
             ) : (
@@ -235,7 +235,7 @@ export function MoneyCheck({ check, status = "ready", onRetry }: { check: Check 
           )}
           {out.what_if.length > 0 ? (
             <Disclosure label="If you moved the price">
-              <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="If you moved the price, scrolls sideways">
+              <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-label="If you moved the price, scrolls sideways">
                 <table className="w-full text-left">
                   <caption className="sr-only">The same check at a lower price, your price and a higher price</caption>
                   <thead>

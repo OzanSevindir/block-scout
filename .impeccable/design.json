@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T00:00:00Z",
+  "generatedAt": "2026-12-15T00:00:00Z",
   "title": "Design System: Block Scout",
   "extensions": {
     "colorMeta": {
@@ -16,54 +16,69 @@
           "#5560ee",
           "#8f97f4",
           "#c5c9f9",
-          "#e9eafb"
+          "#eef0ff"
         ]
       },
-      "paper": {
+      "page": {
         "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#f3f0e8",
+        "displayName": "Page",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#1b1814",
-          "#2e2923",
-          "#504a43",
-          "#6b645b",
-          "#b4ab99",
-          "#d5cebf",
-          "#ebe7dc",
-          "#f3f0e8"
+          "#0f172a",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#7d8799",
+          "#e4e7ec",
+          "#f6f7f9",
+          "#ffffff"
         ]
       },
-      "sheet": {
+      "surface-subtle": {
         "role": "neutral",
-        "displayName": "Sheet",
-        "canonical": "#fdfcf9"
+        "displayName": "Surface, subtle",
+        "canonical": "#f6f7f9"
       },
-      "ink": {
+      "text-strong": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1b1814"
+        "displayName": "Text, strong",
+        "canonical": "#0f172a"
       },
-      "praised": {
+      "good": {
         "role": "semantic",
-        "displayName": "Praised",
-        "canonical": "#1f5a3c"
+        "displayName": "Good",
+        "canonical": "#15803d"
       },
-      "mixed": {
+      "careful": {
         "role": "semantic",
-        "displayName": "Mixed",
-        "canonical": "#6b4a00"
+        "displayName": "Careful",
+        "canonical": "#b45309"
       },
-      "complaint": {
+      "risk": {
         "role": "semantic",
-        "displayName": "Complaint",
-        "canonical": "#8f2f12"
+        "displayName": "Risk",
+        "canonical": "#b91c1c"
+      },
+      "neutral": {
+        "role": "semantic",
+        "displayName": "Neutral",
+        "canonical": "#475569"
+      },
+      "info": {
+        "role": "semantic",
+        "displayName": "Info",
+        "canonical": "#0369a1"
+      },
+      "idea": {
+        "role": "semantic",
+        "displayName": "Claude's idea",
+        "canonical": "#6d28d9"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The verdict sentence and a page title."
+        "purpose": "A page title."
       },
       "h1": {
         "displayName": "H1",
@@ -75,7 +90,7 @@
       },
       "h3": {
         "displayName": "H3",
-        "purpose": "The title of a sheet."
+        "purpose": "The title of a card; the verdict pill; your question in its bubble."
       },
       "lead": {
         "displayName": "Lead",
@@ -96,13 +111,32 @@
       "figure": {
         "displayName": "Figure",
         "purpose": "Prices, counts, distances, odds."
+      },
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Home's promise: 56 from a laptop up, 36 on a phone."
       }
     },
     "shadows": [
       {
+        "name": "xs",
+        "value": "0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.04)",
+        "purpose": "A card at rest."
+      },
+      {
+        "name": "sm",
+        "value": "0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06)",
+        "purpose": "A pressable card under the pointer."
+      },
+      {
+        "name": "md",
+        "value": "0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08)",
+        "purpose": "Popovers, drawers, the chat window."
+      },
+      {
         "name": "overlay",
-        "value": "0 14px 36px -14px rgb(27 24 20 / 0.32), 0 2px 6px -2px rgb(27 24 20 / 0.14)",
-        "purpose": "Only for what floats above the page: a popover, a notice."
+        "value": "0 14px 36px -14px rgb(15 23 42 / 0.32), 0 2px 6px -2px rgb(15 23 42 / 0.14)",
+        "purpose": "Dialogs only."
       }
     ],
     "motion": [
@@ -120,6 +154,11 @@
         "name": "duration-slow",
         "value": "320ms",
         "purpose": "A re-rank, a bar finding its length."
+      },
+      {
+        "name": "duration-arrive",
+        "value": "400ms",
+        "purpose": "The answer arriving: 400 of dots, then 400 of fade and rise."
       },
       {
         "name": "ease-out-expo",
@@ -157,8 +196,8 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The one filled action on a view.",
-      "html": "<button class=\"ds-btn-primary\">See the three reasons</button>",
-      "css": ".ds-btn-primary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #1f2de6; color: #fff; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), background-color 120ms; } .ds-btn-primary:hover { background: #1722b8; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+      "html": "<button class=\"ds-btn-primary\">See a sample report</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #1f2de6; color: #fff; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), background-color 120ms; } .ds-btn-primary:hover { background: #1722b8; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
     },
     {
       "name": "Secondary button",
@@ -166,7 +205,7 @@
       "refersTo": "button-secondary",
       "description": "Every other action.",
       "html": "<button class=\"ds-btn-secondary\">Copy the caption</button>",
-      "css": ".ds-btn-secondary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 8px; background: #fdfcf9; color: #1b1814; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), border-color 120ms; } .ds-btn-secondary:hover { border-color: #1b1814; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; font-size: 16px; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 10px; background: #ffffff; color: #0f172a; cursor: pointer; transition: transform 120ms cubic-bezier(0.16,1,0.3,1), border-color 120ms; } .ds-btn-secondary:hover { border-color: #0f172a; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
     },
     {
       "name": "How sure chip",
@@ -174,7 +213,7 @@
       "refersTo": "chip-how-sure",
       "description": "Strong, Fair or Thin: three bars and the word.",
       "html": "<button class=\"ds-sure\"><span class=\"ds-sure-meter\"><i style=\"height:7px\"></i><i style=\"height:10px\"></i><i style=\"height:13px;opacity:.18\"></i></span>Fair</button>",
-      "css": ".ds-sure { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; font-size: 14px; font-weight: 500; color: #1b1814; background: #fdfcf9; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 8px; cursor: pointer; } .ds-sure:hover { border-color: #1b1814; } .ds-sure:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; } .ds-sure-meter { display: inline-flex; align-items: flex-end; gap: 3px; } .ds-sure-meter i { width: 5px; border-radius: 1px; background: #1b1814; }"
+      "css": ".ds-sure { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; font-size: 14px; font-weight: 500; color: #0f172a; background: #ffffff; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 10px; cursor: pointer; } .ds-sure:hover { border-color: #0f172a; } .ds-sure:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; } .ds-sure-meter { display: inline-flex; align-items: flex-end; gap: 3px; } .ds-sure-meter i { width: 5px; border-radius: 1px; background: #0f172a; }"
     },
     {
       "name": "Status badge",
@@ -182,15 +221,15 @@
       "refersTo": "badge-unusual-dip",
       "description": "A rival's last 30 days, with the fluke odds under it.",
       "html": "<span class=\"ds-status\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/></svg>Unusual dip</span>",
-      "css": ".ds-status { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; font-size: 14px; font-weight: 500; color: #8f2f12; background: #f5ddd0; border: 1px solid #8f2f12; border-radius: 8px; }"
+      "css": ".ds-status { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; font-size: 14px; font-weight: 500; color: #b91c1c; background: #fef2f2; border: 1px solid #b91c1c; border-radius: 10px; }"
     },
     {
-      "name": "Sheet with ruled rows",
+      "name": "Card with ruled rows",
       "kind": "card",
       "refersTo": "sheet",
       "description": "The one card style: flat, lighter than the page, rows split by hairlines.",
       "html": "<div class=\"ds-sheet\"><p class=\"ds-sheet-title\">Few shops stay open late</p><div class=\"ds-row\"><span class=\"ds-label\">How sure we are</span><span>Strong evidence: a count of all 20 shops.</span></div><div class=\"ds-row\"><span class=\"ds-label\">To do</span><span>Test later weeknight hours for one term.</span></div></div>",
-      "css": ".ds-sheet { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; color: #1b1814; background: #fdfcf9; border: 1px solid rgb(27 24 20 / 0.13); border-radius: 20px; padding: 32px; font-size: 16px; line-height: 24px; } .ds-sheet-title { font-family: var(--font-funnel-display, 'Funnel Display'), system-ui, sans-serif; font-size: 20px; line-height: 26px; letter-spacing: -0.015em; margin: 0 0 16px; } .ds-row { display: grid; grid-template-columns: 10rem 1fr; gap: 24px; padding: 12px 0; border-top: 1px solid rgb(27 24 20 / 0.13); } .ds-label { font-size: 14px; line-height: 20px; font-weight: 500; color: #57514a; }"
+      "css": ".ds-sheet { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; color: #0f172a; background: #ffffff; border: 1px solid rgb(27 24 20 / 0.13); border-radius: 14px; padding: 32px; font-size: 16px; line-height: 24px; } .ds-sheet-title { font-family: var(--font-funnel-display, 'Funnel Display'), system-ui, sans-serif; font-size: 20px; line-height: 26px; letter-spacing: -0.015em; margin: 0 0 16px; } .ds-row { display: grid; grid-template-columns: 10rem 1fr; gap: 24px; padding: 12px 0; border-top: 1px solid rgb(27 24 20 / 0.13); } .ds-label { font-size: 14px; line-height: 20px; font-weight: 500; color: #475569; }"
     },
     {
       "name": "Number field",
@@ -198,73 +237,81 @@
       "refersTo": "input-number",
       "description": "A money-check input: figures right-aligned in the mono face.",
       "html": "<label class=\"ds-field\">Price of a drink <span>$</span><input class=\"ds-input\" type=\"number\" value=\"6.50\" step=\"0.25\"></label>",
-      "css": ".ds-field { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #1b1814; } .ds-field span { color: #57514a; font-family: var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; } .ds-input { height: 44px; width: 112px; padding: 0 12px; text-align: right; font: 400 16px var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; color: #1b1814; background: #f3f0e8; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 8px; } .ds-input:hover { border-color: #1b1814; } .ds-input:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
+      "css": ".ds-field { font-family: var(--font-funnel-sans, 'Funnel Sans'), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #0f172a; } .ds-field span { color: #475569; font-family: var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; } .ds-input { height: 44px; width: 112px; padding: 0 12px; text-align: right; font: 400 16px var(--font-dm-mono, 'DM Mono'), ui-monospace, monospace; color: #0f172a; background: #ffffff; border: 1px solid rgb(27 24 20 / 0.3); border-radius: 10px; } .ds-input:hover { border-color: #0f172a; } .ds-input:focus-visible { outline: 2px solid #1f2de6; outline-offset: 2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Survey Sheet",
-    "overview": "**Creative North Star: \"The Survey Sheet\"**\n\nBlock Scout reads like a surveyor's report on one city block: a warm paper page, near-black ink, flat white\nsheets ruled into rows, and exactly one colour that is not ink. The owner arrives with one question and gets the\nanswer first. Everything after it is evidence, laid out so a number is never more than one tap from where it came\nfrom. Warmth comes from the paper, the words and the type, not from decoration.\n\nIt is an Operate surface. Its ambition is precision: the same row, the same label, the same chip, on every\nscreen. It rejects the dashboard look (dark panels, glowing charts, a grid of metric cards), the marketing look\n(gradients, big hero numbers) and anything that makes a thin sample look sure of itself.",
+    "northStar": "A clear answer",
+    "overview": "**Creative North Star: \"A clear answer\"**\n\nBlock Scout reads like a good advisor answering a question you asked. You ask, in your own words, in cobalt.\nThe answer comes back on a white page: a plain verdict you can read in one second, each condition once with\nwhether to do it or test it first, how sure we are, and the proof one click away. White keeps it light; the\nstatus colours do one job each and are learned once.\n\nIt is an Operate surface with one persuading screen (Home). Its ambition is that nothing needs decoding: the\nsame status looks the same on every screen, a number always sits beside its reference point, and doubt is said\nin words. It rejects the dashboard look (dark panels, glowing charts, a grid of metric cards), the generic\nAI-product look (purple gradients, glass, sparkles everywhere) and anything that makes a thin sample look sure\nof itself.",
     "keyCharacteristics": [
-      "Flat and ruled: sheets lie on the page, rows are separated by hairlines, nothing floats at rest.",
-      "One accent: cobalt means your shop or the thing to press. Nothing else is cobalt.",
-      "Words carry meaning, colour repeats it: every status has a word and a mark.",
-      "Stand-alone figures in a mono face, everything else in a humanist sans.",
+      "White and light: a white page, white cards with a hairline and the softest shadow, one grey band for a change of subject.",
+      "Cobalt means you: your question, your shop, what you press, where focus is.",
+      "Six status roles, each a word and an icon as well as a colour: Good, Careful, Risk, Neutral, Info and Claude's idea.",
+      "The answer is a conversation: your question in a bubble, the answer in a card.",
       "Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words."
     ],
     "rules": [
       {
-        "name": "The One Accent Rule",
-        "body": "Cobalt marks your shop and the main action. If a second thing on a view wants to be cobalt, one of them is wrong.",
+        "name": "The You Rule",
+        "body": "Cobalt marks what is yours or what you press. If something that is neither wants to be cobalt, it is wrong.",
         "section": "colors"
       },
       {
         "name": "The Word First Rule",
-        "body": "No state is told by colour alone. Remove the colour and the label, the icon, the pattern or the shape still says it.",
+        "body": "No state is told by colour alone. Remove the colour and the word, the icon, the pattern or the shape still says it.",
         "section": "colors"
       },
       {
-        "name": "The Lighter Sheet Rule",
-        "body": "A card is lighter than the page it lies on, never darker.",
+        "name": "The One Role Rule",
+        "body": "A signal has one role on every screen. Good is never used for decoration, Risk never for emphasis.",
         "section": "colors"
       },
       {
         "name": "The Fourteen Rule",
-        "body": "Nothing a person reads is under 14 pixels, and labels use the darker muted ink.",
+        "body": "Nothing is under 14 pixels.",
         "section": "typography"
       },
       {
         "name": "The Figures Only Rule",
-        "body": "Mono is for a number that stands alone (a table cell, a big stat, a field), with its unit sign. A number inside a sentence stays in the text face with tabular figures, because a mono comma reads as a gap.",
+        "body": "Mono is for a number that stands alone, with its unit sign. A number inside a sentence is never mono: a mono comma opens a gap as wide as a digit (\"1 , 201\"), so sentences use the text face with tabular figures, and `Mono` pulls the comma in where a stand-alone figure has one.",
         "section": "typography"
       },
       {
-        "name": "The Flat At Rest Rule",
-        "body": "If it is not above the page, it has no shadow.",
+        "name": "The One Eyebrow Rule",
+        "body": "Home's hero has one line above its promise (\"Seattle · free sample, no sign-up\"). Nothing else gets a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rest Rule",
+        "body": "At rest a card has the xs shadow and nothing more. A bigger shadow means \"this floats\" or \"this is under your pointer\".",
         "section": "elevation"
       },
       {
         "name": "The No Box In A Box Rule",
-        "body": "A sheet never holds another framed box of text. Inside a sheet, an empty or error state is bare, and groups are separated by rules.",
+        "body": "A card never holds another framed box of text. Inside a card, an empty or error state is bare, and groups are separated by hairlines. The one exception is the chat window, which is a room for a conversation: a subtle panel that holds the answer card.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep cobalt (#1f2de6) for your shop and the one main action on a view.",
-      "Do pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted, hatched).",
-      "Do set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.",
-      "Do separate rows with a hairline (ink at 13%) and keep sheets flat.",
-      "Do show an unknown value as \"Not known\" in muted ink with the dashed ring.",
-      "Do keep reading text at 14 pixels or more and body copy at 60 to 65 characters a line.",
-      "Do give every component a loading skeleton, an empty state that teaches, and an error with \"Try again\"."
+      "**Do** keep cobalt (#1f2de6) for what is yours and what you press: your question, your shop, buttons, links, focus.",
+      "**Do** pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted, hatched).",
+      "**Do** take a signal's role and icon from `SIGNALS`, so it looks the same on every screen.",
+      "**Do** put text on a tint in text-muted or stronger, or in the role's own text colour.",
+      "**Do** set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.",
+      "**Do** show an unknown value as \"Not known\" in muted text with a dashed edge.",
+      "**Do** keep every text at 14 pixels or more and body copy at most 60ch wide (about 74 characters a line).",
+      "**Do** give every component a loading skeleton, an empty state that teaches, and an error with \"Try again\"."
     ],
     "donts": [
-      "Don't use a second accent, a gradient, glass, or a shadow on anything at rest.",
-      "Don't make a card darker than the page, or put a framed box inside a sheet.",
-      "Don't tell a state by colour alone, or use red and green as the only difference between two things.",
-      "Don't set sentences, labels or buttons in the mono face, nor a number inside a sentence.",
-      "Don't track capitals, add a kicker above a heading, or number sections that have no order.",
-      "Don't animate an entrance, fade sections in on scroll, or move anything when reduced motion is on.",
-      "Don't let the UI write or change a number, a price, a name or a quote: it renders the report."
+      "**Don't** use text-subtle on anything but white, or the hairline border as the only sign of a state.",
+      "**Don't** use a gradient, glass, a glow, or a shadow bigger than xs on a card at rest.",
+      "**Don't** put a framed box inside a card (the chat window is the one room).",
+      "**Don't** tell a state by colour alone, or use red and green as the only difference between two things.",
+      "**Don't** type a colour, or a bracketed spacing, radius or shadow value, into a component: use a token.",
+      "**Don't** set sentences, labels or buttons in the mono face, nor a number inside a sentence.",
+      "**Don't** track capitals, add a kicker beyond Home's one eyebrow, or number sections that have no order.",
+      "**Don't** fade sections in on scroll, add an entrance beyond the moments above, or move anything when reduced motion is on.",
+      "**Don't** let the UI write or change a number, a price, a name or a quote: it renders the report."
     ]
   }
 }

@@ -142,6 +142,10 @@ class Reason(Model):
     number_phrase: str = Field(description='A number with a comparison, e.g. "only 3 of 20 shops".')
     meaning: str
     proof: Proof
+    stance: Optional[Literal["commit", "test"]] = Field(
+        description="The stance of the verdict clause this reason supports (they share a fact), so the card can lead "
+                    "with it. Null when the words are Python's templates, which have no clauses.")
+    stance_label: Optional[str] = Field(description='"Do this" or "Test this first". Null with stance.')
 
 
 class RecipeStep(Model):
@@ -1724,6 +1728,7 @@ def reasons(f: Facts, w: Words) -> list[Reason]:
     ranked.sort(key=lambda a: (f.claims.get(a) or {}).get("level") == "Thin")        # a reason rests on Strong or Fair proof when it can
     picks = written or [{"about": a} for a in (["who"] if f.who() else []) + ranked][:3]
     as_written = (getattr(w, "raw", {}).get("reasons") or []) if written else []
+    clauses = (getattr(w, "raw", {}).get("verdict_clauses") or []) if written else []
     out = []
     for i, item in enumerate(picks):
         about = item["about"]
@@ -1733,7 +1738,12 @@ def reasons(f: Facts, w: Words) -> list[Reason]:
                       if (gaps.get(a) or {}).get("excerpt")), None)
         proof = stake_proof(f, about, as_written[i] if i < len(as_written) else item, f.evidence(about, f.excerpt(cited)))
         words = {**reason_words(f, about, proof), **{k: v for k, v in item.items() if k != "about" and v}}
-        out.append(Reason(proof=proof, **words))
+        # the clause this reason supports: the first one that shares a fact with it (plain_rule_problems requires one)
+        raw = as_written[i] if i < len(as_written) else {}
+        used = {x for k in ("headline", "number_phrase", "meaning") for x in SLOT.findall(str(raw.get(k) or ""))}
+        stance = next((c.get("stance") for c in clauses if used & set(c.get("fact_ids") or [])), None)
+        stance = stance if stance in STANCE_LABEL else None
+        out.append(Reason(proof=proof, stance=stance, stance_label=STANCE_LABEL.get(stance), **words))
     return out
 
 

@@ -2438,13 +2438,43 @@
     },
     "proof": {
      "$ref": "#/$defs/Proof"
+    },
+    "stance": {
+     "anyOf": [
+      {
+       "enum": [
+        "commit",
+        "test"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The stance of the verdict clause this reason supports (they share a fact), so the card can lead with it. Null when the words are Python's templates, which have no clauses.",
+     "title": "Stance"
+    },
+    "stance_label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "\"Do this\" or \"Test this first\". Null with stance.",
+     "title": "Stance Label"
     }
    },
    "required": [
     "headline",
     "number_phrase",
     "meaning",
-    "proof"
+    "proof",
+    "stance",
+    "stance_label"
    ],
    "title": "Reason",
    "type": "object"

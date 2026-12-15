@@ -1,66 +1,83 @@
 ---
 name: Block Scout
-description: A survey sheet for shop owners. Warm paper, ink, ruled white sheets and one accent.
+description: Clear. A plain answer on a white page, cobalt for you, and six status roles that each come with a word and an icon.
 colors:
-  paper: "#f3f0e8"
-  sheet: "#fdfcf9"
-  sunk: "#ebe7dc"
-  ink: "#1b1814"
-  ink-muted: "#504a43"
-  ink-faint: "#6b645b"
+  page: "#ffffff"
+  surface-subtle: "#f6f7f9"
+  border: "#e4e7ec"
+  border-strong: "#7d8799"
+  text-strong: "#0f172a"
+  text: "#334155"
+  text-muted: "#475569"
+  text-subtle: "#64748b"
   cobalt: "#1f2de6"
   cobalt-deep: "#1722b8"
-  cobalt-wash: "#e9eafb"
+  cobalt-wash: "#eef0ff"
   on-cobalt: "#ffffff"
-  praised: "#1f5a3c"
-  praised-bg: "#e2ecdf"
-  mixed: "#6b4a00"
-  mixed-bg: "#f2e6c4"
-  complaint: "#8f2f12"
-  complaint-bg: "#f5ddd0"
-  nodata: "#504a43"
-  nodata-bg: "#ebe7dc"
+  good: "#15803d"
+  good-tint: "#f0fdf4"
+  good-edge: "#16a34a"
+  careful: "#b45309"
+  careful-tint: "#fffbeb"
+  careful-edge: "#d97706"
+  risk: "#b91c1c"
+  risk-tint: "#fef2f2"
+  risk-edge: "#dc2626"
+  neutral: "#475569"
+  neutral-tint: "#f1f5f9"
+  neutral-edge: "#7d8799"
+  info: "#0369a1"
+  info-tint: "#f0f9ff"
+  info-edge: "#0284c7"
+  idea: "#6d28d9"
+  idea-tint: "#f5f3ff"
+  idea-edge: "#8b5cf6"
+  on-solid: "#ffffff"
+  map-1: "#ccebe6"
+  map-2: "#8fd3c8"
+  map-3: "#3fae9f"
+  map-4: "#0f7f73"
+  map-5: "#0b4f49"
   chart-you: "#1f2de6"
   chart-vermilion: "#c2410c"
   chart-green: "#00735c"
   chart-ochre: "#a16207"
   chart-sky: "#2f7fb5"
-  chart-grey: "#57514a"
-  seq-1: "#ebe7dc"
-  seq-2: "#d5cebf"
-  seq-3: "#b4ab99"
-  seq-4: "#8b8272"
-  seq-5: "#5d554a"
-  seq-6: "#2e2923"
 typography:
   hero:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3.75rem"
-    fontWeight: 400
-    lineHeight: 1.02
-    letterSpacing: "-0.04em"
+    fontSize: "3.5rem"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.035em"
+  hero-phone:
+    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "-0.03em"
   display:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.75rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.06
     letterSpacing: "-0.035em"
   h1:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.125rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.12
     letterSpacing: "-0.03em"
   h2:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.625rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.025em"
   h3:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "-0.015em"
   lead:
@@ -91,9 +108,13 @@ typography:
     letterSpacing: "-0.01em"
     fontFeature: "tnum"
 rounded:
-  control: "8px"
-  panel: "12px"
-  card: "20px"
+  mark: "2px"
+  chip: "6px"
+  control: "10px"
+  card: "14px"
+  bubble: "18px"
+  panel: "20px"
+  full: "9999px"
 spacing:
   "1": "4px"
   "2": "8px"
@@ -105,9 +126,9 @@ spacing:
   "16": "64px"
   "24": "96px"
 components:
-  sheet:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
+  card:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.text}"
     rounded: "{rounded.card}"
     padding: "32px"
   button-primary:
@@ -119,127 +140,175 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.cobalt-deep}"
   button-secondary:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.text-strong}"
     rounded: "{rounded.control}"
     height: "44px"
     padding: "0 16px"
-  chip-how-sure:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
+  status-chip-good:
+    backgroundColor: "{colors.good-tint}"
+    textColor: "{colors.good}"
     typography: "{typography.label}"
-    rounded: "{rounded.control}"
-    height: "32px"
-    padding: "0 10px"
-  badge-unusual-dip:
-    backgroundColor: "{colors.complaint-bg}"
-    textColor: "{colors.complaint}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.chip}"
     height: "28px"
-  badge-possible-dip:
-    backgroundColor: "{colors.mixed-bg}"
-    textColor: "{colors.mixed}"
-    rounded: "{rounded.control}"
+    padding: "0 8px"
+  status-chip-careful:
+    backgroundColor: "{colors.careful-tint}"
+    textColor: "{colors.careful}"
+    rounded: "{rounded.chip}"
     height: "28px"
-  input-number:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.figure}"
+  status-chip-risk:
+    backgroundColor: "{colors.risk-tint}"
+    textColor: "{colors.risk}"
+    rounded: "{rounded.chip}"
+    height: "28px"
+  verdict-pill:
+    backgroundColor: "{colors.good}"
+    textColor: "{colors.on-solid}"
+    rounded: "{rounded.full}"
+    height: "40px"
+  icon-tile:
+    backgroundColor: "{colors.info-tint}"
+    textColor: "{colors.info}"
     rounded: "{rounded.control}"
-    height: "44px"
-    width: "112px"
+    size: "32px"
+  chat-question:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.on-cobalt}"
+    rounded: "{rounded.bubble}"
+    padding: "12px 20px"
+  chat-answer:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.bubble}"
+    padding: "24px"
+  field:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.text-strong}"
+    rounded: "{rounded.control}"
+    height: "48px"
 ---
 
 # Design System: Block Scout
 
 This file is the single source of truth for how Block Scout looks, moves and speaks. The values above are
 normative. They live in `web/app/globals.css` as CSS variables mapped onto the Tailwind theme, and every
-token and component is rendered in every state at `/design-system`. Change the three together.
+token and component is rendered at `/design-system`. Change the three together (and
+`web/app/design-system/tokens.ts`, which the gallery reads, and `.impeccable/design.json`).
 
-The direction was chosen by the owner after the R2 comparison (`docs/design/r2/`): direction B, "Survey sheet",
-warmed, with direction A's small meta icons.
+This is version 2, "Clear". It replaced "Survey sheet" (kept as a record in `docs/design/survey-sheet-v1.md`)
+after a product designer reviewed the screens: the beige page read as sad, status colours were not recognisable
+(tints about 1.2:1 from their cards, map greys 1.3 to 2:1 apart), the Home hero was busy, the question was
+nearly invisible, and the verdict took seconds to parse. Clear keeps the structure, the plain words, the honesty
+and the rule that colour never works alone. It replaces the world, the palette, the surfaces, the depth and the
+motion. D1 pilots it on `/design-system`, Home and the top of Summary; the other screens render in the new
+colours through one-step aliases of the old token names, which D2 removes.
 
 ## Overview
 
-**Creative North Star: "The Survey Sheet"**
+**Creative North Star: "A clear answer"**
 
-Block Scout reads like a surveyor's report on one city block: a warm paper page, near-black ink, flat white
-sheets ruled into rows, and exactly one colour that is not ink. The owner arrives with one question and gets the
-answer first. Everything after it is evidence, laid out so a number is never more than one tap from where it came
-from. Warmth comes from the paper, the words and the type, not from decoration.
+Block Scout reads like a good advisor answering a question you asked. You ask, in your own words, in cobalt.
+The answer comes back on a white page: a plain verdict you can read in one second, each condition once with
+whether to do it or test it first, how sure we are, and the proof one click away. White keeps it light; the
+status colours do one job each and are learned once.
 
-It is an Operate surface. Its ambition is precision: the same row, the same label, the same chip, on every
-screen. It rejects the dashboard look (dark panels, glowing charts, a grid of metric cards), the marketing look
-(gradients, big hero numbers) and anything that makes a thin sample look sure of itself.
+It is an Operate surface with one persuading screen (Home). Its ambition is that nothing needs decoding: the
+same status looks the same on every screen, a number always sits beside its reference point, and doubt is said
+in words. It rejects the dashboard look (dark panels, glowing charts, a grid of metric cards), the generic
+AI-product look (purple gradients, glass, sparkles everywhere) and anything that makes a thin sample look sure
+of itself.
 
 **Key Characteristics:**
 
-- Flat and ruled: sheets lie on the page, rows are separated by hairlines, nothing floats at rest.
-- One accent: cobalt means your shop or the thing to press. Nothing else is cobalt.
-- Words carry meaning, colour repeats it: every status has a word and a mark.
-- Stand-alone figures in a mono face, everything else in a humanist sans.
+- White and light: a white page, white cards with a hairline and the softest shadow, one grey band for a change
+  of subject.
+- Cobalt means you: your question, your shop, what you press, where focus is.
+- Six status roles, each a word and an icon as well as a colour: Good, Careful, Risk, Neutral, Info and
+  Claude's idea.
+- The answer is a conversation: your question in a bubble, the answer in a card.
 - Honest about doubt: thin evidence is dashed, dotted, hatched, and says so in words.
 
 ## Colors
 
-Warm neutrals with a single saturated accent. Text contrast is at least 4.5 to 1 everywhere it is read.
+A white ground, slate text, one saturated accent, and six status roles. Every pair is checked on its real
+background by `tests/test_web_tokens.py`: text at 4.5:1 or more, an edge or a mark that carries meaning at 3:1 or
+more.
 
-### Primary
+### Surfaces
 
-- **Cobalt** (#1f2de6): the only accent. Your shop in every chart, the one filled button on a view, the focus
-  ring, the text caret, the selection. 7.2:1 on paper, 8.0:1 on a sheet; white on it is 8.2:1.
+- **Page** (#ffffff): the page, and every card on it.
+- **Surface, subtle** (#f6f7f9): a band for a change of subject, table heads, the idea form, the chat window.
+- **Border** (#e4e7ec): card hairlines. 1.24:1 on the page: decoration only, never the one thing that says
+  something.
+- **Border, strong** (#7d8799): fields, neutral chip edges, a pressable card under the pointer. 3.62:1 on the page,
+  3.38:1 on the subtle surface.
+
+### Text
+
+- **Text, strong** (#0f172a): headings and numbers. 17.9:1 on the page.
+- **Text** (#334155): body. 10.4:1.
+- **Text, muted** (#475569): secondary text, and any text on a tint. 7.6:1 on the page, 6.7:1 or more on every tint.
+- **Text, subtle** (#64748b): captions on white only. 4.76:1 on the page; 4.44:1 on the subtle surface, so never
+  there.
+
+### Cobalt
+
+- **Cobalt** (#1f2de6) means you: your question, your shop in every chart, buttons, links, the focus ring, the text
+  caret, the selection. 8.2:1 on the page; white on it is 8.2:1.
 - **Cobalt, deep** (#1722b8): the accent under the pointer or the finger.
-- **Cobalt wash** (#e9eafb): the row or the shape the owner picked.
+- **Cobalt wash** (#eef0ff): what you picked.
 
-### Neutral
+### Status roles
 
-- **Paper** (#f3f0e8): the page. Warm off-white, never pure white.
-- **Sheet** (#fdfcf9): cards and panels. Always lighter than the page, never darker.
-- **Sunk** (#ebe7dc): wells: tracks, skeletons, resting chips, the sample banner.
-- **Ink** (#1b1814): everything people read. 15.5:1 on paper.
-- **Ink, muted** (#504a43): reading labels and secondary lines. 7.7:1 on paper, 7.1:1 on the sunk ground.
-- **Ink, faint** (#6b645b): dates and units only, never a sentence. 5.1:1 on paper.
-- **Rule** (ink at 13%), **Rule, strong** (ink at 30%) and **Rule, control** (ink at 50%): hairlines between rows;
-  the frame of a resting button or chip; an edge that carries meaning (a field, an empty mark, an hour with no
-  data), which needs 3:1 against the sheet.
+Each role is a text and icon colour, a tint and an edge. Good, Careful and Risk also make a solid pill with white
+text. A role is always shown with a word and an icon.
 
-### Semantic
+| Role | Text and icon | Tint | Edge | On its tint | Edge on tint | White on solid |
+|---|---|---|---|---|---|---|
+| Good | #15803d | #f0fdf4 | #16a34a | 4.79:1 | 3.15:1 | 5.02:1 |
+| Careful | #b45309 | #fffbeb | #d97706 | 4.84:1 | 3.07:1 | 5.02:1 |
+| Risk | #b91c1c | #fef2f2 | #dc2626 | 5.91:1 | 4.41:1 | 6.47:1 |
+| Neutral | #475569 | #f1f5f9 | #7d8799 | 6.92:1 | 3.31:1 | |
+| Info | #0369a1 | #f0f9ff | #0284c7 | 5.57:1 | 3.84:1 | |
+| Claude's idea | #6d28d9 | #f5f3ff | #8b5cf6 | 6.48:1 | 3.86:1 | |
 
-Each is a text colour on its own tint (6.3:1 or better), and each is always shown with a word and an icon.
+Every signal has one role and one icon, set in `web/components/core/status.tsx` (`SIGNALS`):
 
-- **Praised** (#1f5a3c on #e2ecdf): what people love, a hunch that holds, an event that helps sales. Heart or
-  check, "Praise".
-- **Mixed** (#6b4a00 on #f2e6c4): mixed views, a possible dip, Must match. Scale or equals sign, "Mixed".
-- **Complaint** (#8f2f12 on #f5ddd0): what people complain about, an unusual dip, Win here, an error. Speech
-  bubble or alert, "A complaint".
-- **No data** (#504a43 on #ebe7dc, dashed border): unknown, shown as "Not known", never as zero.
+- **The verdict** (from `verdict` and the number of verdict clauses): go "Yes", Good, circle-check; go with a twist
+  "Yes, with 3 conditions", Good, circle-check; no go "Not yet", Risk, circle-x.
+- **A condition of the verdict** (from each clause's stance): "Do this", Good, check; "Test this first", Info,
+  flask.
+- **Stakes**: Win here, Good, target (it left the complaint colour: it is where a new shop stands out); Must
+  match, Careful, equals; Low stakes, Neutral, minus; No clear link to stars, Neutral with a dashed edge, question
+  mark.
+- **A rival's recent reviews**: Steady, Neutral, minus; Possible dip, Careful, falling line; Unusual dip, Risk,
+  falling line; Quiet, Neutral with a dashed edge, dashed ring.
+- **A tested hunch**: Holds, Good, check; Mixed, Careful, scale; Does not hold, Risk, cross.
+- **A review excerpt**: Praise, Good, heart; A complaint, Risk, speech bubble; A wish, Info, lightbulb.
+- **Claude's idea**: violet, sparkles. **The sample banner**: Info, the info mark.
+- **How sure** keeps its three-bar meter, in Neutral: Strong, Fair, Thin. It is not good or bad news.
 
-They map onto three families of labels:
+### Charts and the map
 
-- **Statuses** (a rival's last 30 days): Steady (muted on sunk, minus sign), Possible dip (mixed, falling line),
-  Unusual dip (complaint, falling line, a border), Quiet (faint, dashed ring).
-- **How sure**: Strong, Fair, Thin. Carried by a three-bar meter in ink and the word; no hue. Thin has a dashed
-  border and says why: "Thin: only 2 shops".
-- **Stakes groups**: Win here (complaint), Must match (mixed), Low stakes (muted on sunk).
-
-### Charts
-
-- **Categories**: a colour-blind-safe set after Okabe and Ito: vermilion #c2410c, bluish green #00735c, ochre
-  #a16207, sky #2f7fb5, warm grey #57514a. Cobalt is never a category: it is you.
-- **Rest** (ink at 50%): every bar that is not the point of the chart (3.3:1 on the sheet). Hatching on it is
-  drawn in the sheet's colour.
-- **Sequential** (six steps, #ebe7dc to #2e2923): quiet to busy in the busy-hours strip, low to high score on
-  the neighborhood map. It is ink, lightness only, so it survives greyscale and leaves cobalt free.
+- **Categories**: a colour-blind-safe set after Okabe and Ito, each with its own shape: vermilion #c2410c (circle),
+  bluish green #00735c (square), ochre #a16207 (triangle), sky #2f7fb5 (diamond). Filled is measured, outlined is
+  estimated. Cobalt is never a category: it is you.
+- **Rest** (#7d8799): every bar that is not the point of the chart.
+- **The map scale**: five teal steps, #ccebe6, #8fd3c8, #3fae9f, #0f7f73, #0b4f49, low to high. A shape always
+  carries its rank as a number too; dark text sits on the first three steps, white on the last two. (The
+  busy-hours strip still draws six steps until D2: the five, with one mixed between the third and fourth.)
 
 ### Named Rules
 
-**The One Accent Rule.** Cobalt marks your shop and the main action. If a second thing on a view wants to be
-cobalt, one of them is wrong.
+**The You Rule.** Cobalt marks what is yours or what you press. If something that is neither wants to be cobalt,
+it is wrong.
 
-**The Word First Rule.** No state is told by colour alone. Remove the colour and the label, the icon, the
+**The Word First Rule.** No state is told by colour alone. Remove the colour and the word, the icon, the
 pattern or the shape still says it.
 
-**The Lighter Sheet Rule.** A card is lighter than the page it lies on, never darker.
+**The One Role Rule.** A signal has one role on every screen. Good is never used for decoration, Risk never for
+emphasis.
 
 ## Typography
 
@@ -247,80 +316,91 @@ pattern or the shape still says it.
 **Body Font:** Funnel Sans (with ui-sans-serif, system-ui)
 **Figure Font:** DM Mono (with ui-monospace, Menlo, Consolas)
 
-A humanist grotesque with a little width in its display cut: plain-spoken, not techy. Headings are set light
-(weight 400) and tight, so size does the work. The mono face is for figures that stand alone: a table cell, a big
-stat, a number in a ring, a field. A figure inside a sentence stays in Funnel Sans with tabular figures.
+A humanist grotesque with a little width in its display cut: plain-spoken, not techy. Headings are Funnel
+Display at weight 500 in the strong text colour, set tight. The mono face is for figures that stand alone: a
+table cell, a big stat, a number in a ring, a field. A figure inside a sentence stays in Funnel Sans with tabular
+figures.
 
 ### Hierarchy
 
-A fixed rem scale (ratio about 1.25 above body). It does not flex with the viewport; the display size steps down
-one level on a phone.
+A fixed rem scale (ratio about 1.25 above body). It does not flex with the viewport.
 
-- **Hero** (400, 60/61, -0.04em): Home's promise only, from a laptop up. Display size below that.
-- **Display** (400, 44/47, -0.035em): the verdict sentence and a page title. H1 size on a phone.
-- **H1** (400, 34/38, -0.03em): a section of the page.
-- **H2** (400, 26/31, -0.025em): a group inside a section, a large quote.
-- **H3** (400, 20/26, -0.015em): the title of a sheet.
-- **Lead** (400, 18/28): the one sentence that matters in a card; a quote set inline.
+- **Hero** (500, 56/58, -0.035em): Home's promise from a laptop up; 36/40 on a phone (`hero-phone`).
+- **Display** (500, 44/47, -0.035em): a page title. H1 size on a phone.
+- **H1** (500, 34/38, -0.03em): a section of the page.
+- **H2** (500, 26/31, -0.025em): a group inside a section, a large quote.
+- **H3** (500, 20/26, -0.015em): the title of a card; the verdict pill; your question in its bubble (Funnel Sans
+  there).
+- **Lead** (400, 18/28): the one sentence that matters in a card; a condition of the verdict (500).
 - **Body** (400, 16/24, measure at most 60ch, about 74 characters of Funnel Sans): everything people read.
-- **Small** (400, 14/20): attributions, notes, legends. The smallest text people read.
-- **Label** (500, 14/20, ink-muted): the name of a row. Sentence case, never tracked capitals.
-- **Figure** (DM Mono 400 or 500, tabular; `.figure`, or `Mono` where a thousands comma can occur): a table cell, a
-  big stat, a number in a ring, a field.
-- **Number in a sentence** (Funnel Sans, tabular figures; `.num`, set by `Figures`): "1,201 reviews", "14 of every
-  100". A weight heavier where the number is the point.
+- **Small** (400, 14/20): attributions, notes, legends, chips. The smallest text there is.
+- **Label** (500, 14/20, text-muted): the name of a row. Sentence case, never tracked capitals.
+- **Figure** (DM Mono 400 or 500, tabular; `.figure`, or `Mono` where a thousands comma can occur).
+- **Number in a sentence** (Funnel Sans, tabular figures; `.num`, set by `Figures`).
 
 ### Named Rules
 
-**The Fourteen Rule.** Nothing a person reads is under 14 pixels, and labels use the darker muted ink.
+**The Fourteen Rule.** Nothing is under 14 pixels.
 
-**The Figures Only Rule.** Mono is for a number that stands alone, with its unit sign: a table cell, a big stat, a
-field. The words after it ("a month", "of its own peak") go back to the text face. A number inside a sentence is
-never mono: a mono comma opens a gap as wide as a digit ("1 , 201"), so sentences use the text face with tabular
-figures, and `Mono` pulls the comma in where a stand-alone figure has one.
+**The Figures Only Rule.** Mono is for a number that stands alone, with its unit sign. A number inside a
+sentence is never mono: a mono comma opens a gap as wide as a digit ("1 , 201"), so sentences use the text face
+with tabular figures, and `Mono` pulls the comma in where a stand-alone figure has one.
+
+**The One Eyebrow Rule.** Home's hero has one line above its promise ("Seattle · free sample, no sign-up").
+Nothing else gets a kicker.
 
 ## Layout
 
 A page column 1280 pixels wide at most (`max-w-page`), with 16 pixels of margin on a phone and 24 from 640 up.
 A phone is one column. A desktop is a full layout, not a stretched phone column: from 1024 up a screen pairs what
 belongs together (the verdict beside the money headline, the map beside the list or the table) and runs short
-cards in a row of three. Running text keeps a measure of 60 to 75 characters whatever the column. Sheets sit
-20 pixels apart; sections are 64 to 96 apart. Inside a sheet the unit is the ruled row: a label column of
+cards in a row of three. Running text keeps a measure of 60 to 75 characters whatever the column. Cards sit
+24 pixels apart; sections are 64 to 96 apart. Inside a card the unit is the ruled row: a label column of
 160 pixels beside the value from 640 up, label over value below it.
 
-- **Spacing scale** (4-pixel base): 4, 8, 12, 16, 24, 32, 48, 64, 96. Tight inside a group (4 to 12), a clear
+- **Spacing scale** (4-pixel base): 4, 8, 12, 16, 24, 32, 48, 64, 96. No arbitrary value: `tests/test_web_tokens.py`
+  fails on a bracketed spacing, radius or shadow class. Tight inside a group (4 to 12), a clear
   step between groups (24 to 32), 48 or more between sections. More space above a heading than below it.
 - **Breakpoints**: under 640 one column; 640 (`sm`) label and value side by side; 768 (`md`) two-column lists;
   1024 (`lg`) cards pair up and the money check splits in two; 1280 (`xl`) content stops growing.
-- **Sideways scroll** belongs only to a wide table or the phone menu, inside its own scroller, with the first
+- **The frame**: the site header (logo, Sample report, Where to open, How it works, GitHub; behind "Menu" on a
+  phone) scrolls away; a report's own bar (Summary, Competition, Customers, Plan, This week) stays at the top of
+  the window, and `scroll-padding-top` keeps a focused link clear of it.
+- **Sideways scroll** belongs only to a wide table or the report bar on a phone, inside its own scroller, with the first
   column pinned and a fade at the edge that still has more.
 - **Touch targets** are 44 pixels high for anything pressed outside running text. Two exceptions, both at least
   24 pixels: a chip inside a row (32 to the eye, 44 to the finger) and a cell of the busy-hours grid.
-
 ## Elevation & Depth
 
-Flat. A sheet does not cast a shadow; depth is the step from paper to sheet and the hairline round it.
+Light, in three steps, all from the strong text colour (#0f172a) at 4 to 12 percent. Depth says what can be
+pressed or what floats; it is never decoration.
 
 ### Shadow Vocabulary
 
-- **Overlay** (`0 14px 36px -14px rgb(27 24 20 / 0.32), 0 2px 6px -2px rgb(27 24 20 / 0.14)`): only for what
-  floats above the page: a popover, a notice.
+- **xs** (`0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.04)`): a card at rest, with its hairline.
+- **sm** (`0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06)`): a card that is pressed as a
+  whole, under the pointer; its edge turns to the strong border.
+- **md** (`0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08)`): popovers, drawers, the
+  chat window and the answer card in it.
+- **Overlay** (`0 14px 36px -14px rgb(15 23 42 / 0.32), 0 2px 6px -2px rgb(15 23 42 / 0.14)`): dialogs only.
 
 ### Named Rules
 
-**The Flat At Rest Rule.** If it is not above the page, it has no shadow.
+**The Rest Rule.** At rest a card has the xs shadow and nothing more. A bigger shadow means "this floats" or
+"this is under your pointer".
 
-**The No Box In A Box Rule.** A sheet never holds another framed box of text. Inside a sheet, an empty or error
-state is bare, and groups are separated by rules.
+**The No Box In A Box Rule.** A card never holds another framed box of text. Inside a card, an empty or error
+state is bare, and groups are separated by hairlines. The one exception is the chat window, which is a room for
+a conversation: a subtle panel that holds the answer card.
 
 ## Shapes
 
-Soft corners in three sizes: controls 8 pixels, panels 12 (a map, a well, a popover), sheets 20. Borders are one
-pixel: a hairline for structure, a strong rule for resting buttons and chips, a control rule for fields and
-empty marks, a dashed rule for what is missing or thin. The one
-two-pixel border is the frame of the counter sign and the cobalt outline of the picked shape. Patterns carry
-doubt: hatching for an estimate that reaches zero or a delivery-app price, a dot for an hour that rests on one
-or two shops.
+Five radii and the full round: marks 2 (a bar, a legend swatch, anything under 16 pixels, where 6 would make a
+dot), chips and badges 6, buttons and fields 10, cards 14, panels and the chat window 20, pills, avatars and rank
+badges full. A chat bubble is 18 with the speaker's corner at 6: bottom right on your question, top left on the
+answer. Borders are one pixel: the hairline for structure, the strong border for fields and neutral chips, a
+role's edge on its chip, a dashed edge for what is missing, quiet or unclear. Patterns carry doubt: hatching for
+an estimate that reaches zero or a delivery-app price, a dot for an hour that rests on one or two shops.
 
 ## Components
 
@@ -329,13 +409,28 @@ All live in `web/components`, typed against `web/lib/report.ts` and `web/lib/whe
 Loading is a skeleton where the content will be. Empty says what will appear and how to get it. An error says
 what went wrong, that nothing was lost, and offers "Try again".
 
+The components D1 has not rebuilt are still described in the earlier words: a sheet is a card, the paper is the
+page, sunk is the subtle surface, ink is the strong text, a rule is the hairline border. D2 rewrites them.
+
 ### Core
 
-- **SiteHeader, AppShell, ReportBar, SampleBanner**: the frame. The root layout draws the site header (wordmark, Sample report, Where to open, How it works), the one `main` and the footer; a report's own screens are a bar inside the page. The current screen is marked by weight and an ink rule (never
-  cobalt), the menu scrolls sideways on a phone, the banner names the sample and its week on sunk.
-- **VerdictCard**: the question in lead, the verdict in display, then one ruled row per clause: "Do this" (check)
-  or "Test this first" (flask), with fact chips. The one filled button on the view.
-- **ReasonCard**: H3 headline, the number phrase in lead, the meaning, the proof drawer. A count of shops up to
+- **SiteHeader, AppShell, ReportBar, SampleBanner**: the frame. The root layout draws the site header (the logo,
+  Sample report, Where to open, How it works, GitHub; behind "Menu" on a phone), the one `main` and the footer. A
+  report's own screens are a sticky bar inside the page: the current one is marked by weight and a cobalt rule
+  (it is where you are), and on a phone the bar scrolls sideways with a fade at the edge that has more and keeps
+  the current screen in view. The banner is an Info alert that names the sample and its day.
+- **StatusChip, VerdictPill, IconTile** (`status.tsx`): the status set. A chip is its role's tint, a one-pixel
+  edge, a 16-pixel icon and the word (a dashed edge for No clear link and Quiet). The verdict pill is solid with
+  white text, 40 high. An icon tile is a 32-pixel tinted square, radius 10, at the head of a row.
+- **ChatAnswer** (`chat-answer.tsx`, shared by Home and Summary): your question in a right-aligned cobalt bubble,
+  white text at 20 pixels (the page's first-level heading on Summary); under the sender line "Block Scout" with a
+  24-pixel avatar, the answer as a left-aligned white card with the hairline and the md shadow: the verdict
+  pill, each condition once as a row (icon tile, the condition, its stance word), "How sure: Fair" with the meter
+  and the reason line, and "See the proof", which opens the first reason's proof on Summary. Summary adds each
+  condition's facts; Home puts the conversation in a chat window (a subtle panel, radius 20).
+- **VerdictCard**: the earlier answer card, kept until D2 for its fact chip; no screen shows it.
+- **ReasonCard**: led by the status chip of the part of the verdict it supports ("Do this" or "Test this first"),
+  then the H3 headline, the number phrase in lead, the meaning, the proof drawer. A count of shops up to
   30 is drawn one mark each.
 - **RecipeStep**: a numbered step (order matters), its timing, why, "How you'll know", proof.
 - **PriceTip**: the tip, how sure, PriceBars, the caveat, "To do", the price sources.
@@ -420,47 +515,54 @@ Added with the nine screens (R4). They follow the same rules as the library abov
   behind "See all the numbers" at full width. A name wraps between words or after a slash, never inside a word. A
   bar to the right of the line is above the average; an outline to the left is below it. Hatching is kept for doubt.
 - **Pipeline, HowSureGuide, MethodNotes**: How it works. The steps are sheets set on the paper.
-- **HomeStart, BuildReplay**: Home's fields and actions, and the replay of the build steps.
+- **HomeStart, BuildReplay**: "Try your own idea" as one sentence with two comboboxes ("Kind of shop",
+  "Neighborhood": the examples are options, any other words may be typed), then "Run a live report"; and the
+  replay of the build steps.
 
 ### Buttons and fields
 
-- **Primary**: cobalt fill, white label, 44 high, 8 radius. One per view. Steps up 1 pixel on hover, down on press.
-- **Secondary**: sheet fill, strong rule, same size. Every other action shares it.
-- **Link**: ink, underlined in the strong rule; the underline darkens on hover.
-- **Number field**: paper fill, control rule, figures right-aligned, 44 high. Invalid: complaint border and a line
+- **Primary**: cobalt fill, white label, 44 high, 10 radius. One per view. Steps up 1 pixel on hover, down on press.
+- **Secondary**: white fill, strong border, same size. Every other action shares it.
+- **Link**: cobalt, underlined in a lighter cobalt; the underline darkens on hover.
+- **Field and combobox**: white fill, strong border, 48 high, 10 radius; the list opens under it as a card with
+  the md shadow, the highlighted option on the cobalt wash.
+- **Number field**: white fill, strong border, figures right-aligned, 44 high. Invalid: a Risk border and a line
   that says what to enter.
 - **Focus**: a 2-pixel cobalt ring, 2 pixels off, on everything that takes focus.
-
 ## Motion
 
-Motion shows a change of state and nothing else. Nothing moves on scroll. On Home the sample's verdict sheet
-settles in once on load (320 ms), because Home is the one screen that persuades. Beyond that, four authored
-moments, each one-shot and made of the sheet's own material (a rule drawn, a mark inked), never a fade of words:
-
-- **The verdict, ruled and signed** (Summary): each hairline of the full verdict card draws from the left
-  (480 ms, rows 80 ms apart), each stance mark inks in as its line lands, and the meter on the "How sure" row
-  fills last. The words are on the sheet from the first paint. The compact preview on Home stays still.
-- **The step under way** (the build replay): an ink line crosses the step's row for as long as the step takes,
-  and a finished step's check is drawn (260 ms). A step of unknown length (a live run) spins instead.
-- **Cards set down** ("Show more"): the opened cards arrive one after another (320 ms, 50 ms apart, capped at
-  150 ms).
-- **The re-rank glide** (Where to open): when a slider changes the order, the cards that change places glide
-  to their new places (320 ms); the others do not move.
+Motion shows a change of state and nothing else. Nothing moves on scroll. Four durations and two easings.
 
 - **Quick** (120 ms): a press, a hover.
-- **Base** (200 ms): a drawer or a popover opening.
+- **Base** (200 ms): a drawer or a popover opening; a card's shadow under the pointer.
 - **Slow** (320 ms): a re-rank, a bar finding its length.
+- **Arrive** (400 ms): the answer arriving.
 - **Easing**: exponential ease-out `cubic-bezier(0.16, 1, 0.3, 1)` for things that arrive; a standard curve
-  `cubic-bezier(0.2, 0, 0, 1)` for colour.
-- **Reduced motion**: with `prefers-reduced-motion: reduce`, every animation and transition is cut to nothing
-  and buttons do not move.
+  `cubic-bezier(0.2, 0, 0, 1)` for colour and shadow.
+
+The authored moments, each one-shot:
+
+- **The answer arrives** (Home and Summary, once per browser session): your question is there at once; three dots
+  wait 400 ms beside the sender's name; then the answer fades in and rises 8 pixels over 400 ms. The answer is in
+  the server's HTML, so it reads without script; the dots are hidden from a screen reader and nothing is
+  announced twice. On a later page of the same session the answer is simply there.
+- **The step under way** (the build replay): a line crosses the step's row for as long as the step takes, and a
+  finished step's check is drawn (260 ms). A step of unknown length (a live run) spins instead.
+- **Cards set down** ("Show more"): the opened cards arrive one after another (320 ms, 50 ms apart, capped at
+  150 ms).
+- **The re-rank glide** (Where to open): when a slider changes the order, the cards that change places glide to
+  their new places (320 ms); the others do not move.
+
+- **Reduced motion**: with `prefers-reduced-motion: reduce`, every animation and transition is cut to nothing,
+  the dots never show, and buttons do not move.
 
 ## Voice & Tone
 
 A friendly, plain-spoken local advisor: confident, honest about what it does not know, fair to every shop it
 names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_problems`; the UI adds no claims.
 
-- **Answer first.** "Yes, if you get the taste right, build in steady service, and test later weeknight hours."
+- **Answer first.** "Yes, with 3 conditions": get the taste right, build in steady service, test later weeknight
+  hours. Each condition is said once, with "Do this" or "Test this first".
 - **Every number has a reference point.** "Only 3 of 20 shops open past 10 PM on weeknights."
 - **Sentences under 20 words.** No marketing terms outside the marketers' block.
 - **How sure, in the same breath.** "Fair evidence: 51 complaints about taste at 6 shops." "Thin: only 2 shops."
@@ -474,27 +576,30 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
   Nothing about people, staff or hygiene. Captions and signs never name a rival.
 - **Errors name the problem and the way out.** "We could not load the map. The shops are still listed below.
   Try again to see them on the map."
-
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep cobalt (#1f2de6) for your shop and the one main action on a view.
+- **Do** keep cobalt (#1f2de6) for what is yours and what you press: your question, your shop, buttons, links,
+  focus.
 - **Do** pair every status colour with its word and its icon, and every doubt with a pattern (dashed, dotted,
   hatched).
+- **Do** take a signal's role and icon from `SIGNALS`, so it looks the same on every screen.
+- **Do** put text on a tint in text-muted or stronger, or in the role's own text colour.
 - **Do** set stand-alone figures in DM Mono with tabular numerals, and the words after them in Funnel Sans.
-- **Do** separate rows with a hairline (ink at 13%) and keep sheets flat.
-- **Do** show an unknown value as "Not known" in muted ink with the dashed ring.
-- **Do** keep reading text at 14 pixels or more and body copy at most 60ch wide (about 74 characters a line).
+- **Do** show an unknown value as "Not known" in muted text with a dashed edge.
+- **Do** keep every text at 14 pixels or more and body copy at most 60ch wide (about 74 characters a line).
 - **Do** give every component a loading skeleton, an empty state that teaches, and an error with "Try again".
 
 ### Don't:
 
-- **Don't** use a second accent, a gradient, glass, or a shadow on anything at rest.
-- **Don't** make a card darker than the page, or put a framed box inside a sheet.
+- **Don't** use text-subtle on anything but white, or the hairline border as the only sign of a state.
+- **Don't** use a gradient, glass, a glow, or a shadow bigger than xs on a card at rest.
+- **Don't** put a framed box inside a card (the chat window is the one room).
 - **Don't** tell a state by colour alone, or use red and green as the only difference between two things.
+- **Don't** type a colour, or a bracketed spacing, radius or shadow value, into a component: use a token.
 - **Don't** set sentences, labels or buttons in the mono face, nor a number inside a sentence.
-- **Don't** track capitals, add a kicker above a heading, or number sections that have no order.
-- **Don't** fade words in, fade sections in on scroll, add an entrance beyond the four moments above, or move
-  anything when reduced motion is on.
+- **Don't** track capitals, add a kicker beyond Home's one eyebrow, or number sections that have no order.
+- **Don't** fade sections in on scroll, add an entrance beyond the moments above, or move anything when reduced
+  motion is on.
 - **Don't** let the UI write or change a number, a price, a name or a quote: it renders the report.

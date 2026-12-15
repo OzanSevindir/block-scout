@@ -1,79 +1,155 @@
-// The tokens as the /design-system page lists them. The values live in app/globals.css and are documented in
-// DESIGN.md at the repo root; this file only names them for the page. Change all three together.
+// The tokens of Clear as the /design-system page lists them. The values live in app/globals.css and are documented
+// in DESIGN.md at the repo root; this file only names them for the page (tests/test_web_tokens.py keeps every hex
+// here equal to the stylesheet's). Contrast is computed from the values, never typed.
 
-export type Swatch = { token: string; name: string; value: string; use: string; on?: string; contrast?: string };
+export type Swatch = { token: string; name: string; value: string; use: string; /** Tokens this one is read on. */ on?: string[]; /** text: 4.5:1. mark: 3:1. decor: no floor. */ kind?: "text" | "mark" | "decor" };
 
-export const COLOR_ROLES: Swatch[] = [
-  { token: "--paper", name: "Paper", value: "#f3f0e8", use: "The page. Warm off-white, never pure white." },
-  { token: "--sheet", name: "Sheet", value: "#fdfcf9", use: "Cards and panels. Always lighter than the page." },
-  { token: "--sunk", name: "Sunk", value: "#ebe7dc", use: "Wells: tracks, skeletons, resting chips, the sample banner." },
-  { token: "--ink", name: "Ink", value: "#1b1814", use: "Everything people read.", contrast: "15.5:1 on paper" },
-  { token: "--ink-muted", name: "Ink, muted", value: "#504a43", use: "Reading labels and secondary lines.", contrast: "7.7:1 on paper" },
-  { token: "--ink-faint", name: "Ink, faint", value: "#6b645b", use: "Dates and units only. Never a sentence.", contrast: "5.1:1 on paper" },
-  { token: "--rule", name: "Rule", value: "ink at 13%", use: "The hairline between rows and round a sheet." },
-  { token: "--rule-strong", name: "Rule, strong", value: "ink at 30%", use: "Frames of resting buttons and chips, and the underline of a link." },
-  { token: "--rule-control", name: "Rule, control", value: "ink at 50%", use: "An edge that carries meaning: a field, an empty mark, a missing hour (3.3:1 on the sheet)." },
-  { token: "--cobalt", name: "Cobalt", value: "#1f2de6", use: "The only accent: your shop, the main action, links in focus.", contrast: "7.2:1 on paper; white on it 8.2:1" },
-  { token: "--cobalt-deep", name: "Cobalt, deep", value: "#1722b8", use: "The accent under the pointer or pressed." },
-  { token: "--cobalt-wash", name: "Cobalt wash", value: "#e9eafb", use: "The row or shape you picked." },
+export const VALUES: Record<string, string> = {
+  "--page": "#ffffff",
+  "--surface-subtle": "#f6f7f9",
+  "--border": "#e4e7ec",
+  "--border-strong": "#7d8799",
+  "--text-strong": "#0f172a",
+  "--text": "#334155",
+  "--text-muted": "#475569",
+  "--text-subtle": "#64748b",
+  "--cobalt": "#1f2de6",
+  "--cobalt-deep": "#1722b8",
+  "--cobalt-wash": "#eef0ff",
+  "--on-cobalt": "#ffffff",
+  "--good": "#15803d",
+  "--good-tint": "#f0fdf4",
+  "--good-edge": "#16a34a",
+  "--careful": "#b45309",
+  "--careful-tint": "#fffbeb",
+  "--careful-edge": "#d97706",
+  "--risk": "#b91c1c",
+  "--risk-tint": "#fef2f2",
+  "--risk-edge": "#dc2626",
+  "--neutral": "#475569",
+  "--neutral-tint": "#f1f5f9",
+  "--neutral-edge": "#7d8799",
+  "--info": "#0369a1",
+  "--info-tint": "#f0f9ff",
+  "--info-edge": "#0284c7",
+  "--idea": "#6d28d9",
+  "--idea-tint": "#f5f3ff",
+  "--idea-edge": "#8b5cf6",
+  "--on-solid": "#ffffff",
+  "--map-1": "#ccebe6",
+  "--map-2": "#8fd3c8",
+  "--map-3": "#3fae9f",
+  "--map-4": "#0f7f73",
+  "--map-5": "#0b4f49",
+  "--chart-1": "#c2410c",
+  "--chart-2": "#00735c",
+  "--chart-3": "#a16207",
+  "--chart-4": "#2f7fb5",
+};
+
+function luminance(hex: string): number {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+
+/** The WCAG contrast of two tokens, as "7.58:1". */
+export function contrast(a: string, b: string): string {
+  const [hi, lo] = [luminance(VALUES[a]), luminance(VALUES[b])].sort((x, y) => y - x);
+  return `${((hi + 0.05) / (lo + 0.05)).toFixed(2)}:1`;
+}
+
+export const SURFACES: Swatch[] = [
+  { token: "--page", name: "Page", value: VALUES["--page"], use: "The page, and every card on it." },
+  { token: "--surface-subtle", name: "Surface, subtle", value: VALUES["--surface-subtle"], use: "Bands, table heads, the idea form, the chat window." },
+  { token: "--border", name: "Border", value: VALUES["--border"], use: "Card hairlines. Decoration only.", on: ["--page"], kind: "decor" },
+  { token: "--border-strong", name: "Border, strong", value: VALUES["--border-strong"], use: "Fields, neutral chip edges, a pressable card under the pointer.", on: ["--page", "--surface-subtle"], kind: "mark" },
 ];
 
-export const SEMANTIC: (Swatch & { bg: string; word: string })[] = [
-  { token: "--praised", name: "Praised", value: "#1f5a3c", bg: "#e2ecdf", word: "heart icon, “Praise”", use: "What people love; a hunch that holds; an event that helps sales.", contrast: "6.7:1 on its tint" },
-  { token: "--mixed", name: "Mixed", value: "#6b4a00", bg: "#f2e6c4", word: "scale icon, “Mixed”", use: "Mixed views; a possible dip; Must match.", contrast: "6.5:1 on its tint" },
-  { token: "--complaint", name: "Complaint", value: "#8f2f12", bg: "#f5ddd0", word: "speech bubble, “A complaint”", use: "What people complain about; an unusual dip; Win here; an error.", contrast: "6.3:1 on its tint" },
-  { token: "--nodata", name: "No data", value: "#504a43", bg: "#ebe7dc", word: "dashed ring, “Not known”", use: "Unknown is shown as unknown, never as zero.", contrast: "6.3:1 on its tint" },
+export const TEXT: Swatch[] = [
+  { token: "--text-strong", name: "Text, strong", value: VALUES["--text-strong"], use: "Headings and numbers.", on: ["--page", "--surface-subtle"], kind: "text" },
+  { token: "--text", name: "Text", value: VALUES["--text"], use: "Body.", on: ["--page", "--surface-subtle"], kind: "text" },
+  { token: "--text-muted", name: "Text, muted", value: VALUES["--text-muted"], use: "Secondary text, and any text on a tint.", on: ["--page", "--surface-subtle", "--careful-tint"], kind: "text" },
+  { token: "--text-subtle", name: "Text, subtle", value: VALUES["--text-subtle"], use: "Captions on white only: under 4.5:1 on the subtle surface, so never there.", on: ["--page"], kind: "text" },
 ];
 
-export const CHART: Swatch[] = [
-  { token: "--chart-you", name: "You", value: "#1f2de6", use: "Your shop, always and only." },
-  { token: "--chart-1", name: "Vermilion", value: "#c2410c", use: "First category." },
-  { token: "--chart-2", name: "Bluish green", value: "#00735c", use: "Second category." },
-  { token: "--chart-3", name: "Ochre", value: "#a16207", use: "Third category." },
-  { token: "--chart-4", name: "Sky", value: "#2f7fb5", use: "Fourth category." },
-  { token: "--chart-5", name: "Warm grey", value: "#57514a", use: "Fifth category, or “other”." },
-  { token: "--chart-rest", name: "Rest", value: "ink at 50%", use: "Every bar that is not the point of the chart (3.3:1 on the sheet)." },
+export const COBALT: Swatch[] = [
+  { token: "--cobalt", name: "Cobalt", value: VALUES["--cobalt"], use: "You: your question, your shop, buttons, links, focus.", on: ["--page", "--surface-subtle", "--cobalt-wash"], kind: "text" },
+  { token: "--on-cobalt", name: "On cobalt", value: VALUES["--on-cobalt"], use: "The label of a button, the words of your question.", on: ["--cobalt", "--cobalt-deep"], kind: "text" },
+  { token: "--cobalt-deep", name: "Cobalt, deep", value: VALUES["--cobalt-deep"], use: "The accent under the pointer or the finger." },
+  { token: "--cobalt-wash", name: "Cobalt wash", value: VALUES["--cobalt-wash"], use: "What you picked." },
 ];
 
-export const SEQUENTIAL = ["#ebe7dc", "#d5cebf", "#b4ab99", "#8b8272", "#5d554a", "#2e2923"];
+export type RoleId = "good" | "careful" | "risk" | "neutral" | "info" | "idea";
+export const ROLES: { id: RoleId; name: string; use: string; solid: boolean }[] = [
+  { id: "good", name: "Good", use: "Yes; do this; Win here; a hunch that holds; praise.", solid: true },
+  { id: "careful", name: "Careful", use: "Must match; a possible dip; a mixed ruling.", solid: true },
+  { id: "risk", name: "Risk", use: "Not yet; an unusual dip; a hunch that does not hold; a complaint; an error.", solid: true },
+  { id: "neutral", name: "Neutral", use: "Steady; Low stakes; Quiet and No clear link (dashed); how sure.", solid: false },
+  { id: "info", name: "Info", use: "Test this first; a wish; the sample banner.", solid: false },
+  { id: "idea", name: "Claude’s idea", use: "A play Claude proposed and the data tested.", solid: false },
+];
+
+export const MAP_STEPS = ["--map-1", "--map-2", "--map-3", "--map-4", "--map-5"];
+/** From this step up a rank badge is white; below it, strong text. */
+export const MAP_LIGHT_FROM = 4;
+
+export const CHART_HUES = [
+  { token: "--chart-1", name: "Vermilion", shape: "circle" },
+  { token: "--chart-2", name: "Bluish green", shape: "square" },
+  { token: "--chart-3", name: "Ochre", shape: "triangle" },
+  { token: "--chart-4", name: "Sky", shape: "diamond" },
+] as const;
 
 export const TYPE_SCALE = [
-  { role: "Hero", cls: "font-display text-hero", spec: "Funnel Display 400 · 60/61 · -0.04em · Home only", sample: "Know your block" },
-  { role: "Display", cls: "font-display text-display", spec: "Funnel Display 400 · 44/47 · -0.035em", sample: "Yes, if you get the taste right." },
-  { role: "H1", cls: "font-display text-h1", spec: "Funnel Display 400 · 34/38 · -0.03em", sample: "Should I open a bubble tea shop here?" },
-  { role: "H2", cls: "font-display text-h2", spec: "Funnel Display 400 · 26/31 · -0.025em", sample: "Popular and well rated" },
-  { role: "H3", cls: "font-display text-h3", spec: "Funnel Display 400 · 20/26 · -0.015em", sample: "Few shops stay open late" },
+  { role: "Hero", cls: "font-display text-hero text-strong", spec: "Funnel Display 500 · 56/58 · -0.035em · Home, from a laptop up", sample: "Know your block" },
+  { role: "Hero, phone", cls: "font-display text-hero-phone text-strong", spec: "Funnel Display 500 · 36/40 · -0.03em · Home, on a phone", sample: "Know your block" },
+  { role: "Display", cls: "font-display text-display text-strong", spec: "Funnel Display 500 · 44/47 · -0.035em", sample: "What a report answers" },
+  { role: "H1", cls: "font-display text-h1 text-strong", spec: "Funnel Display 500 · 34/38 · -0.03em", sample: "Why this answer?" },
+  { role: "H2", cls: "font-display text-h2 text-strong", spec: "Funnel Display 500 · 26/31 · -0.025em", sample: "Try your own idea" },
+  { role: "H3", cls: "font-display text-h3 text-strong", spec: "Funnel Display 500 · 20/26 · -0.015em", sample: "Few shops stay open late" },
   { role: "Lead", cls: "text-lead", spec: "Funnel Sans 400 · 18/28", sample: "Only 3 of 20 shops open past 10 PM on weeknights." },
   { role: "Body", cls: "text-body", spec: "Funnel Sans 400 · 16/24", sample: "Evenings here are thinly served, so later hours are worth a trial before you commit." },
-  { role: "Small", cls: "text-small text-ink-muted", spec: "Funnel Sans 400 or 500 · 14/20 · the smallest text people read", sample: "Google review, Nov 2026" },
-  { role: "Figure", cls: "figure text-lead", spec: "DM Mono 400 or 500 · tabular figures · a table cell, a big stat, a field", sample: "$6.50   4.5   92   0.3 mi" },
+  { role: "Small", cls: "text-small text-muted", spec: "Funnel Sans 400 or 500 · 14/20 · the smallest text there is", sample: "Google review, Nov 2026" },
+  { role: "Figure", cls: "figure text-lead text-strong", spec: "DM Mono 400 or 500 · tabular figures · a table cell, a big stat, a field", sample: "$6.50   4.5   92   0.3 mi" },
   { role: "Number in a sentence", cls: "num text-lead", spec: "Funnel Sans · tabular figures · never mono, so a comma reads as a comma", sample: "1,201 reviews at 6 of 20 shops" },
 ];
 
 export const SPACING = [4, 8, 12, 16, 24, 32, 48, 64, 96];
 
 export const RADII = [
-  { name: "Control", value: 8, use: "Buttons, inputs, chips" },
-  { name: "Panel", value: 12, use: "Maps, wells, popovers, notes" },
-  { name: "Card", value: 20, use: "Sheets" },
+  { name: "Mark", cls: "rounded-mark", value: "2", use: "A bar, a swatch, a mark under 16 pixels" },
+  { name: "Chip", cls: "rounded-chip", value: "6", use: "Chips, badges" },
+  { name: "Control", cls: "rounded-control", value: "10", use: "Buttons, fields, icon tiles" },
+  { name: "Card", cls: "rounded-card", value: "14", use: "Cards" },
+  { name: "Bubble", cls: "rounded-bubble", value: "18", use: "A chat bubble; the speaker’s corner is 6" },
+  { name: "Panel", cls: "rounded-panel", value: "20", use: "Panels, the chat window" },
+  { name: "Full", cls: "rounded-full", value: "full", use: "Pills, avatars, rank badges" },
+];
+
+export const SHADOWS = [
+  { name: "xs", cls: "shadow-xs", use: "A card at rest." },
+  { name: "sm", cls: "shadow-sm", use: "A pressable card under the pointer." },
+  { name: "md", cls: "shadow-md", use: "Popovers, drawers, the chat window." },
+  { name: "Overlay", cls: "shadow-overlay", use: "Dialogs only." },
 ];
 
 export const BREAKPOINTS = [
   { name: "Phone", value: "under 640", use: "One column. Rows stack label over value." },
   { name: "sm", value: "640", use: "Label and value sit side by side." },
   { name: "md", value: "768", use: "Two-column lists." },
-  { name: "lg", value: "1024", use: "Cards pair up; the money check splits in two." },
+  { name: "lg", value: "1024", use: "Cards pair up; the site menu sits in the header." },
   { name: "xl", value: "1280", use: "The page column stops growing." },
 ];
 
 export const MOTION = [
   { name: "Quick", value: "120 ms", use: "A press, a hover." },
-  { name: "Base", value: "200 ms", use: "A drawer or a popover opening." },
+  { name: "Base", value: "200 ms", use: "A drawer or a popover opening; a card’s shadow under the pointer." },
   { name: "Slow", value: "320 ms", use: "A re-rank, a bar finding its length." },
+  { name: "Arrive", value: "400 ms", use: "The answer arriving: 400 of dots, then 400 of fade and rise." },
 ];
 
 export const VOICE = [
-  { rule: "Answer first, in plain words", say: "Yes, if you get the taste right, build in steady service, and test later weeknight hours.", not: "Go-with-a-twist verdict: differentiated positioning recommended." },
+  { rule: "Answer first, in plain words", say: "Yes, with 3 conditions.", not: "Go-with-a-twist verdict: differentiated positioning recommended." },
   { rule: "Every number has a reference point", say: "Only 3 of 20 shops open past 10 PM on weeknights.", not: "3 shops are open late." },
   { rule: "Say how sure, in the same breath", say: "Thin: only 2 shops.", not: "Statistically insignificant (n=2)." },
   { rule: "Uncertainty as odds a person can picture", say: "A dip this deep happens about 1 time in 9 by chance (6 reviews).", not: "p = 0.11." },

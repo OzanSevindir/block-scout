@@ -1,11 +1,14 @@
-// Summary: the answer first. The verdict beside the money headline, the three reasons in a row,
-// then what to watch out for and what to do first, as ruled rows.
+// Summary: the answer first, as a short conversation (your question, then the verdict, its conditions and how
+// sure), then the three reasons, each led by whether to do it or test it first. The money headline, what to
+// watch out for and what to do first follow.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Band, PageHead, Section } from "@/components/core/app-shell";
+import { Band, Section } from "@/components/core/app-shell";
+import { ChatAnswer } from "@/components/core/chat-answer";
+import { OpenOnHash } from "@/components/core/open-on-hash";
 import { ReasonCard } from "@/components/core/reason-card";
 import { StepList, WatchOutList } from "@/components/core/rows";
-import { VerdictCard } from "@/components/core/verdict-card";
+import { buttonPrimary } from "@/components/core/states";
 import { MoneyHeadline } from "@/components/plan/money-headline";
 import { ReportFrame, type ScreenProps } from "@/components/screens/frame";
 
@@ -14,27 +17,33 @@ export function SummaryScreen({ report, screens, base, live = false }: ScreenPro
   const later = report.recipe.length - first.length;
   return (
     <ReportFrame report={report} screens={screens} live={live} current="summary">
+      <OpenOnHash />
+      {/* the answer first, as a short conversation: your question is the page's heading */}
       <Band>
-      <PageHead title={report.question} quiet />
-      {/* a twelve-column grid with 24-pixel gutters: every card starts and ends on one of its lines */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="grid min-w-0 lg:col-span-7">
-          <VerdictCard view={report} showQuestion={false} headingAs="p" reasonsHref={`${base}/plan`} actionLabel="See the full plan" />
-        </div>
-        <div className="grid min-w-0 lg:col-span-5">
-          <MoneyHeadline check={report.money_check} detailHref={`${base}/plan#money-check`} />
-        </div>
-      </div>
+        <ChatAnswer view={report} questionAs="h1" facts proofHref="#proof-1" />
       </Band>
 
       <Section id="reasons" title="Why this answer?">
         {/* two columns on a tablet (the third reason spans both), three on a laptop */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
-          {report.reasons.map((r) => (
-            <ReasonCard key={r.headline} reason={r} />
+          {report.reasons.map((r, i) => (
+            <ReasonCard key={r.headline} reason={r} proofId={`proof-${i + 1}`} />
           ))}
         </div>
       </Section>
+
+      {/* below this line Summary waits for D2: the money headline, the watch-outs and the first steps */}
+      <Band>
+        <div className="max-w-prose">
+          <MoneyHeadline check={report.money_check} detailHref={`${base}/plan#money-check`} />
+        </div>
+        <p className="mt-4">
+          <Link href={`${base}/plan`} className={buttonPrimary}>
+            See the full plan
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </p>
+      </Band>
 
       <Section id="watch-outs" title="What could go wrong?">
         <WatchOutList items={report.watch_outs} />

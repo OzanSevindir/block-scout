@@ -175,26 +175,26 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
       {/* ------------------------------------------------------------ Core */}
       <Family id="core" title="Core" lead="The frame, the verdict and the pieces every screen is built from." index={["AppShell, ReportBar and SampleBanner", "VerdictCard", "ReasonCard", "RecipeStep", "PriceTip", "StatChip", "HowSureChip", "StatusBadge", "RivalCard", "RivalGroup", "MoreShopsList", "QuoteCard", "ProofDrawer and SourceList", "ProgressStory", "EmptyState and ErrorState"]}>
         <Specimen name="AppShell, ReportBar and SampleBanner" what="What a report screen puts under the site header: the report’s own screens, and the line that says this is a sample and which day it describes. The site header, the one main landmark, the skip link and the footer are the root layout’s.">
-          <div className="overflow-hidden rounded-panel border border-rule-strong">
-            <ReportBar current="summary" screens={NAV} />
-            <SampleBanner concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
+          <div className="overflow-hidden rounded-card border border-rule-strong">
+            <ReportBar current="summary" screens={NAV} sticky={false} label="Report (specimen)" />
+            <SampleBanner label="About this report (specimen)" concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
             <div className="bg-paper px-4 py-8 text-ink-muted sm:px-6">The screen goes here.</div>
           </div>
           <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
             {(["loading", "empty", "error"] as const).map((s) => (
               <div key={s} className="min-w-0">
                 <p className="label mb-2">{s.charAt(0).toUpperCase() + s.slice(1)}</p>
-                <div className="overflow-hidden rounded-panel border border-rule-strong">
-                  <ReportBar status={s} screens={NAV} />
-                  <SampleBanner status={s} concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
+                <div className="overflow-hidden rounded-card border border-rule-strong">
+                  <ReportBar status={s} screens={NAV} sticky={false} label={`Report (specimen, ${s})`} />
+                  <SampleBanner label={`About this report (specimen, ${s})`} status={s} concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
                 </div>
               </div>
             ))}
             <div className="min-w-0">
               <p className="label mb-2">Long text (made-up words, a layout test)</p>
-              <div className="overflow-hidden rounded-panel border border-rule-strong">
-                <ReportBar current="competition" screens={NAV} />
-                <SampleBanner concept={LONG_WORD} area={LONG_NAME} snapshotDate={r.proof.snapshot_date} disclaimer={LONG_LINE} />
+              <div className="overflow-hidden rounded-card border border-rule-strong">
+                <ReportBar current="competition" screens={NAV} sticky={false} label="Report (specimen, long text)" />
+                <SampleBanner label="About this report (specimen, long text)" concept={LONG_WORD} area={LONG_NAME} snapshotDate={r.proof.snapshot_date} disclaimer={LONG_LINE} />
               </div>
             </div>
           </div>
@@ -504,15 +504,15 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
         index={["PageHead and Section", "ShowMore", "WatchOutList", "StepList", "MoneyHeadline", "TopLoves", "LovesAndWishes", "WhoComes", "PlanBoard", "IdeaCard", "ForMarketers", "AlertList", "RankedCards", "Pipeline", "HowSureGuide", "MethodNotes", "HomeStart", "BuildReplay"]}
       >
         <Specimen name="PageHead and Section" what="The top of a screen: its question as the one first-level heading, and a line that says what the screen holds. A section is a second-level heading with room above it. Neither has data states.">
-          <div className="rounded-panel border border-rule-strong p-6">
-            <PageHead title={r.question} lead={r.confidence_reason} />
+          <div className="rounded-card border border-rule-strong p-6">
+            <PageHead headingAs="p" title={r.question} lead={r.confidence_reason} />
             <Section id="specimen-section" title="A section of the screen" lead="A line under the heading says what follows." className="mt-0 sm:mt-0">
               <p className="text-ink-muted">The section’s sheets and rows go here.</p>
             </Section>
           </div>
-          <div className="mt-5 rounded-panel border border-rule-strong p-6">
+          <div className="mt-5 rounded-card border border-rule-strong p-6">
             <p className="label mb-2">Long text (made-up words, a layout test)</p>
-            <PageHead title={LONG_LINE} lead={LONG_LINE} />
+            <PageHead headingAs="p" title={LONG_LINE} lead={LONG_LINE} />
           </div>
         </Specimen>
 
@@ -645,7 +645,7 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
         </Specimen>
       </Family>
 
-      <p role="status" aria-live="polite" className={note ? "fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-[calc(100vw-2rem)] rounded-panel border border-rule-strong bg-sheet px-4 py-3 shadow-overlay" : "sr-only"}>
+      <p role="status" aria-live="polite" className={note ? "fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-[calc(100vw-2rem)] rounded-card border border-rule-strong bg-sheet px-4 py-3 shadow-overlay" : "sr-only"}>
         {note}
       </p>
     </div>

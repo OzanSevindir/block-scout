@@ -56,7 +56,7 @@ export function GroupBar({ label, value, span }: { label: string; value: number;
         <span className="absolute inset-y-0 left-1/2 w-px bg-rule-control" />
         {/* above the average: a filled bar. Below it: an outline. Hatching is kept for doubt elsewhere. */}
         <span
-          className={cx("settle absolute inset-y-0.5 rounded-[2px]", value >= 0 ? "bg-ink" : "border border-rule-control")}
+          className={cx("settle absolute inset-y-0.5 rounded-mark", value >= 0 ? "bg-ink" : "border border-rule-control")}
           style={value >= 0 ? { left: "50%", width: `${half}%` } : { right: "50%", width: `${half}%` }}
         />
       </span>
@@ -237,7 +237,7 @@ export function RankedCards({
           <p className="mt-1 text-ink-muted">These stay on the map, hatched. The sliders do not move them.</p>
           <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-8 lg:grid-cols-2">
             {unranked.map((n) => (
-              <li key={n.name} className={cx("ruled py-3 text-ink-muted", selected === n.name && "bg-cobalt-wash shadow-[0_0_0_0.75rem_var(--cobalt-wash)]")}>
+              <li key={n.name} className={cx("ruled py-3 text-ink-muted", selected === n.name && "bg-cobalt-wash halo-pick")}>
                 {pickable(n, false)}
                 {selected === n.name ? <p className="text-small font-medium text-cobalt">Outlined on the map</p> : null}
                 <p className="text-small">{n.not_enough_data.join(" ")}</p>

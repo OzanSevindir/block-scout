@@ -1,87 +1,134 @@
 @import "tailwindcss";
 
-/* Block Scout design tokens. DESIGN.md at the repo root is the source of truth; change both together.
-   The world: a survey sheet. Warm paper, warm near-black ink, flat white sheets with hairline rules,
-   and one accent, cobalt, kept for your shop and for actions. */
+/* Block Scout design tokens, "Clear" (DESIGN.md v2 at the repo root is the source of truth; change both together).
+   The world: a clear answer on a white page. Near-black slate text, white cards with a hairline and a soft
+   shadow, cobalt for you (your question, your shop, what you press), and six status roles that each come with
+   a word and an icon. The earlier look, "Survey sheet", is kept as a record in docs/design/survey-sheet-v1.md. */
 
 :root {
-  /* ---- color roles ---- */
-  --paper: #f3f0e8; /* the page */
-  --sheet: #fdfcf9; /* cards and panels: always lighter than the page */
-  --sunk: #ebe7dc; /* wells: tracks, skeletons, resting chips */
-  --ink: #1b1814; /* everything people read */
-  --ink-muted: #504a43; /* reading labels and secondary text (7.7:1 on paper, 7.1:1 on the sunk ground) */
-  --ink-faint: #6b645b; /* dates and units only (5.1:1 on paper) */
-  --rule: color-mix(in oklab, var(--ink) 13%, transparent); /* hairlines between rows */
-  --rule-strong: color-mix(in oklab, var(--ink) 30%, transparent); /* frames of resting chips and buttons, underlines */
-  --rule-control: color-mix(in oklab, var(--ink) 50%, transparent); /* edges that carry meaning: a field, an empty mark (3.3:1 on the sheet) */
-  --cobalt: #1f2de6; /* the only accent: your shop, the main action, focus (7.2:1 on paper). Links are ink, underlined */
-  --cobalt-deep: #1722b8; /* the accent pressed or hovered */
-  --cobalt-wash: #e9eafb; /* a selected row or cell */
+  /* ---- surfaces ---- */
+  --page: #ffffff; /* the page, and every card on it */
+  --surface-subtle: #f6f7f9; /* bands, table heads, the idea form, the chat window */
+  --border: #e4e7ec; /* card hairlines: 1.24:1 on the page, decoration only, never the one thing that says something */
+  --border-strong: #7d8799; /* fields, neutral chip edges, a pressable card under the pointer: 3.62:1 on the page */
+
+  /* ---- text ---- */
+  --text-strong: #0f172a; /* headings and numbers: 17.9:1 */
+  --text: #334155; /* body: 10.4:1 */
+  --text-muted: #475569; /* secondary text, and any text on a tint: 7.6:1 on the page, 6.7:1 or more on every tint */
+  --text-subtle: #64748b; /* captions on white only: 4.76:1 there, 4.44:1 on surface-subtle, so never there */
+
+  /* ---- cobalt means you: your question, your shop, buttons, links, focus ---- */
+  --cobalt: #1f2de6; /* 8.2:1 on the page; white on it is 8.2:1 */
+  --cobalt-deep: #1722b8; /* under the pointer or the finger */
+  --cobalt-wash: #eef0ff; /* what you picked */
   --on-cobalt: #ffffff;
 
-  /* ---- semantic: what reviews say. Always shown with an icon or a word, never colour alone ---- */
-  --praised: #1f5a3c;
-  --praised-bg: #e2ecdf;
-  --mixed: #6b4a00;
-  --mixed-bg: #f2e6c4;
-  --complaint: #8f2f12;
-  --complaint-bg: #f5ddd0;
-  --nodata: #504a43;
-  --nodata-bg: #ebe7dc;
+  /* ---- status roles: text and icon / tint / edge. Good, Careful and Risk also make a solid pill with white text.
+     A role is always a word and an icon as well as a colour. ---- */
+  --good: #15803d; /* 4.79:1 on its tint; white on it 5.02:1 */
+  --good-tint: #f0fdf4;
+  --good-edge: #16a34a; /* 3.15:1 on its tint */
+  --careful: #b45309; /* 4.84:1 on its tint; white on it 5.02:1 */
+  --careful-tint: #fffbeb;
+  --careful-edge: #d97706; /* 3.07:1 on its tint */
+  --risk: #b91c1c; /* 5.91:1 on its tint; white on it 6.47:1 */
+  --risk-tint: #fef2f2;
+  --risk-edge: #dc2626; /* 4.41:1 on its tint */
+  --neutral: #475569; /* 6.92:1 on its tint */
+  --neutral-tint: #f1f5f9;
+  --neutral-edge: #7d8799; /* 3.31:1 on its tint */
+  --info: #0369a1; /* 5.57:1 on its tint */
+  --info-tint: #f0f9ff;
+  --info-edge: #0284c7; /* 3.84:1 on its tint */
+  --idea: #6d28d9; /* Claude's idea: 6.48:1 on its tint */
+  --idea-tint: #f5f3ff;
+  --idea-edge: #8b5cf6; /* 3.86:1 on its tint */
+  --on-solid: #ffffff;
 
-  /* ---- statuses: a rival's last 30 days ---- */
-  --status-steady: var(--ink-muted);
-  --status-steady-bg: var(--sunk);
-  --status-possible: var(--mixed);
-  --status-possible-bg: var(--mixed-bg);
-  --status-unusual: var(--complaint);
-  --status-unusual-bg: var(--complaint-bg);
-  --status-quiet: var(--ink-faint);
-  --status-quiet-bg: transparent;
+  /* ---- the map scale: five teal steps, low to high. A shape always carries its rank as a number too ---- */
+  --map-1: #ccebe6;
+  --map-2: #8fd3c8;
+  --map-3: #3fae9f; /* dark text up to here (6.6:1) */
+  --map-4: #0f7f73; /* white text from here (4.88:1) */
+  --map-5: #0b4f49;
 
-  /* ---- how sure: carried by a three-step meter and the word; ink only ---- */
-  --sure-on: var(--ink);
-  --sure-off: color-mix(in oklab, var(--ink) 18%, transparent);
-
-  /* ---- stakes groups: what costs stars ---- */
-  --stake-win: var(--complaint);
-  --stake-win-bg: var(--complaint-bg);
-  --stake-match: var(--mixed);
-  --stake-match-bg: var(--mixed-bg);
-  --stake-low: var(--ink-muted);
-  --stake-low-bg: var(--sunk);
-
-  /* ---- charts: a colour-blind-safe set (after Okabe and Ito), and one sequential scale ---- */
+  /* ---- charts: a colour-blind-safe set (after Okabe and Ito). Each hue has its own shape ---- */
   --chart-you: var(--cobalt);
-  --chart-1: #c2410c; /* vermilion */
-  --chart-2: #00735c; /* bluish green */
-  --chart-3: #a16207; /* ochre */
-  --chart-4: #2f7fb5; /* sky */
-  --chart-5: #57514a; /* warm grey */
-  --chart-rest: color-mix(in oklab, var(--ink) 50%, transparent); /* every other bar (3.3:1 on the sheet) */
-  --seq-1: #ebe7dc; /* quietest hour, lowest score */
-  --seq-2: #d5cebf;
-  --seq-3: #b4ab99;
-  --seq-4: #8b8272;
-  --seq-5: #5d554a;
-  --seq-6: #2e2923; /* busiest hour, highest score */
+  --chart-1: #c2410c; /* vermilion, circle */
+  --chart-2: #00735c; /* bluish green, square */
+  --chart-3: #a16207; /* ochre, triangle */
+  --chart-4: #2f7fb5; /* sky, diamond */
+  --chart-rest: var(--border-strong); /* every other bar */
 
   /* ---- shape ---- */
-  --radius-control: 8px;
-  --radius-panel: 12px;
-  --radius-card: 20px;
-  --radius: 8px;
+  --radius-mark: 2px; /* a bar, a legend swatch, a mark under 16 pixels: 6 would make it a dot */
+  --radius-chip: 6px; /* chips, badges */
+  --radius-control: 10px; /* buttons, fields */
+  --radius-card: 14px; /* cards */
+  --radius-panel: 20px; /* panels, the chat window */
+  --radius-bubble: 18px; /* a chat bubble; the speaker's corner is a chip's 6 */
 
-  /* ---- elevation: flat at rest. One shadow, for things that float over the page ---- */
-  --shadow-overlay: 0 14px 36px -14px rgb(27 24 20 / 0.32), 0 2px 6px -2px rgb(27 24 20 / 0.14);
+  /* ---- depth: ink at 4 to 12 percent ---- */
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.04); /* a card at rest */
+  --shadow-sm: 0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06); /* a pressable card under the pointer */
+  --shadow-md: 0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08); /* popovers, drawers, the chat window */
+  --shadow-overlay: 0 14px 36px -14px rgb(15 23 42 / 0.32), 0 2px 6px -2px rgb(15 23 42 / 0.14); /* dialogs */
 
   /* ---- motion ---- */
   --duration-quick: 120ms; /* press, hover */
   --duration-base: 200ms; /* a drawer, a popover */
   --duration-slow: 320ms; /* a re-rank, a bar finding its length */
+  --duration-arrive: 400ms; /* the answer arriving */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* the sticky report bar's height, for scroll-padding */
+  --bar-height: 3rem;
+
+  /* ---- the earlier names, kept for one step as aliases of the new values, so the screens D1 has not rebuilt
+     render in the new colours. D2 removes this block. ---- */
+  --paper: var(--page);
+  --sheet: var(--page);
+  --sunk: var(--surface-subtle);
+  --ink: var(--text-strong);
+  --ink-muted: var(--text-muted);
+  --ink-faint: var(--text-muted); /* the old faint ink also sat on sunk grounds, where text-subtle is 4.44:1 */
+  --rule: var(--border);
+  --rule-strong: var(--border-strong);
+  --rule-control: var(--border-strong);
+  --praised: var(--good);
+  --praised-bg: var(--good-tint);
+  --mixed: var(--careful);
+  --mixed-bg: var(--careful-tint);
+  --complaint: var(--risk);
+  --complaint-bg: var(--risk-tint);
+  --nodata: var(--neutral);
+  --nodata-bg: var(--neutral-tint);
+  --status-steady: var(--neutral);
+  --status-steady-bg: var(--neutral-tint);
+  --status-possible: var(--careful);
+  --status-possible-bg: var(--careful-tint);
+  --status-unusual: var(--risk);
+  --status-unusual-bg: var(--risk-tint);
+  --status-quiet: var(--neutral);
+  --status-quiet-bg: transparent;
+  --sure-on: var(--neutral);
+  --sure-off: var(--border);
+  --stake-win: var(--good); /* Win here left the complaint colour */
+  --stake-win-bg: var(--good-tint);
+  --stake-match: var(--careful);
+  --stake-match-bg: var(--careful-tint);
+  --stake-low: var(--neutral);
+  --stake-low-bg: var(--neutral-tint);
+  --chart-5: var(--neutral);
+  /* the busy-hours strip still draws six steps: the five map steps, with one mixed between the third and fourth */
+  --seq-1: var(--map-1);
+  --seq-2: var(--map-2);
+  --seq-3: var(--map-3);
+  --seq-4: color-mix(in oklab, var(--map-3), var(--map-4));
+  --seq-5: var(--map-4);
+  --seq-6: var(--map-5);
 }
 
 /* html.js is set by a line in the layout's head before the first paint: "Show more" hides cards only when it can show them */
@@ -89,6 +136,51 @@
 @custom-variant nojs (&:where(html:not(.js) *));
 
 @theme inline {
+  /* ---- Clear ---- */
+  --color-page: var(--page);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-strong: var(--text-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --color-on-cobalt: var(--on-cobalt);
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-good-edge: var(--good-edge);
+  --color-careful: var(--careful);
+  --color-careful-tint: var(--careful-tint);
+  --color-careful-edge: var(--careful-edge);
+  --color-risk: var(--risk);
+  --color-risk-tint: var(--risk-tint);
+  --color-risk-edge: var(--risk-edge);
+  --color-neutral: var(--neutral);
+  --color-neutral-tint: var(--neutral-tint);
+  --color-neutral-edge: var(--neutral-edge);
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
+  --color-info-edge: var(--info-edge);
+  --color-idea: var(--idea);
+  --color-idea-tint: var(--idea-tint);
+  --color-idea-edge: var(--idea-edge);
+  --color-on-solid: var(--on-solid);
+  --color-map-1: var(--map-1);
+  --color-map-2: var(--map-2);
+  --color-map-3: var(--map-3);
+  --color-map-4: var(--map-4);
+  --color-map-5: var(--map-5);
+  --color-chart-you: var(--chart-you);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-rest: var(--chart-rest);
+
+  /* ---- the earlier names (aliases, removed in D2) ---- */
   --color-paper: var(--paper);
   --color-sheet: var(--sheet);
   --color-sunk: var(--sunk);
@@ -98,10 +190,6 @@
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-rule-control: var(--rule-control);
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-deep: var(--cobalt-deep);
-  --color-cobalt-wash: var(--cobalt-wash);
-  --color-on-cobalt: var(--on-cobalt);
   --color-praised: var(--praised);
   --color-praised-bg: var(--praised-bg);
   --color-mixed: var(--mixed);
@@ -110,13 +198,7 @@
   --color-complaint-bg: var(--complaint-bg);
   --color-nodata: var(--nodata);
   --color-nodata-bg: var(--nodata-bg);
-  --color-chart-you: var(--chart-you);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --color-chart-rest: var(--chart-rest);
   --color-seq-1: var(--seq-1);
   --color-seq-2: var(--seq-2);
   --color-seq-3: var(--seq-3);
@@ -129,10 +211,13 @@
   --font-mono: var(--font-dm-mono), ui-monospace, Menlo, Consolas, monospace;
   --font-heading: var(--font-display);
 
-  /* the type scale: a fixed rem scale, ratio about 1.25 from body up */
-  --text-hero: 3.75rem; /* Home's promise only, from a laptop up */
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.04em;
+  /* the type scale: a fixed rem scale, ratio about 1.25 from body up. Headings are Funnel Display at 500 */
+  --text-hero: 3.5rem; /* 56: Home's promise, from a laptop up */
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero-phone: 2.25rem; /* 36: Home's promise on a phone */
+  --text-hero-phone--line-height: 1.1;
+  --text-hero-phone--letter-spacing: -0.03em;
   --text-display: 2.75rem;
   --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.035em;
@@ -149,18 +234,23 @@
   --text-lead--line-height: 1.75rem;
   --text-body: 1rem;
   --text-body--line-height: 1.5rem;
-  --text-small: 0.875rem;
+  --text-small: 0.875rem; /* 14: the smallest text there is */
   --text-small--line-height: 1.25rem;
 
+  /* the radius scale. Nothing else: the framework's own steps are switched off */
+  --radius-*: initial;
+  --radius-mark: var(--radius-mark);
+  --radius-chip: var(--radius-chip);
   --radius-control: var(--radius-control);
-  --radius-panel: var(--radius-panel);
   --radius-card: var(--radius-card);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 20px;
+  --radius-panel: var(--radius-panel);
+  --radius-bubble: var(--radius-bubble);
 
+  /* the shadow scale, likewise */
+  --shadow-*: initial;
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
   --shadow-overlay: var(--shadow-overlay);
 
   --ease-expo: var(--ease-out-expo);
@@ -176,15 +266,17 @@
 
 @layer base {
   * {
-    @apply border-rule;
+    @apply border-border;
   }
   html {
     @apply font-sans;
     text-size-adjust: 100%;
-    scrollbar-color: var(--rule-strong) var(--paper);
+    scrollbar-color: var(--border-strong) var(--page);
+    /* a link or a heading that takes focus or is jumped to is never hidden under the sticky report bar */
+    scroll-padding-top: calc(var(--bar-height) + 1rem);
   }
   body {
-    @apply bg-paper text-body text-ink;
+    @apply bg-page text-body text-text;
     caret-color: var(--cobalt);
   }
   ::selection {
@@ -194,17 +286,18 @@
   :focus-visible {
     outline: 2px solid var(--cobalt);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: var(--radius-chip);
   }
   a {
     text-underline-offset: 4px;
   }
-  /* headings carry the display face; nothing is tracked capitals */
+  /* headings carry the display face at 500, in the strong text colour; nothing is tracked capitals */
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 500;
+    color: var(--text-strong);
     text-wrap: balance;
   }
   p,
@@ -230,6 +323,10 @@
       width: min(calc(var(--container-page) - 3rem), calc(100% - 3rem));
     }
   }
+  /* the display face is always set at 500, on a heading or not */
+  :where(.font-display) {
+    font-weight: 500;
+  }
   /* a figure inside a sentence: the text face with tabular figures, so a comma reads as a comma and not as a gap */
   .num {
     font-variant-numeric: tabular-nums;
@@ -241,25 +338,53 @@
     font-feature-settings: "zero" 0;
     letter-spacing: -0.01em;
   }
-  /* a sheet: the one card style. Flat, lighter than the page, a hairline round it */
+  /* a card: white, a hairline round it, the softest shadow at rest (.sheet is its earlier name) */
+  .card,
   .sheet {
-    background: var(--sheet);
-    border: 1px solid var(--rule);
+    background: var(--page);
+    border: 1px solid var(--border);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-xs);
+  }
+  /* a card that is pressed as a whole: under the pointer its edge darkens and it lifts one step */
+  .card-press {
+    transition:
+      box-shadow var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+  @media (hover: hover) {
+    .card-press:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+  /* the picked row in a plain list: the wash spreads past the row, so the text keeps its place */
+  .halo-pick {
+    box-shadow: 0 0 0 0.75rem var(--cobalt-wash);
+  }
+  /* a thousands comma in the mono face, pulled in: a mono comma is as wide as a digit ("14 , 775") */
+  .comma-in {
+    margin-inline: -0.14em;
+  }
+  /* a one-pixel edge drawn inside a mark, where a border would change its size */
+  .edge-in {
+    box-shadow: inset 0 0 0 1px var(--border-strong);
   }
   /* a ruled row: the report's basic unit */
   .ruled {
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--border);
   }
   .label {
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 500;
-    color: var(--ink-muted);
+    color: var(--text-muted);
   }
+  /* a link is cobalt: it is something you press */
   .link {
+    color: var(--cobalt);
     text-decoration: underline;
-    text-decoration-color: var(--rule-strong);
+    text-decoration-color: color-mix(in oklab, var(--cobalt) 35%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: text-decoration-color var(--duration-quick) var(--ease-standard);
@@ -277,8 +402,8 @@
   }
   /* loading: a quiet well where the content will be */
   .skeleton {
-    background: var(--sunk);
-    border-radius: 6px;
+    background: var(--neutral-tint);
+    border-radius: var(--radius-chip);
     animation: skeleton-breathe 1.6s var(--ease-standard) infinite alternate;
   }
   /* a control people press: steps up under the pointer, down under the finger */
@@ -454,6 +579,68 @@ details[open] > .drawer-body {
   }
 }
 
+/* ---- the chat answer arriving, once per browser session (components/core/chat-answer.tsx). The answer is in the
+   page from the first byte. A line in the layout's head sets html.chat-first before the first paint when this
+   session has not seen it yet, so without script, on a later page and under reduced motion everything is simply
+   there. The question shows at once, three dots wait 400 ms, then the answer fades in and rises 8 pixels over
+   400 ms. .chat-arriving on one chat plays it again (the Replay button of the design system). ---- */
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dots-out {
+  from,
+  99% {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.chat-dots {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-first .chat-dots,
+  .chat-arriving .chat-dots {
+    display: inline-flex;
+    animation: dots-out var(--duration-arrive) linear both;
+  }
+  .chat-first .chat-dots > span,
+  .chat-arriving .chat-dots > span {
+    animation: dot-pulse 800ms var(--ease-standard) infinite;
+  }
+  .chat-first .chat-dots > span:nth-child(2),
+  .chat-arriving .chat-dots > span:nth-child(2) {
+    animation-delay: 130ms;
+  }
+  .chat-first .chat-dots > span:nth-child(3),
+  .chat-arriving .chat-dots > span:nth-child(3) {
+    animation-delay: 260ms;
+  }
+  .chat-first .chat-reply,
+  .chat-arriving .chat-reply {
+    animation: answer-in var(--duration-arrive) var(--ease-out-expo) var(--duration-arrive) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -478,7 +665,7 @@ details[open] > .drawer-body {
 .maplibregl-ctrl-group {
   border-radius: var(--radius-control) !important;
   box-shadow: none !important;
-  border: 1px solid var(--rule-control);
+  border: 1px solid var(--border-strong);
 }
 .maplibregl-ctrl-group button {
   width: 44px !important;
@@ -494,10 +681,10 @@ details[open] > .drawer-body {
   outline-offset: -3px;
 }
 .maplibregl-popup-content {
-  background: var(--sheet);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-overlay);
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
   padding: 8px 12px;
 }
 .maplibregl-popup-tip {
@@ -512,6 +699,6 @@ details[open] > .drawer-body {
   color: var(--ink);
   font: 500 14px/20px var(--font-funnel-sans), sans-serif;
   padding: 8px 12px;
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-overlay);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
 }

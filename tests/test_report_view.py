@@ -215,6 +215,19 @@ class CopyRulesTest(Base):
             self.assertRegex(r.number_phrase, r"\d")
             self.assertRegex(r.number_phrase, vm.REFERENCE_POINT)
 
+    def test_a_reason_carries_the_stance_of_the_clause_it_supports(self):
+        """Each reason card leads with "Do this" or "Test this first": the stance of the first verdict clause that
+        shares a fact with it. The words stay the engine's (viewmodel.STANCE_LABEL)."""
+        clauses = self.plain["verdict_clauses"]
+        for written, reason in zip(self.plain["reasons"], self.view.reasons):
+            used = {x for k in ("headline", "number_phrase", "meaning") for x in vm.SLOT.findall(written.get(k) or "")}
+            want = next(c["stance"] for c in clauses if used & set(c["fact_ids"]))
+            self.assertEqual((reason.stance, reason.stance_label), (want, vm.STANCE_LABEL[want]), reason.headline)
+        self.assertEqual([r.stance for r in self.view.reasons], ["commit", "commit", "test"])
+        # Python's own templates have no clauses: the card then leads with nothing
+        bare = vm.build_report_view(self.sample, {})
+        self.assertTrue(all(r.stance is None and r.stance_label is None for r in bare.reasons))
+
     def test_reasons_carry_proof_and_a_joint_point_is_as_sure_as_its_weakest_part(self):
         f = vm.Facts(self.sample)
         order = ("strong", "fair", "thin")

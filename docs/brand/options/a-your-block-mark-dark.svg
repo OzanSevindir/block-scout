@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <!-- Made by tools/make_logo_options.py from a-your-block-mark.svg, for #0d1117. -->
+  <title>Block Scout</title>
+  <!-- A. Your block: nine city blocks, each 16 wide, streets 4 wide, 4 of street around. The middle block is yours. -->
+  <g fill="#F8FAFC">
+    <rect x="4" y="4" width="16" height="16" rx="4"/>
+    <rect x="24" y="4" width="16" height="16" rx="4"/>
+    <rect x="44" y="4" width="16" height="16" rx="4"/>
+    <rect x="4" y="24" width="16" height="16" rx="4"/>
+    <rect x="44" y="24" width="16" height="16" rx="4"/>
+    <rect x="4" y="44" width="16" height="16" rx="4"/>
+    <rect x="24" y="44" width="16" height="16" rx="4"/>
+    <rect x="44" y="44" width="16" height="16" rx="4"/>
+  </g>
+  <rect x="24" y="24" width="16" height="16" rx="4" fill="#525EFF"/>
+</svg>

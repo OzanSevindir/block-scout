@@ -1,6 +1,6 @@
 // One step of the plan: what to do, why (one sentence, one number), how the owner will know it works.
 // The steps are numbered because their order matters: the first is the most urgent.
-import { Sparkles } from "lucide-react";
+import { SIGNALS, StatusChip } from "@/components/core/status";
 import type { RecipeStep as Step } from "@/lib/report";
 import { ProofDrawer } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
@@ -30,10 +30,7 @@ export function RecipeStep({
         </span>
         <span className="font-medium">{TIMING[step.timing]}</span>
         {step.kind === "claude_idea" ? (
-          <span className="inline-flex items-center gap-1">
-            <Sparkles aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-            Claude’s idea, tested against the data
-          </span>
+          <StatusChip signal={SIGNALS.idea}>Claude’s idea, tested against the data</StatusChip>
         ) : null}
       </div>
       <h3 className="mt-3 text-h3 [overflow-wrap:anywhere]">{step.title}</h3>

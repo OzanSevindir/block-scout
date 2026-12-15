@@ -147,7 +147,9 @@
       "url": "https://www.yelp.com/biz/boba-up-seattle-3"
      }
     ]
-   }
+   },
+   "stance": "commit",
+   "stance_label": "Do this"
   },
   {
    "headline": "Service counts almost as much",
@@ -251,7 +253,9 @@
       "url": "https://www.google.com/maps/search/?api=1&query=OH%21+Bear+Cafe+%26+TeaHouse+4708+11th+Ave+NE%2C+Seattle%2C+WA+98105"
      }
     ]
-   }
+   },
+   "stance": "commit",
+   "stance_label": "Do this"
   },
   {
    "headline": "Few shops stay open late",
@@ -317,7 +321,9 @@
       "url": "https://www.google.com/maps/search/?api=1&query=Cafe+Happy+1408+NE+40th+St%2C+Seattle%2C+WA+98105"
      }
     ]
-   }
+   },
+   "stance": "test",
+   "stance_label": "Test this first"
   }
  ],
  "recipe": [

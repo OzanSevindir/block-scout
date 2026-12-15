@@ -6,7 +6,7 @@ import { TokenGallery } from "./token-gallery";
 
 export const metadata: Metadata = {
   title: "Design system · Block Scout",
-  description: "Block Scout’s tokens and components: every token and every component in every state, filled from the sample report.",
+  description: "Block Scout’s design system, Clear: every token and every component in every state, filled from the sample report.",
 };
 
 const SECTIONS = [
@@ -50,13 +50,14 @@ export default async function DesignSystem() {
       <div className="wrap flex-1 py-10 sm:py-14">
         <h1 className="max-w-[18ch] text-h1 sm:text-display">The Block Scout design system</h1>
         <p className="mt-4 max-w-[65ch] text-lead text-ink-muted">
-          A survey sheet: warm paper, ink, flat white sheets ruled into rows, and one accent. Every token and every component is
-          here in every state, filled from the sample report and the sample neighborhood scan.
+          Clear: a white page, slate text, cobalt for you, and six status roles that each come with a word and an icon. The
+          tokens and the new pieces come first; below them, every component in every state, filled from the sample report
+          and the sample neighborhood scan. The components D2 has yet to rebuild already render in the new colours.
         </p>
         <section id="tokens" aria-labelledby="tokens-title" className="mt-14 scroll-mt-24">
           <h2 id="tokens-title" className="text-h1">Tokens</h2>
-          <p className="mt-2 mb-8 max-w-[65ch] text-lead text-ink-muted">The values live in one stylesheet and are documented in DESIGN.md.</p>
-          <TokenGallery />
+          <p className="mt-2 mb-8 max-w-[65ch] text-lead text-muted">The values live in one stylesheet and are documented in DESIGN.md.</p>
+          <TokenGallery report={report} />
         </section>
         <div className="mt-20">
           <ComponentGallery report={report} where={where} costs={await getLiveCosts()} />

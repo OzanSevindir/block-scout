@@ -21,7 +21,7 @@ export type MapPoint = {
 export type MapShape = {
   name: string;
   geometry: Geometry;
-  /** 1 (lowest) to 6 (highest) on the sequential scale. Null: not ranked, drawn hatched. */
+  /** 1 (lowest) to 5 (highest) on the map scale. Null: not ranked, drawn hatched. */
   step: number | null;
   selected?: boolean;
 };
@@ -34,20 +34,19 @@ const IDLE_WAIT_MS = 2500;
  *  the token it copies. tests/test_web_tokens.py checks every value against web/app/globals.css, and that no
  *  other colour is typed in this file. */
 export const MAP_TOKENS = {
-  "--seq-1": "#ebe7dc",
-  "--seq-2": "#d5cebf",
-  "--seq-3": "#b4ab99",
-  "--seq-4": "#8b8272",
-  "--seq-5": "#5d554a",
-  "--seq-6": "#2e2923",
-  "--ink": "#1b1814",
+  "--map-1": "#ccebe6",
+  "--map-2": "#8fd3c8",
+  "--map-3": "#3fae9f",
+  "--map-4": "#0f7f73",
+  "--map-5": "#0b4f49",
+  "--text-strong": "#0f172a",
   "--cobalt": "#1f2de6",
-  "--sheet": "#fdfcf9",
+  "--page": "#ffffff",
 } as const;
-const SEQ = [MAP_TOKENS["--seq-1"], MAP_TOKENS["--seq-2"], MAP_TOKENS["--seq-3"], MAP_TOKENS["--seq-4"], MAP_TOKENS["--seq-5"], MAP_TOKENS["--seq-6"]];
-const INK = MAP_TOKENS["--ink"];
+const SEQ = [MAP_TOKENS["--map-1"], MAP_TOKENS["--map-2"], MAP_TOKENS["--map-3"], MAP_TOKENS["--map-4"], MAP_TOKENS["--map-5"]];
+const INK = MAP_TOKENS["--text-strong"];
 const COBALT = MAP_TOKENS["--cobalt"];
-const SHEET = MAP_TOKENS["--sheet"];
+const SHEET = MAP_TOKENS["--page"];
 
 function bounds(points: MapPoint[], shapes: MapShape[], outline?: Geometry | null) {
   let w = 180, s = 90, e = -180, n = -90;
@@ -204,12 +203,16 @@ export function MapPanel({
         });
         mapRef.current = map;
         map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
+        // MapLibre names its canvas a "region" called "Map": a landmark, and every map on a page would be the same
+        // one. The panel around it already carries the map's own description (role group), so the canvas is what it
+        // is to a keyboard: a thing you drive with the arrow keys.
+        map.getCanvas().setAttribute("role", "application");
         map.on("error", () => !gone && setMode((m) => (m === "live" ? m : "plain")));
         map.on("load", () => {
           if (gone) return;
           const feature = (g: Geometry, props: Record<string, unknown>) => ({ type: "Feature" as const, geometry: g, properties: props });
           map.addSource("shapes", { type: "geojson", data: { type: "FeatureCollection", features: shapes.map((s) => feature(s.geometry, { name: s.name, step: s.step ?? 0, selected: !!s.selected })) } });
-          map.addLayer({ id: "shapes-fill", type: "fill", source: "shapes", paint: { "fill-color": ["match", ["get", "step"], 1, SEQ[0], 2, SEQ[1], 3, SEQ[2], 4, SEQ[3], 5, SEQ[4], 6, SEQ[5], SHEET], "fill-opacity": ["case", ["==", ["get", "step"], 0], 0, 0.78] } });
+          map.addLayer({ id: "shapes-fill", type: "fill", source: "shapes", paint: { "fill-color": ["match", ["get", "step"], 1, SEQ[0], 2, SEQ[1], 3, SEQ[2], 4, SEQ[3], 5, SEQ[4], SHEET], "fill-opacity": ["case", ["==", ["get", "step"], 0], 0, 0.78] } });
           // the two marks the legend promises, drawn once on a canvas: hatching and a dashed ring
           const draw = (size: number, paint: (g: CanvasRenderingContext2D) => void) => {
             const c = document.createElement("canvas");
@@ -301,7 +304,7 @@ export function MapPanel({
 
   if (status === "loading")
     return (
-      <div role="status" className={cx("overflow-hidden rounded-panel border border-rule", heightClass)}>
+      <div role="status" className={cx("overflow-hidden rounded-card border border-rule", heightClass)}>
         <span className="sr-only">Loading the map. {label}</span>
         <Skeleton className="h-full w-full rounded-none" />
       </div>
@@ -321,7 +324,7 @@ export function MapPanel({
   return (
     <figure className="min-w-0">
       {/* a group, not an image: the live map keeps its own zoom buttons and links, each with its own name */}
-      <div ref={frame} role="group" aria-label={label} style={shaped} className={cx("relative overflow-hidden rounded-panel border border-rule bg-sunk", aspect ? "mx-auto" : heightClass)}>
+      <div ref={frame} role="group" aria-label={label} style={shaped} className={cx("relative overflow-hidden rounded-card border border-rule bg-sunk", aspect ? "mx-auto" : heightClass)}>
         {mode !== "live" ? (
           <div className="absolute inset-0 p-2">
             <StaticMap points={points} shapes={shapes} outline={outline} box={box} label={label} />

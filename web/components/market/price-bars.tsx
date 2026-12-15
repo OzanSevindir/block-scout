@@ -35,7 +35,7 @@ export function PriceBars({ tip, status = "ready", onRetry }: { tip: PriceTip | 
             </div>
             <div className="relative mt-2 h-2">
               <div
-                className={cx("settle h-full rounded-[2px]", r.ours ? "bg-cobalt" : r.compared ? "bg-chart-rest" : "border border-dashed border-rule-control", r.app && r.compared && "hatch")}
+                className={cx("settle h-full rounded-mark", r.ours ? "bg-cobalt" : r.compared ? "bg-chart-rest" : "border border-dashed border-rule-control", r.app && r.compared && "hatch")}
                 style={{ width: `${(r.price / max) * 100}%` }}
               />
               <span aria-hidden="true" className="absolute -top-1.5 -bottom-1.5 w-px bg-ink" style={{ left: typicalAt }} />

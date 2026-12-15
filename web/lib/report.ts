@@ -103,6 +103,14 @@ export interface Reason {
   number_phrase: string;
   meaning: string;
   proof: Proof;
+  /**
+   * The stance of the verdict clause this reason supports (they share a fact), so the card can lead with it. Null when the words are Python's templates, which have no clauses.
+   */
+  stance: ("commit" | "test") | null;
+  /**
+   * "Do this" or "Test this first". Null with stance.
+   */
+  stance_label: string | null;
 }
 /**
  * What a claim rests on. With no excerpt, the counts and source links carry it.

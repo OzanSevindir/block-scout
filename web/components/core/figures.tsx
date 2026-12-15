@@ -28,7 +28,7 @@ export function Mono({ children, className }: { children: string; className?: st
     <span className={className ? `figure ${className}` : "figure"}>
       {parts.map((p, i) => (
         <Fragment key={i}>
-          {i > 0 ? <span className="-mx-[0.14em]">,</span> : null}
+          {i > 0 ? <span className="comma-in">,</span> : null}
           {p}
         </Fragment>
       ))}

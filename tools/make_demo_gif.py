@@ -117,12 +117,12 @@ def walkthrough(browser, url: str, folder: str) -> Recorder:
     page.wait_for_timeout(900)
     rec = Recorder(page, folder)
     rec.hold(2.4)                                                   # Home: the promise and the sample
-    rec.click("Not sure where yet? Compare neighborhoods", seconds=1.6)
+    rec.click("Compare neighborhoods", seconds=1.6)
     rec.scroll_to("#compare", 1.0)                                  # the sliders beside the map
     rec.hold(0.6)
     rec.drag_slider(0, 0.0, 1.0)                                    # People down to nothing: the map and ranking move
     rec.hold(2.2)
-    rec.click("Summary", seconds=2.6)                               # the report: the verdict and the money headline
+    rec.click("Sample report", seconds=2.6)                         # the report: the answer and its conditions
     rec.scroll_to("#reasons", 1.1)
     rec.hold(1.3)
     rec.click("Competition", seconds=3.0)                           # the map beside the shop list

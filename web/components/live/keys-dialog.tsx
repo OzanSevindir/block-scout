@@ -157,7 +157,7 @@ export function KeysDialog({
       onClose={() => onOpenChange(false)}
       aria-labelledby={`${formId}-title`}
       aria-describedby={`${formId}-what`}
-      className="m-auto max-h-[calc(100svh-2rem)] w-[min(38rem,calc(100vw-2rem))] overflow-y-auto rounded-panel bg-sheet p-6 text-ink shadow-overlay backdrop:bg-ink/35 sm:p-8"
+      className="m-auto max-h-[calc(100svh-2rem)] w-[min(38rem,calc(100vw-2rem))] overflow-y-auto rounded-card bg-sheet p-6 text-ink shadow-overlay backdrop:bg-ink/35 sm:p-8"
     >
           <div className="flex items-start justify-between gap-4">
             <h2 id={`${formId}-title`} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-h2">
@@ -274,7 +274,7 @@ export function LiveStart({
         {look === "link" ? <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" /> : null}
       </button>
       {liveEnabled ? null : (
-        <div id={noteId} role="status" className={cx(explained ? "mt-3 max-w-[60ch] rounded-panel bg-sunk p-4" : "sr-only")}>
+        <div id={noteId} role="status" className={cx(explained ? "mt-3 max-w-[60ch] rounded-card bg-sunk p-4" : "sr-only")}>
           {explained ? (
             <>
               <p className="font-medium">Live runs are off on this site.</p>

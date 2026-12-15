@@ -1,6 +1,6 @@
 // Ruled rows that lie on the page itself, not in a sheet: watch-outs, and the steps of the plan.
 // A screen keeps its sheets for claims; a list that would become a wall of cards is a list of rows.
-import { Sparkles } from "lucide-react";
+import { SIGNALS, StatusChip } from "@/components/core/status";
 import type { HowSure, Hunch, RecipeStep as Step, WatchOut } from "@/lib/report";
 import { RulingTag } from "@/components/core/chips";
 import { HowSureChip } from "@/components/core/how-sure-chip";
@@ -81,10 +81,7 @@ export function StepItem({
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-muted">
           {showTiming ? <span className="font-medium">{TIMING[step.timing]}</span> : null}
           {step.kind === "claude_idea" ? (
-            <span className="inline-flex items-center gap-1">
-              <Sparkles aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-              Claude’s idea, tested against the data
-            </span>
+            <StatusChip signal={SIGNALS.idea}>Claude’s idea, tested against the data</StatusChip>
           ) : null}
         </p>
         {step.why ? <p className="mt-2 max-w-[60ch] [overflow-wrap:anywhere]">{step.why}</p> : null}

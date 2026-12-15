@@ -88,7 +88,7 @@ export function LovesAndWishes({
     <Sheet>
       <div className={cx("grid gap-x-10 gap-y-8", !stacked && showLoves && "lg:grid-cols-2")}>
         {showLoves ? (
-        <section aria-labelledby="loves-title" className="min-w-0">
+        <div role="group" aria-labelledby="loves-title" className="min-w-0">
           <h3 id="loves-title" className="inline-flex items-center gap-2 text-h3">
             <Heart aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
             {skipLoves > 0 ? "What else people love" : "What people love"}
@@ -108,9 +108,9 @@ export function LovesAndWishes({
               ))}
             </ul>
           )}
-        </section>
+        </div>
         ) : null}
-        <section aria-labelledby="wishes-title" className="min-w-0">
+        <div role="group" aria-labelledby="wishes-title" className="min-w-0">
           <h3 id="wishes-title" className="inline-flex items-center gap-2 text-h3">
             <Lightbulb aria-hidden="true" className="size-5 text-ink-muted" strokeWidth={1.75} />
             What people wish for
@@ -136,7 +136,7 @@ export function LovesAndWishes({
               </ul>
             </Disclosure>
           ) : null}
-        </section>
+        </div>
       </div>
     </Sheet>
   );
@@ -169,8 +169,8 @@ export function WhoComes({ customers, status = "ready", onRetry }: { customers: 
               <Figures text={w.sentence} />
             </p>
             {/* the track is all 100 reviews, so a bar is as long as its share and no longer */}
-            <div aria-hidden="true" className="mt-2 h-2 rounded-[2px] bg-sunk">
-              <div className="settle h-full rounded-[2px] bg-ink" style={{ width: `${Math.min(w.per_100, 100)}%` }} />
+            <div aria-hidden="true" className="mt-2 h-2 rounded-mark bg-sunk">
+              <div className="settle h-full rounded-mark bg-ink" style={{ width: `${Math.min(w.per_100, 100)}%` }} />
             </div>
             {w.how_sure ? <HowSureChip sure={w.how_sure} range={w.range?.text ?? null} className="mt-3" /> : null}
           </li>

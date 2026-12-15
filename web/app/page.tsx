@@ -1,23 +1,24 @@
-// Home: the promise, what you will sell and where, the way into the sample report, and a real piece of
-// that report beside it. Then what a report answers (each line opens the sample at that screen) beside a
-// real reason card, and why any claim can be checked, with the report's own evidence rules.
+// Home: the promise and the two ways in, beside the sample's answer as a short conversation. Then "Try your own
+// idea" as one sentence, what a report answers (each line opens the sample at that screen), and how it works.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { dayLabel } from "@/lib/format";
+import { count } from "@/lib/format";
 import { defaultSlug, getLiveCosts, getReport, getWhere, whereFor } from "@/lib/samples";
+import { BadgeCheck, Calculator, FileSearch } from "lucide-react";
 import { AppShell } from "@/components/core/app-shell";
+import { ChatAnswer } from "@/components/core/chat-answer";
 import { Figures } from "@/components/core/figures";
 import { ReasonCard } from "@/components/core/reason-card";
 import { buttonPrimary } from "@/components/core/states";
-import { VerdictCard } from "@/components/core/verdict-card";
+import { IconTile, type Signal } from "@/components/core/status";
 import { HomeStart } from "@/components/home/start";
 import { HowSureGuide } from "@/components/how/method-notes";
 
 export const metadata: Metadata = {
   title: "Block Scout: know your block before you open your shop",
-  description: "Block Scout reads the public reviews of the shops around you and answers your question first: should you open here, and how?",
+  description: "Block Scout reads your rivals’ reviews and shows what wins stars, with the proof one click away.",
 };
 
 // example ideas for the first field. Words only: picking one starts nothing.
@@ -40,6 +41,13 @@ export default async function Home() {
     ...(concept && where ? [{ q: where.question, a: "Neighborhoods compared for the same idea, re-ranked as you move three sliders.", href: `/where/${concept}`, to: "Where to open" }] : []),
   ];
   const graded = report.proof.method_sections.filter((s) => s.id === "how_sure");
+  // how it works, in three points, each led by an icon tile
+  const how: { tile: Signal; title: string; body: string }[] = [
+    { tile: { role: "info", icon: FileSearch }, title: "Proof beside every claim", body: "A number or a quote is one tap from where it came from: the counts, the source and the month." },
+    { tile: { role: "info", icon: Calculator }, title: "Counted by code", body: "Claude, an AI model, reads and writes. Code does every count, and checks every number Claude wrote." },
+    { tile: { role: "info", icon: BadgeCheck }, title: "Honest when it is thin", body: "Each claim says how sure it is: Strong, Fair or Thin. A small sample is called a small sample." },
+  ];
+  const hoods = where?.neighborhoods.length ?? null;
   return (
     <AppShell
       closing={
@@ -48,85 +56,73 @@ export default async function Home() {
             Check any claim yourself
           </h2>
           <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 gap-y-10 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-6 lg:pr-10">
-              <dl>
-                <div className="ruled py-4">
-                  <dt className="font-display text-h3">Proof beside every claim</dt>
-                  <dd className="mt-1 max-w-[50ch]">A number or a quote is one tap from where it came from: the counts, the source and the month.</dd>
-                </div>
-                <div className="ruled py-4">
-                  <dt className="font-display text-h3">Counted by code</dt>
-                  <dd className="mt-1 max-w-[50ch]">Claude, an AI model, reads and writes. Code does every count, and checks every number Claude wrote.</dd>
-                </div>
-                <div className="ruled py-4">
-                  <dt className="font-display text-h3">Honest when it is thin</dt>
-                  <dd className="mt-1 max-w-[50ch]">Each claim says how sure it is: Strong, Fair or Thin. A small sample is called a small sample.</dd>
-                </div>
-              </dl>
+            <div className="min-w-0 lg:col-span-6 lg:pr-8">
+              <ul>
+                {how.map((x) => (
+                  <li key={x.title} className="ruled flex items-start gap-4 py-4">
+                    <IconTile signal={x.tile} className="mt-0.5" />
+                    <div className="min-w-0">
+                      <h3 className="text-h3">{x.title}</h3>
+                      <p className="mt-1 max-w-[50ch]">{x.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link href={base} className={buttonPrimary}>
-                  See a sample report
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </Link>
                 <Link href="/how-it-works" className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
                   See how a report is made
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
+                <Link href={`${base}/building`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
+                  Watch how a report is built
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
               </div>
             </div>
-            <div data-ui className="min-w-0 lg:col-span-6">
-              <p className="mb-3">The sample’s own rules for how sure a claim is.</p>
+            <div className="min-w-0 lg:col-span-6">
+              <p className="mb-3 text-muted">The sample’s own rules for how sure a claim is.</p>
               <HowSureGuide sections={graded} />
             </div>
           </div>
         </div>
       }
     >
-      {/* the hero is one screen on a laptop. On a phone: the promise and the way in, then a real piece of the
-          sample, then the fields for your own idea */}
-      <section data-enter aria-labelledby="promise" className="flex flex-col justify-center py-10 lg:min-h-[max(46rem,calc(100svh-3.5625rem))] lg:py-12">
-        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-6 gap-y-10 lg:grid-cols-12">
-          <div className="hero-text contents min-w-0 lg:col-span-6 lg:block lg:pr-10">
-          <div className="order-1 min-w-0">
-            <h1 id="promise" className="max-w-[13ch] text-display lg:text-hero">
+      {/* the hero: the promise and the two ways in on the left, the sample's answer on the right. On a phone,
+          one column: the promise, the two ways in, then the answer */}
+      <section aria-labelledby="promise" className="py-12 lg:py-24">
+        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-12 lg:grid-cols-2">
+          <div className="min-w-0">
+            <p className="text-small font-medium text-muted">Seattle · free sample, no sign-up</p>
+            <h1 id="promise" className="mt-3 max-w-[14ch] text-hero-phone lg:text-hero">
               Know your block before you open your shop
             </h1>
-            <p className="mt-4 max-w-[52ch] text-lead">
-              Block Scout reads the public reviews of the shops around you in Seattle. It answers your question first: should you open here, and how? Every claim shows its proof.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="mt-4 max-w-[46ch] text-lead">Block Scout reads your rivals’ reviews and shows what wins stars, with the proof one click away.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link href={base} className={buttonPrimary}>
                 See a sample report
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               {concept ? (
                 <Link href={`/where/${concept}`} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
-                  Not sure where yet? Compare neighborhoods
+                  Compare neighborhoods
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               ) : null}
             </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-ink-muted">
-              <span>
-                The sample: {report.concept} in the {report.area}.
-              </span>
-              <Link href={`${base}/building`} className="link inline-flex min-h-11 items-center text-ink">
-                Watch how a report is built
-              </Link>
+            <p className="mt-6 text-small text-subtle">
+              <Figures strong={false} text={`${count(report.customers.reviews_read)} reviews read · ${count(report.customers.shops_total)} shops${hoods ? ` · ${count(hoods)} neighborhoods` : ""}`} />
             </p>
           </div>
-          <div className="order-3 min-w-0 lg:mt-6">
-            <div className="ruled pt-5">
-              <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} costs={costs} sampleHref={base} />
-            </div>
+          <div className="min-w-0">
+            <ChatAnswer view={report} framed proofHref={`${base}#proof-1`} />
           </div>
-          </div>
-          <div data-ui className="enter-once order-2 min-w-0 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-1">
-            <p className="mb-3">
-              <Figures strong={false} text={`From the sample report, as of ${dayLabel(report.proof.snapshot_date)}: ${report.customers.reviews_read} reviews read at ${report.customers.shops_read} of ${report.customers.shops_total} shops.`} />
-            </p>
-            <VerdictCard view={report} compact headingAs="p" />
-          </div>
+        </div>
+      </section>
+
+      {/* your own idea: a full-width band right under the hero */}
+      <section className="border-y border-border bg-surface-subtle py-12">
+        <div className="wrap">
+          <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} costs={costs} sampleHref={base} />
         </div>
       </section>
 
@@ -136,15 +132,15 @@ export default async function Home() {
             What a report answers
           </h2>
           <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 gap-y-10 lg:grid-cols-12">
-            <ul className="min-w-0 lg:col-span-6 lg:pr-10">
+            <ul className="min-w-0 lg:col-span-6 lg:pr-8">
               {asks.map((x) => (
                 <li key={x.href} className="ruled">
                   <Link href={x.href} className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-1 py-4">
                     <span className="min-w-0">
-                      <span className="block font-display text-h3 [overflow-wrap:anywhere]">{x.q}</span>
+                      <span className="block font-display text-h3 text-strong [overflow-wrap:anywhere]">{x.q}</span>
                       <span className="mt-1 block max-w-[55ch]">{x.a}</span>
                     </span>
-                    <span className="link inline-flex min-h-8 items-center gap-1.5 font-medium whitespace-nowrap">
+                    <span className="inline-flex min-h-8 items-center gap-1.5 font-medium whitespace-nowrap text-cobalt">
                       {x.to}
                       <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-(--duration-quick) ease-expo group-hover:translate-x-0.5" />
                     </span>
@@ -152,14 +148,13 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
-            <div data-ui className="min-w-0 lg:col-span-6">
-              <p className="mb-3">One reason from the sample, as the report shows it. Open “Why we say this”.</p>
+            <div className="min-w-0 lg:col-span-6">
+              <p className="mb-3 text-muted">One reason from the sample, as the report shows it. Open “Why we say this”.</p>
               <ReasonCard reason={report.reasons[2] ?? report.reasons[0]} />
             </div>
           </div>
         </div>
       </section>
-
     </AppShell>
   );
 }

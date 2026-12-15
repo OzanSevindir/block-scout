@@ -34,7 +34,7 @@ export function Hint({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8} align="start" className="z-50">
-          <Popover.Popup className="w-[min(20rem,calc(100vw-2rem))] rounded-panel border border-rule-strong bg-sheet p-4 text-small shadow-overlay transition-[opacity,transform] duration-(--duration-base) ease-expo data-[ending-style]:opacity-0 data-[starting-style]:-translate-y-1 data-[starting-style]:opacity-0">
+          <Popover.Popup className="w-[min(20rem,calc(100vw-2rem))] rounded-card border border-rule-strong bg-sheet p-4 text-small shadow-overlay transition-[opacity,transform] duration-(--duration-base) ease-expo data-[ending-style]:opacity-0 data-[starting-style]:-translate-y-1 data-[starting-style]:opacity-0">
             <Popover.Title render={<p />} className="font-sans text-body font-medium">
               {title}
             </Popover.Title>

@@ -51,6 +51,7 @@ SCREENS = [
     ("this-week", REPORT + "/this-week"),
     ("where", "/where/bubble-tea"),
     ("how-it-works", "/how-it-works"),
+    ("design-system", "/design-system"),
     *[(name, path) for name, path, _ in LIVE_PAGES],
 ]
 MIN_TAP = 44
@@ -150,6 +151,9 @@ def walk_landmarks(page, url: str, phone: bool) -> tuple[int, list[str]]:
     for i, name in enumerate(stops):
         if i:
             link = page.get_by_role("link", name=name, exact=True).first
+            if link.count() == 0:        # on a phone the site's links are behind "Menu"
+                page.locator("header summary", has_text="Menu").click()
+                link = page.get_by_role("link", name=name, exact=True).first
             link.scroll_into_view_if_needed()
             before = page.url
             link.click()

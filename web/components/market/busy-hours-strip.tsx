@@ -153,7 +153,7 @@ export function BusyHoursStrip({
                     const key = `${d.day}-${h}`;
                     if (!cell)
                       return (
-                        <td key={h} role="gridcell" className="h-7 rounded-[3px] border border-dashed border-rule-control">
+                        <td key={h} role="gridcell" className="h-7 rounded-mark border border-dashed border-rule-control">
                           <span className="sr-only">No data</span>
                         </td>
                       );
@@ -172,7 +172,7 @@ export function BusyHoursStrip({
                           aria-label={`${d.day}, ${cell.label}: ${cell.busyness} of 100, ${cell.shops} ${cell.shops === 1 ? "shop" : "shops"} open`}
                           className={cx(
                             // the inner edge keeps a quiet hour visible on the sheet, and apart from an hour with no data
-                            "relative block h-7 w-full cursor-pointer rounded-[3px] shadow-[inset_0_0_0_1px_var(--rule-control)] focus-visible:outline-offset-1",
+                            "relative block h-7 w-full cursor-pointer rounded-mark edge-in focus-visible:outline-offset-1",
                             shown.key === key && "outline-2 outline-offset-1 outline-cobalt",
                           )}
                           style={{ background: `var(--seq-${step})` }}
@@ -205,21 +205,21 @@ export function BusyHoursStrip({
       <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-ink-muted">
         <li className="inline-flex items-center gap-2">
           Quiet
-          <span aria-hidden="true" className="inline-flex gap-[3px]">
+          <span aria-hidden="true" className="inline-flex gap-0.5">
             {[1, 2, 3, 4, 5, 6].map((s) => (
-              <span key={s} className="h-3.5 w-5 rounded-[2px] shadow-[inset_0_0_0_1px_var(--rule-control)]" style={{ background: `var(--seq-${s})` }} />
+              <span key={s} className="h-3.5 w-5 rounded-mark edge-in" style={{ background: `var(--seq-${s})` }} />
             ))}
           </span>
           Busy
         </li>
         <li className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="relative h-3.5 w-5 rounded-[2px] bg-seq-2 shadow-[inset_0_0_0_1px_var(--rule-control)]">
+          <span aria-hidden="true" className="relative h-3.5 w-5 rounded-mark bg-seq-2 edge-in">
             <span className="absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full bg-ink" />
           </span>
           Fewer than {few} shops open
         </li>
         <li className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-3.5 w-5 rounded-[2px] border border-dashed border-rule-control" />
+          <span aria-hidden="true" className="h-3.5 w-5 rounded-mark border border-dashed border-rule-control" />
           No data
         </li>
       </ul>

@@ -42,7 +42,7 @@ export function CostReceipt({ receipt, status = "ready", onRetry }: { receipt: R
           </>
         )}
       </p>
-      <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Cost by step">
+      <div className="relative mt-4 overflow-x-auto" tabIndex={0} role="group" aria-label="Cost by step">
         <table className="w-full text-left sm:min-w-[30rem]">
           <caption className="sr-only">{receipt.label}, by step</caption>
           <thead>

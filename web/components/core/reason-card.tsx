@@ -4,6 +4,7 @@ import { sentenceCase } from "@/lib/format";
 import { HowSureChip } from "@/components/core/how-sure-chip";
 import { ProofDrawer } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
+import { SIGNALS, StatusChip } from "@/components/core/status";
 
 /** One mark per shop, the first `filled` in ink. The same count is always written beside it. */
 export function Dots({ filled, total, label }: { filled: number; total: number; label: string }) {
@@ -13,14 +14,23 @@ export function Dots({ filled, total, label }: { filled: number; total: number; 
         <span
           key={i}
           aria-hidden="true"
-          className={i < filled ? "size-3.5 rounded-[3px] bg-ink" : "size-3.5 rounded-[3px] border border-rule-control"}
+          className={i < filled ? "size-3.5 rounded-mark bg-strong" : "edge-in size-3.5 rounded-mark"}
         />
       ))}
     </div>
   );
 }
 
-export function ReasonCard({ reason, status = "ready", onRetry }: { reason: Reason | null } & StateProps) {
+export function ReasonCard({
+  reason,
+  proofId,
+  status = "ready",
+  onRetry,
+}: {
+  reason: Reason | null;
+  /** A name for the proof drawer, so a link can open it ("See the proof"). */
+  proofId?: string;
+} & StateProps) {
   const state = stateView({
     status: reason ? status : status === "ready" ? "empty" : status,
     onRetry,
@@ -35,15 +45,21 @@ export function ReasonCard({ reason, status = "ready", onRetry }: { reason: Reas
     first && first.out_of !== null && Number.isInteger(first.value) && Number.isInteger(first.out_of) && first.out_of <= 30 && first.out_of !== 100;
   return (
     <Sheet as="article" className="flex flex-col">
+      {/* led by the stance of the part of the verdict it supports: do this, or test this first */}
+      {reason.stance && reason.stance_label ? (
+        <StatusChip signal={SIGNALS.stance[reason.stance]} className="mb-4">
+          {reason.stance_label}
+        </StatusChip>
+      ) : null}
       <h3 className="text-h3 [overflow-wrap:anywhere]">{reason.headline}</h3>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
         {drawable ? <Dots filled={first.value} total={first.out_of ?? first.value} label={first.text} /> : null}
-        <p className="min-w-0 max-w-[30ch] text-lead font-medium [overflow-wrap:anywhere]">{sentenceCase(reason.number_phrase)}</p>
+        <p className="min-w-0 max-w-[30ch] text-lead font-medium text-strong [overflow-wrap:anywhere]">{sentenceCase(reason.number_phrase)}</p>
       </div>
       <p className="mt-4 max-w-[60ch]">{reason.meaning}</p>
       {reason.proof.how_sure ? <HowSureChip sure={reason.proof.how_sure} range={reason.proof.counts[0]?.range?.text ?? null} className="mt-4" /> : null}
       <div className="mt-auto pt-6">
-        <ProofDrawer proof={reason.proof} />
+        <ProofDrawer proof={reason.proof} id={proofId} />
       </div>
     </Sheet>
   );

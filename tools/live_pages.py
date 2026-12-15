@@ -81,9 +81,10 @@ def open_live(page, base: str, name: str) -> tuple[str | None, list]:
     if name == "live-keys":
         _answer_api(page, "hold")
         page.goto(base + "/", wait_until="load")
-        page.get_by_role("textbox", name="What will you sell?").fill(JOB["concept"])
-        page.get_by_role("textbox", name="In which neighborhood?").fill(JOB["area"])
-        page.get_by_role("button", name="Run a live report").click()
+        # by attribute, not by role: while one combobox lists its options the rest of the page is hidden from the role tree
+        page.locator('input[aria-label="Kind of shop"]').fill(JOB["concept"])
+        page.locator('input[aria-label="Neighborhood"]').fill(JOB["area"])
+        page.locator('form[aria-labelledby="own-idea"] button[type="submit"]').click()
         try:
             page.locator("dialog[open]").wait_for(state="visible", timeout=4000)
         except Exception:  # noqa: BLE001 - a build with live runs off shows a note instead of the dialog

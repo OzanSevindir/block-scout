@@ -1,15 +1,11 @@
 // A short excerpt from a public review: the words, whose shop, where it was posted and when.
 // Only excerpts the report already holds are ever shown.
-import { Heart, Lightbulb, MessageCircle } from "lucide-react";
 import type { Excerpt } from "@/lib/report";
 import { cx, monthLabel } from "@/lib/format";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
+import { SIGNALS, StatusChip } from "@/components/core/status";
 
-const KIND = {
-  pro: { icon: Heart, word: "Praise" },
-  con: { icon: MessageCircle, word: "A complaint" },
-  wish: { icon: Lightbulb, word: "A wish" },
-} as const;
+const KIND = { pro: "Praise", con: "A complaint", wish: "A wish" } as const;
 
 export function QuoteCard({
   excerpt,
@@ -34,8 +30,7 @@ export function QuoteCard({
     bare: true,
   });
   if (state || !excerpt) return <div className={className}>{state}</div>;
-  const kind = excerpt.sentiment ? KIND[excerpt.sentiment] : null;
-  const Icon = kind?.icon;
+  const kind = excerpt.sentiment ?? null;
   const body = (
     <figure className="min-w-0">
       <blockquote
@@ -51,12 +46,7 @@ export function QuoteCard({
         <span>
           {excerpt.source} review, {monthLabel(excerpt.month)}
         </span>
-        {kind && Icon ? (
-          <span className="inline-flex items-center gap-1">
-            <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-            {kind.word}
-          </span>
-        ) : null}
+        {kind ? <StatusChip signal={SIGNALS.quote[kind]}>{KIND[kind]}</StatusChip> : null}
       </figcaption>
     </figure>
   );

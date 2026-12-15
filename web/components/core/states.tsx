@@ -63,7 +63,7 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-panel border border-dashed border-rule-control p-5", className)}>
+    <div className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-dashed border-rule-control p-5", className)}>
       <CircleDashed aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ink-faint" strokeWidth={1.75} />
       <div className="min-w-0">
         <p className="font-medium">{title}</p>
@@ -89,7 +89,7 @@ export function ErrorState({
   className?: string;
 }) {
   return (
-    <div role="alert" className={cx("flex items-start gap-3", bare ? "" : "rounded-panel border border-complaint/40 bg-complaint-bg/50 p-5", className)}>
+    <div role="alert" className={cx("flex items-start gap-3", bare ? "" : "rounded-card border border-complaint/40 bg-complaint-bg/50 p-5", className)}>
       <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-complaint" strokeWidth={1.75} />
       <div className="min-w-0">
         <p className="font-medium">{title}</p>
