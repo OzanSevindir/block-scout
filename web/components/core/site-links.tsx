@@ -97,8 +97,15 @@ function Links({ links, path }: { links: readonly SiteLink[]; path: string | nul
   );
 }
 
+/** The page's own path. A static host serves a page as <path>/index.html (the Hugging Face copy), which is the
+ *  same page: read as it stands, Home ("/") would not be the current link there, and the browser's first
+ *  drawing would disagree with the server's HTML. */
+export function pagePath(path: string): string {
+  return path.replace(/\/(index\.html)?$/, "") || "/";
+}
+
 function Here({ links }: { links: readonly SiteLink[] }) {
-  return <Links links={links} path={usePathname()} />;
+  return <Links links={links} path={pagePath(usePathname())} />;
 }
 
 /** `fixed` draws the links for a known path (null: none current) without reading the address. */

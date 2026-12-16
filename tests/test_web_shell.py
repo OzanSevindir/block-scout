@@ -201,6 +201,15 @@ class NavigationTest(unittest.TestCase):
         self.assertIn("under: concept ? [`/report/${slug}`, `/where/${concept}`] : `/report/${slug}`", self.header)
         self.assertIn("under.some((u) => path === u || path.startsWith(`${u}/`))", self.links)
 
+    def test_the_current_link_is_the_same_on_a_static_host(self):
+        """The Hugging Face copy serves a page as <path>/index.html: Home must still be the current link there,
+        or the browser's first drawing disagrees with the server's HTML (a hydration error)."""
+        self.assertIn('return path.replace(/\\/(index\\.html)?$/, "") || "/";', self.links)
+        self.assertIn("path={pagePath(usePathname())}", self.links)
+        strip = lambda path: re.sub(r"/(index\.html)?$", "", path) or "/"      # the same rule, to show what it gives
+        self.assertEqual([strip(x) for x in ("/", "/index.html", "/how-it-works/index.html", "/where/bubble-tea/", "/report/a/plan")],
+                         ["/", "/", "/how-it-works", "/where/bubble-tea", "/report/a/plan"])
+
     def test_where_to_open_is_a_tab_between_plan_and_this_week(self):
         body = self.shell[self.shell.index("export function reportScreens"):self.shell.index("/** A report's own menu")]
         # one order for the sample and for a live report (D3b): the scan between Plan and This week, How it works last
