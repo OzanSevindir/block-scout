@@ -8,7 +8,7 @@
 :root {
   /* ---- surfaces ---- */
   --page: #ffffff; /* the page, and every card on it */
-  --surface-subtle: #f6f7f9; /* bands, table heads, the idea form, the chat window */
+  --surface-subtle: #f6f7f9; /* bands, table heads, the idea form, the stage of Home's answer */
   --border: #e4e7ec; /* card hairlines: 1.24:1 on the page, decoration only, never the one thing that says something */
   --border-strong: #7d8799; /* fields, neutral chip edges, a pressable card under the pointer: 3.62:1 on the page */
 
@@ -78,13 +78,13 @@
   --radius-chip: 6px; /* chips, badges */
   --radius-control: 10px; /* buttons, fields */
   --radius-card: 14px; /* cards */
-  --radius-panel: 20px; /* panels, the chat window */
+  --radius-panel: 20px; /* panels, the stage of Home's answer */
   --radius-bubble: 18px; /* a chat bubble; the speaker's corner is a chip's 6 */
 
   /* ---- depth: ink at 4 to 12 percent ---- */
   --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.04); /* a card at rest */
-  --shadow-sm: 0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06); /* a pressable card under the pointer */
-  --shadow-md: 0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08); /* popovers, drawers, the chat window */
+  --shadow-sm: 0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06); /* a pressable card under the pointer; a proof chip on Home's stage */
+  --shadow-md: 0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08); /* popovers, drawers, the question and the answer floating above Home's stage */
   --shadow-overlay: 0 14px 36px -14px rgb(15 23 42 / 0.32), 0 2px 6px -2px rgb(15 23 42 / 0.14); /* dialogs */
 
   /* ---- motion ---- */
@@ -196,6 +196,12 @@
   --text-display: 2.75rem;
   --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.035em;
+  --text-ask: 2.5rem; /* 40: the question of "Try your own idea", from a tablet up */
+  --text-ask--line-height: 1.2;
+  --text-ask--letter-spacing: -0.03em;
+  --text-ask-phone: 1.75rem; /* 28: the same sentence on a phone */
+  --text-ask-phone--line-height: 1.25;
+  --text-ask-phone--letter-spacing: -0.025em;
   --text-h1: 2.125rem;
   --text-h1--line-height: 1.12;
   --text-h1--letter-spacing: -0.03em;
@@ -736,6 +742,136 @@ details[open] > .drawer-body {
   }
   .chat-first .chat-seen:not(.chat-arriving) .chat-reply {
     animation: none;
+  }
+}
+
+/* ---- Home's stage (components/core/chat-answer.tsx, framed): a grey frame the question breaks out of at the top
+   right and the answer at the bottom left, with a proof chip on each of the other two corners. With a mouse, and
+   without reduced motion, it arrives once (the same once per browser session as the chat answer): the bubble
+   slides in from the right and settles with a slight overshoot (320 ms), the answer rises 16 pixels and fades in
+   120 ms later, its pill pops from 0.96, its rows tick in 60 ms apart, and the chips drift in last. Every piece
+   starts within 400 ms and all of it has ended by 800. Then the pieces shift up to 6 pixels against the pointer,
+   each at its own depth (the bubble most, the frame least; --sx and --sy are set by StageDrift), and settle back
+   when it leaves. Nothing loops. On touch and under reduced motion nothing moves: the end state is simply there.
+   Home's headline is never part of it. ---- */
+@keyframes stage-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stage-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stage-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes stage-pop {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes stage-tick {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stage-drift {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x, 0), var(--from-y, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* the pointer's shift: whole pixels at rest, so the words stay sharp. A piece inside the frame moves with it
+     and adds its own share */
+  .stage,
+  .stage > .stage-bubble,
+  .stage > .stage-card,
+  .stage > .stage-chip {
+    translate: round(calc(var(--sx, 0) * var(--depth) * -1px), 1px) round(calc(var(--sy, 0) * var(--depth) * -1px), 1px);
+    transition: translate var(--duration-base) var(--ease-standard);
+  }
+  .stage {
+    --depth: 1;
+  }
+  .stage > .stage-bubble {
+    --depth: 5; /* 6 with the frame's own */
+  }
+  .stage > .stage-chip-a {
+    --depth: 4;
+  }
+  .stage > .stage-card {
+    --depth: 3;
+  }
+  .stage > .stage-chip-b {
+    --depth: 2;
+  }
+
+  /* the arrival */
+  .chat-first .stage:not(.chat-seen) > .stage-bubble,
+  .stage.chat-arriving > .stage-bubble {
+    animation: stage-bubble-in var(--duration-slow) cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  .chat-first .stage:not(.chat-seen) > .stage-sender,
+  .stage.chat-arriving > .stage-sender {
+    animation: stage-fade-in var(--duration-base) var(--ease-standard) 120ms both;
+  }
+  .chat-first .stage:not(.chat-seen) > .stage-card,
+  .stage.chat-arriving > .stage-card {
+    animation: stage-card-in var(--duration-arrive) var(--ease-out-expo) 120ms both;
+  }
+  .chat-first .stage:not(.chat-seen) .stage-pill,
+  .stage.chat-arriving .stage-pill {
+    animation: stage-pop 240ms cubic-bezier(0.34, 1.4, 0.64, 1) 220ms both;
+  }
+  .chat-first .stage:not(.chat-seen) .stage-row,
+  .stage.chat-arriving .stage-row {
+    animation: stage-tick 240ms var(--ease-out-expo) both;
+    animation-delay: calc(280ms + var(--i, 0) * 60ms);
+  }
+  .chat-first .stage:not(.chat-seen) > .stage-chip,
+  .stage.chat-arriving > .stage-chip {
+    animation: stage-drift var(--duration-arrive) var(--ease-out-expo) 400ms both;
+  }
+  .stage > .stage-chip-a {
+    --from-x: -10px;
+    --from-y: -6px;
+  }
+  .stage > .stage-chip-b {
+    --from-x: 10px;
+    --from-y: 6px;
   }
 }
 

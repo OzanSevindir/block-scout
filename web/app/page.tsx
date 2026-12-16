@@ -1,5 +1,6 @@
-// Home: the promise and the two ways in, beside the sample's answer as a short conversation. Then "Try your own
-// idea" as one sentence, what a report answers (each line opens the sample at that screen), and how it works.
+// Home: the promise and the two ways in, beside the sample's answer on a stage (the question and the answer break
+// out of a grey frame, with two proof chips on its corners). Then "Try your own idea" as one centred sentence,
+// what a report answers (each line opens the sample at that screen), and how it works.
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,6 +15,7 @@ import { Figures } from "@/components/core/figures";
 import { ReasonCard } from "@/components/core/reason-card";
 import { buttonPrimary } from "@/components/core/states";
 import { IconTile, type Signal } from "@/components/core/status";
+import { StageChips } from "@/components/home/stage-chips";
 import { HomeStart } from "@/components/home/start";
 import { HowSureGuide } from "@/components/how/method-notes";
 
@@ -91,10 +93,11 @@ export default async function Home() {
         </div>
       }
     >
-      {/* the hero: the promise and the two ways in on the left, the sample's answer on the right. On a phone,
-          one column: the promise, the two ways in, then the answer */}
-      <section aria-labelledby="promise" className="py-10 lg:py-12">
-        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      {/* the hero: the promise and the two ways in on the left, the sample's answer on its stage on the right. On a
+          phone, one column: the promise, the two ways in, then the stage. The stage's pieces break out of its
+          frame: what leaves the section sideways is clipped here, not on the page, so the header still sticks */}
+      <section aria-labelledby="promise" className="overflow-x-clip py-10 lg:py-12">
+        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 lg:grid-cols-2 xl:grid-cols-[minmax(0,13fr)_minmax(0,10fr)]">
           <div className="min-w-0">
             <p className="text-small font-medium text-muted">Seattle · free sample, no sign-up</p>
             {/* the promise breaks between phrases, never inside one: two lines on a laptop ("Know your block before /
@@ -125,12 +128,17 @@ export default async function Home() {
             </p>
           </div>
           <div className="min-w-0">
-            <ChatAnswer view={report} framed proofHref={`${base}#proof-1`} />
+            <ChatAnswer
+              view={report}
+              framed
+              proofHref={`${base}#proof-1`}
+              chips={<StageChips groups={report.rival_groups} shops={report.customers.shops_total} busy={report.busy_hours} />}
+            />
           </div>
         </div>
       </section>
 
-      {/* your own idea: a full-width band right under the hero */}
+      {/* your own idea: a full-width band right under the hero, one centred column */}
       <section className="border-y border-border bg-surface-subtle py-section">
         <div className="wrap">
           <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} costs={costs} sampleHref={base} />

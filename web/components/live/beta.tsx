@@ -17,7 +17,8 @@ export function BetaLine({ className }: { className?: string }) {
   return (
     <p className={cx("text-small text-muted", className)}>
       Live runs are new. If something breaks,{" "}
-      <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="link text-strong">
+      {/* the link and its mark stay on one line */}
+      <a href={ISSUES_URL} target="_blank" rel="noreferrer" className="link whitespace-nowrap text-strong">
         tell us
         <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3.5 align-[-0.1em]" />
         <span className="sr-only">(opens in a new tab)</span>

@@ -9,20 +9,14 @@
 // be picked from two full-size lists, because a cell is smaller than a fingertip.
 import { useEffect, useId, useRef, useState } from "react";
 import type { BusyHours } from "@/lib/report";
+import { BUSY_WORDS as WORDS, seqStep } from "@/lib/busy";
 import { cx } from "@/lib/format";
 import { SourceList } from "@/components/core/proof-drawer";
 import { Sheet, stateView, type StateProps } from "@/components/core/states";
 
-const WORDS = ["Very quiet", "Quiet", "Moderate", "Fairly busy", "Busy", "Busiest"];
-
 /** "10 AM" -> "10a", for the narrow column heads; the full label is read to a screen reader */
 function shortHour(label: string): string {
   return label.replace(" AM", "a").replace(" PM", "p");
-}
-
-/** 0 to 100 -> step 1 to 6 on the heat scale */
-export function seqStep(busyness: number): number {
-  return Math.min(6, Math.max(1, Math.floor(busyness / (100 / 6)) + 1));
 }
 
 export function BusyHoursStrip({

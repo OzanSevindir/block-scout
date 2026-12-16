@@ -1,7 +1,8 @@
 "use client";
 
-// "Try your own idea", as one sentence: "Should I open a [kind] shop in [neighborhood]?", then "Run a live
-// report". Each blank is a combobox: the examples are its options and anything else may be typed. A live run
+// "Try your own idea", as one centred sentence at display size: "Should I open a [kind] shop in
+// [neighborhood]?", then "Run a live report" and its note under it. On a phone the sentence stacks and the blanks
+// and the button take the full width. Each blank is a combobox: the examples are its options and anything else may be typed. A live run
 // needs the owner's own keys: the button opens the keys dialog. With no live server configured it explains in
 // place and points to the sample. Nothing typed here is sent anywhere until a run starts.
 import { useState } from "react";
@@ -33,14 +34,14 @@ export function Blank({
 }) {
   return (
     <Autocomplete.Root items={options} value={value} onValueChange={onChange} openOnInputClick>
-      <span className={cx("relative inline-flex min-w-0 align-middle", className)}>
+      <span className={cx("relative inline-flex min-w-0 items-baseline", className)}>
         <Autocomplete.Input
           aria-label={name}
           placeholder={placeholder}
           autoComplete="off"
-          className="h-12 w-full min-w-0 rounded-control border border-border-strong bg-page pr-9 pl-3 font-sans text-lead font-medium text-strong placeholder:font-normal placeholder:text-subtle hover:border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+          className="h-14 w-full min-w-0 rounded-control border border-border-strong bg-page pr-11 pl-4 font-sans text-h3 font-medium tracking-normal text-strong placeholder:text-body placeholder:font-normal sm:placeholder:text-lead placeholder:text-subtle hover:border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:text-h2"
         />
-        <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted" />
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-muted" />
       </span>
       <Autocomplete.Portal>
         <Autocomplete.Positioner sideOffset={4} align="start" className="z-50">
@@ -98,30 +99,36 @@ export function HomeStart({
         else setAsked(true);
       }}
     >
-      <h2 id="own-idea" className="text-h2">
-        Try your own idea
-      </h2>
-      <p className="mt-1 text-muted">Seattle neighborhoods only, for now.</p>
-      {/* one sentence with two blanks; on a phone each blank takes a line of its own */}
-      <div className="mt-5 flex flex-col gap-x-3 gap-y-3 font-display text-h2 text-strong sm:flex-row sm:flex-wrap sm:items-center">
-        <span>Should I open a</span>
-        <Blank name="Kind of shop" value={concept} onChange={(v) => { setConcept(v); setAsked(false); }} options={concepts} placeholder={`for example, ${sample.concept}`} className="w-full sm:w-72" />
-        <span>shop in</span>
-        <span className="flex min-w-0 items-center gap-2">
-          <Blank name="Neighborhood" value={area} onChange={(v) => { setArea(v); setAsked(false); }} options={areas} placeholder={`for example, ${placeName(sample.area)}`} className="w-full sm:w-80" />
-          <span>?</span>
-        </span>
-      </div>
-      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button type="submit" className={buttonSecondary} aria-expanded={asked} aria-controls="live-run-note">
+      {/* one centred column: the heading, the sentence, then the button and its note under it */}
+      <div className="mx-auto flex max-w-220 flex-col items-stretch text-center sm:items-center">
+        <h2 id="own-idea" className="text-h1">
+          Try your own idea
+        </h2>
+        <p className="mt-2 text-muted">Seattle neighborhoods only, for now.</p>
+        {/* one sentence with two blanks, its words, the blanks' text and the "?" on one baseline; it breaks after
+            the first blank. On a phone each part takes a line of its own */}
+        <div className="mt-8 flex flex-col gap-y-3 font-display text-ask-phone text-strong sm:items-center sm:gap-y-4 sm:text-ask">
+          <span className="flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:items-baseline sm:justify-center">
+            <span>Should I open a</span>
+            <Blank name="Kind of shop" value={concept} onChange={(v) => { setConcept(v); setAsked(false); }} options={concepts} placeholder={`for example, ${sample.concept}`} className="w-full sm:w-80" />
+          </span>
+          <span className="flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:items-baseline sm:justify-center">
+            <span>shop in</span>
+            <span className="flex min-w-0 items-baseline gap-2">
+              <Blank name="Neighborhood" value={area} onChange={(v) => { setArea(v); setAsked(false); }} options={areas} placeholder={`for example, ${placeName(sample.area)}`} className="w-full sm:w-96" />
+              <span>?</span>
+            </span>
+          </span>
+        </div>
+        <button type="submit" className={cx(buttonSecondary, "mt-8 w-full justify-center sm:w-auto")} aria-expanded={asked} aria-controls="live-run-note">
           Run a live report
           <BetaTag />
         </button>
-        {asked ? null : <span className="text-muted">{liveEnabled ? "Uses your own API keys. They stay in this tab." : "Live runs are off on this site."}</span>}
+        {asked ? null : <p className="mt-3 text-muted">{liveEnabled ? "Uses your own API keys. They stay in this tab." : "Live runs are off on this site."}</p>}
+        {liveEnabled ? <BetaLine className="mt-1" /> : null}
       </div>
-      {liveEnabled ? <BetaLine className="mt-2" /> : null}
       {/* said in place, not in a modal: there is nothing to confirm */}
-      <div id="live-run-note" role="status" className={cx(asked ? "mt-4 max-w-[60ch] rounded-card border border-border bg-page p-4" : "sr-only")}>
+      <div id="live-run-note" role="status" className={cx(asked ? "mx-auto mt-4 max-w-[60ch] rounded-card border border-border bg-page p-4" : "sr-only")}>
         {asked && !named ? (
           <p className="font-medium text-strong">Name the kind of shop and the neighborhood first.</p>
         ) : asked ? (

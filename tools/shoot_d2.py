@@ -12,7 +12,7 @@ Every screen at both sizes comes from `python tools/shoot_screens.py --out docs/
   re-rank.webm                  Where to open: a slider moves (from the keyboard) and the cards slide to their new places
   count-up.webm                 Summary: the drinks-a-day number counting up once
 
-Run it after shoot_screens: it ends by saving every PNG of the folder as a 256-colour file.
+Run it after shoot_screens: it ends by saving every PNG of the folder again with lossless compression (full colour).
 No API calls. The maps ask OpenFreeMap for tiles; when they do not load, the page draws the same marks without them.
 """
 from __future__ import annotations
@@ -38,8 +38,9 @@ MAPS = [   # name, path, the element that holds the map and its legend
 
 
 def shrink(folder: str) -> int:
-    """Every PNG of the folder (the screen shots too, when they were shot first) as a 256-colour file, when Pillow
-    is there: a flat page loses nothing the eye sees, and the folder is about a third of the size. Returns KB."""
+    """Every PNG of the folder saved again with the best lossless compression, when Pillow is there: the same
+    pixels in a smaller file. Never fewer colours: a 256-colour file turned the map's darkest teal purple
+    (#312C4F for #0B4F49) and shifted the other steps. Returns the folder's PNGs in KB."""
     paths = sorted(glob.glob(os.path.join(folder, "*.png")))
     try:
         from PIL import Image
@@ -47,8 +48,16 @@ def shrink(folder: str) -> int:
         return sum(os.path.getsize(x) for x in paths) // 1024
     for path in paths:
         with Image.open(path) as im:
-            if im.mode != "P":
-                im.convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
+            if im.mode == "P":
+                continue            # an earlier 256-colour file: reshoot it, saving it again cannot bring its colours back
+            im.load()
+            before = os.path.getsize(path)
+            tmp = path + ".tmp"
+            im.save(tmp, format="PNG", optimize=True, compress_level=9)
+        if os.path.getsize(tmp) < before:
+            os.replace(tmp, path)
+        else:
+            os.remove(tmp)
     return sum(os.path.getsize(x) for x in paths) // 1024
 
 
@@ -72,6 +81,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--url", default="http://localhost:3210")
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "design", "d2"))
+    ap.add_argument("--maps-only", action="store_true", help="shoot the two maps again and leave the clips as they are")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     seen = "try { sessionStorage.setItem('bs-chat-seen', '1') } catch (e) {}"
@@ -119,11 +129,12 @@ def main() -> int:
             page.goto(args.url + REPORT, wait_until="load")
             page.wait_for_timeout(1800)
 
-        clip(browser, args.out, "chat-arrival", 1280, 720, chat)
-        clip(browser, args.out, "re-rank", 1280, 800, rerank)
-        clip(browser, args.out, "count-up", 1280, 720, count)
+        if not args.maps_only:
+            clip(browser, args.out, "chat-arrival", 1280, 720, chat)
+            clip(browser, args.out, "re-rank", 1280, 800, rerank)
+            clip(browser, args.out, "count-up", 1280, 720, count)
         browser.close()
-    print(f"the folder's PNGs as 256-colour files: {shrink(args.out)} KB in all")
+    print(f"the folder's PNGs, full colour, lossless: {shrink(args.out)} KB in all")
     return 0
 
 

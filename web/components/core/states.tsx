@@ -156,7 +156,9 @@ export function stateView({
 }
 
 // ---- the two button looks. One filled button a view; every other button shares the second look. ----
+// A button that ends in an arrow or a chevron pads a little less on that side: the glyph is narrower than its
+// box, so with equal padding the words would sit left of the button's centre.
 export const buttonPrimary =
-  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control bg-cobalt px-5 font-medium text-on-cobalt hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-50";
+  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control bg-cobalt px-5 font-medium text-on-cobalt hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-50 has-[>svg:last-child]:pr-4";
 export const buttonSecondary =
-  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-border-strong bg-page px-4 font-medium text-strong hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50";
+  "press inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-border-strong bg-page px-4 font-medium text-strong hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50 has-[>svg:last-child]:pr-3.5";

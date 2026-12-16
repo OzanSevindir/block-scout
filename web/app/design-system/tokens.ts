@@ -66,7 +66,7 @@ export function contrast(a: string, b: string): string {
 
 export const SURFACES: Swatch[] = [
   { token: "--page", name: "Page", value: VALUES["--page"], use: "The page, and every card on it." },
-  { token: "--surface-subtle", name: "Surface, subtle", value: VALUES["--surface-subtle"], use: "Bands, table heads, the idea form, the chat window." },
+  { token: "--surface-subtle", name: "Surface, subtle", value: VALUES["--surface-subtle"], use: "Bands, table heads, the idea form, the stage of Home’s answer." },
   { token: "--border", name: "Border", value: VALUES["--border"], use: "Card hairlines. Decoration only.", on: ["--page"], kind: "decor" },
   { token: "--border-strong", name: "Border, strong", value: VALUES["--border-strong"], use: "Fields, neutral chip edges, a pressable card under the pointer.", on: ["--page", "--surface-subtle"], kind: "mark" },
 ];
@@ -144,6 +144,8 @@ export const TYPE_SCALE = [
   { role: "Hero", cls: "font-display text-hero text-strong", spec: "Funnel Display 500 · 56/58 · -0.035em · Home, from a laptop up", sample: "Know your block" },
   { role: "Hero, phone", cls: "font-display text-hero-phone text-strong", spec: "Funnel Display 500 · 36/40 · -0.03em · Home, on a phone", sample: "Know your block" },
   { role: "Display", cls: "font-display text-display text-strong", spec: "Funnel Display 500 · 44/47 · -0.035em", sample: "What a report answers" },
+  { role: "Ask", cls: "font-display text-ask text-strong", spec: "Funnel Display 500 · 40/48 · -0.03em · the sentence of Try your own idea, from a tablet up", sample: "Should I open a" },
+  { role: "Ask, phone", cls: "font-display text-ask-phone text-strong", spec: "Funnel Display 500 · 28/35 · -0.025em · the same sentence on a phone", sample: "Should I open a" },
   { role: "H1", cls: "font-display text-h1 text-strong", spec: "Funnel Display 500 · 34/38 · -0.03em", sample: "Why this answer?" },
   { role: "H2", cls: "font-display text-h2 text-strong", spec: "Funnel Display 500 · 26/31 · -0.025em", sample: "Try your own idea" },
   { role: "H3", cls: "font-display text-h3 text-strong", spec: "Funnel Display 500 · 20/26 · -0.015em", sample: "Few shops stay open late" },
@@ -162,14 +164,14 @@ export const RADII = [
   { name: "Control", cls: "rounded-control", value: "10", use: "Buttons, fields, icon tiles" },
   { name: "Card", cls: "rounded-card", value: "14", use: "Cards" },
   { name: "Bubble", cls: "rounded-bubble", value: "18", use: "A chat bubble; the speaker’s corner is 6" },
-  { name: "Panel", cls: "rounded-panel", value: "20", use: "Panels, the chat window" },
+  { name: "Panel", cls: "rounded-panel", value: "20", use: "Panels, the stage of Home’s answer" },
   { name: "Full", cls: "rounded-full", value: "full", use: "Pills, avatars, rank badges" },
 ];
 
 export const SHADOWS = [
   { name: "xs", cls: "shadow-xs", use: "A card at rest." },
   { name: "sm", cls: "shadow-sm", use: "A pressable card under the pointer." },
-  { name: "md", cls: "shadow-md", use: "Popovers, drawers, the chat window." },
+  { name: "md", cls: "shadow-md", use: "Popovers, drawers, the question and the answer floating above Home’s stage." },
   { name: "Overlay", cls: "shadow-overlay", use: "Dialogs only." },
 ];
 
@@ -183,9 +185,9 @@ export const BREAKPOINTS = [
 
 export const MOTION = [
   { name: "Quick", value: "120 ms", use: "A button scales to 0.98 under the finger; a hover changes a colour." },
-  { name: "Base", value: "200 ms", use: "A popover opens; a pressable card lifts 2 pixels with the sm shadow; the report bar’s line slides to the picked tab." },
-  { name: "Slow", value: "320 ms", use: "Where to open cards slide to their new places when a slider moves; a drawer and Show more fade and grow." },
-  { name: "Arrive", value: "400 ms", use: "The answer arriving (400 of dots, then 400 of fade and rise); the drinks-a-day number counting up once." },
+  { name: "Base", value: "200 ms", use: "A popover opens; a pressable card lifts 2 pixels with the sm shadow; the report bar’s line slides to the picked tab; the stage’s pieces follow the pointer and settle back." },
+  { name: "Slow", value: "320 ms", use: "Where to open cards slide to their new places when a slider moves; a drawer and Show more fade and grow; the question slides onto Home’s stage." },
+  { name: "Arrive", value: "400 ms", use: "The answer arriving (400 of dots, then 400 of fade and rise; on Home’s stage, a rise of 16 pixels with no dots, all of it over by 800); the drinks-a-day number counting up once." },
 ];
 
 export const VOICE = [

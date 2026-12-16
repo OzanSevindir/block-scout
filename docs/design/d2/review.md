@@ -149,6 +149,7 @@ setup; neither was changed.
 - **The design-system page** got the new tokens, marks, heat steps, padding table, list row, logo, Next card,
   illustrations and count-up, but its older specimens were not re-reviewed one by one.
 - **Not tested:** a screen reader, a physical phone, real Safari. WebKit was not re-run in this step.
+  (D2b re-ran WebKit on four screens: `docs/design/d2b/review.md`.)
 - **The Hugging Face Space** still shows the earlier look; it was not republished from this branch.
 
 ## Files
@@ -156,7 +157,8 @@ setup; neither was changed.
 - Every screen at 1440x900 and 390x844, first screen and full page: `<screen>-<size>-first.png`, `-full.png`
   (the live pages included).
 - The maps with their legends: `map-competition-1440.png`, `map-competition-390.png`, `map-where-1440.png`,
-  `map-where-390.png`.
+  `map-where-390.png`. Reshot in D2b in full colour: the first files were cut to 256 colours, which
+  shifted the teal steps.
 - Clips: `chat-arrival.webm`, `re-rank.webm` (the sliders moved from the keyboard so the cards stay in view),
   `count-up.webm`.
 - The README's images were refreshed: `docs/screenshots/` and `docs/demo.gif`.

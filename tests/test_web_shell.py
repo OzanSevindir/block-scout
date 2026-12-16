@@ -182,5 +182,74 @@ class ClearEverywhereTest(unittest.TestCase):
         self.assertRegex(css, r"\.picked\s*\{[^}]*inset 0 0 0 2px var\(--cobalt\)")
 
 
+class SignOffTest(unittest.TestCase):
+    """D2b: Home's stage and its motion, the centred band, and review shots that keep their colours."""
+
+    def test_the_stage_breaks_out_of_its_frame_and_its_chips_are_real_text(self):
+        chat = read(os.path.join(WEB, "components", "core", "chat-answer.tsx"))
+        self.assertNotIn('"use client"', chat)                         # the answer is still the server's HTML
+        # the chips come after the answer card, so they are read after it
+        self.assertLess(chat.index("stage-card"), chat.index("{framed ? chips : null}"))
+        self.assertIn("{framed ? null : (", chat)                        # no dots on the stage
+        chips = read(os.path.join(WEB, "components", "home", "stage-chips.tsx"))
+        self.assertNotIn('"use client"', chips)
+        self.assertIn("hidden", chips)                                  # hidden on a phone
+        self.assertIn("sm:inline-flex", chips)
+        self.assertIn("plural(shops,", chips)                           # the report's own count
+        self.assertIn("busiestHour(busy)", chips)                       # and its own busiest hour
+        self.assertNotRegex(chips, r">\s*\d")                           # no figure typed into the chip
+        home = read(os.path.join(WEB, "app", "page.tsx"))
+        # what leaves the hero sideways is clipped on the hero, not on the page (the sticky header still works)
+        self.assertRegex(home, r'<section aria-labelledby="promise" className="overflow-x-clip')
+        self.assertNotIn("overflow-x-clip", read(LAYOUT))
+
+    def test_the_stage_moves_only_with_a_mouse_and_never_the_headline(self):
+        css = read(os.path.join(WEB, "app", "globals.css"))
+        gate = "@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {"
+        self.assertEqual(css.count(gate), 1)
+        start = css.index(gate)
+        stage = css[start:css.index("@media (prefers-reduced-motion: reduce)")]
+        outside = css[:start] + css[css.index("@media (prefers-reduced-motion: reduce)"):]
+        # every animation and the pointer's shift live inside the gate: on touch and under reduced motion nothing moves
+        self.assertNotRegex(outside, r"animation:\s*stage-")
+        self.assertNotIn("var(--sx", outside)
+        for piece in ("stage-bubble-in", "stage-card-in", "stage-pop", "stage-tick", "stage-drift"):
+            self.assertRegex(stage, r"animation:\s*" + piece)
+        self.assertNotIn("infinite", stage)                             # nothing loops
+        self.assertNotRegex(stage, r"h1|#promise|\.text-hero")          # the headline is never part of it
+        # once per browser session, like the chat answer, or on Replay
+        self.assertIn(".chat-first .stage:not(.chat-seen) > .stage-bubble", stage)
+        self.assertIn(".stage.chat-arriving > .stage-bubble", stage)
+        # every piece starts within 400 ms and all of it has ended by 800
+        self.assertIn("stage-drift var(--duration-arrive) var(--ease-out-expo) 400ms both", stage)
+        self.assertIn("calc(280ms + var(--i, 0) * 60ms)", stage)
+        drift = read(os.path.join(WEB, "components", "core", "chat-arrival.tsx"))
+        self.assertIn('"(hover: hover) and (pointer: fine)"', drift)
+        self.assertIn('"(prefers-reduced-motion: reduce)"', drift)
+        self.assertIn('e.pointerType !== "mouse"', drift)
+
+    def test_try_your_own_idea_is_one_centred_column(self):
+        start = read(os.path.join(WEB, "components", "home", "start.tsx"))
+        self.assertIn("mx-auto flex max-w-220", start)                   # 880 pixels at most, centred
+        self.assertIn('className="text-h1"', start)                      # the heading at h1 size
+        self.assertIn("text-ask-phone", start)
+        self.assertIn("sm:text-ask", start)
+        self.assertIn("h-14", start)                                     # fields 56 high
+        self.assertIn("sm:w-80", start)                                  # and at least 280 wide
+        self.assertIn("sm:w-96", start)
+        self.assertIn("sm:items-baseline", start)                        # words, fields and "?" on one baseline
+        css = read(os.path.join(WEB, "app", "globals.css"))
+        self.assertRegex(css, r"--text-ask:\s*2\.5rem")                  # 40 on a laptop
+        self.assertRegex(css, r"--text-ask-phone:\s*1\.75rem")           # 28 on a phone
+        home = read(os.path.join(WEB, "app", "page.tsx"))
+        self.assertIn('className="border-y border-border bg-surface-subtle py-section"', home)     # the same space above and below
+
+    def test_review_shots_keep_their_colours(self):
+        for name in ("shoot_d1.py", "shoot_d2.py", "shoot_panels.py", "shoot_screens.py", "shoot_d2b.py"):
+            code = read(os.path.join(ROOT, "tools", name))
+            self.assertNotIn(".quantize(", code, name)
+            self.assertNotIn("Quantize", code, name)
+
+
 if __name__ == "__main__":
     unittest.main()

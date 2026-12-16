@@ -155,7 +155,7 @@ export function VerdictPill({ verdict, conditions, className }: { verdict: Verdi
   return (
     <span
       className={cx(
-        "inline-flex min-h-10 w-fit max-w-full items-center gap-2 rounded-full py-1.5 pr-4 pl-3 font-display text-h3 text-on-solid",
+        "inline-flex min-h-10 w-fit max-w-full items-center gap-2 rounded-full py-1.5 pr-4 pl-3.5 font-display text-h3 text-on-solid",
         ROLE[signal.role].solid,
         className,
       )}

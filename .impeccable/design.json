@@ -115,6 +115,10 @@
       "hero": {
         "displayName": "Hero",
         "purpose": "Home's promise: 56 from a laptop up, 36 on a phone."
+      },
+      "ask": {
+        "displayName": "Ask",
+        "purpose": "The one sentence of Try your own idea: 40 from a tablet up, 28 on a phone."
       }
     },
     "shadows": [
@@ -131,7 +135,7 @@
       {
         "name": "md",
         "value": "0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08)",
-        "purpose": "Popovers, drawers, the chat window."
+        "purpose": "Popovers, drawers, the question and the answer floating above Home's stage."
       },
       {
         "name": "overlay",
@@ -290,7 +294,7 @@
       },
       {
         "name": "The No Box In A Box Rule",
-        "body": "A card never holds another framed box of text. Inside a card, an empty or error state is bare, and groups are separated by hairlines. The one exception is the chat window, which is a room for a conversation: a subtle panel that holds the answer card.",
+        "body": "A card never holds another framed box of text. Inside a card, an empty or error state is bare, and groups are separated by hairlines. The one exception is Home's stage, which is a room for a conversation: a flat, subtle panel its question and its answer break out of.",
         "section": "elevation"
       },
       {
@@ -317,7 +321,7 @@
     "donts": [
       "**Don't** use text-subtle on anything but white, or the hairline border as the only sign of a state.",
       "**Don't** use a gradient, glass, a glow, or a shadow bigger than xs on a card at rest.",
-      "**Don't** put a framed box inside a card (the chat window is the one room).",
+      "**Don't** put a framed box inside a card (Home's stage is the one room).",
       "**Don't** tell a state by colour alone, or use red and green as the only difference between two things.",
       "**Don't** type a colour, or a bracketed spacing, radius or shadow value, into a component: use a token.",
       "**Don't** use a mono face for anything but an API key in its field, colour a bar or an icon black, fill a bar's track with grey, or show \"selected\" with a fill.",

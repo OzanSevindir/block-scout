@@ -10,7 +10,7 @@ import { RotateCw } from "lucide-react";
 import { buttonSecondary } from "@/components/core/states";
 
 export const CHAT_SEEN_KEY = "bs-chat-seen";
-const PLAYED_MS = 1000;      // 400 of dots, 400 of arrival, and a margin
+const PLAYED_MS = 1000;      // 400 of dots, 400 of arrival, and a margin (the stage: all of it ends by 800)
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 // the one answer that plays the arrival in this document, and when it began
 let playing: { el: Element; at: number } | null = null;
@@ -52,4 +52,55 @@ export function ChatReplay({ targetId }: { targetId: string }) {
       Replay
     </button>
   );
+}
+
+/** With a mouse, the stage's pieces shift a few pixels against the pointer, each at its own depth (the stylesheet
+ *  reads --sx and --sy, each from -1 to 1), and settle back when it leaves the hero. On touch, and under reduced
+ *  motion, this does nothing. */
+export function StageDrift() {
+  const mark = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const stage = mark.current?.closest<HTMLElement>(".stage");
+    if (!stage) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const zone: HTMLElement = stage.closest("section") ?? stage;
+    let frame = 0;
+    let at: { x: number; y: number } | null = null;
+    const draw = () => {
+      frame = 0;
+      if (!at) {
+        stage.style.removeProperty("--sx");
+        stage.style.removeProperty("--sy");
+        return;
+      }
+      const box = stage.getBoundingClientRect();
+      const around = zone.getBoundingClientRect();
+      // from the stage's centre to the hero's edge on the pointer's side is the full shift, on every side
+      const part = (v: number, mid: number, from: number, to: number) => Math.max(-1, Math.min(1, (v - mid) / Math.max(1, v > mid ? to - mid : mid - from))).toFixed(3);
+      stage.style.setProperty("--sx", part(at.x, box.left + box.width / 2, around.left, around.right));
+      stage.style.setProperty("--sy", part(at.y, box.top + box.height / 2, around.top, around.bottom));
+    };
+    const ask = () => {
+      if (!frame) frame = window.requestAnimationFrame(draw);
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      at = { x: e.clientX, y: e.clientY };
+      ask();
+    };
+    const leave = () => {
+      at = null;
+      ask();
+    };
+    zone.addEventListener("pointermove", move, { passive: true });
+    zone.addEventListener("pointerleave", leave, { passive: true });
+    return () => {
+      zone.removeEventListener("pointermove", move);
+      zone.removeEventListener("pointerleave", leave);
+      if (frame) window.cancelAnimationFrame(frame);
+      stage.style.removeProperty("--sx");
+      stage.style.removeProperty("--sy");
+    };
+  }, []);
+  return <span ref={mark} hidden />;
 }

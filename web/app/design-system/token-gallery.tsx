@@ -17,6 +17,7 @@ import { CountUp } from "@/components/core/count-up";
 import { Illustration } from "@/components/core/illustrations";
 import { LogoLockup, LogoMark } from "@/components/core/logo";
 import { ListRow, ListRows } from "@/components/core/list-row";
+import { StageChips } from "@/components/home/stage-chips";
 import { EdgeMark, RankBadge, ShopMark } from "@/components/market/markers";
 
 function Block({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
@@ -198,10 +199,24 @@ export function TokenGallery({ report }: { report: ReportView }) {
 
       <Block id="chat" title="The chat answer" lead="Your question in a cobalt bubble, the answer in a white card. On a first visit the answer arrives once: three dots for 400 ms, then a fade and an 8-pixel rise over 400 ms. Under reduced motion it is simply there.">
         <div className="max-w-prose">
-          <ChatAnswer view={report} id="chat-specimen" framed />
+          <ChatAnswer view={report} id="chat-specimen" />
         </div>
         <div className="mt-4">
           <ChatReplay targetId="chat-specimen" />
+        </div>
+      </Block>
+
+      <Block id="stage" title="The stage" lead="Home’s hero. The question breaks out of the panel’s top right corner and the answer out of its bottom left, both floating above it; a proof chip sits half outside each of the other two corners (hidden on a phone). With a mouse it arrives once (the bubble slides in and settles, the answer rises 16 pixels, its pill pops, its rows tick in, the chips drift in last, all over by 800 ms), then its pieces shift up to 6 pixels against the pointer. On touch and under reduced motion nothing moves.">
+        <div className="max-w-prose py-2">
+          <ChatAnswer
+            view={report}
+            id="stage-specimen"
+            framed
+            chips={<StageChips groups={report.rival_groups} shops={report.customers.shops_total} busy={report.busy_hours} />}
+          />
+        </div>
+        <div className="mt-6">
+          <ChatReplay targetId="stage-specimen" />
         </div>
       </Block>
 

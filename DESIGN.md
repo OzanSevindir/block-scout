@@ -62,6 +62,18 @@ typography:
     fontWeight: 500
     lineHeight: 1.1
     letterSpacing: "-0.03em"
+  ask:
+    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  ask-phone:
+    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: "-0.025em"
   display:
     fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.75rem"
@@ -244,7 +256,7 @@ more.
 ### Surfaces
 
 - **Page** (#ffffff): the page, and every card on it.
-- **Surface, subtle** (#f6f7f9): a band for a change of subject, table heads, the idea form, the chat window.
+- **Surface, subtle** (#f6f7f9): a band for a change of subject, table heads, the idea form, the stage of Home's answer.
 - **Border** (#e4e7ec): card hairlines. 1.24:1 on the page: decoration only, never the one thing that says
   something.
 - **Border, strong** (#7d8799): fields, neutral chip edges, a pressable card under the pointer. 3.62:1 on the page,
@@ -387,6 +399,9 @@ A fixed rem scale (ratio about 1.25 above body). It does not flex with the viewp
 
 - **Hero** (500, 56/58, -0.035em): Home's promise from a laptop up; 36/40 on a phone (`hero-phone`).
 - **Display** (500, 44/47, -0.035em): a page title. H1 size on a phone.
+- **Ask** (500, 40/48, -0.03em): the one sentence of "Try your own idea", from a tablet up; 28/35 on a phone
+  (`ask-phone`). The text typed into its two fields is H2 in Funnel Sans (H3 on a phone), on the sentence's
+  baseline.
 - **H1** (500, 34/38, -0.03em): a section of the page.
 - **H2** (500, 26/31, -0.025em): a group inside a section, a large quote.
 - **H3** (500, 20/26, -0.015em): the title of a card; the verdict pill; your question in its bubble (Funnel Sans
@@ -450,6 +465,15 @@ cards in a row of three. Running text keeps a measure of 60 to 75 characters wha
   the window, and `scroll-padding-top` keeps a focused link clear of it.
 - **Sideways scroll** belongs only to a wide table or the report bar on a phone, inside its own scroller, with the first
   column pinned and a fade at the edge that still has more.
+- **Optical balance** (D2b; `python tools/check_optics.py` measures it in the browser). A centred column is
+  centred on its band within 2 pixels, and so is each line of a centred sentence. Words, the text of a field and
+  a mark beside them share one baseline. An icon alone in a tile or a button has its drawing, not its box, on the
+  centre; an icon beside words sits between the middle of the small letters and the middle of the capitals. A
+  chip, a badge or a pill has the same space left of its first mark as right of its last, measured from the ink
+  (a status icon to the square its drawing lives in; an arrow, a chevron or a drawing of our own to its strokes):
+  the verdict pill pads 14 on its icon's side and 16 on its words', a chip that opens with shop marks 10 and 12.
+  Home's stage, with every piece that breaks out of it, is centred on the centre line of the headline block.
+  Section heads, cards and lists start on the page's left line at every size.
 - **Touch targets** are 44 pixels high for anything pressed outside running text. Two exceptions, both at least
   24 pixels: a chip inside a row (32 to the eye, 44 to the finger) and a cell of the busy-hours grid.
 ## Elevation & Depth
@@ -461,9 +485,10 @@ pressed or what floats; it is never decoration.
 
 - **xs** (`0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.04)`): a card at rest, with its hairline.
 - **sm** (`0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06)`): a card that is pressed as a
-  whole, under the pointer; its edge turns to the strong border.
-- **md** (`0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08)`): popovers, drawers, the
-  chat window and the answer card in it.
+  whole, under the pointer; its edge turns to the strong border. Also a proof chip on Home's stage.
+- **md** (`0 14px 32px -10px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.08)`): popovers, drawers, and
+  the question and the answer that float above Home's stage (the stage itself is flat). On Summary the answer card
+  keeps it.
 - **Overlay** (`0 14px 36px -14px rgb(15 23 42 / 0.32), 0 2px 6px -2px rgb(15 23 42 / 0.14)`): dialogs only.
 
 ### Named Rules
@@ -472,13 +497,13 @@ pressed or what floats; it is never decoration.
 "this is under your pointer".
 
 **The No Box In A Box Rule.** A card never holds another framed box of text. Inside a card, an empty or error
-state is bare, and groups are separated by hairlines. The one exception is the chat window, which is a room for
-a conversation: a subtle panel that holds the answer card.
+state is bare, and groups are separated by hairlines. The one exception is Home's stage, which is a room for
+a conversation: a flat, subtle panel its question and its answer break out of.
 
 ## Shapes
 
 Five radii and the full round: marks 2 (a bar, a legend swatch, anything under 16 pixels, where 6 would make a
-dot), chips and badges 6, buttons and fields 10, cards 14, panels and the chat window 20, pills, avatars and rank
+dot), chips and badges 6, buttons and fields 10, cards 14, panels and Home's stage 20, pills, avatars and rank
 badges full. A chat bubble is 18 with the speaker's corner at 6: bottom right on your question, top left on the
 answer. Borders are one pixel: the hairline for structure, the strong border for fields and neutral chips, a
 role's edge on its chip, a dashed edge for what is missing, quiet or unclear. Patterns carry doubt: hatching for
@@ -529,8 +554,21 @@ Where a component below still says "sheet", read "card": the component is named 
   white text at 20 pixels (the page's first-level heading on Summary); under the sender line "Block Scout" with a
   24-pixel avatar, the answer as a left-aligned white card with the hairline and the md shadow: the verdict
   pill, each condition once as a row (icon tile, the condition, its stance word), "How sure: Fair" with the meter
-  and the reason line, and "See the proof", which opens the first reason's proof on Summary. Summary adds each
-  condition's facts; Home puts the conversation in a chat window (a subtle panel, radius 20).
+  and the reason line, and "See the proof", which opens the first reason's proof on Summary. The stance word
+  sits at the row's end where the card is 384 pixels wide or more inside, and under the condition where it is
+  narrower (a container query, so the same card is right on Summary and on Home).
+- **The stage** (`ChatAnswer framed`, Home's hero; D2b): the conversation on a subtle panel (radius 20, a
+  hairline drawn inside it) that its two speakers break out of, both floating above it with the md shadow. From
+  1024 up your question leaves the panel's top right corner by 24 pixels up and 32 right, and the answer its
+  bottom left corner by 40 left and 32 down; under 1024 both leave by 12. The panel stands back from the column
+  by the same amounts, so the answer's left edge and the question's right edge are the column's own and nothing
+  enters the page's margin. Two **proof chips** (`components/home/stage-chips.tsx`; 32 high, radius 6, the sm
+  shadow) sit half outside the panel's other two corners: top left, the four groups of shops as their marks with
+  the number of shops in the area; bottom right, the six heat steps with the week's busiest hour (the highest of
+  the days' own peak hours, `lib/busy.ts`). Their words and figures are the report's, real text read after the
+  answer; the drawings are decoration. Under 640 the chips are hidden. On the stage "See the proof" has a line of
+  its own at the left, so the card's bottom right corner is free for the chip that sits on it. The hero section
+  clips what leaves it sideways (`overflow-x: clip`), never the page, so the header still sticks.
 - **VerdictCard**: the earlier answer card. No screen shows it; it stays in the gallery, and its fact chip is
   what a hunch's checks are listed with.
 - **ReasonCard**: led by the icon tile and the word of the part of the verdict it supports ("Do this" or "Test
@@ -628,17 +666,24 @@ Added with the nine screens (R4). They follow the same rules as the library abov
   behind "See all the numbers" at full width. A name wraps between words or after a slash, never inside a word. A
   bar to the right of the line is above the average; an outline to the left is below it. Hatching is kept for doubt.
 - **Pipeline, HowSureGuide, MethodNotes**: How it works. The steps are sheets set on the paper.
-- **HomeStart, BuildReplay**: "Try your own idea" as one sentence with two comboboxes ("Kind of shop",
-  "Neighborhood": the examples are options, any other words may be typed), then "Run a live report"; and the
-  replay of the build steps.
+- **HomeStart, BuildReplay**: "Try your own idea" as one centred column, 880 pixels at most, with the section gap
+  above and below: the heading at H1, the subline, then one sentence at the Ask size with two comboboxes ("Kind
+  of shop", "Neighborhood": the examples are options, any other words may be typed; 56 high, 320 and 384 wide),
+  which breaks after the first blank, then "Run a live report" and its note centred under it. The sentence's
+  words, the fields' text and the "?" stand on one baseline. On a phone the sentence stacks ("Should I open a",
+  field, "shop in", field and "?") and the fields and the button take the full width. And the replay of the
+  build steps.
 
 ### Buttons and fields
 
 - **Primary**: cobalt fill, white label, 44 high, 10 radius. One per view. Steps up 1 pixel on hover, down on press.
 - **Secondary**: white fill, strong border, same size. Every other action shares it.
+- **A button that ends in an arrow or a chevron** pads one step less on that side (16 for 20, 14 for 16): the
+  glyph is narrower than its box, so equal padding would set the words left of centre.
 - **Link**: cobalt, underlined in a lighter cobalt; the underline darkens on hover.
-- **Field and combobox**: white fill, strong border, 48 high, 10 radius; the list opens under it as a card with
-  the md shadow, the highlighted option on the cobalt wash.
+- **Field and combobox**: white fill, strong border, 56 high, 10 radius, its text at H2 in Funnel Sans (H3 on a
+  phone) and its example one size down; the list opens under it as a card with the md shadow, the highlighted
+  option on the cobalt wash.
 - **Number field**: white fill, strong border, figures right-aligned, 44 high. Invalid: a Risk border and a line
   that says what to enter.
 - **Focus**: a 2-pixel cobalt ring, 2 pixels off, on everything that takes focus.
@@ -667,6 +712,15 @@ The authored moments, each one-shot:
   wait 400 ms beside the sender's name; then the answer fades in and rises 8 pixels over 400 ms. The answer is in
   the server's HTML, so it reads without script; the dots are hidden from a screen reader and nothing is
   announced twice. On a later page of the same session the answer is simply there.
+- **The stage arrives** (Home's hero, with a mouse; the same once per browser session): the bubble slides in
+  from the right and settles with a slight overshoot (320 ms); the answer rises 16 pixels and fades in 120 ms
+  later (400 ms); its pill pops from 0.96 to 1; its three rows tick in 60 ms apart; the two chips drift in last.
+  Every piece starts within 400 ms and all of it has ended by 800. There are no dots here. Home's headline, the
+  largest thing the page paints, never animates.
+- **The stage follows the pointer** (with a mouse only): its pieces shift up to 6 pixels against the pointer,
+  each at its own depth (the bubble 6, the shop chip 5, the answer 4, the hour chip 3, the panel 1), in whole
+  pixels so the words stay sharp, and settle back over 200 ms when the pointer leaves the hero. Nothing loops.
+  On touch and under reduced motion the stage does not move at all: no arrival, no shift, the end state at once.
 - **The count-up** (the money headline): the drinks-a-day number counts from nothing to its value over 400 ms,
   the first time it scrolls into view. The value is in the server's HTML and is what a screen reader reads; a
   later change (the owner typing their rent) is shown at once.
@@ -722,7 +776,7 @@ names. It says "you". The copy rules from R1 are enforced by `viewmodel.copy_pro
 
 - **Don't** use text-subtle on anything but white, or the hairline border as the only sign of a state.
 - **Don't** use a gradient, glass, a glow, or a shadow bigger than xs on a card at rest.
-- **Don't** put a framed box inside a card (the chat window is the one room).
+- **Don't** put a framed box inside a card (Home's stage is the one room).
 - **Don't** tell a state by colour alone, or use red and green as the only difference between two things.
 - **Don't** type a colour, or a bracketed spacing, radius or shadow value, into a component: use a token.
 - **Don't** use a mono face for anything but an API key in its field.

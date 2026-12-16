@@ -33,16 +33,26 @@ ARRIVED_MS = 1600        # 400 of dots, 400 of arrival, and a margin
 
 
 def shrink(folder: str) -> int:
-    """The slices as 256-colour PNGs when Pillow is there (a flat page loses nothing the eye sees; about a third
-    of the size). Returns their total size in KB."""
-    paths = sorted(glob.glob(os.path.join(folder, "design-system-1440-full*.png")))
+    """Every PNG of the folder saved again with the best lossless compression, when Pillow is there: the same
+    pixels in a smaller file. Never fewer colours: a 256-colour file turned the map's darkest teal purple
+    (#312C4F for #0B4F49) and shifted the other steps. Returns the folder's PNGs in KB."""
+    paths = sorted(glob.glob(os.path.join(folder, "*.png")))
     try:
         from PIL import Image
     except ImportError:
         return sum(os.path.getsize(x) for x in paths) // 1024
     for path in paths:
         with Image.open(path) as im:
-            im.convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
+            if im.mode == "P":
+                continue            # an earlier 256-colour file: reshoot it, saving it again cannot bring its colours back
+            im.load()
+            before = os.path.getsize(path)
+            tmp = path + ".tmp"
+            im.save(tmp, format="PNG", optimize=True, compress_level=9)
+        if os.path.getsize(tmp) < before:
+            os.replace(tmp, path)
+        else:
+            os.remove(tmp)
     return sum(os.path.getsize(x) for x in paths) // 1024
 
 
