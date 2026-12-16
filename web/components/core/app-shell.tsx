@@ -43,8 +43,9 @@ export const SCREEN_ICON: Record<string, LucideIcon> = {
 };
 
 /** The screens of a report, in reading order. A screen whose data is missing (no scan for the idea) is left out.
- *  The sample's scan is a tab of its report, between Plan and This week, and keeps its own address
- *  (/where/<concept>). A live report keeps its own order: its scan, when the tab holds one, after This week. */
+ *  The scan is a tab of its report, between Plan and This week, at its own address (/where/<concept>; a live
+ *  report's own scan at /where/live, when the tab holds one). A live report's bar has the same order, with its
+ *  own How it works last. */
 export function reportScreens(slug: string, whereConcept: string | null): Screen[] {
   const base = `/report/${slug}`;
   const live = slug === "live";
@@ -54,9 +55,8 @@ export function reportScreens(slug: string, whereConcept: string | null): Screen
     { id: "competition", label: "Competition", href: `${base}/competition`, question: SCREEN_QUESTION.competition },
     { id: "customers", label: "Customers", href: `${base}/customers`, question: SCREEN_QUESTION.customers },
     { id: "plan", label: "Plan", href: `${base}/plan`, question: SCREEN_QUESTION.plan },
-    ...(live ? [] : where),
+    ...where,
     { id: "this-week", label: "This week", href: `${base}/this-week`, question: SCREEN_QUESTION["this-week"] },
-    ...(live ? where : []),
     // How it works is in the site header; a live report's own (its sources and what its calls cost) is part of its bar
     { id: "how", label: "How it works", href: live ? `${base}/how-it-works` : "/how-it-works", site: !live, question: SCREEN_QUESTION.how },
   ];

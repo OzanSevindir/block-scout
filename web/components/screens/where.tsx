@@ -1,6 +1,5 @@
-// Where to open: neighborhoods compared for one idea. The shipped scan is a tab of the sample report (between
-// Plan and This week), under the report's bar and with the Next card at its foot; it keeps its own address and
-// its own banner. The best fit first; the sliders beside the map they
+// Where to open: neighborhoods compared for one idea. A scan is a tab of its report (between Plan and This
+// week), under the report's bar and with the Next card at its foot; it keeps its own address and its own banner. The best fit first; the sliders beside the map they
 // recolor; the ranked cards; then every number behind "See all the numbers". The shipped scan and a live scan
 // render the same WhereView; a neighborhood without a report offers "Run a full report here".
 import type { LiveCosts } from "@/lib/live";
@@ -81,7 +80,7 @@ export function WhereScreen({
         </Disclosure>
       </div>
       </Band>
-      {screens && !live ? <NextScreen screens={screens} current="where" /> : null}
+      {screens ? <NextScreen screens={screens} current="where" /> : null}
     </AppShell>
   );
 }

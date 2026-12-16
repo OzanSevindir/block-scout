@@ -557,8 +557,8 @@ Where a component below still says "sheet", read "card": the component is named 
   in the header. Colour is never its only cue: the weight and the line say it too. Every other item is in the
   text colour (`text-text`, never muted); under the pointer or a press it stands on a `surface-subtle` pill at
   the control radius and its words go `text-strong`. The pill is always there, clear at rest, so the label
-  keeps its place. Header links carry no icon but GitHub's external-link mark. A live report keeps its own bar
-  (its scan after This week, then its own How it works).
+  keeps its place. Header links carry no icon but GitHub's external-link mark. A live report's bar has the same
+  order (its own scan between Plan and This week), with its own How it works last.
 - **StatusChip, VerdictPill, IconTile** (`status.tsx`): the status set. A chip is its role's tint, a one-pixel
   edge, a 16-pixel icon and the word (a dashed edge for No clear link and Quiet). The verdict pill is solid with
   white text, 40 high. An icon tile is a 32-pixel tinted square, radius 10, at the head of a row.

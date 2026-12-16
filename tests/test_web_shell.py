@@ -203,9 +203,11 @@ class NavigationTest(unittest.TestCase):
 
     def test_where_to_open_is_a_tab_between_plan_and_this_week(self):
         body = self.shell[self.shell.index("export function reportScreens"):self.shell.index("/** A report's own menu")]
-        order = [m for m in re.findall(r'id: "([\w-]+)"|\.\.\.\((live \? \[\] : where|live \? where : \[\])\)', body)]
-        flat = [a or b for a, b in order]
-        self.assertEqual(flat, ["where", "summary", "competition", "customers", "plan", "live ? [] : where", "this-week", "live ? where : []", "how"])
+        # one order for the sample and for a live report (D3b): the scan between Plan and This week, How it works last
+        flat = [a or b for a, b in re.findall(r'id: "([\w-]+)"|\.\.\.(where),', body)]
+        self.assertEqual(flat, ["where", "summary", "competition", "customers", "plan", "where", "this-week", "how"])
+        self.assertNotIn("live ? where", body)
+        self.assertNotIn("live ? []", body)
         self.assertNotRegex(body, r'id: "where"[^\n]*site:')             # a tab of the report, not a page of the site
         self.assertIn("site: !live", body)                                # How it works is the header's, but a live report's own
         # its page keeps its address and its banner, under the report's bar, and ends with the Next card
@@ -214,7 +216,7 @@ class NavigationTest(unittest.TestCase):
         screen = read(os.path.join(WEB, "components", "screens", "where.tsx"))
         self.assertIn('current="where"', screen)
         self.assertIn("<SampleBanner", screen)
-        self.assertIn('{screens && !live ? <NextScreen screens={screens} current="where" /> : null}', screen)
+        self.assertIn('{screens ? <NextScreen screens={screens} current="where" /> : null}', screen)       # a live scan too
 
     def test_every_tab_has_its_mark(self):
         marks = dict(re.findall(r'^\s+"?([\w-]+)"?: (\w+),$', self.shell[self.shell.index("SCREEN_ICON"):self.shell.index("/** The screens of a report")], re.M))

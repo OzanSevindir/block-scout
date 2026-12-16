@@ -27,7 +27,8 @@ line from 1280 and ends on the column's right line; words, field text and "?" sh
 - "Sample report" in the header is the current link on every tab, Where to open included.
 - Next cards: Plan leads to Where to open, Where to open to This week, This week to How it works.
 - The phone menu lists the same four links.
-- A live report keeps its own bar as it was: its scan after This week, then its own How it works.
+- A live report's bar follows the sample's order (D3b): Summary, Competition, Customers, Plan, Where to open (its
+  own scan), This week, then its own How it works, with the Next cards in the same order.
 
 ## 3. Tabs and header links
 
