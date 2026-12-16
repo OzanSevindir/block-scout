@@ -66,6 +66,9 @@ SPOT_MIN = 1.5                        # a spotlight is held at least this long
 TARGET_S, OVER_S = 95, 100
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 EL_API = "https://api.elevenlabs.io"
+# Draw with the graphics card. Headless Chromium's software renderer leaves a WebGL canvas blank once its top edge
+# is scrolled above the window, so the maps went grey as the page moved down to the sliders.
+GPU_ARGS = ["--enable-gpu", "--ignore-gpu-blocklist"] + (["--use-angle=d3d11"] if sys.platform == "win32" else ["--use-angle=default"])
 TAG = re.compile(r"\[[^\]\n]{1,40}\]\s*")
 
 
@@ -812,7 +815,7 @@ async def record(script: dict, scenes: list[dict], trace: bool = False) -> dict:
     blocked: list[str] = []
     log: list[str] = []
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await p.chromium.launch(args=GPU_ARGS)
         ctx = await browser.new_context(viewport={"width": VIEW_W, "height": VIEW_H}, device_scale_factor=OUT_W / VIEW_W)
         await ctx.add_init_script(f"({OVERLAY_JS.replace('__BAND__', str(int(script.get('caption_band', 108))))})()")
         page = await ctx.new_page()
