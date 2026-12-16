@@ -1,0 +1,218 @@
+# The Block Scout demo video, rendered by tools/make_demo.py.
+#
+# One scene is one take of the voice. Captions follow its sentences; actions run in order, each at its `at`:
+#   at: 2.5            seconds after the scene's voice starts
+#   at: "a phrase"     the moment the voice starts saying it (from the voice's own timestamps)
+#   at: end            when the voice ends
+#   shift: -0.3        that many seconds earlier (or later)
+# An action without `at` runs right after the one before it. `pre` runs before the voice, `post` after it.
+# [tags] in square brackets are for the voice only: they never reach a caption or the .srt.
+#
+# Every number and phrase from the report is a {slot}. `facts` says where in samples/*.json each one comes
+# from; `said` is what the script's author typed, and the tool lists every difference. Never type a number here.
+#
+# Targets (how an element on the page is found; only visible elements count):
+#   {css: SELECTOR, text: "contains", index: N, closest: SELECTOR, within: TARGET, deepest: true}
+#   {union: [TARGET, TARGET]}     one box round several
+# Actions: title, card, spot, unspot, scroll, glide, hover, click, drag_slider, key, stage, wait
+#
+# Rules for this video: never open This week, never press "Check rivals now", never start a live run, never
+# type a key, and never spotlight a shop's name beside a complaint.
+
+site: http://localhost:3210
+caption_band: 108
+# Pages opened once before the recording starts, so their maps and tiles are in the browser's cache.
+warm:
+  - /report/bubble-tea-university-district/competition
+  - /where/bubble-tea
+
+voice:
+  name: Eric
+  voice_id: cjVigY5qzO86Huf0OWal
+  model: eleven_v4
+  output_format: mp3_44100_128
+  settings: {stability: 0.5, similarity_boost: 0.75}
+  edge_voice: en-US-AndrewNeural      # the fallback: python tools/make_demo.py --tts edge
+  caption_chars: 100                  # a longer sentence is cut in two captions at a comma
+
+samples:
+  report: samples/bubble-tea-university-district.report.json
+  where: samples/bubble-tea.where.json
+
+facts:
+  concept: {path: report.concept, said: "bubble tea"}
+  question: {path: report.question, as: [lower_first], said: "should I open in the University District?"}
+  verdict_sentence: {path: report.verdict_sentence, said: "Yes, if you get the taste right, build in steady service, and test later weeknight hours."}
+  read_line: {path: report.confidence_reason, as: [{replace: ["We read", "It read"]}, strip_period], said: "It read 424 reviews from 6 of the 20 shops"}
+  how_sure: {path: report.confidence_label, said: "Fair"}
+  taste_line: {path: "report.reasons[0].number_phrase", as: [upper_first], said: "A taste complaint goes with about 1.4 fewer stars"}
+  shops: {path: report.rivals, as: [count], said: "20"}
+  match_topic: {path: "report.stars_at_stake.groups[group=must_match].topics[0].topic", as: [upper_first], said: "Taste"}
+  win_topic: {path: "report.stars_at_stake.groups[group=win_here].topics[0].topic", as: [upper_first], said: "Service"}
+  win_why: {path: "report.stars_at_stake.groups[group=win_here].meaning", as: [{after: ", and "}, strip_period], said: "shops here draw repeat complaints"}
+  drink_price: {path: "report.money_check.inputs[id=drink_price].value", as: [money], said: "$6.50"}
+  staff_drinks: {path: "report.money_check.outputs[id=staff_only_drinks_per_day].value", as: [int], said: "92"}
+  idea: {path: "report.recipe[kind=claude_idea].title", as: [lower_first], said: "brew in small batches and post the times"}
+  hoods: {path: where.neighborhoods, as: [count, word], said: "eight"}
+  best_fit: {path: where.best_fit.name, said: "Capitol Hill"}
+  thin_above: {path: "where.best_fit.ranks_above_but_thin[0].name", said: "South Lake Union"}
+  thin_shops: {path: "where.best_fit.ranks_above_but_thin[0].shop_count", as: [int], said: "5"}
+
+# Phrases the voice paraphrases: the sample must still say them.
+checks:
+  - {path: report.money_check.line, contains: "bar to clear, not a forecast"}
+  - {path: "report.stars_at_stake.groups[group=low_stakes].topics", as: [{join: " "}], contains: "price"}
+  - {path: "report.stars_at_stake.groups[group=low_stakes].meaning", contains: "little or no loss of stars"}
+
+scenes:
+  # 0. Title card: the first frame, so it doubles as the poster image.
+  - id: title
+    label: "0. Title card"
+    hold: 2.0
+    tail: 0
+    pre:
+      - {do: stage, arrive: false}
+      - do: title
+        card: {headline: "Know your block before you open your shop"}
+
+  # 1. Home
+  - id: home
+    label: "1. Home"
+    voice: "Opening a {concept} shop in Seattle? The answer is hiding in your rivals' reviews. Block Scout reads them, and every claim shows its proof."
+    pre:
+      - {do: title, card: null}
+      - {do: stage, arrive: true}
+      - {do: wait, s: 0.35}
+    actions:
+      - {at: "Block Scout reads", do: glide, target: {css: "main a", text: "See a sample report"}, ms: 1400}
+
+  # 2. Summary: the question, then the answer
+  - id: summary
+    label: "2. Summary"
+    voice: "Ask one question: {question} The answer comes first. {verdict_sentence}"
+    actions:
+      - {at: 0.0, do: click, target: {css: "main a", text: "See a sample report"}, goes: true, ms: 200}
+      - {do: glide, xy: [1245, 640], ms: 600}
+      - {at: 1.5, do: spot, target: {css: "main h1"}, pad: 8, radius: 20, scroll: none}
+      - {at: "The answer comes first", do: spot, target: {css: ".chat-reply"}, pad: 8, radius: 20, scroll: none}
+
+  # 3. Says who?
+  - id: says-who
+    label: "3. Says who?"
+    voice: "[skeptical] Says who? [confident] {read_line}, and it grades its own certainty: {how_sure}. {taste_line}, and the proof is one click away."
+    actions:
+      - {at: 0.0, do: unspot}
+      - {at: 0.05, do: card, text: "Says who?", where: center-right, for: 1.35}
+      - {at: "{read_line}", do: spot, target: {css: ".chat-reply p", text: "How sure"}, pad: 10, scroll: none, shift: -0.15}
+      - {at: "{taste_line}", do: spot, shift: -0.5, scroll: top, offset: 10,
+         scroll_to: {css: "#reasons article", index: 0},
+         target: {within: {css: "#reasons article", index: 0}, css: "p.text-lead"}, pad: 12}
+      - {at: "the proof is one click", do: click, shift: -0.6, target: {css: "#proof-1 summary"}, scroll: none, point: left, unspot: false}
+      - {do: wait, s: 0.45}
+      - {do: spot, target: {css: "#proof-1 li", index: 0}, pad: 8, scroll: ifneeded}
+    tail: 0.4
+
+  # 4. Who am I up against?
+  - id: rivals
+    label: "4. Who am I up against?"
+    voice: "Who am I up against? All {shops} shops on one map, with what their customers praise and complain about, quoted and linked to the source."
+    actions:
+      - {at: 0.0, do: unspot}
+      - {at: 0.0, do: card, text: "Who am I up against?", where: center-right, for: 1.5}
+      - {at: 0.1, do: click, target: {css: "nav[aria-label=Report] a", text: "Competition"}, goes: true, scroll: none, ms: 320, settle: 0.12}
+      - {do: scroll, mode: center, ms: 600, target: {css: "main [role=group][aria-label]", index: 0}}
+      - {at: "All {shops} shops", do: spot, shift: -0.1, scroll: none,
+         target: {css: "main [role=group][aria-label]", index: 0}, pad: 6}
+      - {at: "with what their customers", do: unspot, shift: -0.6}
+      # a shop whose last 30 days read Steady; only its praise is ever in the spotlight
+      - {do: scroll, mode: top, offset: 4, ms: 850, target: {css: "#read article", text: "Tea Republik"}}
+      - {do: hover, target: {within: {css: "#read article", text: "Tea Republik"}, css: "h3"}, point: left, ms: 350}
+      - {at: "praise", do: spot, shift: -0.4, scroll: ifneeded,
+         target: {within: {css: "#read article", text: "Tea Republik"}, css: "li figure", index: 0}, pad: 12}
+      - {at: "quoted", do: click, shift: -0.75, unspot: false, scroll: center, point: left, ms: 450,
+         target: {within: {css: "#read article", text: "Tea Republik"}, css: "details summary"}}
+      - {do: wait, s: 0.35}
+      - {do: spot, scroll: ifneeded, pad: 8,
+         target: {within: {css: "#read article", text: "Tea Republik"}, css: "details ul", index: 0}}
+    tail: 1.3
+
+  # 5. What costs stars?
+  - id: stars
+    label: "5. What costs stars?"
+    voice: "What costs stars? {match_topic} is the one to match. {win_topic} is where you can win: {win_why}. Price complaints barely move the rating here."
+    actions:
+      - {at: 0.0, do: unspot}
+      - {at: 0.0, do: card, text: "What costs stars?", where: center-right, for: 1.4}
+      - {at: 0.1, do: click, target: {css: "nav[aria-label=Report] a", text: "Customers"}, goes: true, scroll: none, ms: 320, settle: 0.12}
+      - {do: scroll, mode: top, offset: 8, target: {css: "#stars-title"}, ms: 600}
+      - {at: "{match_topic} is the one", do: spot, shift: -0.15, scroll: none, pad: 12,
+         target: {css: "#stars [role=group][aria-label='Must match']"}}
+      - {at: "{win_topic} is where", do: spot, shift: -0.1, scroll: none, pad: 12,
+         target: {css: "#stars [role=group][aria-label='Win here']"}}
+      - {at: "Price complaints", do: spot, shift: -0.1, scroll: none, pad: 12,
+         target: {css: "#stars [role=group][aria-label='Low stakes']"}}
+    tail: 0.3
+
+  # 6. Will it pay?
+  - id: money
+    label: "6. Will it pay?"
+    voice: "Will it pay? At {drink_price} a drink, about {staff_drinks} drinks a day just cover the staff: a bar to clear, not a forecast. One first step is Claude's own idea: {idea}."
+    actions:
+      - {at: 0.0, do: unspot}
+      - {at: 0.0, do: card, text: "Will it pay?", where: center-right, for: 1.4}
+      - {at: 0.1, do: click, target: {css: "nav[aria-label=Report] a", text: "Plan"}, goes: true, scroll: none, ms: 320, settle: 0.12}
+      - {do: scroll, mode: top, offset: 8, target: {css: "#money-check-title"}, ms: 900}
+      - {at: "At {drink_price}", do: spot, shift: 0.4, scroll: none, pad: 8,
+         target: {css: "#money-check dt", text: "Drinks a day to pay the staff alone", closest: "div"}}
+      - {at: "a bar to clear", do: spot, shift: -0.2, scroll: none, pad: 8,
+         target: {css: "#money-check p", text: "This is the bar to clear, not a forecast.", index: 0}}
+      - {at: "One first step", do: spot, shift: -0.9, scroll: center, pad: 10,
+         target: {css: "ol > li", text: "Brew in small batches"}}
+    tail: 0.3
+
+  # 7. Wrong neighborhood?
+  - id: where
+    label: "7. Wrong neighborhood?"
+    voice: "Wrong neighborhood? Compare {hoods}. Move a slider, and the ranking moves with you. It picks {best_fit}, even though {thin_above} scores higher, because that lead rests on just {thin_shops} shops."
+    actions:
+      - {at: 0.0, do: unspot}
+      - {at: 0.0, do: card, text: "Wrong neighborhood?", where: center-right, for: 1.5}
+      - {at: 0.1, do: click, target: {css: "nav[aria-label=Report] a", text: "Where to open"}, goes: true, scroll: none, ms: 320, settle: 0.12}
+      # with "Room to stand out" set to 0 the first two neighborhoods change places; then it goes back
+      - {do: scroll, mode: top, offset: 70, target: {css: "#weight-room"}, ms: 850}
+      - {do: drag_slider, target: {css: "#weight-room"}, to: 0, ms: 380, drag: 0.6}
+      - {do: wait, s: 0.75}
+      - {do: drag_slider, target: {css: "#weight-room"}, to: 1, ms: 150, drag: 0.45}
+      - {do: wait, s: 0.1}
+      - {do: spot, scroll: center, pad: 14, cursor: {css: "main p", text: "is the best fit"}, cursor_at: corner,
+         scroll_to: {css: "main h1"},
+         target: {css: "main p", text: "is the best fit", closest: "div"}}
+    tail: 0.3
+
+  # 8. The close
+  - id: close
+    label: "8. Try it"
+    voice: "Try the sample for free, or bring your own keys for a live report. Built for the Claude Community and Tavily Build Day in Seattle."
+    actions:
+      - {at: 0.0, do: unspot}
+      - {at: 0.1, do: scroll, mode: center, target: {css: "main button", text: "Scan these neighborhoods again, live"}, ms: 500}
+      - {at: "or bring your own keys", do: click, shift: -0.5, scroll: none,
+         target: {css: "main button", text: "Scan these neighborhoods again, live"}}
+      - {at: "Built for", do: key, key: Escape, shift: -0.15}
+      - {do: scroll, to: top, ms: 450}
+      - {do: click, target: {css: "header nav a", text: "How it works"}, goes: true, scroll: none, ms: 450}
+    tail: 0.6
+
+  # End card
+  - id: end
+    label: "End card"
+    hold: 2.0
+    tail: 0
+    pre:
+      - do: title
+        card:
+          lines:
+            - {text: "block-scout-seattle.vercel.app"}
+            - {text: "github.com/OzanSevindir/block-scout"}
+            - {text: "Built for Claude Community x Tavily Build Day · Seattle", quiet: true}
+            - {text: "Voice by ElevenLabs", quiet: true}
