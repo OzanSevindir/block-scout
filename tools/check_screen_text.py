@@ -64,7 +64,7 @@ PLAIN_HERE = {
     "median": ("the City's own name for the figure, explained in the notes (\"half the residents are younger\")", r"median age"),
 }
 # Names, not terms: the services a live run needs keys for and the sources' own names (SerpApi, Tavily), and the
-# event Block Scout began at. They are not in the list above.
+# event Block Scout was built for. They are not in the list above.
 
 # Numbers that are structure, not data: the scale a share is told on, the ten marks of a steadiness line.
 ALLOWED = {

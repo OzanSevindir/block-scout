@@ -82,3 +82,15 @@ Not run: Lighthouse (not asked for in this step), a screen reader, a physical ph
 - `where-1440x900-first.png`, `where-390x844-first.png`
 
 The strips are shot at twice the pixels. `python tools/shoot_d3.py` takes them all again.
+
+## Where to open speed (D3d)
+
+Production Lighthouse read 96 after D2c and 90 after D3, on a laptop that ran about 15% slower the second time.
+Built both commits locally and measured Where to open back to back (phone, mains power, three runs each, alternating):
+
+| Build | Performance | Median | LCP | Blocking time | Main-thread work |
+|---|---|---|---|---|---|
+| D2c (`3220ca6`) | 93, 93, 93 | 93 | 2.9 to 3.1 s | 126 to 149 ms | 1.0 to 1.1 s |
+| main (`0bc623d`) | 94, 94, 89 | 94 | 2.9 to 3.6 s | 121 to 133 ms | 1.2 to 1.3 s |
+
+The gap is gone on the same machine, so nothing was changed. The report bar and the Next card add about 0.15 s of main-thread work, which does not move the score.

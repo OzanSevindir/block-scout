@@ -2,10 +2,9 @@
 // odds mean, the method notes, and what Claude's part costs. The same screen for the shipped sample (an
 // estimate of cost per run) and for a live report (what that run's calls cost, from the API's own counts).
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { DataSource, ReportView } from "@/lib/report";
 import { dayLabel } from "@/lib/format";
-import { HACKATHON_URL } from "@/lib/site";
 import { AppShell, Band, PageHead, SampleBanner, SCREEN_QUESTION, Section, type Screen } from "@/components/core/app-shell";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { Sheet } from "@/components/core/states";
@@ -92,13 +91,8 @@ export function HowScreen({
 
       <Band>
         <p className="max-w-[70ch] text-muted">
-          {live ? `Your live report was made on ${dayLabel(p.snapshot_date)}.` : `This sample is a snapshot from ${dayLabel(p.snapshot_date)}.`} Block Scout
-          began at the Claude x Tavily Build Day in Seattle.{" "}
-          <a href={HACKATHON_URL} target="_blank" rel="noreferrer" className="link">
-            See the hackathon version
-            <ExternalLink aria-hidden="true" className="ml-1 inline size-3.5 align-[-0.1em]" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          {live ? `Your live report was made on ${dayLabel(p.snapshot_date)}.` : `This sample is a snapshot from ${dayLabel(p.snapshot_date)}.`} Built
+          for the Claude x Tavily Build Day in Seattle.
         </p>
       </Band>
     </AppShell>

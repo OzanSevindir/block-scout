@@ -110,11 +110,9 @@ each run, which keeps none of them.
 "Test keys" checks all three for free. On the command line, put the same three keys in a `.env` file at the repo
 root (`ANTHROPIC_API_KEY`, `TAVILY_API_KEY`, `SERPAPI_API_KEY`) and run `python block_scout.py "bubble tea" "University District"`.
 
-## Built at
+## Built for
 
-Built at [Claude Community x Tavily Build Day, Seattle](https://github.com/OzanSevindir/block-scout/tree/hackathon-submission)
-on Dec 12, 2026, then rebuilt. The hackathon version is the `hackathon-submission` tag; its Streamlit app is kept in
-[`legacy/`](legacy/README.md).
+Built for Claude Community x Tavily Build Day, Seattle, December 2026.
 
 ## License
 
