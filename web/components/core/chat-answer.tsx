@@ -9,6 +9,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReportView } from "@/lib/report";
 import { cx, sentenceCase } from "@/lib/format";
+import { STAGE_SCRIPT } from "@/lib/stage";
 import { ChatArrival, StageDrift } from "@/components/core/chat-arrival";
 import { SureMeter } from "@/components/core/chips";
 import { Figures } from "@/components/core/figures";
@@ -54,12 +55,16 @@ export function ChatAnswer({
   return (
     <div
       id={id}
+      // the stage's own script marks it before React arrives (lib/stage.ts)
+      suppressHydrationWarning={framed}
       className={cx(
         "min-w-0",
         // the frame stands back from the column's edges by as much as its pieces break out of it, so the answer's
         // left edge and the question's right edge are the column's own
         // (its hairline is a ring drawn inside, so the break-outs are whole steps of the scale)
         framed && "stage relative m-3 rounded-panel bg-surface-subtle p-4 ring-1 ring-border ring-inset sm:p-6 lg:mt-6 lg:mr-8 lg:mb-8 lg:ml-10",
+        // a chip hangs 16 pixels under the answer, so the stage is taller by the chip and its gap
+        framed && chips ? "sm:mb-15 lg:mb-20" : null,
         className,
       )}
     >
@@ -113,7 +118,7 @@ export function ChatAnswer({
             );
           })}
         </ul>
-        {/* on the stage the link has a line of its own, at the left: the card's bottom right corner stays free for the chip that sits on it */}
+        {/* on the stage the link has a line of its own, at the left */}
         <div className={cx("ruled flex gap-x-6 gap-y-1 pt-3", framed ? "flex-col items-start" : "flex-wrap items-center justify-between")}>
           <p className="min-w-0">
             <span className="mr-2 inline-flex items-center gap-2 font-medium text-strong">
@@ -133,6 +138,8 @@ export function ChatAnswer({
         </div>
       </div>
       {framed ? chips : null}
+      {/* last, so every piece is there when it runs: the stage waits unseen until it is first in view */}
+      {framed ? <script dangerouslySetInnerHTML={{ __html: STAGE_SCRIPT }} /> : null}
     </div>
   );
 }

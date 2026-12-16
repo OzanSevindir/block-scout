@@ -562,13 +562,15 @@ Where a component below still says "sheet", read "card": the component is named 
   1024 up your question leaves the panel's top right corner by 24 pixels up and 32 right, and the answer its
   bottom left corner by 40 left and 32 down; under 1024 both leave by 12. The panel stands back from the column
   by the same amounts, so the answer's left edge and the question's right edge are the column's own and nothing
-  enters the page's margin. Two **proof chips** (`components/home/stage-chips.tsx`; 32 high, radius 6, the sm
-  shadow) sit half outside the panel's other two corners: top left, the four groups of shops as their marks with
-  the number of shops in the area; bottom right, the six heat steps with the week's busiest hour (the highest of
-  the days' own peak hours, `lib/busy.ts`). Their words and figures are the report's, real text read after the
-  answer; the drawings are decoration. Under 640 the chips are hidden. On the stage "See the proof" has a line of
-  its own at the left, so the card's bottom right corner is free for the chip that sits on it. The hero section
-  clips what leaves it sideways (`overflow-x: clip`), never the page, so the header still sticks.
+  enters the page's margin. Two **proof chips** (`components/home/stage-chips.tsx`; 32 high, radius 6, the strong
+  border, the sm shadow): half outside the panel's top left corner, the four groups of shops as their marks with
+  the number of shops in the area; under the answer's bottom edge, on the stage's right line, the six heat steps
+  with the week's busiest hour (the highest of the days' own peak hours, `lib/busy.ts`). A chip stands 16 pixels
+  or more clear of the question and of the answer and never sits on either (beside the condition rows the answer
+  leaves only 24 pixels of panel, so the hour chip hangs under the answer). Their words and figures are the
+  report's, real text read after the answer; the drawings are decoration. Under 640 the chips are hidden. On the
+  stage "See the proof" has a line of its own at the left. The hero section clips what leaves it sideways
+  (`overflow-x: clip`), never the page, so the header still sticks.
 - **VerdictCard**: the earlier answer card. No screen shows it; it stays in the gallery, and its fact chip is
   what a hunch's checks are listed with.
 - **ReasonCard**: led by the icon tile and the word of the part of the verdict it supports ("Do this" or "Test
@@ -712,15 +714,19 @@ The authored moments, each one-shot:
   wait 400 ms beside the sender's name; then the answer fades in and rises 8 pixels over 400 ms. The answer is in
   the server's HTML, so it reads without script; the dots are hidden from a screen reader and nothing is
   announced twice. On a later page of the same session the answer is simply there.
-- **The stage arrives** (Home's hero, with a mouse; the same once per browser session): the bubble slides in
+- **The stage arrives** (Home's hero; once per browser session, the first time a quarter of it is in view: at
+  load on a laptop, and on a phone, where it starts below the fold, when the reader scrolls to it): the bubble slides in
   from the right and settles with a slight overshoot (320 ms); the answer rises 16 pixels and fades in 120 ms
   later (400 ms); its pill pops from 0.96 to 1; its three rows tick in 60 ms apart; the two chips drift in last.
   Every piece starts within 400 ms and all of it has ended by 800. There are no dots here. Home's headline, the
-  largest thing the page paints, never animates.
+  largest thing the page paints, never animates. Until it is seen the stage's pieces wait unseen, and only the
+  script that will show them hides them (`lib/stage.ts`, printed into the page right after the stage, so it runs
+  before the first paint): without script nothing is hidden.
 - **The stage follows the pointer** (with a mouse only): its pieces shift up to 6 pixels against the pointer,
   each at its own depth (the bubble 6, the shop chip 5, the answer 4, the hour chip 3, the panel 1), in whole
-  pixels so the words stay sharp, and settle back over 200 ms when the pointer leaves the hero. Nothing loops.
-  On touch and under reduced motion the stage does not move at all: no arrival, no shift, the end state at once.
+  pixels so the words stay sharp, and settle back over 200 ms when the pointer leaves the hero. The stage is
+  still whenever the mouse is, and nothing loops. On touch there is no shift. Under reduced motion the stage does
+  not move at all: no arrival, no shift, the end state at once.
 - **The count-up** (the money headline): the drinks-a-day number counts from nothing to its value over 400 ms,
   the first time it scrolls into view. The value is in the server's HTML and is what a screen reader reads; a
   later change (the owner typing their rent) is shown at once.

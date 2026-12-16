@@ -104,8 +104,7 @@ Two findings on the way, both fixed:
   not touch included. On Home, layout shift was 0 and accessibility and best practices were 100.
 - **Once per browser session.** The stage arrives on the first page load of a session, like the chat answer in
   D1, not on every load of Home.
-- **On a phone the stage is still.** The brief says nothing moves on touch, so the D1 arrival (three dots, a
-  fade) no longer plays on Home on a phone. Summary keeps it.
+- **On a phone the stage was still** in D2b; D2c (below) plays its arrival when it is first in view.
 - **The busiest hour** is the highest of the days' own busiest hours as the report names them (hours when at
   least half the shops with data are open): Friday, 9 PM, from 12 shops. The single hottest cell of the strip is
   Friday, 10 PM, from 5 shops.
@@ -121,3 +120,39 @@ Two findings on the way, both fixed:
 - `hero-arrival.webm`: a first visit with a mouse at 1440x900. The stage arrives, then the pointer crosses the
   hero and leaves.
 - `docs/demo.gif` and `docs/screenshots/` were made again (Home opens the GIF).
+
+## D2c: stage polish
+
+Two fixes after the sign-off, on the same branch.
+
+- **The hour chip no longer sits on the answer.** It hangs under the answer's bottom edge, 16 px below it, with
+  its right edge on the stage's right line (32 px outside the frame from 1024 px up, 12 px under that). Beside the
+  condition rows the answer leaves only 24 px of frame, so a chip half outside the frame's right edge there
+  could not stand 16 px clear of the answer; this is the fallback the brief names. The stage is 48 px taller for
+  it, and "Try your own idea" still shows at 1440x900.
+- **Clearances, measured** (`tools/check_optics.py`, which now fails under 16 px):
+
+  | Chip | From | 1440 | 1024 | 768 |
+  |---|---|---|---|---|
+  | 20 shops | the question | 61.3 px | 17.5 px | 273.5 px |
+  | 20 shops | the answer | 84 px | 84 px | 96 px |
+  | Busiest Friday, 9 PM | the answer | 16 px | 16 px | 16 px |
+  | Busiest Friday, 9 PM | the question | 450.5 px | 522.5 px | 426.5 px |
+
+- **On a phone the stage arrives once, when it is first in view** (a quarter of it on screen). Measured:
+  - 320x640 and 375x667: at load the stage is 10% and 18% in view and waits; scrolled to, it plays (about
+    630 ms, since the chips are hidden there);
+  - 390x844: half of it is in view at load, so it plays at load;
+  - a laptop: in view at load, plays as before (795 ms measured).
+- **Unchanged:** once per browser session; the pointer's shift for a mouse only; under reduced motion, on a second
+  load and without script nothing is hidden and nothing plays. A Home reached by moving between pages plays too.
+- **How it holds back nothing by accident:** the pieces are hidden only by the script that will show them. It is
+  printed into the page right after the stage, so it runs before the first paint.
+- **Reshot in full colour:** every PNG of this folder and `hero-arrival.webm`, so the 768 px shots match too.
+  `docs/demo.gif` was made again.
+- **Checks on this build:** 518 tests pass; typecheck, lint and build clean; axe 0 issues on Home (Chromium and
+  WebKit) and the design system; contrast on Home, `check_d2.py`, `check_optics.py` and the number trace 0
+  findings.
+
+This replaces two lines above: the hour chip is no longer on the bottom right corner, and the stage is no longer
+still on a phone.

@@ -8,6 +8,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { RotateCw } from "lucide-react";
 import { buttonSecondary } from "@/components/core/states";
+import { watchStage } from "@/lib/stage";
 
 export const CHAT_SEEN_KEY = "bs-chat-seen";
 const PLAYED_MS = 1000;      // 400 of dots, 400 of arrival, and a margin (the stage: all of it ends by 800)
@@ -54,11 +55,16 @@ export function ChatReplay({ targetId }: { targetId: string }) {
   );
 }
 
-/** With a mouse, the stage's pieces shift a few pixels against the pointer, each at its own depth (the stylesheet
- *  reads --sx and --sy, each from -1 to 1), and settle back when it leaves the hero. On touch, and under reduced
- *  motion, this does nothing. */
+/** The stage's two motions. Its arrival, once, the first time it is in view (lib/stage.ts: the page's own script
+ *  has usually started the watch already; this starts it for a Home reached by moving between pages). And with a
+ *  mouse, its pieces shift a few pixels against the pointer, each at its own depth (the stylesheet reads --sx and
+ *  --sy, each from -1 to 1), and settle back when it leaves the hero: the stage is still whenever the mouse is.
+ *  On touch there is no shift; under reduced motion there is neither. */
 export function StageDrift() {
   const mark = useRef<HTMLSpanElement>(null);
+  useBeforePaint(() => {
+    watchStage(mark.current?.closest<HTMLElement>(".stage") ?? null);
+  }, []);
   useEffect(() => {
     const stage = mark.current?.closest<HTMLElement>(".stage");
     if (!stage) return;

@@ -746,14 +746,15 @@ details[open] > .drawer-body {
 }
 
 /* ---- Home's stage (components/core/chat-answer.tsx, framed): a grey frame the question breaks out of at the top
-   right and the answer at the bottom left, with a proof chip on each of the other two corners. With a mouse, and
-   without reduced motion, it arrives once (the same once per browser session as the chat answer): the bubble
-   slides in from the right and settles with a slight overshoot (320 ms), the answer rises 16 pixels and fades in
-   120 ms later, its pill pops from 0.96, its rows tick in 60 ms apart, and the chips drift in last. Every piece
-   starts within 400 ms and all of it has ended by 800. Then the pieces shift up to 6 pixels against the pointer,
-   each at its own depth (the bubble most, the frame least; --sx and --sy are set by StageDrift), and settle back
-   when it leaves. Nothing loops. On touch and under reduced motion nothing moves: the end state is simply there.
-   Home's headline is never part of it. ---- */
+   right and the answer at the bottom left, with a proof chip half outside its top left corner and another under
+   the answer. It arrives once per browser session, the first time a quarter of it is in view (lib/stage.ts: at
+   load on a laptop, on scroll on a phone): the bubble slides in from the right and settles with a slight
+   overshoot (320 ms), the answer rises 16 pixels and fades in 120 ms later, its pill pops from 0.96, its rows
+   tick in 60 ms apart, and the chips drift in last. Every piece starts within 400 ms and all of it has ended by
+   800. With a mouse the pieces then shift up to 6 pixels against the pointer, each at its own depth (the bubble
+   most, the frame least; --sx and --sy are set by StageDrift), and settle back when it leaves: the stage is still
+   whenever the mouse is. Nothing loops. Under reduced motion nothing moves: the end state is simply there. Home's
+   headline is never part of it. ---- */
 @keyframes stage-bubble-in {
   from {
     opacity: 0;
@@ -813,9 +814,44 @@ details[open] > .drawer-body {
     transform: none;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* waiting to be seen. Only the script that will show the pieces hides them (.stage-watch), so nothing is ever
+     held back without it */
+  .stage.stage-watch:not(.stage-in, .chat-seen, .chat-arriving) > :is(.stage-bubble, .stage-sender, .stage-card, .stage-chip) {
+    opacity: 0;
+  }
+  /* the arrival: when the stage is first in view, or on Replay */
+  :is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) > .stage-bubble {
+    animation: stage-bubble-in var(--duration-slow) cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  :is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) > .stage-sender {
+    animation: stage-fade-in var(--duration-base) var(--ease-standard) 120ms both;
+  }
+  :is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) > .stage-card {
+    animation: stage-card-in var(--duration-arrive) var(--ease-out-expo) 120ms both;
+  }
+  :is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) .stage-pill {
+    animation: stage-pop 240ms cubic-bezier(0.34, 1.4, 0.64, 1) 220ms both;
+  }
+  :is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) .stage-row {
+    animation: stage-tick 240ms var(--ease-out-expo) both;
+    animation-delay: calc(280ms + var(--i, 0) * 60ms);
+  }
+  :is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) > .stage-chip {
+    animation: stage-drift var(--duration-arrive) var(--ease-out-expo) 400ms both;
+  }
+  .stage > .stage-chip-a {
+    --from-x: -10px;
+    --from-y: -6px;
+  }
+  .stage > .stage-chip-b {
+    --from-x: 10px;
+    --from-y: 6px;
+  }
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* the pointer's shift: whole pixels at rest, so the words stay sharp. A piece inside the frame moves with it
-     and adds its own share */
+  /* the pointer's shift, with a mouse only: whole pixels at rest, so the words stay sharp. A piece inside the
+     frame moves with it and adds its own share */
   .stage,
   .stage > .stage-bubble,
   .stage > .stage-card,
@@ -837,41 +873,6 @@ details[open] > .drawer-body {
   }
   .stage > .stage-chip-b {
     --depth: 2;
-  }
-
-  /* the arrival */
-  .chat-first .stage:not(.chat-seen) > .stage-bubble,
-  .stage.chat-arriving > .stage-bubble {
-    animation: stage-bubble-in var(--duration-slow) cubic-bezier(0.34, 1.4, 0.64, 1) both;
-  }
-  .chat-first .stage:not(.chat-seen) > .stage-sender,
-  .stage.chat-arriving > .stage-sender {
-    animation: stage-fade-in var(--duration-base) var(--ease-standard) 120ms both;
-  }
-  .chat-first .stage:not(.chat-seen) > .stage-card,
-  .stage.chat-arriving > .stage-card {
-    animation: stage-card-in var(--duration-arrive) var(--ease-out-expo) 120ms both;
-  }
-  .chat-first .stage:not(.chat-seen) .stage-pill,
-  .stage.chat-arriving .stage-pill {
-    animation: stage-pop 240ms cubic-bezier(0.34, 1.4, 0.64, 1) 220ms both;
-  }
-  .chat-first .stage:not(.chat-seen) .stage-row,
-  .stage.chat-arriving .stage-row {
-    animation: stage-tick 240ms var(--ease-out-expo) both;
-    animation-delay: calc(280ms + var(--i, 0) * 60ms);
-  }
-  .chat-first .stage:not(.chat-seen) > .stage-chip,
-  .stage.chat-arriving > .stage-chip {
-    animation: stage-drift var(--duration-arrive) var(--ease-out-expo) 400ms both;
-  }
-  .stage > .stage-chip-a {
-    --from-x: -10px;
-    --from-y: -6px;
-  }
-  .stage > .stage-chip-b {
-    --from-x: 10px;
-    --from-y: 6px;
   }
 }
 

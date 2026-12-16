@@ -1,6 +1,8 @@
-// The two proof chips on the corners of Home's stage: the four groups of shops as their marks with the number of
-// shops in the area, and the heat scale with the week's busiest hour. Real text from the report, read after the
-// answer; the drawings are decoration. Hidden on a phone, where the stage has no room for them.
+// The two proof chips of Home's stage: half outside its top left corner, the four groups of shops as their marks
+// with the number of shops in the area; under the answer's bottom edge, on the stage's right line, the heat scale
+// with the week's busiest hour. Both stay 16 pixels or more clear of the question and the answer. Real text from
+// the report, read after the answer; the drawings are decoration. Hidden on a phone, where the stage has no room
+// for them.
 import type { BusyHours, RivalGroup } from "@/lib/report";
 import { BUSY_WORDS, busiestHour } from "@/lib/busy";
 import { plural } from "@/lib/format";
@@ -22,7 +24,7 @@ export function StageChips({ groups, shops, busy }: { groups: RivalGroup[]; shop
         <span className="num">{plural(shops, "shop")}</span>
       </p>
       {peak ? (
-        <p className={`${chip} stage-chip-b -right-3 -bottom-4 px-3 lg:-right-8`}>
+        <p className={`${chip} stage-chip-b top-full -right-3 mt-7 px-3 lg:-right-8 lg:mt-12`}>
           {/* each step keeps its edge, as on the strip: the lightest would not show on white without it */}
           <span aria-hidden="true" className="inline-flex gap-0.5">
             {BUSY_WORDS.map((word, i) => (

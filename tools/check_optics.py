@@ -11,7 +11,8 @@ Dev-only (requirements-dev.txt): Playwright with Chromium. Usage, with the web a
   chips     a chip, a badge or a pill has the same space left of its first mark as right of its last (1.5 px), from
             the ink, not from the boxes
   hero      Home's stage (its frame and every piece that breaks out of it) is centred on the centre line of the
-            headline block, at 1440 and at 1024 (2 px)
+            headline block, at 1440 and at 1024 (2 px), and each proof chip stands 16 px or more clear of the
+            question and of the answer
   edges     section heads, cards and lists start on the page's left line at every size: nothing starts a few pixels
             off it
 
@@ -210,6 +211,11 @@ HERO = r"""() => {
     frame_width: Math.round(frame.width), stage_left_to_wrap: +(left - wrap.left).toFixed(1), stage_right_to_wrap: +(wrap.right - right).toFixed(1), columns: getComputedStyle(head.closest('.wrap')).gridTemplateColumns,
     bubble_out: [+(frame.top - bubble.top).toFixed(1), +(bubble.right - frame.right).toFixed(1)], card_out: [+(frame.left - card.left).toFixed(1), +(card.bottom - frame.bottom).toFixed(1)],
     window: [innerWidth, document.documentElement.scrollWidth],
+    // how far each chip stands from the question and from the answer: the wider of the two gaps between their boxes
+    clear: [...stage.querySelectorAll(':scope > .stage-chip')].filter((c) => c.getBoundingClientRect().width > 0).flatMap((c) => {
+      const a = c.getBoundingClientRect();
+      return [['the question', bubble], ['the answer', card]].map(([what, b]) => ({ chip: c.innerText.trim().replace(/\s+/g, ' '), what, gap: +Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom).toFixed(1) }));
+    }),
   };
 }"""
 
@@ -280,6 +286,8 @@ def main() -> int:
                     note(hero["window"][1] <= hero["window"][0], f"hero: the page is {hero['window'][1]} px wide in a {hero['window'][0]} px window")
                     if width >= 1024:
                         note(abs(hero["off"]) <= 2, f"hero: the stage's centre is {hero['off']:+.1f} px from the headline block's centre line ({hero['stage_centre']} and {hero['block_centre']})")
+                    for row in hero["clear"]:
+                        note(row["gap"] >= 16, f"hero: the chip \"{row['chip']}\" stands {row['gap']} px clear of {row['what']}")
                     note(hero["stage_left_to_wrap"] >= -0.6 and hero["stage_right_to_wrap"] >= -0.6,
                          f"hero: the stage ends {hero['stage_right_to_wrap']} px inside the page's right line; frame {hero['frame_width']} px; the bubble is out by {hero['bubble_out']}, the card by {hero['card_out']}")
                 if "icons" in only and width in (1440, 390):

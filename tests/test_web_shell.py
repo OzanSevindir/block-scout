@@ -203,30 +203,51 @@ class SignOffTest(unittest.TestCase):
         self.assertRegex(home, r'<section aria-labelledby="promise" className="overflow-x-clip')
         self.assertNotIn("overflow-x-clip", read(LAYOUT))
 
-    def test_the_stage_moves_only_with_a_mouse_and_never_the_headline(self):
+    def test_the_stage_arrives_once_in_view_and_follows_only_a_mouse(self):
         css = read(os.path.join(WEB, "app", "globals.css"))
-        gate = "@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {"
-        self.assertEqual(css.count(gate), 1)
-        start = css.index(gate)
-        stage = css[start:css.index("@media (prefers-reduced-motion: reduce)")]
-        outside = css[:start] + css[css.index("@media (prefers-reduced-motion: reduce)"):]
-        # every animation and the pointer's shift live inside the gate: on touch and under reduced motion nothing moves
-        self.assertNotRegex(outside, r"animation:\s*stage-")
-        self.assertNotIn("var(--sx", outside)
+        mouse = "@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {"
+        self.assertEqual(css.count(mouse), 1)
+        reduce = css.index("@media (prefers-reduced-motion: reduce)")
+        drift = css[css.index(mouse):reduce]
+        before = css[:css.index(mouse)]
+        arrival = before[before.rindex("@media (prefers-reduced-motion: no-preference) {"):]
+        outside = before[:before.rindex("@media (prefers-reduced-motion: no-preference) {")] + css[reduce:]
+        # the pointer's shift is for a mouse only; the arrival plays on a phone too; neither under reduced motion
+        self.assertIn("var(--sx", drift)
+        self.assertNotIn("var(--sx", arrival + outside)
+        self.assertNotRegex(drift + outside, r"animation:\s*stage-")
         for piece in ("stage-bubble-in", "stage-card-in", "stage-pop", "stage-tick", "stage-drift"):
-            self.assertRegex(stage, r"animation:\s*" + piece)
-        self.assertNotIn("infinite", stage)                             # nothing loops
-        self.assertNotRegex(stage, r"h1|#promise|\.text-hero")          # the headline is never part of it
-        # once per browser session, like the chat answer, or on Replay
-        self.assertIn(".chat-first .stage:not(.chat-seen) > .stage-bubble", stage)
-        self.assertIn(".stage.chat-arriving > .stage-bubble", stage)
+            self.assertRegex(arrival, r"animation:\s*" + piece)
+        self.assertNotIn("infinite", arrival + drift)                   # nothing loops
+        self.assertNotRegex(arrival + drift, r"h1|#promise|\.text-hero")    # the headline is never part of it
+        # it plays when the stage is first in view (or on Replay), never for an answer this visit has seen
+        self.assertIn(":is(.stage.stage-in:not(.chat-seen), .stage.chat-arriving) > .stage-bubble", arrival)
+        # only the script that will show the pieces hides them
+        self.assertIn(".stage.stage-watch:not(.stage-in, .chat-seen, .chat-arriving)", arrival)
+        self.assertEqual(len(re.findall(r"opacity: 0;", arrival)), 1)
         # every piece starts within 400 ms and all of it has ended by 800
-        self.assertIn("stage-drift var(--duration-arrive) var(--ease-out-expo) 400ms both", stage)
-        self.assertIn("calc(280ms + var(--i, 0) * 60ms)", stage)
-        drift = read(os.path.join(WEB, "components", "core", "chat-arrival.tsx"))
-        self.assertIn('"(hover: hover) and (pointer: fine)"', drift)
-        self.assertIn('"(prefers-reduced-motion: reduce)"', drift)
-        self.assertIn('e.pointerType !== "mouse"', drift)
+        self.assertIn("stage-drift var(--duration-arrive) var(--ease-out-expo) 400ms both", arrival)
+        self.assertIn("calc(280ms + var(--i, 0) * 60ms)", arrival)
+        watch = read(os.path.join(WEB, "lib", "stage.ts"))
+        self.assertIn('classList.contains("chat-first")', watch)        # once per browser session
+        self.assertIn('"(prefers-reduced-motion: reduce)"', watch)
+        self.assertIn("IntersectionObserver", watch)
+        self.assertLess(watch.index('classList.add("stage-watch")'), watch.index('classList.add("stage-in")'))
+        self.assertIn("seen.disconnect()", watch)                       # once
+        chat = read(os.path.join(WEB, "components", "core", "chat-answer.tsx"))
+        self.assertIn("dangerouslySetInnerHTML={{ __html: STAGE_SCRIPT }}", chat)     # before the first paint, without React
+        moves = read(os.path.join(WEB, "components", "core", "chat-arrival.tsx"))
+        self.assertIn("watchStage(", moves)                             # and for a Home reached by moving between pages
+        self.assertIn('"(hover: hover) and (pointer: fine)"', moves)
+        self.assertIn('"(prefers-reduced-motion: reduce)"', moves)
+        self.assertIn('e.pointerType !== "mouse"', moves)
+
+    def test_the_chips_stand_clear_of_the_question_and_the_answer(self):
+        chips = read(os.path.join(WEB, "components", "home", "stage-chips.tsx"))
+        # the hour chip hangs under the answer's bottom edge: 16 pixels under it at both break-outs (12 and 32)
+        self.assertIn("stage-chip-b top-full -right-3 mt-7 px-3 lg:-right-8 lg:mt-12", chips)
+        self.assertNotIn("-bottom-4", chips)
+        self.assertIn("stage-chip", read(os.path.join(ROOT, "tools", "check_optics.py")))       # measured in the browser
 
     def test_try_your_own_idea_is_one_centred_column(self):
         start = read(os.path.join(WEB, "components", "home", "start.tsx"))

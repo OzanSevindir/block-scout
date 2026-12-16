@@ -206,7 +206,7 @@ export function TokenGallery({ report }: { report: ReportView }) {
         </div>
       </Block>
 
-      <Block id="stage" title="The stage" lead="Home’s hero. The question breaks out of the panel’s top right corner and the answer out of its bottom left, both floating above it; a proof chip sits half outside each of the other two corners (hidden on a phone). With a mouse it arrives once (the bubble slides in and settles, the answer rises 16 pixels, its pill pops, its rows tick in, the chips drift in last, all over by 800 ms), then its pieces shift up to 6 pixels against the pointer. On touch and under reduced motion nothing moves.">
+      <Block id="stage" title="The stage" lead="Home’s hero. The question breaks out of the panel’s top right corner and the answer out of its bottom left, both floating above it; one proof chip sits half outside the top left corner and one hangs under the answer, each 16 pixels or more clear of the question and the answer (hidden on a phone). It arrives once, the first time it is in view (the bubble slides in and settles, the answer rises 16 pixels, its pill pops, its rows tick in, the chips drift in last, all over by 800 ms). With a mouse its pieces then shift up to 6 pixels against the pointer. Under reduced motion nothing moves.">
         <div className="max-w-prose py-2">
           <ChatAnswer
             view={report}
