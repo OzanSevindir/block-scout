@@ -8,6 +8,7 @@ fallback voice). With a production build of the site running on port 3210:
     python tools/make_demo.py                 # voice (cached), record, assemble, .srt, contact sheets, timeline
     python tools/make_demo.py --no-record     # put the last recording together again (sound or size changes only)
     python tools/make_demo.py --tts edge      # the fallback voice (edge-tts, en-US-AndrewNeural)
+    python tools/make_demo.py --script OTHER.yaml --name roomy --max-mb 0     # a variant beside the main cut, no size cap
 
 How it works:
 - The script's scenes and actions are YAML. Every number and phrase that comes from the report is a {slot}, filled
@@ -418,8 +419,48 @@ def make_voice(scenes: list[dict], voice: dict, tts: str, max_chars: int) -> dic
             with open(s["align"], encoding="utf-8") as f:
                 alignment = json.load(f).get("alignment")
         s["times"] = char_times(s["clean"], alignment, s["length"])
+        if s.get("pauses") and s.get("mp3"):
+            cuts, s["times"], s["length"] = pause_cuts(s["clean"], s["times"], s["length"], s["pauses"])
+            s["mp3"] = paused_clip(s["mp3"], cuts)
+        elif s.get("pauses"):
+            _, s["times"], s["length"] = pause_cuts(s["clean"], s["times"], s["length"], s["pauses"])
         s["cues"] = caption_cues(s["clean"], s["times"], s["length"], int(voice.get("caption_chars", 128)))
     return info
+
+
+def pause_cuts(clean: str, times: list, length: float, pauses: list[dict]) -> tuple[list, list, float]:
+    """A longer breath inside a take: `{before: "a phrase", s: 1.0}` adds silence in the gap before that phrase,
+    where the picture needs more time than the voice gives it. Returns the cuts as (second in the original clip,
+    seconds of silence), the shifted time of every character, and the new length."""
+    cuts, added = [], 0.0
+    for p in sorted(pauses, key=lambda q: clean.lower().find(str(q["before"]).lower())):
+        i = clean.lower().find(str(p["before"]).lower())
+        if i <= 0:
+            raise ValueError(f'the voice never says "{p["before"]}" after its first word in: {clean}')
+        gap_from, gap_to = max(e for _, e in times[:i]), times[i][0]
+        cut = (gap_from + gap_to) / 2 if gap_to > gap_from else gap_to
+        extra = float(p["s"])
+        times = [(a + extra, b + extra) if a >= cut - 1e-6 else (a, b) for a, b in times]
+        cuts.append((round(cut - added, 3), extra))
+        added += extra
+    return cuts, times, round(length + added, 3)
+
+
+def paused_clip(mp3: str, cuts: list) -> str:
+    """The same take with silence added at each cut, kept beside it under a hash of the cuts."""
+    h = hashlib.sha256(json.dumps(cuts).encode()).hexdigest()[:8]
+    out = os.path.splitext(mp3)[0] + f"-paused-{h}.wav"
+    if os.path.exists(out):
+        return out
+    edges = [0.0] + [c for c, _ in cuts]
+    parts = []
+    for k, start in enumerate(edges):
+        end = f":end={edges[k + 1]}" if k + 1 < len(edges) else ""
+        delay = f",adelay=delays={int(round(cuts[k - 1][1] * 1000))}:all=1" if k else ""
+        parts.append(f"[0:a]atrim=start={start}{end},asetpts=PTS-STARTPTS{delay}[p{k}]")
+    graph = ";".join(parts) + ";" + "".join(f"[p{k}]" for k in range(len(edges))) + f"concat=n={len(edges)}:v=0:a=1[out]"
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", mp3, "-filter_complex", graph, "-map", "[out]", out], check=True)
+    return out
 
 
 # ---------- overlays, drawn in the page ----------
@@ -1013,7 +1054,16 @@ def main() -> int:
     ap.add_argument("--no-record", action="store_true", help="put the last recording together again")
     ap.add_argument("--max-chars", type=int, default=MAX_CHARS, help="stop when one run would send more characters than this")
     ap.add_argument("--trace", action="store_true", help="print when each action was planned, began and was done")
+    ap.add_argument("--name", default=None, help="a variant: its files are videos/block-scout-demo-NAME.*, its review aids videos/review-NAME/")
+    ap.add_argument("--max-mb", type=float, default=SIZE_LIMIT / 1e6, help="lower the quality until the file is under this; 0 for no limit")
     args = ap.parse_args()
+    if args.name:          # a variant keeps its own recording, files and review aids, and leaves the main cut alone
+        tag = "-" + args.name
+        globals().update(
+            RAW_DIR=os.path.join(VID, "raw" + tag), FRAME_DIR=os.path.join(VID, "frames" + tag), TIMELINE=os.path.join(VID, f"timeline{tag}.json"),
+            MP4=os.path.join(VID, f"block-scout-demo{tag}.mp4"), SRT=os.path.join(VID, f"block-scout-demo{tag}.srt"),
+            M4A=os.path.join(VID, f"block-scout-demo{tag}.m4a"), REVIEW_DIR=os.path.join(VID, "review" + tag))
+    globals().update(SIZE_LIMIT=args.max_mb * 1e6 if args.max_mb > 0 else float("inf"))
 
     with open(args.script, encoding="utf-8") as f:
         script = yaml.safe_load(f)
@@ -1054,9 +1104,9 @@ def main() -> int:
     out = sheets(tl)
     write_timeline(tl, made, info, tl.get("notes") or notes)
     gaps = [b[0] - a[0] for a, b in zip(tl["frames"], tl["frames"][1:])]
-    print(f"video: videos/block-scout-demo.mp4  {made['length']:.1f} s  {made['size'] / 1e6:.2f} MB  quality {made['crf']}  "
+    print(f"video: {os.path.relpath(MP4, ROOT)}  {made['length']:.1f} s  {made['size'] / 1e6:.2f} MB  quality {made['crf']}  "
           f"({len(tl['frames'])} frames taken, {len(tl['frames']) / tl['end']:.0f} a second on average, longest gap {max(gaps):.2f} s)")
-    print(f"review: {len(out)} contact sheets and timeline.md in docs/design/r8/")
+    print(f"review: {len(out)} contact sheets and timeline.md in {os.path.relpath(REVIEW_DIR, ROOT)}")
     if info["provider"] == "elevenlabs":
         left = "unknown" if info["left"] is None else f"{info['left']:,}"
         print(f"credits: this render used {info['used']:,}{' (estimated)' if info['used_is_estimate'] else ''}; "

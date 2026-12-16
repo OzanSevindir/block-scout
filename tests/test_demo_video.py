@@ -87,6 +87,19 @@ class DemoScriptTest(unittest.TestCase):
         self.assertTrue(cues[0]["text"].endswith(","))
         self.assertEqual(len(demo.split_sentences("It costs $6.50 a drink. Fine.")), 2)
 
+    def test_a_pause_inside_a_take_moves_what_follows_it_and_nothing_before(self):
+        clean = "Hi there. Go on."
+        times = [(i * 0.1, i * 0.1 + 0.08) for i in range(len(clean))]
+        cuts, later, length = demo.pause_cuts(clean, times, 2.0, [{"before": "Go on", "s": 1.0}])
+        g = clean.index("G")
+        self.assertEqual(length, 3.0)
+        self.assertEqual(later[:g - 1], times[:g - 1])                 # the first sentence keeps its times
+        self.assertAlmostEqual(later[g][0], times[g][0] + 1.0)         # the second starts a second later
+        self.assertEqual(len(cuts), 1)
+        self.assertTrue(times[g - 2][1] <= cuts[0][0] <= times[g][0])  # the cut falls in the gap between them
+        with self.assertRaises(ValueError):
+            demo.pause_cuts(clean, times, 2.0, [{"before": "never said", "s": 1.0}])
+
     def test_the_video_never_goes_where_it_must_not(self):
         text = yaml.safe_dump([actions(s) for s in self.scenes])
         for banned in ("This week", "Check rivals now", "Start the scan", "Start the report", "Test keys", "this-week"):

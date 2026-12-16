@@ -6,6 +6,8 @@
 #   at: end            when the voice ends
 #   shift: -0.3        that many seconds earlier (or later)
 # An action without `at` runs right after the one before it. `pre` runs before the voice, `post` after it.
+# A scene may take a longer breath inside its take, where the picture needs more time than the voice gives it:
+#   pauses: [{before: "a phrase", s: 1.0}]     silence added in the gap before that phrase; later times move with it
 # [tags] in square brackets are for the voice only: they never reach a caption or the .srt.
 #
 # Every number and phrase from the report is a {slot}. `facts` says where in samples/*.json each one comes
