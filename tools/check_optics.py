@@ -4,7 +4,9 @@ Dev-only (requirements-dev.txt): Playwright with Chromium. Usage, with the web a
 (`cd web && npm run build && npm run start -- --port 3210`):
     python tools/check_optics.py [--url http://localhost:3210] [--only band,baseline,icons,chips,hero,edges] [-v]
 
-  band      Home's "Try your own idea": its column, its sentence and its button are centred in the band (2 px)
+  band      Home's "Try your own idea": the block's centre is on the page's centre (2 px, also at 1920), its heading,
+            sentence and button start on its left edge, and from 1280 the sentence is one line that ends on the
+            column's right line
   baseline  the sentence's words, the text of its two fields and the "?" stand on one baseline (1 px)
   icons     an icon alone in a tile or a button has its drawing (not its box) on the box's centre (0.75 px); an
             icon beside words has its drawing between the middle of the small letters and the middle of the capitals
@@ -36,7 +38,7 @@ SCREENS = [
     ("where", "/where/bubble-tea"),
     ("how-it-works", "/how-it-works"),
 ]
-SIZES = [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 640)]
+SIZES = [(1920, 1080), (1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 640)]
 
 HELPERS = r"""
 window.__optics = (() => {
@@ -111,23 +113,21 @@ window.__optics = (() => {
 
 BAND = r"""() => {
   const o = window.__optics; const head = document.getElementById('own-idea'); if (!head) return null;
-  const band = head.closest('section').getBoundingClientRect(); const mid = band.left + band.width / 2;
-  const centre = (el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
-  const form = head.closest('form'); const column = head.parentElement;
-  const rows = [['the column', column], ['the heading', head], ['the button', form.querySelector('button[type=submit]')]];
-  // each line of the sentence, from its first ink to its last
-  const lines = [...head.parentElement.querySelectorAll(':scope > div > span')];
-  const out = rows.map(([what, el]) => ({ what, off: +(centre(el) - mid).toFixed(2) }));
-  lines.forEach((line, i) => {
-    const boxes = [...o.textRects(line), ...[...line.querySelectorAll('input')].map((x) => x.getBoundingClientRect()).filter((r) => r.width > 2)];
-    const mids = boxes.map((b) => b.top + b.height / 2);
-    if (Math.max(...mids) - Math.min(...mids) > 30 && innerWidth >= 640) return out.push({ what: `sentence line ${i + 1}`, off: null, note: 'wraps' });
-    if (innerWidth < 640) return;       // stacked on a phone: the fields take the full width
-    const left = Math.min(...boxes.map((b) => b.left)), right = Math.max(...boxes.map((b) => b.right));
-    out.push({ what: `sentence line ${i + 1}`, off: +((left + right) / 2 - mid).toFixed(2) });
-  });
-  const pad = getComputedStyle(head.closest('section'));
-  return { rows: out, padTop: pad.paddingTop, padBottom: pad.paddingBottom, width: column.getBoundingClientRect().width };
+  const section = head.closest('section'); const band = section.getBoundingClientRect(); const mid = band.left + band.width / 2;
+  const form = head.closest('form'); const block = head.parentElement; const b = block.getBoundingClientRect();
+  const column = block.closest('.wrap').getBoundingClientRect();
+  const sentence = block.querySelector(':scope > div');
+  // the sentence's ink: its words and its two fields
+  const boxes = [...o.textRects(sentence), ...[...sentence.querySelectorAll('input')].map((x) => x.getBoundingClientRect()).filter((r) => r.width > 2)];
+  const lines = [];
+  for (const box of boxes.sort((x, y) => x.top - y.top)) { const m = box.top + box.height / 2; const line = lines.find((l) => Math.abs(l.mid - m) < 30); if (line) line.boxes.push(box); else lines.push({ mid: m, boxes: [box] }); }
+  const left = (el) => Math.min(...o.textRects(el).map((r) => r.left));
+  const button = form.querySelector('button[type=submit]');
+  const pad = getComputedStyle(section);
+  return { off: +(b.left + b.width / 2 - mid).toFixed(2), width: b.width, column: column.width, inColumn: b.left >= column.left - 0.5 && b.right <= column.right + 0.5,
+           lines: lines.length, sentenceRight: +(Math.max(...boxes.map((x) => x.right)) - column.right).toFixed(2),
+           lefts: [['the heading', left(head)], ['the line under it', left(head.nextElementSibling)], ...lines.map((l, i) => [`sentence line ${i + 1}`, Math.min(...l.boxes.map((x) => x.left))]), ['the button', button.getBoundingClientRect().left]].map(([what, x]) => ({ what, off: +(x - b.left).toFixed(2) })),
+           padTop: pad.paddingTop, padBottom: pad.paddingBottom };
 }"""
 
 BASELINE = r"""() => {
@@ -270,13 +270,16 @@ def main() -> int:
                 print(f"{name} at {width}")
                 if home and "band" in only:
                     band = page.evaluate(BAND)
-                    note(band["padTop"] == band["padBottom"], f"band: {band['padTop']} above, {band['padBottom']} below; the column is {band['width']:.0f} px wide")
-                    note(band["width"] <= 880.5, f"band: the column is at most 880 px ({band['width']:.0f})")
-                    for row in band["rows"]:
-                        if row["off"] is None:
-                            note(False, f"band: {row['what']} {row.get('note')}")
-                        else:
-                            note(abs(row["off"]) <= 2, f"band: {row['what']} is {row['off']:+.2f} px from the band's centre")
+                    note(band["padTop"] == band["padBottom"], f"band: {band['padTop']} above, {band['padBottom']} below; the block is {band['width']:.0f} px wide in a column of {band['column']:.0f}")
+                    note(band["inColumn"], "band: the block stays inside the page column")
+                    note(abs(band["off"]) <= 2, f"band: the block's centre is {band['off']:+.2f} px from the page's centre")
+                    for row in band["lefts"]:
+                        note(abs(row["off"]) <= 1, f"band: {row['what']} starts {row['off']:+.2f} px from the block's left edge")
+                    if width >= 1280:
+                        note(band["lines"] == 1, f"band: the sentence is on {band['lines']} line(s) from 1280")
+                        note(abs(band["sentenceRight"]) <= 2, f"band: the sentence ends {band['sentenceRight']:+.2f} px from the column's right line")
+                    elif width < 640:
+                        note(band["lines"] == 4, f"band: on a phone the sentence stacks on {band['lines']} lines")
                 if home and "baseline" in only:
                     for group in page.evaluate(BASELINE):
                         ys = [g["y"] for g in group]

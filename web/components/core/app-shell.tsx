@@ -1,7 +1,7 @@
 // What a screen puts inside the page: the report's bar, the sample banner, and the sections' frames.
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, ListChecks, Map as MapIcon, MessageSquareText, Store, Users, Workflow, type LucideIcon } from "lucide-react";
 import { cx, dayLabel, placeName } from "@/lib/format";
 import { CurrentIntoView } from "@/components/core/current-into-view";
 import { Illustration, type Spot } from "@/components/core/illustrations";
@@ -14,7 +14,7 @@ export type Screen = {
   href: string;
   /** The question the screen answers, in its own words: its heading, or the line under it. Shown on the Next card. */
   question?: string;
-  /** A page of the site, not of this report: it is in the site header, and only the "Next" link names it. */
+  /** A page of the site, not of this report (How it works): it is in the site header, and only the "Next" link names it. */
   site?: boolean;
 };
 
@@ -31,25 +31,42 @@ export const SCREEN_QUESTION = {
   how: "Code does the counting, Claude does the reading and the writing, and every number is checked before you see it.",
 } as const;
 
-/** The seven screens of a report, in reading order. A screen whose data is missing (no scan for the idea) is left out. */
+/** Each screen's mark in the report bar, before its name. It takes the label's colour. */
+export const SCREEN_ICON: Record<string, LucideIcon> = {
+  summary: MessageSquareText,
+  competition: Store,
+  customers: Users,
+  plan: ListChecks,
+  where: MapIcon,
+  "this-week": CalendarDays,
+  how: Workflow,
+};
+
+/** The screens of a report, in reading order. A screen whose data is missing (no scan for the idea) is left out.
+ *  The sample's scan is a tab of its report, between Plan and This week, and keeps its own address
+ *  (/where/<concept>). A live report keeps its own order: its scan, when the tab holds one, after This week. */
 export function reportScreens(slug: string, whereConcept: string | null): Screen[] {
   const base = `/report/${slug}`;
+  const live = slug === "live";
+  const where: Screen[] = whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}`, question: SCREEN_QUESTION.where }] : [];
   return [
     { id: "summary", label: "Summary", href: base },
     { id: "competition", label: "Competition", href: `${base}/competition`, question: SCREEN_QUESTION.competition },
     { id: "customers", label: "Customers", href: `${base}/customers`, question: SCREEN_QUESTION.customers },
     { id: "plan", label: "Plan", href: `${base}/plan`, question: SCREEN_QUESTION.plan },
+    ...(live ? [] : where),
     { id: "this-week", label: "This week", href: `${base}/this-week`, question: SCREEN_QUESTION["this-week"] },
-    // the sample's scan and How it works are in the site header; a live run's own are part of its bar
-    ...(whereConcept ? [{ id: "where", label: "Where to open", href: `/where/${whereConcept}`, site: slug !== "live", question: SCREEN_QUESTION.where }] : []),
-    // a live report's own How it works shows its sources and what its calls cost
-    { id: "how", label: "How it works", href: slug === "live" ? `${base}/how-it-works` : "/how-it-works", site: slug !== "live", question: SCREEN_QUESTION.how },
+    ...(live ? where : []),
+    // How it works is in the site header; a live report's own (its sources and what its calls cost) is part of its bar
+    { id: "how", label: "How it works", href: live ? `${base}/how-it-works` : "/how-it-works", site: !live, question: SCREEN_QUESTION.how },
   ];
 }
 
 /** A report's own menu: its screens, in a bar that stays at the top of the window while the page scrolls under
- *  it. The current screen is marked by weight and a cobalt rule, and named to a screen reader. The rule is one
- *  line that slides from the screen you left to the one you opened. On a phone the bar scrolls sideways, fades at
+ *  it. Each tab is a mark and a name. The current one is cobalt, at medium weight, over a cobalt rule, and named
+ *  to a screen reader; the others are in the text colour, and a hovered or pressed one stands on a subtle pill
+ *  that is always there, so the label keeps its place. The rule is one line that slides from the screen you left
+ *  to the one you opened. On a phone the bar scrolls sideways, fades at
  *  the edge that has more, and keeps the current screen in view (CurrentIntoView does all three). */
 export function ReportBar({
   current,
@@ -84,6 +101,7 @@ export function ReportBar({
           <ul className="relative -ml-3 flex w-max gap-x-1 pr-8 lg:pr-0">
             {screens.map((s) => {
               const here = s.id === current;
+              const Icon = SCREEN_ICON[s.id];
               return (
                 <li key={s.id}>
                   <Link
@@ -91,11 +109,20 @@ export function ReportBar({
                     aria-current={here ? "page" : undefined}
                     className={cx(
                       // without script the current screen keeps a rule of its own; with it, the one sliding line below
-                      "flex min-h-12 items-center border-b-2 border-transparent px-3 whitespace-nowrap transition-colors duration-(--duration-quick) focus-visible:-outline-offset-2",
-                      here ? "font-medium text-strong nojs:border-cobalt" : "text-muted hover:text-strong active:text-strong",
+                      "group flex min-h-12 items-center border-b-2 border-transparent px-1 whitespace-nowrap focus-visible:-outline-offset-2",
+                      here ? "font-medium text-cobalt nojs:border-cobalt" : "text-text",
                     )}
                   >
-                    {s.label}
+                    <span
+                      className={cx(
+                        "flex min-h-9 items-center gap-2 rounded-control px-2 transition-colors duration-(--duration-quick) group-hover:bg-surface-subtle group-active:bg-surface-subtle",
+                        !here && "group-hover:text-strong group-active:text-strong",
+                      )}
+                    >
+                      {/* one pixel down: centred on the line, a mark's drawing stands above the middle of the capitals */}
+                      {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 translate-y-px" /> : null}
+                      {s.label}
+                    </span>
                   </Link>
                 </li>
               );

@@ -460,13 +460,16 @@ cards in a row of three. Running text keeps a measure of 60 to 75 characters wha
   step between groups (24 to 32), 48 or more between sections. More space above a heading than below it.
 - **Breakpoints**: under 640 one column; 640 (`sm`) label and value side by side; 768 (`md`) two-column lists;
   1024 (`lg`) cards pair up and the money check splits in two; 1280 (`xl`) content stops growing.
-- **The frame**: the site header (logo, Sample report, Where to open, How it works, GitHub; behind "Menu" on a
-  phone) scrolls away; a report's own bar (Summary, Competition, Customers, Plan, This week) stays at the top of
-  the window, and `scroll-padding-top` keeps a focused link clear of it.
+- **The frame**: the site header (logo, Home, How it works, Sample report, GitHub; behind "Menu" on a
+  phone) scrolls away; a report's own bar (Summary, Competition, Customers, Plan, Where to open, This week) stays
+  at the top of the window, and `scroll-padding-top` keeps a focused link clear of it. Where to open is a tab of
+  the sample report at its own address (`/where/<concept>`), so "Sample report" is the current header link there
+  too.
 - **Sideways scroll** belongs only to a wide table or the report bar on a phone, inside its own scroller, with the first
   column pinned and a fade at the edge that still has more.
-- **Optical balance** (D2b; `python tools/check_optics.py` measures it in the browser). A centred column is
-  centred on its band within 2 pixels, and so is each line of a centred sentence. Words, the text of a field and
+- **Optical balance** (D2b, D3; `python tools/check_optics.py` measures it in the browser). A block that stands in
+  the middle of the page has its centre on the page's centre within 2 pixels (at 1440 and 1920 too) and its left
+  edge on the page's left line, never a few pixels off it. Words, the text of a field and
   a mark beside them share one baseline. An icon alone in a tile or a button has its drawing, not its box, on the
   centre; an icon beside words sits between the middle of the small letters and the middle of the capitals. A
   chip, a badge or a pill has the same space left of its first mark as right of its last, measured from the ink
@@ -543,10 +546,19 @@ Where a component below still says "sheet", read "card": the component is named 
 ### Core
 
 - **SiteHeader, AppShell, ReportBar, SampleBanner**: the frame. The root layout draws the site header (the logo,
-  Sample report, Where to open, How it works, GitHub; behind "Menu" on a phone), the one `main` and the footer. A
-  report's own screens are a sticky bar inside the page: the current one is marked by weight and a cobalt rule
-  (it is where you are), and on a phone the bar scrolls sideways with a fade at the edge that has more and keeps
-  the current screen in view. The banner is an Info alert that names the sample and its day.
+  then Home, How it works, Sample report, GitHub; behind "Menu" on a phone, the same four), the one `main` and
+  the footer. A report's own screens are a sticky bar inside the page, each tab a 16-pixel mark before its name
+  (Summary message-square-text, Competition store, Customers users, Plan list-checks, Where to open map, This
+  week calendar-days; the mark takes the label's colour); on a phone the bar scrolls sideways with a fade at the
+  edge that has more and keeps the current screen in view. The banner is an Info alert that names the sample and
+  its day.
+- **A tab or a header link** (D3) looks pressable, and the current one has its own colour. The current item is
+  cobalt at medium weight over a cobalt line: the bar's sliding line under a tab, a 2-pixel line under the label
+  in the header. Colour is never its only cue: the weight and the line say it too. Every other item is in the
+  text colour (`text-text`, never muted); under the pointer or a press it stands on a `surface-subtle` pill at
+  the control radius and its words go `text-strong`. The pill is always there, clear at rest, so the label
+  keeps its place. Header links carry no icon but GitHub's external-link mark. A live report keeps its own bar
+  (its scan after This week, then its own How it works).
 - **StatusChip, VerdictPill, IconTile** (`status.tsx`): the status set. A chip is its role's tint, a one-pixel
   edge, a 16-pixel icon and the word (a dashed edge for No clear link and Quiet). The verdict pill is solid with
   white text, 40 high. An icon tile is a 32-pixel tinted square, radius 10, at the head of a row.
@@ -668,13 +680,15 @@ Added with the nine screens (R4). They follow the same rules as the library abov
   behind "See all the numbers" at full width. A name wraps between words or after a slash, never inside a word. A
   bar to the right of the line is above the average; an outline to the left is below it. Hatching is kept for doubt.
 - **Pipeline, HowSureGuide, MethodNotes**: How it works. The steps are sheets set on the paper.
-- **HomeStart, BuildReplay**: "Try your own idea" as one centred column, 880 pixels at most, with the section gap
-  above and below: the heading at H1, the subline, then one sentence at the Ask size with two comboboxes ("Kind
-  of shop", "Neighborhood": the examples are options, any other words may be typed; 56 high, 320 and 384 wide),
-  which breaks after the first blank, then "Run a live report" and its note centred under it. The sentence's
-  words, the fields' text and the "?" stand on one baseline. On a phone the sentence stacks ("Should I open a",
-  field, "shop in", field and "?") and the fields and the button take the full width. And the replay of the
-  build steps.
+- **HomeStart, BuildReplay**: "Try your own idea" as a left-aligned block in the middle of the page (D3), with
+  the section gap above and below: the heading at H1, the subline, then one sentence at the Ask size on one line
+  with two comboboxes ("Kind of shop", "Neighborhood": the examples are options, any other words may be typed;
+  56 high, 320 and 384 wide), then "Run a live report" with its note beside it, all on the block's left edge.
+  From 1280 the line is 30 pixels short of the page column, so the two fields take that room: the block is the
+  column, with the same space on both sides and its left edge on the page's line. Under 1280 the sentence wraps
+  after the first blank, left-aligned. The sentence's words, the fields' text and the "?" stand on one baseline.
+  On a phone the sentence stacks ("Should I open a", field, "shop in", field and "?") and the fields take the
+  full width. And the replay of the build steps.
 
 ### Buttons and fields
 
@@ -708,8 +722,9 @@ The authored moments, each one-shot:
 - **A pressable card** (`.card-press`: the Next card): under the pointer it lifts 2 pixels, its edge turns to
   the strong border and its shadow steps up to sm.
 - **The report bar's line**: one cobalt line under the current screen. On the next screen it starts where the
-  last screen's line stood and slides to the picked tab (200 ms). Without script the current tab keeps a rule
-  of its own.
+  last screen's line stood and slides to the picked tab (200 ms), Where to open included, though it is another
+  address. Without script the current tab keeps a rule of its own. A tab's or a header link's pill fades in
+  under the pointer over 120 ms.
 - **The answer arrives** (Home and Summary, once per browser session): your question is there at once; three dots
   wait 400 ms beside the sender's name; then the answer fades in and rises 8 pixels over 400 ms. The answer is in
   the server's HTML, so it reads without script; the dots are hidden from a screen reader and nothing is

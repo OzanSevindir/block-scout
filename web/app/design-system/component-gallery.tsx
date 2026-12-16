@@ -6,11 +6,13 @@
 import { useState, type ReactNode } from "react";
 import { Clock, MapPin, Star, Tag } from "lucide-react";
 import { placeName } from "@/lib/format";
+import { REPO_URL } from "@/lib/site";
 import type { Excerpt, HowSure, ReportView, Rival } from "@/lib/report";
 import { WAKING_STEP, WHERE_STEPS, type LiveCosts } from "@/lib/live";
 import type { WhereView } from "@/lib/where";
 import { DEFAULT_WEIGHTS, rank, type MeasureRow, type Weights } from "@/lib/rank";
 import { ReportBar, SampleBanner } from "@/components/core/app-shell";
+import { SiteLinks } from "@/components/core/site-links";
 import { StatChip, StatusBadge } from "@/components/core/chips";
 import { HowSureChip } from "@/components/core/how-sure-chip";
 import { PriceTip } from "@/components/core/price-tip";
@@ -174,7 +176,11 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
     <div className="grid grid-cols-[minmax(0,1fr)] gap-20">
       {/* ------------------------------------------------------------ Core */}
       <Family id="core" title="Core" lead="The frame, the verdict and the pieces every screen is built from." index={["AppShell, ReportBar and SampleBanner", "VerdictCard", "ReasonCard", "RecipeStep", "PriceTip", "StatChip", "HowSureChip", "StatusBadge", "RivalCard", "RivalGroup", "MoreShopsList", "QuoteCard", "ProofDrawer and SourceList", "ProgressStory", "EmptyState and ErrorState"]}>
-        <Specimen name="AppShell, ReportBar and SampleBanner" what="What a report screen puts under the site header: the report’s own screens, and the line that says this is a sample and which day it describes. The site header, the one main landmark, the skip link and the footer are the root layout’s.">
+        <Specimen name="AppShell, ReportBar and SampleBanner" what="What a report screen puts under the site header: the report’s own screens, each a mark and a name, and the line that says this is a sample and which day it describes. The current tab is cobalt at medium weight over a cobalt line; the others are in the text colour and stand on a subtle pill under the pointer. The site header’s links follow the same rule, with the line under the label. The site header, the one main landmark, the skip link and the footer are the root layout’s.">
+          <p className="label mb-2">The site header’s links, with one current</p>
+          <div className="mb-5 flex justify-end rounded-card border border-border-strong bg-page px-4 py-1.5">
+            <SiteLinks links={SITE_LINKS} fixed="/how-it-works" />
+          </div>
           <div className="overflow-hidden rounded-card border border-border-strong">
             <ReportBar current="summary" screens={NAV} sticky={false} label="Report (specimen)" />
             <SampleBanner label="About this report (specimen)" concept={r.concept} area={r.area} snapshotDate={r.proof.snapshot_date} disclaimer={r.proof.disclaimer} />
@@ -653,12 +659,19 @@ export function ComponentGallery({ report, where, costs }: { report: ReportView;
 }
 
 // in the gallery the menu points at this page's own sections, so every link lands
+const SITE_LINKS = [
+  { id: "home", label: "Home", href: "#tokens", under: "/" },
+  { id: "how", label: "How it works", href: "#core", under: "/how-it-works" },
+  { id: "sample", label: "Sample report", href: "#core", under: "/report" },
+  { id: "github", label: "GitHub", href: REPO_URL, under: REPO_URL, outside: true },
+] as const;
+
 const NAV = [
   { id: "summary", label: "Summary", href: "#core" },
   { id: "competition", label: "Competition", href: "#market" },
   { id: "customers", label: "Customers", href: "#plan" },
   { id: "plan", label: "Plan", href: "#plan" },
-  { id: "this-week", label: "This week", href: "#plan" },
   { id: "where", label: "Where to open", href: "#where" },
+  { id: "this-week", label: "This week", href: "#plan" },
   { id: "how", label: "How it works", href: "#tokens" },
 ] as const;

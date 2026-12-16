@@ -1,9 +1,11 @@
-// Where to open: neighborhoods compared for one idea. The best fit first; the sliders beside the map they
+// Where to open: neighborhoods compared for one idea. The shipped scan is a tab of the sample report (between
+// Plan and This week), under the report's bar and with the Next card at its foot; it keeps its own address and
+// its own banner. The best fit first; the sliders beside the map they
 // recolor; the ranked cards; then every number behind "See all the numbers". The shipped scan and a live scan
 // render the same WhereView; a neighborhood without a report offers "Run a full report here".
 import type { LiveCosts } from "@/lib/live";
 import type { WhereView } from "@/lib/where";
-import { AppShell, Band, PageHead, SampleBanner, Section, type Screen } from "@/components/core/app-shell";
+import { AppShell, Band, NextScreen, PageHead, SampleBanner, Section, type Screen } from "@/components/core/app-shell";
 import { Disclosure, SourceList } from "@/components/core/proof-drawer";
 import { LiveStart } from "@/components/live/keys-dialog";
 import { BestFit } from "@/components/where/best-fit";
@@ -17,7 +19,7 @@ export function WhereScreen({
   sampleHref,
 }: {
   view: WhereView;
-  /** A live report's screens, when this scan sits among them. The shipped scan is in the site header. */
+  /** The screens of the report this scan sits among: the sample report's, or a live report's. */
   screens?: Screen[];
   /** A scan the visitor ran with their own keys, rather than the shipped one. */
   live?: boolean;
@@ -79,6 +81,7 @@ export function WhereScreen({
         </Disclosure>
       </div>
       </Band>
+      {screens && !live ? <NextScreen screens={screens} current="where" /> : null}
     </AppShell>
   );
 }

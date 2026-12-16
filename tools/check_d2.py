@@ -43,7 +43,10 @@ SCREENS = [
     ("where", WHERE),
     ("how-it-works", "/how-it-works"),
 ]
-REPORT_SCREENS = ("summary", "competition", "customers", "plan", "this-week")
+REPORT_SCREENS = ("summary", "competition", "customers", "plan", "where", "this-week")      # the bar's tabs, in order
+# where each tab's Next card leads: the bar's order, then How it works
+NEXT = {"summary": "Competition", "competition": "Customers", "customers": "Plan", "plan": "Where to open", "where": "This week", "this-week": "How it works"}
+TABS = ["Summary", "Competition", "Customers", "Plan", "Where to open", "This week"]
 WIDTHS = (320, 390, 768, 1024, 1440)
 ZOOMED = ("home", "summary", "where")          # also at 640: a 1280 window at 200%
 
@@ -207,7 +210,9 @@ def check_motion(browser, url: str) -> list[str]:
           const line = document.querySelector('nav[aria-label="Report"] .bar-line');
           const here = document.querySelector('nav[aria-label="Report"] [aria-current="page"]');
           const l = line ? line.getBoundingClientRect() : null, h = here ? here.getBoundingClientRect() : null;
-          return { next: next ? next.textContent.trim().replace(/\\s+/g, ' ') : null, width: next ? Math.round(next.getBoundingClientRect().width) : 0,
+          const tabs = [...document.querySelectorAll('nav[aria-label="Report"] a')].filter((a) => a.getClientRects().length).map((a) => a.textContent.trim());
+          return { tabs, here: here ? here.textContent.trim() : null, icons: [...document.querySelectorAll('nav[aria-label="Report"] a')].filter((a) => a.getClientRects().length).every((a) => a.querySelector('svg')),
+                   next: next ? next.textContent.trim().replace(/\\s+/g, ' ') : null, width: next ? Math.round(next.getBoundingClientRect().width) : 0,
                    column: Math.round(document.querySelector('main .wrap').getBoundingClientRect().width),
                    lineUnder: l && h ? Math.abs(l.left - h.left) < 2 && Math.abs(l.width - h.width) < 2 : false };
         }""")
@@ -216,6 +221,12 @@ def check_motion(browser, url: str) -> list[str]:
             found.append(f"{name}: no full-width Next card")
         if not got["lineUnder"]:
             found.append(f"{name}: the bar's line is not under the current tab")
+        if got["tabs"] != TABS or not got["icons"]:
+            found.append(f"{name}: the bar's tabs are {got['tabs']} (a mark on each: {got['icons']})")
+        if got["here"] != TABS[REPORT_SCREENS.index(name)]:
+            found.append(f"{name}: the current tab is {got['here']}")
+        if got["next"] and not got["next"].startswith(f"Next: {NEXT[name]}"):
+            found.append(f"{name}: the Next card leads to {got['next']!r}, not {NEXT[name]}")
     ctx.close()
     # reduced motion: the end state, at once
     ctx = context(browser, 1440, reduced_motion="reduce")

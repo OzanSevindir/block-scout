@@ -1,8 +1,9 @@
-// Where to open, for a shipped scan. The screen is components/screens/where.tsx, shared with a live scan
-// (/where/live), which loads its view in the visitor's tab instead.
+// Where to open, for a shipped scan: a tab of the sample report, at its own address. The screen is
+// components/screens/where.tsx, shared with a live scan (/where/live), which loads its view in the visitor's tab.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { defaultSlug, getLiveCosts, getWhere, reportSlugs, whereConcepts } from "@/lib/samples";
+import { reportScreens } from "@/components/core/app-shell";
 import { WhereScreen } from "@/components/screens/where";
 
 export async function generateStaticParams() {
@@ -28,5 +29,12 @@ export default async function Where({ params }: PageProps<"/where/[concept]">) {
   const { view, slug, slugs } = await load(concept);
   // only a report that is shipped gets a link; the engine names the slug, the loader says whether it exists
   const hoods = view.neighborhoods.map((h) => (h.full_report_slug && slugs.includes(h.full_report_slug) ? h : { ...h, full_report_slug: null }));
-  return <WhereScreen view={{ ...view, neighborhoods: hoods }} costs={await getLiveCosts()} sampleHref={slug ? `/report/${slug}` : "/"} />;
+  return (
+    <WhereScreen
+      view={{ ...view, neighborhoods: hoods }}
+      screens={slug ? reportScreens(slug, concept) : undefined}
+      costs={await getLiveCosts()}
+      sampleHref={slug ? `/report/${slug}` : "/"}
+    />
+  );
 }

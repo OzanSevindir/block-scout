@@ -138,7 +138,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* your own idea: a full-width band right under the hero, one centred column */}
+      {/* your own idea: a full-width band right under the hero; its block is left-aligned and centred on the page */}
       <section className="border-y border-border bg-surface-subtle py-section">
         <div className="wrap">
           <HomeStart sample={{ concept: report.concept, area: report.area }} concepts={[report.concept, ...IDEAS]} areas={areas} costs={costs} sampleHref={base} />

@@ -45,6 +45,8 @@ Every claim carries its proof. Counts come from code, not from the model. Quotes
 
 **The screens.**
 
+The site header holds Home, How it works, Sample report and GitHub. The sample report's bar holds its tabs in this order: Summary, Competition, Customers, Plan, Where to open, This week.
+
 Each report screen is headed by the owner's question. A screen holds at most five sheets and one filled button; the rest opens with "Show more" or a proof drawer.
 
 1. **Home** (`/`). The promise, the idea and the neighborhood with examples, "See a sample report" (it opens Summary), "Run a live report" (it opens the keys dialog, or says live runs are off when the site has no live server), a link to compare neighborhoods, and a text link, "Watch how a report is built".
@@ -54,7 +56,7 @@ Each report screen is headed by the owner's question. A screen holds at most fiv
 5. **Customers** (`/report/[slug]/customers`). What people love in three lines, then what costs stars in its three groups and what people wish for, then when people come and who they are.
 6. **Plan** (`/report/[slug]/plan`). Do first, Next and Later; Claude's own idea with the hunch it rests on; what we checked; the money check (four numbers up front, the other assumptions one tap away); and the marketing terms for those who want them.
 7. **This week** (`/report/[slug]/this-week`). The calendar, rival alerts with their odds, captions ready to post and the sign for the counter.
-8. **Where to open** (`/where/[concept]`). Neighborhoods compared for the idea: the best fit, the sliders beside the map they recolor, the ranked cards (two to a row on a laptop), and every number behind "See all the numbers". The neighborhoods can be scanned again live (`/where/live`), and a neighborhood without a report offers "Run a full report here".
+8. **Where to open** (`/where/[concept]`). A tab of the sample report, between Plan and This week, at its own address and with its own banner. Neighborhoods compared for the idea: the best fit, the sliders beside the map they recolor, the ranked cards (two to a row on a laptop), and every number behind "See all the numbers". The neighborhoods can be scanned again live (`/where/live`), and a neighborhood without a report offers "Run a full report here".
 9. **How it works** (`/how-it-works`). The steps, how the evidence is graded and what a dip's odds mean, the method notes, the sources with their fetch dates, and the estimated cost of a run.
 
 **The design system.** `DESIGN.md` at the repo root is the single source of truth for tokens, components, motion and voice. `/design-system` shows every token and every component in every state.

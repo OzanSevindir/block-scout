@@ -1,7 +1,9 @@
 "use client";
 
 // The site menu's links. From a laptop up they sit in the header; on a phone they are behind "Menu", so the
-// header stays one row above a report's own bar. The current one is marked by weight and named to a screen reader.
+// header stays one row above a report's own bar. The current one is cobalt, at medium weight, over a cobalt line
+// under its label, and named to a screen reader. The others are in the text colour; a hovered or pressed one
+// stands on a subtle pill the size of the link itself, so the label keeps its place.
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,19 +14,18 @@ export type SiteLink = {
   id: string;
   label: string;
   href: string;
-  /** The link is current on this path and below it. */
-  under: string;
+  /** The link is current on these paths and below them ("/" only on itself). */
+  under: string | readonly string[];
   /** Another site: it opens in a new tab and says so. */
   outside?: boolean;
 };
 
-function Item({ link, path, block = false }: { link: SiteLink; path: string | null; block?: boolean }) {
-  const here = !link.outside && path !== null && (path === link.under || path.startsWith(`${link.under}/`));
+function Item({ link, path }: { link: SiteLink; path: string | null }) {
+  const under = typeof link.under === "string" ? [link.under] : link.under;
+  const here = !link.outside && path !== null && under.some((u) => path === u || path.startsWith(`${u}/`));
   const look = cx(
-    "flex min-h-11 items-center gap-1.5 whitespace-nowrap transition-colors duration-(--duration-quick)",
-    block ? "px-4" : "rounded-control px-3",
-    here ? "font-medium text-strong" : "text-muted hover:text-strong",
-    block && here && "bg-surface-subtle",
+    "flex min-h-11 items-center gap-1.5 rounded-control px-3 whitespace-nowrap transition-colors duration-(--duration-quick) hover:bg-surface-subtle active:bg-surface-subtle",
+    here ? "font-medium text-cobalt" : "text-text hover:text-strong active:text-strong",
   );
   if (link.outside)
     return (
@@ -36,7 +37,11 @@ function Item({ link, path, block = false }: { link: SiteLink; path: string | nu
     );
   return (
     <Link href={link.href} aria-current={here ? (path === link.href ? "page" : "true") : undefined} className={look}>
-      {link.label}
+      <span className="relative">
+        {link.label}
+        {/* the current link's second cue, beside its colour and weight: a line under the label */}
+        {here ? <span aria-hidden="true" className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-cobalt" /> : null}
+      </span>
     </Link>
   );
 }
@@ -68,7 +73,7 @@ function Links({ links, path }: { links: readonly SiteLink[]; path: string | nul
   }, []);
   return (
     <>
-      <ul className="hidden items-center gap-x-1 lg:flex">
+      <ul className="-mr-3 hidden items-center gap-x-1 lg:flex">
         {links.map((l) => (
           <li key={l.id}>
             <Item link={l} path={path} />
@@ -80,10 +85,10 @@ function Links({ links, path }: { links: readonly SiteLink[]; path: string | nul
           <Menu aria-hidden="true" className="size-5" />
           Menu
         </summary>
-        <ul className="absolute right-0 z-50 mt-1 w-56 overflow-hidden rounded-card border border-border bg-page py-1 shadow-md">
+        <ul className="absolute right-0 z-50 mt-1 w-56 rounded-card border border-border bg-page p-1 shadow-md">
           {links.map((l) => (
             <li key={l.id}>
-              <Item link={l} path={path} block />
+              <Item link={l} path={path} />
             </li>
           ))}
         </ul>

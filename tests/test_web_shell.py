@@ -182,6 +182,64 @@ class ClearEverywhereTest(unittest.TestCase):
         self.assertRegex(css, r"\.picked\s*\{[^}]*inset 0 0 0 2px var\(--cobalt\)")
 
 
+class NavigationTest(unittest.TestCase):
+    """D3: the site header holds Home, How it works, Sample report and GitHub; Where to open is a tab of the
+    sample report. The browser half is tools/check_d2.py (the tabs, the current one, each Next card)."""
+
+    def setUp(self):
+        self.shell = read(os.path.join(WEB, "components", "core", "app-shell.tsx"))
+        self.header = read(os.path.join(WEB, "components", "core", "site-header.tsx"))
+        self.links = read(os.path.join(WEB, "components", "core", "site-links.tsx"))
+
+    def test_the_header_holds_four_links_in_order(self):
+        ids = re.findall(r'\{ id: "(\w+)", label: "([^"]+)"', self.header)
+        self.assertEqual(ids, [("home", "Home"), ("how", "How it works"), ("sample", "Sample report"), ("github", "GitHub")])
+        self.assertIn('{ id: "home", label: "Home", href: "/", under: "/" }', self.header)          # the page the logo opens
+        self.assertIn('<Link href="/" className="flex min-h-14 items-center">', self.header)
+        self.assertNotIn('label: "Where to open"', self.header)
+        # "Sample report" stays current on every tab of the report, Where to open included
+        self.assertIn("under: concept ? [`/report/${slug}`, `/where/${concept}`] : `/report/${slug}`", self.header)
+        self.assertIn("under.some((u) => path === u || path.startsWith(`${u}/`))", self.links)
+
+    def test_where_to_open_is_a_tab_between_plan_and_this_week(self):
+        body = self.shell[self.shell.index("export function reportScreens"):self.shell.index("/** A report's own menu")]
+        order = [m for m in re.findall(r'id: "([\w-]+)"|\.\.\.\((live \? \[\] : where|live \? where : \[\])\)', body)]
+        flat = [a or b for a, b in order]
+        self.assertEqual(flat, ["where", "summary", "competition", "customers", "plan", "live ? [] : where", "this-week", "live ? where : []", "how"])
+        self.assertNotRegex(body, r'id: "where"[^\n]*site:')             # a tab of the report, not a page of the site
+        self.assertIn("site: !live", body)                                # How it works is the header's, but a live report's own
+        # its page keeps its address and its banner, under the report's bar, and ends with the Next card
+        page = read(os.path.join(WEB, "app", "where", "[concept]", "page.tsx"))
+        self.assertIn("screens={slug ? reportScreens(slug, concept) : undefined}", page)
+        screen = read(os.path.join(WEB, "components", "screens", "where.tsx"))
+        self.assertIn('current="where"', screen)
+        self.assertIn("<SampleBanner", screen)
+        self.assertIn('{screens && !live ? <NextScreen screens={screens} current="where" /> : null}', screen)
+
+    def test_every_tab_has_its_mark(self):
+        marks = dict(re.findall(r'^\s+"?([\w-]+)"?: (\w+),$', self.shell[self.shell.index("SCREEN_ICON"):self.shell.index("/** The screens of a report")], re.M))
+        self.assertEqual({k: marks[k] for k in ("summary", "competition", "customers", "plan", "where", "this-week")},
+                         {"summary": "MessageSquareText", "competition": "Store", "customers": "Users", "plan": "ListChecks", "where": "MapIcon", "this-week": "CalendarDays"})
+        self.assertIn("Map as MapIcon", self.shell)
+        self.assertIn('<Icon aria-hidden="true" className="size-4 shrink-0 translate-y-px" />', self.shell)       # 16 pixels, in the label's colour
+
+    def test_the_current_item_is_cobalt_medium_and_lined_and_the_others_look_pressable(self):
+        # the report bar: cobalt at medium weight over the sliding line (a rule of its own without script)
+        self.assertIn('here ? "font-medium text-cobalt nojs:border-cobalt" : "text-text"', self.shell)
+        self.assertIn("group-hover:bg-surface-subtle group-active:bg-surface-subtle", self.shell)
+        self.assertIn('!here && "group-hover:text-strong group-active:text-strong"', self.shell)
+        self.assertIn("rounded-control px-2", self.shell)                 # the pill is always there: the label keeps its place
+        self.assertIn('className="bar-line nojs:hidden"', self.shell)
+        # the header: the same, with a 2 px line under the label
+        self.assertIn('here ? "font-medium text-cobalt" : "text-text hover:text-strong active:text-strong"', self.links)
+        self.assertIn("rounded-control px-3 whitespace-nowrap", self.links)
+        self.assertIn("hover:bg-surface-subtle active:bg-surface-subtle", self.links)
+        self.assertIn('className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-cobalt"', self.links)
+        for code in (self.shell[self.shell.index("export function ReportBar"):self.shell.index("export function SampleBanner")], self.links):
+            self.assertNotIn("text-muted hover:", code)                   # a link at rest is in the text colour, not muted
+        self.assertEqual(self.links.count("<ExternalLink"), 1)            # no icon in the header but GitHub's
+
+
 class SignOffTest(unittest.TestCase):
     """D2b: Home's stage and its motion, the centred band, and review shots that keep their colours."""
 
@@ -249,16 +307,20 @@ class SignOffTest(unittest.TestCase):
         self.assertNotIn("-bottom-4", chips)
         self.assertIn("stage-chip", read(os.path.join(ROOT, "tools", "check_optics.py")))       # measured in the browser
 
-    def test_try_your_own_idea_is_one_centred_column(self):
+    def test_try_your_own_idea_is_a_left_aligned_block_in_the_middle(self):
+        """D3: the layout before D2b (left-aligned, one sentence on one line) at D2b's sizes. The browser half is
+        tools/check_optics.py (the block's centre on the page's centre at 1440 and 1920, one line from 1280)."""
         start = read(os.path.join(WEB, "components", "home", "start.tsx"))
-        self.assertIn("mx-auto flex max-w-220", start)                   # 880 pixels at most, centred
+        for centred in ("text-center", "justify-center", "items-center text-center", "max-w-220"):
+            self.assertNotIn(centred, start, f"the band centres its items again: {centred}")
         self.assertIn('className="text-h1"', start)                      # the heading at h1 size
         self.assertIn("text-ask-phone", start)
-        self.assertIn("sm:text-ask", start)
+        self.assertIn("sm:text-ask", start)                              # the sentence at display size
+        self.assertIn("sm:flex-row sm:flex-wrap sm:items-baseline", start)      # one line that may wrap; words, fields and "?" on one baseline
         self.assertIn("h-14", start)                                     # fields 56 high
-        self.assertIn("sm:w-80", start)                                  # and at least 280 wide
-        self.assertIn("sm:w-96", start)
-        self.assertIn("sm:items-baseline", start)                        # words, fields and "?" on one baseline
+        self.assertIn("sm:w-80 xl:grow", start)                          # at least 280 wide; from 1280 they take the line's spare room,
+        self.assertIn("sm:w-96 xl:grow", start)                          # so the block is the page column and its edge is the page's line
+        self.assertIn("the block's centre is", read(os.path.join(ROOT, "tools", "check_optics.py")))      # measured in the browser
         css = read(os.path.join(WEB, "app", "globals.css"))
         self.assertRegex(css, r"--text-ask:\s*2\.5rem")                  # 40 on a laptop
         self.assertRegex(css, r"--text-ask-phone:\s*1\.75rem")           # 28 on a phone

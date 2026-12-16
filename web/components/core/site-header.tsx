@@ -1,6 +1,7 @@
 // The site's own frame, drawn once by the root layout around the one main landmark: the skip link, the logo and
-// the ways into the sample (Sample report, Where to open, How it works, GitHub), and the footer line. A report's
-// own screens are a bar inside the page (ReportBar).
+// the site's four links (Home, How it works, Sample report, GitHub), and the footer line. A report's own screens
+// are a bar inside the page (ReportBar); the sample's scan, Where to open, is one of its tabs, so "Sample report"
+// is the current link there too.
 import { Suspense } from "react";
 import Link from "next/link";
 import { defaultSlug, whereFor } from "@/lib/samples";
@@ -35,9 +36,9 @@ export async function SiteHeader() {
   const slug = await defaultSlug();
   const concept = await whereFor(slug);
   const links: SiteLink[] = [
-    ...(slug ? [{ id: "sample", label: "Sample report", href: `/report/${slug}`, under: `/report/${slug}` }] : []),
-    ...(concept ? [{ id: "where", label: "Where to open", href: `/where/${concept}`, under: `/where/${concept}` }] : []),
+    { id: "home", label: "Home", href: "/", under: "/" },
     { id: "how", label: "How it works", href: "/how-it-works", under: "/how-it-works" },
+    ...(slug ? [{ id: "sample", label: "Sample report", href: `/report/${slug}`, under: concept ? [`/report/${slug}`, `/where/${concept}`] : `/report/${slug}` }] : []),
     { id: "github", label: "GitHub", href: REPO_URL, under: REPO_URL, outside: true },
   ];
   return (
