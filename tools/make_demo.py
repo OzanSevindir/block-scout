@@ -8,7 +8,7 @@ fallback voice). With a production build of the site running on port 3210:
     python tools/make_demo.py                 # voice (cached), record, assemble, .srt, contact sheets, timeline
     python tools/make_demo.py --no-record     # put the last recording together again (sound or size changes only)
     python tools/make_demo.py --tts edge      # the fallback voice (edge-tts, en-US-AndrewNeural)
-    python tools/make_demo.py --script OTHER.yaml --name roomy --max-mb 0     # a variant beside the main cut, no size cap
+    python tools/make_demo.py --script OTHER.yaml --name roomy --target-mb 0  # a variant beside the main cut, no size target
 
 How it works:
 - The script's scenes and actions are YAML. Every number and phrase that comes from the report is a {slot}, filled
@@ -25,7 +25,8 @@ How it works:
   glides, eased scrolling, and captions on a white band. Requests to /api/ are blocked and counted: the count
   must be zero.
 - Assembly: ffmpeg joins the frames by their own times at 30 frames a second, mixes the clips where each scene's
-  voice began, normalises loudness, and lowers the picture quality step by step until the file is under the limit.
+  voice began, normalises loudness, and encodes the picture in two passes at the bitrate that brings the whole
+  file to about 9.7 MB, under GitHub's 10 MB for a README video.
 
 Outputs in videos/ (gitignored): tts/, raw/, timeline.json, block-scout-demo.mp4, .srt, .m4a, frames/.
 Review aids (committed): docs/design/r8/video-frames-*.png and docs/design/r8/timeline.md.
@@ -60,10 +61,12 @@ REVIEW_DIR = os.path.join(ROOT, "docs", "design", "r8")
 VIEW_W, VIEW_H = 1440, 810            # the page's layout size (a desktop)
 OUT_W, OUT_H = 1280, 720              # the size it is drawn and exported at
 FPS = 30
-SIZE_LIMIT = 9_500_000              # bytes: GitHub takes a README video up to 10 MB
+TARGET_BYTES = 9_700_000            # the whole file, picture and sound: what the two-pass encode aims at
+HARD_LIMIT = 10_000_000             # GitHub takes a README video up to 10 MB on a free account
+FRAME_FORMAT = "jpeg"               # what the screencast hands over: "jpeg" (quality 93), or "png": lossless, but it slows the capture to about 20 frames a second
 MAX_CHARS = 3000                      # one run never sends more characters than this to the voice
 SPOT_MIN = 1.5                        # a spotlight is held at least this long
-TARGET_S, OVER_S = 95, 100
+TARGET_S, OVER_S = 102, 105            # the roomier cut was chosen over the first 95 s target
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 EL_API = "https://api.elevenlabs.io"
 # Draw with the graphics card. Headless Chromium's software renderer leaves a WebGL canvas blank once its top edge
@@ -808,6 +811,20 @@ class Director:
 
 # ---------- record ----------
 
+def on_battery() -> bool:
+    """True when a Windows laptop runs on its battery: the capture then stalls for seconds at a time."""
+    if sys.platform != "win32":
+        return False
+    import ctypes
+
+    class Power(ctypes.Structure):
+        _fields_ = [("ac", ctypes.c_byte), ("flag", ctypes.c_byte), ("percent", ctypes.c_byte), ("saver", ctypes.c_byte),
+                    ("life", ctypes.c_ulong), ("full", ctypes.c_ulong)]
+
+    status = Power()
+    return bool(ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(status))) and status.ac == 0
+
+
 async def record(script: dict, scenes: list[dict], trace: bool = False) -> dict:
     shutil.rmtree(RAW_DIR, ignore_errors=True)
     os.makedirs(RAW_DIR, exist_ok=True)
@@ -839,7 +856,7 @@ async def record(script: dict, scenes: list[dict], trace: bool = False) -> dict:
         cdp = await ctx.new_cdp_session(page)
 
         def on_frame(ev: dict) -> None:
-            path = os.path.join(RAW_DIR, f"f{len(frames):06d}.jpg")
+            path = os.path.join(RAW_DIR, f"f{len(frames):06d}.{'png' if FRAME_FORMAT == 'png' else 'jpg'}")
             with open(path, "wb") as f:
                 f.write(base64.b64decode(ev["data"]))
             frames.append((float(ev["metadata"]["timestamp"]), path))
@@ -853,7 +870,7 @@ async def record(script: dict, scenes: list[dict], trace: bool = False) -> dict:
                 for a in sc.get("pre") or []:
                     await d.do(a)
                 await asyncio.sleep(0.6)
-                await cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 93, "maxWidth": OUT_W, "maxHeight": OUT_H, "everyNthFrame": 1})
+                await cdp.send("Page.startScreencast", {"format": FRAME_FORMAT, "quality": 93, "maxWidth": OUT_W, "maxHeight": OUT_H, "everyNthFrame": 1})
                 await page.evaluate("() => { const e = document.getElementById('bsv-title'); e.style.opacity = '.999'; requestAnimationFrame(() => e.style.opacity = ''); }")
                 for _ in range(60):
                     if frames:
@@ -953,32 +970,49 @@ def assemble(tl: dict) -> dict:
         subprocess.run(cmd, check=True)
         audio = M4A
     listing = concat_list(tl)
-    crf = 19
-    while True:
-        cmd = [FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listing]
-        if audio:
-            cmd += ["-i", audio]
-        # the frames are full-range JPEGs: convert to the limited range and BT.709 a player expects, and say so
-        graph = (f"fps={FPS},scale={OUT_W}:{OUT_H}:flags=lanczos:in_range=full:out_range=limited:"
-                 "in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p")
-        cmd += ["-vf", graph, "-t", f"{length:.3f}",
-                "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-g", str(FPS * 4), "-pix_fmt", "yuv420p",
-                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
-        cmd += ["-map", "0:v", "-map", "1:a", "-c:a", "copy"] if audio else ["-an"]
-        cmd += ["-movflags", "+faststart", MP4]
-        subprocess.run(cmd, check=True, cwd=RAW_DIR)
-        size = os.path.getsize(MP4)
-        if size <= SIZE_LIMIT or crf >= 34:
-            break
-        print(f"  {size / 1e6:.2f} MB at quality {crf}: over the limit, lowering the quality")
-        crf += 1
+    # the frames are full range: convert to the limited range and BT.709 a player expects, and say so
+    graph = (f"fps={FPS},scale={OUT_W}:{OUT_H}:flags=lanczos:in_range=full:out_range=limited:"
+             "in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p")
+    source = [FF, "-y", "-loglevel", "info", "-f", "concat", "-safe", "0", "-i", listing]
+    picture = ["-vf", graph, "-t", f"{length:.3f}", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-g", str(FPS * 4),
+               "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
+    sound = (["-i", audio], ["-map", "0:v", "-map", "1:a", "-c:a", "copy"]) if audio else ([], ["-an"])
+
+    def run(cmd: list) -> str:
+        done = subprocess.run(cmd, cwd=RAW_DIR, capture_output=True, text=True, errors="replace")
+        if done.returncode:
+            raise SystemExit("ffmpeg failed:\n" + done.stderr[-1500:])
+        return done.stderr
+
+    if TARGET_BYTES == float("inf"):       # a variant with no size target: one pass at a fixed quality
+        log = run(source + sound[0] + picture + ["-crf", "18"] + sound[1] + ["-movflags", "+faststart", MP4])
+        how = "one pass at quality 18"
+    else:
+        # two passes at the bitrate that brings the whole file (picture, sound and the container) to the target
+        other = (os.path.getsize(audio) if audio else 0) + 45_000
+        kbps = (TARGET_BYTES - other) * 8 / length / 1000
+        stats = os.path.join(RAW_DIR, "x264-2pass")
+        for attempt in range(3):
+            rate = ["-b:v", f"{kbps:.0f}k", "-passlogfile", stats]
+            run(source + picture + rate + ["-pass", "1", "-an", "-f", "null", os.devnull])
+            log = run(source + sound[0] + picture + rate + ["-pass", "2"] + sound[1] + ["-movflags", "+faststart", MP4])
+            size = os.path.getsize(MP4)
+            if size <= HARD_LIMIT and abs(size - TARGET_BYTES) <= TARGET_BYTES * 0.012:
+                break
+            print(f"  {size / 1e6:.2f} MB at {kbps:.0f} kbps: adjusting the bitrate")
+            kbps *= (TARGET_BYTES - other) / max(1, size - other)
+        if size > HARD_LIMIT:
+            raise SystemExit(f"STOP: the file is {size / 1e6:.2f} MB, over the limit of {HARD_LIMIT / 1e6:.0f} MB")
+        how = f"two passes at {kbps:.0f} kbps for the picture"
+    size = os.path.getsize(MP4)
+    qp = re.findall(r"frame ([IPB]):\s*\d+\s+Avg QP:\s*([\d.]+)", log)
     with open(SRT, "w", encoding="utf-8") as f:
         n = 0
         for s in talking or [s for s in tl["scenes"] if s.get("cues")]:
             for c in s["cues"]:
                 n += 1
                 f.write(f"{n}\n{_ts(s['voice_at'] + c['start'])} --> {_ts(s['voice_at'] + c['until'] - 0.05)}\n{c['text']}\n\n")
-    return {"length": length, "size": size, "crf": crf}
+    return {"length": length, "size": size, "how": how, "qp": {k: float(v) for k, v in qp}}
 
 
 def sheets(tl: dict) -> list[str]:
@@ -1032,7 +1066,7 @@ def write_timeline(tl: dict, made: dict, voice: dict, notes: list[str]) -> None:
         lines.append(f"| {s.get('label') or s['id']} | {mmss(s['start'])} | {s['end'] - s['start']:.1f} s | {spoke} |")
     over = "" if made["length"] <= OVER_S else f" **Over {OVER_S} s.**"
     lines += ["", f"- Total length: {made['length']:.1f} s ({mmss(made['length'])}); the target is about {TARGET_S} s.{over}",
-              f"- File: {made['size'] / 1e6:.2f} MB, {OUT_W}x{OUT_H}, {FPS} frames a second, H.264 (quality {made['crf']}) with AAC, fast start.",
+              f"- File: {made['size'] / 1e6:.2f} MB, {OUT_W}x{OUT_H}, {FPS} frames a second, H.264 ({made['how']}, preset slow) with AAC at 128 kbps, fast start.",
               f"- Voice: {voice['label']}."]
     if voice["provider"] == "elevenlabs":
         est = " (estimated from the characters sent)" if voice["used_is_estimate"] else ""
@@ -1058,7 +1092,8 @@ def main() -> int:
     ap.add_argument("--max-chars", type=int, default=MAX_CHARS, help="stop when one run would send more characters than this")
     ap.add_argument("--trace", action="store_true", help="print when each action was planned, began and was done")
     ap.add_argument("--name", default=None, help="a variant: its files are videos/block-scout-demo-NAME.*, its review aids videos/review-NAME/")
-    ap.add_argument("--max-mb", type=float, default=SIZE_LIMIT / 1e6, help="lower the quality until the file is under this; 0 for no limit")
+    ap.add_argument("--frames", choices=("jpeg", "png"), default=FRAME_FORMAT, help="the screencast's frame format")
+    ap.add_argument("--target-mb", type=float, default=TARGET_BYTES / 1e6, help="the size the two-pass encode aims at, sound included; 0 for no target")
     args = ap.parse_args()
     if args.name:          # a variant keeps its own recording, files and review aids, and leaves the main cut alone
         tag = "-" + args.name
@@ -1066,7 +1101,8 @@ def main() -> int:
             RAW_DIR=os.path.join(VID, "raw" + tag), FRAME_DIR=os.path.join(VID, "frames" + tag), TIMELINE=os.path.join(VID, f"timeline{tag}.json"),
             MP4=os.path.join(VID, f"block-scout-demo{tag}.mp4"), SRT=os.path.join(VID, f"block-scout-demo{tag}.srt"),
             M4A=os.path.join(VID, f"block-scout-demo{tag}.m4a"), REVIEW_DIR=os.path.join(VID, "review" + tag))
-    globals().update(SIZE_LIMIT=args.max_mb * 1e6 if args.max_mb > 0 else float("inf"))
+    globals().update(FRAME_FORMAT=args.frames)
+    globals().update(TARGET_BYTES=args.target_mb * 1e6 if args.target_mb > 0 else float("inf"))
 
     with open(args.script, encoding="utf-8") as f:
         script = yaml.safe_load(f)
@@ -1098,7 +1134,12 @@ def main() -> int:
                         if "ElevenLabs" in ln["text"]:
                             ln["text"] = credit
         print(f"speech: {sum(s.get('length') or 0 for s in scenes if s.get('voice')):.1f} s")
+        battery = on_battery()
+        if battery:
+            print("WARNING: the laptop is on battery. A recording made on battery stalls and drifts from the voice: plug in and record again.")
         tl = asyncio.run(record(script, scenes, args.trace))
+        if battery:
+            tl["warnings"].append("recorded on battery: check the picture against the voice before using this render")
         tl["voice"], tl["notes"] = info, notes
         with open(TIMELINE, "w", encoding="utf-8") as f:
             json.dump(tl, f, indent=1)
@@ -1107,7 +1148,7 @@ def main() -> int:
     out = sheets(tl)
     write_timeline(tl, made, info, tl.get("notes") or notes)
     gaps = [b[0] - a[0] for a, b in zip(tl["frames"], tl["frames"][1:])]
-    print(f"video: {os.path.relpath(MP4, ROOT)}  {made['length']:.1f} s  {made['size'] / 1e6:.2f} MB  quality {made['crf']}  "
+    print(f"video: {os.path.relpath(MP4, ROOT)}  {made['length']:.1f} s  {made['size'] / 1e6:.2f} MB  {made['how']}, average QP {made['qp']}  "
           f"({len(tl['frames'])} frames taken, {len(tl['frames']) / tl['end']:.0f} a second on average, longest gap {max(gaps):.2f} s)")
     print(f"review: {len(out)} contact sheets and timeline.md in {os.path.relpath(REVIEW_DIR, ROOT)}")
     if info["provider"] == "elevenlabs":

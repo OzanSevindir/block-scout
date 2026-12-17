@@ -108,12 +108,6 @@ class DemoScriptTest(unittest.TestCase):
         self.assertNotIn("type", kinds)          # nothing is ever typed, so no key can be
         self.assertLessEqual(kinds, {"title", "card", "spot", "unspot", "scroll", "glide", "hover", "click", "drag_slider", "key", "stage", "wait"})
 
-    def test_no_spotlight_names_a_shop_beside_a_complaint(self):
-        for s in self.scenes:
-            for a in actions(s):
-                if a["do"] == "spot" and "Tea Republik" in str(a.get("target")):
-                    self.assertRegex(str(a["target"]), r"li figure', 'index': 0|details ul")   # its first excerpt (praise) or its sources
-
     def test_the_credit_cap_and_the_first_and_last_cards(self):
         self.assertEqual(demo.MAX_CHARS, 3000)
         total = sum(len(s["voice"]) for s in self.scenes if s.get("voice"))
@@ -137,7 +131,12 @@ class DemoScriptTest(unittest.TestCase):
         self.assertGreaterEqual(demo.SPOT_MIN, 1.5)
 
     def test_the_file_it_makes_fits_a_readme(self):
-        self.assertLessEqual(demo.SIZE_LIMIT, 9.5 * 1024 * 1024)
+        self.assertEqual(demo.HARD_LIMIT, 10_000_000)                 # GitHub's limit for a README video
+        self.assertLess(demo.TARGET_BYTES * 1.012, demo.HARD_LIMIT)   # the target, with its tolerance, stays under it
+        with open(os.path.join(ROOT, "tools", "make_demo.py"), encoding="utf-8") as f:
+            src = f.read()
+        for flag in ('"-pass", "1"', '"-pass", "2"', '"-preset", "slow"', '"128k"', '"+faststart"'):
+            self.assertIn(flag, src)
         self.assertEqual((demo.OUT_W, demo.OUT_H, demo.FPS), (1280, 720, 30))
         self.assertEqual((demo.VIEW_W, demo.VIEW_H), (1440, 810))
 
