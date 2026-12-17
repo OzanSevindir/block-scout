@@ -21,6 +21,11 @@ District: 424 reviews read at 6 of 20 shops, a snapshot from Dec 13, 2026.
 
 <!-- demo video: drag videos/block-scout-demo.mp4 here on github.com -->
 
+
+https://github.com/user-attachments/assets/50c1b9b3-6b52-4596-9655-15299224c182
+
+
+
 <details>
 <summary>No sound? The 30-second loop</summary>
 
