@@ -61,10 +61,18 @@ class ReadmeTest(unittest.TestCase):
         self.assertIsNotNone(m)
         chart = m.group(1)
         self.assertTrue(chart.startswith("flowchart TD"))
-        for words in ("Your question", "Market scan", "Reviews", "Web facts", "Claude Sonnet 5.5 reads", "Python counts",
-                      "Claude Opus 5.5 proposes hunches", "Python tests each hunch", "Claude Opus 5.5 rules", "Claude Opus 5.5 writes",
-                      "Python fills in every number", "report.json", "The site"):
+        for words in ("Your question", "Market scan", "Reviews", "Web facts", "Claude Sonnet 5.5<br/>reads the reviews", "Python<br/>counts and grades",
+                      "Claude Opus 5.5<br/>proposes hunches", "Python<br/>tests each hunch", "Claude Opus 5.5<br/>rules on them",
+                      "Claude Opus 5.5<br/>writes the plan", "Python<br/>checks the words", "report.json", "The site"):
             self.assertIn(words, chart)
+        # GitHub wraps a label after a few words, so a label is a name and a few words: the detail is in the list under the chart
+        for label in re.findall(r'\["([^"]+)"\]', chart):
+            for line in label.split("<br/>"):
+                self.assertLessEqual(len(line), 18, line)
+        steps = self.text.split("```mermaid")[1].split("```")[1].split("- **The engine**")[0]
+        for words in ("1. **Collect.**", "2. **Read and count.**", "3. **Test.**", "4. **Write.**", "Claude Sonnet 5.5 tags every review",
+                      "Claude Opus 5.5 proposes the hunches", "Claude Opus 5.5 rules", "Claude Opus 5.5 writes the verdict", "`report.json`"):
+            self.assertIn(words, steps)
         # four rows, so the chart fits the page: steps are linked row to row, and across inside a row
         self.assertEqual(re.findall(r'subgraph \w+ \["([^"]+)"\]', chart), ["1. Collect", "2. Read and count", "3. Test", "4. Write"])
         self.assertEqual(chart.count("direction LR"), 4)
