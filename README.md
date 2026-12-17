@@ -77,34 +77,44 @@ Claude reads and writes; Python does every count and checks every word.
 
 ```mermaid
 flowchart TD
-    Q["Your question<br/>a kind of shop and a Seattle neighborhood"]
-    S["Market scan<br/>SerpApi: every shop like yours on Google Maps,<br/>inside the City's neighborhood outline"]
-    R["Reviews<br/>SerpApi: Google and Yelp reviews of the six<br/>best-known shops, and busy hours"]
-    W["Web facts<br/>Tavily: menus, prices and news<br/>City of Seattle open data: business licenses"]
-    T["Claude Sonnet 5.5 reads<br/>tags every review by topic and reads the menu pages"]
-    P["Python counts<br/>balanced shares, how sure, fluke odds,<br/>stars at stake, the money check"]
-    H["Claude Opus 5.5 proposes hunches<br/>the beliefs a plan would lean on"]
-    C["Python tests each hunch<br/>against the counts"]
-    J["Claude Opus 5.5 rules<br/>holds, mixed or does not hold"]
-    V["Claude Opus 5.5 writes<br/>the verdict, the plan and this week's moves"]
-    K["Python fills in every number<br/>and checks the words"]
-    D["report.json<br/>the ReportView contract"]
-    F["The site<br/>Next.js renders the contract and nothing else"]
+    Q["Your question: a kind of shop and a Seattle neighborhood"]
 
-    Q --> S
-    S --> R
-    S --> W
-    R --> T
-    W --> T
-    T --> P
-    P --> H
-    H --> C
-    C --> J
-    J --> V
-    V --> K
-    K -. "words that break a rule go back" .-> V
-    K --> D
-    D --> F
+    subgraph collect ["1. Collect"]
+        direction LR
+        S["Market scan<br/>SerpApi: every shop like yours on Google Maps"]
+        R["Reviews<br/>SerpApi: Google and Yelp reviews of the six best-known shops, and busy hours"]
+        W["Web facts<br/>Tavily: menus, prices and news.<br/>City of Seattle open data: the neighborhood's outline, business licenses"]
+        S --> R
+        S --> W
+    end
+
+    subgraph read ["2. Read and count"]
+        direction LR
+        T["Claude Sonnet 5.5 reads<br/>tags every review by topic and reads the menu pages"]
+        P["Python counts<br/>balanced shares, how sure, fluke odds, stars at stake, the money check"]
+        T --> P
+    end
+
+    subgraph test ["3. Test"]
+        direction LR
+        H["Claude Opus 5.5 proposes hunches<br/>the beliefs a plan would lean on"]
+        C["Python tests each hunch<br/>against the counts"]
+        J["Claude Opus 5.5 rules<br/>holds, mixed or does not hold"]
+        H --> C --> J
+    end
+
+    subgraph write ["4. Write"]
+        direction LR
+        V["Claude Opus 5.5 writes<br/>the verdict, the plan and this week's moves"]
+        K["Python fills in every number<br/>and checks the words"]
+        V --> K
+        K -. "words that break a rule go back" .-> V
+    end
+
+    D["report.json: the ReportView contract"]
+    F["The site: Next.js renders the contract and nothing else"]
+
+    Q --> collect --> read --> test --> write --> D --> F
 ```
 
 - **The engine** (Python, repo root). `collect` is the only half that calls out; `analyze(run)` is pure, so a saved run can be re-scored with no API calls. Claude's words never hold a typed number: each number is a fact id that Python fills in, and a validator rejects copy that breaks the rules.

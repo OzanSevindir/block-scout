@@ -65,6 +65,10 @@ class ReadmeTest(unittest.TestCase):
                       "Claude Opus 5.5 proposes hunches", "Python tests each hunch", "Claude Opus 5.5 rules", "Claude Opus 5.5 writes",
                       "Python fills in every number", "report.json", "The site"):
             self.assertIn(words, chart)
+        # four rows, so the chart fits the page: steps are linked row to row, and across inside a row
+        self.assertEqual(re.findall(r'subgraph \w+ \["([^"]+)"\]', chart), ["1. Collect", "2. Read and count", "3. Test", "4. Write"])
+        self.assertEqual(chart.count("direction LR"), 4)
+        self.assertIn("Q --> collect --> read --> test --> write --> D --> F", chart)
         # the models the chart names are the ones the engine calls for those stages
         llm = read("llm.py")
         self.assertIn('EXTRACT_MODEL = "claude-sonnet-5-5"', llm)
