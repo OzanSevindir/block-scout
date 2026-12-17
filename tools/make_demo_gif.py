@@ -154,12 +154,17 @@ def screenshots(browser, url: str) -> None:
     os.makedirs(SHOTS, exist_ok=True)
     ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
     page = ctx.new_page()
-    for name, path, anchor, wait in (("summary", REPORT, None, 900), ("where-to-open", WHERE, None, 6000),
-                                     ("competition", REPORT + "/competition", None, 6000),
-                                     ("customers", REPORT + "/customers", "#stars", 900),
-                                     ("plan", REPORT + "/plan", "#money-check", 900)):
+    # (name, page, what to scroll to, how long to wait, a drawer to open first)
+    for name, path, anchor, wait, opened in (("summary", REPORT, None, 900, None), ("where-to-open", WHERE, None, 6000, None),
+                                             ("proof", REPORT, "#reasons", 900, "#proof-1 summary"),
+                                             ("competition", REPORT + "/competition", None, 6000, None),
+                                             ("customers", REPORT + "/customers", "#stars", 900, None),
+                                             ("plan", REPORT + "/plan", "#money-check", 900, None)):
         page.goto(url + path, wait_until="load")
         page.wait_for_timeout(wait)
+        if opened:
+            page.click(opened)
+            page.wait_for_timeout(500)
         if anchor:
             page.evaluate(f"window.scrollTo(0, document.querySelector({anchor!r}).getBoundingClientRect().top + scrollY - 96)")
             page.wait_for_timeout(700)

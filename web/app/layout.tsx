@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { MAIN_ID, SiteFooter, SiteHeader, SkipLink } from "@/components/core/site-header";
+import { SITE_NAME, SITE_PITCH, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // The two faces (DESIGN.md, Typography): Funnel Display for headings, Funnel Sans for everything else, figures
@@ -11,6 +12,11 @@ const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sa
 export const metadata: Metadata = {
   title: "Block Scout",
   description: "Local market reports for independent shop owners.",
+  // A shared link shows the hero image: app/opengraph-image.png (made by tools/make_hero.py, the same file as
+  // docs/brand/hero.png) with its alt text beside it. metadataBase makes its address whole.
+  metadataBase: new URL(SITE_URL),
+  openGraph: { type: "website", siteName: SITE_NAME, title: SITE_NAME, description: SITE_PITCH, url: SITE_URL },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_PITCH },
   // what kind of page this is, for the layout checker the finish gate runs
   other: { "page-type": "software", "site-kind": "software" },
 };

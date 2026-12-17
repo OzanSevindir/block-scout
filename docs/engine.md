@@ -181,6 +181,7 @@ These numbers show what goes together in reviews. They do not prove that fixing 
 | `tools/export_report.py` | Exports a sample's report and `schema/report.schema.json` |
 | `tools/export_static.py` | A plain static copy of the built site, for the Hugging Face showcase |
 | `tools/make_demo_gif.py` | The README's GIF and screenshots, from the samples |
+| `tools/make_hero.py` | The hero image (`docs/brand/hero.png`), also the site's Open Graph image |
 | `tools/make_demo.py` | The narrated demo video, from `tools/demo_script.yaml` and the samples (`videos/`, not committed) |
 | `tests/` | Offline-guard, sample-safety, report-contract, analyze, stakes, extras and scan tests (standard library `unittest`), with saved fixtures in `tests/fixtures/` |
 | `web/` | Next.js front end: renders the `ReportView`; see `web/README.md` |
